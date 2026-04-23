@@ -2,37 +2,51 @@ from manim import *
 
 class ElectromagneticsVectorFields(Scene):
     def construct(self):
+        
+        # Create a LaTeX template to enforce Helvetica (sans-serif) in MathTex
+        helvetica_template = TexTemplate()
+        helvetica_template.add_to_preamble(r"\usepackage[scaled]{helvet}")
+        helvetica_template.add_to_preamble(r"\renewcommand\familydefault{\sfdefault}")
+        helvetica_template.add_to_preamble(r"\usepackage[T1]{fontenc}")
+        helvetica_template.add_to_preamble(r"\usepackage{sansmath}")
+        helvetica_template.add_to_preamble(r"\sansmath")
+
+        # 
+        # Change the background to white
+        self.camera.background_color = WHITE
+        
         # ==========================================
         # SCENE 1: DIVERGENCE (Gauss's Law)
         # ==========================================
-        div_title = Text("Divergence: Electric Field of a Point Charge").to_edge(UP)
+        div_title = Text("Divergence: Electric Field of a Point Charge", color=BLACK, font="Helvetica").to_edge(UP)
         
-        # Define a radiating vector field (Positive Divergence)
         def div_func(pos):
             x, y, z = pos
-            # Prevent division by zero at the origin
+            # Prevent division by zero
             distance = max(np.sqrt(x**2 + y**2), 0.1)
-            # Inverse square law approximation for the visual field
             return np.array([x, y, 0]) / (distance ** 2)
 
-        # Create the vector field
+        # Removed invalid 'colors' list argument, using a solid high-contrast color
         div_field = ArrowVectorField(
             div_func,
             x_range=[-7, 7, 1],
             y_range=[-4, 4, 1],
-            colors=[BLUE, YELLOW, RED] # Color gradient based on vector length
+            color=ORANGE 
         )
         
-        # Create the source (Point Charge)
         charge = Dot(ORIGIN, radius=0.2, color=RED)
-        charge_label = MathTex("+q").next_to(charge, DOWN)
+        charge_label = MathTex("+q", color=BLACK).next_to(charge, DOWN)
 
         # Animate Divergence
         self.play(Write(div_title))
         self.play(Create(div_field), FadeIn(charge), FadeIn(charge_label))
-        self.wait(3)
+        self.wait(2)
         
-        # Clear scene for the next concept
+        # ------------------------------------------
+        # SAVE SCENE 1 FRAME FOR SLIDES
+        # ------------------------------------------
+        self.camera.get_image().save("Slide_1_Electric_Divergence.png")
+        
         self.play(
             FadeOut(div_field), 
             FadeOut(charge), 
@@ -41,41 +55,57 @@ class ElectromagneticsVectorFields(Scene):
         )
 
         # ==========================================
-        # SCENE 2: CURL (Ampere's Law)
+        # SCENE 2: CURL (Ampere's Law) & ZERO DIVERGENCE
         # ==========================================
-        curl_title = Text("Curl: Magnetic Field around a Wire").to_edge(UP)
+        curl_title = Text("Curl & Divergence: Magnetic Field", color=BLACK, font="Helvetica").to_edge(UP)
         
-        # Define a circulating vector field (Non-zero Curl)
         def curl_func(pos):
             x, y, z = pos
             distance = max(np.sqrt(x**2 + y**2), 0.1)
-            # Magnetic field drops off as 1/r
             return np.array([-y, x, 0]) / distance
 
-        # Create the vector field
         curl_field = ArrowVectorField(
             curl_func,
             x_range=[-7, 7, 1],
             y_range=[-4, 4, 1],
-            colors=[GREEN, YELLOW, RED]
+            color=BLUE_D
         )
         
-        # Create the source (Current carrying wire)
         wire = Dot(ORIGIN, radius=0.2, color=BLUE)
-        wire_label = MathTex("I").next_to(wire, DOWN, buff=0.4)
-        # Add a cross to indicate current going "into" the screen
-        cross = Cross(stroke_color=WHITE, stroke_width=4).scale(0.1).move_to(wire) 
+        wire_label = MathTex("I", color=BLACK).next_to(wire, DOWN, buff=0.4)
+        cross = Cross(stroke_color=BLACK, stroke_width=4).scale(0.1).move_to(wire) 
 
-        # Animate Curl
         self.play(Write(curl_title))
         self.play(Create(curl_field), FadeIn(wire), FadeIn(wire_label), Create(cross))
+        self.wait(1)
+
+        # --- INTUITIVE EXPLANATION: ZERO DIVERGENCE ---
+        # Used DashedVMobject to safely draw a dashed boundary
+        gauss_circle = DashedVMobject(Circle(radius=1.5, color=PURPLE)).shift(RIGHT * 0 + UP * 0)
+        gauss_label = Text("What flows IN...\n...exactly flows OUT", color=PURPLE, font_size=20, font="Helvetica").next_to(gauss_circle, UP)
+        
+        div_zero_eq = MathTex(r"\nabla \cdot \mathbf{B} = 0", color=BLACK).to_corner(DL)
+        div_zero_text = Text("Zero Divergence\n(No magnetic monopoles)", color=BLUE_D, font_size=20, font="Helvetica").next_to(div_zero_eq, UP, aligned_edge=LEFT)
+        div_group = VGroup(div_zero_eq, div_zero_text)
+
+        self.play(Create(gauss_circle), Write(gauss_label))
+        self.play(Write(div_group))
+        self.wait(1.5)
+
+        # --- EXPLANATION: CURL ---
+        curl_current_eq = MathTex(r"\nabla \times \mathbf{B} = \mu_0 \mathbf{J}", color=BLACK).to_corner(DR)
+        curl_current_text = Text("Non-Zero Curl\n(Wire is the source of circulation)", color=RED_D, font_size=20, font="Helvetica").next_to(curl_current_eq, UP, aligned_edge=RIGHT)
+        curl_group = VGroup(curl_current_eq, curl_current_text)
+
+        self.play(Write(curl_group))
         self.wait(3)
+
+        # ------------------------------------------
+        # SAVE SCENE 2 FRAME FOR SLIDES
+        # ------------------------------------------
+        self.camera.get_image().save("Slide_2_Magnetic_Curl_Div.png")
         
         # Wrap up
         self.play(
-            FadeOut(curl_field), 
-            FadeOut(wire), 
-            FadeOut(wire_label), 
-            FadeOut(cross), 
-            FadeOut(curl_title)
+            *[FadeOut(m) for m in self.mobjects]
         )
