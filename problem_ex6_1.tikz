@@ -1,0 +1,52 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+\begin{tikzpicture}
+
+% Define constants for scaling
+\def\rconductor{1.5}
+\def\ramperianinner{1.0}
+\def\ramperianouter{2.8}
+
+% --- PART (a): Cross-Section diagram ---
+\begin{scope}[yshift=0cm]
+
+    % Shade the conductor cross-section
+    \fill[gray!50] (0,0) circle (\rconductor cm);
+    \draw (0,0) circle (\rconductor cm);
+
+    % Draw central origin and current out-of-paper symbol (dot in circle)
+    \node[circle, fill, inner sep=0.8pt] at (0,0) {};
+    \draw (0,0) circle (3pt);
+    \node[anchor=south] at (0, 3pt) {$I$}; % Labeled current near central dot
+
+    % Path C1 (Inside loop)
+    \draw[dashed, ->] (270:\ramperianinner) arc (270:630:\ramperianinner);
+    \node[anchor=north west, font=\normalsize] at (225:\ramperianinner) {$C_1$};
+
+    % Radial pointers for inside
+    \draw[->] (0,0) -- (160:\ramperianinner);
+    \node[anchor=south east, inner sep=2pt, font=\small] at (160:\ramperianinner) {$r_1$};
+
+    \draw[->] (0,0) -- (40:\rconductor) node[pos=1.0, above, font=\small] {$b$};
+
+    % Path C2 (Outside loop)
+    \draw[dashed] (0,0) circle (\ramperianouter cm);
+    \draw[->, rotate=10] (280:\ramperianouter) arc (280:310:\ramperianouter); % Add arrow snippet to circular path
+    \node[anchor=west, font=\normalsize] at (0:\ramperianouter) {$C_2$};
+
+    % Radial pointers for outside
+    \draw[->] (0,0) -- (110:\ramperianouter);
+    \node[anchor=east, inner sep=0pt, font=\small] at (112:\ramperianouter) {$r_2$};
+
+
+\end{scope}
+
+
+\end{tikzpicture}
+
+\end{document}

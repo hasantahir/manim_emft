@@ -1,0 +1,77 @@
+\documentclass[tikz, border=20pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\sffamily]
+
+    % ==========================================
+    % LEFT PANEL: Uniform Magnetization (Surface Current)
+    % ==========================================
+    \begin{scope}
+        % Background block representing the material cross-section
+        \fill[blue!5, rounded corners=2pt] (0,0) rectangle (6,6);
+        \draw[thick, black] (0,0) rectangle (6,6);
+
+        % Grid of atomic current loops (Uniform M)
+        \foreach \x in {0, 1.5, 3.0, 4.5} {
+            \foreach \y in {0, 1.5, 3.0, 4.5} {
+                \draw[->, blue, thick] (\x+0.15, \y+0.15) -- (\x+1.35, \y+0.15);
+                \draw[->, blue, thick] (\x+1.35, \y+0.15) -- (\x+1.35, \y+1.35);
+                \draw[->, blue, thick] (\x+1.35, \y+1.35) -- (\x+0.15, \y+1.35);
+                \draw[->, blue, thick] (\x+0.15, \y+1.35) -- (\x+0.15, \y+0.15);
+            }
+        }
+
+        % Highlight perfect internal cancellation
+        \draw[red, very thick, dashed] (1.35, 2.25) ellipse (0.3 and 0.9);
+        \node[red, align=center, fill=blue!5, inner sep=2pt] at (1.5, 3.7) {Adjacent internal\\currents cancel};
+
+        % Macroscopic surface current (J_sm)
+        \draw[ultra thick, red, ->] (-0.3, 0.5) -- (6.3, 0.5) node[right] {$\vec{J}_{sm}$};
+        \draw[ultra thick, red, ->] (5.5, -0.3) -- (5.5, 6.3) node[above] {$\vec{J}_{sm}$};
+        \draw[ultra thick, red, ->] (6.3, 5.5) -- (-0.3, 5.5) node[left] {$\vec{J}_{sm}$};
+        \draw[ultra thick, red, ->] (0.5, 6.3) -- (0.5, -0.3) node[below] {$\vec{J}_{sm}$};
+
+        % Panel Titles
+        \node[black, font=\large\bfseries] at (3, -1.0) {Uniform Magnetization ($\vec{M} = \text{const}$)};
+        \node[black, align=center] at (3, -1.8) {Only Surface Bound Current exists:\\$\vec{J}_{sm} = \vec{M} \times \hat{n}$};
+    \end{scope}
+
+    % ==========================================
+    % RIGHT PANEL: Non-Uniform Magnetization (Volume Current)
+    % ==========================================
+    \begin{scope}[xshift=10cm]
+        % Background block representing the material cross-section
+        \fill[green!5, rounded corners=2pt] (0,0) rectangle (6,6);
+        \draw[thick, black] (0,0) rectangle (6,6);
+
+        % Grid of atomic current loops (Non-Uniform, gradient increasing in +x)
+        \foreach \x [count=\xi] in {0, 1.5, 3.0, 4.5} {
+            \foreach \y in {0, 1.5, 3.0, 4.5} {
+                % Line width increases with x to show stronger magnetic dipoles
+                \pgfmathsetmacro{\lw}{0.6 * \xi} 
+                \draw[->, teal!80!black, line width=\lw pt] (\x+0.15, \y+0.15) -- (\x+1.35, \y+0.15);
+                \draw[->, teal!80!black, line width=\lw pt] (\x+1.35, \y+0.15) -- (\x+1.35, \y+1.35);
+                \draw[->, teal!80!black, line width=\lw pt] (\x+1.35, \y+1.35) -- (\x+0.15, \y+1.35);
+                \draw[->, teal!80!black, line width=\lw pt] (\x+0.15, \y+1.35) -- (\x+0.15, \y+0.15);
+            }
+        }
+
+        % Highlight incomplete cancellation
+        \draw[purple, very thick, dashed] (2.85, 2.25) ellipse (0.3 and 0.9);
+        \node[purple, align=center, fill=green!5, inner sep=2pt] at (3.0, 3.8) {Stronger down-currents beat\\weaker up-currents\\(No complete cancellation)};
+
+        % Net Volume Current (J_m) pointing downwards
+        \foreach \x in {1.5, 3.0, 4.5} {
+            \draw[ultra thick, purple, ->] (\x, 4.8) -- (\x, 1.2);
+        }
+        \node[purple, right, font=\bfseries] at (4.55, 1.5) {Net $\vec{J}_m$};
+
+        % Panel Titles
+        \node[black, font=\large\bfseries] at (3, -1.0) {Non-Uniform Magnetization ($\nabla \times \vec{M} \neq 0$)};
+        \node[black, align=center] at (3, -1.8) {Volume Bound Current exists inside:\\$\vec{J}_m = \nabla \times \vec{M}$};
+    \end{scope}
+
+\end{tikzpicture}
+\end{document}

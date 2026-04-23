@@ -1,0 +1,79 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\normalsize]
+
+% Define global styles for clarity and re-use
+
+% Style for 'out' current symbol (dot with a filled core)
+\tikzset{out_curr/.style={
+    circle, 
+    draw=black, 
+    fill=white,
+    minimum size=3mm, 
+    inner sep=0pt
+}}
+
+% Style for 'in' current symbol (circle with an 'X')
+\tikzset{in_curr/.style={
+    circle, 
+    draw=black, 
+    fill=white,
+    minimum size=3mm, 
+    inner sep=0pt
+}}
+
+% --- Main Body ---
+
+% 1. Draw the external boundaries (dashed to indicate infinite continuation)
+\draw[gray, thick, dashed] (0.2, 1) -- (8.8, 1);
+\draw[gray, thick, dashed] (0.2, -1) -- (8.8, -1);
+% Add continuity markers
+\draw[->, gray, thin] (0.2, 1) -- (-0.3, 1);
+\draw[->, gray, thin] (0.2, -1) -- (-0.3, -1);
+\draw[->, gray, thin] (8.8, 1) -- (9.3, 1);
+\draw[->, gray, thin] (8.8, -1) -- (9.3, -1);
+
+% 2. Draw the row of top (OUT) current cross-sections
+% \foreach loop automatically spaces them
+\foreach \x in {1.0, 1.8, ..., 8.0} {
+    \node[out_curr] at (\x, 1) {$\bullet$};
+}
+% Label the current direction
+\node[anchor=south, color=black] at (4.5, 1.3) {{Current OUT ($I$)}};
+
+% 3. Draw the row of bottom (IN) current cross-sections
+\foreach \x in {1.0, 1.8, ..., 8.0} {
+    \node[in_curr] at (\x, -1) {$\times$};
+}
+% Label the current direction
+\node[anchor=north, color=black] at (4.5, -1.3) {{Current IN ($I$)}};
+
+% 4. Draw the Internal Magnetic Field (B-Field) region and lines
+% Shade the region between the boundaries
+\fill[blue!5] (0.5, 0.7) rectangle (8.5, -0.7);
+
+% Create perfectly parallel, evenly spaced field lines
+% 'very thick' and blue for emphasis. Arrows are added frequently.
+\foreach \y in {-0.6, -0.3, 0.0, 0.3, 0.6} {
+    \draw[->, blue!70!black, very thick] (0.7, \y) -- (8.3, \y);
+}
+
+% 5. Add Labels confirming the field properties and standard formula
+
+
+% Add textbook formula B = mu_0 * n * I
+% Using math symbols
+\node[anchor=east, blue!70!black] at (10.3, 0.0) {\textbf{$\mathbf{B} = \mu_0 n I$}};
+
+% 6. Optional visualization elements to reinforce textbook concepts
+
+
+
+\end{tikzpicture}
+
+\end{document}
