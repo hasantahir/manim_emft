@@ -57,6 +57,8 @@ class WireAttraction(ThreeDScene):
         self.play(FadeIn(wire1), FadeIn(wire2))
         self.play(Create(i1_arrow), Write(lbl_i1), Create(i2_arrow), Write(lbl_i2))
         self.wait(0.5)
+        
+        self.camera.get_image().save("Slide_1_magnetic_field.png")
 
         # =======================================================
         # ACT 2: Magnetic Fields (5 clustered rings, tapering thickness)
@@ -98,6 +100,8 @@ class WireAttraction(ThreeDScene):
         self.play(Create(b2_rings), run_time=2.5)
         self.play(Create(b2_vec), Write(lbl_b2))
         self.wait(1)
+        
+        self.camera.get_image().save("Slide_2_magnetic_field_2_wires.png")
 
         # =======================================================
         # ACT 3: Lorentz Force, Right Hand Rule & Color Formulas
@@ -142,6 +146,9 @@ class WireAttraction(ThreeDScene):
         self.begin_ambient_camera_rotation(rate=15*DEGREES, about="theta")
         self.wait(3)
         self.stop_ambient_camera_rotation()
+        
+        
+        self.camera.get_image().save("Slide_3_two_wires.png")
 
         # =======================================================
         # ACT 4: The Physical Attraction
@@ -165,3 +172,5 @@ class WireAttraction(ThreeDScene):
             rate_func=smooth
         )
         self.wait(2)
+        
+        self.camera.get_image().save("Slide_4_biot_savart.png")
