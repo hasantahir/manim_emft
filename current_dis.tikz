@@ -1,0 +1,36 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=latex, x={(-0.6cm,-0.4cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=2]
+  
+  % Axes
+  \draw[thick,->] (0,0,0) -- (1.5,0,0) node[below] {$x$};
+  \draw[thick,->] (0,0,0) -- (0,2.5,0) node[below] {$y$};
+  \draw[thick,->] (0,0,0) -- (0,0,2.5) node[left] {$z$};
+  \node at (0.2,-0.2,0) {$O$};
+
+  % Coordinates
+  \coordinate (R)  at (0, 1.2, 1.8);    % Observation point r
+  \coordinate (Rp) at (0, 2.2, 1.4);    % Source point r'
+  \node at (0, 1.2, 1.9) {$R$};
+  
+  % Volume Blob (Pseudo-3D using smooth cycle and shading)
+  \draw[fill=teal!10, draw=teal!60!black, dotted, thick]
+    (Rp) ++(-0.2,0.2,0.1) to[out=10,in=130] ++(0.6,0.1,-0.2)
+    to[out=-50,in=40] ++(0.2,-0.5,-0.2)
+    to[out=-140,in=-40] ++(-0.7,-0.1,0.2)
+    to[out=140,in=190] cycle;
+
+  % Position Vectors
+  \draw[->, thick] (0,0,0) -- (R)  node[midway, left=2pt] {$\mathbf{r}$};
+  \draw[->, thick] (0,0,0) -- (Rp) node[midway, right=2pt, yshift=-4pt] {$\mathbf{r}'$};
+  
+  % Distance Vector
+  \draw[->, thick] (Rp) -- (R) node[midway, above=2pt] {$\mathbf{r} - \mathbf{r}'$};
+
+  % Current Density Vector inside the blob
+  \draw[->, very thick, darkgray] (Rp) to[out=140,in=270] ++(-0.1,-0.2,0.4) 
+    node[right=2pt] {$\mathbf{J}(\mathbf{r}')$};
+
+\end{tikzpicture}
+\end{document}

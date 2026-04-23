@@ -1,0 +1,119 @@
+\documentclass[tikz,border=15pt]{standalone}
+\usetikzlibrary{calc, arrows.meta, decorations.markings}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=Latex,
+    font=\sffamily,
+    % Custom style for the current loop arrows
+    current arrow/.style={
+        decoration={markings, mark=at position 0.65 with {\arrow{>}}},
+        postaction={decorate}
+    }
+]
+
+% ==============================================================================
+% === LEFT FIGURE: Top-Down Toroid View with Radial Cutaway ===
+% ==============================================================================
+\begin{scope}
+    % Parameters for left figure
+    \def\rout{3.5}
+    \def\rin{1.8}
+    \def\rc{2.65} % Radius of path C
+    
+    % Draw the shaded annulus body
+    \path[fill=gray!60, even odd rule] (0,0) circle (\rout) (0,0) circle (\rin);
+    \draw[thick] (0,0) circle (\rout);
+    \draw[thick] (0,0) circle (\rin);
+    
+    % Create the gap/cutaway at the bottom left
+    \fill[white] (0,0) -- (235:\rout+0.5) arc (235:265:\rout+0.5) -- cycle;
+    \draw[thick, fill=gray!30] (235:\rin) -- (235:\rout) -- (265:\rout) -- (265:\rin) -- cycle;
+    % Overwrite the inner gap space to be white
+    \fill[white] (236:\rin+0.02) -- (236:\rout-0.02) -- (264:\rout-0.02) -- (264:\rin+0.02) -- cycle;
+    \draw[thick] (235:\rin) -- (235:\rout);
+    \draw[thick] (265:\rin) -- (265:\rout);
+
+    % Draw the current carrying wires entering/leaving
+    \draw[thick, ->] (265:\rout+0.8) -- (265:\rout) node[pos=0, left] {$I$};
+    \draw[thick, ->] (235:\rin) -- (235:\rout+0.8) node[pos=1, right] {$I$};
+
+    % Draw outer turns (dots / out of page)
+    \foreach \angle in {0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 275, 290, 305, 320, 335, 350} {
+        \draw[fill=white, thin] (\angle:\rout) circle (0.12);
+        \fill (\angle:\rout) circle (0.04);
+    }
+
+    % Draw inner turns (crosses / into page)
+    \foreach \angle in {0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 280, 300, 320, 340} {
+        \draw[fill=white, thin] (\angle:\rin) circle (0.12);
+        \draw[thin] (\angle:\rin) ++(-0.07,-0.07) -- ++(0.14,0.14);
+        \draw[thin] (\angle:\rin) ++(-0.07,0.07) -- ++(0.14,-0.14);
+    }
+
+    % Central dashed axes
+    \draw[dashed, thick] (0,0) -- (4.5,0);
+    \draw[dashed, thin] (0,0) -- (35:4);
+
+    % Angle phi arc
+    \draw[->, thick] (3.8,0) arc (0:35:3.8) node[midway, right, xshift=2pt] {$\phi$};
+
+    % Amperian path C (clockwise)
+    \draw[dashed, thick] (0,0) circle (\rc);
+    \draw[->, thick] (-45:\rc) arc (-45:-60:\rc) node[below right] {$C$};
+
+    % Radius r vector
+    \draw[->, thick] (0,0) -- (45:\rc) node[midway, above left, yshift=-2pt] {$r$};
+
+    % Air core label
+    \draw[<-] (210:2.5) -- ++(-1.5,-1) node[below, align=center] {Air\\core};
+\end{scope}
+
+% ==============================================================================
+% === RIGHT FIGURE: Vertical Cross-Section ===
+% ==============================================================================
+\begin{scope}[xshift=8.5cm]
+    % Parameters for right figure
+    \def\a{0.7} % Radius of turn
+    \def\b{2.2} % Mean radius
+
+    % Centerline axes
+    \draw[dashed, thick] (-2,0) -- (2,0);
+    \draw[solid, thick] (0, -\b-\a-0.5) -- (0, \b+\a+0.5);
+
+    % Top cross-section circle
+    \draw[thick, fill=gray!60] (0,\b) circle (\a);
+    % Cross symbol (into page)
+    \draw[thick] (-0.15, \b-0.15) -- (0.15, \b+0.15);
+    \draw[thick] (-0.15, \b+0.15) -- (0.15, \b-0.15);
+    % Clockwise arrow for current I
+    \draw[current arrow, thick] (0,\b) ++(90:\a+0.25) arc (90:-200:\a+0.25);
+    \node at (0, \b+\a+0.5) {$I$};
+
+    % Bottom cross-section circle
+    \draw[thick, fill=gray!60] (0,-\b) circle (\a);
+    % Dot symbol (out of page)
+    \fill (0,-\b) circle (0.08);
+    % Counter-clockwise arrow for current I
+    \draw[current arrow, thick] (0,-\b) ++(-90:\a+0.25) arc (-90:200:\a+0.25);
+    \node at (0, -\b-\a-0.5) {$I$};
+
+    % Dimension 'a'
+    \draw[<->, thick] (1.5, \b) -- (1.5, \b+\a) node[midway, right] {$a$};
+
+    % Dimension 'b'
+    \draw[<->, thick] (1.5, 0) -- (1.5, \b) node[midway, right] {$b$};
+    \draw[<->, thick] (1.5, 0) -- (1.5, -\b) node[midway, right] {$b$};
+    
+    % Guideline for dimension b
+    \draw[dashed, thin] (0,\b) -- (1.8,\b);
+    \draw[dashed, thin] (0,-\b) -- (1.8,-\b);
+
+\end{scope}
+
+
+
+\end{tikzpicture}
+
+\end{document}

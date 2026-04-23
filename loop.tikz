@@ -1,0 +1,85 @@
+\documentclass{article}
+\usepackage{verbatim}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{
+    decorations.pathreplacing,
+    decorations.pathmorphing
+}
+\usepackage[active,tightpage]{preview}
+\PreviewEnvironment{tikzpicture}
+\setlength\PreviewBorder{0mm}
+
+\usepackage{amssymb}
+\usepackage{xifthen}
+\usepackage{physics}
+
+\begin{document}
+
+% Angle Definitions
+% -----------------
+% Adjusted the viewing angle so the Right-Hand Rule (x cross y = z) is visually clear
+\tdplotsetmaincoords{60}{120}
+
+\begin{tikzpicture}[scale=2,tdplot_main_coords,cube/.style={very thin,black},
+            grid/.style={very thin,gray!80},
+            axis/.style={->,blue,ultra thick},
+            rotated axis/.style={->,purple,ultra thick}]
+
+% Set up some lengths 
+% -----------------------
+\pgfmathsetmacro{\rvec}{1.5} % Height of P on the z-axis
+\pgfmathsetmacro{\R}{0.5}    % Radius of the ring
+
+% Set up some coordinates 
+% -----------------------
+\coordinate (O) at (0,0,0);
+\coordinate (P) at (0,0,\rvec); % P is now strictly on the z-axis
+
+% Define T (source point) strictly on the ring (e.g., at angle 45 degrees in xy-plane)
+\coordinate (T) at ({\R*cos(45)}, {\R*sin(45)}, 0);
+
+% Draw a grid in the x-y plane
+\foreach \x in {-1,-.9,...,1}
+    \foreach \y in {-1,-.9,...,1}
+{
+    \draw[grid] (\x,-1) -- (\x,1);
+    \draw[grid] (-1,\y) -- (1,\y);
+}
+
+% Draw the main coordinate system axes
+% They natively follow the Right-Hand Rule in tikz-3dplot
+\draw[thick,-stealth] (0,0,0) -- (1.2,0,0) node[anchor=north east]{$x$};
+\draw[thick,-stealth] (0,0,0) -- (0,1.2,0) node[anchor=north west]{$y$};
+\draw[thick,-stealth] (0,0,0) -- (0,0,1.8) node[anchor=south]{$z$};
+
+% Draw the negative coordinate system axes
+\draw[thin,dashed] (0,0,0) -- (-1,0,0);
+\draw[thin,dashed] (0,0,0) -- (0,-1,0);
+
+% Draw the current loop
+% 1. Draw the full ring in a faded red color
+\tdplotdrawarc[tdplot_main_coords,color=red,thick]{(O)}{\R}{0}{360}{}{}{}
+
+% 2. Draw the specific current segment (dl) in a different color (blue)
+\tdplotdrawarc[tdplot_main_coords,color=blue,thick,-stealth]{(O)}{\R}{25}{65}{}{}{}
+% Label the segment
+\node[anchor=north, color=blue] at (T) {$I \dd{l}$};
+
+% Vectors
+% ---------
+% Draw a vector from origin to point (P) 
+% Made ultra thick so it stands out while overlapping the z-axis
+\draw[-stealth,color=black] (O) -- node[midway, anchor=east]{$\va{r}$} (P) ;
+
+% Draw a vector from source (T) to point (P) 
+\draw[-stealth,color=blue, thick] (T) -- node[midway, anchor=west]{$\va{r}'$} (P);
+
+% Label point P
+\node[anchor=south east] at (P) {$P$};
+
+\end{tikzpicture}
+
+\end{document}
