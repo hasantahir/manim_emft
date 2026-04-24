@@ -1,0 +1,91 @@
+\documentclass[tikz,border=15pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, positioning, decorations.markings, calc}
+
+\begin{document}
+
+\begin{tikzpicture}[line cap=round, line join=round, x=1.0cm, y=1.0cm]
+
+    % Define magnet dimensions
+    \def\magW{1.2}
+    \def\magH{3.5}
+
+    % Define styles for the magnetic field lines
+    \tikzset{
+        fieldline/.style={color=blue!80!black, line width=1.5pt},
+        % Style for external lines (solid, pointing N to S)
+        fieldlineOut/.style={
+            fieldline,
+            decoration={markings, mark=at position 0.5 with {\arrow{Stealth[scale=1.5]}}},
+            postaction={decorate}
+        },
+        % Style for internal lines (dashed, pointing S to N to show closed loops)
+        fieldlineInside/.style={
+            fieldline, dashed,
+            decoration={markings, mark=at position 0.5 with {\arrow{Stealth[scale=1.5]}}},
+            postaction={decorate}
+        }
+    }
+
+    % 1. Draw Background Magnet Fill
+    \draw[fill=red!70] (-\magW,0) rectangle (\magW,\magH);
+    \draw[fill=blue!70] (-\magW,-\magH) rectangle (\magW,0);
+
+    % 2. Draw Internal B-field
+    % Inside the high-permeability magnet, lines run almost parallel to the interface.
+    \begin{scope}
+        \clip (-\magW,-\magH) rectangle (\magW,\magH);
+
+        % Central axis line
+        \draw[fieldlineInside] (0,-\magH) -- (0,\magH);
+
+        % Lines running parallel from pole to pole
+        \draw[fieldlineInside] (0.4, -3.5) -- (0.4, 3.5);
+        \draw[fieldlineInside] (-0.4, -3.5) -- (-0.4, 3.5);
+        \draw[fieldlineInside] (0.8, -3.5) -- (0.8, 3.5);
+        \draw[fieldlineInside] (-0.8, -3.5) -- (-0.8, 3.5);
+
+        % Lines exiting the sides (bend sharply to hit the boundary normally, run parallel inside)
+        % Right side
+        \draw[fieldlineInside] (1.2, -1.5) .. controls (1.0, -1.5) and (0.9, -1.0) .. (0.9, 0) .. controls (0.9, 1.0) and (1.0, 1.5) .. (1.2, 1.5);
+        \draw[fieldlineInside] (1.2, -2.5) .. controls (0.7, -2.5) and (0.5, -1.5) .. (0.5, 0) .. controls (0.5, 1.5) and (0.7, 2.5) .. (1.2, 2.5);
+
+        % Left side
+        \draw[fieldlineInside] (-1.2, -1.5) .. controls (-1.0, -1.5) and (-0.9, -1.0) .. (-0.9, 0) .. controls (-0.9, 1.0) and (-1.0, 1.5) .. (-1.2, 1.5);
+        \draw[fieldlineInside] (-1.2, -2.5) .. controls (-0.7, -2.5) and (-0.5, -1.5) .. (-0.5, 0) .. controls (-0.5, 1.5) and (-0.7, 2.5) .. (-1.2, 2.5);
+    \end{scope}
+
+    % 3. Draw External B-field 
+    % Flux lines emerge almost normal (perpendicular) to the interface.
+    \begin{scope}
+        % Central straight lines exiting poles vertically
+        \draw[fieldlineOut] (0,\magH) -- (0,\magH+3.5);
+        \draw[fieldlineOut] (0,-\magH-3.5) -- (0,-\magH);
+
+        % Pole loops (Exit vertically, curve around to enter vertically)
+        % Widest loops (closest to the center axis)
+        \draw[fieldlineOut] (0.4, 3.5) .. controls (0.4, 7.5) and (7.5, 6.0) .. (7.5, 0) .. controls (7.5, -6.0) and (0.4, -7.5) .. (0.4, -3.5);
+        \draw[fieldlineOut] (-0.4, 3.5) .. controls (-0.4, 7.5) and (-7.5, 6.0) .. (-7.5, 0) .. controls (-7.5, -6.0) and (-0.4, -7.5) .. (-0.4, -3.5);
+
+        % Middle loops (further out on the pole face)
+        \draw[fieldlineOut] (0.8, 3.5) .. controls (0.8, 5.5) and (5.0, 4.5) .. (5.0, 0) .. controls (5.0, -4.5) and (0.8, -5.5) .. (0.8, -3.5);
+        \draw[fieldlineOut] (-0.8, 3.5) .. controls (-0.8, 5.5) and (-5.0, 4.5) .. (-5.0, 0) .. controls (-5.0, -4.5) and (-0.8, -5.5) .. (-0.8, -3.5);
+
+        % Side loops (Exit horizontally, curve around to enter horizontally)
+        % Outer side loops (exit closer to the poles)
+        \draw[fieldlineOut] (1.2, 2.5) .. controls (3.5, 2.5) and (3.5, -2.5) .. (1.2, -2.5);
+        \draw[fieldlineOut] (-1.2, 2.5) .. controls (-3.5, 2.5) and (-3.5, -2.5) .. (-1.2, -2.5);
+
+        % Inner side loops (exit closer to the center seam)
+        \draw[fieldlineOut] (1.2, 1.5) .. controls (2.2, 1.5) and (2.2, -1.5) .. (1.2, -1.5);
+        \draw[fieldlineOut] (-1.2, 1.5) .. controls (-2.2, 1.5) and (-2.2, -1.5) .. (-1.2, -1.5);
+    \end{scope}
+
+    % 4. Draw Magnet Border and Pole Text
+    \draw[thick] (-\magW,-\magH) rectangle (\magW,\magH);
+    \node[color=white, font=\Huge\bfseries] at (0, 1.75) {N};
+    \node[color=white, font=\Huge\bfseries] at (0, -1.75) {S};
+
+\end{tikzpicture}
+
+\end{document}

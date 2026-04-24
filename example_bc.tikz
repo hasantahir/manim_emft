@@ -1,0 +1,78 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, angles, quotes, calc}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\sffamily]
+
+    % 1. Wavy Background Media Surfaces (Parabolas guarantee exact vertex alignment)
+    % Medium 1 (top, lighter gray)
+    \fill[gray!45] (-5, -1) parabola bend (0,0) (5, -1)
+        -- (5.5, 3.5) parabola bend (0.5, 4.5) (-4.5, 3.5) -- cycle;
+        
+    % Medium 2 (bottom, darker gray)
+    \fill[gray!70] (-5, -1) parabola bend (0,0) (5, -1)
+        -- (4.5, -4.5) parabola bend (-0.5, -3.5) (-5.5, -4.5) -- cycle;
+
+    % 2. The Interface Curve (Thick line)
+    % Passes exactly through (0,0) with a horizontal tangent
+    \draw[ultra thick] (-5, -1) parabola bend (0,0) (5, -1);
+
+    % The exact origin / meeting point
+    \coordinate (O) at (0, 0);
+
+    % Normal line (Dashed)
+    \draw[dashed, thick] (0, -4.5) -- (0, 4.5);
+
+    % 3. Coordinates for vectors
+    % Ensure H1t and H2t are mathematically identical in length to match the physical boundary condition
+    \def\tComp{2.8} % Tangential component length
+    \def\nCompOne{3.5} % Normal component length for Medium 1
+    \def\nCompTwo{3.0} % Normal component length for Medium 2
+
+    % H1 vector (Medium 1)
+    \coordinate (H1_tail) at (\tComp, \nCompOne);
+    \coordinate (H1n_base) at (\tComp, 0);
+
+    % H2 vector (Medium 2)
+    \coordinate (H2_head) at (-\tComp, -\nCompTwo);
+    \coordinate (H2n_base) at (-\tComp, 0);
+    
+    % Coordinates for Angle Drawing
+    \coordinate (N_up) at (0, 4);
+    \coordinate (N_down) at (0, -4);
+
+    % 4. Draw H1 components and vector
+    % H1n (vertical drop)
+    \draw[->, thick] (H1_tail) -- (H1n_base) node[midway, right] {$H_{1n}$};
+    % H1t (horizontal to origin)
+    \draw[->, thick] (H1n_base) -- (O) node[midway, below=2pt] {$H_{1t}$};
+    % Main H1 vector
+    \draw[->, ultra thick] (H1_tail) -- (O) node[midway, above left] {$\mathbf{H}_1$};
+
+    % 5. Draw H2 components and vector
+    % H2t (horizontal from origin)
+    \draw[->, thick] (O) -- (H2n_base) node[midway, above=2pt] {$H_{2t}$};
+    % H2n (vertical drop)
+    \draw[->, thick] (H2n_base) -- (H2_head) node[midway, left] {$H_{2n}$};
+    % Main H2 vector
+    \draw[->, ultra thick] (O) -- (H2_head) node[midway, below right] {$\mathbf{H}_2$};
+
+    % 6. Angles
+    % Angle alpha 1 (H1_tail, Origin, Normal Up)
+    \pic [draw, thick, "$\alpha_1$", angle radius=1.3cm, angle eccentricity=1.2] {angle = H1_tail--O--N_up};
+    
+    % Angle alpha 2 (Normal Down, Origin, H2_head)
+    \pic [draw, thick, "$\alpha_2$", angle radius=1.3cm, angle eccentricity=1.2] {angle = H2_head--O--N_down};
+
+    % 7. Text Labels
+    % Permeability
+    \node at (4, 1.5) {\Large $\mu_1$};
+    \node at (4, -2.5) {\Large $\mu_2$};
+
+    % % Boundary points
+    \node at (-0.3, 0.4) {$P_1$};
+    \node at (0.35, -0.4) {$P_2$};
+
+\end{tikzpicture}
+\end{document}

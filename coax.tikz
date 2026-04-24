@@ -1,0 +1,97 @@
+\documentclass[tikz,border=15pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small]
+
+    % Define physical dimensions
+    \def\a{0.8}   % Radius of inner conductor
+    \def\b{2.0}   % Inner radius of outer conductor
+    \def\c{2.6}   % Outer radius of outer conductor
+    \def\L{8.0}   % Length of the side view section
+
+    % =========================================================
+    % --- Longitudinal Cutaway View (Side View) ---
+    % =========================================================
+    \begin{scope}
+        % Title
+        \node[font=\large\bfseries, anchor=south] at (\L/2, \c+1) {Longitudinal Cutaway View};
+
+        % Axis of symmetry
+        \draw[dash pattern=on 5pt off 3pt, thick] (-2, 0) -- (\L+1, 0) node[right] {$z$};
+
+        % 1. Outer Conductor (Top and Bottom)
+        \filldraw[fill=gray!50, draw=black, thick] (0, \b) rectangle (\L, \c);
+        \filldraw[fill=gray!50, draw=black, thick] (0, -\c) rectangle (\L, -\b);
+
+        % 2. Dielectric Gap boundaries (Top and Bottom)
+        \draw[thick] (0, \a) rectangle (\L, \b);
+        \draw[thick] (0, -\b) rectangle (\L, -\a);
+
+        % 3. Inner Conductor
+        \filldraw[fill=gray!80, draw=black, thick] (0, -\a) rectangle (\L, \a);
+
+        % Radii labels on the left side
+        \draw[|<->|, thick] (-0.5, 0) -- (-0.5, \a) node[midway, left] {$a$};
+        \draw[|<->|, thick] (-1.2, 0) -- (-1.2, \b) node[midway, left] {$b$};
+        \draw[|<->|, thick] (-1.9, 0) -- (-1.9, \c) node[midway, left] {$c$};
+
+        % Current Indicators: Inner conductor (Current flowing right / along z)
+        \foreach \x in {1.5, 4.0, 6.5} {
+            \draw[->, very thick] (\x-0.4, 0) -- (\x+0.4, 0);
+            \draw[->, very thick] (\x-0.4, \a/2) -- (\x+0.4, \a/2);
+            \draw[->, very thick] (\x-0.4, -\a/2) -- (\x+0.4, -\a/2);
+        }
+        \node at (\L/2 + .75, \a - 0.5) {$I_{\text{out}}$};
+
+        % Current Indicators: Outer conductor (Current flowing left / return path)
+        \foreach \x in {1.5, 4.0, 6.5} {
+            \draw[<-, very thick] (\x-0.4, {(\b+\c)/2}) -- (\x+0.4, {(\b+\c)/2});
+            \draw[<-, very thick] (\x-0.4, {-(\b+\c)/2}) -- (\x+0.4, {-(\b+\c)/2});
+        }
+        \node at (\L/2 + .75, \c - 0.25) {$I_{\text{in}}$};
+        
+    \end{scope}
+
+    % =========================================================
+    % --- Radial Cross-Section View ---
+    % =========================================================
+    % Shifted to the right by a fixed 13cm to avoid math parse errors
+    \begin{scope}[xshift=13cm]
+        % Title
+        \node[font=\large\bfseries, anchor=south] at (0, \c+1) {Radial Cross-Section View};
+
+        % Drawn from OUTSIDE IN to ensure smaller circles stay visible
+
+        % 1. Outer Conductor
+        \filldraw[fill=gray!50, draw=black, thick] (0,0) circle (\c);
+        
+        % 2. Dielectric Gap (White cutout)
+        \filldraw[fill=white, draw=black, thick] (0,0) circle (\b);
+        
+        % 3. Inner Conductor
+        \filldraw[fill=gray!80, draw=black, thick] (0,0) circle (\a);
+
+        % Center point
+        \filldraw[black] (0,0) circle (2pt);
+
+        % Radii vectors
+        \draw[->, thick] (0,0) -- (\a,0) node[right] {$a$};
+        \draw[->, thick] (0,0) -- ({-\b*cos(30)},{-\b*sin(30)}) node[midway, above left, inner sep=1pt] {$b$};
+        \draw[->, thick] (0,0) -- ({\c*cos(150)},{\c*sin(150)}) node[midway, above right, inner sep=1pt] {$c$};
+
+        % Current markers: Inner = OUT of page (Dots)
+        \node at (0.3, 0.3) {$\odot$};
+        \node at (-0.3, -0.3) {$\odot$};
+        \node at (0.3, -0.3) {$\odot$};
+        \node at (-0.3, 0.3) {$\odot$};
+
+        % Current markers: Outer = INTO page (Crosses)
+        \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315} {
+            \node at ({(\b+\c)/2 * cos(\ang)}, {(\b+\c)/2 * sin(\ang)}) {$\otimes$};
+        }
+    \end{scope}
+
+\end{tikzpicture}
+\end{document}
