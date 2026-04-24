@@ -1,0 +1,72 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{amsmath}
+
+\begin{document}
+\begin{tikzpicture}[>=latex, scale=1.3, font=\sffamily]
+  
+  % Media Backgrounds
+  \fill[gray!10] (-4.5, 0) rectangle (4.5, 3.5);
+  \fill[gray!30] (-4.5, -3) rectangle (4.5, 0);
+
+  % Interface Line
+  \draw[ultra thick] (-4.5, 0) -- (4.5, 0);
+  
+  % Normal Line
+  \draw[dashed, thick] (0, -3.2) -- (0, 3.8) node[above] {Normal};
+
+  % Labels for Media
+  \node[below left, font=\bfseries] at (-2, 2.5) {Medium 1 ($\mu_1$)};
+  \node[below left, font=\bfseries] at (-2, -2) {Medium 2 ($\mu_2$)};
+
+  % Origin Point (Point of incidence)
+  \coordinate (O) at (0,0);
+  \fill (O) circle (2pt) node[below right] {$P$};
+
+  % Define Vector coordinates
+  % H1 comes from top right, H2 goes to bottom left
+  \def\hx{2.5}
+  \def\hyone{3}
+  \def\hytwo{-1.5}
+  
+  \coordinate (H1tail) at (\hx, \hyone);
+  \coordinate (H2head) at (-\hx, \hytwo);
+
+  % ==========================================
+  % Vector H1 and its components (Medium 1)
+  % ==========================================
+  % Normal Component H1n
+  \draw[->, thick, blue!80!black] (H1tail) -- (\hx, 0) node[midway, right] {$H_{1n}$};
+  % Tangential Component H1t
+  \draw[->, thick, red!80!black] (\hx, 0) -- (O) node[midway, below] {$H_{1t}$};
+  % Main Vector H1
+  \draw[->, ultra thick] (H1tail) -- (O) node[midway, above left=-2pt] {$\mathbf{H}_1$};
+  
+  % Right angle for H1 components
+  \draw (\hx-0.2, 0) -- (\hx-0.2, 0.2) -- (\hx, 0.2);
+
+  % ==========================================
+  % Vector H2 and its components (Medium 2)
+  % ==========================================
+  % Tangential Component H2t (Continuous with H1t)
+  \draw[->, thick, red!80!black] (O) -- (-\hx, 0) node[midway, above] {$H_{2t}$};
+  % Normal Component H2n
+  \draw[->, thick, blue!80!black] (-\hx, 0) -- (H2head) node[midway, left] {$H_{2n}$};
+  % Main Vector H2
+  \draw[->, ultra thick] (O) -- (H2head) node[midway, below right=-2pt] {$\mathbf{H}_2$};
+  
+  % Right angle for H2 components
+  \draw (-\hx+0.2, 0) -- (-\hx+0.2, -0.2) -- (-\hx, -0.2);
+
+  % ==========================================
+  % Angles of Refraction
+  % ==========================================
+  % alpha1: angle between positive y-axis and H1 vector
+  \draw[thick] (0, 1.2) arc (90:50.19:1.2);
+  \node at (0.45, 1.5) {$\alpha_1$};
+
+  % alpha2: angle between negative y-axis and H2 vector
+  \draw[thick] (0, -1.2) arc (270:210.96:1.2);
+  \node at (-0.45, -1.5) {$\alpha_2$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,78 @@
+\documentclass[tikz,border=15pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, positioning, decorations.markings, calc}
+
+\begin{document}
+
+\begin{tikzpicture}[line cap=round, line join=round, x=1.0cm, y=1.0cm]
+
+    % Define magnet dimensions
+    \def\magW{1.2}
+    \def\magH{3.5}
+
+    % Define styles for the magnetic field lines
+    \tikzset{
+        fieldline/.style={color=blue!80!black, line width=1.5pt, samples=100},
+        % Style for lines exiting the North pole (arrows pointing outward)
+        fieldlineOut/.style={
+            fieldline,
+            decoration={markings, mark=at position 0.65 with {\arrow{Stealth[scale=1.5]}}},
+            postaction={decorate}
+        },
+        % Style for lines entering the South pole (arrows pointing inward)
+        % Note: drawn from x=0 outward, so the arrow is reversed to point inward.
+        fieldlineIn/.style={
+            fieldline,
+            decoration={markings, mark=at position 0.35 with {\arrow{Stealth[scale=1.5, reversed]}}},
+            postaction={decorate}
+        }
+    }
+
+    % 1. Draw Background Magnet Fill
+    \draw[fill=red!70] (-\magW,0) rectangle (\magW,\magH);
+    \draw[fill=blue!70] (-\magW,-\magH) rectangle (\magW,0);
+
+    % 2. Draw Internal B-field (dashed lines showing continuous loops)
+    \begin{scope}
+        % Clip limits drawing exclusively to the INSIDE of the magnet
+        \clip (-\magW,-\magH) rectangle (\magW,\magH);
+        \foreach \C in {1.5, 3, 6, 9, 12}{
+            \pgfmathsetmacro{\Cmax}{min(14.9,\C^(1.5))}
+            % Right side internal
+            \draw[fieldline, dashed] plot[domain=0.01:\Cmax] (\x, {sqrt(abs((\x)^(4/3)*\C-(\x)^(2)))});
+            \draw[fieldline, dashed] plot[domain=0.01:\Cmax] (\x, {-sqrt(abs((\x)^(4/3)*\C-(\x)^(2)))});
+            % Left side internal
+            \draw[fieldline, dashed] plot[domain=0.01:\Cmax] (-\x, {sqrt(abs((\x)^(4/3)*\C-(\x)^(2)))});
+            \draw[fieldline, dashed] plot[domain=0.01:\Cmax] (-\x, {-sqrt(abs((\x)^(4/3)*\C-(\x)^(2)))});
+        }
+        % Central straight dashed line inside the magnet
+        \draw[fieldline, dashed, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[scale=1.5]}}}, postaction={decorate}] (0,-\magH) -- (0,\magH);
+    \end{scope}
+
+    % 3. Draw External B-field (solid lines with arrows)
+    \begin{scope}[even odd rule]
+        % Clip using even odd rule limits drawing exclusively to the OUTSIDE of the magnet
+        \clip (-15,-15) rectangle (15,15) (-\magW,-\magH) rectangle (\magW,\magH);
+        \foreach \C in {1.5, 3, 6, 9, 12}{
+            \pgfmathsetmacro{\Cmax}{min(14.9,\C^(1.5))}
+            % Right side loops
+            \draw[fieldlineOut] plot[domain=0.01:\Cmax] (\x, {sqrt(abs((\x)^(4/3)*\C-(\x)^(2)))});
+            \draw[fieldlineIn] plot[domain=0.01:\Cmax] (\x, {-sqrt(abs((\x)^(4/3)*\C-(\x)^(2)))});
+            % Left side loops
+            \draw[fieldlineOut] plot[domain=0.01:\Cmax] (-\x, {sqrt(abs((\x)^(4/3)*\C-(\x)^(2)))});
+            \draw[fieldlineIn] plot[domain=0.01:\Cmax] (-\x, {-sqrt(abs((\x)^(4/3)*\C-(\x)^(2)))});
+        }
+        % Central straight lines exiting poles
+        \draw[fieldlineOut] (0,\magH) -- (0,8);
+        \draw[fieldlineIn] (0,-8) -- (0,-\magH);
+    \end{scope}
+
+    % 4. Draw Magnet Border and Pole Text
+    \draw[thick] (-\magW,-\magH) rectangle (\magW,\magH);
+    \node[color=white, font=\Huge\bfseries] at (0, 1.75) {N};
+    \node[color=white, font=\Huge\bfseries] at (0, -1.75) {S};
+
+
+\end{tikzpicture}
+
+\end{document}

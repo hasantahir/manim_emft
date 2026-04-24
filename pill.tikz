@@ -1,0 +1,65 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{decorations.markings}
+
+\begin{document}
+\begin{tikzpicture}[>=latex, font=\sffamily, scale=1.2]
+
+  % Media Backgrounds
+  \fill[gray!10] (-4, 0) rectangle (4, 3);
+  \fill[gray!30] (-4, -3) rectangle (4, 0);
+
+  % Interface
+  \draw[ultra thick] (-4, 0) -- (4, 0);
+
+  % Media Labels
+  \node[above right, font=\bfseries, text=gray!80!black] at (2, 2) { ($\mu_1$)};
+  \node[below right, font=\bfseries, text=gray!80!black] at (2, -2) { ($\mu_2$)};
+
+  % Unit Normal Vector (an2)
+  \draw[->, ultra thick] (0, 0) -- (0, 1.5) node[right] {$\mathbf{a}_{n2}$};
+
+  % Surface Current Js (Out of page)
+  \fill (0,0) circle (2.5pt);
+  \draw[thick] (0,0) circle (6pt) node[above left=4pt, font=\bfseries] {$\mathbf{J}_s$ (out of page)};
+  \fill[white] (0,0) circle (1pt); % Creates the 'dot' symbol
+
+  % Loop dimensions
+  \def\w{2.2} % half-width
+  \def\h{0.8} % half-height
+
+  % Define Loop Corners
+  \coordinate (A) at (\w, \h);
+  \coordinate (B) at (-\w, \h);
+  \coordinate (C) at (-\w, -\h);
+  \coordinate (D) at (\w, -\h);
+
+  % Draw Amperian Loop with Directed Arrows
+  \begin{scope}[decoration={markings, mark=at position 0.5 with {\arrow[scale=1.5]{>}}}]
+    \draw[thick, dashed, postaction={decorate}, draw=blue!60!black] 
+      (A) -- (B) node[midway, above, text=black] {$\Delta w$};
+    \draw[thick, dashed, postaction={decorate}, draw=blue!60!black] 
+      (B) -- (C) node[midway, below, text=black] {$\Delta h$};
+    \draw[thick, dashed, postaction={decorate}, draw=blue!60!black] 
+      (C) -- (D) node[midway, below, text=black] {$\Delta w$};
+    \draw[thick, dashed, postaction={decorate}, draw=blue!60!black] 
+      (D) -- (A) node[midway, above, text=black] {$\Delta h$};
+  \end{scope}
+
+  % Corner Labels
+  \node[above right, font=\bfseries] at (A) {$a$};
+  \node[above left, font=\bfseries]  at (B) {$b$};
+  \node[below left, font=\bfseries]  at (C) {$c$};
+  \node[below right, font=\bfseries] at (D) {$d$};
+
+  % H Field Vectors near the segments
+  \draw[->, ultra thick, red!80!black] (\w/2, \h + 0.3) -- ++(-1.5, 0.5) node[above] {$\mathbf{H}_1$};
+  \draw[->, ultra thick, red!80!black] (\w/2, -\h - 0.3) -- ++(-1.2, -0.6) node[below] {$\mathbf{H}_2$};
+
+  % Annotations for Limit
+  \node[right, font=\itshape, text=blue!80!black] at (A) {\small Shrink $\Delta h \to 0$};
+  \draw[->, blue!80!black, shorten >=2pt] (3, .5) -- (3, 0.05);
+  \draw[->, blue!80!black, shorten >=2pt] (3, -.5) -- (3, -0.05);
+
+\end{tikzpicture}
+\end{document}
