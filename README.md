@@ -6,7 +6,7 @@ This repository contains source files used to build lecture assets for the EMFT 
 
 There are two main kinds of source files:
 
-)
+1. manim python files
 2. TikZ LaTeX files (for diagram generation)
 
 ## 1) Manim Python Files
