@@ -1,0 +1,130 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+
+  % =========================================================================
+  % STYLE DEFINITIONS
+  % =========================================================================
+  \tikzset{
+    core/.style={fill=gray!60!white, draw=black},
+    wire/.style={draw=black, line width=0.8pt},
+    amperian/.style={draw=black, dashed, line width=1pt},
+    arrow/.style={draw=black, ->, >=stealth, line width=1pt},
+  }
+
+  % =========================================================================
+  % LAYERING
+  % =========================================================================
+  % backbackground added to cleanly hide the back wires behind the core
+  \pgfdeclarelayer{backbackground}
+  \pgfdeclarelayer{background}
+  \pgfdeclarelayer{foreground}
+  \pgfsetlayers{backbackground,background,main,foreground}
+
+  % =========================================================================
+  % SOLENOID MAIN BODY (LEFT)
+  % =========================================================================
+  \begin{scope}[shift={(-3,0)}]
+
+    \def\nTurns{32}
+    \def\startTurnX{0.4}
+    \def\endTurnX{7.6}
+    \def\coreRad{0.5}
+
+    % 1. DRAW CORE CYLINDER
+    \begin{pgfonlayer}{background}
+      \filldraw[core] (0, 0.5) ellipse (0.2 and \coreRad);
+      
+      % draw=none applied here so vertical borders don't overlap the ellipses
+      \filldraw[core, draw=none] (0, 1.0) rectangle (8.0, 0.0);
+      
+      \filldraw[core] (8.0, 0.5) ellipse (0.2 and \coreRad);
+      
+      % Manual top and bottom lines for the cylinder
+      \draw (0,1) -- (8,1);
+      \draw (0,0) -- (8,0);
+    \end{pgfonlayer}
+
+    % 2. DRAW COIL TURNS (CONTINUOUS HELIX)
+    % Pre-calculate step to avoid loop parsing errors
+    \pgfmathsetmacro{\xstep}{(\endTurnX - \startTurnX) / \nTurns}
+
+    \foreach \i in {0,...,30} {
+      \pgfmathsetmacro{\x}{\startTurnX + \i * \xstep}
+      \pgfmathsetmacro{\xmid}{\x + \xstep / 2}
+      \pgfmathsetmacro{\xnext}{\x + \xstep}
+
+      % Back half of turn (behind core)
+      \begin{pgfonlayer}{backbackground}
+        \draw[wire, line width=0.6pt] (\xmid, 1.2) .. controls (\xmid + 0.15, 0.9) and (\xnext + 0.15, 0.1) .. (\xnext, -0.2);
+      \end{pgfonlayer}
+
+      % Front half of turn (over core)
+      \begin{pgfonlayer}{main}
+        \draw[wire] (\x, -0.2) .. controls (\x - 0.15, 0.1) and (\xmid - 0.15, 0.9) .. (\xmid, 1.2);
+      \end{pgfonlayer}
+    }
+
+    % Last turn (front wrap only, leading to exit wire)
+    \pgfmathsetmacro{\xlast}{\startTurnX + 31 * \xstep}
+    \pgfmathsetmacro{\xlastmid}{\xlast + \xstep / 2}
+    \begin{pgfonlayer}{main}
+      \draw[wire] (\xlast, -0.2) .. controls (\xlast - 0.15, 0.1) and (\xlastmid - 0.15, 0.9) .. (\xlastmid, 1.2);
+    \end{pgfonlayer}
+
+    % 3. INPUT WIRE (LEFT)
+    \pgfmathsetmacro{\inX}{\startTurnX}
+    \draw[wire] (\inX - 0.2, -1.2) -- (\inX, -0.2);
+    \draw[arrow] (\inX - 0.1, -0.7) -- (\inX - 0.04, -0.4);
+    \node at (\inX - 0.4, -0.7) {$I$};
+
+    % 4. OUTPUT WIRE (RIGHT)
+    \draw[wire] (\xlastmid, 1.2) -- (\xlastmid + 0.2, 2.2);
+    \draw[arrow] (\xlastmid + 0.08, 1.6) -- (\xlastmid + 0.14, 1.9);
+    \node at (\xlastmid - 0.2, 1.7) {$I$};
+
+    % % 5. AMPERIAN LOOP C
+    % \def\loopXmin{2.8}
+    % \def\loopXmax{4.8}
+    % \def\loopYtop{1.7}
+
+    % \draw[amperian,red] (\loopXmin, 0.5) -- (\loopXmin, \loopYtop) -- (\loopXmax, \loopYtop) -- (\loopXmax, 0.5) -- cycle;
+
+    % % Loop arrows and label
+    % \draw[arrow,red] (3.7, \loopYtop) -- (3.9, \loopYtop);
+    % \draw[arrow,red] (3.9, 0.5) -- (3.7, 0.5);
+    % \node[anchor=north] at (3.8, \loopYtop - 0.05) {$C$};
+
+    % % Dimension lines for length L
+    % \draw[dashed, line width=0.6pt] (\loopXmin, \loopYtop) -- (\loopXmin, \loopYtop + 0.6);
+    % \draw[dashed, line width=0.6pt] (\loopXmax, \loopYtop) -- (\loopXmax, \loopYtop + 0.6);
+    % \draw[|<->|, >=stealth, line width=0.8pt] (\loopXmin, \loopYtop + 0.4) -- (\loopXmax, \loopYtop + 0.4) node[midway, fill=white, inner sep=1pt] {$L$};
+
+  \end{scope}
+
+  % =========================================================================
+  % CROSS-SECTION END VIEW (RIGHT)
+  % =========================================================================
+  \begin{scope}[shift={(6.5, 0.5)}]
+    \def\outRad{1.0}
+    \def\inRad{0.7}
+
+    % Outer wire circle
+    \draw[wire] (0,0) circle (\outRad);
+
+    % Clockwise arrow tracing the circle
+    \draw[arrow] (110:\outRad) arc (110:60:\outRad);
+    \node at (85:\outRad + 0.25) {$I$};
+
+    % Inner core
+    \filldraw[core] (0,0) circle (\inRad);
+
+    % B field cross (into page)
+    \node at (0,0) {\large $\times$};
+    \node at (0.35, -0.1) {$B$};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}
