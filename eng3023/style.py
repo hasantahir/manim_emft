@@ -2,103 +2,79 @@
 
 House rules
 -----------
-* White background.
-* RED is reserved for the electric field (E, D) and BLUE for the magnetic
-  field (H, B). Nothing else on screen uses red or blue.
-* Everything else uses the neutral / accent colours below.
+* White background; videos are embedded in the lecture slides, so no title cards.
+* RED is reserved for the electric field and BLUE for the magnetic field.
+  Nothing else on screen uses red or blue.
+* All text is typeset by LaTeX (Tex / MathTex). Vectors carry an arrow: \\vec{E}.
+* About 30 s per video, one topic per video, slow text transitions.
 """
 
-import manimpango
-from manim import (
-    DOWN,
-    LEFT,
-    UP,
-    Line,
-    MathTex,
-    Rectangle,
-    Tex,
-    Text,
-    VGroup,
-    config,
-)
+from manim import DOWN, LEFT, UP, MathTex, Tex, VGroup, config
 
 # ---------------------------------------------------------------- colours
 BG = "#FFFFFF"
 E_COLOR = "#C62828"  # electric field: red
 H_COLOR = "#1565C0"  # magnetic field: blue
 INK = "#1A1A1A"  # text, equations, charges, currents
-MUTED = "#6B6B6B"  # secondary text, axes
-FAINT = "#BDBDBD"  # grid lines, guides
-COPPER = "#8D6E63"  # conductors, wires, PCB copper
-DIELECTRIC = "#ECEFF1"  # substrates, dielectrics (fill)
-METAL = "#90A4AE"  # shields, enclosures, ground planes
-INCIDENT = "#424242"  # incident wave / signal waveform
-REFLECTED = "#EF8F00"  # reflected wave, noise, interference
-TOTAL = "#2E7D32"  # sums, highlights, "good" outcome
-POYNTING = "#6A1B9A"  # Poynting vector / power flow
+MUTED = "#5F5F5F"  # secondary text, axes
+FAINT = "#C8C8C8"  # grid lines, guides, wavefronts
+COPPER = "#8D6E63"  # conductors, wires
+DIELECTRIC = "#ECEFF1"  # fills
+METAL = "#90A4AE"  # ground planes, shields
+INCIDENT = "#424242"  # signal waveform
+REFLECTED = "#EF8F00"  # spectra, induced/coupled signals
+TOTAL = "#2E7D32"  # highlights
+POYNTING = "#6A1B9A"  # Poynting vector
 
-# ---------------------------------------------------------------- fonts
-_PREFERRED = ["Inter", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"]
-_available = set(manimpango.list_fonts())
-FONT = next((f for f in _PREFERRED if f in _available), "")
+# ---------------------------------------------------------------- pacing (s)
+FADE = 1.2  # text fade in / out
+HOLD = 4.0  # minimum time a caption stays on screen
+
+_PREAMBLE = r"""
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+"""
 
 
 def setup():
     """Call once at module import in every scene file."""
     config.background_color = BG
-    Text.set_default(font=FONT, color=INK)
-    MathTex.set_default(color=INK)
+    from manim import TexTemplate
+
+    tpl = TexTemplate()
+    tpl.add_to_preamble(_PREAMBLE)
+    config.tex_template = tpl
     Tex.set_default(color=INK)
+    MathTex.set_default(color=INK)
 
 
-def T(text, size=32, color=INK, weight="NORMAL", **kw):
-    """House-style Text.
+def T(text, size=30, color=INK, bold=False):
+    """LaTeX text (inline math allowed with $...$)."""
+    if bold:
+        text = r"\textbf{" + text + "}"
+    return Tex(text, font_size=size, color=color)
 
-    Rendered at 2x and scaled down: Pango drops word spaces in small bold text.
-    """
-    return Text(text, font=FONT, font_size=2 * size, color=color, weight=weight, **kw).scale(0.5)
 
-
-def M(*tex, size=40, color=INK, **kw):
-    """House-style MathTex."""
+def M(*tex, size=36, color=INK, **kw):
+    """LaTeX display math."""
     return MathTex(*tex, font_size=size, color=color, **kw)
 
 
-def title_card(lecture, title, subtitle=None):
-    """Course-branded title block (top-left aligned)."""
-    tag = T(f"ENG3023  ·  {lecture}", size=24, color=MUTED)
-    head = T(title, size=54, weight="BOLD")
-    parts = [tag, head]
-    if subtitle:
-        parts.append(T(subtitle, size=30, color=MUTED))
-    g = VGroup(*parts).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-    rule = Line(LEFT, LEFT + 1.2 * UP * 0, color=REFLECTED, stroke_width=6)
-    rule.set_width(1.2).next_to(g, UP, aligned_edge=LEFT, buff=0.3)
-    return VGroup(rule, g)
+def caption(text, size=30):
+    """Bottom caption, LaTeX."""
+    c = T(r"\mbox{" + text + "}", size=size, color=MUTED)
+    if c.width > 13.2:
+        c.scale_to_fit_width(13.2)
+    c.add_background_rectangle(color=BG, opacity=0.92, buff=0.1)
+    return c.to_edge(DOWN, buff=0.35).set_z_index(10)
 
 
-def section_label(text):
-    """Small heading used at the top-left during a scene."""
-    return T(text, size=30, weight="BOLD").to_corner(UP + LEFT, buff=0.5)
+def lines(*rows, size=26, color=INK, bold=False, buff=0.12):
+    return VGroup(*[T(r, size, color, bold) for r in rows]).arrange(DOWN, aligned_edge=LEFT, buff=buff)
 
 
-def caption(text, size=26):
-    """Bottom caption."""
-    c = T(text, size=size, color=MUTED)
-    if c.width > 13.0:
-        c.scale_to_fit_width(13.0)
-    return c.to_edge(DOWN, buff=0.45)
-
-
-def lines(*rows, size=22, color=INK, weight="NORMAL", buff=0.08):
-    """Multi-line text block (one Text per row keeps word spacing intact)."""
-    return VGroup(*[T(r, size, color, weight) for r in rows]).arrange(DOWN, aligned_edge=LEFT, buff=buff)
-
-
-def bg(mob, opacity=0.85):
+def bg(mob, opacity=0.88):
     """White backing so a label stays readable over field lines."""
-    return mob.add_background_rectangle(color=BG, opacity=opacity, buff=0.05)
-
-
-def panel(width, height, fill=DIELECTRIC):
-    return Rectangle(width=width, height=height, stroke_width=0, fill_color=fill, fill_opacity=1)
+    return mob.add_background_rectangle(color=BG, opacity=opacity, buff=0.06)
