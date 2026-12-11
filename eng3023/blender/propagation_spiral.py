@@ -22,8 +22,10 @@ class PropagationSpiral(B.Video):
 
     def build(self):
         m_axis = B.solid("axis", B.AXIS, rough=0.7, emit=0.0)
-        B.static("zaxis", [B.arrow(pt(TL.Z0 - 0.3, 0, 0), pt(TL.Z1 + 0.5, 0, 0), r=0.022, head_r=0.08, head_len=0.3)],
-                 m_axis)
+        o = TL.Z0 - 0.3
+        B.static("zaxis", [B.arrow(pt(o, 0, 0), pt(TL.Z1 + 0.5, 0, 0), r=0.022, head_r=0.08, head_len=0.3),
+                           B.arrow(pt(o, 0, 0), pt(o, 1.6, 0), r=0.018, head_r=0.065, head_len=0.24),
+                           B.arrow(pt(o, 0, 0), pt(o, 0, 1.6), r=0.018, head_r=0.065, head_len=0.24)], m_axis)
         self.m_hx = B.solid("helix", B.INCIDENT, rough=0.4, emit=0.15)
         self.m_sp = B.solid("spokes", "#757575", rough=0.6, emit=0.1)
         self.m_sh = B.solid("shadow", B.E_COLOR, rough=0.4, emit=0.25)
