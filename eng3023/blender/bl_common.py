@@ -127,6 +127,7 @@ def fade_material(m, alpha):
         nt.links.new(src, mix.inputs[2])
         nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
     mix.inputs["Fac"].default_value = alpha
+    m["alpha"] = float(alpha)
 
 
 # ---------------------------------------------------------------- numpy geometry (V: (n,3), F: list of index tuples)
@@ -397,12 +398,17 @@ class Video:
         sc.cycles.diffuse_bounces = 1
         sc.cycles.glossy_bounces = 1
         sc.cycles.transmission_bounces = 2
-        sc.cycles.transparent_max_bounces = 12
+        sc.cycles.transparent_max_bounces = 24
         sc.render.use_persistent_data = True
         sc.render.image_settings.file_format = "PNG"
 
     def render_frame(self, t, path):
         self.update(t)
+        # hide objects whose materials are all faded out: many stacked transparent surfaces otherwise
+        # exhaust Cycles' transparent bounces and render as a black speck
+        for ob in self.sc.objects:
+            mats = [s.material for s in getattr(ob, "material_slots", []) if s.material]
+            ob.hide_render = bool(mats) and all(m.get("alpha", 1.0) <= 0.0 for m in mats)
         bpy.context.view_layer.update()
         self.sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
