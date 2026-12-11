@@ -403,9 +403,12 @@ class LineRotation(Base):
         zil = S.bg(S.M(r"z_{in}", size=30)).next_to(ch.p(gam(zin)), DOWN + LEFT, buff=0.06)
         self.say(r"A quarter wavelength is a half-turn, so $z_{in} = 1/z_L$: the quarter-wave transformer.",
                  extra=[FadeIn(qw), FadeIn(zil)], hold=2.0)
-        self.say(r"Half a wavelength brings the point back: the input impedance repeats every $\lambda/2$.")
+        hw = S.bg(S.M(r"z_{in} = z_L = " + cfmt(z), size=32)).next_to(rot, DOWN, aligned_edge=LEFT, buff=0.4)
+        self.say(r"Half a wavelength brings the point back: the input impedance repeats every $\lambda/2$.",
+                 extra=[FadeOut(qw), FadeOut(zil)])
         self.play(d.animate.set_value(0.5), run_time=4, rate_func=smooth)
-        self.wait(2.5)
+        self.play(FadeIn(hw), run_time=1.0)
+        self.wait(1.5)
         dnum.clear_updaters()
         self.end()
 
