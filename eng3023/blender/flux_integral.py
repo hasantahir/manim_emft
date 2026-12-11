@@ -41,8 +41,8 @@ class FluxIntegral(B.Video):
         th = math.radians(TL.theta(t))
         g = B.progress(t, TL.FIELD_IN)
         if g > 0:
-            z1 = -2.2 + 4.4 * g
-            self.field.set_parts([B.arrow((x, y, -2.2), (x, y, z1), r=0.025, head_r=0.075, head_len=0.22)
+            z1 = -1.75 + 3.95 * g
+            self.field.set_parts([B.arrow((x, y, -1.75), (x, y, z1), r=0.025, head_r=0.075, head_len=0.22)
                                   for x, y in self.xy])
         a_s, a_n = B.progress(t, TL.SURF_IN), B.progress(t, TL.NORM_IN)
         c = max(math.cos(th), 0.0)
