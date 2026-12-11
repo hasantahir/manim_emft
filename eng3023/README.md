@@ -45,10 +45,72 @@ Shared helpers (captions, field symbols, crossing counts, live readouts) are in 
 | 18 | Conduction vs displacement current (seawater) | `l2_frequency.py` | `ConductionDisplacement` |
 | 19 | Which Maxwell term sits behind each coupling path | `l2_frequency.py` | `MaxwellCouplingMap` |
 
+## Part 3: Plane waves, loss and shielding
+
+| # | Topic | File | Scene |
+| --- | --- | --- | --- |
+| 20 | $\vec{E}$ and $\vec{H}$ regenerate each other (curl leapfrog) | `l3_waves.py` | `LeapfrogWave` |
+| 21 | Wave equation: curvature in $z$ drives acceleration in $t$ | `l3_waves.py` | `WaveEquationBeads` |
+| 22 | Phase velocity $u=\omega/\beta$ and $\lambda = 2\pi/\beta$ (Exercise L3.3) | `l3_waves.py` | `TravellingWave` |
+| 23 | Intrinsic impedance $\eta = E/H$ | `l3_waves.py` | `IntrinsicImpedance` |
+| 24 | Poynting vector $\vec{E}\times\vec{H}$ | `l3_waves.py` | `PoyntingVector` |
+| 25 | $e^{-\gamma z}$ as a shrinking helix: $\beta$ turns it, $\alpha$ shrinks it | `l3_lossy.py` | `PropagationSpiral` |
+| 26 | Loss tangent: conductor or dielectric depends on frequency | `l3_lossy.py` | `LossTangent` |
+| 27 | Skin depth $\delta = 1/\sqrt{\pi f\mu\sigma}$ | `l3_lossy.py` | `SkinDepth` |
+| 28 | Reflection at a boundary and the standing-wave pattern | `l3_shielding.py` | `ReflectionBoundary` |
+| 29 | Reflection loss: $377\,\Omega$ against milliohms | `l3_shielding.py` | `ReflectionLoss` |
+| 30 | Absorption loss $A = 8.69\,t/\delta$ dB | `l3_shielding.py` | `AbsorptionLoss` |
+| 31 | Shielding effectiveness $SE = R + A + B$ against frequency | `l3_shielding.py` | `ShieldingEffectiveness` |
+| 32 | Slot leakage: $SE = 20\log_{10}(\lambda/2l)$ | `l3_shielding.py` | `SlotLeakage` |
+
+## Part 4: Boundary value problems
+
+| # | Topic | File | Scene |
+| --- | --- | --- | --- |
+| 33 | Pillbox and loop: normal $\vec{D}$ jumps, tangential $\vec{E}$ continues | `l4_boundary.py` | `PillboxBoundary` |
+| 34 | Refraction of field lines at a dielectric boundary | `l4_boundary.py` | `FieldLineRefraction` |
+| 35 | Perfect conductor: surface charge and current | `l4_boundary.py` | `ConductorBoundary` |
+| 36 | Laplace's equation solved by relaxation | `l4_boundary.py` | `LaplaceRelaxation` |
+| 37 | Uniqueness theorem: two methods, one answer | `l4_boundary.py` | `Uniqueness` |
+| 38 | Method of images and induced surface charge | `l4_boundary.py` | `MethodOfImages` |
+| 39 | Separation of variables as a Fourier series | `l4_boundary.py` | `SeparationOfVariables` |
+| 40 | Poisson's equation: curvature means charge | `l4_boundary.py` | `PoissonCurvature` |
+
+## Part 5: Smith chart and matching
+
+| # | Topic | File | Scene |
+| --- | --- | --- | --- |
+| 41 | Reflection coefficient $\Gamma$ on a line | `l5_smith.py` | `ReflectionOnLine` |
+| 42 | $\Gamma = (z-1)/(z+1)$ maps the $z$ half-plane to a disc | `l5_smith.py` | `MobiusMap` |
+| 43 | Reading $|\Gamma|$, VSWR and return loss | `l5_smith.py` | `ReadingTheChart` |
+| 44 | Moving along a line rotates $\Gamma$ | `l5_smith.py` | `LineRotation` |
+| 45 | The admittance chart | `l5_smith.py` | `AdmittanceChart` |
+| 46 | Series and shunt elements move along circles | `l5_smith.py` | `ElementMoves` |
+| 47 | L-network match (two solutions) | `l5_smith.py` | `LNetworkMatch` |
+| 48 | Single-stub match | `l5_smith.py` | `SingleStubMatch` |
+| 49 | Bandwidth of a match | `l5_smith.py` | `MatchBandwidth` |
+| 50 | Tutorial example, worked on the chart | `l5_smith.py` | `TutorialMatch` |
+
+## Part 6: Antennas
+
+| # | Topic | File | Scene |
+| --- | --- | --- | --- |
+| 51 | Radiation from an accelerated charge (field-line kink) | `l6_antennas.py` | `KinkRadiation` |
+| 52 | Retarded potential: the field arrives at $t - r/c$ | `l6_antennas.py` | `RetardedPotential` |
+| 53 | Near field and far field of a short dipole | `l6_antennas.py` | `NearFarField` |
+| 54 | Field lines detaching from a dipole | `l6_antennas.py` | `DipoleFieldLines` |
+| 55 | Radiation pattern $\sin\theta$ in 3D and in dB | `l6_antennas.py` | `RadiationPattern` |
+| 56 | Radiated power and radiation resistance | `l6_antennas.py` | `RadiatedPower` |
+| 57 | The half-wave dipole | `l6_antennas.py` | `HalfWaveDipole` |
+| 58 | Directivity | `l6_antennas.py` | `Directivity` |
+| 59 | Two-element array | `l6_antennas.py` | `TwoElementArray` |
+| 60 | Differential vs common-mode radiation from cables | `l6_antennas.py` | `CommonModeRadiation` |
+| 61 | Friis link budget | `l6_antennas.py` | `FriisLink` |
+
 ## Render
 
-From the repository root, one scene at a time (parallel renders collide on
-Manim's shared LaTeX cache):
+From the repository root. To render several scenes in parallel, give each
+process its own `--media_dir`, otherwise they collide on Manim's LaTeX cache:
 
 ```bash
 uv run manim -qh --format=mp4 eng3023/l1_coupling.py ElectricFieldCoupling
