@@ -32,7 +32,7 @@ class LeapfrogWave(WaveVideo):
         return 2, int(TW.pw(t, TW.LF_SEG2))
 
     def update(self, t, geometry=True):
-        self.camera(self.PHI, self.THETA)
+        self.camera(self.PHI, self.THETA, shift=self.SHIFT)
         if not geometry:
             return
         ph, n = self.step(t)

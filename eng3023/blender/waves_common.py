@@ -50,11 +50,15 @@ class WaveVideo(B.Video):
     PHI, THETA = 68.0, -72.0
     Z0, Z1 = -TW.L, TW.L
     STEM_EVERY = 1
+    AX = 1.4  # length of the short x and y axis arrows at the start of the z axis
+    SHIFT = (0.0, 0.035)  # lens shift: moves the picture down, away from the legend
 
     def build(self):
         m_axis = B.solid("axis", B.AXIS, rough=0.7, emit=0.0)
-        B.static("zaxis", [B.arrow(to3d(self.Z0 - 0.3), to3d(self.Z1 + 0.5), r=0.022, head_r=0.08, head_len=0.3)],
-                 m_axis)
+        o = self.Z0 - 0.3
+        B.static("zaxis", [B.arrow(to3d(o), to3d(self.Z1 + 0.5), r=0.022, head_r=0.08, head_len=0.3),
+                           B.arrow(to3d(o), to3d(o, ex=self.AX), r=0.018, head_r=0.065, head_len=0.24),
+                           B.arrow(to3d(o), to3d(o, hy=self.AX), r=0.018, head_r=0.065, head_len=0.24)], m_axis)
         self.mE = B.solid("E", B.E_COLOR, rough=0.4, emit=0.25)
         self.mH = B.solid("H", B.H_COLOR, rough=0.4, emit=0.25)
         self.sE = B.glass("sheetE", B.E_COLOR, face=0.22, edge=0.3, emit=0.3)
@@ -85,4 +89,5 @@ class WaveVideo(B.Video):
             sheet.set_parts(sV)
 
     def labels(self, t):
-        return {"z": to3d(self.Z1 + 0.85), "x": to3d(self.Z0, ex=1.75), "y": to3d(self.Z0, hy=1.75)}
+        o = self.Z0 - 0.3
+        return {"z": to3d(self.Z1 + 0.85), "x": to3d(o, ex=self.AX + 0.3), "y": to3d(o, hy=self.AX + 0.35)}

@@ -23,7 +23,7 @@ class IntrinsicImpedance(WaveVideo):
         self.idx = np.arange(0, 193, 2)
 
     def update(self, t, geometry=True):
-        self.camera(self.PHI, self.THETA)
+        self.camera(self.PHI, self.THETA, shift=self.SHIFT)
         if not geometry:
             return
         tw, er = TW.pw(t, TW.II_T), TW.pw(t, TW.II_ER)

@@ -36,7 +36,7 @@ class PoyntingVector(WaveVideo):
         self.dS = B.Dyn("S", self.mS)
 
     def update(self, t, geometry=True):
-        self.camera(self.PHI, self.THETA)
+        self.camera(self.PHI, self.THETA, shift=self.SHIFT)
         if not geometry:
             return
         tw = TW.pw(t, TW.PV_T)
