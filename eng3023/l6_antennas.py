@@ -385,8 +385,10 @@ class RadiationPattern(Base3D):
         # dB polar plot (fixed in frame)
         PC, PR = np.array([4.2, 0.4, 0]), 2.2
         rings = polar_grid(PC, PR, rings=(1 / 3, 2 / 3, 1.0), spokes=12)
-        rl = VGroup(*[S.M(t, size=20, color=S.MUTED).move_to(PC + PR * r * np.array([0.27, 0.96, 0]) + UP * 0.12)
-                      for r, t in ((1.0, r"0\,\mathrm{dB}"), (2 / 3, r"-10"), (1 / 3, r"-20"))])
+        # ring labels where the curve never passes: on the null axis (0 dB) and inside the lobe (-10, -20)
+        rl = VGroup(S.M(r"0\,\mathrm{dB}", size=20, color=S.MUTED).next_to(PC + UP * PR, UP, buff=0.08),
+                    *[S.M(t, size=20, color=S.MUTED).next_to(PC + RIGHT * PR * r + DOWN * 0.17, RIGHT, buff=0.05)
+                      for r, t in ((2 / 3, r"-10"), (1 / 3, r"-20"))])
 
         def db(t):
             v = max(np.sin(t) ** 2, 1e-3)
