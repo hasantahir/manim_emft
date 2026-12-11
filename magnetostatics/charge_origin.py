@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from manim import *
+
+STILLS = Path(__file__).resolve().parent / "stills"  # slide stills saved by this scene
 
 class RelativisticMagnetism(Scene):
     def construct(self):
@@ -77,7 +81,7 @@ class RelativisticMagnetism(Scene):
         electrons.remove_updater(move_electrons)
 
         # --> EXPORT FRAME FOR SLIDES <--
-        self.renderer.camera.get_image().save("Step1_LabFrame.png")
+        self.renderer.camera.get_image().save(STILLS / "Step1_LabFrame.png")
 
         # ---------------------------------------------------------
         # PART 2: THE PARADIGM SHIFT (THE ELECTRON FRAME)
@@ -117,7 +121,7 @@ class RelativisticMagnetism(Scene):
         ions.remove_updater(move_ions)
 
         # --> EXPORT FRAME FOR SLIDES <--
-        self.renderer.camera.get_image().save("Step2_ElectronFrame.png")
+        self.renderer.camera.get_image().save(STILLS / "Step2_ElectronFrame.png")
 
         # ---------------------------------------------------------
         # PART 3: THE BROKEN NEUTRALITY
@@ -145,7 +149,7 @@ class RelativisticMagnetism(Scene):
         self.wait(2)
 
         # --> EXPORT FRAME FOR SLIDES <--
-        self.renderer.camera.get_image().save("Step3_BrokenNeutrality.png")
+        self.renderer.camera.get_image().save(STILLS / "Step3_BrokenNeutrality.png")
 
         # ---------------------------------------------------------
         # PART 4: WHY WE NEED THE "MAGNETIC FIELD"
@@ -231,7 +235,7 @@ class RelativisticMagnetism(Scene):
         self.wait(1)
 
         # --> EXPORT FRAME FOR SLIDES <--
-        self.renderer.camera.get_image().save("Step4_MagneticField.png")
+        self.renderer.camera.get_image().save(STILLS / "Step4_MagneticField.png")
         
         # Re-start the electrons so the final scene is animated while you talk
         electrons.add_updater(move_electrons)

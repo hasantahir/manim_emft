@@ -1,5 +1,10 @@
+from pathlib import Path
+
 from manim import *
+
 import numpy as np
+
+STILLS = Path(__file__).resolve().parent / "stills"  # slide stills saved by this scene
 
 class AmperesLawDerivation(Scene):
     def construct(self):
@@ -49,7 +54,7 @@ class AmperesLawDerivation(Scene):
         self.wait(2)
         
         # Save frame logic
-        self.camera.get_image().save("Slide_1_ampere_law.png")
+        self.camera.get_image().save(STILLS / "Slide_1_ampere_law.png")
 
         # --- 2. Stokes' Theorem ---
         self.play(
@@ -67,7 +72,7 @@ class AmperesLawDerivation(Scene):
         self.play(Write(stokes_eq))
         self.wait(2)
         
-        self.camera.get_image().save("Slide_2_stokes.png")
+        self.camera.get_image().save(STILLS / "Slide_2_stokes.png")
 
         # --- 3. The Connection ---
         self.play(

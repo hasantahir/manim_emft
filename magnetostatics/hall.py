@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from manim import *
+
+STILLS = Path(__file__).resolve().parent / "stills"  # slide stills saved by this scene
 
 class HallEffectWhiteBg(Scene):
     def construct(self):
@@ -56,7 +60,7 @@ class HallEffectWhiteBg(Scene):
         self.play(MoveAlongPath(charge2, subtle_arc_path), run_time=2.5, rate_func=linear)
         self.wait(1)
         
-        self.camera.get_image().save("Slide_1_tilt.png")
+        self.camera.get_image().save(STILLS / "Slide_1_tilt.png")
 
         # ---------------------------------------------------------
         # Scene 4: The "Traffic Jam" (Charge Buildup)
@@ -82,7 +86,7 @@ class HallEffectWhiteBg(Scene):
         )
         self.wait(2)
         
-        self.camera.get_image().save("Slide_2_charge_buildup.png")
+        self.camera.get_image().save(STILLS / "Slide_2_charge_buildup.png")
 
         # ---------------------------------------------------------
         # Scene 5: Steady State (Forces Balancing)
@@ -116,7 +120,7 @@ class HallEffectWhiteBg(Scene):
         self.play(moving_group.animate.shift(RIGHT * 7), run_time=3, rate_func=linear)
         self.play(FadeOut(moving_group))
         
-        self.camera.get_image().save("Slide_3_forces_balancing.png")
+        self.camera.get_image().save(STILLS / "Slide_3_forces_balancing.png")
 
         # ---------------------------------------------------------
         # Scene 6: Measuring the Hall Voltage
@@ -142,4 +146,4 @@ class HallEffectWhiteBg(Scene):
         self.play(Write(vh_label))
         self.wait(3)
         
-        self.camera.get_image().save("Slide_4_hall_voltage.png")
+        self.camera.get_image().save(STILLS / "Slide_4_hall_voltage.png")
