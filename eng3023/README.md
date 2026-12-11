@@ -107,6 +107,22 @@ Shared helpers (captions, field symbols, crossing counts, live readouts) are in 
 | 60 | Differential vs common-mode radiation from cables | `l6_antennas.py` | `CommonModeRadiation` |
 | 61 | Friis link budget | `l6_antennas.py` | `FriisLink` |
 
+## Blender 3D layer (trial: video 55)
+
+`blender/radiation_pattern.py` renders the 3D part of video 55 with Blender's Cycles engine (lit, see-through
+pattern surface), and `l6_overlays.py::RadiationPatternOverlay` renders the LaTeX captions, the $z$ label and
+the dB plot on a transparent background. Both are keyed to `blender/timeline_rp.py`.
+
+```bash
+uv venv /tmp/bvenv --python 3.13 && VIRTUAL_ENV=/tmp/bvenv uv pip install bpy
+/tmp/bvenv/bin/python eng3023/blender/radiation_pattern.py -- --project /tmp/bl/rp_proj.json   # z-label positions
+/tmp/bvenv/bin/python eng3023/blender/radiation_pattern.py -- --render /tmp/bl/rp              # 3D frames
+RP_PROJ=/tmp/bl/rp_proj.json uv run manim -qh --transparent --frame_rate 30 eng3023/l6_overlays.py RadiationPatternOverlay
+eng3023/blender/composite_rp.sh /tmp/bl/rp media/videos/l6_overlays/1080p30/RadiationPatternOverlay.mov RadiationPattern3D.mp4
+```
+
+Frames where nothing moves are copied rather than re-rendered. On a 4-core CPU the 3D layer takes about an hour.
+
 ## Render
 
 From the repository root. To render several scenes in parallel, give each
