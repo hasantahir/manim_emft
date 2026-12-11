@@ -63,8 +63,8 @@ class DisplacementCurrent(B.Video):
         self.marks, self.E = B.Dyn("marks", self.m_mark), B.Dyn("E", self.mE)
         B.static("ring", [B.tube(ring_pts(RX, RR), 0.035, sides=10)], self.m_ring)
         B.static("Hring", circ_arrows(RX, RR + 0.001, 4, rad=0.05, span=1.0), self.mH)
-        B.static("Hgap", [B.tube(ring_pts(GX, PR + 0.85, 97)[:-1], 0.035, sides=8, closed=True)]
-                 + circ_arrows(GX, PR + 0.85, 6, rad=0.05, span=0.45), self.mHg)
+        B.static("Hgap", [B.tube(ring_pts(GX, PR + 0.75, 97)[:-1], 0.035, sides=8, closed=True)]
+                 + circ_arrows(GX, PR + 0.75, 6, rad=0.05, span=0.5), self.mHg)
         B.static("S1", [disc(RX, RR - 0.02)], self.m_s1, smooth=False)
         # S2: a cup from the ring, bulging out, closing between the plates (radius 1.1 < plate radius)
         xs = np.linspace(RX, GX, 40)
@@ -76,7 +76,7 @@ class DisplacementCurrent(B.Video):
         self.E_pts = [(y, z) for y in (-0.9, -0.3, 0.3, 0.9) for z in (-0.9, -0.3, 0.3, 0.9) if y * y + z * z < 1.3]
 
     def update(self, t, geometry=True):
-        self.camera(66.0, -68.0, shift=(0.0, 0.06))
+        self.camera(66.0, -68.0, shift=(0.0, 0.035))
         if not geometry:
             return
         B.fade_material(self.m_cu, B.progress(t, TL.WIRE_IN))
