@@ -11,7 +11,8 @@ import os
 import sys
 
 import numpy as np
-from manim import DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Arrow, Create, DashedLine, FadeIn, Line, VGroup, always_redraw
+from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Arrow, Create, DashedLine, FadeIn, FadeOut, Line, VGroup,
+                   always_redraw)
 
 import style as S
 from common import live_number
@@ -165,7 +166,7 @@ class TwoElementArrayOverlay(Timed):
                  extra=[FadeIn(ph), FadeIn(phl), FadeIn(psil)])
         self.until(c[2])
         self.say(r"The length of the sum traces the array factor: broadside beams, nulls along the axis.",
-                 extra=[FadeIn(afl)])
+                 extra=[FadeIn(afl), FadeOut(dl)])  # the 3D pattern grows over the spacing label
         self.until(c[3])
         al = S.M(r"\alpha =", size=34).move_to([2.6, 3.3, 0], aligned_edge=LEFT)
         an = live_number(self, al, lambda: np.degrees(TD.ar_alpha(self.now())), places=0, size=34, suffix=r"^\circ")
