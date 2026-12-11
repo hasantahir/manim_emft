@@ -83,71 +83,88 @@ def dipole_symbol(center, h=0.7, color=S.COPPER, gap=0.12, sw=6):
 
 # ================================================================== 51
 class KinkRadiation(Base):
-    """A jolted charge: the kink in its field lines travels out at c and is the radiation."""
+    """A briefly accelerated charge: the transverse part of its field lines travels out at c and is the radiation.
+
+    The lines are exact for a point charge (Lienard-Wiechert): a line that leaves the charge at angle alpha
+    in its instantaneous rest frame is the locus x_q(t') + c (t - t') n(t'), where n is alpha aberrated by
+    the velocity beta(t') at the emission time t'. The velocity is a smooth sin^2 bump (peak 0.25 c), so every
+    line is continuous and smooth.
+    """
 
     def construct(self):
-        c, d, tau = 1.5, 0.9, 0.35
-        P0 = np.array([-0.4, 0.2, 0])
-        P1 = P0 + RIGHT * d
-        T = ValueTracker(-0.01)
-        RMAX = 11.0
-        n = 20
-        angs = np.linspace(0, TAU, n, endpoint=False) + PI / n
+        c, tau, bm = 1.5, 1.3, 0.25
+        P0 = np.array([-1.2, -0.1, 0])
+        T = ValueTracker(0.0)
+        RMAX = 12.0
+        n = 22
+        alphas = np.linspace(0, TAU, n, endpoint=False) + PI / n
 
-        def pos(t):
-            if t <= 0:
-                return P0
-            if t >= tau:
-                return P1
-            s = t / tau
-            return P0 + RIGHT * d * (3 * s * s - 2 * s ** 3)
+        def beta(tp):
+            return bm * np.sin(PI * np.clip(tp, 0, tau) / tau) ** 2
+
+        def xq(tp):
+            tp = np.clip(tp, 0, tau)
+            return bm * c * (tp / 2 - tau * np.sin(2 * PI * tp / tau) / (4 * PI))
+
+        def direction(a, b):
+            ca, sa = np.cos(a), np.sin(a)
+            den = 1 + b * ca
+            return (ca + b) / den, sa * np.sqrt(1 - b * b) / den
+
+        def line(a, t):
+            tend = t - 0.24 / c  # stop just outside the charge
+            tps = np.concatenate([[t - RMAX / c, 0.0], np.linspace(0.0, tau, 120), [tau, tend]])
+            tps = np.sort(np.unique(np.clip(tps, None, tend)))[::-1]
+            pts = []
+            for tp in tps:
+                b = beta(tp)
+                ux, uy = direction(a, b)
+                r = c * (t - tp)
+                pts.append(P0 + np.array([xq(tp) + r * ux, r * uy, 0]))
+            return np.array(pts)
 
         def lines():
             t = T.get_value()
             g = VGroup()
-            q = pos(t)
-            rout = c * max(t, 0)
-            rin = c * (t - tau)
-            for a in angs:
-                u = np.array([np.cos(a), np.sin(a), 0])
-                if t <= 0:
-                    g.add(Line(P0 + 0.25 * u, P0 + RMAX * u, color=S.E_COLOR, stroke_width=2.5))
-                    continue
-                pts = [q + 0.25 * u]
-                if rin > 0.25:
-                    pts.append(P1 + rin * u)
-                pts.append(P0 + max(rout, 0.3) * u)
-                pts.append(P0 + max(RMAX, rout + 0.1) * u)
-                g.add(VMobject(stroke_color=S.E_COLOR, stroke_width=2.5).set_points_as_corners(pts))
+            for a in alphas:
+                pts = line(a, t)
+                if len(pts) > 1:
+                    g.add(VMobject(stroke_color=S.E_COLOR, stroke_width=2.5).set_points_as_corners(pts))
             return g
 
         def front():
             t = T.get_value()
             if t <= 0.02:
                 return VGroup()
-            return VGroup(DashedVMobject(Circle(radius=c * t, color=S.MUTED, stroke_width=1.5).move_to(P0),
-                                         num_dashes=max(int(12 * t * c), 12), dashed_ratio=0.4))
+            g = VGroup()
+            for t0 in (0.0, tau):
+                if t > t0 + 0.02:
+                    g.add(DashedVMobject(Circle(radius=c * (t - t0), color=S.MUTED, stroke_width=1.5)
+                                         .move_to(P0 + RIGHT * xq(t0)),
+                                         num_dashes=max(int(12 * (t - t0) * c), 12), dashed_ratio=0.4))
+            return g
 
         charge = always_redraw(lambda: VGroup(Circle(radius=0.2, stroke_width=0, fill_color=S.COPPER, fill_opacity=1),
-                                              S.M("+", size=28, color=S.BG)).move_to(pos(T.get_value())).set_z_index(5))
+                                              S.M("+", size=28, color=S.BG)).move_to(P0 + RIGHT * xq(T.get_value()))
+                               .set_z_index(5))
         ln, fr = always_redraw(lines), always_redraw(front)
         self.add(ln, charge)
         self.say(r"A charge at rest: its field lines are straight and radial.", hold=1.5)
         self.add(fr)
-        self.say(r"Jolt it a short distance to the right, then stop it.")
-        self.play(T.animate.set_value(0.5), run_time=3.0, rate_func=linear)
-        self.say(r"The news travels out at $c$: beyond $r = ct$ the lines still point to the old position.")
-        self.play(T.animate.set_value(1.3), run_time=4.0, rate_func=linear)
+        self.say(r"Push it briefly to the right, then let it come to rest again.")
+        self.play(T.animate.set_value(1.5), run_time=3.5, rate_func=linear)
+        self.say(r"The change travels out at $c$: beyond $r = ct$ the lines still point to the old position.")
+        self.play(T.animate.set_value(2.6), run_time=4.0, rate_func=linear)
         self.wait(0.5)
         eqs = VGroup(S.M(r"E_r \propto \frac{q}{r^2}", size=32),
                      S.M(r"E_\perp \propto \frac{q\,a \sin\theta}{c^2\, r}", size=32, color=S.E_COLOR)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.25)
-        eb = S.bg(eqs).to_corner(UR, buff=0.35).set_z_index(6)
-        self.say(r"The kink joining them is transverse and falls only as $1/r$: it is the radiated field.",
-                 extra=[FadeIn(eb)])
-        self.play(T.animate.set_value(1.9), run_time=3.5, rate_func=linear)
+        eb = S.bg(eqs, opacity=1.0).to_corner(UR, buff=0.35).set_z_index(6)
+        self.say(r"In the shell between the two the lines turn sideways. This transverse field falls only as $1/r$: "
+                 r"it is the radiated field.", extra=[FadeIn(eb)])
+        self.play(T.animate.set_value(3.3), run_time=3.5, rate_func=linear)
         self.say(r"It is strongest at right angles to the acceleration and zero along it.", hold=1.0)
-        self.play(T.animate.set_value(2.4), run_time=3.0, rate_func=linear)
+        self.play(T.animate.set_value(3.8), run_time=3.0, rate_func=linear)
         self.wait(1.5)
         self.end()
 
