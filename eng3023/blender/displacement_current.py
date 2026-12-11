@@ -63,7 +63,8 @@ class DisplacementCurrent(B.Video):
         self.marks, self.E = B.Dyn("marks", self.m_mark), B.Dyn("E", self.mE)
         B.static("ring", [B.tube(ring_pts(RX, RR), 0.035, sides=10)], self.m_ring)
         B.static("Hring", circ_arrows(RX, RR + 0.001, 4, rad=0.05, span=1.0), self.mH)
-        B.static("Hgap", circ_arrows(GX, PR + 0.4, 5, rad=0.05, span=0.9), self.mHg)
+        B.static("Hgap", [B.tube(ring_pts(GX, PR + 0.85, 97)[:-1], 0.035, sides=8, closed=True)]
+                 + circ_arrows(GX, PR + 0.85, 6, rad=0.05, span=0.45), self.mHg)
         B.static("S1", [disc(RX, RR - 0.02)], self.m_s1, smooth=False)
         # S2: a cup from the ring, bulging out, closing between the plates (radius 1.1 < plate radius)
         xs = np.linspace(RX, GX, 40)
@@ -100,7 +101,7 @@ class DisplacementCurrent(B.Video):
         B.fade_material(self.mHg, B.progress(t, TL.HGAP_IN))
 
     def labels(self, t):
-        return {"plus": (GX - GAP - 0.45, 0, PR + 0.25), "minus": (GX + GAP + 0.55, 0, PR + 0.2),
+        return {"plus": (GX - GAP - 0.95, 0, PR - 0.05), "minus": (GX + GAP + 0.65, 0, PR - 0.15),
                 "C": (RX, -0.2, -RR - 0.35), "S2": (-0.4, -1.3, -1.0), "I": (-5.5, 0, 0.45)}
 
 
