@@ -1,5 +1,5 @@
 # Manim output (rendered videos, partial movie files, LaTeX cache)
-media/
+/media/
 __pycache__/
 
 # Python / uv
