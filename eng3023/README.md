@@ -107,21 +107,44 @@ Shared helpers (captions, field symbols, crossing counts, live readouts) are in 
 | 60 | Differential vs common-mode radiation from cables | `l6_antennas.py` | `CommonModeRadiation` |
 | 61 | Friis link budget | `l6_antennas.py` | `FriisLink` |
 
-## Blender 3D layer (trial: video 55)
+## Blender 3D layer
 
-`blender/radiation_pattern.py` renders the 3D part of video 55 with Blender's Cycles engine (lit, see-through
-pattern surface), and `l6_overlays.py::RadiationPatternOverlay` renders the LaTeX captions, the $z$ label and
-the dB plot on a transparent background. Both are keyed to `blender/timeline_rp.py`.
+The 3D videos also have a Blender version: lit, solid geometry rendered with Cycles, with a projector-friendly
+palette (darker, more saturated colours, thicker lines, less translucency). Each has two layers keyed to
+the same timeline module (`blender/tl_*.py`):
+
+- a Blender script (`blender/*.py`, shared code in `blender/bl_common.py`) that renders the 3D frames, and
+- a Manim overlay (`l2_overlays.py`, `l3_overlays.py`, `l6_overlays.py`, base class in `overlay.py`) with
+  the LaTeX captions, formulas and plots on a transparent background. Labels on 3D objects follow screen
+  positions that the Blender script exports with `--project`.
+
+| # | Blender script | Overlay scene |
+|---|---|---|
+| 7 | `flux_integral.py` | `l2_overlays.py::FluxIntegralOverlay` |
+| 9 | `line_charge_gauss.py` | `l2_overlays.py::LineChargeGaussOverlay` |
+| 12 | `faraday_law.py` | `l2_overlays.py::FaradayLawOverlay` |
+| 13 | `displacement_current.py` | `l2_overlays.py::DisplacementCurrentOverlay` |
+| 20 | `leapfrog_wave.py` | `l3_overlays.py::LeapfrogWaveOverlay` |
+| 23 | `intrinsic_impedance.py` | `l3_overlays.py::IntrinsicImpedanceOverlay` |
+| 24 | `poynting_vector.py` | `l3_overlays.py::PoyntingVectorOverlay` |
+| 25 | `propagation_spiral.py` | `l3_overlays.py::PropagationSpiralOverlay` |
+| 32 | `slot_leakage.py` | `l3_overlays.py::SlotLeakageOverlay` |
+| 55 | `radiation_pattern.py` | `l6_overlays.py::RadiationPatternOverlay` |
+| 56 | `radiated_power.py` | `l6_overlays.py::RadiatedPowerOverlay` |
+| 57 | `halfwave_dipole.py` | `l6_overlays.py::HalfWaveDipoleOverlay` |
+| 59 | `two_element_array.py` | `l6_overlays.py::TwoElementArrayOverlay` |
+| 60 | `common_mode.py` | `l6_overlays.py::CommonModeOverlay` |
 
 ```bash
-uv venv /tmp/bvenv --python 3.13 && VIRTUAL_ENV=/tmp/bvenv uv pip install bpy
-/tmp/bvenv/bin/python eng3023/blender/radiation_pattern.py -- --project /tmp/bl/rp_proj.json   # z-label positions
-/tmp/bvenv/bin/python eng3023/blender/radiation_pattern.py -- --render /tmp/bl/rp              # 3D frames
-RP_PROJ=/tmp/bl/rp_proj.json uv run manim -qh --transparent --frame_rate 30 eng3023/l6_overlays.py RadiationPatternOverlay
-eng3023/blender/composite_rp.sh /tmp/bl/rp media/videos/l6_overlays/1080p30/RadiationPatternOverlay.mov RadiationPattern3D.mp4
+uv venv /tmp/bvenv --python 3.13 && VIRTUAL_ENV=/tmp/bvenv uv pip install bpy   # Blender as a Python module
+# build.sh SCRIPT OVERLAY_FILE OVERLAY_SCENE FADE_START OUT.mp4: labels, overlay, 3D frames, composite
+SAMPLES=16 eng3023/blender/build.sh faraday_law.py l2_overlays.py FaradayLawOverlay 30.4 FaradayLaw-Blender.mp4
+/tmp/bvenv/bin/python eng3023/blender/faraday_law.py -- --still 5 20 --render /tmp/stills   # quick stills
 ```
 
-Frames where nothing moves are copied rather than re-rendered. On a 4-core CPU the 3D layer takes about an hour.
+Only Cycles on the CPU works headless (EEVEE needs a GPU). Frames where nothing moves are copied rather than
+re-rendered; a video takes 30 to 90 minutes on a 4-core CPU. `composite.sh` un-premultiplies Manim's
+transparent `.mov` before overlaying it, and fades the 3D layer to white at the end.
 
 ## Render
 
