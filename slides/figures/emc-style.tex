@@ -1,0 +1,46 @@
+% Shared look for the ENG3023 TikZ figures.
+% The slides are cream (#FFFCEE) with navy text; figures are drawn on a
+% transparent page so they sit on the slide. Field colours follow the course
+% rule: electric field RED, magnetic field BLUE, always. Other accents come
+% from the deck palette (teal, gold, sky) so they never read as fields.
+\usepackage{amsmath,amssymb,bm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[none]{hyphenat}
+\usepackage{tikz}
+\usepackage[siunitx,RPvoltages]{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,patterns,shapes.geometric,backgrounds,fit}
+
+\definecolor{ink}{HTML}{093867}     % navy text and lines
+\definecolor{inksoft}{HTML}{32506E}
+\definecolor{efield}{HTML}{C62828}  % electric field
+\definecolor{hfield}{HTML}{1565C0}  % magnetic field
+\definecolor{teal}{HTML}{19595B}    % accent (text-safe)
+\definecolor{tealL}{HTML}{4FA3A5}
+\definecolor{gold}{HTML}{B07D10}    % accent (line-safe on cream)
+\definecolor{goldL}{HTML}{E0A82E}
+\definecolor{sky}{HTML}{8FB8DE}
+\definecolor{paper}{HTML}{FFFCEE}
+\definecolor{fog}{HTML}{E6E9EE}
+
+\renewcommand{\familydefault}{\sfdefault}
+\tikzset{
+  every picture/.style={line width=1.1pt, draw=ink, text=ink, font=\sffamily, >={Stealth[length=7pt]}},
+  box/.style={draw=ink, rounded corners=4pt, line width=1.3pt, align=center, inner sep=7pt, fill=white},
+  flow/.style={-{Stealth[length=10pt,width=8pt]}, line width=2pt, draw=ink},
+  lbl/.style={font=\sffamily\small, text=ink, align=center},
+  capt/.style={font=\sffamily\bfseries\small, text=teal},
+  efl/.style={draw=efield, line width=1.3pt},
+  hfl/.style={draw=hfield, line width=1.3pt},
+}
+\ctikzset{bipoles/thickness=1.6, bipoles/length=1.2cm, inductors/scale=1.3, inductor=cute}
+\pgfplotsset{
+  emc/.style={axis lines=middle, axis line style={ink, line width=1.1pt, -{Stealth[length=6pt]}},
+    tick style={ink}, ticklabel style={font=\sffamily\footnotesize, text=ink},
+    label style={font=\sffamily\small, text=ink}, every axis plot/.append style={line width=1.6pt},
+    every axis x label/.style={at={(current axis.right of origin)}, anchor=west, font=\sffamily\small, text=ink},
+    every axis y label/.style={at={(current axis.above origin)}, anchor=south, font=\sffamily\small, text=ink},
+    /pgf/number format/1000 sep={}},
+}

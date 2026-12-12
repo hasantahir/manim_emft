@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[emc, width=15cm, height=6cm, xmin=0, xmax=10.5, ymin=-1.25, ymax=1.35, xtick=\empty, ytick={-1,1}, yticklabels={$-E_0$,$E_0$}, xlabel={$z$}, ylabel={$E_x(z)$}]
+    \addplot[ink!35, line width=1.2pt, domain=0:10, samples=200] {cos(deg(2*pi*x/2.5))};
+    \addplot[efield, line width=2pt, domain=0:10, samples=300] {exp(-0.25*x)*cos(deg(2*pi*x/2.5))};
+    \addplot[gold, dashed, line width=1.3pt, domain=0:10, samples=60] {exp(-0.25*x)};
+    \addplot[gold, dashed, line width=1.3pt, domain=0:10, samples=60] {-exp(-0.25*x)};
+    \node[text=gold, font=\small, anchor=south west] at (axis cs:5.2,0.32) {envelope $E_0e^{-\alpha z}$};
+    \node[text=ink!60, font=\small, anchor=south west] at (axis cs:7.6,1.02) {lossless: $\alpha = 0$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

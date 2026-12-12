@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \shade[ball color=sky!35, opacity=0.55] (0,0) circle (2.1);
+  \draw[line width=1.3pt] (0,0) circle (2.1);
+  \draw[ink!50, dashed, line width=0.8pt] (-2.1,0) arc (180:360:2.1 and 0.55);
+  \draw[ink!30, dashed, line width=0.6pt] (2.1,0) arc (0:180:2.1 and 0.55);
+  \foreach \a in {0,30,...,330} \draw[efl, -{Stealth[length=7pt]}] (\a:0.38) -- (\a:3.0);
+  \fill[efield] (0,0) circle (0.3); \node[text=white, font=\bfseries] at (0,0) {$+$};
+  \node[lbl, text=efield] at (35:3.35) {$\vec{D}$};
+  % surface element
+  \draw[line width=1.6pt, -{Stealth[length=8pt]}, teal] (60:2.1) -- (60:3.3) node[above right=-2pt, text=teal] {$d\vec{S}$};
+  \node[lbl] at (0,-0.7) {$Q$};
+  \node[lbl, font=\sffamily\small, text=inksoft, align=center] at (-2.9,-2.4) {closed (Gaussian)\\surface $S$};
+\end{tikzpicture}
+\end{document}

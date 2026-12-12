@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \node[box, minimum width=3.4cm, minimum height=1.4cm, fill=goldL!25] (S) at (0,0) {\large\bfseries Source\\[-1pt]\small (emitter)};
+  \node[box, minimum width=3.4cm, minimum height=1.4cm, fill=sky!35] (R) at (11,0) {\large\bfseries Receptor\\[-1pt]\small (susceptible device)};
+  % coupling path as a broad arrow
+  \fill[fog, draw=ink, line width=1.3pt, rounded corners=2pt]
+     (2.3,0.5) -- (7.9,0.5) -- (7.9,0.95) -- (9.05,0) -- (7.9,-0.95) -- (7.9,-0.5) -- (2.3,-0.5) -- cycle;
+  \node[font=\large\bfseries] at (5.3,0) {Coupling path};
+  \node[lbl, text=teal] at (5.3,1.35) {\bfseries conduction \quad or \quad radiation};
+  % example lists
+  \def\ylist{-1.55}
+  \node[lbl, anchor=north, align=left, font=\sffamily\small] at (0,\ylist) {Lightning\\ RF transmitter\\ High-speed data trace\\ Electric motor\\ Switch-mode supply\\ Arc welder};
+  \node[lbl, anchor=north, align=left, font=\sffamily\small] at (5.3,\ylist) {Cables and wires\\ Antennas\\ Shared ground return\\ Power lines\\ Parasitic capacitance\\ Mutual inductance};
+  \node[lbl, anchor=north, align=left, font=\sffamily\small] at (11,\ylist) {Integrated circuit\\ RF receiver\\ High-speed data trace\\ Mobile phone\\ Medical implant\\ Avionics};
+  \draw[ink!40, line width=0.8pt] (2.65,-1.5) -- (2.65,-4.6);
+  \draw[ink!40, line width=0.8pt] (8.05,-1.5) -- (8.05,-4.6);
+\end{tikzpicture}
+\end{document}

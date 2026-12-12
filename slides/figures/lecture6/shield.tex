@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \fill[goldL!35] (5,-2.2) rectangle (7.2,2.6);
+  \draw[line width=1.4pt] (5,-2.2) rectangle (7.2,2.6);
+  \node[lbl] at (6.1,2.9) {metal shield, $\eta_s$};
+  \draw[<->, line width=1pt] (5,-2.55) -- node[below, lbl] {$t$} (7.2,-2.55);
+  \node[lbl] at (2.2,2.3) {air, $\eta_0$};
+  \node[lbl] at (10.2,2.3) {air, $\eta_0$};
+  % incident and reflected
+  \draw[flow, draw=ink!70] (0.4,1.2) -- (4.8,1.2) node[midway, above, lbl] {incident};
+  \draw[flow, draw=gold] (4.8,0.3) -- (0.4,0.3) node[midway, below, text=gold, font=\small] {reflected: $R$};
+  % decaying field inside
+  \draw[efield, line width=2pt, domain=0:2.2, samples=60] plot ({5+\x}, {-0.2+1.4*exp(-1.3*\x)});
+  \node[text=efield, font=\small, align=center] at (6.1,-1.25) {decays as\\$e^{-z/\delta}$: $A$};
+  % internal re-reflections
+  \draw[ink!60, line width=0.9pt, -{Stealth[length=5pt]}] (5.15,1.9) -- (7.05,1.75);
+  \draw[ink!60, line width=0.9pt, -{Stealth[length=5pt]}] (7.05,1.75) -- (5.15,1.6);
+  \draw[ink!60, line width=0.9pt, -{Stealth[length=5pt]}] (5.15,1.6) -- (7.05,1.45);
+  \node[lbl, text=ink!70, anchor=west] at (7.4,1.75) {re-reflections: $B$};
+  % transmitted
+  \draw[flow, draw=teal, line width=1.2pt] (7.4,0.0) -- (11.4,0.0) node[midway, below, text=teal, font=\small] {transmitted};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.pdf
+!public/**/*.pdf
+.slidev/
+components.d.ts
+figures/**/*.aux
+figures/**/*.log
+figures/build/
+public/videos/external/
+# videos: posters are tracked; the MP4s are large and live outside git
+# (unzip slides-videos.zip from the project files into public/videos/)
+!/public/videos/
+public/videos/**/*.mp4

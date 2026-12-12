@@ -1,0 +1,9 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \draw (0,0) to[sV, l={$V_s$}] (0,2.4) to[R, l={$50\ \Omega$}] (2.6,2.4) to[generic, l={series $jX$}] (5.4,2.4) -- (6.6,2.4) to[generic, l_={shunt $jB$}, *-*] (6.6,0) -- (0,0);
+  \draw (6.6,2.4) -- (8.4,2.4) to[generic, l={$Z_L$}] (8.4,0) -- (6.6,0);
+  \draw[->, teal, line width=1.2pt] (6.0,3.25) -- node[above, capt] {$Z_{in} = 50\ \Omega$ looking this way} (3.0,3.25);
+\end{tikzpicture}
+\end{document}

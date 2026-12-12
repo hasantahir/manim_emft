@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}[x={(1cm,0cm)}, y={(0.5cm,0.32cm)}, z={(0cm,1cm)}]
+  \draw[->, line width=1.1pt] (0,0,0) -- (3.6,0,0) node[right, lbl] {$y$};
+  \draw[->, line width=1.1pt] (0,0,0) -- (0,3.4,0) node[above right, lbl] {$x$};
+  \draw[->, line width=1.1pt] (0,0,0) -- (0,0,3.6) node[above, lbl] {$z$};
+  % current element
+  \draw[gold, line width=4pt] (0,0,-0.45) -- (0,0,0.45);
+  \draw[ink, line width=1.4pt, -{Stealth[length=7pt]}] (-0.35,0,-0.3) -- (-0.35,0,0.35) node[left, lbl] {$I\,d\ell$};
+  % point P
+  \coordinate (P) at (2.6,0,2.2);
+  \draw[ink!70, dashed, line width=1pt] (0,0,0) -- (P);
+  \node[lbl, anchor=south east] at (1.25,0,1.15) {$r$};
+  \fill[ink] (P) circle (0.07); \node[lbl, anchor=north west] at (P) {$P$};
+  \draw[ink, line width=0.9pt] (0,0,1.0) arc[start angle=90, end angle=40.2, radius=1.0];
+  \node[lbl] at (0.32,0,1.25) {$\theta$};
+  % unit vectors at P: a_r outward, E_theta (red) perpendicular downward-outward, H_phi (blue) out of page
+  \draw[efl, line width=2pt, -{Stealth[length=8pt]}] (P) -- ++(0.75,0,-0.89) node[right, text=efield, font=\small] {$E_\theta$};
+  \draw[hfield!45, line width=1pt, dashed, domain=0:360, samples=90, smooth] plot ({2.6*cos(\x)}, {2.6*sin(\x)}, 2.2);
+  \draw[hfl, line width=2.2pt, -{Stealth[length=8pt]}, domain=0:-38, samples=20, smooth] plot ({2.6*cos(\x)}, {2.6*sin(\x)}, 2.2);
+  \node[text=hfield, font=\small, anchor=south] at ({2.6*cos(-30)}, {2.6*sin(-30)}, 2.3) {$H_\phi$};
+  \draw[line width=2pt, draw=goldL!80!ink, -{Stealth[length=8pt]}] (P) -- ++(0.84,0,0.71) node[above right, text=gold, font=\small] {$\vec{S}$, along $\hat{a}_r$};
+\end{tikzpicture}
+\end{document}

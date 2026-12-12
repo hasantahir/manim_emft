@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \begin{loglogaxis}[width=11cm, height=6.8cm, xmin=0.1, xmax=10, ymin=0.001, ymax=1000,
+    axis lines=left, axis line style={ink, line width=1.1pt}, tick style={ink},
+    ticklabel style={font=\sffamily\footnotesize, text=ink}, label style={font=\sffamily\small, text=ink},
+    xlabel={$kr = 2\pi r/\lambda$}, ylabel={relative size of term}, grid=major, grid style={ink!12},
+    xtick={0.1,1,10}, xticklabels={0.1,1,10}, ytick={0.001,0.01,0.1,1,10,100,1000}, yticklabels={,,,1,,,},
+    every axis plot/.append style={line width=2pt},
+    legend style={at={(axis cs:2,800)}, anchor=north west, font=\sffamily\small, draw=none, fill=none, text=ink, row sep=3pt}, legend cell align=left]
+    \addplot[ink!50, domain=0.1:10, samples=2] {1/x^3};
+    \addplot[teal, domain=0.1:10, samples=2] {1/x^2};
+    \addplot[efield, domain=0.1:10, samples=2] {1/x};
+    \draw[dashed, ink!60, line width=1pt] (axis cs:1,0.001) -- (axis cs:1,1000);
+    \node[font=\small, text=ink, anchor=south west] at (axis cs:1.05,0.0015) {$r = \lambda/2\pi$};
+    \node[font=\small\bfseries, text=teal, anchor=south] at (axis cs:0.3,0.0015) {near field};
+    \node[font=\small\bfseries, text=efield, anchor=south] at (axis cs:3.5,0.0015) {far field};
+    \legend{$1/(kr)^3$: static (stored), $1/(kr)^2$: induction, $1/kr$: radiation}
+  \end{loglogaxis}
+\end{tikzpicture}
+\end{document}

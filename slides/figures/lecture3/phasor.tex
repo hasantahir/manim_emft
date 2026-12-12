@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % complex plane
+  \draw[->] (-0.4,0) -- (3.4,0) node[right, lbl] {Re};
+  \draw[->] (0,-0.4) -- (0,3.0) node[above, lbl] {Im};
+  \draw[line width=2pt, teal, -{Stealth[length=9pt]}] (0,0) -- (35:2.8) node[above right, text=teal] {$\tilde{F} = F_m e^{j\phi}$};
+  \draw[ink!50, dashed, line width=0.8pt] (35:2.8) -- ({2.8*cos(35)},0) node[below, lbl, font=\small] {$F_m\cos\phi$};
+  \draw[line width=1pt, -{Stealth[length=5pt]}] (0.9,0) arc (0:35:0.9); \node[lbl, font=\small] at (17:1.2) {$\phi$};
+  \draw[gold, line width=1.1pt, -{Stealth[length=6pt]}] (40:3.2) arc (40:62:3.2) node[above right, font=\small, text=gold] {rotates at $\omega$};
+  % time waveform
+  \begin{scope}[xshift=4.8cm, yshift=1.2cm]
+    \draw[->] (0,0) -- (6.4,0) node[right, lbl] {$t$};
+    \draw[->] (0,-1.6) -- (0,1.7) node[above, lbl] {$F(t)$};
+    \draw[teal, line width=1.8pt, domain=0:6.1, samples=120, smooth] plot (\x, {1.3*cos(deg(1.6*\x) - 35)});
+    \node[lbl, font=\small, anchor=west] at (0.2,-2.2) {$F(t) = F_m\cos(\omega t + \phi) = \mathrm{Re}\{\tilde{F}e^{j\omega t}\}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

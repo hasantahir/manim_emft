@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \fill[sky!40] (0,0) rectangle (4.5,1.1);
+  \fill[fog] (4.5,0) rectangle (9.5,1.1);
+  \fill[goldL!40] (9.5,0) rectangle (14,1.1);
+  \draw[line width=1.2pt] (0,0) rectangle (14,1.1);
+  \node[font=\sffamily\bfseries\small] at (2.25,0.55) {good dielectric};
+  \node[font=\sffamily\bfseries\small] at (7.0,0.55) {lossy medium};
+  \node[font=\sffamily\bfseries\small] at (11.75,0.55) {good conductor};
+  \draw[->, line width=1.3pt] (0,-0.4) -- (14.4,-0.4) node[right, lbl] {$\dfrac{\sigma}{\omega\varepsilon}$};
+  \foreach \x/\l in {4.5/{0.01}, 9.5/{100}} {\draw[line width=1pt] (\x,-0.25) -- (\x,-0.55) node[below, lbl, font=\small] {\l};}
+  \node[lbl, font=\scriptsize, text=inksoft, align=center] at (2.25,-1.15) {$\alpha \ll \beta$; $\vec{E}$, $\vec{H}$ nearly in phase\\ air, Teflon, FR4 at RF};
+  \node[lbl, font=\scriptsize, text=inksoft, align=center] at (7.0,-1.15) {both currents matter\\ seawater near 1 GHz};
+  \node[lbl, font=\scriptsize, text=inksoft, align=center] at (11.75,-1.15) {$\alpha \approx \beta$; $\eta$ small, $45^\circ$\\ metals; seawater at kHz};
+\end{tikzpicture}
+\end{document}

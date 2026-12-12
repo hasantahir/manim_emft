@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % real problem
+  \begin{scope}
+    \fill[ink!18] (-2.8,-1.6) rectangle (2.8,0);
+    \draw[line width=1.6pt] (-2.8,0) -- (2.8,0);
+    \node[lbl] at (0,-0.8) {grounded plane, $V = 0$};
+    \fill[efield] (0,1.6) circle (0.13); \node[text=efield, font=\small, anchor=west] at (0.15,1.75) {$+q$};
+    \draw[<->, line width=0.9pt] (-0.6,0) -- node[left, lbl] {$h$} (-0.6,1.6);
+    \foreach \a in {200,220,240,260,280,300,320,340} {
+      \pgfmathsetmacro{\c}{cos(\a)} \pgfmathsetmacro{\s}{sin(\a)}
+      % approximate curved lines to plane: from charge to plane foot
+      \pgfmathsetmacro{\xf}{1.6*\c/(-\s)*1.0}
+    }
+    \foreach \xf/\bx in {-2.2/-0.9,-1.2/-0.55,-0.5/-0.25,0.5/0.25,1.2/0.55,2.2/0.9} \draw[efl, -{Stealth[length=6pt]}] (0,1.6) .. controls (\bx,1.2) and (\xf,0.6) .. (\xf,0.02);
+    \draw[efl, -{Stealth[length=6pt]}] (0,1.6) -- (0,0.02);
+    \node[capt] at (0,2.4) {real problem};
+  \end{scope}
+  \node[font=\Large, text=ink] at (3.6,0.4) {$=$};
+  % image problem
+  \begin{scope}[shift={(7.2,0)}]
+    \draw[dashed, ink!60, line width=1pt] (-2.8,0) -- (2.8,0);
+    \node[lbl, text=ink!70, anchor=north west] at (1.0,-0.05) {$V = 0$};
+    \fill[efield] (0,1.6) circle (0.13); \node[text=efield, font=\small, anchor=west] at (0.15,1.75) {$+q$};
+    \fill[efield!50] (0,-1.6) circle (0.13); \node[text=efield!70, font=\small, anchor=west] at (0.15,-1.75) {$-q$ (image)};
+    \foreach \xf/\bx in {-2.2/-0.9,-1.2/-0.55,-0.5/-0.25,0.5/0.25,1.2/0.55,2.2/0.9} {
+      \draw[efl, -{Stealth[length=6pt]}] (0,1.6) .. controls (\bx,1.2) and (\xf,0.6) .. (\xf,0);
+      \draw[efl, opacity=0.45, -{Stealth[length=6pt]}] (\xf,0) .. controls (\xf,-0.6) and (\bx,-1.2) .. (0,-1.48);
+    }
+    \draw[efl, -{Stealth[length=6pt]}] (0,1.6) -- (0,-1.45);
+    \node[capt] at (0,2.4) {image problem};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
