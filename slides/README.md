@@ -53,6 +53,19 @@ Every slide's speaker notes begin with its clock window (50-minute lecture).
   `brocade/`, `scripts/`: the theme, unchanged from the programming decks apart from the
   footer reading its labels from the headmatter and the figure/video helpers.
 
+## EMC explorer (interactive calculators)
+
+`public/tools/emc-explorer.html` is one self-contained page with four calculators, each on
+its own hash: `#shielding` (skin depth, R, A, B, SE and slot leakage), `#smith` (|Γ|, VSWR,
+both L-network matches with component values, a line that rotates the point), `#antenna`
+(dipole of any length: pattern, D, beamwidth, R; two-element array) and `#link` (Friis link
+budget; differential- and common-mode cable emissions against the FCC Class B limits).
+
+* Open it straight from disk, or at `/tools/emc-explorer.html` while a deck is running.
+* `<Explorer tab="smith" />` (`components/Explorer.vue`) embeds it live in a slide.
+  `q="a-L=5"` presets controls by element id. Lectures 6, 8, 9 and 10 have a "Try It" slide.
+* `?embed` hides the page header; the slides add it.
+
 ## Adding a lecture
 
 1. Copy the headmatter of `lecture1.md` into `lectureN.md`; change `title`, `lectureTag`,

@@ -502,6 +502,40 @@ Clock 0:43 to 0:47 (4 min including discussion).
 -->
 
 ---
+glow: left
+---
+
+<div class="eyebrow">Try It · Live</div>
+
+# Link and Cable Explorer
+
+<div class="mt-3">
+<Explorer tab="link" :w="880" :h="290" />
+</div>
+
+<div class="grid grid-cols-3 gap-5 mt-1 text-sm leading-snug">
+<div class="try">
+
+It opens on the ribbon-cable exercise. Raise the harmonic: where does $E_D$ overtake $E_C$?
+
+</div>
+<div class="try">
+
+Halve $I_C$ with a ferrite. How many dB do you gain?
+
+</div>
+<div class="try">
+
+Friis: double the distance. Does $P_r$ fall by 6 dB?
+
+</div>
+</div>
+
+<!--
+Optional, 3 min, or homework. E_D grows as f squared and E_C as f, so they cross near 75 MHz for these currents; halving I_C gains 6 dB.
+-->
+
+---
 glow: right
 ---
 

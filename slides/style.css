@@ -515,3 +515,13 @@ body,
 .slidev-layout .compact td, .slidev-layout .compact th { padding-top: 0.28rem; padding-bottom: 0.28rem; }
 /* Uppercase labels must not turn sigma into Sigma */
 .slidev-layout .label .katex, .slidev-layout .eyebrow .katex, .slidev-layout th .katex, .slidev-layout .cue .katex { text-transform: none; }
+
+/* Prompts under a live explorer: one short task each, with a gold rule on the left. */
+.try {
+  border-left: 3px solid #E0A82E;
+  padding-left: 0.7rem;
+}
+
+.try p {
+  margin: 0;
+}
