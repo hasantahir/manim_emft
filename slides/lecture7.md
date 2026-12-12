@@ -842,6 +842,43 @@ A slot under the trace forces the current round it: a big loop, more inductance,
 glow: right
 ---
 
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Solve Laplace Numerically
+
+<div class="say small" mt-3>Have AI code a relaxation solver for the potential in a trough or around a strip.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write a Python relaxation solver for Laplace's equation in a rectangular trough with the lid at 1 V and the other walls at 0 V. Plot equipotentials and compare with the separation-of-variables series.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Numerical and series solutions agree to 1%
+- Field lines meet the walls at right angles
+- Compare with the conductive-paper measurement
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. A good extension: ask the AI to add a grounded plane and compare with the method of images.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember

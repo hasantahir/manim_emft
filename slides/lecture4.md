@@ -746,6 +746,43 @@ The energy flows along $\vec{E}\times\vec{H}$, straight out from the router.
 glow: right
 ---
 
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Simulate the Leapfrog
+
+<div class="say small" mt-3>Have AI write a 1D FDTD simulation of E and H stepping past each other.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write a 1D FDTD simulation in Python of a Gaussian pulse travelling in free space and then into a dielectric with εr = 4. Animate E in red and H in blue, and print the measured speed in each region.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Measured speed in the dielectric is c/2
+- η changes from 377 Ω to 188 Ω: check E/H
+- Compare with the leapfrog video
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. If the pulse blows up, ask the AI about the Courant condition; that is a good learning moment.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember

@@ -968,6 +968,43 @@ Born in Edinburgh, studied at Edinburgh and Cambridge, professor at Marischal Co
 glow: right
 ---
 
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Your Own Spectrum Plotter
+
+<div class="say small" mt-3>Build a tool that shows how rise time shapes the spectrum of any clock.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write a Python script that plots the spectrum envelope of a trapezoidal clock with frequency f, duty cycle 50% and rise time tr, on log-log axes, with both corner frequencies marked. Let me change tr with a slider.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Corners at 1/(πτ) and 1/(πtr), slopes −20 and −40 dB/decade
+- Halve tr: the second corner moves up by 2×
+- Compare with the tinySA trace from today's demo
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. Point out that the script would take an hour by hand and five minutes with AI; the learning is in the checks.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember

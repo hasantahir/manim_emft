@@ -751,6 +751,43 @@ An L-network (the worked example today, at 1 GHz) moves the point to the centre 
 glow: right
 ---
 
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Match Across a Band
+
+<div class="say small" mt-3>Design an L-network that works over a band, not just at one frequency.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Design an L-network to match a 25 − j15 Ω load to 50 Ω at 2.4 GHz, then write Python to plot |Γ| and VSWR from 2.3 to 2.5 GHz. Suggest how to widen the bandwidth.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Follow the same path on the Smith chart tab
+- |Γ| = 0 at 2.4 GHz
+- Check the sweep on the NanoVNA
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. Have students compare the two L-network solutions; one is usually broader.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember

@@ -677,6 +677,43 @@ Optional, 3 min. A short centre-fed wire has a triangular current, not the unifo
 -->
 
 ---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Patterns for Any Dipole
+
+<div class="say small" mt-3>Plot radiation patterns for any dipole length and watch the doughnut change.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write Python that plots the far-field pattern of a centre-fed dipole of length L (from 0.1λ to 2λ), in polar and 3D, and reports directivity.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Short dipole: sin θ and D = 1.5
+- Half-wave dipole: D ≈ 1.64
+- Compare with the doughnut demo and the antenna tab
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. Beyond L = 1.25λ the main lobe splits; let students find it themselves.
+-->
+
+---
 glow: left
 ---
 

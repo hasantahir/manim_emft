@@ -751,6 +751,43 @@ Low-frequency magnetic shielding needs thick or high-$\mu$ material (next lectur
 -->
 
 ---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# A Skin-Depth Explorer
+
+<div class="say small" mt-3>Build a tool that compares skin depth for any metal from 50 Hz to 10 GHz.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write a Python tool that plots skin depth against frequency, on log-log axes, for copper, aluminium, steel (μr = 200) and stainless steel, and tells me the thickness needed for 5 skin depths at a frequency I choose.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Copper at 1 MHz: about 66 μm
+- Slope of −1/2 on log-log axes
+- Steel is thinner than copper despite lower σ: explain why
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. The steel result surprises students; it is μr doing the work.
+-->
+
+---
 glow: left
 ---
 

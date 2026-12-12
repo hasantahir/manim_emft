@@ -81,6 +81,11 @@ Each lecture deck follows the same routine (added by `scripts/add_active_learnin
   procedure; the full run sheets, safety notes and kit list are in the "ENG3023 lecture demos:
   run sheets" document.
 * **Skills you used today** on every summary slide, top right.
+* **Go further with AI** (before the summary, added by `scripts/add_genai.py`): one task that uses
+  GenAI as a tool to do more than students could by hand (a spectrum plotter, an FDTD sim, a
+  Laplace solver, a band-wide matching design...), an example prompt, and how to verify the
+  result against a hand check, the EMC explorer or the live demo. AI use is expected, not policed;
+  students note the tool and prompt and add good prompts to a class library.
 
 The new slides add about 12 minutes; the clock windows in the older notes do not include them.
 Make room by setting the video after each demo as pre-lecture viewing.

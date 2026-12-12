@@ -783,6 +783,43 @@ Faraday's law gives the three cures: **smaller loop** (twist the pair), **more d
 -->
 
 ---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Model the Motor Cable
+
+<div class="say small" mt-3>Sweep loop area and distance to see how much EMF a nearby motor cable induces.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write Python that computes the EMF induced in a rectangular loop of width w and length l, at distance d from a long wire carrying 10 A at 50 Hz, and plots EMF against loop area and against d.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Hand-calculate one point with Faraday's law
+- Doubling the area doubles the EMF; check the code agrees
+- Compare with the loop-area demo
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. Students often forget the field falls as 1/d; the hand check catches a uniform-field shortcut.
+-->
+
+---
 glow: left
 ---
 

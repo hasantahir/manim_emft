@@ -678,6 +678,43 @@ Optional, 3 min, or homework. E_D grows as f squared and E_C as f, so they cross
 glow: right
 ---
 
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Plan a Pre-Compliance Test
+
+<div class="say small" mt-3>Let AI draft a pre-compliance test plan and link budget for an IoT sensor node.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Draft a radiated-emissions pre-compliance test plan for a battery IoT node with a USB cable, using a near-field probe and a tinySA. Then compute a Friis link budget at 868 MHz for 1 km with 14 dBm transmit power.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Free-space path loss by hand: about 91 dB
+- Are the cable and ferrite steps in the plan?
+- Compare with the RSSI measurement from class
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. This is close to what a graduate EMC engineer would be asked to draft in week one.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember

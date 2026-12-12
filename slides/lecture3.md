@@ -803,6 +803,43 @@ The material has not changed; the frequency decides which term in $\nabla\times\
 glow: right
 ---
 
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# AI as Your Vector-Calculus Tutor
+
+<div class="say small" mt-3>Use AI as a patient tutor, then check its algebra with SymPy.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Act as a Socratic tutor. Don't give me the answer: ask me questions until I can explain why the field (−y, x, 0) has curl but no divergence. Then show SymPy code that checks it.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Run the SymPy code yourself
+- Check Stokes' theorem on a unit circle by hand
+- Explain it to a neighbour without notes
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. The Socratic instruction matters: without it, AI simply hands over the answer.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember
