@@ -1,10 +1,17 @@
 [project]
-name = "manimations"
-version = "0.1.0"
-description = "Add your description here"
+name = "manim-emft"
+version = "0.2.0"
+description = "Manim animations and TikZ figures for electromagnetic field theory and EMC teaching"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "manim>=0.20.1",
     "setuptools>=82.0.1",
+]
+
+[project.optional-dependencies]
+# Only the scripts in magnetostatics/archive/ need these (voice-over experiments).
+archive = [
+    "manim-voiceover[gtts]>=0.4.0",
+    "manim-physics>=0.2.4",
 ]

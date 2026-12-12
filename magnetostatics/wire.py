@@ -1,10 +1,14 @@
 # manim -pqh main.py WireAttraction -- Renders class in high quality and immediately plays video
 # manim -pqk for the best quality renndering, but takes much longer to render
 
-from tkinter import LEFT
+
+from pathlib import Path
 
 from manim import *
+
 import numpy as np
+
+STILLS = Path(__file__).resolve().parent / "stills"  # slide stills saved by this scene
 
 class WireAttraction(ThreeDScene):
     def construct(self):
@@ -58,7 +62,7 @@ class WireAttraction(ThreeDScene):
         self.play(Create(i1_arrow), Write(lbl_i1), Create(i2_arrow), Write(lbl_i2))
         self.wait(0.5)
         
-        self.camera.get_image().save("Slide_1_magnetic_field.png")
+        self.camera.get_image().save(STILLS / "Slide_1_magnetic_field.png")
 
         # =======================================================
         # ACT 2: Magnetic Fields (5 clustered rings, tapering thickness)
@@ -101,7 +105,7 @@ class WireAttraction(ThreeDScene):
         self.play(Create(b2_vec), Write(lbl_b2))
         self.wait(1)
         
-        self.camera.get_image().save("Slide_2_magnetic_field_2_wires.png")
+        self.camera.get_image().save(STILLS / "Slide_2_magnetic_field_2_wires.png")
 
         # =======================================================
         # ACT 3: Lorentz Force, Right Hand Rule & Color Formulas
@@ -148,7 +152,7 @@ class WireAttraction(ThreeDScene):
         self.stop_ambient_camera_rotation()
         
         
-        self.camera.get_image().save("Slide_3_two_wires.png")
+        self.camera.get_image().save(STILLS / "Slide_3_two_wires.png")
 
         # =======================================================
         # ACT 4: The Physical Attraction
@@ -173,4 +177,4 @@ class WireAttraction(ThreeDScene):
         )
         self.wait(2)
         
-        self.camera.get_image().save("Slide_4_biot_savart.png")
+        self.camera.get_image().save(STILLS / "Slide_4_biot_savart.png")

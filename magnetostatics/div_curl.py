@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from manim import *
+
+STILLS = Path(__file__).resolve().parent / "stills"  # slide stills saved by this scene
 
 class ElectromagneticsVectorFields(Scene):
     def construct(self):
@@ -45,7 +49,7 @@ class ElectromagneticsVectorFields(Scene):
         # ------------------------------------------
         # SAVE SCENE 1 FRAME FOR SLIDES
         # ------------------------------------------
-        self.camera.get_image().save("Slide_1_Electric_Divergence.png")
+        self.camera.get_image().save(STILLS / "Slide_1_Electric_Divergence.png")
         
         self.play(
             FadeOut(div_field), 
@@ -103,7 +107,7 @@ class ElectromagneticsVectorFields(Scene):
         # ------------------------------------------
         # SAVE SCENE 2 FRAME FOR SLIDES
         # ------------------------------------------
-        self.camera.get_image().save("Slide_2_Magnetic_Curl_Div.png")
+        self.camera.get_image().save(STILLS / "Slide_2_Magnetic_Curl_Div.png")
         
         # Wrap up
         self.play(
