@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % divergence theorem: closed surface around volume
+  \begin{scope}
+    \shade[ball color=sky!40, opacity=0.6] (0,0) ellipse (2.0 and 1.5);
+    \draw[line width=1.3pt] (0,0) ellipse (2.0 and 1.5);
+    \foreach \a in {20,80,140,200,260,320} \draw[line width=1.4pt, teal, -{Stealth[length=7pt]}] ({2.0*cos(\a)},{1.5*sin(\a)}) -- ({2.75*cos(\a)},{2.15*sin(\a)});
+    \node[lbl] at (0,0) {$V$};
+    \node[lbl, text=teal] at (2.55,1.65) {$d\vec{S}$};
+    \node[capt] at (0,2.75) {DIVERGENCE THEOREM};
+    \node[lbl, font=\normalsize] at (0,-2.55) {$\displaystyle\oint_S \vec{A}\cdot d\vec{S} = \int_V \nabla\cdot\vec{A}\,dV$};
+  \end{scope}
+  % Stokes: open surface bounded by contour
+  \begin{scope}[xshift=7.2cm]
+    \fill[goldL!25] (0,-0.2) ellipse (2.1 and 0.8);
+    \draw[gold, line width=0.6pt] (-2.1,-0.2) .. controls (-1.6,1.6) and (1.6,1.6) .. (2.1,-0.2);
+    \draw[line width=1.8pt, ink, decoration={markings, mark=at position 0.3 with {\arrow{Stealth[length=9pt]}}, mark=at position 0.8 with {\arrow{Stealth[length=9pt]}}}, postaction={decorate}] (0,-0.2) ellipse (2.1 and 0.8);
+    \draw[line width=1.4pt, teal, -{Stealth[length=7pt]}] (0,0.95) -- (0,2.0) node[right, text=teal] {$d\vec{S}$};
+    \node[lbl] at (0.5,0.35) {$S$};
+    \node[lbl] at (2.45,-0.65) {$C$};
+    \node[capt] at (0,2.75) {STOKES'S THEOREM};
+    \node[lbl, font=\normalsize] at (0,-2.55) {$\displaystyle\oint_C \vec{A}\cdot d\vec{l} = \int_S (\nabla\times\vec{A})\cdot d\vec{S}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

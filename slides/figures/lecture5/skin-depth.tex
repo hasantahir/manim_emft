@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % conductor block
+  \shade[left color=ink!25, right color=ink!5] (2,0) rectangle (9.2,4.2);
+  \draw[line width=1.2pt] (2,0) -- (2,4.2);
+  \node[lbl, text=inksoft] at (7.5,3.85) {good conductor};
+  \node[lbl, text=inksoft] at (1.0,3.85) {air};
+  \draw[->] (0,0) -- (9.6,0) node[right, lbl] {$z$};
+  \draw[->] (2,0) -- (2,4.4) node[above, lbl] {$|E|$};
+  \draw[efield, line width=2.2pt, domain=2:9.2, samples=100] plot (\x, {3.4*exp(-(\x-2)/1.3)});
+  \fill[efield] (2,3.4) circle (0.08); \node[lbl, anchor=east] at (1.95,3.4) {$E_0$};
+  \fill[efield] (3.3,{3.4*exp(-1)}) circle (0.08);
+  \draw[ink!50, dashed, line width=0.9pt] (2,{3.4*exp(-1)}) node[left, lbl] {$E_0/e$} -- (3.3,{3.4*exp(-1)}) -- (3.3,0) node[below, lbl] {$\delta$};
+  \draw[ink!40, dashed, line width=0.8pt] (4.6,0) node[below, lbl] {$2\delta$} -- (4.6,{3.4*exp(-2)});
+  \draw[ink!40, dashed, line width=0.8pt] (5.9,0) node[below, lbl] {$3\delta$} -- (5.9,{3.4*exp(-3)});
+  \node[lbl, text=efield, anchor=west] at (4.0,2.0) {$|E| = E_0\,e^{-z/\delta}$};
+  \node[lbl, font=\small, align=left, anchor=west] at (6.2,1.0) {37\% at $\delta$, 14\% at $2\delta$,\\ 5\% at $3\delta$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \k/\lab in {0/{t = 0}, 1/{t = T/4}, 2/{t = T/2}} {
+    \begin{scope}[yshift={-\k*2.3cm}]
+      \draw[->] (0,0) -- (9.4,0) node[right, lbl] {$z$};
+      \draw[efield, line width=1.8pt, domain=0:9, samples=120, smooth] plot (\x, {0.85*cos(deg(2*pi*\x/4 - \k*pi/2))});
+      \pgfmathsetmacro{\zc}{\k*1.0}
+      \fill[ink] (\zc,0.85) circle (0.09);
+      \draw[ink!45, dashed, line width=0.8pt] (\zc,0.85) -- (\zc,-0.95);
+      \node[lbl, font=\small, fill=sky!35, rounded corners=2pt, inner sep=3pt, anchor=east] at (-0.3,0) {$\lab$};
+    \end{scope}
+  }
+  \draw[gold, line width=1.6pt, -{Stealth[length=8pt]}] (0,-5.65) -- node[below, text=gold, font=\small] {$\Delta z = u_p\,\Delta t$} (2,-5.65);
+  \draw[<->, line width=0.9pt] (0,1.25) -- node[above, lbl, font=\small] {$\lambda = 2\pi/\beta$} (4,1.25);
+\end{tikzpicture}
+\end{document}

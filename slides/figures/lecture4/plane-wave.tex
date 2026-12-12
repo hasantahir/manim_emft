@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}[x={(1cm,0cm)}, y={(-0.55cm,-0.42cm)}, z={(0cm,1cm)}]
+  % axes: propagation along "z" drawn to the right -> use x-screen as z
+  \def\L{9.6}
+  \draw[->, line width=1.2pt] (0,0,0) -- (\L+0.6,0,0) node[right, lbl] {$z$};
+  \draw[->, line width=1.2pt] (0,0,0) -- (0,0,2.2) node[above, lbl] {$x$};
+  \draw[->, line width=1.2pt] (0,0,0) -- (0,2.6,0) node[below left, lbl] {$y$};
+  % E along x (vertical), H along y (depth)
+  \foreach \t in {0,0.15,...,9.45} {
+    \pgfmathsetmacro{\e}{1.6*cos(deg(2*pi*\t/4.8))}
+    \draw[efield, line width=0.7pt, opacity=0.65] (\t,0,0) -- (\t,0,\e);
+    \draw[hfield, line width=0.7pt, opacity=0.65] (\t,0,0) -- (\t,\e*1.1,0);
+  }
+  \draw[efield, line width=2pt, domain=0:\L, samples=160, smooth] plot (\x, 0, {1.6*cos(deg(2*pi*\x/4.8))});
+  \draw[hfield, line width=2pt, domain=0:\L, samples=160, smooth] plot (\x, {1.76*cos(deg(2*pi*\x/4.8))}, 0);
+  \node[text=efield, font=\large] at (0.3,0,2.0) {$\vec{E} = \hat{x}E_x$};
+  \node[text=hfield, font=\large] at (1.3,2.6,0) {$\vec{H} = \hat{y}H_y$};
+  \draw[line width=2.4pt, -{Stealth[length=10pt]}, draw=goldL!80!ink] (6.0,0,2.3) -- (8.4,0,2.3) node[right, text=gold, font=\large] {$\vec{S} = \vec{E}\times\vec{H}$};
+  \draw[<->, line width=1pt] (2.4,0,-1.9) -- node[below, lbl] {$\lambda$} (7.2,0,-1.9);
+\end{tikzpicture}
+\end{document}

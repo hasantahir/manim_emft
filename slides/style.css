@@ -511,3 +511,7 @@ body,
 .slidev-layout table.compact { font-size: 0.92rem; }
 .slidev-layout table.compact td { padding: 0.32rem 0.9rem 0.32rem 0; }
 .slidev-layout .eq .katex-display { margin: 0.4rem 0; }
+.slidev-layout .compact table { font-size: 0.92rem; }
+.slidev-layout .compact td, .slidev-layout .compact th { padding-top: 0.28rem; padding-bottom: 0.28rem; }
+/* Uppercase labels must not turn sigma into Sigma */
+.slidev-layout .label .katex, .slidev-layout .eyebrow .katex, .slidev-layout th .katex, .slidev-layout .cue .katex { text-transform: none; }
