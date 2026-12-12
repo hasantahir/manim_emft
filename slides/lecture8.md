@@ -587,6 +587,40 @@ Clock 0:44 to 0:47 (3 min). More sections, or a path that stays close to the cen
 -->
 
 ---
+glow: left
+---
+
+<div class="eyebrow">Try It · Live</div>
+
+# Smith Chart Explorer
+
+<div class="mt-3">
+<Explorer tab="smith" :w="880" :h="290" />
+</div>
+
+<div class="grid grid-cols-3 gap-5 mt-1 text-sm leading-snug">
+<div class="try">
+
+It opens on $20 + j40\ \Omega$ at 1 GHz. Match 1 is the network we just designed.
+
+</div>
+<div class="try">
+
+Try $100 + j50\ \Omega$. Why are there only two matches now?
+
+</div>
+<div class="try">
+
+Slide the line length. The point circles at constant $|\Gamma|$, so VSWR never changes.
+
+</div>
+</div>
+
+<!--
+Optional, 3 min. 100 + j50 has r = 2 > 1, so only the shunt-first networks exist.
+-->
+
+---
 glow: right
 ---
 

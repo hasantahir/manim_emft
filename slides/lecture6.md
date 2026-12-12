@@ -600,6 +600,40 @@ Clock 0:44 to 0:48 (4 min).
 glow: left
 ---
 
+<div class="eyebrow">Try It · Live</div>
+
+# Shielding Explorer
+
+<div class="mt-3">
+<Explorer tab="shielding" :w="880" :h="290" />
+</div>
+
+<div class="grid grid-cols-3 gap-5 mt-1 text-sm leading-snug">
+<div class="try">
+
+It opens on the worked example: 0.5 mm copper at 1 MHz. Check $\delta$, $A$, $R$ and $SE \approx 174$ dB.
+
+</div>
+<div class="try">
+
+Choose a magnetic source 10 cm away and slide down to 1 kHz. Which term collapses?
+
+</div>
+<div class="try">
+
+Add a 5 cm slot and go to 1 GHz. What limits the enclosure now?
+
+</div>
+</div>
+
+<!--
+Optional, 3 min, or set as homework. The page is slides/public/tools/emc-explorer.html; it runs offline.
+-->
+
+---
+glow: left
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember

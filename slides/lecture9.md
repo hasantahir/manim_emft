@@ -541,6 +541,40 @@ Clock 0:42 to 0:48 (6 min). The limit quoted is the FCC Class B value for 88 to 
 glow: left
 ---
 
+<div class="eyebrow">Try It · Live</div>
+
+# Dipole Explorer
+
+<div class="mt-3">
+<Explorer tab="antenna" q="a-L=5" :w="880" :h="290" />
+</div>
+
+<div class="grid grid-cols-3 gap-5 mt-1 text-sm leading-snug">
+<div class="try">
+
+It opens on a $0.05\lambda$ dipole, the 15 cm wire at 100 MHz. Why is $R$ a quarter of our 1.97 $\Omega$?
+
+</div>
+<div class="try">
+
+Grow it to $\lambda/2$. Watch $D$ reach 1.64 and $R$ reach 73 $\Omega$.
+
+</div>
+<div class="try">
+
+Past $\lambda$ the broadside lobe splits. Where does the power go?
+
+</div>
+</div>
+
+<!--
+Optional, 3 min. A short centre-fed wire has a triangular current, not the uniform current of the Hertzian dipole, so R is a quarter: 0.49 ohm.
+-->
+
+---
+glow: left
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember

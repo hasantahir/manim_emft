@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMC explorer</title>
+<meta name="claude:search" content="Interactive calculators for an electromagnetic compatibility course: shielding effectiveness and skin depth of a metal sheet, a Smith chart with L-network matching, dipole and two-element array radiation patterns, and Friis link and cable emission estimates. Students move sliders and the charts, chart points and numbers update at once.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffcee,#0b1726);--card:light-dark(#ffffff,#11233a);--ink:light-dark(#093867,#eef1f6);--soft:light-dark(#4a6585,#a9b9cf);--line:light-dark(#d9dfe8,#29415f);--grid:light-dark(#e6eaf0,#1d3350);--e:light-dark(#c62828,#ff6b66);--h:light-dark(#1565c0,#6aa9ff);--gold:light-dark(#b07d10,#e7b648);--teal:light-dark(#19595b,#5cc2c4);--purple:light-dark(#6a1b9a,#c792ea);--band:light-dark(#093867,#06101c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Quicksand,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:20px max(4vw,16px) 0}
+header h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 4px;font-weight:700}
+header p{margin:0 0 14px;color:#cfdced;max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#cfdced;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding:20px max(4vw,16px) 40px;max-width:1320px;margin:0 auto}
+section{display:none}section.on{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){section.on{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ctl h2{font-size:20px;margin:0 0 4px}
+.ctl p.lead{margin:0 0 12px;color:var(--soft);font-size:15px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+label output{float:right;font-weight:700;color:var(--ink)}
+input[type=range]{width:100%;height:32px;accent-color:var(--gold)}
+input[type=number],select{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:24px;line-height:1.15}
+.kv span{font-size:13px;color:var(--soft)}
+.kv.big b{color:var(--gold)}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+svg{display:block;width:100%;height:auto;font-family:Quicksand,system-ui,sans-serif}
+.note{font-size:14px;color:var(--soft);margin:10px 2px 0}
+.warn{color:var(--e);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+.embed header{display:none}.embed main{padding:16px 20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>EMC explorer</h1>
+  <p>Move the sliders and watch the physics respond. Companion to the ENG3023 lectures on shielding, matching and antennas.</p>
+  <nav id="tabs">
+    <a href="#shielding">Shielding</a>
+    <a href="#smith">Smith chart</a>
+    <a href="#antenna">Antennas</a>
+    <a href="#link">Links and cables</a>
+  </nav>
+</header>
+<main>
+
+<section id="shielding">
+  <div class="ctl">
+    <h2>A metal sheet as a shield</h2>
+    <p class="lead">Lectures 5 and 6: skin depth, reflection loss <i>R</i>, absorption loss <i>A</i>, re-reflections <i>B</i>, and the slot that undoes it all.</p>
+    <label for="s-mat">Metal</label>
+    <select id="s-mat"></select>
+    <label for="s-t">Thickness <output id="s-to"></output></label>
+    <input id="s-t" type="range" min="0" max="1000" value="675">
+    <label for="s-f">Frequency <output id="s-fo"></output></label>
+    <input id="s-f" type="range" min="0" max="1000" value="556">
+    <div class="chips" id="s-fp"></div>
+    <label for="s-src">Source</label>
+    <select id="s-src">
+      <option value="pw">Plane wave (far field)</option>
+      <option value="h">Magnetic source (loop, motor, transformer)</option>
+      <option value="e">Electric source (short wire, high voltage)</option>
+    </select>
+    <label for="s-r">Distance from source <output id="s-ro"></output></label>
+    <input id="s-r" type="range" min="0" max="1000" value="500">
+    <label for="s-l">Longest slot or seam <output id="s-lo"></output></label>
+    <input id="s-l" type="range" min="0" max="1000" value="0">
+  </div>
+  <div>
+    <div class="out" id="s-out"></div>
+    <div class="fig"><svg id="s-plot" viewBox="0 0 760 380" role="img" aria-label="Shielding effectiveness against frequency"></svg></div>
+    <p class="note" id="s-note"></p>
+  </div>
+</section>
+
+<section id="smith">
+  <div class="ctl">
+    <h2>Smith chart and L-network match</h2>
+    <p class="lead">Lecture 8 and Tutorial 2: plot a load, read |Γ| and VSWR, then see both two-part matches.</p>
+    <div class="row">
+      <div><label for="m-r">R<sub>L</sub> (Ω)</label><input id="m-r" type="number" value="20" step="1"></div>
+      <div><label for="m-x">X<sub>L</sub> (Ω)</label><input id="m-x" type="number" value="40" step="1"></div>
+    </div>
+    <div class="row">
+      <div><label for="m-z0">Z<sub>0</sub> (Ω)</label><input id="m-z0" type="number" value="50" step="1"></div>
+      <div><label for="m-f">Frequency (MHz)</label><input id="m-f" type="number" value="1000" step="10"></div>
+    </div>
+    <div class="chips" id="m-pre"></div>
+    <label for="m-d">Line between load and network <output id="m-do"></output></label>
+    <input id="m-d" type="range" min="0" max="500" value="0">
+    <label>Show</label>
+    <div class="chips"><button id="m-y" aria-pressed="true">Admittance grid</button><button class="mt" aria-pressed="true">Match 1</button><button class="mt" aria-pressed="true">Match 2</button><button class="mt" aria-pressed="true">Match 3</button><button class="mt" aria-pressed="true">Match 4</button></div>
+  </div>
+  <div>
+    <div class="out" id="m-out"></div>
+    <div class="two">
+      <div class="fig"><svg id="m-chart" viewBox="-30 0 480 420" role="img" aria-label="Smith chart with the load and the matching paths"></svg></div>
+      <div class="fig scroll"><table id="m-tab"></table><p class="note" id="m-note"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="antenna">
+  <div class="ctl">
+    <h2>Dipoles and arrays</h2>
+    <p class="lead">Lectures 9 and 10: a centre-fed dipole with a sinusoidal current, and two elements with a phase shift.</p>
+    <label for="a-L">Dipole length <output id="a-Lo"></output></label>
+    <input id="a-L" type="range" min="1" max="150" value="50">
+    <div class="chips" id="a-pre"></div>
+    <label for="a-db">Pattern scale</label>
+    <select id="a-db"><option value="lin">Linear power</option><option value="db">Decibels (30 dB range)</option></select>
+    <label for="a-d">Array spacing <output id="a-do"></output></label>
+    <input id="a-d" type="range" min="5" max="200" value="50">
+    <label for="a-al">Phase of element 2 <output id="a-alo"></output></label>
+    <input id="a-al" type="range" min="-180" max="180" value="0">
+    <div class="chips" id="a-apre"></div>
+  </div>
+  <div>
+    <div class="out" id="a-out"></div>
+    <div class="two">
+      <div class="fig"><svg id="a-pat" viewBox="0 0 400 420" role="img" aria-label="Dipole E-plane radiation pattern"></svg></div>
+      <div class="fig"><svg id="a-arr" viewBox="0 0 400 420" role="img" aria-label="Two-element array factor"></svg></div>
+    </div>
+    <p class="note" id="a-note"></p>
+  </div>
+</section>
+
+<section id="link">
+  <div class="ctl">
+    <h2>Friis link and cable emissions</h2>
+    <p class="lead">Lecture 10: received power between two antennas, and the field radiated by a cable's differential- and common-mode currents.</p>
+    <div class="row">
+      <div><label for="l-pt">P<sub>t</sub> (dBm)</label><input id="l-pt" type="number" value="30" step="1"></div>
+      <div><label for="l-f">Frequency (MHz)</label><input id="l-f" type="number" value="1000" step="10"></div>
+    </div>
+    <div class="row">
+      <div><label for="l-gt">G<sub>t</sub> (dBi)</label><input id="l-gt" type="number" value="2.15" step="0.5"></div>
+      <div><label for="l-gr">G<sub>r</sub> (dBi)</label><input id="l-gr" type="number" value="2.15" step="0.5"></div>
+    </div>
+    <label for="l-r">Distance <output id="l-ro"></output></label>
+    <input id="l-r" type="range" min="0" max="1000" value="333">
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0 4px">
+    <div class="row">
+      <div><label for="c-L">Cable length (m)</label><input id="c-L" type="number" value="1" step="0.1" min="0.05"></div>
+      <div><label for="c-s">Wire spacing (mm)</label><input id="c-s" type="number" value="1.27" step="0.1" min="0.01"></div>
+    </div>
+    <div class="row">
+      <div><label for="c-id">I<sub>D</sub> (mA)</label><input id="c-id" type="number" value="20" step="1" min="0"></div>
+      <div><label for="c-ic">I<sub>C</sub> (µA)</label><input id="c-ic" type="number" value="20" step="1" min="0"></div>
+    </div>
+    <label for="c-f">Harmonic frequency <output id="c-fo"></output></label>
+    <input id="c-f" type="range" min="0" max="1000" value="0">
+  </div>
+  <div>
+    <div class="out" id="l-out"></div>
+    <div class="fig"><svg id="c-plot" viewBox="0 0 760 360" role="img" aria-label="Cable emissions against frequency with the limit"></svg></div>
+    <p class="note" id="l-note"></p>
+  </div>
+</section>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const PI = Math.PI, MU0 = 4e-7 * PI, EPS0 = 8.854187817e-12, C0 = 299792458, ETA0 = 376.73;
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+
+// ---------- helpers ----------
+const SI = [[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+function si(v, u, d = 3) {
+  if (!isFinite(v)) return '∞ ' + u;
+  if (v === 0) return '0 ' + u;
+  const a = Math.abs(v);
+  for (const [m, p] of SI) if (a >= m * 0.9995) return String(+(v / m).toPrecision(d)) + ' ' + p + u;
+  return v.toExponential(2) + ' ' + u;
+}
+const fx = (v, d = 1) => (isFinite(v) ? v.toFixed(d) : '∞');
+const logmap = (s, a, b) => 10 ** (Math.log10(a) + (Math.log10(b) - Math.log10(a)) * s / 1000);
+const unlog = (v, a, b) => Math.round(1000 * (Math.log10(v) - Math.log10(a)) / (Math.log10(b) - Math.log10(a)));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kv = (label, val, big) => `<div class="kv${big ? ' big' : ''}"><b>${val}</b><span>${label}</span></div>`;
+// complex numbers as [re, im]
+const cadd = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cdiv = (a, b) => { const d = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+const cabs = a => Math.hypot(a[0], a[1]);
+const cexp = a => { const m = Math.exp(a[0]); return [m * Math.cos(a[1]), m * Math.sin(a[1])]; };
+const gam = z => cdiv(csub(z, [1, 0]), cadd(z, [1, 0]));
+const ungam = g => cdiv(cadd([1, 0], g), csub([1, 0], g));
+const inv = z => cdiv([1, 0], z);
+
+// log-x line chart
+function chart(svg, o) {
+  const W = 760, H = o.h || 380, L = 58, R = 120, T = 18, B = 44;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const X = f => L + (W - L - R) * (Math.log10(f) - Math.log10(o.x0)) / (Math.log10(o.x1) - Math.log10(o.x0));
+  const Y = v => T + (H - T - B) * (1 - (Math.min(Math.max(v, o.y0), o.y1) - o.y0) / (o.y1 - o.y0));
+  let s = '';
+  const ticks = o.ticks || [];
+  if (!o.ticks) for (let e = Math.ceil(Math.log10(o.x0)); e <= Math.log10(o.x1) + 1e-9; e++) ticks.push(10 ** e);
+  for (const tk of ticks) {
+    const x = X(tk);
+    s += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="var(--grid)"/>`;
+    s += `<text x="${x}" y="${H - B + 18}" text-anchor="middle" font-size="13" fill="var(--soft)">${esc(si(tk, 'Hz', 2))}</text>`;
+  }
+  for (let v = o.y0; v <= o.y1 + 1e-9; v += o.dy) {
+    const y = Y(v);
+    s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--grid)"/>`;
+    s += `<text x="${L - 8}" y="${y + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${v}</text>`;
+  }
+  s += `<text x="16" y="${(T + H - B) / 2}" font-size="13" fill="var(--soft)" transform="rotate(-90 16 ${(T + H - B) / 2})" text-anchor="middle">${esc(o.ylab)}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 6}" font-size="13" fill="var(--soft)" text-anchor="middle">frequency</text>`;
+  const used = [];
+  for (const sr of o.series) {
+    const d = sr.pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+    s += `<path d="${d}" fill="none" stroke="${sr.c}" stroke-width="${sr.w || 2.5}" ${sr.dash ? `stroke-dasharray="${sr.dash}"` : ''} stroke-linejoin="round"/>`;
+    let ly = Y(sr.pts[sr.pts.length - 1][1]) + 4;
+    for (const u of used) if (Math.abs(u - ly) < 15) ly = u + 15 * Math.sign(ly - u || 1);
+    used.push(ly);
+    s += `<text x="${W - R + 8}" y="${ly}" font-size="14" font-weight="700" fill="${sr.c}">${esc(sr.label)}</text>`;
+  }
+  if (o.mark) {
+    const x = X(o.mark);
+    s += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 4"/>`;
+    for (const m of o.dots || []) s += `<circle cx="${x}" cy="${Y(m[0])}" r="5" fill="${m[1]}"/>`;
+  }
+  s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="none" stroke="var(--line)"/>`;
+  svg.innerHTML = s;
+}
+
+// ---------- 1. shielding ----------
+const MATS = [
+  {n: 'Copper', s: 5.8e7, mu: 1}, {n: 'Aluminium', s: 3.82e7, mu: 1},
+  {n: 'Steel (µr ≈ 1000)', s: 1.0e7, mu: 1000}, {n: 'Mu-metal (µr ≈ 20 000)', s: 1.6e6, mu: 20000},
+  {n: 'Brass', s: 1.5e7, mu: 1}, {n: 'Conductive paint (nickel)', s: 1.0e5, mu: 1}];
+$('s-mat').innerHTML = MATS.map((m, i) => `<option value="${i}">${esc(m.n)}</option>`).join('');
+const FP = [[50, '50 Hz'], [1e3, '1 kHz'], [1e6, '1 MHz'], [1e8, '100 MHz'], [1e9, '1 GHz']];
+$('s-fp').innerHTML = FP.map(p => `<button data-f="${p[0]}">${p[1]}</button>`).join('');
+const sF = s => logmap(s, 10, 1e10), sT = s => logmap(s, 1e-6, 1e-2), sR = s => logmap(s, 0.01, 10);
+const sL = s => s == 0 ? 0 : logmap(s, 1e-3, 1);
+
+function terms(f, t, m, src, r) {
+  const w = 2 * PI * f, mu = MU0 * m.mu;
+  const delta = 1 / Math.sqrt(PI * f * mu * m.s);
+  const es = [Math.sqrt(w * mu / (2 * m.s)), Math.sqrt(w * mu / (2 * m.s))];
+  const lam = C0 / f, kr = 2 * PI * r / lam;
+  let zw = ETA0;
+  if (src === 'h' && kr < 1) zw = ETA0 * kr;
+  if (src === 'e' && kr < 1) zw = ETA0 / kr;
+  const R = 20 * Math.log10(zw / (4 * cabs(es)));
+  const A = 8.686 * t / delta;
+  const q = cdiv(csub([zw, 0], es), cadd([zw, 0], es));
+  const e2 = cexp([-2 * t / delta, -2 * t / delta]);
+  const B = 20 * Math.log10(cabs(csub([1, 0], cmul(cmul(q, q), e2))));
+  return {delta, es: cabs(es), zw, R, A, B, SE: Math.max(R + A + B, 0), kr};
+}
+function shield() {
+  const m = MATS[+$('s-mat').value], f = sF(+$('s-f').value), t = sT(+$('s-t').value);
+  const src = $('s-src').value, r = sR(+$('s-r').value), l = sL(+$('s-l').value);
+  $('s-fo').textContent = si(f, 'Hz'); $('s-to').textContent = si(t, 'm'); $('s-ro').textContent = si(r, 'm');
+  $('s-lo').textContent = l ? si(l, 'm') : 'none';
+  $('s-r').disabled = src === 'pw';
+  const T = terms(f, t, m, src, r), lam = C0 / f;
+  const slot = l ? Math.max(20 * Math.log10(lam / (2 * l)), 0) : Infinity;
+  const total = Math.min(T.SE, slot);
+  $('s-out').innerHTML = kv('skin depth δ', si(T.delta, 'm')) + kv('thickness in skin depths', fx(t / T.delta, 2)) +
+    kv('reflection loss R', fx(T.R) + ' dB') + kv('absorption loss A', fx(T.A) + ' dB') + kv('re-reflections B', fx(T.B) + ' dB') +
+    kv(l ? 'SE of the wall with its slot' : 'shielding effectiveness', fx(total) + ' dB', true);
+  const fs = [], pR = [], pA = [], pS = [], pL = [];
+  for (let i = 0; i <= 160; i++) {
+    const ff = 10 * 10 ** (9 * i / 160), Q = terms(ff, t, m, src, r);
+    fs.push(ff); pR.push([ff, Q.R]); pA.push([ff, Q.A]); pS.push([ff, Q.SE]);
+    if (l) pL.push([ff, Math.max(20 * Math.log10(C0 / ff / (2 * l)), 0)]);
+  }
+  const series = [{pts: pR, c: 'var(--teal)', label: 'R'}, {pts: pA, c: 'var(--gold)', label: 'A'}, {pts: pS, c: 'var(--ink)', w: 3.5, label: 'SE (solid)'}];
+  if (l) series.push({pts: pL, c: 'var(--purple)', dash: '7 5', label: 'slot limit'});
+  chart($('s-plot'), {x0: 10, x1: 1e10, y0: 0, y1: 300, dy: 50, ylab: 'dB', series, mark: f,
+    dots: [[T.R, 'var(--teal)'], [Math.min(T.A, 300), 'var(--gold)'], [Math.min(T.SE, 300), 'var(--ink)']]});
+  let n = `|η<sub>s</sub>| = ${esc(si(T.es, 'Ω'))}; wave impedance used for R: ${esc(si(T.zw, 'Ω'))}.`;
+  if (src !== 'pw') n += T.kr < 1 ? ` The receptor is in the near field (r < λ/2π = ${esc(si(lam / 2 / PI, 'm'))}).` : ` At this frequency r is beyond λ/2π, so the source looks like a plane wave.`;
+  if (l && slot < T.SE) n += ` <span class="warn">The slot, not the metal, sets the shielding: ${fx(slot)} dB instead of ${fx(T.SE)} dB.</span>`;
+  n += ' Curves above 300 dB are clipped; real enclosures rarely exceed about 100 dB.';
+  $('s-note').innerHTML = n;
+}
+for (const id of ['s-mat', 's-t', 's-f', 's-src', 's-r', 's-l']) $(id).addEventListener('input', shield);
+$('s-fp').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('s-f').value = unlog(+b.dataset.f, 10, 1e10); shield(); } });
+
+// ---------- 2. Smith chart ----------
+const MP = [['20 + j40 Ω', 20, 40, 50, 1000], ['60 + j30 Ω', 60, 30, 50, 1000], ['20 − j10 Ω', 20, -10, 50, 2400], ['100 + j50 Ω', 100, 50, 50, 1000], ['Dipole 73 + j42.5 Ω', 73, 42.5, 50, 300]];
+$('m-pre').innerHTML = MP.map((p, i) => `<button data-i="${i}">${p[0]}</button>`).join('');
+const S0 = 210, SR = 180;
+const P = g => [S0 + SR * g[0], S0 - SR * g[1]];
+const path = zs => zs.map((z, i) => { const p = P(gam(z)); return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+function grid(flip, col, op) {
+  const sg = flip ? -1 : 1; let s = '';
+  for (const r of [0.2, 0.5, 1, 2, 5]) s += `<circle cx="${S0 + sg * SR * r / (1 + r)}" cy="${S0}" r="${SR / (1 + r)}" fill="none" stroke="${col}" stroke-opacity="${op}"/>`;
+  for (const x of [0.2, 0.5, 1, 2, 5]) for (const k of [1, -1]) s += `<circle cx="${S0 + sg * SR}" cy="${S0 - k * SR / x}" r="${SR / x}" fill="none" stroke="${col}" stroke-opacity="${op}" clip-path="url(#uc)"/>`;
+  return s + `<line x1="${S0 - SR}" x2="${S0 + SR}" y1="${S0}" y2="${S0}" stroke="${col}" stroke-opacity="${op}"/>`;
+}
+function lnet(z) {
+  const out = [], y = inv(z);
+  if (y[0] <= 1 + 1e-9) {
+    const g = y[0], bt = Math.sqrt(Math.max(g - g * g, 0));
+    for (const b1 of [bt, -bt]) {
+      const z1 = inv([g, b1]);
+      const p1 = [], p2 = [];
+      for (let i = 0; i <= 60; i++) { p1.push(inv([g, y[1] + (b1 - y[1]) * i / 60])); p2.push([1, z1[1] * (1 - i / 60)]); }
+      out.push({kind: 'shunt first', a: ['shunt', b1 - y[1]], b: ['series', -z1[1]], mid: z1, p1, p2});
+    }
+  }
+  if (z[0] <= 1 + 1e-9) {
+    const r = z[0], xt = Math.sqrt(Math.max(r - r * r, 0));
+    for (const x1 of [xt, -xt]) {
+      const y1 = inv([r, x1]);
+      const p1 = [], p2 = [];
+      for (let i = 0; i <= 60; i++) { p1.push([r, z[1] + (x1 - z[1]) * i / 60]); p2.push(inv([1, y1[1] * (1 - i / 60)])); }
+      out.push({kind: 'series first', a: ['series', x1 - z[1]], b: ['shunt', -y1[1]], mid: y1, p1, p2});
+    }
+  }
+  return out;
+}
+function part(el, w, Z0) {
+  const [k, d] = el;
+  if (Math.abs(d) < 1e-6) return 'none';
+  if (k === 'series') return d > 0 ? `series L ${si(d * Z0 / w, 'H')}` : `series C ${si(1 / (w * -d * Z0), 'F')}`;
+  return d > 0 ? `shunt C ${si(d / (w * Z0), 'F')}` : `shunt L ${si(Z0 / (w * -d), 'H')}`;
+}
+function smith() {
+  const Z0 = Math.max(+$('m-z0').value || 50, 1), f = Math.max(+$('m-f').value || 1, 1e-6) * 1e6, w = 2 * PI * f;
+  const zL = [Math.max(+$('m-r').value, 0) / Z0, (+$('m-x').value) / Z0];
+  const dl = +$('m-d').value / 1000;
+  $('m-do').textContent = dl ? dl.toFixed(3) + ' λ' : 'none';
+  const gL = gam(zL), g = cmul(gL, cexp([0, -4 * PI * dl])), z = ungam(g);
+  const m = cabs(g), vs = (1 + m) / (1 - m);
+  const ang = Math.atan2(g[1], g[0]) * 180 / PI;
+  $('m-out').innerHTML = kv('|Γ| and angle', `${m.toFixed(3)} ∠ ${ang.toFixed(1)}°`) + kv('VSWR', m < 0.9999 ? vs.toFixed(2) : '∞') +
+    kv('return loss', m > 0 ? fx(-20 * Math.log10(m)) + ' dB' : '∞') + kv('power delivered', fx(100 * (1 - m * m), 1) + ' %') +
+    kv(dl ? 'z at the network' : 'normalised z', `${z[0].toFixed(2)} ${z[1] < 0 ? '−' : '+'} j${Math.abs(z[1]).toFixed(2)}`, true);
+  const sols = m < 1e-6 ? [] : lnet(z);
+  const cols = ['var(--gold)', 'var(--teal)', 'var(--purple)', 'var(--ink)'];
+  const mts = [...document.querySelectorAll('#smith .mt')];
+  mts.forEach((b, i) => { b.disabled = i >= sols.length; b.hidden = i >= sols.length; });
+  const show = mts.map(b => b.getAttribute('aria-pressed') === 'true');
+  let s = `<defs><clipPath id="uc"><circle cx="${S0}" cy="${S0}" r="${SR}"/></clipPath></defs>`;
+  s += `<circle cx="${S0}" cy="${S0}" r="${SR}" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+  s += grid(false, 'var(--soft)', 0.45);
+  if ($('m-y').getAttribute('aria-pressed') === 'true') s += grid(true, 'var(--teal)', 0.35);
+  const pc = P(g);
+  s += `<circle cx="${S0}" cy="${S0}" r="${SR * m}" fill="none" stroke="var(--soft)" stroke-dasharray="4 4"/>`;
+  if (dl) {
+    const arc = []; for (let i = 0; i <= 60; i++) arc.push(ungam(cmul(gL, cexp([0, -4 * PI * dl * i / 60]))));
+    s += `<path d="${path(arc)}" fill="none" stroke="var(--soft)" stroke-width="3"/>`;
+    const p0 = P(gL); s += `<circle cx="${p0[0]}" cy="${p0[1]}" r="5" fill="var(--soft)"/>`;
+  }
+  sols.forEach((so, i) => {
+    if (!show[i]) return;
+    const c = cols[i];
+    s += `<path d="${path(so.p1)}" fill="none" stroke="${c}" stroke-width="3.5"/>`;
+    s += `<path d="${path(so.p2)}" fill="none" stroke="${c}" stroke-width="3.5"/>`;
+  });
+  s += `<circle cx="${pc[0]}" cy="${pc[1]}" r="7" fill="var(--ink)"/>`;
+  s += `<circle cx="${S0}" cy="${S0}" r="4" fill="var(--ink)"/>`;
+  s += `<text x="${S0 - SR - 6}" y="${S0 + 4}" font-size="13" fill="var(--soft)" text-anchor="end">short</text>`;
+  s += `<text x="${S0 + SR + 6}" y="${S0 + 4}" font-size="13" fill="var(--soft)" text-anchor="start">open</text>`;
+  s += `<text x="${S0}" y="${S0 - SR - 10}" font-size="13" fill="var(--soft)" text-anchor="middle">inductive</text>`;
+  s += `<text x="${S0}" y="${S0 + SR + 22}" font-size="13" fill="var(--soft)" text-anchor="middle">capacitive</text>`;
+  $('m-chart').innerHTML = s;
+  let tb = '<tr><th>Match</th><th>Next to the load</th><th>Next to the source</th></tr>';
+  sols.forEach((so, i) => {
+    tb += `<tr><td><b style="color:${cols[i]}">${i + 1}</b> ${so.kind}</td><td>${esc(part(so.a, w, Z0))}<br><small>Δ${so.a[0] === 'series' ? 'x' : 'b'} = ${so.a[1].toFixed(3)}</small></td><td>${esc(part(so.b, w, Z0))}<br><small>Δ${so.b[0] === 'series' ? 'x' : 'b'} = ${so.b[1].toFixed(3)}</small></td></tr>`;
+  });
+  if (!sols.length) tb += '<tr><td colspan="3">Already matched.</td></tr>';
+  $('m-tab').innerHTML = tb;
+  $('m-note').innerHTML = `Values at ${esc(si(f, 'Hz'))}. ` + (sols.length > 2 ? 'This load lies inside both the r = 1 and the g = 1 circles, so all four L-sections work: matches 1 and 2 put the shunt part next to the load, 3 and 4 the series part. ' :
+    sols.length ? (sols[0].kind === 'shunt first' ? 'g ≤ 1, so the shunt part goes next to the load. ' : 'r ≤ 1, so the series part goes next to the load. ') : '') +
+    'Each match is two moves: one along a circle of the Z grid (series part) and one along a circle of the Y grid (shunt part).';
+}
+for (const id of ['m-r', 'm-x', 'm-z0', 'm-f', 'm-d']) $(id).addEventListener('input', smith);
+for (const el of [$('m-y'), ...document.querySelectorAll('#smith .mt')]) el.addEventListener('click', e => { const b = e.currentTarget; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); smith(); });
+$('m-pre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = MP[+b.dataset.i]; $('m-r').value = p[1]; $('m-x').value = p[2]; $('m-z0').value = p[3]; $('m-f').value = p[4]; $('m-d').value = 0; smith(); });
+
+// ---------- 3. antennas ----------
+$('a-pre').innerHTML = [[2, 'short λ/50'], [50, 'half-wave'], [100, 'full-wave'], [125, '1.25 λ']].map(p => `<button data-l="${p[0]}">${p[1]}</button>`).join('');
+$('a-apre').innerHTML = [[50, 0, 'broadside'], [50, 180, 'endfire λ/2'], [25, -90, 'endfire λ/4'], [50, -90, 'steered 60°']].map(p => `<button data-d="${p[0]}" data-a="${p[1]}">${p[2]}</button>`).join('');
+const Fd = (L, th) => { const s = Math.sin(th); return Math.abs(s) < 1e-9 ? 0 : (Math.cos(PI * L * Math.cos(th)) - Math.cos(PI * L)) / s; };
+function polar(svg, fn, title, sub, isDb, axisLab) {
+  const cx = 200, cy = 210, R = 160, N = 360; let s = '';
+  for (const k of [0.25, 0.5, 0.75, 1]) s += `<circle cx="${cx}" cy="${cy}" r="${R * k}" fill="none" stroke="var(--grid)"/>`;
+  s += `<line x1="${cx - R}" x2="${cx + R}" y1="${cy}" y2="${cy}" stroke="var(--grid)"/><line y1="${cy - R}" y2="${cy + R}" x1="${cx}" x2="${cx}" stroke="var(--grid)"/>`;
+  const vals = []; let mx = 0;
+  for (let i = 0; i <= N; i++) { const v = fn(2 * PI * i / N); vals.push(v); mx = Math.max(mx, v); }
+  const rr = v => { const u = v / (mx || 1); return isDb ? Math.max(0, 1 + 10 * Math.log10(Math.max(u, 1e-12)) / 30) : u; };
+  const d = vals.map((v, i) => { const a = 2 * PI * i / N, r = R * rr(v); return (i ? 'L' : 'M') + (cx + r * Math.sin(a)).toFixed(1) + ' ' + (cy - r * Math.cos(a)).toFixed(1); }).join('') + 'Z';
+  s += `<path d="${d}" fill="var(--e)" fill-opacity="0.12" stroke="var(--e)" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<text x="${cx}" y="${cy - R - 12}" font-size="13" fill="var(--soft)" text-anchor="middle">${esc(axisLab)}</text>`;
+  s += `<text x="12" y="22" font-size="16" font-weight="700" fill="var(--ink)">${esc(title)}</text>`;
+  s += `<text x="12" y="${cy + R + 34}" font-size="13" fill="var(--soft)">${esc(sub)}</text>`;
+  if (isDb) s += `<text x="${cx + 4}" y="${cy - R * 0.5 - 4}" font-size="11" fill="var(--soft)">−15 dB</text>`;
+  svg.innerHTML = s;
+}
+function antenna() {
+  const L = +$('a-L').value / 100, isDb = $('a-db').value === 'db';
+  const d = +$('a-d').value / 100, al = +$('a-al').value * PI / 180;
+  $('a-Lo').textContent = L.toFixed(2) + ' λ'; $('a-do').textContent = d.toFixed(2) + ' λ'; $('a-alo').textContent = $('a-al').value + '°';
+  const M = 2000; let I = 0, Fm = 0, thm = PI / 2;
+  for (let i = 1; i < M; i++) { const th = PI * i / M, F = Fd(L, th); I += F * F * Math.sin(th) * PI / M; if (F * F > Fm) { Fm = F * F; thm = th; } }
+  const D = 2 * Fm / I, Rmax = 60 * I, sk = Math.sin(PI * L) ** 2;
+  const Rin = sk > 1e-3 ? Rmax / sk : Infinity;
+  let lo = thm, hi = thm;
+  while (lo > 0 && Fd(L, lo) ** 2 > Fm / 2) lo -= 0.0005;
+  while (hi < PI && Fd(L, hi) ** 2 > Fm / 2) hi += 0.0005;
+  const hp = (hi - lo) * 180 / PI;
+  $('a-out').innerHTML = kv('directivity D', `${D.toFixed(2)} (${fx(10 * Math.log10(D), 2)} dBi)`, true) +
+    kv('half-power beamwidth', fx(hp, 0) + '°') + kv('R<sub>rad</sub> at current maximum', fx(Rmax, Rmax < 1 ? 3 : 1) + ' Ω') +
+    kv('R at the feed', isFinite(Rin) && Rin < 1e5 ? fx(Rin, Rin < 1 ? 3 : 1) + ' Ω' : 'very large');
+  polar($('a-pat'), a => Fd(L, a) ** 2, 'Dipole, E-plane', `θ from the dipole axis (vertical). Peak at θ = ${fx(thm * 180 / PI, 0)}°`, isDb, 'dipole axis');
+  const k = 2 * PI;
+  polar($('a-arr'), a => { const psi = k * d * Math.cos(a - PI / 2) + al; return (2 * Math.cos(psi / 2)) ** 2; }, 'Two elements, plane of the array',
+    'Elements on the horizontal axis; |AF|² = |2 cos(ψ/2)|²', isDb, 'broadside');
+  let n = 'The dipole carries I(z) = I₀ sin k(L/2 − |z|). ';
+  if (L < 0.1) n += 'For a short dipole this current is triangular, so R is a quarter of the Hertzian (uniform-current) value 80π²(L/λ)². ';
+  if (L > 1.0) n += 'Above one wavelength the current reverses along the arms and the broadside lobe splits. ';
+  if (Math.abs(L - 1) < 0.03) n += '<span class="warn">At L = λ the feed sits at a current null, so the feed resistance is very large.</span> ';
+  n += `Array: ψ = kd cos φ + α with d = ${d.toFixed(2)} λ and α = ${$('a-al').value}°; the beam points where ψ = 0.`;
+  if (d > 0.5) n += ' With d above λ/2 extra full-size lobes (grating lobes) appear.';
+  $('a-note').innerHTML = n;
+}
+for (const id of ['a-L', 'a-db', 'a-d', 'a-al']) $(id).addEventListener('input', antenna);
+$('a-pre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('a-L').value = b.dataset.l; antenna(); } });
+$('a-apre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('a-d').value = b.dataset.d; $('a-al').value = b.dataset.a; antenna(); } });
+
+// ---------- 4. link and cable ----------
+const FCC = [[30e6, 88e6, 40], [88e6, 216e6, 43.5], [216e6, 960e6, 46], [960e6, 1e9, 54]];
+const lim = f => (FCC.find(b => f >= b[0] && f < b[1]) || FCC[FCC.length - 1])[2];
+const limPts = FCC.flatMap(b => [[b[0], b[2]], [b[1], b[2]]]);
+const lR = s => logmap(s, 0.1, 100e3), cF = s => logmap(s, 30e6, 1e9);
+function link() {
+  const pt = +$('l-pt').value, f = Math.max(+$('l-f').value, 1e-3) * 1e6, gt = +$('l-gt').value, gr = +$('l-gr').value, r = lR(+$('l-r').value);
+  $('l-ro').textContent = si(r, 'm');
+  const lam = C0 / f, fspl = 20 * Math.log10(4 * PI * r / lam), pr = pt + gt + gr - fspl;
+  const prw = 10 ** (pr / 10) / 1000;
+  const L = Math.max(+$('c-L').value, 0.01), s = Math.max(+$('c-s').value, 0.001) / 1000, Id = Math.max(+$('c-id').value, 0) / 1000, Ic = Math.max(+$('c-ic').value, 0) / 1e6;
+  const fc = cF(+$('c-f').value); $('c-fo').textContent = si(fc, 'Hz');
+  const dist = 3;
+  const ED = ff => 1.32e-14 * Id * ff * ff * L * s / dist, EC = ff => 1.26e-6 * Ic * ff * L / dist;
+  const dB = v => 20 * Math.log10(Math.max(v, 1e-12) / 1e-6);
+  const eD = dB(ED(fc)), eC = dB(EC(fc)), li = lim(fc);
+  $('l-out').innerHTML = kv('received power', `${fx(pr)} dBm`, true) + kv('as power', si(prw, 'W')) + kv('free-space path loss', fx(fspl) + ' dB') +
+    kv('differential-mode field', fx(eD) + ' dBµV/m') + kv('common-mode field', fx(eC) + ' dBµV/m') + kv('limit at this frequency', fx(li) + ' dBµV/m');
+  const pD = [], pC = [];
+  for (let i = 0; i <= 120; i++) { const ff = 30e6 * (1e9 / 30e6) ** (i / 120); pD.push([ff, dB(ED(ff))]); pC.push([ff, dB(EC(ff))]); }
+  chart($('c-plot'), {h: 360, x0: 30e6, x1: 1e9, y0: 0, y1: 100, dy: 20, ylab: 'dBµV/m at 3 m', mark: fc,
+    ticks: [30e6, 100e6, 300e6, 1e9],
+    series: [{pts: limPts, c: 'var(--soft)', dash: '6 4', w: 3, label: 'FCC Class B'}, {pts: pD, c: 'var(--teal)', label: 'differential'}, {pts: pC, c: 'var(--purple)', label: 'common'}],
+    dots: [[eD, 'var(--teal)'], [eC, 'var(--purple)']]});
+  let n = `Link: ${r < lam / (2 * PI) ? '<span class="warn">r is inside λ/2π, so Friis (a far-field result) does not apply.</span>' : 'far field, r > λ/2π.'} `;
+  const worst = Math.max(eD, eC);
+  n += `Cable: the ${eC > eD ? 'common' : 'differential'}-mode current dominates at ${esc(si(fc, 'Hz'))}, ${worst > li ? `<span class="warn">${fx(worst - li)} dB over the limit</span>` : `${fx(li - worst)} dB under the limit`}.`;
+  if (L > C0 / fc / 4) n += ' The cable is longer than λ/4 here, so these short-cable formulas overestimate; the true field levels off.';
+  n += ' Worst-case far-field estimates for a two-wire cable at 3 m (Paul); limits from FCC Part 15 Class B at 3 m.';
+  $('l-note').innerHTML = n;
+}
+for (const id of ['l-pt', 'l-f', 'l-gt', 'l-gr', 'l-r', 'c-L', 'c-s', 'c-id', 'c-ic', 'c-f']) $(id).addEventListener('input', link);
+
+// ---------- tabs ----------
+const TABS = ['shielding', 'smith', 'antenna', 'link'];
+function route() {
+  const h = location.hash.slice(1), t = TABS.includes(h) ? h : 'shielding';
+  for (const id of TABS) $(id).classList.toggle('on', id === t);
+  for (const a of $('tabs').children) a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + t), a.getAttribute('href') === '#' + t ? a.setAttribute('aria-current', 'page') : 0;
+}
+window.addEventListener('hashchange', route);
+// ?embed (used by the lecture slides) hides the header; other query keys preset controls by id
+const qs = new URLSearchParams(location.search);
+if (qs.has('embed')) document.documentElement.classList.add('embed');
+for (const [k, v] of qs) if (k !== 'embed' && $(k)) $(k).value = v;
+route(); shield(); smith(); antenna(); link();
+}
+</script>
+</body>
+</html>
