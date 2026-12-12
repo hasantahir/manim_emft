@@ -5,9 +5,22 @@ programming decks (Slidev 53, Quicksand, navy and cream, glow backgrounds, Li br
 covers, footer with a map of the lecture). Figures are TikZ, built to SVG; videos are the
 Manim and Blender animations of this repository.
 
-| Deck | File | Status |
-|---|---|---|
-| Lecture 1: Introduction to EMC | `lecture1.md` | first draft, 36 slides, 6 videos, 13 TikZ figures |
+| Deck | File | Slides | Videos | Script suffix |
+|---|---|---|---|---|
+| Lecture 1: Introduction to EMC | `lecture1.md` | 36 | 7 | `l1` |
+| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 25 | 7 | `l2` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 25 | 6 | `l3` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 24 | 5 | `l4` |
+| Lecture 5: Lossy media and skin depth | `lecture5.md` | 23 | 3 | `l5` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 23 | 5 | `l6` |
+| Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 27 | 8 | `l7` |
+| Lecture 8: Smith chart and matching | `lecture8.md` | 24 | 9 | `l8` |
+| Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 22 | 6 | `l9` |
+| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 21 | 5 | `l10` |
+
+All decks are first drafts for review.
 
 ## Run
 
@@ -15,6 +28,7 @@ Manim and Blender animations of this repository.
     npm run dev:l1          # present from http://localhost:3030 (o = overview, p = presenter view)
     npm run build:l1        # static site in dist/lecture1
     npm run export:l1       # tagged accessible PDF lecture1.pdf (needs python3 + pikepdf)
+    # likewise dev:l2 ... dev:l10, dev:t1, dev:t2 for the other lectures and tutorials
     npm run figures         # rebuild every TikZ figure (needs pdflatex and pdf2svg)
 
 Every slide's speaker notes begin with its clock window (50-minute lecture).
@@ -26,8 +40,11 @@ Every slide's speaker notes begin with its clock window (50-minute lecture).
 * `figures/emc-style.tex`: shared TikZ look (navy ink, field colours: electric RED `#C62828`,
   magnetic BLUE `#1565C0`; other accents teal and gold so they never read as fields).
   `figures/lectureN/*.tex` build to `public/figures/lectureN/*.svg` with `figures/build.sh`.
-* `public/videos/lectureN/`: the MP4s (copied from the renders of `eng3023/`) and their
-  poster frames in `posters/`. The PDF shows the poster.
+* `public/videos/lecture1/` and `public/videos/part2/` ... `part6/`: the MP4s (renders of
+  `eng3023/`, Blender versions where they exist) and their poster frames in `posters/`.
+  Only the posters are in git; the MP4s are too large. Unzip the video bundle
+  (`slides-videos.zip`) into `public/videos/` before presenting. The PDF shows the posters;
+  a missing MP4 shows a placeholder on the slide.
 * `components/Video.vue`: a video with poster; if the file is missing it draws a
   placeholder with the title, so a slide can be written before its video exists.
 * `public/videos/external/` is git-ignored: third-party clips (for example the "EMI story

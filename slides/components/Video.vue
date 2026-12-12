@@ -20,7 +20,7 @@ const failed = ref(false)
 </script>
 
 <template>
-  <figure class="vid" :style="{ width }">
+  <div class="vid" :style="{ width }">
     <template v-if="!placeholder && !failed && src">
       <img v-if="isPrintMode && poster" :src="poster" :alt="`Still from the video: ${title}`" class="vid-media">
       <video
@@ -41,8 +41,8 @@ const failed = ref(false)
       <div class="vid-ph-title">{{ title }}</div>
       <div class="vid-ph-file">{{ src ? src.split('/').pop() : 'video to come' }}</div>
     </div>
-    <figcaption v-if="$slots.default" class="vid-cap"><slot /></figcaption>
-  </figure>
+    <div v-if="$slots.default" class="vid-cap"><slot /></div>
+  </div>
 </template>
 
 <style scoped>

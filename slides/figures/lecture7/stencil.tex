@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \draw[ink!25, line width=0.8pt] (-0.4,-0.4) grid[step=1.2] (5.2,5.2);
+  \foreach \p/\l in {{(2.4,2.4)}/{V_{i,j}}} {}
+  \fill[efield] (2.4,2.4) circle (0.14); \node[text=efield, font=\small, anchor=south west] at (2.45,2.45) {$V_{i,j}$};
+  \foreach \x/\y/\l/\an in {3.6/2.4/{V_{i+1,j}}/south west, 1.2/2.4/{V_{i-1,j}}/south east, 2.4/3.6/{V_{i,j+1}}/south west, 2.4/1.2/{V_{i,j-1}}/north west} {
+    \fill[ink] (\x,\y) circle (0.12); \node[lbl, anchor=\an] at (\x,\y) {$\l$};
+    \draw[ink, line width=1.2pt] (2.4,2.4) -- (\x,\y);
+  }
+  \draw[<->, line width=0.9pt] (3.6,0.75) -- node[below, lbl] {$h$} (4.8,0.75);
+\end{tikzpicture}
+\end{document}
