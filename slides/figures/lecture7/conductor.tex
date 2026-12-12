@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \fill[ink!18] (-0.3,-1.6) rectangle (10.3,0);
+  \draw[line width=1.6pt] (-0.3,0) -- (10.3,0);
+  \node[lbl, anchor=south west] at (-0.2,-1.55) {perfect conductor: $\vec{E} = 0$, $\vec{H} = 0$ inside};
+  % electric: normal lines ending on charges
+  \foreach \x in {0.6,1.4,2.2,3.0,3.8} {
+    \draw[efl, line width=1.6pt, -{Stealth[length=7pt]}] (\x,2.2) -- (\x,0.18);
+    \node[text=efield, font=\scriptsize] at (\x,-0.2) {$+$};
+  }
+  \node[text=efield, font=\small] at (2.2,2.55) {$\vec{E}$ ends normally on $\rho_s$};
+  % magnetic: tangential above surface currents
+  \foreach \y/\a in {0.45/1, 0.95/0.75, 1.5/0.55} \draw[hfl, line width=1.6pt, opacity=\a, -{Stealth[length=7pt]}] (5.6,\y) -- (9.8,\y);
+  \foreach \x in {5.9,6.7,7.5,8.3,9.1} {\draw[ink, line width=1pt] (\x,-0.25) circle (0.12); \fill[ink] (\x,-0.25) circle (0.035);}
+  \node[text=hfield, font=\small] at (7.7,2.55) {$\vec{H}$ runs tangentially over $\vec{J}_s$};
+  \node[lbl, anchor=west] at (9.35,-0.25) {$\vec{J}_s$};
+\end{tikzpicture}
+\end{document}

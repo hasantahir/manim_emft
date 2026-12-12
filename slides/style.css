@@ -1,0 +1,517 @@
+@import '@fontsource/quicksand/400.css';
+@import '@fontsource/quicksand/500.css';
+@import '@fontsource/quicksand/600.css';
+@import '@fontsource/quicksand/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+/*
+ * ENG3023 Electromagnetic Compatibility: the theme of the UESTC(HN) 1005
+ * programming decks (Lectures 7 to 9), reused unchanged except for the
+ * figure and video helpers at the end of this file.
+ *
+ * Light glow theme after Neko Ayaka's GOSIM Shenzhen 2026 talk: plain text on a light glow, blurred reveals, motion only where it carries meaning. The palette
+ * is the course's own navy and cream.
+ */
+
+:root {
+  --ink: #093867;
+  --ink-muted: rgb(9 56 103 / 82%);
+  --ink-faint: rgb(9 56 103 / 9%);
+  --paper: #fffcee;
+
+  /* Palette "navy" of the Li brocade generator: ground 093867; threads FFFCEE, E0A82E, C9472E, 4FA3A5, 8FB8DE */
+  --accent: #4FA3A5;
+  --sky: #8FB8DE;
+  --cyan: #8FB8DE;
+  --sand: #E0A82E;
+  --gold: #E0A82E;
+  --pink: #C9472E;
+  --rose: #C9472E;
+  --good: #4FA3A5;
+  --bad: #C9472E;
+
+  /* Text shades of the palette (4.5:1 or more on cream and on the glow). */
+  --accent-text: #19595B;
+  --good-text: #19595B;
+  --bad-text: #8F3019;
+
+  --footer: linear-gradient(90deg, #093867 0%, #4FA3A5 55%, #E0A82E 100%);
+
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+/* Base ------------------------------------------------------------------ */
+
+html,
+body {
+  background: var(--paper);
+}
+
+.slidev-slide-content {
+  background: var(--paper);
+}
+
+.slidev-page {
+  background: transparent;
+}
+
+.slidev-layout {
+  color: var(--ink);
+  font-family: 'Quicksand', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.08rem;
+}
+
+.slidev-layout h1 {
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 0;
+}
+
+.slidev-layout h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.slidev-layout.default {
+  padding: 2.2rem 3.2rem 2.6rem;
+}
+
+.slidev-layout .sub {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.slidev-layout .eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 0.35rem;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  color: var(--ink);
+}
+
+.slidev-layout ul {
+  padding-left: 1.2rem;
+}
+
+.slidev-layout li {
+  margin: 0.3rem 0;
+  line-height: 1.45;
+}
+
+.slidev-layout li::marker {
+  color: var(--accent-text);
+}
+
+.slidev-layout a {
+  color: var(--accent-text);
+  border-bottom: none;
+}
+
+.slidev-layout .muted {
+  color: var(--ink-muted);
+}
+
+.slidev-layout code:not(pre code) {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.88em;
+  font-weight: 600;
+  background: none;
+  color: #0B4A86;
+  padding: 0;
+}
+
+/* Code ------------------------------------------------------------------ */
+
+.slidev-layout pre,
+.slidev-layout pre code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+}
+
+.slidev-layout .slidev-code {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.slidev-layout .slidev-code-wrapper {
+  margin: 0.6rem 0;
+}
+
+/* Accent text ------------------------------------------------------------- */
+
+.text-gradient {
+  color: var(--accent-text);
+}
+
+.text-warm {
+  color: var(--bad-text);
+}
+
+.text-good {
+  color: var(--good-text);
+}
+
+.text-bad {
+  color: var(--bad-text);
+}
+
+/* Reveals and slide transitions (blurred enter/leave, after the GOSIM talk) */
+
+.slidev-vclick-target {
+  transition:
+    opacity 450ms ease,
+    filter 450ms ease,
+    color 300ms ease,
+    translate 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  translate: 0 0;
+}
+
+.slidev-vclick-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slidev-vclick-hidden:not(.slidev-vclick-anim-none) {
+  filter: blur(6px);
+  translate: 0 1.6rem;
+}
+
+.fade-out-leave-active {
+  transition:
+    opacity calc(var(--slidev-transition-duration) * 0.6) ease-out,
+    filter 300ms ease,
+    transform 400ms ease;
+}
+
+.fade-out-enter-active {
+  transition:
+    opacity calc(var(--slidev-transition-duration) * 0.8) ease-in,
+    filter 300ms ease,
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--slidev-transition-duration) * 0.6);
+}
+
+.fade-out-enter-from,
+.fade-out-leave-to {
+  opacity: 0;
+  filter: blur(9px);
+  transform: translateY(0.6rem) scale(0.99);
+}
+
+/* Plain text system: no cards, no tinted boxes --------------------------- */
+
+/* A statement the room must remember: large text, one colour, nothing around it. */
+.say {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.say.small {
+  font-size: 1.25rem;
+}
+
+/* Highlight under a few words, like a marker pen. Not a box. */
+.mark {
+  background: linear-gradient(transparent 62%, rgb(224 168 46 / 45%) 62%);
+  padding: 0 0.1em;
+}
+
+.mark.pink {
+  background: linear-gradient(transparent 62%, rgb(201 71 46 / 28%) 62%);
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 0.35rem;
+}
+
+/* Two columns split by one thin line */
+.cols {
+  display: grid;
+  gap: 0 2.4rem;
+}
+
+.cols > * + * {
+  border-left: 1px solid rgb(9 56 103 / 18%);
+  padding-left: 2.4rem;
+}
+
+/* What the room is doing: plain words in the corner, with an optional timer */
+.cues {
+  position: absolute;
+  top: 1.6rem;
+  right: 2.6rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cue {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.cue.live {
+  color: var(--bad-text);
+}
+
+/* Big numbers in a row, separated by space only */
+.big-number {
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.footnote {
+  font-size: 12px;
+  color: rgb(9 56 103 / 80%);
+}
+
+/* Tables: horizontal lines only */
+.slidev-layout table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.slidev-layout th {
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  padding: 0.35rem 0.9rem 0.35rem 0;
+  border-bottom: 2px solid var(--ink);
+}
+
+.slidev-layout td {
+  padding: 0.5rem 0.9rem 0.5rem 0;
+  border-bottom: 1px solid rgb(9 56 103 / 16%);
+  vertical-align: top;
+}
+
+/* Program output: plain monospace text, no frame */
+.out {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre;
+}
+
+.out .dim {
+  color: rgb(9 56 103 / 80%);
+}
+
+.out .bad {
+  color: var(--bad-text);
+}
+
+/* Play: gentle idle motion for stickers ------------------------------------- */
+
+@keyframes q-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+.q-bob {
+  animation: q-bob 3.2s var(--ease-smooth-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slidev-vclick-target,
+  .fade-out-enter-active,
+  .fade-out-leave-active {
+    transition-duration: 1ms !important;
+  }
+
+  .q-bob {
+    animation: none;
+  }
+}
+
+/* Dark layouts (cover, section) -------------------------------------------- */
+
+.lec-dark {
+  position: relative;
+  color: #fff;
+  padding: 0 !important;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 80% at 85% 10%, rgb(143 184 222 / 30%), transparent 60%),
+    radial-gradient(60% 70% at 10% 100%, rgb(224 168 46 / 20%), transparent 62%),
+    #093867;
+}
+
+.lec-dark h1,
+.lec-dark p {
+  color: #fff;
+}
+
+.lec-dark::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 8px;
+  background: var(--footer);
+}
+
+.mem-motif {
+  position: absolute;
+  right: -20px;
+  bottom: 56px;
+  display: grid;
+  grid-template-columns: repeat(8, 46px);
+  gap: 6px;
+  opacity: 0.2;
+  transform: rotate(-6deg);
+}
+
+.mem-motif span {
+  height: 46px;
+  border: 2px solid #fff;
+  border-radius: 9px;
+}
+
+.mem-motif span.on {
+  background: rgb(224 168 46 / 60%);
+  border-color: transparent;
+}
+
+
+/* In a PDF every animation must already be at its final frame. */
+@media print {
+  .fade-in,
+  .pulse {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Code must show exactly what it says: no ligatures (<=, ->, !=, ==) */
+code,
+pre,
+.out {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+.slidev-layout pre.out {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+}
+
+.numrow {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  align-items: center;
+}
+
+/* The numeral is centred on the text line, not sitting on its baseline. */
+.numrow > .big-number {
+  display: flex;
+  align-items: center;
+  height: 1.4em;
+}
+
+/* ---- cover (Li brocade) ---- */
+.cv-kicker { font-size: 14px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #E0A82E; }
+.cv-title { margin: 8px 0 0 !important; font-size: 44px !important; white-space: nowrap; line-height: 1.05 !important; font-weight: 700; color: #FFFCEE !important; }
+.cv-title span { color: #4FA3A5; }
+.cv-sub { margin-top: 10px; font-size: 18px; font-weight: 500; color: #FFFCEE; }
+.cv-by { margin-top: 12px; font-size: 13px; color: rgb(239 230 207 / 70%); }
+.cv-by b { color: #FFFCEE; font-weight: 600; }
+
+/* Text for screen readers: drawn, but covered by the picture that follows it. */
+.a11y-title {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #fffcee;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The default theme fades the paragraph after a title to 50%, which fails contrast. */
+.slidev-layout h1 + p,
+.slidev-layout h1 + p .sub {
+  opacity: 1 !important;
+}
+
+/* No ligatures or alternate digits: they become unnamed glyphs in the PDF. */
+html,
+body,
+.slidev-layout {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0;
+}
+
+/* A line of text straight under a title: undo the theme's pull-up and fade. */
+.slidev-layout h1 + p.lead {
+  margin-top: 1.1rem;
+  opacity: 1;
+}
+
+/* ---- ENG3023 additions: TikZ figures, equations, field colours ---- */
+.fig { display: block; margin: 0 auto; max-width: 100%; }
+.slidev-layout .katex { color: var(--ink); font-size: 1.12em; }
+.eq { font-size: 1.3rem; }
+.efield { color: #C62828; }
+.hfield { color: #1565C0; }
+.slidev-layout table.compact { font-size: 0.92rem; }
+.slidev-layout table.compact td { padding: 0.32rem 0.9rem 0.32rem 0; }
+.slidev-layout .eq .katex-display { margin: 0.4rem 0; }
+.slidev-layout .compact table { font-size: 0.92rem; }
+.slidev-layout .compact td, .slidev-layout .compact th { padding-top: 0.28rem; padding-bottom: 0.28rem; }
+/* Uppercase labels must not turn sigma into Sigma */
+.slidev-layout .label .katex, .slidev-layout .eyebrow .katex, .slidev-layout th .katex, .slidev-layout .cue .katex { text-transform: none; }

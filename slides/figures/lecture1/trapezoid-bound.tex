@@ -1,0 +1,44 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % ---- time domain: one period of the trapezoid
+  \begin{scope}[yscale=1.0]
+    \draw[->] (0,0) -- (7.0,0) node[right, lbl] {$t$};
+    \draw[->] (0,0) -- (0,3.3) node[above, lbl] {$v(t)$};
+    \draw[teal, line width=1.6pt, dashed] (0,0) -- (0.6,2.4) -- (2.9,2.4) -- (3.5,0) -- (6.4,0) -- (7.0,2.4);
+    \draw[ink, line width=2pt] (0.18,0) -- (0.42,2.4) -- (3.08,2.4) -- (3.32,0) -- (6.4,0) -- (6.58,0) -- (6.82,2.4);
+    \draw[ink!50, dashed, line width=0.8pt] (0,2.4) -- (-0.2,2.4) node[left, lbl] {$A$};
+    \draw[ink!50, dashed, line width=0.8pt] (0.3,1.2) -- (0.3,-0.5);
+    \draw[ink!50, dashed, line width=0.8pt] (3.2,1.2) -- (3.2,-0.5);
+    \draw[<->, line width=0.9pt] (0.3,-0.45) -- node[below, lbl] {$\tau$ (at half height)} (3.2,-0.45);
+    \draw[ink!50, dashed, line width=0.8pt] (6.4,0) -- (6.4,-1.2);
+    \draw[<->, line width=0.9pt] (0,-1.15) -- node[below, lbl] {$T$} (6.4,-1.15);
+    \draw[<->, line width=0.9pt] (0.18,2.75) -- node[above, lbl] {$\tau_r$} (0.42,2.75);
+    \node[capt] at (3.4,3.9) {ONE PERIOD};
+  \end{scope}
+  % ---- frequency domain: the bound of the spectrum
+  \begin{axis}[xshift=8.6cm, yshift=-1.5cm, width=10cm, height=6.6cm, xmode=log, xmin=1e5, xmax=1e9, ymin=-80, ymax=10,
+      axis lines=left, axis line style={ink, line width=1.1pt}, tick style={ink},
+      ticklabel style={font=\sffamily\footnotesize, text=ink},
+      xtick={1e5,1e6,1e7,1e8,1e9}, xticklabels={100\,kHz,1\,MHz,10\,MHz,100\,MHz,1\,GHz},
+      ytick={0,-20,-40,-60,-80}, ylabel={relative level (dB)}, ylabel style={font=\sffamily\small, text=ink},
+      xlabel={$f$}, xlabel style={font=\sffamily\small, text=ink}, grid=major, grid style={ink!12}]
+    % f1 = 1/(pi tau), tau = 0.5 us; f2 = 1/(pi tau_r)
+    \def\fa{636620}
+    \addplot[ink, line width=2pt, samples=200, domain=1e5:1e9]
+       {x<\fa ? 0 : (x<3.18e7 ? -20*log10(x/\fa) : -20*log10(3.18e7/\fa)-40*log10(x/3.18e7))};
+    \addplot[teal, line width=2pt, dashed, samples=200, domain=1e5:1e9]
+       {x<\fa ? 0 : (x<6.37e6 ? -20*log10(x/\fa) : -20*log10(6.37e6/\fa)-40*log10(x/6.37e6))};
+    \node[lbl, anchor=south west, font=\sffamily\scriptsize] at (axis cs:1.2e5,1) {$2A\tau/T$};
+    \node[lbl, rotate=-24, font=\sffamily\scriptsize] at (axis cs:2.6e6,-9) {$-20$ dB/dec};
+    \node[lbl, rotate=-42, font=\sffamily\scriptsize] at (axis cs:1.6e8,-48) {$-40$ dB/dec};
+    \draw[gold, dashed, line width=1pt] (axis cs:\fa,-80) -- (axis cs:\fa,5);
+    \node[text=gold, font=\sffamily\scriptsize, anchor=north east, fill=white, inner sep=1pt] at (axis cs:\fa,-62) {$\dfrac{1}{\pi\tau}$};
+    \draw[gold, dashed, line width=1pt] (axis cs:3.18e7,-80) -- (axis cs:3.18e7,-20);
+    \node[text=gold, font=\sffamily\scriptsize, anchor=north west, fill=white, inner sep=1pt] at (axis cs:3.18e7,-62) {$\dfrac{1}{\pi\tau_r}$};
+  \end{axis}
+  \node[capt] at (13.4,4.5) {BOUND ON THE SPECTRUM};
+  \node[font=\sffamily\small, anchor=north west, align=left] at (0,-2.2) {\textcolor{ink}{\rule[3pt]{16pt}{2pt}}\; $\tau_r = 10$ ns\\[2pt] \textcolor{teal}{\rule[3pt]{6pt}{2pt}\,\rule[3pt]{6pt}{2pt}}\; $\tau_r = 50$ ns: slower edges, less high-frequency content\\[2pt] \textcolor{ink!70}{\footnotesize $T=1\,\mu$s,\; $\tau = 0.5\,\mu$s}};
+\end{tikzpicture}
+\end{document}

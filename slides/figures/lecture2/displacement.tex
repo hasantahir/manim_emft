@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % source and wires
+  \draw (-4.2,0) to[sV, l=$V(t)$] (-4.2,2.6);
+  \draw (-4.2,2.6) -- (-0.6,2.6) -- (-0.6,1.6);
+  \draw (-4.2,0) -- (-0.6,0) -- (-0.6,1.0);
+  % plates (horizontal capacitor with vertical gap)
+  \fill[ink!70] (-1.8,1.55) rectangle (0.6,1.65);
+  \fill[ink!70] (-1.8,0.95) rectangle (0.6,1.05);
+  \foreach \x in {-1.5,-1.0,-0.5,0.0,0.4} \draw[efl, -{Stealth[length=5pt]}] (\x,1.52) -- (\x,1.08);
+  \node[text=efield, font=\small, anchor=west] at (1.4,1.1) {$\vec{E}(t)$, $\partial\vec{D}/\partial t$};
+  \draw[line width=1.8pt, -{Stealth[length=8pt]}] (-2.8,2.85) -- (-1.8,2.85) node[above, lbl] {$I$};
+  % H ring around the upper wire
+  \draw[hfl, line width=1.6pt] (-0.6,2.2) ellipse (0.55 and 0.18);
+  \node[text=hfield, font=\small] at (0.25,2.35) {$\vec{H}$};
+  % two surfaces: flat (cut by wire) and bulging into the gap
+  \node[lbl, font=\small, text=teal, align=left, anchor=west] at (1.4,2.5) {flat surface: crossed by $I$\\[1pt] bulging surface: crossed only by $\partial\vec{D}/\partial t$};
+  \draw[teal, dashed, line width=1.2pt] (-1.15,2.2) .. controls (-2.5,1.95) and (-2.5,1.3) .. (-0.6,1.3) .. controls (1.3,1.3) and (1.3,1.95) .. (-0.05,2.2);
+\end{tikzpicture}
+\end{document}

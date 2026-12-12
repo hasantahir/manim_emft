@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \fill[sky!25] (-0.5,0) rectangle (11,2.2);
+  \fill[goldL!25] (-0.5,-2.2) rectangle (11,0);
+  \draw[line width=1.6pt] (-0.5,0) -- (11,0);
+  \node[lbl, anchor=north west] at (-0.4,2.15) {medium 1: $\varepsilon_1, \mu_1$};
+  \node[lbl, anchor=south west] at (-0.4,-2.15) {medium 2: $\varepsilon_2, \mu_2$};
+  \foreach \x in {0.3,0.9,...,10.6} \node[text=efield, font=\scriptsize] at (\x,0.13) {$+$};
+  \node[text=efield, font=\small, anchor=south east] at (10.9,-2.1) {surface charge $\rho_s$};
+  % pillbox
+  \begin{scope}[shift={(2.8,0)}]
+    \draw[teal, line width=1.4pt, fill=tealL!15, fill opacity=0.6] (-1,-0.6) -- (-1,0.6) arc[start angle=180, end angle=0, x radius=1, y radius=0.25] -- (1,-0.6) arc[start angle=0, end angle=-180, x radius=1, y radius=0.25];
+    \draw[teal, line width=1.4pt] (0,0.6) ellipse[x radius=1, y radius=0.25];
+    \draw[efl, ->, line width=1.8pt] (0,0.6) -- (0,1.7) node[above, text=efield, font=\small] {$D_{1n}$};
+    \draw[efl, ->, line width=1.8pt] (0,-0.85) -- (0,-1.9) node[below, text=efield, font=\small] {$D_{2n}$};
+    \draw[<->, line width=0.9pt] (-1.35,-0.6) -- node[left, lbl, fill=white, rounded corners=2pt, inner sep=2pt] {$\Delta h \to 0$} (-1.35,0.6);
+    \node[capt] at (0,2.45) {Gauss pillbox};
+  \end{scope}
+  % loop
+  \begin{scope}[shift={(7.6,0)}]
+    \draw[teal, line width=1.4pt, ->] (-1.4,0.5) -- (1.4,0.5);
+    \draw[teal, line width=1.4pt, ->] (1.4,0.5) -- (1.4,-0.5);
+    \draw[teal, line width=1.4pt, ->] (1.4,-0.5) -- (-1.4,-0.5);
+    \draw[teal, line width=1.4pt, ->] (-1.4,-0.5) -- (-1.4,0.5);
+    \draw[efl, ->, line width=1.8pt] (-1.0,1.0) -- (0.6,1.0) node[right, text=efield, font=\small] {$E_{1t}$};
+    \draw[efl, ->, line width=1.8pt] (-1.0,-1.0) -- (0.6,-1.0) node[right, text=efield, font=\small] {$E_{2t}$};
+    \node[capt] at (0,2.45) {thin loop};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

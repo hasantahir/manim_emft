@@ -1,0 +1,13 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \fill[ink] (0,0) circle (0.12);
+  \foreach \r in {0.8,1.6,2.4,3.2,4.0,4.8,5.6} \draw[efl, opacity={1.05-0.11*\r}] (-35:\r) arc (-35:35:\r);
+  % box showing local plane approximation
+  \draw[teal, line width=1.4pt, rounded corners=3pt] (4.3,-1.0) rectangle (6.1,1.0);
+  \foreach \x in {4.8,5.6} \draw[efl] (\x,-0.85) -- (\x,0.85);
+  \node[lbl, font=\small, text=teal, align=center, anchor=west] at (6.3,0) {far from the source,\\a small patch of a\\spherical wave is\\a uniform plane wave};
+  \node[lbl, font=\small, anchor=north] at (0,-0.35) {source};
+\end{tikzpicture}
+\end{document}

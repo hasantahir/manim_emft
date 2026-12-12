@@ -1,0 +1,47 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+\draw[ink, line width=1.4pt, fill=white] (0,0) circle (3.000);\draw[ink!30, line width=0.6pt] (0.500,0) circle (2.500);
+\draw[ink!30, line width=0.6pt] (1.000,0) circle (2.000);
+\draw[ink!30, line width=0.6pt] (1.500,0) circle (1.500);
+\draw[ink!30, line width=0.6pt] (2.000,0) circle (1.000);
+\draw[ink!30, line width=0.6pt] (2.500,0) circle (0.500);
+\begin{scope}\clip (0,0) circle (3.000);
+\draw[ink!30, line width=0.6pt] (3.000,15.000) circle (15.000);
+\draw[ink!30, line width=0.6pt] (3.000,-15.000) circle (15.000);
+\draw[ink!30, line width=0.6pt] (3.000,6.000) circle (6.000);
+\draw[ink!30, line width=0.6pt] (3.000,-6.000) circle (6.000);
+\draw[ink!30, line width=0.6pt] (3.000,3.000) circle (3.000);
+\draw[ink!30, line width=0.6pt] (3.000,-3.000) circle (3.000);
+\draw[ink!30, line width=0.6pt] (3.000,1.500) circle (1.500);
+\draw[ink!30, line width=0.6pt] (3.000,-1.500) circle (1.500);
+\draw[ink!30, line width=0.6pt] (3.000,0.600) circle (0.600);
+\draw[ink!30, line width=0.6pt] (3.000,-0.600) circle (0.600);
+\end{scope}
+\draw[ink!30, line width=0.6pt] (-3.000,0) -- (3.000,0);\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (-2.000,0.02) {0.2};
+\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (-1.000,0.02) {0.5};
+\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (0.000,0.02) {1};
+\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (1.000,0.02) {2};
+\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (2.000,0.02) {5};
+\node[font=\scriptsize, text=ink!70, anchor=south east] at (-2.880,1.200) {$+j0.2$};
+\node[font=\scriptsize, text=ink!70, anchor=north east] at (-2.880,-1.200) {$-j0.2$};
+\node[font=\scriptsize, text=ink!70, anchor=south east] at (-1.872,2.496) {$+j0.5$};
+\node[font=\scriptsize, text=ink!70, anchor=north east] at (-1.872,-2.496) {$-j0.5$};
+\node[font=\scriptsize, text=ink!70, anchor=south] at (0.000,3.120) {$+j1$};
+\node[font=\scriptsize, text=ink!70, anchor=north] at (0.000,-3.120) {$-j1$};
+\node[font=\scriptsize, text=ink!70, anchor=south west] at (1.872,2.496) {$+j2$};
+\node[font=\scriptsize, text=ink!70, anchor=north west] at (1.872,-2.496) {$-j2$};
+\node[font=\scriptsize, text=ink!70, anchor=south west] at (2.880,1.200) {$+j5$};
+\node[font=\scriptsize, text=ink!70, anchor=north west] at (2.880,-1.200) {$-j5$};
+\draw[gold, line width=1.6pt, dashed] (0,0) circle (0.832);
+\draw[gold, line width=1.4pt, ->] (0,0) -- (0.462,0.692);
+\fill[ink] (0.462,0.692) circle (0.1) coordinate (P);
+\fill[gold] (0.832,0) circle (0.08) coordinate (V);
+\draw[ink, line width=0.8pt] (P) -- (3.4,2.0) node[right, lbl] {$z = 1.2 + j0.6$};
+\node[text=gold, font=\small, anchor=west] at (3.4,1.0) {$|\Gamma| = 0.28\ \angle 56^\circ$};
+\draw[gold, line width=0.8pt] (V) -- (3.4,-1.0) node[right, font=\small] {VSWR $= 1.77$};
+\node[text=gold, font=\small, anchor=west] at (3.4,-1.6) {return loss $= 11.1$ dB};
+
+\end{tikzpicture}
+\end{document}

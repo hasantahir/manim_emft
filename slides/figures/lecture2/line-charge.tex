@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % ground plane (oblique view)
+  \fill[fog] (-4.5,-1.2) -- (3.5,-1.2) -- (5.0,0.6) -- (-3.0,0.6) -- cycle;
+  \draw[ink!60, line width=1pt] (-4.5,-1.2) -- (3.5,-1.2) -- (5.0,0.6) -- (-3.0,0.6) -- cycle;
+  \node[lbl, text=inksoft] at (3.6,-0.8) {ground};
+  % line charge
+  \draw[line width=2.6pt, efield] (-3.8,2.6) -- (4.3,2.6);
+  \node[text=efield, font=\small] at (4.75,2.6) {$\rho_l$};
+  % Gaussian cylinder around a section
+  \draw[line width=1.1pt, teal] (-1.6,2.6) ellipse (0.35 and 0.85);
+  \draw[line width=1.1pt, teal] (1.4,2.6) ellipse (0.35 and 0.85);
+  \draw[line width=1.1pt, teal] (-1.6,3.45) -- (1.4,3.45); \draw[line width=1.1pt, teal] (-1.6,1.75) -- (1.4,1.75);
+  \draw[<->, line width=0.9pt] (-1.6,3.75) -- node[above, lbl, font=\small] {$L$} (1.4,3.75);
+  \draw[line width=0.9pt, -{Stealth[length=6pt]}] (1.4,2.6) -- node[right, lbl, font=\small, pos=0.7] {$r$} (1.4,1.75);
+  % radial E
+  \foreach \a in {-90,-45,45,135,-135} \draw[efl, -{Stealth[length=6pt]}] ($(0,2.6)+(\a:0.2)$) -- ($(0,2.6)+(\a:1.35)$);
+  % height
+  \draw[<->, line width=1pt] (-3.0,2.6) -- node[left, lbl] {$d = 10$ m} (-3.0,-0.3);
+  \fill[ink] (-3.0,-0.3) circle (0.06);
+  \node[lbl, text=efield, font=\small, anchor=west] at (2.0,3.6) {$\vec{E} = \hat{r}\,\dfrac{\rho_l}{2\pi\varepsilon_0 r}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % TX dipole
+  \draw[ink, line width=3pt] (0,0.1) -- (0,1.0) (0,-0.1) -- (0,-1.0);
+  \node[lbl, anchor=east] at (-0.3,0) {$P_t,\ G_t$};
+  \foreach \rr in {1.6,2.6,3.6,4.6,5.6} \draw[ink!35, line width=1.1pt] ({\rr*cos(25)},{\rr*sin(25)}) arc[start angle=25, end angle=-25, radius=\rr];
+  % RX aperture
+  \fill[goldL!40, draw=gold, line width=1.4pt] (7.6,-0.8) rectangle (7.85,0.8);
+  \node[text=gold, font=\small, anchor=south] at (7.72,0.85) {$A_e = \dfrac{G_r\lambda^2}{4\pi}$};
+  \draw[ink, line width=3pt] (8.4,0.1) -- (8.4,0.8) (8.4,-0.1) -- (8.4,-0.8);
+  \node[lbl, anchor=west] at (8.7,0) {$P_r,\ G_r$};
+  \draw[<->, line width=0.9pt] (0,-1.6) -- node[below, lbl] {$r$ (far field)} (7.7,-1.6);
+  \node[lbl, text=ink!70, fill=white, inner sep=2pt] at (3.4,2.9) {$S = \dfrac{P_tG_t}{4\pi r^2}$};
+\end{tikzpicture}
+\end{document}

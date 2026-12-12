@@ -1,0 +1,13 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \fill[sky!25] (0,0) ellipse (2.4 and 0.8);
+  \foreach \x in {-1.8,-1.2,...,1.8} \draw[hfl, -{Stealth[length=7pt]}] (\x,-1.9) -- (\x,2.4);
+  \node[text=hfield] at (2.25,2.6) {$\vec{B}(t)$ increasing};
+  \draw[efl, line width=1.8pt, decoration={markings, mark=at position 0.3 with {\arrowreversed{Stealth[length=9pt]}}, mark=at position 0.8 with {\arrowreversed{Stealth[length=9pt]}}}, postaction={decorate}] (0,0) ellipse (2.4 and 0.8);
+  \node[text=efield] at (-3.0,0.15) {$\vec{E}$};
+  \node[lbl] at (0.6,-0.25) {$S$};
+  \node[lbl, font=\small, anchor=west] at (2.5,-0.55) {contour $C$};
+\end{tikzpicture}
+\end{document}

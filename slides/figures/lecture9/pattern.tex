@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % E-plane polar: U ~ sin^2 theta, theta from z axis (vertical)
+  \begin{scope}
+    \foreach \rr in {0.5,1,1.5,2} \draw[ink!15, line width=0.6pt] (0,0) circle (\rr);
+    \draw[ink!30, line width=0.6pt] (-2.2,0) -- (2.2,0) (0,-2.2) -- (0,2.2);
+    \draw[efield, line width=2.2pt, fill=efield!10, domain=0:360, samples=180, smooth] plot ({2*sin(\x)*sin(\x)*sin(\x)}, {2*sin(\x)*sin(\x)*cos(\x)});
+    \draw[gold, line width=4pt] (0,-0.25) -- (0,0.25);
+    \draw[->, line width=1pt] (0,2.2) -- (0,2.5) node[above, lbl] {$z$ (dipole axis)};
+    \draw[ink, dashed, line width=1pt] (0,0) -- ({2.1*sin(45)},{2.1*cos(45)}) (0,0) -- ({2.1*sin(135)},{2.1*cos(135)});
+    \node[lbl, anchor=west] at (1.55,1.6) {half power};
+    \node[capt] at (0,-2.75) {E-plane: $U \propto \sin^2\theta$, HPBW $90^\circ$};
+  \end{scope}
+  \begin{scope}[shift={(6.2,0)}]
+    \foreach \rr in {0.5,1,1.5,2} \draw[ink!15, line width=0.6pt] (0,0) circle (\rr);
+    \draw[ink!30, line width=0.6pt] (-2.2,0) -- (2.2,0) (0,-2.2) -- (0,2.2);
+    \draw[efield, line width=2.2pt, fill=efield!10] (0,0) circle (2);
+    \fill[gold] (0,0) circle (0.13);
+    \node[capt] at (0,-2.75) {H-plane: the same in every direction};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

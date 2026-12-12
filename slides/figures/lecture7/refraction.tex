@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \fill[paper!60!white] (-4,0) rectangle (4,3);
+  \fill[sky!30] (-4,-3) rectangle (4,0);
+  \draw[line width=1.6pt] (-4,0) -- (4,0);
+  \node[lbl, anchor=north west] at (-3.9,2.9) {medium 1: $\varepsilon_1$};
+  \node[lbl, anchor=south west] at (-3.9,-2.9) {medium 2: $\varepsilon_2 > \varepsilon_1$};
+  \draw[dashed, ink!50] (0,-3) -- (0,3) node[above, lbl, text=ink!70] {normal};
+  % E1 at 36.9 deg from normal: (3,4) direction downward into medium 2? field goes from 1 to 2
+  \draw[efl, line width=2.2pt, -{Stealth[length=10pt]}] ({-3*0.55},{4*0.55}) -- (0,0);
+  \draw[efl, line width=2.2pt, -{Stealth[length=10pt]}] (0,0) -- ({3*0.75},{-1.6*0.75});
+  \node[text=efield, font=\small, anchor=east] at (-1.75,2.2) {$\vec{E}_1$};
+  \node[text=efield, font=\small, anchor=west] at (2.3,-1.25) {$\vec{E}_2$};
+  \draw[ink, line width=0.9pt] (0,1.2) arc[start angle=90, end angle={90+36.87}, radius=1.2];
+  \node[lbl] at (-0.38,1.55) {$\theta_1$};
+  \draw[ink, line width=0.9pt] (0,-1.0) arc[start angle=-90, end angle={-90+61.93}, radius=1.0];
+  \node[lbl] at (0.42,-1.35) {$\theta_2$};
+  \node[lbl, anchor=east, align=right] at (3.9,2.3) {$E_{1t} = E_{2t}$\\$\varepsilon_1E_{1n} = \varepsilon_2E_{2n}$};
+\end{tikzpicture}
+\end{document}

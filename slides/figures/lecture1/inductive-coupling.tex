@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}[line width=1.2pt]
+  % source circuit
+  \draw (0,0) to[sV, l=$V_1$] (0,1.6) to[R, l=$R_1$] (0,3.6) -- (3,3.6) to[L, l_=$L_1$, mirror] (3,0) -- (0,0);
+  % receptor circuit
+  \draw (4.2,3.6) to[L, l=$L_2$] (4.2,0) -- (7.2,0) to[R, l_=$R_2$] (7.2,3.6) -- (4.2,3.6);
+  \node[lbl, font=\large] at (3.6,4.2) {$M$};
+  % loop currents
+  \draw[-{Stealth[length=8pt]}, line width=1.3pt, draw=ink] (1.0,2.3) arc (160:20:0.6) node[midway, above=1pt, lbl] {};
+  \node[lbl] at (1.55,1.55) {$I_1$};
+  \draw[-{Stealth[length=8pt]}, line width=1.3pt] (5.2,2.3) arc (160:20:0.6);
+  \node[lbl] at (5.75,1.55) {$I_2$};
+  % magnetic flux linking both coils (blue)
+  \foreach \w/\h in {0.95/1.55, 1.35/2.05} {
+    \draw[hfl, decoration={markings, mark=at position 0.25 with {\arrow{Stealth[length=7pt]}}, mark=at position 0.75 with {\arrow{Stealth[length=7pt]}}}, postaction={decorate}] (3.6,1.8) ellipse ({\w} and {\h});
+  }
+  \node[text=hfield, font=\small, fill=white, inner sep=1pt] at (4.75,3.25) {$\vec{B}$};
+  \node[capt] at (1.5,-1.1) {SOURCE CIRCUIT};
+  \node[capt] at (5.7,-1.1) {RECEPTOR CIRCUIT};
+  \node[lbl, font=\normalsize] at (3.6,-1.9) {$V_2 = j\omega M I_1$};
+\end{tikzpicture}
+\end{document}

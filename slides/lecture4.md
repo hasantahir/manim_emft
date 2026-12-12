@@ -1,0 +1,664 @@
+---
+theme: default
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 4: Plane Waves in Lossless Media'
+info: |
+  ENG3023 Electromagnetic Compatibility (EMC). Lecture 4: from Maxwell's equations to the wave
+  equation; uniform plane waves, intrinsic impedance, phase velocity and the Poynting vector.
+  Hasan T Abbas, University of Glasgow.
+lectureTag: 'ENG3023 · Lecture 4'
+parts: ['The Wave Equation', 'Plane Waves', 'Impedance and Speed', 'Power Flow']
+highlighter: shiki
+colorSchema: light
+transition: fade-out
+lineNumbers: false
+drawings:
+  persist: false
+mdc: true
+routerMode: hash
+fonts:
+  provider: none
+exportFilename: ENG3023-Lecture-4-Plane-Waves-Lossless
+layout: cover
+chrome: false
+---
+
+<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+
+<h1 class="cv-title">Plane Waves, <span>Lossless Media</span></h1>
+
+<div class="cv-sub">Lecture 4: how a disturbance travels, and what it carries</div>
+
+<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+
+<!--
+THE PLAN (50 minutes).
+Part 1, wave equation, 0:02 to 0:14 (P3-20 leapfrog, P3-21 beads).
+Part 2, uniform plane waves, 0:14 to 0:24.
+Part 3, intrinsic impedance and phase velocity, 0:24 to 0:40 (P3-23, P3-22, Exercises L3.1 and L3.3).
+Part 4, Poynting vector, 0:40 to 0:48 (P3-24, Exercise L3.2).
+Close, 0:48 to 0:50.
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Today</div>
+
+# How Do Electric and Magnetic Fields Travel?
+
+<div class="grid grid-cols-[1fr_1fr] gap-10 mt-6 items-center">
+<div>
+
+In a homogeneous, source-free, lossless medium ($\rho_v = 0$, $\sigma = 0$, $\vec{J} = 0$):
+
+$$\nabla\times\vec{E} = -\mu\frac{\partial\vec{H}}{\partial t}\qquad\text{(Faraday)}$$
+
+$$\nabla\times\vec{H} = \varepsilon\frac{\partial\vec{E}}{\partial t}\qquad\text{(Maxwell–Ampère)}$$
+
+</div>
+<div>
+  <p class="say small">A changing <span class="hfield">H</span> makes a circulating <span class="efield">E</span>; a changing <span class="efield">E</span> makes a circulating <span class="hfield">H</span>.</p>
+  <p class="say small" mt-6>Together they <span class="mark">propagate</span>.</p>
+</div>
+</div>
+
+<!--
+Clock 0:01 to 0:02. Lecture 2 ended on this pair; today we solve it.
+-->
+
+---
+layout: section
+no: 1
+chrome: false
+---
+
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · The Wave Equation</div>
+
+<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
+Each field<br><span text="[#E0A82E]">regenerates the other.</span>
+</h1>
+
+---
+layout: video
+part: 1
+video: /videos/part3/P3-20-LeapfrogWave-Blender.mp4
+vtitle: E and H regenerate each other
+---
+
+<div class="eyebrow">The Wave Equation</div>
+
+# The Leapfrog
+
+::right::
+
+<div class="label">Idea</div>
+
+A genuine 1D simulation of $\partial E_x/\partial t = -\frac{1}{\varepsilon}\partial H_y/\partial z$ and $\partial H_y/\partial t = -\frac{1}{\mu}\partial E_x/\partial z$: a change in <span class="efield">$\vec{E}$</span> drives <span class="hfield">$\vec{H}$</span> a step further on, which drives $\vec{E}$ further still.
+
+<div class="label">Learning outcome</div>
+
+Explain propagation as the two curl equations feeding each other.
+
+<!--
+Clock 0:02 to 0:04 (2 min). The scheme is the Yee (FDTD) algorithm used by commercial EMC solvers.
+-->
+
+---
+part: 1
+glow: left
+---
+
+<div class="eyebrow">The Wave Equation</div>
+
+# Maxwell's Equations Lead to a Wave Equation
+
+<div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-2">
+<div>
+
+Take the curl of Faraday's law and substitute Maxwell–Ampère:
+
+$$\nabla\times(\nabla\times\vec{E}) = -\mu\frac{\partial}{\partial t}(\nabla\times\vec{H}) = -\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}$$
+
+Use $\nabla\times(\nabla\times\vec{E}) = \nabla(\nabla\cdot\vec{E}) - \nabla^2\vec{E}$ with $\nabla\cdot\vec{E} = 0$:
+
+$$\nabla^2\vec{E} - \mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2} = 0$$
+
+and in the same way $\nabla^2\vec{H} - \mu\varepsilon\,\partial^2\vec{H}/\partial t^2 = 0$.
+
+</div>
+<div>
+
+Compare with the standard wave equation $\nabla^2 F - \dfrac{1}{u^2}\dfrac{\partial^2 F}{\partial t^2} = 0$:
+
+$$u = \frac{1}{\sqrt{\mu\varepsilon}}$$
+
+In free space
+
+$$c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} \approx 3\times10^8\ \text{m/s}$$
+
+<p class="say small" mt-4>Maxwell predicted the speed of light from two lab constants.</p>
+
+</div>
+</div>
+
+<!--
+Clock 0:04 to 0:09 (5 min).
+-->
+
+---
+layout: video
+part: 1
+video: /videos/part3/P3-21-WaveEquationBeads.mp4
+vtitle: The wave equation bead by bead
+---
+
+<div class="eyebrow">The Wave Equation</div>
+
+# Curvature Drives Acceleration
+
+::right::
+
+$$\frac{\partial^2 E}{\partial t^2} = u^2\,\frac{\partial^2 E}{\partial z^2}$$
+
+<div class="label">Idea</div>
+
+Each bead accelerates in proportion to how curved the string is at that point. Where the profile bends down, the bead is pulled down: the shape moves along.
+
+<div class="label">Learning outcome</div>
+
+Read the wave equation term by term.
+
+<!--
+Clock 0:09 to 0:14 (5 min, with questions).
+-->
+
+---
+layout: section
+no: 2
+chrome: false
+---
+
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Plane Waves</div>
+
+<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
+The simplest wave,<br><span text="[#E0A82E]">and the most useful.</span>
+</h1>
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Plane Waves</div>
+
+# Plane Waves and Spherical Waves
+
+<img src="/figures/lecture4/plane-spherical.svg" class="fig mt-6" style="height: 230px" alt="Red spherical wavefronts spread from a point source. Far away, a small teal box contains two nearly straight wavefronts: a patch of a spherical wave looks like a uniform plane wave.">
+
+<ul mt-6>
+  <li>A <b>uniform plane wave</b> is the simplest form of propagation.</li>
+  <li>Waves on transmission lines, in waveguides and far from antennas look like it locally.</li>
+</ul>
+
+<!--
+Clock 0:14 to 0:16 (2 min).
+-->
+
+---
+part: 2
+glow: left
+---
+
+<div class="eyebrow">Plane Waves</div>
+
+# Uniform Plane Waves in Lossless Media
+
+<img src="/figures/lecture4/plane-wave.svg" class="fig mt-2" style="height: 250px" alt="A uniform plane wave travelling along z. The electric field, red, oscillates along x; the magnetic field, blue, oscillates along y in phase with it. A gold arrow shows the Poynting vector S = E cross H along +z. The wavelength lambda is marked.">
+
+<div class="grid grid-cols-2 gap-10 mt-2">
+<div>
+
+Fields constant over every plane perpendicular to the direction of travel. For travel along $+z$:
+
+$\vec{E} = \hat{x}E_x(z,t)$, $\quad\vec{H} = \hat{y}H_y(z,t)$
+
+</div>
+<div>
+
+$\vec{E}\perp\vec{H}\perp\hat{z}$: a **TEM** wave (transverse electromagnetic).
+
+Power flows along $\vec{S} = \vec{E}\times\vec{H}$, in $+z$.
+
+</div>
+</div>
+
+<!--
+Clock 0:16 to 0:18 (2 min).
+-->
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Plane Waves</div>
+
+# The Plane-Wave Equations
+
+<div class="grid grid-cols-2 gap-10 mt-4">
+<div>
+
+In phasor form ($e^{j\omega t}$), with $E_x(z)$ and $H_y(z)$ only, the curls reduce to
+
+$$\frac{dE_x}{dz} = -j\omega\mu H_y \qquad (1)$$
+
+$$\frac{dH_y}{dz} = -j\omega\varepsilon E_x \qquad (2)$$
+
+</div>
+<div>
+
+Differentiate (1) and substitute (2):
+
+$$\frac{d^2E_x}{dz^2} = -\omega^2\mu\varepsilon E_x$$
+
+$$\frac{d^2E_x}{dz^2} + \beta^2E_x = 0,\qquad \beta = \omega\sqrt{\mu\varepsilon}\ \ \text{rad/m}$$
+
+$H_y$ satisfies the same equation.
+
+</div>
+</div>
+
+<!--
+Clock 0:18 to 0:21 (3 min). All other components vanish because nothing varies with x or y.
+-->
+
+---
+part: 2
+glow: left
+---
+
+<div class="eyebrow">Plane Waves</div>
+
+# Forward and Backward Waves
+
+<div class="grid grid-cols-[1.1fr_1fr] gap-10 mt-6 items-center">
+<div>
+
+$$E_x(z) = E_0^+e^{-j\beta z} + E_0^-e^{+j\beta z}$$
+
+$$H_y(z) = H_0^+e^{-j\beta z} + H_0^-e^{+j\beta z}$$
+
+</div>
+<div>
+
+- $E_0^+e^{-j\beta z}$: travels in $+z$ (forward).
+- $E_0^-e^{+j\beta z}$: travels in $-z$ (backward).
+
+<p text-lg mt-4>Two waves, one each way. Reflection (Lecture 6) is exactly this pair.</p>
+
+</div>
+</div>
+
+<!--
+Clock 0:21 to 0:24 (3 min).
+-->
+
+---
+layout: section
+no: 3
+chrome: false
+---
+
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Impedance and Speed</div>
+
+<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
+E over H is fixed<br><span text="[#E0A82E]">by the medium.</span>
+</h1>
+
+---
+part: 3
+glow: right
+---
+
+<div class="eyebrow">Impedance and Speed</div>
+
+# Intrinsic Impedance
+
+<div class="grid grid-cols-2 gap-10 mt-4">
+<div>
+
+Put $E_x^+ = E_0^+e^{-j\beta z}$ into (1):
+
+$$-j\beta E_x^+ = -j\omega\mu H_y^+$$
+
+$$\eta = \frac{E_x^+}{H_y^+} = \frac{\omega\mu}{\beta} = \sqrt{\frac{\mu}{\varepsilon}}\ \ \Omega$$
+
+For the backward wave $H_y^- = -E_x^-/\eta$.
+
+</div>
+<div>
+
+In free space
+
+$$\eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} \approx 377\ \Omega$$
+
+- Forward wave: $\vec{E}$ and $\vec{H}$ in phase.
+- Backward wave: $\vec{H}$ reversed, so $\vec{S}$ points to $-z$.
+- In a lossless medium $\eta$ is real.
+
+</div>
+</div>
+
+<!--
+Clock 0:24 to 0:27 (3 min).
+-->
+
+---
+layout: video
+part: 3
+video: /videos/part3/P3-23-IntrinsicImpedance-Blender.mp4
+vtitle: Intrinsic impedance
+---
+
+<div class="eyebrow">Impedance and Speed</div>
+
+# $E/H = \eta$ Everywhere
+
+::right::
+
+<div class="label">Idea</div>
+
+At every $z$ the ratio <span class="efield">$E$</span>$/$<span class="hfield">$H$</span> is the same number, $\eta$. Raise $\varepsilon_r$ to 4 and both $\eta$ and the wavelength halve.
+
+<div class="label">Learning outcome</div>
+
+Use $\eta = \sqrt{\mu/\varepsilon}$ to get $H$ from $E$ (or back) in any lossless medium.
+
+$$\eta = \frac{\eta_0}{\sqrt{\varepsilon_r}}\quad(\mu_r = 1)$$
+
+<!--
+Clock 0:27 to 0:29 (2 min).
+-->
+
+---
+part: 3
+glow: left
+---
+
+<div class="eyebrow">Impedance and Speed</div>
+
+# Phase Velocity and Wavelength
+
+<div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-2 items-center">
+  <img src="/figures/lecture4/snapshots.svg" class="fig" style="height: 300px" alt="Three snapshots of a red cosine wave at t = 0, T/4 and T/2. A marked crest moves to the right by u_p times delta t; one wavelength lambda = 2 pi over beta is marked.">
+  <div>
+
+$$E_x(z,t) = E_m\cos(\omega t - \beta z)$$
+
+A point of constant phase has $\omega t - \beta z$ constant, so
+
+$$u_p = \frac{dz}{dt} = \frac{\omega}{\beta} = \frac{1}{\sqrt{\mu\varepsilon}}$$
+
+$$\lambda = \frac{2\pi}{\beta} = \frac{u_p}{f}$$
+
+  </div>
+</div>
+
+<!--
+Clock 0:29 to 0:32 (3 min).
+-->
+
+---
+layout: video
+part: 3
+video: /videos/part3/P3-22-TravellingWave.mp4
+vtitle: Phase velocity and wavelength
+---
+
+<div class="eyebrow">Impedance and Speed</div>
+
+# Following a Crest
+
+::right::
+
+<div class="label">Idea</div>
+
+Ride on one crest: it moves at $u_p = \omega/\beta$. One full turn of phase in space is $\lambda = 2\pi/\beta$. The numbers are Exercise L3.3: $f = 5$ GHz, $\lambda = 3$ cm.
+
+<div class="label">Learning outcome</div>
+
+Find $\beta$, $u_p$ and $\lambda$ from a field expression.
+
+<!--
+Clock 0:32 to 0:34 (2 min).
+-->
+
+---
+part: 3
+glow: right
+clicks: 1
+---
+
+<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+
+<div class="eyebrow">Impedance and Speed · Exercise L3.3</div>
+
+# A Wave in a Dielectric
+
+<div class="grid grid-cols-2 gap-12 mt-4">
+<div>
+
+A plane wave in a lossless dielectric has $E_x = E_0\cos(\omega t - \beta z)$, $f = 5.0$ GHz, and wavelength 3.0 cm in the material. Find $\beta$, $u_p$, $\varepsilon_r$ and $\eta$.
+
+</div>
+<div v-click="1">
+
+$\beta = \dfrac{2\pi}{\lambda} = \dfrac{2\pi}{0.03} = 209.4$ rad/m
+
+$u_p = \lambda f = (0.03)(5\times10^9) = 1.5\times10^8$ m/s
+
+$\varepsilon_r = \left(\dfrac{c}{u_p}\right)^2 = 4.0$
+
+$\eta = \dfrac{\eta_0}{\sqrt{\varepsilon_r}} = \dfrac{377}{2} = 188.5\ \Omega$
+
+</div>
+</div>
+
+<!--
+Clock 0:34 to 0:38 (4 min).
+-->
+
+---
+part: 3
+glow: left
+clicks: 1
+---
+
+<div class="eyebrow">Impedance and Speed · Exercise L3.1</div>
+
+# A Magnetic Dielectric
+
+<div class="grid grid-cols-2 gap-12 mt-4">
+<div>
+
+A 3 GHz plane wave travels in a material with $\varepsilon_r = 7$ and $\mu_r = 3$. Find $u_p$, $\lambda$ and $\eta$.
+
+</div>
+<div v-click="1">
+
+$u_p = \dfrac{c}{\sqrt{\mu_r\varepsilon_r}} = \dfrac{3\times10^8}{\sqrt{21}} = 6.55\times10^7$ m/s
+
+$\lambda = \dfrac{u_p}{f} = 2.18$ cm
+
+$\eta = \eta_0\sqrt{\dfrac{\mu_r}{\varepsilon_r}} = 377\sqrt{3/7} = 246.8\ \Omega$
+
+</div>
+</div>
+
+<!--
+Clock 0:38 to 0:40 (2 min), or homework.
+-->
+
+---
+layout: section
+no: 4
+chrome: false
+---
+
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Power Flow</div>
+
+<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
+A wave carries<br><span text="[#E0A82E]">energy.</span>
+</h1>
+
+---
+part: 4
+glow: right
+---
+
+<div class="eyebrow">Power Flow</div>
+
+# The Poynting Vector
+
+<div class="grid grid-cols-2 gap-10 mt-4">
+<div>
+
+Instantaneous power density:
+
+$$\vec{S} = \vec{E}\times\vec{H}\ \ \text{W/m}^2$$
+
+For a plane wave in $+z$: $\vec{S} = \hat{z}E_xH_y$.
+
+Time average, with phasors:
+
+$$\langle\vec{S}\rangle = \frac{1}{2}\mathrm{Re}\{\vec{E}\times\vec{H}^*\} = \hat{z}\,\frac{|E_0|^2}{2\eta}$$
+
+</div>
+<div>
+
+- $\vec{S}$ gives the direction and size of power flow.
+- In a lossless medium, power travels along $\hat{k}$ without loss.
+- $\langle S\rangle \propto |E|^2$ (or $|H|^2$).
+
+<p class="say small" mt-6>EMC limits on radiated fields are limits on this power density.</p>
+
+</div>
+</div>
+
+<!--
+Clock 0:40 to 0:43 (3 min).
+-->
+
+---
+layout: video
+part: 4
+video: /videos/part3/P3-24-PoyntingVector-Blender.mp4
+vtitle: Poynting vector
+---
+
+<div class="eyebrow">Power Flow</div>
+
+# $\vec{E}\times\vec{H}$ Points Along the Wave
+
+::right::
+
+<div class="label">Idea</div>
+
+<span class="efield">$\vec{E}$</span> and <span class="hfield">$\vec{H}$</span> rise and fall together, so $\vec{S}$ always points along $+z$, pulsing at twice the frequency. Its time average is $E_0^2/2\eta$.
+
+<div class="label">Learning outcome</div>
+
+Find the direction of power flow with the right-hand rule and its average from $E_0$ and $\eta$.
+
+<!--
+Clock 0:43 to 0:45 (2 min).
+-->
+
+---
+part: 4
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+
+<div class="eyebrow">Power Flow · Exercise L3.2</div>
+
+# A 1 GHz Wave in Free Space
+
+<div class="grid grid-cols-2 gap-12 mt-4">
+<div>
+
+$E_x(z,t) = 10\cos(\omega t - \beta z)$ V/m, $f = 1$ GHz. Find
+
+1. $\beta$,
+2. $\lambda$,
+3. $H_y(z,t)$,
+4. $\langle S\rangle$.
+
+</div>
+<div v-click="1">
+
+$\beta = \dfrac{2\pi f}{c} = 20.94$ rad/m
+
+$\lambda = c/f = 0.3$ m
+
+$H_y = \dfrac{E_x}{\eta_0} = 0.0265\cos(\omega t - \beta z)$ A/m
+
+$\langle S\rangle = \dfrac{|E_0|^2}{2\eta_0} = \dfrac{100}{754} = 0.133$ W/m²
+
+</div>
+</div>
+
+<!--
+Clock 0:45 to 0:48 (3 min).
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Summary</div>
+
+# What to Remember
+
+<div class="flex flex-col gap-4 mt-6">
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+
+The two curl equations give the wave equation; waves travel at $u = 1/\sqrt{\mu\varepsilon}$, $c$ in free space.
+
+</div></div>
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
+
+A uniform plane wave is TEM: <span class="efield">$\vec{E}$</span> $\perp$ <span class="hfield">$\vec{H}$</span> $\perp$ direction of travel.
+
+</div></div>
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
+
+$\beta = \omega\sqrt{\mu\varepsilon}$, $\lambda = 2\pi/\beta$, $u_p = \omega/\beta$, $\eta = \sqrt{\mu/\varepsilon}$ ($377\ \Omega$ in free space).
+
+</div></div>
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
+
+$\vec{S} = \vec{E}\times\vec{H}$; on average $|E_0|^2/2\eta$.
+
+</div></div>
+</div>
+
+<p class="say small" mt-6>Next lecture: what happens when the medium <span class="mark">absorbs</span> the wave.</p>
+
+<!--
+Clock 0:48 to 0:50.
+-->
+
+---
+layout: end
+chrome: false
+---
+
+<div class="cv-kicker">ENG3023 · Lecture 4</div>
+
+<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+
+<div class="cv-sub">Next: lossy media and skin depth</div>

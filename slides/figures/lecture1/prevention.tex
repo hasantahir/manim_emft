@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \node[box, minimum width=3.3cm, minimum height=1.3cm, fill=goldL!25] (S) at (0,0) {\large\bfseries Source};
+  \node[box, minimum width=3.3cm, minimum height=1.3cm, fill=sky!35] (R) at (11,0) {\large\bfseries Receptor};
+  \fill[fog, draw=ink, line width=1.3pt, rounded corners=2pt]
+     (2.2,0.45) -- (7.9,0.45) -- (7.9,0.9) -- (9.0,0) -- (7.9,-0.9) -- (7.9,-0.45) -- (2.2,-0.45) -- cycle;
+  \node[font=\large\bfseries] at (4.7,0) {Coupling path};
+  % levers
+  \foreach \x/\n/\t/\e in {0/1/Suppress the emission/slow the rise and fall times of digital edges, 5.3/2/Make the path inefficient/enclose the receptor in a metal shield, 11/3/Make the receptor less susceptible/filtering; error-correcting codes} {
+     \node[circle, fill=ink, text=paper, font=\sffamily\bfseries, inner sep=2pt, minimum size=0.62cm] at (\x,-1.45) {\n};
+     \node[lbl, anchor=north, text width=4.1cm, font=\sffamily\small] at (\x,-1.95) {\textbf{\t}\\[3pt] \textcolor{inksoft}{e.g.\ \e}};
+  }
+  % shield sketch over the arrow
+  \draw[teal, line width=2.2pt, rounded corners=3pt] (7.3,1.5) -- (7.3,-1.0);
+  \node[font=\sffamily\scriptsize, text=teal] at (7.3,1.75) {shield};
+\end{tikzpicture}
+\end{document}

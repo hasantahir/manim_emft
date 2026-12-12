@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}[line join=round]
+  % box in oblique projection
+  \def\W{5}\def\H{3}\def\D{1.6}
+  \fill[fog] (0,0) rectangle (\W,\H);
+  \fill[fog!70!ink!20] (\W,0) -- (\W+\D,\D*0.6) -- (\W+\D,\H+\D*0.6) -- (\W,\H) -- cycle;
+  \fill[fog!50] (0,\H) -- (\D,\H+\D*0.6) -- (\W+\D,\H+\D*0.6) -- (\W,\H) -- cycle;
+  \draw[line width=1.4pt] (0,0) rectangle (\W,\H) (\W,0) -- (\W+\D,\D*0.6) -- (\W+\D,\H+\D*0.6) -- (\W,\H) (0,\H) -- (\D,\H+\D*0.6) -- (\W+\D,\H+\D*0.6);
+  % slot
+  \fill[ink] (1.2,2.2) rectangle (3.8,2.38);
+  \draw[<->, line width=1pt] (1.2,2.65) -- node[above, lbl] {$l = 10$ cm} (3.8,2.65);
+  \node[lbl] at (2.5,1.0) {1 mm aluminium};
+  % incoming wave
+  \foreach \x in {0,0.35,0.7} \draw[ink!60, line width=1.2pt] (-2.6+\x,0.4) arc[start angle=-30, end angle=30, radius=2.4];
+  \draw[flow, draw=ink!70] (-2.3,1.6) -- (-0.4,1.6);
+  \node[lbl, align=center] at (-1.6,3.5) {plane wave\\1 MHz to 1 GHz};
+\end{tikzpicture}
+\end{document}
