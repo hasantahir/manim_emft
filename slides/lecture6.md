@@ -42,6 +42,77 @@ Close, 0:48 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** Skin depth of copper at 1 MHz?
+
+<div v-click="1" class="ans">
+
+$\delta = 1/\sqrt{\pi f\mu_0\sigma} \approx 66\ \mu$m.
+
+</div>
+</div>
+<div class="try">
+
+**2.** How many decibels is one neper?
+
+<div v-click="1" class="ans">
+
+1 Np $= 8.686$ dB.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why does loss make $\eta$ complex? *$\vec{E}$ and $\vec{H}$ fall out of phase when conduction current flows.*
+- Good conductor or full expressions? *Compute $\sigma/\omega\varepsilon$ first: much greater than 1, good conductor.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# A Metal Box That Fails
+
+<div class="say" mt-8>
+
+A laptop's enclosure is 1 mm of aluminium, yet the laptop fails a radiated-emissions test at 1 GHz. **The metal should give well over 100 dB. Where is the field getting out?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Students will say the metal is too thin; today shows it is the openings.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -531,6 +602,44 @@ Clock 0:39 to 0:42 (3 min).
 -->
 
 ---
+part: 4
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Apertures · Predict</div>
+
+# Short Slot or Long Slot?
+
+<div class="say small" mt-4 mr-32>
+
+A 2.4 GHz Bluetooth beacon sits inside a metal tin. A phone outside reads its signal strength. Which slot in the lid leaks more?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['A 1 cm slot', 'A 6 cm slot', 'The same: both are only 3 mm wide']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+A slot behaves as a slot antenna, resonant near $\ell = \lambda/2$ ($\lambda = 12.5$ cm):
+
+1 cm: $SE \approx 20\log_{10}(12.5/2) \approx 16$ dB
+
+6 cm: $SE \approx 0.4$ dB, no shield at all.
+
+Length, not area, sets the leakage.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: metal tin with a 6 cm x 3 mm slot in the lid covered with conductive copper tape; battery ESP32 advertising over BLE inside; phone with a BLE scanner app (for example nRF Connect) on the visualiser. Peel the tape to open 1 cm, then 6 cm. File the cut edges.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
 layout: video
 part: 4
 video: /videos/part3/P3-32-SlotLeakage-Blender.mp4
@@ -631,6 +740,28 @@ Optional, 3 min, or set as homework. The page is slides/public/tools/emc-explore
 -->
 
 ---
+glow: right
+---
+
+<div class="eyebrow">Back to the Problem</div>
+
+# The Seams, Not the Metal
+
+<div class="mt-6" text-lg>
+
+A 10 cm ventilation slot or seam at 1 GHz ($\lambda = 30$ cm):
+
+$SE \approx 20\log_{10}\dfrac{\lambda}{2\ell} = 20\log_{10}\dfrac{30}{20} \approx 3.5$ dB
+
+The weakest opening sets the shielding. Keep every opening below $\lambda/20 = 1.5$ cm, or use many small holes, gaskets and conductive tape.
+
+</div>
+
+<!--
+2 minutes. Ties to the slot-leakage video and the explorer's slot control.
+-->
+
+---
 glow: left
 ---
 
@@ -662,6 +793,8 @@ Apertures, not the metal, usually limit a real enclosure: keep $l < \lambda/20$.
 </div>
 
 <p class="say small" mt-6>Next: a tutorial on plane waves, losses and shielding.</p>
+
+<div class="skills"><b>Skills you used today:</b> building an estimate from parts (R + A + B); finding the weakest link in a design; using a calculator tool critically.</div>
 
 <!--
 Clock 0:48 to 0:50.

@@ -42,6 +42,77 @@ Close, 0:48 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** Which of Maxwell's equations says magnetic field lines have no ends?
+
+<div v-click="1" class="ans">
+
+Gauss's law for magnetism, $\oint \vec{B}\cdot d\vec{S} = 0$.
+
+</div>
+</div>
+<div class="try">
+
+**2.** Why did Maxwell add the displacement current?
+
+<div v-click="1" class="ans">
+
+Without it, Ampère's law gives two different answers for two surfaces on the same loop round a charging capacitor.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Is displacement current a real current? *No charge moves, but it makes $\vec{H}$ just like a conduction current.*
+- When do I use Gauss's law? *Only when symmetry makes $\vec{D}$ constant over the surface.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# Is Seawater a Conductor?
+
+<div class="say" mt-8>
+
+A chemist says seawater conducts. A microwave engineer says it is a lossy dielectric. **Who is right?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Both, at different frequencies: today's ratio sigma / omega epsilon settles it.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -138,6 +209,40 @@ Interpret $\nabla\cdot\vec{E}$ as the flux leaving a tiny volume, and its sign a
 
 <!--
 Clock 0:05 to 0:07 (2 min).
+-->
+
+---
+part: 1
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Curl · Predict</div>
+
+# Curl Outside a Wire
+
+<div class="say small" mt-4 mr-32>
+
+A ring of compasses round a wire carrying a few amps: the needles form a circle. Outside the wire, the curl of $\vec{H}$ is:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Positive', 'Zero', 'Negative', 'Depends on the distance']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+The lines circle the wire, but curl measures **local** rotation. Outside the wire $\vec{J} = 0$, so $\nabla\times\vec{H} = 0$; a tiny paddle wheel there would not turn. Only inside the wire is the curl non-zero.
+
+Reverse the current: every needle flips.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses, iron filings in a sealed case. Fallback: a phone magnetometer app.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
 -->
 
 ---
@@ -674,6 +779,30 @@ Clock 0:45 to 0:48 (3 min).
 glow: right
 ---
 
+<div class="eyebrow">Back to the Problem</div>
+
+# Both, at Different Frequencies
+
+<div class="mt-6" text-lg>
+
+Seawater: $\sigma \approx 4$ S/m, $\varepsilon_r \approx 81$. Compare conduction with displacement current:
+
+$\dfrac{\sigma}{\omega\varepsilon} \approx 9\times10^{5}$ at 1 kHz: a **conductor**.
+
+$\dfrac{\sigma}{\omega\varepsilon} \approx 0.09$ at 10 GHz: a **lossy dielectric**.
+
+The material has not changed; the frequency decides which term in $\nabla\times\vec{H} = \sigma\vec{E} + j\omega\varepsilon\vec{E}$ wins.
+
+</div>
+
+<!--
+2 minutes. 4 / (2 pi 1e3 x 81 x 8.854e-12) = 8.9e5; at 1e10 Hz, 0.089.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember
@@ -702,6 +831,8 @@ With phasors, $\partial/\partial t \to j\omega$; $\sigma/\omega\varepsilon$ deci
 </div>
 
 <p class="say small" mt-6>Next lecture: the two curl equations become a <span class="mark">wave</span>.</p>
+
+<div class="skills"><b>Skills you used today:</b> moving between pictures and equations; checking units and limiting cases; choosing which approximation applies.</div>
 
 <!--
 Clock 0:48 to 0:50.

@@ -372,6 +372,8 @@ Check the answer: $Z_{in}$ of the finished network should be $Z_0$.
 </div></div>
 </div>
 
+<div class="skills"><b>Skills you used today:</b> graphical design on the Smith chart; checking a design numerically; explaining your reasoning to a peer.</div>
+
 <!--
 Clock 0:48 to 0:50.
 -->

@@ -415,6 +415,37 @@ Four ways energy<br><span text="[#E0A82E]">leaves a circuit.</span>
 </h1>
 
 ---
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Coupling Paths · Predict</div>
+
+# Which One Is Loudest?
+
+<div class="say small" mt-4 mr-32>
+
+A cheap AM radio, tuned between stations, meets three everyday devices at 10 cm. Which will it hear loudest?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Laptop charger', 'LED driver', 'Microcontroller board', 'None of them']" :answer="-1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+There is no single right answer: it depends on the device. For the loudest one, name the **source** (switching node), the **path** (radiated, or conducted along the cable) and the **receptor** (the radio's ferrite rod).
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: AM radio, laptop charger, LED lamp or driver, microcontroller board toggling a pin. No reveal: the discussion is the point. Use only sealed commercial chargers.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
 part: 3
 glow: right
 ---
@@ -702,6 +733,38 @@ The video shows a 100 MHz trapezoidal clock, its odd harmonics and the envelope.
 ---
 part: 4
 glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Spectra · Predict</div>
+
+# Double the Rise Time
+
+<div class="say small" mt-4 mr-32>
+
+A square wave from a microcontroller on the scope's FFT. I switch in an RC filter that doubles the rise time. Well above $1/\pi t_r$, the harmonics change by about:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['0 dB', '-3 dB', '-6 dB', '-20 dB']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+Above $f_2 = 1/\pi t_r$ the envelope falls at $-40$ dB/decade and scales as $1/t_r$. Doubling $t_r$ halves the amplitude there: $20\log_{10}(1/2) \approx -6$ dB.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: microcontroller or signal generator, scope with FFT or tinySA, switchable RC low-pass (1 kOhm with 100 pF or 1 nF).
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
+part: 4
+glow: left
 ---
 
 <div class="eyebrow">Spectra</div>
@@ -925,6 +988,8 @@ A trapezoidal signal's spectrum falls at $-20$ then $-40$ dB/decade; the rise ti
 </div>
 
 <p class="say small" mt-8>Next lecture: <span class="mark">Maxwell's equations</span>, read as coupling mechanisms.</p>
+
+<div class="skills"><b>Skills you used today:</b> diagnosing a problem as source, path and receptor; reading a spectrum; explaining a technical risk to a non-specialist.</div>
 
 <!--
 Clock 0:48 to 0:50 (2 min).

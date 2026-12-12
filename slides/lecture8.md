@@ -42,6 +42,77 @@ Close, 0:48 to 0:50. The worked tutorial example (P5-50) is in Tutorial 2.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** Why are we allowed to replace a ground plane by an image charge?
+
+<div v-click="1" class="ans">
+
+The image keeps the same sources and boundary conditions in the region, and by uniqueness the solution there is the same.
+
+</div>
+</div>
+<div class="try">
+
+**2.** In a finite-difference Laplace solution, what is each interior node?
+
+<div v-click="1" class="ans">
+
+The average of its four neighbours.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why does the image disappear below the plane? *It only reproduces the field above; below, the field is zero.*
+- Poisson or Laplace? *Poisson where there is charge, Laplace in charge-free regions.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# An Antenna That Wastes Power
+
+<div class="say" mt-8>
+
+A 2.4 GHz chip antenna on a battery-powered sensor measures $20 + j40\ \Omega$. **What fraction of the transmitter's power never leaves, and how can two small parts fix it?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Battery life ties matching to sustainability.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -304,6 +375,40 @@ chrome: false
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
 Two parts,<br><span text="[#E0A82E]">two moves to the centre.</span>
 </h1>
+
+---
+part: 3
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Lumped Matching · Predict</div>
+
+# Add a Shunt Capacitor
+
+<div class="say small" mt-4 mr-32>
+
+A NanoVNA on the projector shows a 200 Ω load at $r = 4$. I solder a capacitor across it. The point moves:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Clockwise along its constant-g circle', 'Up along its constant-r circle', 'Straight to the centre', 'Anticlockwise round the chart']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+A shunt element adds susceptance, so $g$ stays at 0.25 and the point swings clockwise onto the $r = 1$ circle at $1 - j1.73$.
+
+A series inductor then climbs the $r = 1$ circle to the centre: $Q = \sqrt{200/50 - 1} \approx 1.73$, so 138 pF and 1.38 $\mu$H at 10 MHz (150 pF and 1.5 $\mu$H fit).
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: NanoVNA calibrated at the end of an SMA cable, NanoVNA-Saver on a laptop for a big display, SMA open, short and load, 1 m open coax, 200 Ohm on an SMA proto board, 150 pF and 1.5 uH. Start by sweeping the open coax: it rotates clockwise with frequency.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
 
 ---
 part: 3
@@ -624,6 +729,28 @@ Optional, 3 min. 100 + j50 has r = 2 > 1, so only the shunt-first networks exist
 glow: right
 ---
 
+<div class="eyebrow">Back to the Problem</div>
+
+# 38% Reflected, Fixed with Two Parts
+
+<div class="mt-6" text-lg>
+
+$\Gamma = \dfrac{(20 + j40) - 50}{(20 + j40) + 50} = \dfrac{-30 + j40}{70 + j40}$, $|\Gamma| = 50/80.6 = 0.62$
+
+$|\Gamma|^2 = 0.38$: 38% of the power is reflected, a mismatch loss of about 2.1 dB.
+
+An L-network (the worked example today, at 1 GHz) moves the point to the centre of the chart; at 2.4 GHz the same method gives new values.
+
+</div>
+
+<!--
+2 minutes. Mismatch loss = -10 log(1 - 0.385) = 2.1 dB.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember
@@ -652,6 +779,8 @@ A line rotates the point clockwise; a match is exact at one frequency and holds 
 </div>
 
 <p class="say small" mt-6>Next: Tutorial 2, a full match on the chart.</p>
+
+<div class="skills"><b>Skills you used today:</b> graphical problem solving; designing with standard component values; using a vector network analyser.</div>
 
 <!--
 Clock 0:48 to 0:50. Bring printed Smith charts and compasses to the tutorial.

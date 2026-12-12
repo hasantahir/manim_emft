@@ -66,6 +66,25 @@ budget; differential- and common-mode cable emissions against the FCC Class B li
   `q="a-L=5"` presets controls by element id. Lectures 6, 8, 9 and 10 have a "Try It" slide.
 * `?embed` hides the page header; the slides add it.
 
+## Active learning in every lecture
+
+Each lecture deck follows the same routine (added by `scripts/add_active_learning.py`):
+
+* **Warm-up** (slide 2, 3 min): two recall questions on the previous lecture, answered on paper
+  with no notes, and a "You asked" panel. Replace its two items each week with the top answers
+  to the previous lecture's Menti question "What is still unclear?".
+* **Today's Problem** (slide 3): a real application the lecture solves; **Back to the Problem**
+  sits before the summary (Lectures 9 and 10 solve theirs in the existing exercise).
+* **Live demo** slides (cue "Live demo · vote"), one per lecture (two in Lectures 1 and 10), in
+  front of the video that explains them: students vote a prediction on Menti, the demo runs,
+  a click reveals the answer and the explanation. The speaker notes carry the kit and the
+  procedure; the full run sheets, safety notes and kit list are in the "ENG3023 lecture demos:
+  run sheets" document.
+* **Skills you used today** on every summary slide, top right.
+
+The new slides add about 12 minutes; the clock windows in the older notes do not include them.
+Make room by setting the video after each demo as pre-lecture viewing.
+
 ## Adding a lecture
 
 1. Copy the headmatter of `lecture1.md` into `lectureN.md`; change `title`, `lectureTag`,

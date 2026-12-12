@@ -534,6 +534,8 @@ Measure thickness in skin depths and apertures in wavelengths.
 </div></div>
 </div>
 
+<div class="skills"><b>Skills you used today:</b> structured problem solving; checking an answer by a second method; explaining your reasoning to a peer.</div>
+
 <!--
 Clock 0:48 to 0:50.
 -->

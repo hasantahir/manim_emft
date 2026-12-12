@@ -41,6 +41,77 @@ Close, 0:48 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** What is $\eta$ for a lossless medium with $\varepsilon_r = 4$, $\mu_r = 1$?
+
+<div v-click="1" class="ans">
+
+$\eta = 377/\sqrt{4} \approx 188\ \Omega$.
+
+</div>
+</div>
+<div class="try">
+
+**2.** $\vec{E}$ points along $\hat{x}$ and $\vec{H}$ along $\hat{y}$. Which way does power flow?
+
+<div v-click="1" class="ans">
+
+Along $\vec{E}\times\vec{H}$, that is $+\hat{z}$.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why is $\eta$ a resistance if nothing is dissipated? *It is the ratio $E/H$ in a travelling wave, like $Z_0$ of a line.*
+- Peak or RMS in the Poynting vector? *With peak phasors, $S_{av} = \tfrac{1}{2}\mathrm{Re}(\vec{E}\times\vec{H}^*)$.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# Foil Stops a Phone but Not a Hum
+
+<div class="say" mt-8>
+
+Wrap a phone in kitchen foil (16 $\mu$m of aluminium) and calls drop. Hold the same foil next to a 50 Hz transformer and its magnetic field goes straight through. **Why does the same sheet behave so differently?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. This sets up the skin-depth idea and the demo.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -401,6 +472,40 @@ Clock 0:27 to 0:31 (4 min).
 -->
 
 ---
+part: 3
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Eddy Currents · Predict</div>
+
+# Three Pipes
+
+<div class="say small" mt-4 mr-32>
+
+The same strong magnet is dropped down 1 m pipes of copper, aluminium and plastic. Rank the fall times.
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Copper slowest, plastic fastest', 'Aluminium slowest, plastic fastest', 'All the same', 'Plastic slowest']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+The moving magnet induces eddy currents that oppose its motion (Lenz). Larger $\sigma$ means larger currents and more drag: copper ($5.8\times10^7$ S/m), then aluminium ($3.5\times10^7$), then plastic (free fall, about 0.45 s).
+
+The same induced currents are what stop a wave entering a conductor within a few $\delta$.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: 1 m copper, aluminium and plastic pipes of the same bore (about 15 mm), N52 cylinder magnet, a non-magnetic slug of the same size. Catch the magnet at the bottom. Part 2: phone in several layers of foil; if it still rings, the seams leak, which leads into next lecture.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
 layout: video
 part: 3
 video: /videos/part3/P3-27-SkinDepth.mp4
@@ -622,6 +727,30 @@ Clock 0:47 to 0:48.
 -->
 
 ---
+glow: right
+---
+
+<div class="eyebrow">Back to the Problem</div>
+
+# Skin Depth Decides
+
+<div class="mt-6" text-lg>
+
+$\delta = 1/\sqrt{\pi f \mu \sigma}$ for aluminium ($\sigma = 3.5\times10^7$ S/m):
+
+At 900 MHz, $\delta \approx 2.8\ \mu$m: the foil is about 6 skin depths, roughly 50 dB of absorption alone.
+
+At 50 Hz, $\delta \approx 12$ mm: the foil is a thousand times too thin.
+
+Low-frequency magnetic shielding needs thick or high-$\mu$ material (next lecture).
+
+</div>
+
+<!--
+2 minutes. A = 8.686 t / delta = 8.686 x 16 / 2.8 = 50 dB.
+-->
+
+---
 glow: left
 ---
 
@@ -653,6 +782,8 @@ $1$ Np $= 8.686$ dB; each skin depth costs $8.7$ dB.
 </div>
 
 <p class="say small" mt-6>Next lecture: what happens when a wave <span class="mark">meets</span> a shield.</p>
+
+<div class="skills"><b>Skills you used today:</b> choosing an approximation from a ratio (σ/ωε); working in dB and nepers; connecting material data to a design decision.</div>
 
 <!--
 Clock 0:48 to 0:50.

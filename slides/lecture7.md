@@ -42,6 +42,77 @@ Close, 0:48 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** A wave in air meets glass ($\varepsilon_r = 4$) at normal incidence. What is $\Gamma$?
+
+<div v-click="1" class="ans">
+
+$\Gamma = (188.5 - 377)/(188.5 + 377) = -1/3$.
+
+</div>
+</div>
+<div class="try">
+
+**2.** Name the three terms of shielding effectiveness.
+
+<div v-click="1" class="ans">
+
+Reflection $R$, absorption $A$, multiple re-reflections $B$.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why is a magnetic field near a source hard to shield? *Low wave impedance means little reflection loss.*
+- When can I drop $B$? *When $A$ exceeds about 10 dB.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# Where Does the Return Current Flow?
+
+<div class="say" mt-8>
+
+A PCB trace runs 1 mm above a solid ground plane. **Where in the plane does its return current flow, and what happens if we cut a slot in the plane under the trace?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Leads into the image method and the EMC image slide.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -454,6 +525,40 @@ Clock 0:28 to 0:30 (2 min).
 ---
 part: 3
 glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Laplace · Predict</div>
+
+# Where Is the 50% Line?
+
+<div class="say small" mt-4 mr-32>
+
+Conductive paper: a small dot electrode at 10 V, 10 cm from a straight bar at 0 V. Where does the 5 V line cross between them?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['About halfway', 'Closer to the bar', 'Much closer to the dot']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+In 2D the dot is a line charge and the bar a ground plane; by images $V \propto \ln(r_2/r_1)$. The 50% line needs $r_2/r_1 = \sqrt{2d/a} \approx 10$, about 1.8 cm from the dot.
+
+The potential drops steeply near a small electrode: sharp points have strong fields.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: Teledeltos paper with silver-paint electrodes (two bars; dot and bar; bars with a floating circle), 10 V supply, a multimeter per group. Groups mark 2, 5 and 8 V points. Fallback: pre-marked photographed sheets.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
+part: 3
+glow: left
 ---
 
 <div class="eyebrow">Uniqueness and Images</div>
@@ -715,6 +820,28 @@ Clock 0:45 to 0:48 (3 min).
 glow: right
 ---
 
+<div class="eyebrow">Back to the Problem</div>
+
+# Right Under the Trace
+
+<div class="mt-6" text-lg>
+
+By images, the plane's current density follows the field of the trace and its image:
+
+$J_s(x) \propto \dfrac{h}{h^2 + x^2}$, so half the return current flows within $\pm h = \pm 1$ mm of the trace.
+
+A slot under the trace forces the current round it: a big loop, more inductance, more emission. Never route a fast trace across a split plane.
+
+</div>
+
+<!--
+2 minutes. Lorentzian current distribution from the image of a line current.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember
@@ -743,6 +870,8 @@ Images for planes, series for simple boxes, relaxation for everything else.
 </div>
 
 <p class="say small" mt-6>Next lecture: matching networks on the Smith chart.</p>
+
+<div class="skills"><b>Skills you used today:</b> modelling a real geometry with an idealised one; numerical thinking (relaxation); mapping a field experimentally and comparing with theory.</div>
 
 <!--
 Clock 0:48 to 0:50.

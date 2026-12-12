@@ -42,6 +42,77 @@ Close, 0:48 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** Where on the Smith chart is a short circuit?
+
+<div v-click="1" class="ans">
+
+At the left end of the real axis, $\Gamma = -1$.
+
+</div>
+</div>
+<div class="try">
+
+**2.** Along which circle does a series inductor move a point?
+
+<div v-click="1" class="ans">
+
+Clockwise (upwards) along its constant-$r$ circle.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why go to admittance for shunt parts? *Shunt susceptances add, just as series reactances add in impedance.*
+- Which L-network do I pick? *Either; the one with fewer or more practical parts, or the better bandwidth.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# Does a Short Wire Fail the Test?
+
+<div class="say" mt-8>
+
+A 15 cm wire on a board carries just 10 mA of a 100 MHz harmonic. **Is that enough to fail a radiated-emissions limit 3 m away?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Solved in the exercise near the end of the lecture (A Short Wire at 100 MHz).
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -402,6 +473,40 @@ Clock 0:28 to 0:32 (4 min).
 -->
 
 ---
+part: 4
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Radiation Pattern · Predict</div>
+
+# Point It at the Receiver
+
+<div class="say small" mt-4 mr-32>
+
+Two identical dipoles on a NanoVNA, 1 m apart, side by side. I rotate the transmitting one until it points straight at the receiver. The signal will:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Rise', 'Fall by about 3 dB', 'Fall to almost nothing']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+The far field goes as $\sin\theta$, so the power as $\sin^2\theta$: down about 3 to 4 dB at 45°, a null along the axis. Charges accelerate along the wire, so nothing radiates along it.
+
+Then: turn the receiver 90° about the line between them: $\vec{E}$ lies along the wire, so another deep drop.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: NanoVNA as a two-port (CH0 to the transmitter, CH1 to the receiver), two 30 cm wire dipoles (15 cm arms on SMA, resonant near 475 MHz), ferrites on both cables; show |S21| at 475 MHz. Step 15 degrees at a time and have a student call out readings. Room reflections fill the null; move closer if needed.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
 layout: video
 part: 3
 video: /videos/part6/P6-55-RadiationPattern-Blender.mp4
@@ -603,6 +708,8 @@ $R_{rad} = 80\pi^2(d\ell/\lambda)^2$: tiny for short antennas, rising fast with 
 </div>
 
 <p class="say small" mt-6>Next lecture: real antennas, arrays, and cables as antennas.</p>
+
+<div class="skills"><b>Skills you used today:</b> estimating emissions against a regulatory limit; interpreting radiation patterns; experimental technique (controlling reflections).</div>
 
 <!--
 Clock 0:48 to 0:50.
