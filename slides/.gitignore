@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.pdf
+!public/**/*.pdf
+.slidev/
+components.d.ts
+figures/**/*.aux
+figures/**/*.log
+figures/build/
+public/videos/external/

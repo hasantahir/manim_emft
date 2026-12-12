@@ -1,0 +1,28 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % instrument
+  \draw[line width=1.6pt, fill=white, rounded corners=4pt] (0,0) rectangle (7,3.6);
+  \draw[line width=1.2pt, fill=fog] (0.4,0.9) rectangle (4.2,3.2);
+  % screen trace (S21 like)
+  \draw[teal, line width=1.4pt, smooth, samples=80, domain=0.6:4.0] plot (\x, {2.6-0.9*exp(-((\x-2.4)^2)/0.25)});
+  \draw[ink!50, line width=0.6pt] (0.6,1.2) -- (4.0,1.2);
+  \node[font=\sffamily\scriptsize, text=teal] at (2.3,2.95) {$|S_{21}|$};
+  \foreach \x in {4.8,5.4,6.0} \foreach \y in {2.9,2.4,1.9} \draw[line width=0.8pt, fill=fog] (\x,\y) circle (0.16);
+  \node[font=\sffamily\scriptsize\bfseries] at (5.4,3.35) {VNA};
+  % ports
+  \foreach \x/\p in {1.5/1,5.5/2} {
+     \draw[line width=1.3pt, fill=goldL!50] (\x-0.25,0) rectangle (\x+0.25,0.35);
+     \node[font=\sffamily\scriptsize] at (\x,0.6) {port \p};
+  }
+  % cables and device under test
+  \draw[line width=2.2pt, sky!80!ink] (1.5,0) .. controls (1.5,-1.2) and (2.0,-1.6) .. (2.8,-1.6);
+  \draw[line width=2.2pt, sky!80!ink] (5.5,0) .. controls (5.5,-1.2) and (5.0,-1.6) .. (4.2,-1.6);
+  \node[draw=ink, fill=goldL!45, line width=1.3pt, minimum width=1.4cm, minimum height=0.7cm, font=\sffamily\scriptsize\bfseries] (D) at (3.5,-1.6) {DUT};
+  % signal arrows
+  \draw[->, line width=1.1pt, efield] (2.2,-2.15) -- node[below, font=\sffamily\scriptsize] {incident} (3.1,-2.15);
+  \draw[->, line width=1.1pt, ink] (2.95,-2.65) -- node[below, font=\sffamily\scriptsize] {reflected, $S_{11}$} (2.05,-2.65);
+  \draw[->, line width=1.1pt, teal] (3.9,-2.15) -- node[below, font=\sffamily\scriptsize] {transmitted, $S_{21}$} (4.8,-2.15);
+\end{tikzpicture}
+\end{document}
