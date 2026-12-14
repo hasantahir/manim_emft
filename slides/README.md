@@ -38,6 +38,13 @@ Every slide's speaker notes begin with its clock window (50-minute lecture). In 
 decks (Lectures 7 and 8), optional revision clips are badged `Self-study clip` so they can
 be skipped live if discussion runs long.
 
+## GitHub Pages deployment
+
+A repository administrator must enable Pages in **Settings → Pages** and select
+**GitHub Actions** as the build and deployment source. After setup, run the
+**Deploy ENG3023 Course Slides** workflow manually, or push a change to `slides/`
+on `main`. Without this setup, the Pages deployment API returns 404.
+
 ## Layout
 
 * `lecture1.md` ... `lecture10.md`, `tutorial1.md`, `tutorial2.md`: one file per deck.
