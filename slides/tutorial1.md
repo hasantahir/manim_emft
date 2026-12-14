@@ -5,6 +5,7 @@ info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 1: worked problems on plane waves in
   lossless and lossy media, skin depth, reflection and shielding effectiveness.
   Hasan T Abbas, University of Glasgow.
+block: 3
 lectureTag: 'ENG3023 · Tutorial 1'
 parts: ['Lossless Media', 'Lossy Media', 'Reflection', 'Shielding']
 highlighter: shiki

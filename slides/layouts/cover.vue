@@ -1,34 +1,50 @@
 <script setup lang="ts">
-// Title slide: Li brocade borders above and below, title in the central pane.
+// Title slide: projector-proof light Li brocade (v3.4) framing a clean warm-cream
+// title pane with the block's woven EMC motif on the right.
+import { computed } from 'vue'
+import { configs } from '@slidev/client'
 import { asset } from '../utils/asset'
+
+const props = defineProps<{ block?: number | string }>()
+const blockNo = computed(() => props.block ?? (configs as any).block)
+const bg = computed(() => asset(blockNo.value ? `/assets/brocade-block${blockNo.value}.png` : '/assets/brocade-title.png'))
 </script>
 
 <template>
-  <div class="slidev-layout lec-dark cover-layout">
-    <img :src="asset('/assets/brocade-title.png')" class="bro" alt="" role="presentation">
-    <img :src="asset('/assets/UoG_keyline_clear.svg')" class="cover-logo" alt="University of Glasgow">
+  <div class="slidev-layout lec-brocade cover-layout">
+    <img :src="bg" class="bro" alt="" role="presentation">
     <div class="cover-body">
+      <img :src="asset('/assets/UoG_keyline.svg')" class="cover-logo" alt="University of Glasgow">
       <slot />
     </div>
   </div>
 </template>
 
 <style scoped>
-.cover-layout { background: #093867 !important; }
-.cover-layout::after { display: none; }
-.bro { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-.cover-logo {
+.bro {
   position: absolute;
-  right: 6%;
-  top: 40%;
-  height: 52px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
 }
 
 .cover-body {
   position: absolute;
   left: 6%;
-  top: 32.5%;
-  width: 70%;
+  top: 24.5%;
+  height: 51%;
+  width: 72%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cover-logo {
+  height: 34px;
+  width: auto;
+  align-self: flex-start;
+  margin-bottom: 14px;
 }
 </style>

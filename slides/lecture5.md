@@ -5,6 +5,7 @@ info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 5: plane waves in lossy media; the complex
   propagation constant, loss tangent, good conductors and skin depth, decibels and nepers.
   Hasan T Abbas, University of Glasgow.
+block: 3
 lectureTag: 'ENG3023 · Lecture 5'
 parts: ['Lossy Media', 'Loss Tangent', 'Skin Depth', 'Decibels and Nepers']
 highlighter: shiki

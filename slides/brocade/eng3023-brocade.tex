@@ -1,0 +1,113 @@
+% ENG3023 Electromagnetic Compatibility — per-block Li brocade covers & section motifs
+% Built with librocade v3.4.0 (https://github.com/hasantahir/LiBrocade/tree/artisan-feedback).
+%
+% Projector-proof design:
+%   - Warm cream matte-cotton ground (#FFFCEE) for cover/end/break slides so deep
+%     navy typography keeps >10:1 contrast even with room lights on and aging
+%     low-contrast projectors.
+%   - Per-block woven EMC motifs across all 6 syllabus blocks:
+%       Block 1 (Intro to EMC)              -> spectrum
+%       Block 2 (Maxwell's Equations)       -> phasor
+%       Block 3 (Plane Waves & Shielding)   -> zoneplate
+%       Block 4 (Boundary Value Problems)   -> srr
+%       Block 5 (Smith Chart & Matching)    -> smith
+%       Block 6 (Antennas & Radiation)      -> mast
+%   - Matching navy woven motif tiles (pages 9–14) for Part 1–4 section dividers.
+\documentclass[multi=page]{standalone}
+\usepackage{librocade}
+
+% Warm cream projector-proof cover palette:
+% ground = course cream (#FFFCEE); threads = UoG navy, E-field red, H-field blue, gold, deep teal
+\DeclareLiPalette{eng3023cream}{FFFCEE}{093867,B01C1C,0D4FA3,C48814,19595B}
+
+% Deep navy section-divider motif palette (matches .lec-dark #093867):
+\DeclareLiPalette{eng3023navy}{093867}{FFFCEE,F2C14E,E05A47,68C3C5,9DC6EB}
+
+\newcommand{\engcover}[2]{%
+\begin{page}
+\librocade[seed=#1,
+  width=16cm, height=9cm,
+  palette=eng3023cream,
+  yarn-finish=matte,
+  stitch-size=0.065cm,
+  max-float=3,
+  selvedge=hainan,
+  border=twined,
+  fringe=none,
+  density=sparse,
+  pane-edge=teeth,
+  upper-band=fm,
+  lower-band=am,
+  figure-sequence={blank, blank, blank, #2},
+  figures=4,
+  separator=none]%
+\end{page}}
+
+\newcommand{\engmotif}[2]{%
+\begin{page}
+\lifigure[seed=#1,
+  palette=eng3023navy,
+  yarn-finish=matte,
+  stitch-size=0.075cm,
+  max-float=3,
+  fit-width=3.6cm]{#2}%
+\end{page}}
+
+\begin{document}
+
+% Pages 1–6: Per-block cover backgrounds (16:9)
+\engcover{3023}{spectrum}   % Page 1: Block 1 (Lecture 1)
+\engcover{3023}{phasor}     % Page 2: Block 2 (Lectures 2–3)
+\engcover{3023}{zoneplate}  % Page 3: Block 3 (Lectures 4–6, Tutorial 1)
+\engcover{3023}{srr}        % Page 4: Block 4 (Lecture 7)
+\engcover{3023}{smith}      % Page 5: Block 5 (Lecture 8, Tutorial 2)
+\engcover{3023}{mast}       % Page 6: Block 6 (Lectures 9–10)
+
+% Page 7: Closing / break slide (open pane)
+\begin{page}
+\librocade[seed=3023,
+  width=16cm, height=9cm,
+  palette=eng3023cream,
+  yarn-finish=matte,
+  stitch-size=0.065cm,
+  max-float=3,
+  selvedge=hainan,
+  border=twined,
+  fringe=none,
+  density=sparse,
+  pane-edge=teeth,
+  upper-band=fm,
+  lower-band=am,
+  figures=0,
+  separator=none]%
+\end{page}
+
+% Page 8: Full course showcase pattern
+\begin{page}
+\librocade[seed=3023,
+  width=16cm, height=9cm,
+  palette=eng3023cream,
+  yarn-finish=matte,
+  stitch-size=0.065cm,
+  max-float=3,
+  selvedge=hainan,
+  border=twined,
+  fringe=none,
+  density=sparse,
+  pane-edge=teeth,
+  upper-band=fm,
+  lower-band=am,
+  figure-sequence={spectrum, phasor, smith, mast},
+  figures=4,
+  separator=none]%
+\end{page}
+
+% Pages 9–14: Per-block navy motif tiles for Part 1–4 section dividers
+\engmotif{3023}{spectrum}   % Page 9:  Block 1
+\engmotif{3023}{phasor}     % Page 10: Block 2
+\engmotif{3023}{zoneplate}  % Page 11: Block 3
+\engmotif{3023}{srr}        % Page 12: Block 4
+\engmotif{3023}{smith}      % Page 13: Block 5
+\engmotif{3023}{mast}       % Page 14: Block 6
+
+\end{document}

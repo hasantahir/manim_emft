@@ -6,6 +6,7 @@ info: |
   chart as an impedance grid on the reflection-coefficient plane, and the design of L-network
   and single-stub matches.
   Hasan T Abbas, University of Glasgow.
+block: 5
 lectureTag: 'ENG3023 · Lecture 8'
 parts: ['Reflection Coefficient', 'The Chart', 'Lumped Matching', 'Lines and Bandwidth']
 highlighter: shiki

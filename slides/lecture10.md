@@ -6,6 +6,7 @@ info: |
   and effective area; two-element arrays; differential- and common-mode radiation from cables; the
   Friis transmission equation.
   Hasan T Abbas, University of Glasgow.
+block: 6
 lectureTag: 'ENG3023 · Lecture 10'
 parts: ['Half-Wave Dipole', 'Directivity and Gain', 'Arrays', 'Antennas in EMC']
 highlighter: shiki

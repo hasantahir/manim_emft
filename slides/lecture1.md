@@ -5,6 +5,7 @@ info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 1: what EMC is, the three elements
   of every interference problem, the four coupling paths, and why fast edges radiate.
   Hasan T Abbas, University of Glasgow.
+block: 1
 lectureTag: 'ENG3023 · Lecture 1'
 parts: ['The Course', 'What Is EMC?', 'Coupling Paths', 'Spectra and Mitigation']
 highlighter: shiki

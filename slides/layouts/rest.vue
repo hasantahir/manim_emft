@@ -1,10 +1,10 @@
 <script setup lang="ts">
-// Break slide: Li brocade borders with a short message in the central pane.
+// Break slide: matching projector-proof light Li brocade borders with open pane.
 import { asset } from '../utils/asset'
 </script>
 
 <template>
-  <div class="slidev-layout lec-dark cover-layout">
+  <div class="slidev-layout lec-brocade rest-layout">
     <img :src="asset('/assets/brocade-break.png')" class="bro" alt="" role="presentation">
     <div class="cover-body">
       <slot />
@@ -13,8 +13,23 @@ import { asset } from '../utils/asset'
 </template>
 
 <style scoped>
-.cover-layout { background: #093867 !important; }
-.cover-layout::after { display: none; }
-.bro { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover-body { position: absolute; left: 6%; top: 34%; width: 82%; }
+.bro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.cover-body {
+  position: absolute;
+  left: 6%;
+  top: 25%;
+  height: 50%;
+  width: 84%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 </style>

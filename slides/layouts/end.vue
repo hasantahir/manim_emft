@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// Closing slide: Li brocade borders with the title in the central pane.
-// Overrides the built-in layout, which sets user-select: none and so leaves
-// the title out of the PDF structure tree (no heading).
+// Closing slide: matching projector-proof light Li brocade borders with open pane.
+// Overrides the built-in end layout, which sets user-select: none and leaves the
+// heading out of the PDF structure tree.
 import { asset } from '../utils/asset'
 </script>
 
 <template>
-  <div class="slidev-layout lec-dark end-layout">
+  <div class="slidev-layout lec-brocade end-layout">
     <img :src="asset('/assets/brocade-break.png')" class="bro" alt="" role="presentation">
     <div class="cover-body">
       <slot />
@@ -15,8 +15,26 @@ import { asset } from '../utils/asset'
 </template>
 
 <style scoped>
-.end-layout { background: #093867 !important; user-select: text; }
-.end-layout::after { display: none; }
-.bro { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
-.cover-body { position: absolute; left: 6%; top: 34%; width: 82%; user-select: text; }
+.end-layout { user-select: text; }
+
+.bro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.cover-body {
+  position: absolute;
+  left: 6%;
+  top: 25%;
+  height: 50%;
+  width: 84%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  user-select: text;
+}
 </style>

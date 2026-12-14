@@ -6,6 +6,7 @@ info: |
   at a boundary; shielding effectiveness as reflection, absorption and re-reflection losses;
   near-field sources and apertures.
   Hasan T Abbas, University of Glasgow.
+block: 3
 lectureTag: 'ENG3023 · Lecture 6'
 parts: ['Reflection', 'Reflection Loss', 'Absorption', 'Real Shields']
 highlighter: shiki

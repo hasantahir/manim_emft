@@ -5,6 +5,7 @@ info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 2: Maxwell's equations in integral form,
   read as the physics behind capacitive, inductive and radiated coupling.
   Hasan T Abbas, University of Glasgow.
+block: 2
 lectureTag: 'ENG3023 · Lecture 2'
 parts: ['Why Maxwell?', 'Gauss', 'Ampère and Faraday', 'Displacement Current']
 highlighter: shiki

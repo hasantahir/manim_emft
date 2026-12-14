@@ -1,9 +1,28 @@
-# Brocade pages for the deck
+# ENG3023 Li Brocade Slide Backgrounds & Section Motifs
 
-Lecture 9 uses new artwork drawn from photographs of real Li brocade from Hainan (three photographs supplied by the lecturer, November 2026): a near-black ground in plain weave with visible grain, dark plum bands, salmon warp stripes with green ticks, borders of sky-blue lines, a brown band with orange and green dots, a navy band with a pink diamond lattice, lilac sawtooth teeth, a short fringe, and motifs in supplementary weft (every edge stepped, every motif built from short floats of thread): an ancestor figure with two peaks, a hexagonal eye and sawtooth flanks; a frog figure with lozenge eyes; a family of two adults and a child with birds above, on a rust panel; a spreading tree with a diamond pendant; and a fern.
+The per-block title covers (`brocade-block1.png`–`brocade-block6.png`), closing/break background (`brocade-break.png`), showcase (`brocade-pattern.png`), and navy section-divider motif tiles (`motif-block1.png`–`motif-block6.png`) in `slides/public/assets/` are woven with [`librocade` v3.4.0](https://github.com/hasantahir/LiBrocade/tree/artisan-feedback) in LuaLaTeX (`eng3023-brocade.tex`).
 
-    python3 li_brocade_glasgow.py
+## Per-block EMC motifs
 
-(the version used in the deck: the layout, Glasgow colours and story motifs of Lectures 7 and 8, woven with the stepped floats of the photographs, and a family under one roof as the centre motif) writes `brocade-pattern.png`, `brocade-title.png` and `brocade-break.png` (1920 x 1080) into `public/assets/`. Change the seeds, colours (dictionary `C`) or the motif functions to vary them. `li_brocade_photo.py` is the first, closer copy of the photographs (black ground, magenta, cyan and rust); it is kept as an alternative and supplies the weaving functions that the Glasgow version uses.
+| Block | Decks | Woven motif |
+| --- | --- | --- |
+| Block 1 · EMC Introduction | `lecture1` | `spectrum` (harmonic line spectrum) |
+| Block 2 · Maxwell's Equations | `lecture2`, `lecture3` | `phasor` (rotating phasor & sine wave) |
+| Block 3 · Plane Waves, Loss & Shielding | `lecture4`–`lecture6`, `tutorial1` | `zoneplate` (concentric wave fronts) |
+| Block 4 · Boundary Value Problems | `lecture7` | `srr` (nested boundary contours) |
+| Block 5 · Smith Chart & Matching | `lecture8`, `tutorial2` | `smith` (Smith chart) |
+| Block 6 · Antennas & Radiation | `lecture9`, `lecture10` | `mast` (radiating antenna mast) |
 
-The earlier generator (`slide-covers.tex`, `li-brocade.lua`, `build.sh`, LuaLaTeX) is kept for reference; Lectures 7 and 8 still use its navy line-drawn artwork.
+## Design choices (for real lecture-theatre projectors)
+
+- **Warm cream matte-cotton ground (`#FFFCEE`)** matching interior slides: deep navy typography (`#093867`) retains >10:1 contrast even on dim, low-contrast classroom projectors with ambient lighting on.
+- **Coarse matte stitch gauge (`0.065 cm`, `yarn-finish=matte`, `fringe=none`):** stays crisp at 720p/XGA projector resolutions without dark-band washout.
+- **Matching navy section-divider tiles (`motif-blockN.png`):** woven on `#093867` navy with high-contrast cream/gold/coral/teal threads to echo each block's cover motif on every Part 1–4 divider slide.
+
+## Rebuilding
+
+```bash
+LIBROCADE_DIR=/path/to/LiBrocade bash slides/brocade/build-librocade.sh
+```
+
+The earlier Python prototypes (`li_brocade_glasgow.py`, `li_brocade_photo.py`) remain in this folder for reference.

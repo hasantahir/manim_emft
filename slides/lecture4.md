@@ -5,6 +5,7 @@ info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 4: from Maxwell's equations to the wave
   equation; uniform plane waves, intrinsic impedance, phase velocity and the Poynting vector.
   Hasan T Abbas, University of Glasgow.
+block: 3
 lectureTag: 'ENG3023 · Lecture 4'
 parts: ['The Wave Equation', 'Plane Waves', 'Impedance and Speed', 'Power Flow']
 highlighter: shiki

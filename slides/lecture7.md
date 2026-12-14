@@ -6,6 +6,7 @@ info: |
   conducting interfaces; Poisson's and Laplace's equations; uniqueness, the method of images,
   separation of variables and numerical relaxation.
   Hasan T Abbas, University of Glasgow.
+block: 4
 lectureTag: 'ENG3023 · Lecture 7'
 parts: ['Boundary Conditions', 'Poisson and Laplace', 'Uniqueness and Images', 'Solving Laplace']
 highlighter: shiki

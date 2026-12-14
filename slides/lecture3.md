@@ -5,6 +5,7 @@ info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 3: divergence and curl, the differential
   form of Maxwell's equations, materials, phasors, and the coupling map.
   Hasan T Abbas, University of Glasgow.
+block: 2
 lectureTag: 'ENG3023 · Lecture 3'
 parts: ['Divergence and Curl', 'Differential Form', 'Materials', 'Phasors']
 highlighter: shiki

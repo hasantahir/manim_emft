@@ -5,6 +5,7 @@ info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 2: reading loads on the Smith chart and
   designing L-network and quarter-wave matches.
   Hasan T Abbas, University of Glasgow.
+block: 5
 lectureTag: 'ENG3023 · Tutorial 2'
 parts: ['Reading the Chart', 'Shunt First', 'Series First', 'Other Matches']
 highlighter: shiki

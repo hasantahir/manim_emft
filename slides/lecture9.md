@@ -6,6 +6,7 @@ info: |
   potentials; the fields of a Hertzian dipole, near and far; radiation pattern, radiated power and
   radiation resistance.
   Hasan T Abbas, University of Glasgow.
+block: 6
 lectureTag: 'ENG3023 · Lecture 9'
 parts: ['Accelerated Charges', 'Retarded Potentials', 'The Hertzian Dipole', 'Radiated Power']
 highlighter: shiki
