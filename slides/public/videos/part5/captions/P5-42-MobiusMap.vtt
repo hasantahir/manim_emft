@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+The right half of the z = r + jx plane: every passive normalised impedance lives here.
+
+00:00:03.900 --> 00:00:06.900
+Map every point through Γ = (z-1)/(z+1).
+
+00:00:07.300 --> 00:00:10.800
+Lines of constant r become circles; lines of constant x become arcs; all inside |Γ| ≤ 1.
+
+00:00:11.200 --> 00:00:15.700
+The imaginary axis becomes the rim, z = 1 the centre, and the real axis the horizontal diameter.
+
+00:00:16.100 --> 00:00:20.100
+That is the Smith chart: an impedance grid drawn on the Γ plane.

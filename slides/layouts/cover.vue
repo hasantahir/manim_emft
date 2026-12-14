@@ -1,11 +1,12 @@
 <script setup lang="ts">
 // Title slide: Li brocade borders above and below, title in the central pane.
+import { asset } from '../utils/asset'
 </script>
 
 <template>
   <div class="slidev-layout lec-dark cover-layout">
-    <img src="/assets/brocade-title.png" class="bro" alt="" role="presentation">
-    <img src="/assets/UoG_keyline_clear.svg" class="cover-logo" alt="University of Glasgow">
+    <img :src="asset('/assets/brocade-title.png')" class="bro" alt="" role="presentation">
+    <img :src="asset('/assets/UoG_keyline_clear.svg')" class="cover-logo" alt="University of Glasgow">
     <div class="cover-body">
       <slot />
     </div>

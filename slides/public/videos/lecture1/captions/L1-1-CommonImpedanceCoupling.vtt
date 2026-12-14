@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+Both circuits return their current through a common conductor of impedance Z_c.
+
+00:00:05.400 --> 00:00:09.900
+Each switching edge of i_1 develops a voltage across Z_c that circuit 2 also sees.
+
+00:00:10.300 --> 00:00:14.800
+Common-impedance coupling: reduce Z_c or give each circuit its own return.

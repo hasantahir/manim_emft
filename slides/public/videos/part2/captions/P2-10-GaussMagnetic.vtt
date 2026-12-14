@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.000
+B of a current loop in cross-section: every field line closes on itself.
+
+00:00:04.400 --> 00:00:07.900
+Enclose one wire with a closed surface and count crossings.
+
+00:00:08.300 --> 00:00:12.800
+Every line that enters also leaves, whatever the shape: the net flux is zero.
+
+00:00:13.200 --> 00:00:18.700
+There is no magnetic charge for lines to start or end on, unlike Gauss's law for E.

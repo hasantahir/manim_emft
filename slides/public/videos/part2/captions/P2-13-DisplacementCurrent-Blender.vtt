@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A current I charges a capacitor; E grows between the plates.
+
+00:00:03.900 --> 00:00:08.400
+Ampère's law round this ring, using the flat surface S_1: the wire carries I through it.
+
+00:00:08.800 --> 00:00:13.300
+Same ring, but a surface S_2 that passes between the plates: no wire crosses it.
+
+00:00:13.700 --> 00:00:18.200
+The changing D through S_2 carries the same I: the displacement current.
+
+00:00:18.600 --> 00:00:23.100
+Ampère–Maxwell law: H also circles the gap, so changing fields can couple circuits.

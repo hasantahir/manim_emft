@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.000
+A cable pair carries the signal as differential-mode current: equal and opposite.
+
+00:00:04.400 --> 00:00:08.400
+Their far fields almost cancel; what is left grows with the spacing s and with f^2.
+
+00:00:08.800 --> 00:00:11.800
+A small common-mode current flows the same way on both wires, so their fields add.
+
+00:00:12.200 --> 00:00:15.200
+Current needed to just reach a typical radiated-emission limit:
+
+00:00:15.600 --> 00:00:21.600
+Microamps of common-mode current radiate as much as milliamps of signal current.

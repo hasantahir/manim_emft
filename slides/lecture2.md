@@ -296,7 +296,7 @@ glow: left
 # Gauss's Law for the Electric Field
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-4 items-center">
-  <img src="/figures/lecture2/gauss-sphere.svg" class="fig" style="height: 330px" alt="A positive point charge Q at the centre of a spherical closed surface S. Red electric flux density arrows point radially outward through the surface; a teal arrow shows the outward surface element dS.">
+  <img :src="'figures/lecture2/gauss-sphere.svg'" class="fig" style="height: 330px" alt="A positive point charge Q at the centre of a spherical closed surface S. Red electric flux density arrows point radially outward through the surface; a teal arrow shows the outward surface element dS.">
   <div>
     <p class="say small">The electric flux through any closed surface equals the charge enclosed.</p>
 
@@ -363,7 +363,7 @@ An infinite line, $d = 10$ m above ground, carries a uniform line charge $\rho_l
 
 <p text-base class="muted" mt-4>Overhead lines must keep the field at ground level low enough for safety.</p>
   </div>
-  <img src="/figures/lecture2/line-charge.svg" class="fig" style="height: 270px" alt="An infinite horizontal line charge rho_l, drawn in red, ten metres above a ground plane. A teal Gaussian cylinder of length L and radius r surrounds part of the line; red arrows show the radial electric field.">
+  <img :src="'figures/lecture2/line-charge.svg'" class="fig" style="height: 270px" alt="An infinite horizontal line charge rho_l, drawn in red, ten metres above a ground plane. A teal Gaussian cylinder of length L and radius r surrounds part of the line; red arrows show the radial electric field.">
 </div>
 
 <!--
@@ -482,7 +482,7 @@ glow: right
 # Ampère's Law: Magnetic Fields of Currents
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-4 items-center">
-  <img src="/figures/lecture2/ampere-wire.svg" class="fig" style="height: 320px" alt="A vertical wire carrying current I upward through a horizontal plane. Blue circles of magnetic field H surround the wire anticlockwise seen from above; a dashed closed contour C with element dl encloses it.">
+  <img :src="'figures/lecture2/ampere-wire.svg'" class="fig" style="height: 320px" alt="A vertical wire carrying current I upward through a horizontal plane. Blue circles of magnetic field H surround the wire anticlockwise seen from above; a dashed closed contour C with element dl encloses it.">
   <div>
     <p class="say small">
 
@@ -541,7 +541,7 @@ glow: left
 # Faraday's Law: Changing $\vec{B}$ Makes $\vec{E}$
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-4 items-center">
-  <img src="/figures/lecture2/faraday-loop.svg" class="fig" style="height: 300px" alt="Blue magnetic flux density lines B(t), increasing with time, pass upward through a surface S bounded by contour C. A red induced electric field circulates around C, clockwise seen from above, opposing the change (Lenz).">
+  <img :src="'figures/lecture2/faraday-loop.svg'" class="fig" style="height: 300px" alt="Blue magnetic flux density lines B(t), increasing with time, pass upward through a surface S bounded by contour C. A red induced electric field circulates around C, clockwise seen from above, opposing the change (Lenz).">
   <div>
 
 $$\oint_C \vec{E}\cdot d\vec{l} = -\int_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}$$
@@ -552,7 +552,8 @@ $$V_{\text{ind}} = -\frac{d\Phi_B}{dt},\qquad \Phi_B = \int_S \vec{B}\cdot d\vec
 <li>The minus sign is <b>Lenz's law</b>: the induced current opposes the change.</li>
 <li>Bigger loop area, more flux, more induced voltage.</li>
 </ul>
-<p class="hfield" text-base mt-4><b>EMC link:</b> reducing the loop area reduces magnetic coupling.</p>
+<p class="hfield" text-base mt-3><b>EMC link:</b> reducing the loop area reduces magnetic coupling.</p>
+<div class="lab"><b>Lab 1 connection (Crosstalk):</b> inductive pickup between adjacent traces scales with the return-loop area and frequency.</div>
   </div>
 </div>
 
@@ -674,7 +675,7 @@ glow: left
 # Why Maxwell Corrected Ampère's Law
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture2/displacement.svg" class="fig" style="height: 230px" alt="A source V(t) charges a parallel-plate capacitor through wires carrying current I. Red electric field arrows fill the gap. A blue H ring surrounds the upper wire. Two surfaces share that ring: a flat one crossed by the wire current, and a dashed bulging one that passes through the gap and is crossed only by the changing D.">
+  <img :src="'figures/lecture2/displacement.svg'" class="fig" style="height: 230px" alt="A source V(t) charges a parallel-plate capacitor through wires carrying current I. Red electric field arrows fill the gap. A blue H ring surrounds the upper wire. Two surfaces share that ring: a flat one crossed by the wire current, and a dashed bulging one that passes through the gap and is crossed only by the changing D.">
   <div>
     <p text-lg>
 

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.500
+Tutorial: match 60 + j30 Ω to 50 Ω at 1 GHz. First normalise.
+
+00:00:04.900 --> 00:00:08.400
+Read y_L on the green grid. Since g_L < 1, start with a shunt part.
+
+00:00:08.800 --> 00:00:13.300
+Shunt capacitor: along the g circle until the point lands on r = 1.
+
+00:00:13.700 --> 00:00:18.200
+Series inductor: along r = 1, cancelling x, into the centre.
+
+00:00:18.600 --> 00:00:21.600
+Convert at ω = 2π × 1 GHz to get the component values.

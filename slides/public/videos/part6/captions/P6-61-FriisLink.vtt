@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A transmitter spreads its power over an expanding sphere, concentrated by its gain G_t.
+
+00:00:03.900 --> 00:00:06.900
+At distance r the power density has fallen to S = P_t G_t/4π r^2.
+
+00:00:07.300 --> 00:00:10.300
+A receiving antenna collects the power falling on its effective area A_e.
+
+00:00:10.700 --> 00:00:13.700
+Multiply them: the Friis transmission equation.
+
+00:00:14.100 --> 00:00:18.600
+A worked link budget.
+
+00:00:19.000 --> 00:00:23.500
+The same equation sets radiated coupling from a cable acting as an antenna into a receptor.

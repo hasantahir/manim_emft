@@ -164,7 +164,7 @@ glow: left
 
 # The Half-Wave Dipole
 
-<img src="/figures/lecture10/halfwave.svg" class="fig mt-1" style="height: 220px" alt="Left: a centre-fed dipole of total length lambda over 2 with a gold standing-wave current I = I0 cos k z, largest at the feed and zero at the ends. Right: E-plane power patterns: the half-wave dipole, red, is slightly narrower (78 degree half-power beamwidth) than the short dipole, dashed grey (90 degrees).">
+<img :src="'figures/lecture10/halfwave.svg'" class="fig mt-1" style="height: 220px" alt="Left: a centre-fed dipole of total length lambda over 2 with a gold standing-wave current I = I0 cos k z, largest at the feed and zero at the ends. Right: E-plane power patterns: the half-wave dipole, red, is slightly narrower (78 degree half-power beamwidth) than the short dipole, dashed grey (90 degrees).">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -456,7 +456,7 @@ glow: left
 
 # Differential- and Common-Mode Currents
 
-<img src="/figures/lecture10/cm-dm.svg" class="fig mt-1" style="height: 230px" alt="Top: a two-wire cable between a source and a load carries differential-mode current, equal and opposite on the two wires; their fields nearly cancel, and the residual grows as f squared times length times spacing. Bottom: a common-mode current flows the same way on both wires and returns through stray capacitance to ground; the fields add, growing as f times length.">
+<img :src="'figures/lecture10/cm-dm.svg'" class="fig mt-1" style="height: 230px" alt="Top: a two-wire cable between a source and a load carries differential-mode current, equal and opposite on the two wires; their fields nearly cancel, and the residual grows as f squared times length times spacing. Bottom: a common-mode current flows the same way on both wires and returns through stray capacitance to ground; the fields add, growing as f times length.">
 
 <div class="say small mt-2">
 
@@ -479,6 +479,37 @@ $$|E_C| = 1.26\times10^{-6}\,\frac{|I_C|fL}{d}$$
 
 <!--
 Clock 0:27 to 0:31 (4 min). These follow from two Hertzian dipoles with the currents opposite (DM, the image idea of Lecture 7) or in phase (CM).
+-->
+
+---
+part: 4
+glow: right
+clicks: 1
+---
+
+<div class="cues"><span class="cue">Vote by hand</span><Countdown :seconds="30" label="commit" /></div>
+
+<div class="eyebrow">Antennas in EMC</div>
+
+# Predict: Halving the Wire Spacing
+
+<div class="say small" mt-6>
+
+You move the two conductors of a cable **twice as close together** (halving $s$), without changing $I_D$ or $I_C$. Which radiated field drops by 6 dB?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Differential mode only', 'Common mode only', 'Both modes equally', 'Neither mode']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+Only **differential mode** ($|E_D| \propto s$). Common-mode current flows the same way on both wires, so $|E_C| \propto I_C f L/d$ does **not** depend on $s$—tighter spacing or twisting alone will not cure common-mode radiation.
+
+</div>
+</div>
+
+<!--
+Clock 0:31 to 0:33 (2 min). Drives home why a ferrite choke or chassis bond is needed for common-mode failures.
 -->
 
 ---
@@ -588,7 +619,7 @@ glow: left
 
 # The Friis Transmission Equation
 
-<img src="/figures/lecture10/friis.svg" class="fig mt-1" style="height: 190px" alt="A transmitting dipole with power P t and gain G t sends out spherical wavefronts; at distance r the power density is P t G t over 4 pi r squared. A receiving dipole with gain G r collects the power falling on its effective area A e = G r lambda squared over 4 pi.">
+<img :src="'figures/lecture10/friis.svg'" class="fig mt-1" style="height: 190px" alt="A transmitting dipole with power P t and gain G t sends out spherical wavefronts; at distance r the power density is P t G t over 4 pi r squared. A receiving dipole with gain G r collects the power falling on its effective area A e = G r lambda squared over 4 pi.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -638,40 +669,6 @@ Compute received power, and use the same steps for radiated coupling between equ
 
 <!--
 Clock 0:43 to 0:47 (4 min including discussion).
--->
-
----
-glow: left
----
-
-<div class="eyebrow">Try It · Live</div>
-
-# Link and Cable Explorer
-
-<div class="mt-3">
-<Explorer tab="link" :w="880" :h="290" />
-</div>
-
-<div class="grid grid-cols-3 gap-5 mt-1 text-sm leading-snug">
-<div class="try">
-
-It opens on the ribbon-cable exercise. Raise the harmonic: where does $E_D$ overtake $E_C$?
-
-</div>
-<div class="try">
-
-Halve $I_C$ with a ferrite. How many dB do you gain?
-
-</div>
-<div class="try">
-
-Friis: double the distance. Does $P_r$ fall by 6 dB?
-
-</div>
-</div>
-
-<!--
-Optional, 3 min, or homework. E_D grows as f squared and E_C as f, so they cross near 75 MHz for these currents; halving I_C gains 6 dB.
 -->
 
 ---

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A point charge q at height h above a grounded conducting plane.
+
+00:00:03.900 --> 00:00:06.900
+Its own field alone meets the plane at an angle: the plane would not be an equipotential.
+
+00:00:07.300 --> 00:00:10.300
+Add an image charge -q at depth h below and remove the plane.
+
+00:00:10.700 --> 00:00:14.200
+By symmetry the mid-plane is now at V = 0, and every line crosses it at right angles.
+
+00:00:14.600 --> 00:00:19.100
+Keep only the real half: it is the true field, and rho_s is the induced surface charge.
+
+00:00:19.500 --> 00:00:23.500
+A wire above a ground plane is solved the same way: the wire plus its image.

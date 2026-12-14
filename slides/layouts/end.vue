@@ -2,11 +2,12 @@
 // Closing slide: Li brocade borders with the title in the central pane.
 // Overrides the built-in layout, which sets user-select: none and so leaves
 // the title out of the PDF structure tree (no heading).
+import { asset } from '../utils/asset'
 </script>
 
 <template>
   <div class="slidev-layout lec-dark end-layout">
-    <img src="/assets/brocade-break.png" class="bro" alt="" role="presentation">
+    <img :src="asset('/assets/brocade-break.png')" class="bro" alt="" role="presentation">
     <div class="cover-body">
       <slot />
     </div>

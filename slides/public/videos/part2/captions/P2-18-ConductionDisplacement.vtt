@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+In a material, ∇×H = sigmaE + jωvarepsilonE: conduction plus displacement current.
+
+00:00:03.900 --> 00:00:06.900
+The conduction term is flat in frequency; the displacement term grows with ω.
+
+00:00:07.300 --> 00:00:10.300
+The loss tangent compares them: at low frequency seawater behaves as a conductor.
+
+00:00:10.700 --> 00:00:15.200
+They are equal where omegaε = σ.
+
+00:00:15.600 --> 00:00:20.100
+Above that, displacement current dominates and seawater behaves as a lossy dielectric.
+
+00:00:20.500 --> 00:00:25.000
+For metals the crossover is far beyond any EMC frequency: they are always good conductors.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A short current element switches on at t = 0; watch a point P at distance r.
+
+00:00:03.900 --> 00:00:08.400
+Nothing reaches P until the expanding front arrives, a time r/c later.
+
+00:00:08.800 --> 00:00:13.300
+From then on, the potential at P repeats the current with that delay: the retarded time.
+
+00:00:13.700 --> 00:00:19.700
+The current is the source; E and H follow from A at t - r/c.

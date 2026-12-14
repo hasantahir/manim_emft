@@ -1,16 +1,19 @@
 #!/bin/sh
 # Builds every TikZ figure into an SVG for the slides.
-#   sh figures/build.sh            all lectures
-#   sh figures/build.sh lecture1   one lecture
+#   sh figures/build.sh            all lectures and tutorials
+#   sh figures/build.sh lecture1   one folder
 # Needs pdflatex (TeX Live: latex-extra, pictures, science) and pdf2svg.
-# Each figures/<lecture>/<name>.tex becomes public/figures/<lecture>/<name>.svg.
+# Each figures/<folder>/<name>.tex becomes public/figures/<folder>/<name>.svg.
 set -e
 cd "$(dirname "$0")"
 OUT=../public/figures
 BUILD=build
-for dir in ${1:-lecture*}; do
+DIRS="${*:-lecture* tutorial*}"
+for dir in $DIRS; do
+  [ -d "$dir" ] || continue
   mkdir -p "$BUILD/$dir" "$OUT/$dir"
   for tex in "$dir"/*.tex; do
+    [ -f "$tex" ] || continue
     name=$(basename "$tex" .tex)
     TEXINPUTS=".:$(pwd):" pdflatex -interaction=nonstopmode -halt-on-error \
       -output-directory "$BUILD/$dir" "$tex" > "$BUILD/$dir/$name.out" 2>&1 \

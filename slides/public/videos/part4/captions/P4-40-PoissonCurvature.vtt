@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+Between two plates with no charge, V is a straight line: zero curvature.
+
+00:00:03.900 --> 00:00:06.900
+Poisson's equation: the curvature of V is set by the local charge density.
+
+00:00:07.300 --> 00:00:11.800
+Put a layer of positive charge in the middle: V bends downward there only.
+
+00:00:12.200 --> 00:00:15.700
+Outside the layer V is straight, so E = -dV/dx is uniform; it jumps across the charge.
+
+00:00:16.100 --> 00:00:20.600
+Read it backwards: wherever V is curved, there must be charge.

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.000
+A charge q inside a closed surface, shown in cross-section.
+
+00:00:04.400 --> 00:00:07.900
+Count lines leaving minus lines entering: this net count measures the flux.
+
+00:00:08.300 --> 00:00:12.800
+Reshape the surface: the net count does not change.
+
+00:00:13.200 --> 00:00:17.700
+Move the charge outside: each line that enters also leaves, so the net flux is zero.
+
+00:00:18.100 --> 00:00:23.100
+Gauss's law: the flux of D through any closed surface equals the enclosed charge.

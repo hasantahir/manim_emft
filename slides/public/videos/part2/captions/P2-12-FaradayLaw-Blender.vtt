@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A wire loop in a magnetic field B out of the page.
+
+00:00:03.900 --> 00:00:08.400
+As Phi_B changes, an electric field circulates round the loop: ∮E· dl = -dPhi_B/dt.
+
+00:00:08.800 --> 00:00:13.300
+The induced E opposes the change in flux (Lenz's law); it peaks when Phi_B crosses zero.
+
+00:00:13.700 --> 00:00:18.200
+Double the loop area: the same B gives twice the flux and twice the emf.
+
+00:00:18.600 --> 00:00:23.100
+Faraday's law: keep loop areas small to limit magnetic coupling.

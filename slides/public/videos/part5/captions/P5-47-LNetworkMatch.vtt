@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+Match Z_L = 20 + j40 Ω to 50 Ω at 1 GHz with two lossless parts.
+
+00:00:03.900 --> 00:00:06.900
+The last move must run along the r = 1 circle into the centre.
+
+00:00:07.300 --> 00:00:10.300
+So the first, a shunt part, slides along the load's g circle until it meets r = 1.
+
+00:00:10.700 --> 00:00:17.200
+Each move converts to a component value at the design frequency.
+
+00:00:17.600 --> 00:00:22.100
+There are two crossings, so two networks do the job.

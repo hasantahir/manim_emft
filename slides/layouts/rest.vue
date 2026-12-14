@@ -1,10 +1,11 @@
 <script setup lang="ts">
 // Break slide: Li brocade borders with a short message in the central pane.
+import { asset } from '../utils/asset'
 </script>
 
 <template>
   <div class="slidev-layout lec-dark cover-layout">
-    <img src="/assets/brocade-break.png" class="bro" alt="">
+    <img :src="asset('/assets/brocade-break.png')" class="bro" alt="" role="presentation">
     <div class="cover-body">
       <slot />
     </div>

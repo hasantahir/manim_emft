@@ -1,14 +1,18 @@
 <script setup lang="ts">
 // A lecture video (Manim or Blender MP4 from the manim_emft repository).
-// Shows the video with its poster frame; in the PDF it shows the poster only.
-// If the file is missing, or `placeholder` is set, it draws a placeholder frame
-// with the title and the file name, so a slide can be written before its video.
-import { ref } from 'vue'
-import { useNav } from '@slidev/client'
+// Shows the video with its poster frame and optional WebVTT captions; in the
+// exported PDF it shows the poster only. If the MP4 is missing on disk, it
+// keeps the poster image with a subtle note rather than hiding it behind an
+// empty placeholder; only when neither MP4 nor poster exists does it draw a
+// dashed placeholder frame.
+import { computed, ref, watch } from 'vue'
+import { useIsSlideActive, useNav } from '@slidev/client'
+import { asset } from '../utils/asset'
 
 const props = withDefaults(defineProps<{
   src?: string
   poster?: string
+  captions?: string
   title: string
   placeholder?: boolean
   autoplay?: boolean
@@ -16,26 +20,48 @@ const props = withDefaults(defineProps<{
 }>(), { placeholder: false, autoplay: false, width: '100%' })
 
 const { isPrintMode } = useNav()
+const isActive = useIsSlideActive()
+const videoEl = ref<HTMLVideoElement | null>(null)
 const failed = ref(false)
+
+const srcUrl = computed(() => asset(props.src))
+const posterUrl = computed(() => asset(props.poster))
+const captionsUrl = computed(() => asset(props.captions))
+
+// Pause playback whenever the presenter leaves the slide.
+watch(isActive, (active) => {
+  if (!active && videoEl.value && !videoEl.value.paused) {
+    videoEl.value.pause()
+  }
+})
 </script>
 
 <template>
   <div class="vid" :style="{ width }">
-    <template v-if="!placeholder && !failed && src">
-      <img v-if="isPrintMode && poster" :src="poster" :alt="`Still from the video: ${title}`" class="vid-media">
+    <template v-if="!placeholder && !failed && srcUrl">
+      <img v-if="isPrintMode && posterUrl" :src="posterUrl" :alt="`Still from the video: ${title}`" class="vid-media">
       <video
         v-else
+        ref="videoEl"
         class="vid-media"
-        :src="src"
-        :poster="poster"
+        :src="srcUrl"
+        :poster="posterUrl"
         controls
         preload="metadata"
         playsinline
         :autoplay="autoplay"
         :aria-label="`Video: ${title}`"
         @error="failed = true"
-      />
+      >
+        <track v-if="captionsUrl" kind="captions" :src="captionsUrl" srclang="en" label="Captions">
+      </video>
     </template>
+    <div v-else-if="posterUrl" class="vid-fallback" role="img" :aria-label="`Still from the video: ${title}`">
+      <img :src="posterUrl" :alt="`Still from the video: ${title}`" class="vid-media">
+      <div class="vid-badge" aria-hidden="true">
+        <span>Video available in lecture / Moodle</span>
+      </div>
+    </div>
     <div v-else class="vid-ph" role="img" :aria-label="`Video placeholder: ${title}`">
       <div class="vid-play" aria-hidden="true" />
       <div class="vid-ph-title">{{ title }}</div>
@@ -55,6 +81,22 @@ const failed = ref(false)
   background: #fff;
   border-radius: 6px;
   box-shadow: 0 0 0 1px rgb(9 56 103 / 16%), 0 8px 24px rgb(9 56 103 / 10%);
+}
+.vid-fallback {
+  position: relative;
+  width: 100%;
+}
+.vid-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(9 56 103 / 88%);
+  color: #fffcee;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .vid-ph {
   width: 100%;

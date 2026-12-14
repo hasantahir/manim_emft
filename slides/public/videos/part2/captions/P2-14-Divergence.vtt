@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+Put a small box in the field E and add up the flux leaving through its faces.
+
+00:00:03.900 --> 00:00:08.400
+Divide by the volume and shrink the box: the ratio tends to ∇·E at that point.
+
+00:00:08.800 --> 00:00:11.800
+Here more flux leaves than enters: a source, ∇·E > 0.
+
+00:00:12.200 --> 00:00:16.700
+Where the field only passes through, in equals out: ∇·E = 0.
+
+00:00:17.100 --> 00:00:21.600
+Where more enters than leaves: a sink, ∇·E < 0.
+
+00:00:22.000 --> 00:00:26.500
+Gauss's law at a point: the divergence of D is the local charge density.

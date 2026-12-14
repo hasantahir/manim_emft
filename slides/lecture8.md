@@ -179,6 +179,8 @@ $$\text{VSWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|},\qquad RL = -20\log_{10}|\Gamm
 
 and the fraction of power delivered, $1 - |\Gamma|^2$.
 
+<div class="lab"><b>Labs 2 &amp; 3 connection:</b> the VNA measures $S_{11} = \Gamma$ directly in dB (return loss) and plots it straight onto the Smith chart.</div>
+
 </div>
 <div class="compact">
 
@@ -244,7 +246,7 @@ glow: right
 # Building the Smith Chart
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture8/smith-chart.svg" class="fig" style="height: 300px" alt="A Smith chart: the unit circle with circles of constant resistance r = 0.2, 0.5, 1, 2, 5 all touching the open-circuit point on the right, and arcs of constant reactance plus and minus j0.2 to j5. The short circuit is at the left, the open circuit at the right, the match at the centre. The upper half is inductive, the lower half capacitive, and the rim is r = 0, magnitude of Gamma = 1.">
+  <img :src="'figures/lecture8/smith-chart.svg'" class="fig" style="height: 300px" alt="A Smith chart: the unit circle with circles of constant resistance r = 0.2, 0.5, 1, 2, 5 all touching the open-circuit point on the right, and arcs of constant reactance plus and minus j0.2 to j5. The short circuit is at the left, the open circuit at the right, the match at the centre. The upper half is inductive, the lower half capacitive, and the rim is r = 0, magnitude of Gamma = 1.">
   <div>
 
 Map every passive $z = r + jx$ through $\Gamma = (z - 1)/(z + 1)$:
@@ -295,7 +297,7 @@ glow: left
 # Reading the Chart
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture8/smith-read.svg" class="fig" style="height: 290px" alt="The load z = 1.2 + j0.6 is plotted where the r = 1.2 circle meets the x = 0.6 arc. A gold arrow from the centre to the point has length magnitude Gamma = 0.28 at 56 degrees; a dashed gold circle through it crosses the right-hand axis at VSWR = 1.77. Return loss is 11.1 dB.">
+  <img :src="'figures/lecture8/smith-read.svg'" class="fig" style="height: 290px" alt="The load z = 1.2 + j0.6 is plotted where the r = 1.2 circle meets the x = 0.6 arc. A gold arrow from the centre to the point has length magnitude Gamma = 0.28 at 56 degrees; a dashed gold circle through it crosses the right-hand axis at VSWR = 1.77. Return loss is 11.1 dB.">
   <div>
 
 $Z_L = 60 + j30\ \Omega$ on $50\ \Omega$:
@@ -345,6 +347,8 @@ part: 2
 video: /videos/part5/P5-45-AdmittanceChart.mp4
 vtitle: The admittance chart
 ---
+
+<div class="cues"><span class="cue opt">Self-study clip</span></div>
 
 <div class="eyebrow">The Chart</div>
 
@@ -518,12 +522,12 @@ glow: right
 
 # Designing an L-Network
 
-<img src="/figures/lecture8/lnetwork.svg" class="fig mt-1" style="height: 150px" alt="A source with 50 ohm internal resistance drives a series reactance jX, then a shunt susceptance jB across the load Z L. The input impedance looking into the network is 50 ohms.">
+<img :src="'figures/lecture8/lnetwork.svg'" class="fig mt-1" style="height: 150px" alt="A source with 50 ohm internal resistance drives a series reactance jX, then a shunt susceptance jB across the load Z L. The input impedance looking into the network is 50 ohms.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
 
-**If $g_L \le 1$** (load inside the $g = 1$ circle): shunt part next to the load.
+**If $g_L \le 1$** (load **outside** the $g = 1$ circle, including inside $r = 1$): shunt part next to the load.
 
 1. Plot $y_L$; slide along its $g$ circle to meet the $r = 1$ circle (read as $z$).
 2. Slide along $r = 1$ to the centre with a series part.
@@ -531,9 +535,9 @@ glow: right
 </div>
 <div>
 
-**If $r_L \le 1$**: mirror the steps, series part next to the load, then shunt.
+**If $r_L \le 1$** (load **outside** the $r = 1$ circle, including inside $g = 1$): mirror the steps, series part next to the load, then shunt.
 
-- There are two crossings, so two solutions.
+- Loads **outside both** circles ($r_L \le 1$ and $g_L \le 1$) admit all four networks (two shunt-first, two series-first).
 - Prefer the one with smaller parts, a DC path, or the better bandwidth.
 
 </div>
@@ -579,7 +583,7 @@ clicks: 1
 # $20 + j40\ \Omega$ to $50\ \Omega$ at 1 GHz
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-6 mt-2 items-center">
-  <img src="/figures/lecture8/smith-lmatch.svg" class="fig" style="height: 260px" alt="Smith chart with z L = 0.4 + j0.8 at the upper left. A dashed teal g = 0.5 circle and the r = 1 circle are drawn. Solution 1, gold: along the g circle clockwise down to 1 minus j1, then up along r = 1 to the centre. Solution 2, grey dashed: a short move along the g circle to 1 plus j1, then down along r = 1 to the centre.">
+  <img :src="'figures/lecture8/smith-lmatch.svg'" class="fig" style="height: 260px" alt="Smith chart with z L = 0.4 + j0.8 at the upper left. A dashed teal g = 0.5 circle and the r = 1 circle are drawn. Solution 1, gold: along the g circle clockwise down to 1 minus j1, then up along r = 1 to the centre. Solution 2, grey dashed: a short move along the g circle to 1 plus j1, then down along r = 1 to the centre.">
   <div>
 
 $z_L = 0.4 + j0.8$, $y_L = 0.5 - j1.0$
@@ -673,6 +677,8 @@ video: /videos/part5/P5-49-MatchBandwidth.mp4
 vtitle: Bandwidth of a match
 ---
 
+<div class="cues"><span class="cue opt">Self-study clip</span></div>
+
 <div class="eyebrow">Lines and Bandwidth</div>
 
 # A Match Holds Over a Band
@@ -689,40 +695,6 @@ Judge the bandwidth of a match from its frequency locus.
 
 <!--
 Clock 0:44 to 0:47 (3 min). More sections, or a path that stays close to the centre (low Q), widen the band.
--->
-
----
-glow: left
----
-
-<div class="eyebrow">Try It · Live</div>
-
-# Smith Chart Explorer
-
-<div class="mt-3">
-<Explorer tab="smith" :w="880" :h="290" />
-</div>
-
-<div class="grid grid-cols-3 gap-5 mt-1 text-sm leading-snug">
-<div class="try">
-
-It opens on $20 + j40\ \Omega$ at 1 GHz. Match 1 is the network we just designed.
-
-</div>
-<div class="try">
-
-Try $100 + j50\ \Omega$. Why are there only two matches now?
-
-</div>
-<div class="try">
-
-Slide the line length. The point circles at constant $|\Gamma|$, so VSWR never changes.
-
-</div>
-</div>
-
-<!--
-Optional, 3 min. 100 + j50 has r = 2 > 1, so only the shunt-first networks exist.
 -->
 
 ---
@@ -771,7 +743,7 @@ glow: right
 
 **Then verify it**
 
-- Follow the same path on the Smith chart tab
+- Follow the same path on a printed Smith chart
 - |Γ| = 0 at 2.4 GHz
 - Check the sweep on the NanoVNA
 

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+Normalise each load, z = Z_L/Z_0, and plot it: a short, a match and an open.
+
+00:00:05.400 --> 00:00:08.400
+Z_L = 60 + j30 Ω gives z = 1.2 + j0.6: where the r = 1.2 circle meets the x = 0.6 arc.
+
+00:00:08.800 --> 00:00:11.800
+Set a compass at the centre: the radius to the point is |Γ|.
+
+00:00:12.200 --> 00:00:15.200
+Where the circle crosses the right-hand axis, r equals the VSWR.
+
+00:00:15.600 --> 00:00:21.600
+Every load on this circle has the same |Γ|, VSWR and return loss.

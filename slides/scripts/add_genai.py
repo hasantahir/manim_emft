@@ -3,8 +3,8 @@
 
 GenAI is treated as a tool students are expected to use. Each slide gives one
 task that is bigger than students could code by hand in the time, an example
-prompt to start from, and how to verify the result (hand check, the EMC
-explorer, or the live demo). Run once from slides/: python3 scripts/add_genai.py
+prompt to start from, and how to verify the result (hand check, a printed
+Smith chart, or the live demo). Run once from slides/: python3 scripts/add_genai.py
 It refuses to run twice (it looks for the marker).
 """
 import sys
@@ -102,7 +102,7 @@ DECKS = {
         "Draft a Shielding Budget",
         "Let AI draft a shielding budget for a laptop case with ventilation slots.",
         "Draft a shielding effectiveness budget at 2.4 GHz for a 1 mm aluminium laptop enclosure with a 30 mm ventilation slot. Show absorption, reflection and the slot leakage separately, with assumptions listed.",
-        ["Check R and A in the EMC explorer",
+        ["Check R and A by hand with the formulas from today",
          "Is the slot a half wavelength? (6.25 cm at 2.4 GHz)",
          "Which term dominates, and is that plausible?"],
         "Expect the AI to over-rate the metal and under-rate the slot; the slot usually decides it."),
@@ -118,7 +118,7 @@ DECKS = {
         "Match Across a Band",
         "Design an L-network that works over a band, not just at one frequency.",
         "Design an L-network to match a 25 − j15 Ω load to 50 Ω at 2.4 GHz, then write Python to plot |Γ| and VSWR from 2.3 to 2.5 GHz. Suggest how to widen the bandwidth.",
-        ["Follow the same path on the Smith chart tab",
+        ["Follow the same path on a printed Smith chart",
          "|Γ| = 0 at 2.4 GHz",
          "Check the sweep on the NanoVNA"],
         "Have students compare the two L-network solutions; one is usually broader."),
@@ -128,7 +128,7 @@ DECKS = {
         "Write Python that plots the far-field pattern of a centre-fed dipole of length L (from 0.1λ to 2λ), in polar and 3D, and reports directivity.",
         ["Short dipole: sin θ and D = 1.5",
          "Half-wave dipole: D ≈ 1.64",
-         "Compare with the doughnut demo and the antenna tab"],
+         "Compare with the doughnut demo"],
         "Beyond L = 1.25λ the main lobe splits; let students find it themselves."),
     "lecture10": slide(
         "Plan a Pre-Compliance Test",

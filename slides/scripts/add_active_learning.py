@@ -283,7 +283,7 @@ DECKS = {
                  "Students will say the metal is too thin; today shows it is the openings."),
         back=("The Seams, Not the Metal",
               "A 10 cm ventilation slot or seam at 1 GHz ($\\lambda = 30$ cm):\n\n$SE \\approx 20\\log_{10}\\dfrac{\\lambda}{2\\ell} = 20\\log_{10}\\dfrac{30}{20} \\approx 3.5$ dB\n\nThe weakest opening sets the shielding. Keep every opening below $\\lambda/20 = 1.5$ cm, or use many small holes, gaskets and conductive tape.",
-              "Ties to the slot-leakage video and the explorer's slot control."),
+              "Ties to the slot-leakage video."),
         demos=[("A Slot Acts as an Antenna", None, demo(
             4, "Apertures", "Short Slot or Long Slot?",
             "A 2.4 GHz Bluetooth beacon sits inside a metal tin. A phone outside reads its signal strength. Which slot in the lid leaks more?",

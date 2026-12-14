@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.500
+The power pattern of a short dipole, normalised to its peak.
+
+00:00:04.900 --> 00:00:08.900
+An isotropic antenna radiating the same total power would have the average level everywhere.
+
+00:00:09.300 --> 00:00:12.300
+Directivity is the ratio at the peak: 1.5 for the short dipole.
+
+00:00:12.700 --> 00:00:17.200
+A half-wave dipole concentrates more power broadside: D = 1.64.
+
+00:00:17.600 --> 00:00:23.100
+Gain also counts the losses in the antenna: G = e_radD.

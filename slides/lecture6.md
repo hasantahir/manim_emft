@@ -167,7 +167,7 @@ glow: left
 
 # Normal Incidence at a Boundary
 
-<img src="/figures/lecture6/reflection.svg" class="fig mt-2" style="height: 235px" alt="A plane wave in medium 1 with impedance eta 1 meets the boundary z = 0 with medium 2 of impedance eta 2. The incident wave, grey, travels right; a reflected wave, gold, travels back with amplitude Gamma E_i0; a transmitted wave, teal, continues with amplitude tau E_i0. Each wave carries a red E arrow and a blue H arrow.">
+<img :src="'figures/lecture6/reflection.svg'" class="fig mt-2" style="height: 235px" alt="A plane wave in medium 1 with impedance eta 1 meets the boundary z = 0 with medium 2 of impedance eta 2. The incident wave, grey, travels right; a reflected wave, gold, travels back with amplitude Gamma E_i0; a transmitted wave, teal, continues with amplitude tau E_i0. Each wave carries a red E arrow and a blue H arrow.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -235,7 +235,7 @@ glow: right
 
 </div>
 
-<div class="grid grid-cols-2 gap-10 mt-6">
+<div class="grid grid-cols-2 gap-10 mt-4">
 <div class="say small">
 
 Reflected power fraction: $|\Gamma|^2$. Transmitted fraction: $1 - |\Gamma|^2$.
@@ -246,6 +246,12 @@ Reflected power fraction: $|\Gamma|^2$. Transmitted fraction: $1 - |\Gamma|^2$.
 A metal has $|\eta| \ll 377\ \Omega$, so it sits very close to the last row.
 
 </div>
+</div>
+
+<div class="lab">
+
+<b>Labs 2 &amp; 3 connection (Transmission line &amp; step response):</b> replace $\eta_1, \eta_2$ by $Z_0, Z_L$ to get the line reflection coefficient $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$ that sets VNA $S_{11}$ and step reflections.
+
 </div>
 
 <!--
@@ -309,7 +315,7 @@ glow: right
 # Shielding Effectiveness
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture6/shield.svg" class="fig" style="height: 250px" alt="A metal shield of thickness t and impedance eta s in air. The incident wave is mostly reflected at the first face (R). The part that enters decays as e to the minus z over delta across the thickness (A). Inside, the wave bounces between the two faces (B). A small transmitted wave leaves the far side.">
+  <img :src="'figures/lecture6/shield.svg'" class="fig" style="height: 250px" alt="A metal shield of thickness t and impedance eta s in air. The incident wave is mostly reflected at the first face (R). The part that enters decays as e to the minus z over delta across the thickness (A). Inside, the wave bounces between the two faces (B). A small transmitted wave leaves the far side.">
   <div>
 
 For a solid shield of thickness $t$:
@@ -531,7 +537,7 @@ glow: right
 # Wave Impedance Near a Source
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture6/wave-impedance.svg" class="fig" style="height: 290px" alt="Log-log plot of wave impedance magnitude against distance r over lambda. For an electric source, red, the impedance falls from about 6000 ohms at r = 0.01 lambda to 377 ohms at r = lambda over 2 pi; for a magnetic source, blue, it rises from about 24 ohms to 377 ohms. Beyond lambda over 2 pi both equal 377 ohms: the far field is a plane wave.">
+  <img :src="'figures/lecture6/wave-impedance.svg'" class="fig" style="height: 290px" alt="Log-log plot of wave impedance magnitude against distance r over lambda. For an electric source, red, the impedance falls from about 6000 ohms at r = 0.01 lambda to 377 ohms at r = lambda over 2 pi; for a magnetic source, blue, it rises from about 24 ohms to 377 ohms. Beyond lambda over 2 pi both equal 377 ohms: the far field is a plane wave.">
   <div>
 
 Close to a source ($r < \lambda/2\pi$) the ratio $|E|/|H|$ is not $377\ \Omega$. Replace $\eta_0$ by the wave impedance $Z_w$:
@@ -582,7 +588,7 @@ glow: left
 
 # Magnetic Sources at Low Frequency
 
-<img src="/figures/lecture6/se-plot.svg" class="fig mt-2" style="height: 230px" alt="Shielding effectiveness of 0.5 mm copper from 100 Hz to 1 MHz. The plane-wave reflection loss falls from 148 to 108 dB; the magnetic-source reflection loss rises from 15 to 55 dB; absorption rises from under 1 dB to 66 dB. Plane-wave SE stays about 135 dB then climbs to 174 dB; magnetic-source SE rises from 6 dB at 100 Hz to 120 dB at 1 MHz.">
+<img :src="'figures/lecture6/se-plot.svg'" class="fig mt-2" style="height: 230px" alt="Shielding effectiveness of 0.5 mm copper from 100 Hz to 1 MHz. The plane-wave reflection loss falls from 148 to 108 dB; the magnetic-source reflection loss rises from 15 to 55 dB; absorption rises from under 1 dB to 66 dB. Plane-wave SE stays about 135 dB then climbs to 174 dB; magnetic-source SE rises from 6 dB at 100 Hz to 120 dB at 1 MHz.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div class="say small">
@@ -706,40 +712,6 @@ Clock 0:44 to 0:48 (4 min).
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Try It · Live</div>
-
-# Shielding Explorer
-
-<div class="mt-3">
-<Explorer tab="shielding" :w="880" :h="290" />
-</div>
-
-<div class="grid grid-cols-3 gap-5 mt-1 text-sm leading-snug">
-<div class="try">
-
-It opens on the worked example: 0.5 mm copper at 1 MHz. Check $\delta$, $A$, $R$ and $SE \approx 174$ dB.
-
-</div>
-<div class="try">
-
-Choose a magnetic source 10 cm away and slide down to 1 kHz. Which term collapses?
-
-</div>
-<div class="try">
-
-Add a 5 cm slot and go to 1 GHz. What limits the enclosure now?
-
-</div>
-</div>
-
-<!--
-Optional, 3 min, or set as homework. The page is slides/public/tools/emc-explorer.html; it runs offline.
--->
-
----
 glow: right
 ---
 
@@ -758,7 +730,7 @@ The weakest opening sets the shielding. Keep every opening below $\lambda/20 = 1
 </div>
 
 <!--
-2 minutes. Ties to the slot-leakage video and the explorer's slot control.
+2 minutes. Ties to the slot-leakage video.
 -->
 
 ---
@@ -785,7 +757,7 @@ glow: right
 
 **Then verify it**
 
-- Check R and A in the EMC explorer
+- Check R and A by hand with the formulas from today
 - Is the slot a half wavelength? (6.25 cm at 2.4 GHz)
 - Which term dominates, and is that plausible?
 

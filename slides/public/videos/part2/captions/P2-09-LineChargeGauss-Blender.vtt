@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.000
+An infinite line charge rho_l: by symmetry E points radially outward.
+
+00:00:04.400 --> 00:00:07.400
+Choose a cylinder of radius r and length L around the line.
+
+00:00:07.800 --> 00:00:11.300
+On the side Eparalleln and |E| is constant; on the caps E⊥n.
+
+00:00:11.700 --> 00:00:17.200
+Exercise L2.1: rho_l = 10^-7 C/m at r = 10 m gives E ≈ … V/m.

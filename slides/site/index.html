@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENG3023 Electromagnetic Compatibility — Course Slides &amp; Handouts</title>
+<style>
+  :root {
+    --ink: #093867;
+    --ink-soft: #32506e;
+    --paper: #fffcee;
+    --card: #ffffff;
+    --teal: #19595b;
+    --gold: #e0a82e;
+    --line: #d9dfe8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    background: linear-gradient(135deg, #093867 0%, #0d4b82 100%);
+    color: #fffcee;
+    padding: 36px max(5vw, 20px) 32px;
+    border-bottom: 6px solid var(--gold);
+  }
+  header .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.1;
+  }
+  header p {
+    margin: 0;
+    color: #d6e2f0;
+    max-width: 68ch;
+  }
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px max(5vw, 20px) 64px;
+  }
+  h2 {
+    margin: 28px 0 12px;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+  .card:hover, .card:focus-visible {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgb(9 56 103 / 10%);
+    outline: none;
+  }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .card h3 {
+    margin: 4px 0 6px;
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+  .card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .handouts .card {
+    border-left: 4px solid var(--gold);
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">University of Glasgow · James Watt School of Engineering</div>
+  <h1>ENG3023 Electromagnetic Compatibility</h1>
+  <p>Interactive lecture slides, worked tutorials, printable handouts and animation captions. Press <b>o</b> inside any deck for slide overview.</p>
+</header>
+<main>
+  <h2>Lectures &amp; Tutorials</h2>
+  <div class="grid">
+    <a class="card" href="./lecture1/"><div><div class="tag">Lecture 1 · Block 1</div><h3>Introduction to EMC</h3><p>Sources, coupling paths, receptors and trapezoidal clock spectra.</p></div></a>
+    <a class="card" href="./lecture2/"><div><div class="tag">Lecture 2 · Block 2</div><h3>Maxwell's Equations, Part 1</h3><p>Integral form: Gauss, Ampère, Faraday and displacement current.</p></div></a>
+    <a class="card" href="./lecture3/"><div><div class="tag">Lecture 3 · Block 2</div><h3>Maxwell's Equations, Part 2</h3><p>Divergence, curl, differential form, materials and phasors.</p></div></a>
+    <a class="card" href="./lecture4/"><div><div class="tag">Lecture 4 · Block 3</div><h3>Plane Waves, Lossless Media</h3><p>Wave equation, TEM plane waves, intrinsic impedance and Poynting vector.</p></div></a>
+    <a class="card" href="./lecture5/"><div><div class="tag">Lecture 5 · Block 3</div><h3>Lossy Media &amp; Skin Depth</h3><p>Complex propagation constant, loss tangent, skin depth, dB and Nepers.</p></div></a>
+    <a class="card" href="./lecture6/"><div><div class="tag">Lecture 6 · Block 3</div><h3>Reflection &amp; Shielding</h3><p>Normal incidence, SE = R + A + B, near-field sources and slot leakage.</p></div></a>
+    <a class="card" href="./tutorial1/"><div><div class="tag">Tutorial 1 · Block 3</div><h3>Plane Waves &amp; Shielding</h3><p>Worked problems for Lectures 4 to 6 and lab connections.</p></div></a>
+    <a class="card" href="./lecture7/"><div><div class="tag">Lecture 7 · Block 4</div><h3>Boundary Value Problems</h3><p>Boundary conditions, Poisson/Laplace, images, series and relaxation.</p></div></a>
+    <a class="card" href="./lecture8/"><div><div class="tag">Lecture 8 · Block 5</div><h3>The Smith Chart &amp; Matching</h3><p>Reflection coefficient, immittance grid, L-networks, stubs and bandwidth.</p></div></a>
+    <a class="card" href="./tutorial2/"><div><div class="tag">Tutorial 2 · Block 5</div><h3>Smith Chart Matching</h3><p>Worked L-network and quarter-wave matching problems on the chart.</p></div></a>
+    <a class="card" href="./lecture9/"><div><div class="tag">Lecture 9 · Block 6</div><h3>Antennas I: Current to Radiation</h3><p>Accelerated charges, retarded potentials, Hertzian dipole and near/far fields.</p></div></a>
+    <a class="card" href="./lecture10/"><div><div class="tag">Lecture 10 · Block 6</div><h3>Antennas II: Dipoles to Cables</h3><p>Half-wave dipole, gain, arrays, DM/CM cable emissions and Friis link.</p></div></a>
+  </div>
+
+  <h2>Student Handouts &amp; Accessibility</h2>
+  <div class="grid handouts">
+    <a class="card" href="./handouts/formula-sheet.pdf"><div><div class="tag">Printable PDF · A4</div><h3>Formula &amp; Constants Sheet</h3><p>One-page summary of equations for Lectures 1–10, Tutorials 1–2 and Labs 1–3.</p></div></a>
+    <a class="card" href="./handouts/smith-chart-blank.pdf"><div><div class="tag">Printable PDF · A4</div><h3>Blank Smith Chart (Z &amp; Y Grid)</h3><p>Compass-ready impedance and admittance chart for Lecture 8 and Tutorial 2.</p></div></a>
+    <a class="card" href="./handouts/video-transcripts.html"><div><div class="tag">Accessible Reference</div><h3>Animation Captions &amp; Transcripts</h3><p>Searchable text captions for all 61 Manim and Blender lecture animations.</p></div></a>
+  </div>
+
+  <footer>
+    ENG3023 Electromagnetic Compatibility · Hasan T Abbas · James Watt School of Engineering, University of Glasgow.
+  </footer>
+</main>
+</body>
+</html>

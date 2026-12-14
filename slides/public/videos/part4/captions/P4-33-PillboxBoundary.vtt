@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+Two dielectrics with surface charge rho_s on the interface; arrows show D.
+
+00:00:03.900 --> 00:00:06.900
+Gauss's law on a pillbox straddling the interface.
+
+00:00:07.300 --> 00:00:11.800
+Shrink its height to zero: the side area vanishes, only top and bottom remain.
+
+00:00:12.200 --> 00:00:16.700
+Now E and a thin loop: with no area left, no changing flux threads it.
+
+00:00:17.100 --> 00:00:21.600
+Normal D jumps by the surface charge; tangential E is continuous.

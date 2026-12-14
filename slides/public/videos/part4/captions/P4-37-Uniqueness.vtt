@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A line charge above a grounded plane. Solve for V in two completely different ways.
+
+00:00:03.900 --> 00:00:06.900
+Method 1: replace the plane by an image charge and write V down.
+
+00:00:07.300 --> 00:00:10.300
+Method 2: relax a grid with the same charge and the same boundary values.
+
+00:00:10.700 --> 00:00:14.700
+The two sets of equipotentials lie on top of each other.
+
+00:00:15.100 --> 00:00:19.600
+Uniqueness: any V that satisfies the equation and the boundary conditions is the solution.
+
+00:00:20.000 --> 00:00:24.000
+That is why a clever guess, such as an image, is a valid method.

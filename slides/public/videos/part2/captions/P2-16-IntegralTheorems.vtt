@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+Split a surface into small cells and add up the circulation of H round each one.
+
+00:00:03.900 --> 00:00:08.400
+On every shared edge the two contributions point opposite ways and cancel.
+
+00:00:08.800 --> 00:00:12.800
+Only the boundary survives: Stokes' theorem.
+
+00:00:13.200 --> 00:00:17.700
+The same bookkeeping with the flux of E out of each cell of a volume.
+
+00:00:18.100 --> 00:00:22.100
+Flux out of shared faces cancels: the divergence theorem.
+
+00:00:22.500 --> 00:00:26.500
+Both theorems turn the point form of Maxwell's equations into the integral form.

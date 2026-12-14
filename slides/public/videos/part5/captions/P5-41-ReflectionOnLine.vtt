@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.000
+A line of impedance Z_0 ends in a load Z_L neq Z_0.
+
+00:00:04.400 --> 00:00:08.900
+Part of the incident wave is reflected; the sum is what a probe would measure.
+
+00:00:09.300 --> 00:00:12.800
+The reflected-to-incident ratio at the load is one complex number, Gamma_L.
+
+00:00:13.200 --> 00:00:17.700
+Seen from a distance d towards the generator, Γ(d) = Gamma_L e^-j2β d: it turns clockwise.
+
+00:00:18.100 --> 00:00:22.600
+Half a wavelength is one full turn. The Smith chart is drawn on this Γ plane.

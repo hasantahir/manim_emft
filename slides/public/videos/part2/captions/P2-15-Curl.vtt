@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+H in and around a wire carrying a uniform current density J out of the page.
+
+00:00:03.900 --> 00:00:08.400
+A paddle wheel spins where the field circulates: inside the wire, ∇×H = J.
+
+00:00:08.800 --> 00:00:13.300
+Outside, the field lines still curve round, but the wheel does not spin: ∇×H = 0.
+
+00:00:13.700 --> 00:00:17.200
+Curl measures local rotation, not the curvature of the field lines.
+
+00:00:17.600 --> 00:00:22.100
+Ampère–Maxwell law at a point: the curl of H is the local current density.

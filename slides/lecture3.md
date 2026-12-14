@@ -34,7 +34,7 @@ chrome: false
 THE PLAN (50 minutes).
 Opening, 0:00 to 0:02.
 Part 1, divergence and curl, 0:02 to 0:16 (videos P2-14, P2-15, P2-16).
-Part 2, differential form, 0:16 to 0:26 (Exercise L2.2, Review Question 2).
+Part 2, differential form, 0:16 to 0:26 (Exercises L3.1 to L3.3).
 Part 3, materials, 0:26 to 0:33.
 Part 4, phasors and the coupling map, 0:33 to 0:48 (videos P2-17, P2-18, P2-19; seawater example).
 Close, 0:48 to 0:50.
@@ -167,7 +167,7 @@ glow: left
 
 # Divergence and Curl: Physical Meaning
 
-<img src="/figures/lecture3/div-curl.svg" class="fig mt-2" style="height: 250px" alt="Left: divergence, red arrows spreading out from a point source: net flux out of a point. Right: curl, blue arrows circulating around a point where a small paddle wheel turns: local rotation.">
+<img :src="'figures/lecture3/div-curl.svg'" class="fig mt-2" style="height: 250px" alt="Left: divergence, red arrows spreading out from a point source: net flux out of a point. Right: curl, blue arrows circulating around a point where a small paddle wheel turns: local rotation.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -201,7 +201,7 @@ vtitle: Divergence as flux per volume
 
 <div class="label">Idea</div>
 
-For $\vec{E} = (0.9\sin(x/1.5),\ 0.3)$ the outward flux of a small box divided by its area converges to $\nabla\cdot\vec{E} = 0.6\cos(x/1.5)$ as the box shrinks.
+For $\vec{E} = (0.9\sin(x/1.5),\ 0.3)$ the outward flux of a small 2D box divided by its area (the 2D analogue of volume) converges to $\nabla\cdot\vec{E} = 0.6\cos(x/1.5)$ as the box shrinks.
 
 <div class="label">Learning outcome</div>
 
@@ -272,6 +272,37 @@ Clock 0:07 to 0:09 (2 min). The classic misconception: field lines that circle d
 
 ---
 part: 1
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue">Vote by hand</span><Countdown :seconds="30" label="commit" /></div>
+
+<div class="eyebrow">Divergence and Curl</div>
+
+# Predict: Curl Outside a Wire
+
+<div class="say small" mt-6>
+
+A long straight wire carries a steady current $I$. In the air **outside** the wire, $\vec{H}$ circles around it as $H_\phi = I/(2\pi r)$. What is $\nabla\times\vec{H}$ at a point in the air?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Zero', 'Points along the wire', 'Points radially outward', 'Circles with H']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+By Ampère's law $\nabla\times\vec{H} = \vec{J}$. There is **no current density** in the air outside the wire, so $\nabla\times\vec{H} = 0$ even though the field lines form closed circles.
+
+</div>
+</div>
+
+<!--
+Clock 0:09 to 0:11 (2 min). Directly reinforces P2-15-Curl: circulating field lines do not imply non-zero local curl.
+-->
+
+---
+part: 1
 glow: right
 ---
 
@@ -279,7 +310,7 @@ glow: right
 
 # Two Mathematical Bridges
 
-<img src="/figures/lecture3/theorems.svg" class="fig mt-4" style="height: 300px" alt="Left: divergence theorem. A closed surface S encloses volume V, with outward surface elements dS; the flux through S equals the volume integral of the divergence. Right: Stokes's theorem. An open surface S bounded by contour C, with normal dS by the right-hand rule; the circulation round C equals the surface integral of the curl.">
+<img :src="'figures/lecture3/theorems.svg'" class="fig mt-4" style="height: 300px" alt="Left: divergence theorem. A closed surface S encloses volume V, with outward surface elements dS; the flux through S equals the volume integral of the divergence. Right: Stokes's theorem. An open surface S bounded by contour C, with normal dS by the right-hand rule; the circulation round C equals the surface integral of the curl.">
 
 <div class="grid grid-cols-2 gap-10 mt-2 text-center">
   <p text-lg>Converts the two <b>Gauss</b> laws.</p>
@@ -335,7 +366,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="120" label="click to start" /></div>
 
-<div class="eyebrow">Differential Form · Exercise L2.2</div>
+<div class="eyebrow">Differential Form · Exercise L3.1</div>
 
 # From Gauss's Law to $\nabla\cdot\vec{D} = \rho_v$
 
@@ -374,7 +405,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Differential Form · Review Question 2</div>
+<div class="eyebrow">Differential Form · Exercise L3.2</div>
 
 # From Faraday's Law to $\nabla\times\vec{E}$
 
@@ -439,7 +470,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="120" label="click to start" /></div>
 
-<div class="eyebrow">Differential Form · Review Question 1</div>
+<div class="eyebrow">Differential Form · Exercise L3.3</div>
 
 # Divergence and Curl of a Field
 
@@ -603,7 +634,7 @@ glow: left
 
 # Sinusoidal Fields and Phasors
 
-<img src="/figures/lecture3/phasor.svg" class="fig mt-2" style="height: 230px" alt="Left: the phasor F-tilde = F_m e^{j phi} drawn as an arrow in the complex plane at angle phi, rotating at omega; its projection on the real axis is F_m cos phi. Right: the corresponding time waveform F(t) = F_m cos(omega t + phi).">
+<img :src="'figures/lecture3/phasor.svg'" class="fig mt-2" style="height: 230px" alt="Left: the phasor F-tilde = F_m e^{j phi} drawn as an arrow in the complex plane at angle phi, rotating at omega; its projection on the real axis is F_m cos phi. Right: the corresponding time waveform F(t) = F_m cos(omega t + phi).">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -721,7 +752,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="120" label="click to start" /></div>
 
-<div class="eyebrow">Phasors · Review Question 3</div>
+<div class="eyebrow">Phasors · Exercise L3.4</div>
 
 # Seawater at 1 kHz
 
