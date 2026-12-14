@@ -42,6 +42,77 @@ Close, 0:48 to 0:50. The worked tutorial example (P5-50) is in Tutorial 2.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** Why are we allowed to replace a ground plane by an image charge?
+
+<div v-click="1" class="ans">
+
+The image keeps the same sources and boundary conditions in the region, and by uniqueness the solution there is the same.
+
+</div>
+</div>
+<div class="try">
+
+**2.** In a finite-difference Laplace solution, what is each interior node?
+
+<div v-click="1" class="ans">
+
+The average of its four neighbours.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why does the image disappear below the plane? *It only reproduces the field above; below, the field is zero.*
+- Poisson or Laplace? *Poisson where there is charge, Laplace in charge-free regions.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# An Antenna That Wastes Power
+
+<div class="say" mt-8>
+
+A 2.4 GHz chip antenna on a battery-powered sensor measures $20 + j40\ \Omega$. **What fraction of the transmitter's power never leaves, and how can two small parts fix it?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Battery life ties matching to sustainability.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -175,7 +246,7 @@ glow: right
 # Building the Smith Chart
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-8 mt-2 items-center">
-  <img src=\"figures/lecture8/smith-chart.svg" class="fig" style="height: 300px" alt="A Smith chart: the unit circle with circles of constant resistance r = 0.2, 0.5, 1, 2, 5 all touching the open-circuit point on the right, and arcs of constant reactance plus and minus j0.2 to j5. The short circuit is at the left, the open circuit at the right, the match at the centre. The upper half is inductive, the lower half capacitive, and the rim is r = 0, magnitude of Gamma = 1.">
+  <img :src="'figures/lecture8/smith-chart.svg'" class="fig" style="height: 300px" alt="A Smith chart: the unit circle with circles of constant resistance r = 0.2, 0.5, 1, 2, 5 all touching the open-circuit point on the right, and arcs of constant reactance plus and minus j0.2 to j5. The short circuit is at the left, the open circuit at the right, the match at the centre. The upper half is inductive, the lower half capacitive, and the rim is r = 0, magnitude of Gamma = 1.">
   <div>
 
 Map every passive $z = r + jx$ through $\Gamma = (z - 1)/(z + 1)$:
@@ -226,7 +297,7 @@ glow: left
 # Reading the Chart
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-2 items-center">
-  <img src=\"figures/lecture8/smith-read.svg" class="fig" style="height: 290px" alt="The load z = 1.2 + j0.6 is plotted where the r = 1.2 circle meets the x = 0.6 arc. A gold arrow from the centre to the point has length magnitude Gamma = 0.28 at 56 degrees; a dashed gold circle through it crosses the right-hand axis at VSWR = 1.77. Return loss is 11.1 dB.">
+  <img :src="'figures/lecture8/smith-read.svg'" class="fig" style="height: 290px" alt="The load z = 1.2 + j0.6 is plotted where the r = 1.2 circle meets the x = 0.6 arc. A gold arrow from the centre to the point has length magnitude Gamma = 0.28 at 56 degrees; a dashed gold circle through it crosses the right-hand axis at VSWR = 1.77. Return loss is 11.1 dB.">
   <div>
 
 $Z_L = 60 + j30\ \Omega$ on $50\ \Omega$:
@@ -308,6 +379,40 @@ chrome: false
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
 Two parts,<br><span text="[#E0A82E]">two moves to the centre.</span>
 </h1>
+
+---
+part: 3
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Lumped Matching · Predict</div>
+
+# Add a Shunt Capacitor
+
+<div class="say small" mt-4 mr-32>
+
+A NanoVNA on the projector shows a 200 Ω load at $r = 4$. I solder a capacitor across it. The point moves:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Clockwise along its constant-g circle', 'Up along its constant-r circle', 'Straight to the centre', 'Anticlockwise round the chart']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+A shunt element adds susceptance, so $g$ stays at 0.25 and the point swings clockwise onto the $r = 1$ circle at $1 - j1.73$.
+
+A series inductor then climbs the $r = 1$ circle to the centre: $Q = \sqrt{200/50 - 1} \approx 1.73$, so 138 pF and 1.38 $\mu$H at 10 MHz (150 pF and 1.5 $\mu$H fit).
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: NanoVNA calibrated at the end of an SMA cable, NanoVNA-Saver on a laptop for a big display, SMA open, short and load, 1 m open coax, 200 Ohm on an SMA proto board, 150 pF and 1.5 uH. Start by sweeping the open coax: it rotates clockwise with frequency.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
 
 ---
 part: 3
@@ -417,7 +522,7 @@ glow: right
 
 # Designing an L-Network
 
-<img src=\"figures/lecture8/lnetwork.svg" class="fig mt-1" style="height: 150px" alt="A source with 50 ohm internal resistance drives a series reactance jX, then a shunt susceptance jB across the load Z L. The input impedance looking into the network is 50 ohms.">
+<img :src="'figures/lecture8/lnetwork.svg'" class="fig mt-1" style="height: 150px" alt="A source with 50 ohm internal resistance drives a series reactance jX, then a shunt susceptance jB across the load Z L. The input impedance looking into the network is 50 ohms.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -478,7 +583,7 @@ clicks: 1
 # $20 + j40\ \Omega$ to $50\ \Omega$ at 1 GHz
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-6 mt-2 items-center">
-  <img src=\"figures/lecture8/smith-lmatch.svg" class="fig" style="height: 260px" alt="Smith chart with z L = 0.4 + j0.8 at the upper left. A dashed teal g = 0.5 circle and the r = 1 circle are drawn. Solution 1, gold: along the g circle clockwise down to 1 minus j1, then up along r = 1 to the centre. Solution 2, grey dashed: a short move along the g circle to 1 plus j1, then down along r = 1 to the centre.">
+  <img :src="'figures/lecture8/smith-lmatch.svg'" class="fig" style="height: 260px" alt="Smith chart with z L = 0.4 + j0.8 at the upper left. A dashed teal g = 0.5 circle and the r = 1 circle are drawn. Solution 1, gold: along the g circle clockwise down to 1 minus j1, then up along r = 1 to the centre. Solution 2, grey dashed: a short move along the g circle to 1 plus j1, then down along r = 1 to the centre.">
   <div>
 
 $z_L = 0.4 + j0.8$, $y_L = 0.5 - j1.0$
@@ -596,6 +701,65 @@ Clock 0:44 to 0:47 (3 min). More sections, or a path that stays close to the cen
 glow: right
 ---
 
+<div class="eyebrow">Back to the Problem</div>
+
+# 38% Reflected, Fixed with Two Parts
+
+<div class="mt-6" text-lg>
+
+$\Gamma = \dfrac{(20 + j40) - 50}{(20 + j40) + 50} = \dfrac{-30 + j40}{70 + j40}$, $|\Gamma| = 50/80.6 = 0.62$
+
+$|\Gamma|^2 = 0.38$: 38% of the power is reflected, a mismatch loss of about 2.1 dB.
+
+An L-network (the worked example today, at 1 GHz) moves the point to the centre of the chart; at 2.4 GHz the same method gives new values.
+
+</div>
+
+<!--
+2 minutes. Mismatch loss = -10 log(1 - 0.385) = 2.1 dB.
+-->
+
+---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Match Across a Band
+
+<div class="say small" mt-3>Design an L-network that works over a band, not just at one frequency.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Design an L-network to match a 25 − j15 Ω load to 50 Ω at 2.4 GHz, then write Python to plot |Γ| and VSWR from 2.3 to 2.5 GHz. Suggest how to widen the bandwidth.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Follow the same path on a printed Smith chart
+- |Γ| = 0 at 2.4 GHz
+- Check the sweep on the NanoVNA
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. Have students compare the two L-network solutions; one is usually broader.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember
@@ -624,6 +788,8 @@ A line rotates the point clockwise; a match is exact at one frequency and holds 
 </div>
 
 <p class="say small" mt-6>Next: Tutorial 2, a full match on the chart.</p>
+
+<div class="skills"><b>Skills you used today:</b> graphical problem solving; designing with standard component values; using a vector network analyser.</div>
 
 <!--
 Clock 0:48 to 0:50. Bring printed Smith charts and compasses to the tutorial.

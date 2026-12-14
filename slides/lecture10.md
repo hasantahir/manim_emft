@@ -42,6 +42,77 @@ Close and course wrap-up, 0:47 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** How does a short dipole's radiated power scale with its length?
+
+<div v-click="1" class="ans">
+
+As $(d\ell/\lambda)^2$: double the length, four times the power.
+
+</div>
+</div>
+<div class="try">
+
+**2.** Where does the near field give way to the far field?
+
+<div v-click="1" class="ans">
+
+Around $r = \lambda/2\pi$.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why do accelerated charges radiate but steady currents do not? *Only a change in velocity sends a kink out along the field lines.*
+- Why is $R_{rad}$ so small for a short wire? *It scales as $(d\ell/\lambda)^2$.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# Passes Bare, Fails with a Cable
+
+<div class="say" mt-8>
+
+A product passes its radiated-emissions test with nothing plugged in, then fails by 8 dB once its 1 m USB cable is attached. **Nothing inside changed. Why?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Solved in the exercise Which Current Fails the Test?
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -93,7 +164,7 @@ glow: left
 
 # The Half-Wave Dipole
 
-<img src=\"figures/lecture10/halfwave.svg" class="fig mt-1" style="height: 220px" alt="Left: a centre-fed dipole of total length lambda over 2 with a gold standing-wave current I = I0 cos k z, largest at the feed and zero at the ends. Right: E-plane power patterns: the half-wave dipole, red, is slightly narrower (78 degree half-power beamwidth) than the short dipole, dashed grey (90 degrees).">
+<img :src="'figures/lecture10/halfwave.svg'" class="fig mt-1" style="height: 220px" alt="Left: a centre-fed dipole of total length lambda over 2 with a gold standing-wave current I = I0 cos k z, largest at the feed and zero at the ends. Right: E-plane power patterns: the half-wave dipole, red, is slightly narrower (78 degree half-power beamwidth) than the short dipole, dashed grey (90 degrees).">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -114,6 +185,40 @@ $$E_\theta = \frac{j60I_0}{r}\,\frac{\cos\left(\frac{\pi}{2}\cos\theta\right)}{\
 
 <!--
 Clock 0:02 to 0:06 (4 min). 73 ohm is a good match to 75 ohm cable, and tolerable on 50 ohm (Tutorial 2, Problem 2).
+-->
+
+---
+part: 1
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="45" label="predict" /></div>
+
+<div class="eyebrow">Demo · Half-Wave Dipole · Predict</div>
+
+# Trim the Dipole
+
+<div class="say small" mt-4 mr-32>
+
+A 30 cm wire dipole on the NanoVNA shows a dip in $S_{11}$ near 475 MHz. I cut 1 cm off each arm. The dip will:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Move down', 'Move up about 7%', 'Move up about 25%', 'Stay put']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+Resonance sits near $\ell = \lambda/2$: $f \approx 0.95\,c/2\ell \approx 475$ MHz for 30 cm. $f \propto 1/\ell$, so 28 cm gives about 510 MHz.
+
+At resonance $Z_{in} \approx 73\ \Omega$, so in 50 Ω the dip bottoms out near $-14$ dB.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: NanoVNA, 30 cm wire dipole on SMA with a ferrite on the cable, side cutters; sweep 300 to 700 MHz. 3 minutes. Point cut ends down. Fallback: a pre-cut 28 cm dipole.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
 -->
 
 ---
@@ -351,7 +456,7 @@ glow: left
 
 # Differential- and Common-Mode Currents
 
-<img src=\"figures/lecture10/cm-dm.svg" class="fig mt-1" style="height: 230px" alt="Top: a two-wire cable between a source and a load carries differential-mode current, equal and opposite on the two wires; their fields nearly cancel, and the residual grows as f squared times length times spacing. Bottom: a common-mode current flows the same way on both wires and returns through stray capacitance to ground; the fields add, growing as f times length.">
+<img :src="'figures/lecture10/cm-dm.svg'" class="fig mt-1" style="height: 230px" alt="Top: a two-wire cable between a source and a load carries differential-mode current, equal and opposite on the two wires; their fields nearly cancel, and the residual grows as f squared times length times spacing. Bottom: a common-mode current flows the same way on both wires and returns through stray capacitance to ground; the fields add, growing as f times length.">
 
 <div class="say small mt-2">
 
@@ -405,6 +510,40 @@ Only **differential mode** ($|E_D| \propto s$). Common-mode current flows the sa
 
 <!--
 Clock 0:31 to 0:33 (2 min). Drives home why a ferrite choke or chassis bond is needed for common-mode failures.
+-->
+
+---
+part: 4
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Common Mode · Predict</div>
+
+# Clip On a Ferrite
+
+<div class="say small" mt-4 mr-32>
+
+A spectrum analyser 30 cm from a 1 m USB cable powering a noisy board. I clip a ferrite onto the cable. The emission peak falls by about:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['1 dB', '10 dB', '40 dB']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+Typically 5 to 15 dB from 30 to 300 MHz. The ferrite adds series impedance to the **common-mode** current only; the differential signal current passes untouched.
+
+Common-mode current flows the same way on both wires, so its fields add: microamps on a 1 m cable can fail a test.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: tinySA with a small whip or near-field loop, 1 m USB cable to a DC-DC converter board or a microcontroller with a fast clock, clip-on ferrites. Try the ferrite near the noisy end, then mid-cable.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
 -->
 
 ---
@@ -480,7 +619,7 @@ glow: left
 
 # The Friis Transmission Equation
 
-<img src=\"figures/lecture10/friis.svg" class="fig mt-1" style="height: 190px" alt="A transmitting dipole with power P t and gain G t sends out spherical wavefronts; at distance r the power density is P t G t over 4 pi r squared. A receiving dipole with gain G r collects the power falling on its effective area A e = G r lambda squared over 4 pi.">
+<img :src="'figures/lecture10/friis.svg'" class="fig mt-1" style="height: 190px" alt="A transmitting dipole with power P t and gain G t sends out spherical wavefronts; at distance r the power density is P t G t over 4 pi r squared. A receiving dipole with gain G r collects the power falling on its effective area A e = G r lambda squared over 4 pi.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -536,6 +675,43 @@ Clock 0:43 to 0:47 (4 min including discussion).
 glow: right
 ---
 
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Plan a Pre-Compliance Test
+
+<div class="say small" mt-3>Let AI draft a pre-compliance test plan and link budget for an IoT sensor node.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Draft a radiated-emissions pre-compliance test plan for a battery IoT node with a USB cable, using a near-field probe and a tinySA. Then compute a Friis link budget at 868 MHz for 1 km with 14 dBm transmit power.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Free-space path loss by hand: about 91 dB
+- Are the cable and ferrite steps in the plan?
+- Compare with the RSSI measurement from class
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. This is close to what a graduate EMC engineer would be asked to draft in week one.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember
@@ -562,6 +738,8 @@ Cables radiate mostly through common-mode current; microamps matter. Friis links
 
 </div></div>
 </div>
+
+<div class="skills"><b>Skills you used today:</b> diagnosing emissions with a spectrum analyser; trading off a link budget; applying emission limits (FCC, CISPR).</div>
 
 <!--
 Clock 0:47 to 0:49.

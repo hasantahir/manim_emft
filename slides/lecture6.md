@@ -42,6 +42,77 @@ Close, 0:48 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** Skin depth of copper at 1 MHz?
+
+<div v-click="1" class="ans">
+
+$\delta = 1/\sqrt{\pi f\mu_0\sigma} \approx 66\ \mu$m.
+
+</div>
+</div>
+<div class="try">
+
+**2.** How many decibels is one neper?
+
+<div v-click="1" class="ans">
+
+1 Np $= 8.686$ dB.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why does loss make $\eta$ complex? *$\vec{E}$ and $\vec{H}$ fall out of phase when conduction current flows.*
+- Good conductor or full expressions? *Compute $\sigma/\omega\varepsilon$ first: much greater than 1, good conductor.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# A Metal Box That Fails
+
+<div class="say" mt-8>
+
+A laptop's enclosure is 1 mm of aluminium, yet the laptop fails a radiated-emissions test at 1 GHz. **The metal should give well over 100 dB. Where is the field getting out?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Students will say the metal is too thin; today shows it is the openings.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -96,7 +167,7 @@ glow: left
 
 # Normal Incidence at a Boundary
 
-<img src=\"figures/lecture6/reflection.svg" class="fig mt-2" style="height: 235px" alt="A plane wave in medium 1 with impedance eta 1 meets the boundary z = 0 with medium 2 of impedance eta 2. The incident wave, grey, travels right; a reflected wave, gold, travels back with amplitude Gamma E_i0; a transmitted wave, teal, continues with amplitude tau E_i0. Each wave carries a red E arrow and a blue H arrow.">
+<img :src="'figures/lecture6/reflection.svg'" class="fig mt-2" style="height: 235px" alt="A plane wave in medium 1 with impedance eta 1 meets the boundary z = 0 with medium 2 of impedance eta 2. The incident wave, grey, travels right; a reflected wave, gold, travels back with amplitude Gamma E_i0; a transmitted wave, teal, continues with amplitude tau E_i0. Each wave carries a red E arrow and a blue H arrow.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -244,7 +315,7 @@ glow: right
 # Shielding Effectiveness
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-2 items-center">
-  <img src=\"figures/lecture6/shield.svg" class="fig" style="height: 250px" alt="A metal shield of thickness t and impedance eta s in air. The incident wave is mostly reflected at the first face (R). The part that enters decays as e to the minus z over delta across the thickness (A). Inside, the wave bounces between the two faces (B). A small transmitted wave leaves the far side.">
+  <img :src="'figures/lecture6/shield.svg'" class="fig" style="height: 250px" alt="A metal shield of thickness t and impedance eta s in air. The incident wave is mostly reflected at the first face (R). The part that enters decays as e to the minus z over delta across the thickness (A). Inside, the wave bounces between the two faces (B). A small transmitted wave leaves the far side.">
   <div>
 
 For a solid shield of thickness $t$:
@@ -466,7 +537,7 @@ glow: right
 # Wave Impedance Near a Source
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-2 items-center">
-  <img src=\"figures/lecture6/wave-impedance.svg" class="fig" style="height: 290px" alt="Log-log plot of wave impedance magnitude against distance r over lambda. For an electric source, red, the impedance falls from about 6000 ohms at r = 0.01 lambda to 377 ohms at r = lambda over 2 pi; for a magnetic source, blue, it rises from about 24 ohms to 377 ohms. Beyond lambda over 2 pi both equal 377 ohms: the far field is a plane wave.">
+  <img :src="'figures/lecture6/wave-impedance.svg'" class="fig" style="height: 290px" alt="Log-log plot of wave impedance magnitude against distance r over lambda. For an electric source, red, the impedance falls from about 6000 ohms at r = 0.01 lambda to 377 ohms at r = lambda over 2 pi; for a magnetic source, blue, it rises from about 24 ohms to 377 ohms. Beyond lambda over 2 pi both equal 377 ohms: the far field is a plane wave.">
   <div>
 
 Close to a source ($r < \lambda/2\pi$) the ratio $|E|/|H|$ is not $377\ \Omega$. Replace $\eta_0$ by the wave impedance $Z_w$:
@@ -517,7 +588,7 @@ glow: left
 
 # Magnetic Sources at Low Frequency
 
-<img src=\"figures/lecture6/se-plot.svg" class="fig mt-2" style="height: 230px" alt="Shielding effectiveness of 0.5 mm copper from 100 Hz to 1 MHz. The plane-wave reflection loss falls from 148 to 108 dB; the magnetic-source reflection loss rises from 15 to 55 dB; absorption rises from under 1 dB to 66 dB. Plane-wave SE stays about 135 dB then climbs to 174 dB; magnetic-source SE rises from 6 dB at 100 Hz to 120 dB at 1 MHz.">
+<img :src="'figures/lecture6/se-plot.svg'" class="fig mt-2" style="height: 230px" alt="Shielding effectiveness of 0.5 mm copper from 100 Hz to 1 MHz. The plane-wave reflection loss falls from 148 to 108 dB; the magnetic-source reflection loss rises from 15 to 55 dB; absorption rises from under 1 dB to 66 dB. Plane-wave SE stays about 135 dB then climbs to 174 dB; magnetic-source SE rises from 6 dB at 100 Hz to 120 dB at 1 MHz.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div class="say small">
@@ -534,6 +605,44 @@ The remedy is to raise $A$: thicker metal, or high-permeability material (steel,
 
 <!--
 Clock 0:39 to 0:42 (3 min).
+-->
+
+---
+part: 4
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Apertures · Predict</div>
+
+# Short Slot or Long Slot?
+
+<div class="say small" mt-4 mr-32>
+
+A 2.4 GHz Bluetooth beacon sits inside a metal tin. A phone outside reads its signal strength. Which slot in the lid leaks more?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['A 1 cm slot', 'A 6 cm slot', 'The same: both are only 3 mm wide']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+A slot behaves as a slot antenna, resonant near $\ell = \lambda/2$ ($\lambda = 12.5$ cm):
+
+1 cm: $SE \approx 20\log_{10}(12.5/2) \approx 16$ dB
+
+6 cm: $SE \approx 0.4$ dB, no shield at all.
+
+Length, not area, sets the leakage.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: metal tin with a 6 cm x 3 mm slot in the lid covered with conductive copper tape; battery ESP32 advertising over BLE inside; phone with a BLE scanner app (for example nRF Connect) on the visualiser. Peel the tape to open 1 cm, then 6 cm. File the cut edges.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
 -->
 
 ---
@@ -603,6 +712,65 @@ Clock 0:44 to 0:48 (4 min).
 -->
 
 ---
+glow: right
+---
+
+<div class="eyebrow">Back to the Problem</div>
+
+# The Seams, Not the Metal
+
+<div class="mt-6" text-lg>
+
+A 10 cm ventilation slot or seam at 1 GHz ($\lambda = 30$ cm):
+
+$SE \approx 20\log_{10}\dfrac{\lambda}{2\ell} = 20\log_{10}\dfrac{30}{20} \approx 3.5$ dB
+
+The weakest opening sets the shielding. Keep every opening below $\lambda/20 = 1.5$ cm, or use many small holes, gaskets and conductive tape.
+
+</div>
+
+<!--
+2 minutes. Ties to the slot-leakage video.
+-->
+
+---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Draft a Shielding Budget
+
+<div class="say small" mt-3>Let AI draft a shielding budget for a laptop case with ventilation slots.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Draft a shielding effectiveness budget at 2.4 GHz for a 1 mm aluminium laptop enclosure with a 30 mm ventilation slot. Show absorption, reflection and the slot leakage separately, with assumptions listed.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Check R and A by hand with the formulas from today
+- Is the slot a half wavelength? (6.25 cm at 2.4 GHz)
+- Which term dominates, and is that plausible?
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. Expect the AI to over-rate the metal and under-rate the slot; the slot usually decides it.
+-->
+
+---
 glow: left
 ---
 
@@ -634,6 +802,8 @@ Apertures, not the metal, usually limit a real enclosure: keep $l < \lambda/20$.
 </div>
 
 <p class="say small" mt-6>Next: a tutorial on plane waves, losses and shielding.</p>
+
+<div class="skills"><b>Skills you used today:</b> building an estimate from parts (R + A + B); finding the weakest link in a design; using a calculator tool critically.</div>
 
 <!--
 Clock 0:48 to 0:50.

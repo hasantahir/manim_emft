@@ -41,6 +41,77 @@ Close, 0:48 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** What is $\eta$ for a lossless medium with $\varepsilon_r = 4$, $\mu_r = 1$?
+
+<div v-click="1" class="ans">
+
+$\eta = 377/\sqrt{4} \approx 188\ \Omega$.
+
+</div>
+</div>
+<div class="try">
+
+**2.** $\vec{E}$ points along $\hat{x}$ and $\vec{H}$ along $\hat{y}$. Which way does power flow?
+
+<div v-click="1" class="ans">
+
+Along $\vec{E}\times\vec{H}$, that is $+\hat{z}$.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why is $\eta$ a resistance if nothing is dissipated? *It is the ratio $E/H$ in a travelling wave, like $Z_0$ of a line.*
+- Peak or RMS in the Poynting vector? *With peak phasors, $S_{av} = \tfrac{1}{2}\mathrm{Re}(\vec{E}\times\vec{H}^*)$.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# Foil Stops a Phone but Not a Hum
+
+<div class="say" mt-8>
+
+Wrap a phone in kitchen foil (16 $\mu$m of aluminium) and calls drop. Hold the same foil next to a 50 Hz transformer and its magnetic field goes straight through. **Why does the same sheet behave so differently?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. This sets up the skin-depth idea and the demo.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -158,7 +229,7 @@ glow: right
 
 # A Plane Wave in a Lossy Medium
 
-<img src=\"figures/lecture5/lossy-wave.svg" class="fig mt-2" style="height: 230px" alt="A red cosine wave E_x of z whose amplitude decays between gold dashed envelopes plus and minus E_0 e to the minus alpha z. A pale grey lossless cosine of constant amplitude E_0 is drawn behind it for comparison.">
+<img :src="'figures/lecture5/lossy-wave.svg'" class="fig mt-2" style="height: 230px" alt="A red cosine wave E_x of z whose amplitude decays between gold dashed envelopes plus and minus E_0 e to the minus alpha z. A pale grey lossless cosine of constant amplitude E_0 is drawn behind it for comparison.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -259,7 +330,7 @@ $$\tan\theta = \frac{|\vec{J}_c|}{|\vec{J}_d|} = \frac{\sigma}{\omega\varepsilon
 </div>
 </div>
 
-<img src=\"figures/lecture5/media-classes.svg" class="fig mt-4" style="height: 120px" alt="A horizontal axis of sigma over omega epsilon with three bands: good dielectric below 0.01 (alpha much less than beta, E and H nearly in phase; air, Teflon, FR4 at RF), lossy medium between 0.01 and 100 (both currents matter; seawater near 1 GHz), and good conductor above 100 (alpha about equal to beta, small eta at 45 degrees; metals, seawater at kHz).">
+<img :src="'figures/lecture5/media-classes.svg'" class="fig mt-4" style="height: 120px" alt="A horizontal axis of sigma over omega epsilon with three bands: good dielectric below 0.01 (alpha much less than beta, E and H nearly in phase; air, Teflon, FR4 at RF), lossy medium between 0.01 and 100 (both currents matter; seawater near 1 GHz), and good conductor above 100 (alpha about equal to beta, small eta at 45 degrees; metals, seawater at kHz).">
 
 <!--
 Clock 0:16 to 0:19 (3 min). Textbooks use both tan theta and tan delta; avoid confusing the loss angle delta with the skin depth delta.
@@ -376,7 +447,7 @@ glow: left
 # Skin Depth in a Good Conductor
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-2 items-center">
-  <img src=\"figures/lecture5/skin-depth.svg" class="fig" style="height: 270px" alt="Inside a shaded good conductor the field magnitude, red, decays as E_0 e to the minus z over delta. Dashed guides mark E_0 over e at z = delta; 2 delta and 3 delta are also marked. A note reads 37 percent at delta, 14 percent at 2 delta, 5 percent at 3 delta.">
+  <img :src="'figures/lecture5/skin-depth.svg'" class="fig" style="height: 270px" alt="Inside a shaded good conductor the field magnitude, red, decays as E_0 e to the minus z over delta. Dashed guides mark E_0 over e at z = delta; 2 delta and 3 delta are also marked. A note reads 37 percent at delta, 14 percent at 2 delta, 5 percent at 3 delta.">
   <div>
 
 The **skin depth** $\delta$ is the distance over which the amplitude falls to $1/e$ ($37\%$):
@@ -398,6 +469,40 @@ Higher frequency, conductivity or permeability: thinner skin. Fields and current
 
 <!--
 Clock 0:27 to 0:31 (4 min).
+-->
+
+---
+part: 3
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Eddy Currents · Predict</div>
+
+# Three Pipes
+
+<div class="say small" mt-4 mr-32>
+
+The same strong magnet is dropped down 1 m pipes of copper, aluminium and plastic. Rank the fall times.
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Copper slowest, plastic fastest', 'Aluminium slowest, plastic fastest', 'All the same', 'Plastic slowest']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+The moving magnet induces eddy currents that oppose its motion (Lenz). Larger $\sigma$ means larger currents and more drag: copper ($5.8\times10^7$ S/m), then aluminium ($3.5\times10^7$), then plastic (free fall, about 0.45 s).
+
+The same induced currents are what stop a wave entering a conductor within a few $\delta$.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: 1 m copper, aluminium and plastic pipes of the same bore (about 15 mm), N52 cylinder magnet, a non-magnetic slug of the same size. Catch the magnet at the bottom. Part 2: phone in several layers of foil; if it still rings, the seams leak, which leads into next lecture.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
 -->
 
 ---
@@ -624,6 +729,67 @@ Clock 0:47 to 0:48.
 -->
 
 ---
+glow: right
+---
+
+<div class="eyebrow">Back to the Problem</div>
+
+# Skin Depth Decides
+
+<div class="mt-6" text-lg>
+
+$\delta = 1/\sqrt{\pi f \mu \sigma}$ for aluminium ($\sigma = 3.5\times10^7$ S/m):
+
+At 900 MHz, $\delta \approx 2.8\ \mu$m: the foil is about 6 skin depths, roughly 50 dB of absorption alone.
+
+At 50 Hz, $\delta \approx 12$ mm: the foil is a thousand times too thin.
+
+Low-frequency magnetic shielding needs thick or high-$\mu$ material (next lecture).
+
+</div>
+
+<!--
+2 minutes. A = 8.686 t / delta = 8.686 x 16 / 2.8 = 50 dB.
+-->
+
+---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# A Skin-Depth Explorer
+
+<div class="say small" mt-3>Build a tool that compares skin depth for any metal from 50 Hz to 10 GHz.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write a Python tool that plots skin depth against frequency, on log-log axes, for copper, aluminium, steel (μr = 200) and stainless steel, and tells me the thickness needed for 5 skin depths at a frequency I choose.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Copper at 1 MHz: about 66 μm
+- Slope of −1/2 on log-log axes
+- Steel is thinner than copper despite lower σ: explain why
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. The steel result surprises students; it is μr doing the work.
+-->
+
+---
 glow: left
 ---
 
@@ -655,6 +821,8 @@ $1$ Np $= 8.686$ dB; each skin depth costs $8.7$ dB.
 </div>
 
 <p class="say small" mt-6>Next lecture: what happens when a wave <span class="mark">meets</span> a shield.</p>
+
+<div class="skills"><b>Skills you used today:</b> choosing an approximation from a ratio (σ/ωε); working in dB and nepers; connecting material data to a design decision.</div>
 
 <!--
 Clock 0:48 to 0:50.

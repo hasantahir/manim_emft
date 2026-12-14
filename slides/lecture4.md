@@ -41,6 +41,77 @@ Close, 0:48 to 0:50.
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** What does $\nabla\cdot\vec{D} = \rho_v$ say at a point?
+
+<div v-click="1" class="ans">
+
+Electric flux leaves a point only where there is free charge there.
+
+</div>
+</div>
+<div class="try">
+
+**2.** Write $E(t) = 5\cos(\omega t - 30^\circ)$ V/m as a phasor.
+
+<div v-click="1" class="ans">
+
+$E = 5e^{-j30^\circ}$ V/m.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why phasors? *They turn $\partial/\partial t$ into $j\omega$, so the equations become algebra.*
+- Divergence or curl? *Divergence: does the field spread from here? Curl: does it circulate here?*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# Fields Round a Wi-Fi Router
+
+<div class="say" mt-8>
+
+A router radiates 100 mW, equally in all directions. **How strong are $E$ and $H$ 3 m away, and which way does the energy flow?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Students rarely have a feel for V/m; this gives one.
+-->
+
+---
+glow: right
 ---
 
 <div class="eyebrow">Today</div>
@@ -194,7 +265,7 @@ glow: right
 
 # Plane Waves and Spherical Waves
 
-<img src=\"figures/lecture4/plane-spherical.svg" class="fig mt-6" style="height: 230px" alt="Red spherical wavefronts spread from a point source. Far away, a small teal box contains two nearly straight wavefronts: a patch of a spherical wave looks like a uniform plane wave.">
+<img :src="'figures/lecture4/plane-spherical.svg'" class="fig mt-6" style="height: 230px" alt="Red spherical wavefronts spread from a point source. Far away, a small teal box contains two nearly straight wavefronts: a patch of a spherical wave looks like a uniform plane wave.">
 
 <ul mt-6>
   <li>A <b>uniform plane wave</b> is the simplest form of propagation.</li>
@@ -214,7 +285,7 @@ glow: left
 
 # Uniform Plane Waves in Lossless Media
 
-<img src=\"figures/lecture4/plane-wave.svg" class="fig mt-2" style="height: 250px" alt="A uniform plane wave travelling along z. The electric field, red, oscillates along x; the magnetic field, blue, oscillates along y in phase with it. A gold arrow shows the Poynting vector S = E cross H along +z. The wavelength lambda is marked.">
+<img :src="'figures/lecture4/plane-wave.svg'" class="fig mt-2" style="height: 250px" alt="A uniform plane wave travelling along z. The electric field, red, oscillates along x; the magnetic field, blue, oscillates along y in phase with it. A gold arrow shows the Poynting vector S = E cross H along +z. The wavelength lambda is marked.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -415,6 +486,40 @@ Clock 0:27 to 0:29 (2 min).
 ---
 part: 3
 glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Polarisation · Predict</div>
+
+# A Third Grid
+
+<div class="say small" mt-4 mr-32>
+
+A 10 GHz transmitter and receiver are crossed at 90°, so the meter reads zero. I slide a wire grid at 45° between them. The reading will:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Stay at zero', 'Rise', 'Fall below zero']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+A grid passes the $\vec{E}$ component across its wires. At 45° it turns $\vec{E}$ halfway, so part of it lines up with the receiver: $\cos 45^\circ\cos 45^\circ = 0.5$ of the field.
+
+Then: a metal plate makes a standing wave; minima every $\lambda/2 \approx 1.4$ cm give $c = 2 \times \text{spacing} \times f$.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: 10.5 GHz microwave teaching kit (borrow from Physics): Gunn transmitter, horn receiver with meter, wire grid, reflector. Fallback: a filmed microwave-oven chocolate test (lambda / 2 about 6 cm at 2.45 GHz); never run an oven in the theatre.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
+part: 3
+glow: left
 ---
 
 <div class="eyebrow">Impedance and Speed</div>
@@ -422,7 +527,7 @@ glow: left
 # Phase Velocity and Wavelength
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-2 items-center">
-  <img src=\"figures/lecture4/snapshots.svg" class="fig" style="height: 300px" alt="Three snapshots of a red cosine wave at t = 0, T/4 and T/2. A marked crest moves to the right by u_p times delta t; one wavelength lambda = 2 pi over beta is marked.">
+  <img :src="'figures/lecture4/snapshots.svg'" class="fig" style="height: 300px" alt="Three snapshots of a red cosine wave at t = 0, T/4 and T/2. A marked crest moves to the right by u_p times delta t; one wavelength lambda = 2 pi over beta is marked.">
   <div>
 
 $$E_x(z,t) = E_m\cos(\omega t - \beta z)$$
@@ -652,6 +757,65 @@ Clock 0:45 to 0:48 (3 min).
 glow: right
 ---
 
+<div class="eyebrow">Back to the Problem</div>
+
+# About 0.8 V/m and 2 mA/m
+
+<div class="mt-6" text-lg>
+
+Power density: $S = \dfrac{P}{4\pi r^2} = \dfrac{0.1}{4\pi(3)^2} = 0.88$ mW/m$^2$
+
+Peak fields: $E = \sqrt{2\eta_0 S} \approx 0.82$ V/m, $H = E/\eta_0 \approx 2.2$ mA/m
+
+The energy flows along $\vec{E}\times\vec{H}$, straight out from the router.
+
+</div>
+
+<!--
+2 minutes. Uses S = E^2 / 2 eta for peak amplitudes.
+-->
+
+---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Simulate the Leapfrog
+
+<div class="say small" mt-3>Have AI write a 1D FDTD simulation of E and H stepping past each other.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write a 1D FDTD simulation in Python of a Gaussian pulse travelling in free space and then into a dielectric with εr = 4. Animate E in red and H in blue, and print the measured speed in each region.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Measured speed in the dielectric is c/2
+- η changes from 377 Ω to 188 Ω: check E/H
+- Compare with the leapfrog video
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. If the pulse blows up, ask the AI about the Courant condition; that is a good learning moment.
+-->
+
+---
+glow: right
+---
+
 <div class="eyebrow">Summary</div>
 
 # What to Remember
@@ -680,6 +844,8 @@ $\vec{S} = \vec{E}\times\vec{H}$; on average $|E_0|^2/2\eta$.
 </div>
 
 <p class="say small" mt-6>Next lecture: what happens when the medium <span class="mark">absorbs</span> the wave.</p>
+
+<div class="skills"><b>Skills you used today:</b> back-of-envelope field estimates; reading vector directions; checking a result against physical intuition.</div>
 
 <!--
 Clock 0:48 to 0:50.

@@ -431,7 +431,7 @@ clicks: 1
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2">
 <div>
 
-<img src=\"figures/tutorial1/enclosure.svg" class="fig" style="height: 160px" alt="A box of 1 mm aluminium with a 10 cm slot in its front face, illuminated by a plane wave between 1 MHz and 1 GHz.">
+<img :src="'figures/tutorial1/enclosure.svg'" class="fig" style="height: 160px" alt="A box of 1 mm aluminium with a 10 cm slot in its front face, illuminated by a plane wave between 1 MHz and 1 GHz.">
 
 For the 1 mm aluminium wall of Problem 5, at 1 MHz and with a plane wave, find
 
@@ -533,6 +533,8 @@ Measure thickness in skin depths and apertures in wavelengths.
 
 </div></div>
 </div>
+
+<div class="skills"><b>Skills you used today:</b> structured problem solving; checking an answer by a second method; explaining your reasoning to a peer.</div>
 
 <!--
 Clock 0:48 to 0:50.

@@ -528,5 +528,55 @@ body,
 .lab b { color: var(--accent-text); }
 .lab p { margin: 0; }
 
+/* Active learning: warm-up answers and the skills line on summary slides. */
+.ans {
+  margin-top: 0.4rem;
+  color: #19595B;
+}
+
+.ans p {
+  margin: 0;
+}
+
+.skills {
+  position: absolute;
+  top: 2.3rem;
+  right: 3.5rem;
+  width: 44%;
+  padding-left: 0.7rem;
+  border-left: 3px solid #19595B;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #093867;
+}
+
+/* Go further with AI */
+.prompt {
+  background: #EEF6F6;
+  border-left: 4px solid #19595B;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.prompt strong, .verify strong {
+  font-style: normal;
+  color: #19595B;
+}
+
+.verify {
+  font-size: 1rem;
+}
+
+.ai-foot {
+  position: absolute;
+  bottom: 3.2rem;
+  left: 3.5rem;
+  right: 3.5rem;
+  font-size: 0.8rem;
+  color: #555;
+}
+
 /* Optional self-study clip badge on dense decks (Lectures 7 & 8). */
 .cue.opt { color: var(--ink-muted); }

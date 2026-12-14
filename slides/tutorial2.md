@@ -48,7 +48,7 @@ glow: right
 # The Rules on One Page
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2 items-center">
-  <img src=\"figures/lecture8/smith-chart.svg" class="fig" style="height: 270px" alt="A Smith chart with the short circuit at the left, the open circuit at the right and the match at the centre; the upper half is inductive and the lower half capacitive.">
+  <img :src="'figures/lecture8/smith-chart.svg'" class="fig" style="height: 270px" alt="A Smith chart with the short circuit at the left, the open circuit at the right and the match at the centre; the upper half is inductive and the lower half capacitive.">
   <div>
 
 $\Gamma = \dfrac{z - 1}{z + 1}$, $\ \text{VSWR} = \dfrac{1 + |\Gamma|}{1 - |\Gamma|}$, $\ RL = -20\log_{10}|\Gamma|$
@@ -371,6 +371,8 @@ Check the answer: $Z_{in}$ of the finished network should be $Z_0$.
 
 </div></div>
 </div>
+
+<div class="skills"><b>Skills you used today:</b> graphical design on the Smith chart; checking a design numerically; explaining your reasoning to a peer.</div>
 
 <!--
 Clock 0:48 to 0:50.

@@ -44,6 +44,77 @@ Videos P2-07 to P2-13 (about 30 s each, silent). Play once, then say the learnin
 
 ---
 glow: right
+clicks: 1
+---
+
+<!-- active-learning -->
+
+<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+
+<div class="eyebrow">Warm-up</div>
+
+# Two Questions from Last Time
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
+<div class="flex flex-col gap-5">
+<div class="try">
+
+**1.** Name the four coupling paths.
+
+<div v-click="1" class="ans">
+
+Common impedance, electric field (capacitive), magnetic field (inductive), radiated.
+
+</div>
+</div>
+<div class="try">
+
+**2.** Doubling the rise time changes the spectrum above $1/\pi t_r$ by about how much?
+
+<div v-click="1" class="ans">
+
+About $-6$ dB: the envelope there scales as $1/t_r$.
+
+</div>
+</div>
+</div>
+<div>
+
+<div class="label">You asked</div>
+
+- Why does a faster edge matter if the clock frequency is the same? *The edge sets the high harmonics, not the clock.*
+- Is crosstalk electric or magnetic? *Both: capacitive couples on $dV/dt$, inductive on $dI/dt$.*
+
+</div>
+</div>
+
+<!--
+Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
+"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Today's Problem</div>
+
+# A Motor Cable Next to a Sensor
+
+<div class="say" mt-8>
+
+A motor cable carrying 10 A switches in 1 $\mu$s. A sensor cable runs alongside it for 2 m, 5 cm away, its two wires 1 cm apart. **How many volts appear in the sensor loop?**
+
+</div>
+
+<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
+
+<!--
+1 minute. Leave it open; students often guess microvolts.
+-->
+
+---
+glow: right
 clicks: 3
 ---
 
@@ -225,7 +296,7 @@ glow: left
 # Gauss's Law for the Electric Field
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-4 items-center">
-  <img src=\"figures/lecture2/gauss-sphere.svg" class="fig" style="height: 330px" alt="A positive point charge Q at the centre of a spherical closed surface S. Red electric flux density arrows point radially outward through the surface; a teal arrow shows the outward surface element dS.">
+  <img :src="'figures/lecture2/gauss-sphere.svg'" class="fig" style="height: 330px" alt="A positive point charge Q at the centre of a spherical closed surface S. Red electric flux density arrows point radially outward through the surface; a teal arrow shows the outward surface element dS.">
   <div>
     <p class="say small">The electric flux through any closed surface equals the charge enclosed.</p>
 
@@ -292,7 +363,7 @@ An infinite line, $d = 10$ m above ground, carries a uniform line charge $\rho_l
 
 <p text-base class="muted" mt-4>Overhead lines must keep the field at ground level low enough for safety.</p>
   </div>
-  <img src=\"figures/lecture2/line-charge.svg" class="fig" style="height: 270px" alt="An infinite horizontal line charge rho_l, drawn in red, ten metres above a ground plane. A teal Gaussian cylinder of length L and radius r surrounds part of the line; red arrows show the radial electric field.">
+  <img :src="'figures/lecture2/line-charge.svg'" class="fig" style="height: 270px" alt="An infinite horizontal line charge rho_l, drawn in red, ten metres above a ground plane. A teal Gaussian cylinder of length L and radius r surrounds part of the line; red arrows show the radial electric field.">
 </div>
 
 <!--
@@ -411,7 +482,7 @@ glow: right
 # Ampère's Law: Magnetic Fields of Currents
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-4 items-center">
-  <img src=\"figures/lecture2/ampere-wire.svg" class="fig" style="height: 320px" alt="A vertical wire carrying current I upward through a horizontal plane. Blue circles of magnetic field H surround the wire anticlockwise seen from above; a dashed closed contour C with element dl encloses it.">
+  <img :src="'figures/lecture2/ampere-wire.svg'" class="fig" style="height: 320px" alt="A vertical wire carrying current I upward through a horizontal plane. Blue circles of magnetic field H surround the wire anticlockwise seen from above; a dashed closed contour C with element dl encloses it.">
   <div>
     <p class="say small">
 
@@ -470,7 +541,7 @@ glow: left
 # Faraday's Law: Changing $\vec{B}$ Makes $\vec{E}$
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-4 items-center">
-  <img src=\"figures/lecture2/faraday-loop.svg" class="fig" style="height: 300px" alt="Blue magnetic flux density lines B(t), increasing with time, pass upward through a surface S bounded by contour C. A red induced electric field circulates around C, clockwise seen from above, opposing the change (Lenz).">
+  <img :src="'figures/lecture2/faraday-loop.svg'" class="fig" style="height: 300px" alt="Blue magnetic flux density lines B(t), increasing with time, pass upward through a surface S bounded by contour C. A red induced electric field circulates around C, clockwise seen from above, opposing the change (Lenz).">
   <div>
 
 $$\oint_C \vec{E}\cdot d\vec{l} = -\int_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}$$
@@ -488,6 +559,40 @@ $$V_{\text{ind}} = -\frac{d\Phi_B}{dt},\qquad \Phi_B = \int_S \vec{B}\cdot d\vec
 
 <!--
 Clock 0:29 to 0:32 (3 min).
+-->
+
+---
+part: 3
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Faraday · Predict</div>
+
+# Drop It from Higher
+
+<div class="say small" mt-4 mr-32>
+
+A magnet falls through a coil on the scope. I drop it again from twice the height. What happens to the voltage pulse?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Same peak, same area', 'Larger peak, same area', 'Larger peak, larger area', 'Smaller peak, larger area']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+$\mathcal{E} = -N\,d\Phi/dt$: a faster magnet changes the flux faster, so the peak rises. But $\int \mathcal{E}\,dt = N\Delta\Phi$ is fixed by the magnet and the coil, so the area stays the same.
+
+Then: twist the pair and watch the 50 Hz pickup fall.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: coil of a few hundred turns on a clear tube, neodymium magnet, scope on single shot on the visualiser; part 2, a sealed low-voltage transformer and a straight and a twisted lead. Magnets pinch: keep them away from phones and cards.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
 -->
 
 ---
@@ -570,7 +675,7 @@ glow: left
 # Why Maxwell Corrected Ampère's Law
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-2 items-center">
-  <img src=\"figures/lecture2/displacement.svg" class="fig" style="height: 230px" alt="A source V(t) charges a parallel-plate capacitor through wires carrying current I. Red electric field arrows fill the gap. A blue H ring surrounds the upper wire. Two surfaces share that ring: a flat one crossed by the wire current, and a dashed bulging one that passes through the gap and is crossed only by the changing D.">
+  <img :src="'figures/lecture2/displacement.svg'" class="fig" style="height: 230px" alt="A source V(t) charges a parallel-plate capacitor through wires carrying current I. Red electric field arrows fill the gap. A blue H ring surrounds the upper wire. Two surfaces share that ring: a flat one crossed by the wire current, and a dashed bulging one that passes through the gap and is crossed only by the changing D.">
   <div>
     <p text-lg>
 
@@ -655,6 +760,67 @@ Clock 0:43 to 0:47 (4 min). The bridge to plane waves: Lecture 4 turns these two
 -->
 
 ---
+glow: right
+---
+
+<div class="eyebrow">Back to the Problem</div>
+
+# About 0.7 V in a Millivolt Sensor
+
+<div class="mt-6" text-lg>
+
+Flux from the motor wire through the 2 m by 1 cm sensor loop:
+
+$\Phi = \dfrac{\mu_0 I \ell}{2\pi}\ln\dfrac{6}{5} = \dfrac{(4\pi\times10^{-7})(10)(2)}{2\pi}(0.182) = 0.73\ \mu$Wb
+
+$|\mathcal{E}| = \Delta\Phi/\Delta t = 0.73\ \mu\text{Wb} / 1\ \mu\text{s} \approx 0.7$ V
+
+Faraday's law gives the three cures: **smaller loop** (twist the pair), **more distance**, **slower edges**.
+
+</div>
+
+<!--
+2 minutes. Long straight wire, B = mu0 I / 2 pi r integrated from 5 to 6 cm.
+-->
+
+---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Model the Motor Cable
+
+<div class="say small" mt-3>Sweep loop area and distance to see how much EMF a nearby motor cable induces.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write Python that computes the EMF induced in a rectangular loop of width w and length l, at distance d from a long wire carrying 10 A at 50 Hz, and plots EMF against loop area and against d.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Hand-calculate one point with Faraday's law
+- Doubling the area doubles the EMF; check the code agrees
+- Compare with the loop-area demo
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. Students often forget the field falls as 1/d; the hand check catches a uniform-field shortcut.
+-->
+
+---
 glow: left
 ---
 
@@ -686,6 +852,8 @@ glow: left
 </div>
 
 <p class="say small" mt-6>Next lecture: the same four laws <span class="mark">at a point</span>: divergence, curl and phasors.</p>
+
+<div class="skills"><b>Skills you used today:</b> order-of-magnitude estimation; testing a prediction with an instrument; turning a law into a design rule (keep loops small).</div>
 
 <!--
 Clock 0:48 to 0:50 (2 min).

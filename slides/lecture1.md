@@ -226,8 +226,8 @@ glow: left
   <p class="say small" mt-8>Practise problems every week. EMC is learnt by <span class="mark">doing</span>.</p>
 </div>
 <div class="flex flex-col gap-3">
-  <div><img src=\"figures/lecture1/anechoic.svg" class="fig" style="height: 165px" alt="Schematic of a semi-anechoic chamber: a shielded room lined with RF-absorbing cones. The equipment under test sits on a turntable and radiates; an antenna on a mast scans in height and feeds an EMI receiver outside the room."><div class="footnote text-center">Anechoic chamber: measures radiated emissions</div></div>
-  <div><img src=\"figures/lecture1/vna.svg" class="fig" style="height: 140px" alt="Schematic of a vector network analyser with two ports connected by cables to a device under test. Arrows show the incident wave, the reflected wave S11 and the transmitted wave S21."><div class="footnote text-center">Vector network analyser: measures reflection and transmission</div></div>
+  <div><img :src="'figures/lecture1/anechoic.svg'" class="fig" style="height: 165px" alt="Schematic of a semi-anechoic chamber: a shielded room lined with RF-absorbing cones. The equipment under test sits on a turntable and radiates; an antenna on a mast scans in height and feeds an EMI receiver outside the room."><div class="footnote text-center">Anechoic chamber: measures radiated emissions</div></div>
+  <div><img :src="'figures/lecture1/vna.svg'" class="fig" style="height: 140px" alt="Schematic of a vector network analyser with two ports connected by cables to a device under test. Arrows show the incident wave, the reflected wave S11 and the transmitted wave S21."><div class="footnote text-center">Vector network analyser: measures reflection and transmission</div></div>
 </div>
 </div>
 
@@ -311,7 +311,7 @@ glow: right
 
 # So What Is It About?
 
-<img src=\"figures/lecture1/emi-scenario.svg" class="fig mt-6" style="height: 300px" alt="A house with a roof aerial and a TV booster on the wall radiates electric-field wavefronts, drawn in red, towards a climbing aircraft. Labels underneath: source (emission), path (air, by radiation), receptor (immunity).">
+<img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-6" style="height: 300px" alt="A house with a roof aerial and a TV booster on the wall radiates electric-field wavefronts, drawn in red, towards a climbing aircraft. Labels underneath: source (emission), path (air, by radiation), receptor (immunity).">
 
 <p class="say small text-center" mt-6>Emission at the <span class="mark">source</span>, a <span class="mark">path</span> through the air, and a <span class="mark">receptor</span> without enough immunity.</p>
 
@@ -330,7 +330,7 @@ glow: left
 
 # The Three Elements of Every EMC Problem
 
-<img src=\"figures/lecture1/three-elements.svg" class="fig mt-4" style="height: 320px" alt="Block diagram: source, then a broad arrow labelled coupling path (by conduction or radiation), then receptor. Examples of sources: lightning, RF transmitter, high-speed data trace, electric motor, switch-mode supply, arc welder. Examples of paths: cables and wires, antennas, shared ground return, power lines, parasitic capacitance, mutual inductance. Examples of receptors: integrated circuit, RF receiver, high-speed data trace, mobile phone, medical implant, avionics.">
+<img :src="'figures/lecture1/three-elements.svg'" class="fig mt-4" style="height: 320px" alt="Block diagram: source, then a broad arrow labelled coupling path (by conduction or radiation), then receptor. Examples of sources: lightning, RF transmitter, high-speed data trace, electric motor, switch-mode supply, arc welder. Examples of paths: cables and wires, antennas, shared ground return, power lines, parasitic capacitance, mutual inductance. Examples of receptors: integrated circuit, RF receiver, high-speed data trace, mobile phone, medical implant, avionics.">
 
 <p class="say small text-center" mt-4>Remove or weaken <span class="mark">any one</span> of the three, and the problem goes away.</p>
 
@@ -393,7 +393,7 @@ glow: left
   </ul>
 </div>
 <div>
-  <img src=\"figures/lecture1/inductive-coupling.svg" class="fig" style="height: 290px" alt="Two circuits side by side. The source circuit has a voltage source V1, resistor R1 and inductor L1 carrying current I1. The receptor circuit has inductor L2 and resistor R2 with current I2. Blue magnetic field loops link both inductors, with mutual inductance M. The induced voltage is V2 = j omega M I1.">
+  <img :src="'figures/lecture1/inductive-coupling.svg'" class="fig" style="height: 290px" alt="Two circuits side by side. The source circuit has a voltage source V1, resistor R1 and inductor L1 carrying current I1. The receptor circuit has inductor L2 and resistor R2 with current I2. Blue magnetic field loops link both inductors, with mutual inductance M. The induced voltage is V2 = j omega M I1.">
 </div>
 </div>
 
@@ -418,6 +418,37 @@ Four ways energy<br><span text="[#E0A82E]">leaves a circuit.</span>
 </h1>
 
 ---
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Coupling Paths · Predict</div>
+
+# Which One Is Loudest?
+
+<div class="say small" mt-4 mr-32>
+
+A cheap AM radio, tuned between stations, meets three everyday devices at 10 cm. Which will it hear loudest?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Laptop charger', 'LED driver', 'Microcontroller board', 'None of them']" :answer="-1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+There is no single right answer: it depends on the device. For the loudest one, name the **source** (switching node), the **path** (radiated, or conducted along the cable) and the **receptor** (the radio's ferrite rod).
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: AM radio, laptop charger, LED lamp or driver, microcontroller board toggling a pin. No reveal: the discussion is the point. Use only sealed commercial chargers.
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
 part: 3
 glow: right
 ---
@@ -426,7 +457,7 @@ glow: right
 
 # Four Coupling Paths
 
-<img src=\"figures/lecture1/coupling-mechanisms.svg" class="fig mt-2" style="height: 360px" alt="Four small diagrams. 1, common impedance: a source circuit and a receptor circuit share one return conductor Z_c to ground. 2, electric field: red field arrows from a source wire carrying v(t) to a receptor wire; i = C12 dv/dt. 3, magnetic field: blue field loops from a loop carrying i(t) link a receptor loop; v = M di/dt. 4, radiated: red wavefronts from an emitter reach a distant receptor; E is perpendicular to H at distances much larger than lambda over 2 pi.">
+<img :src="'figures/lecture1/coupling-mechanisms.svg'" class="fig mt-2" style="height: 360px" alt="Four small diagrams. 1, common impedance: a source circuit and a receptor circuit share one return conductor Z_c to ground. 2, electric field: red field arrows from a source wire carrying v(t) to a receptor wire; i = C12 dv/dt. 3, magnetic field: blue field loops from a loop carrying i(t) link a receptor loop; v = M di/dt. 4, radiated: red wavefronts from an emitter reach a distant receptor; E is perpendicular to H at distances much larger than lambda over 2 pi.">
 
 <p class="say small text-center" mt-2>Conducted: <span class="mark">1</span>. Near field: <span class="mark">2</span> and <span class="mark">3</span>. Far field: <span class="mark">4</span>.</p>
 
@@ -503,7 +534,7 @@ glow: left
 
 # The Circuit Model of Crosstalk
 
-<img src="figures/lecture1/capacitive-coupling.svg" class="fig mt-4" style="height: 250px" alt="Circuit model of two wires above a ground plane. Line 1 is driven by source V_S through R_S and loaded by R_L1, with capacitance C1 to ground. A mutual capacitance C12, drawn in red, joins line 1 to line 2. Line 2 has capacitance C2 to ground and is terminated by R_S2 and R_L2.">
+<img :src="'figures/lecture1/capacitive-coupling.svg'" class="fig mt-4" style="height: 250px" alt="Circuit model of two wires above a ground plane. Line 1 is driven by source V_S through R_S and loaded by R_L1, with capacitance C1 to ground. A mutual capacitance C12, drawn in red, joins line 1 to line 2. Line 2 has capacitance C2 to ground and is terminated by R_S2 and R_L2.">
 
 <div class="say small text-center" mt-4>
 
@@ -631,7 +662,7 @@ glow: left
 
 # A Square Wave Is a Sum of Sines
 
-<img src=\"figures/lecture1/square-spectrum.svg" class="fig mt-2" style="height: 270px" alt="Left: a 100 Hz square wave of amplitude 1 V over 20 ms, with its fundamental sine in grey and the sum of odd harmonics 1 to 15 in teal, which nearly matches the square wave and overshoots at the edges. Right: the spectrum, lines at 100, 300, 500 Hz and so on, with heights 4 over n pi falling as 1 over f.">
+<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-2" style="height: 270px" alt="Left: a 100 Hz square wave of amplitude 1 V over 20 ms, with its fundamental sine in grey and the sum of odd harmonics 1 to 15 in teal, which nearly matches the square wave and overshoots at the edges. Right: the spectrum, lines at 100, 300, 500 Hz and so on, with heights 4 over n pi falling as 1 over f.">
 
 <div class="eq text-center" mt-2>
 
@@ -677,13 +708,45 @@ The video shows a 100 MHz trapezoidal clock, its odd harmonics and the envelope.
 ---
 part: 4
 glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Spectra · Predict</div>
+
+# Double the Rise Time
+
+<div class="say small" mt-4 mr-32>
+
+A square wave from a microcontroller on the scope's FFT. I switch in an RC filter that doubles the rise time. Well above $1/\pi t_r$, the harmonics change by about:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['0 dB', '-3 dB', '-6 dB', '-20 dB']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+Above $f_2 = 1/\pi t_r$ the envelope falls at $-40$ dB/decade and scales as $1/t_r$. Doubling $t_r$ halves the amplitude there: $20\log_{10}(1/2) \approx -6$ dB.
+
+</div>
+</div>
+
+<!--
+Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: microcontroller or signal generator, scope with FFT or tinySA, switchable RC low-pass (1 kOhm with 100 pF or 1 nF).
+To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+-->
+
+---
+part: 4
+glow: left
 ---
 
 <div class="eyebrow">Spectra</div>
 
 # Slower Edges, Quieter Spectrum
 
-<img src="figures/lecture1/trapezoid-bound.svg" class="fig mt-2" style="height: 300px" alt="Left: one period T of a trapezoidal pulse of amplitude A and width tau measured at half height, drawn with a fast rise time of 10 ns (solid navy) and a slow one of 50 ns (dashed teal). Right: the bound on its spectrum in dB against log frequency: flat at 2 A tau over T, falling at minus 20 dB per decade above 1 over pi tau, and at minus 40 dB per decade above 1 over pi tau_r. The slow edge turns down earlier, so its high-frequency content is lower.">
+<img :src="'figures/lecture1/trapezoid-bound.svg'" class="fig mt-2" style="height: 300px" alt="Left: one period T of a trapezoidal pulse of amplitude A and width tau measured at half height, drawn with a fast rise time of 10 ns (solid navy) and a slow one of 50 ns (dashed teal). Right: the bound on its spectrum in dB against log frequency: flat at 2 A tau over T, falling at minus 20 dB per decade above 1 over pi tau, and at minus 40 dB per decade above 1 over pi tau_r. The slow edge turns down earlier, so its high-frequency content is lower.">
 
 <div class="say small text-center" mt-4>
 
@@ -734,7 +797,7 @@ glow: right
 
 # Three Ways to Prevent Interference
 
-<img src="figures/lecture1/prevention.svg" class="fig mt-6" style="height: 290px" alt="Source, coupling path and receptor, with a shield drawn across the path. Three numbered levers: 1, suppress the emission at the source, for example slow the rise and fall times of digital edges; 2, make the path inefficient, for example enclose the receptor in a metal shield; 3, make the receptor less susceptible, for example filtering or error-correcting codes.">
+<img :src="'figures/lecture1/prevention.svg'" class="fig mt-6" style="height: 290px" alt="Source, coupling path and receptor, with a shield drawn across the path. Three numbered levers: 1, suppress the emission at the source, for example slow the rise and fall times of digital edges; 2, make the path inefficient, for example enclose the receptor in a metal shield; 3, make the receptor less susceptible, for example filtering or error-correcting codes.">
 
 <p class="say small text-center" mt-4>One lever for each element. Lecture 6 puts numbers on lever <span class="mark">2</span>: shielding effectiveness.</p>
 
@@ -753,7 +816,7 @@ glow: left
 
 # Signal Integrity
 
-<img src="figures/lecture1/signal-integrity.svg" class="fig mt-2" style="height: 205px" alt="Left: two rising edges crossing the undefined region between V_IL and V_IH; the slower edge crosses later, giving a timing uncertainty. Right: a step that overshoots its final value and rings before it settles, caused by reflections.">
+<img :src="'figures/lecture1/signal-integrity.svg'" class="fig mt-2" style="height: 205px" alt="Left: two rising edges crossing the undefined region between V_IL and V_IH; the slower edge crosses later, giving a timing uncertainty. Right: a step that overshoots its final value and rings before it settles, caused by reflections.">
 
 <div class="grid grid-cols-3 gap-8 mt-3">
   <div><div class="label">Reflection noise</div><p text-base>Impedance mismatch, stubs, vias and other discontinuities.</p></div>
@@ -821,7 +884,7 @@ glow: left
   <p class="say small" mt-6>The spectrum is <span class="mark">valuable</span>: the UK 4G auction (2013) raised £2.34 billion.</p>
 </div>
 <div>
-  <img src=\"figures/lecture1/band-plan.svg" class="fig" style="height: 230px" alt="The UK 2018 spectrum award. The 3.4 GHz band from 3410 to 3600 MHz is split between Vodafone (3410 to 3460), Three (3460 to 3480), UK Broadband (3480 to 3500), Telefonica (3500 to 3540), EE (3540 to 3580) and UK Broadband (3580 to 3600). The 2.3 GHz band, 2350 to 2390 MHz, went to Telefonica. 190 MHz in total sold for about 1.37 billion pounds.">
+  <img :src="'figures/lecture1/band-plan.svg'" class="fig" style="height: 230px" alt="The UK 2018 spectrum award. The 3.4 GHz band from 3410 to 3600 MHz is split between Vodafone (3410 to 3460), Three (3460 to 3480), UK Broadband (3480 to 3500), Telefonica (3500 to 3540), EE (3540 to 3580) and UK Broadband (3580 to 3600). The 2.3 GHz band, 2350 to 2390 MHz, went to Telefonica. 190 MHz in total sold for about 1.37 billion pounds.">
   <p class="footnote text-center" mt-2>Ofcom's 2018 award of the 2.3 and 3.4 GHz bands (for 4G and 5G)</p>
 </div>
 </div>
@@ -841,7 +904,7 @@ glow: right
 
 # A Glance at the History of EMC
 
-<img src=\"figures/lecture1/timeline.svg" class="fig mt-8" style="height: 260px" alt="Timeline: 1865, Maxwell's equations predict electromagnetic waves; 1887, Hertz makes and detects radio waves; 1901, Marconi crosses the Atlantic; 1920s, broadcast radio and interference as noise; 1940s, radar in wartime and radiated susceptibility; 1960s and 70s, integrated circuits bring ESD, EMP and power-line transients; 1996, the EU EMC Directive comes into force, now the UK EMC Regulations 2016; today, phones, IoT, medical devices and electric vehicles, with simulation tools in every design.">
+<img :src="'figures/lecture1/timeline.svg'" class="fig mt-8" style="height: 260px" alt="Timeline: 1865, Maxwell's equations predict electromagnetic waves; 1887, Hertz makes and detects radio waves; 1901, Marconi crosses the Atlantic; 1920s, broadcast radio and interference as noise; 1940s, radar in wartime and radiated susceptibility; 1960s and 70s, integrated circuits bring ESD, EMP and power-line transients; 1996, the EU EMC Directive comes into force, now the UK EMC Regulations 2016; today, phones, IoT, medical devices and electric vehicles, with simulation tools in every design.">
 
 <!--
 Clock (spare, if time).
@@ -859,7 +922,7 @@ glow: left
 # James Clerk Maxwell (1831 to 1879)
 
 <div class="grid grid-cols-[1fr_1.6fr] gap-12 mt-6 items-center">
-  <img src=\"assets/maxwell.jpg" class="mx-auto" style="height: 340px; border-radius: 6px" alt="Photograph of James Clerk Maxwell in later life, with a full white beard.">
+  <img :src="'assets/maxwell.jpg'" class="mx-auto" style="height: 340px; border-radius: 6px" alt="Photograph of James Clerk Maxwell in later life, with a full white beard.">
   <div>
     <p class="say small">A Scot who unified electricity, magnetism and light, and predicted electromagnetic waves.</p>
     <ul mt-6>
@@ -874,6 +937,43 @@ glow: left
 Clock 0:47 to 0:48 (1 min).
 
 Born in Edinburgh, studied at Edinburgh and Cambridge, professor at Marischal College, Aberdeen at 25 (Lord Kelvin became professor at Glasgow at 22). His 1865 paper turned Faraday's "lines of force" into fields. Died at 48. Videos: youtube.com/watch?v=DlMufPAtf4M (Kathy Loves Physics) and youtube.com/watch?v=v40OcJ7rfSE (Gresham College).
+-->
+
+---
+glow: right
+---
+
+<!-- genai -->
+
+<div class="eyebrow">Go further with AI</div>
+
+# Your Own Spectrum Plotter
+
+<div class="say small" mt-3>Build a tool that shows how rise time shapes the spectrum of any clock.</div>
+
+<div grid grid-cols-2 gap-8 mt-6>
+<div class="prompt">
+
+**Start from a prompt like**
+
+“Write a Python script that plots the spectrum envelope of a trapezoidal clock with frequency f, duty cycle 50% and rise time tr, on log-log axes, with both corner frequencies marked. Let me change tr with a slider.”
+
+</div>
+<div class="verify">
+
+**Then verify it**
+
+- Corners at 1/(πτ) and 1/(πtr), slopes −20 and −40 dB/decade
+- Halve tr: the second corner moves up by 2×
+- Compare with the tinySA trace from today's demo
+
+</div>
+</div>
+
+<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+
+<!--
+2 minutes in class; the task itself is after the lecture. Point out that the script would take an hour by hand and five minutes with AI; the learning is in the checks.
 -->
 
 ---
@@ -900,6 +1000,8 @@ A trapezoidal signal's spectrum falls at $-20$ then $-40$ dB/decade; the rise ti
 </div>
 
 <p class="say small" mt-8>Next lecture: <span class="mark">Maxwell's equations</span>, read as coupling mechanisms.</p>
+
+<div class="skills"><b>Skills you used today:</b> diagnosing a problem as source, path and receptor; reading a spectrum; explaining a technical risk to a non-specialist.</div>
 
 <!--
 Clock 0:48 to 0:50 (2 min).
