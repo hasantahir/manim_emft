@@ -194,4 +194,17 @@ const poly3 = usePloy(3)
   position: absolute;
   inset: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg,
+  .clip {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .bg {
+    opacity: 0.14;
+  }
+}
 </style>

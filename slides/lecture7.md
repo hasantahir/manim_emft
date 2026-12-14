@@ -16,6 +16,7 @@ drawings:
   persist: false
 mdc: true
 routerMode: hash
+preload: false
 fonts:
   provider: none
 exportFilename: ENG3023-Lecture-7-Boundary-Value-Problems

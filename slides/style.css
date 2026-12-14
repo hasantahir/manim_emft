@@ -1,7 +1,4 @@
-@import '@fontsource/quicksand/400.css';
-@import '@fontsource/quicksand/500.css';
-@import '@fontsource/quicksand/600.css';
-@import '@fontsource/quicksand/700.css';
+@import '@fontsource-variable/quicksand';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/700.css';
@@ -60,7 +57,7 @@ body {
 
 .slidev-layout {
   color: var(--ink);
-  font-family: 'Quicksand', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Quicksand Variable', 'Quicksand', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
   font-weight: 500;
   font-size: 1.08rem;
 }
@@ -296,6 +293,12 @@ body {
   letter-spacing: -0.03em;
 }
 
+@media screen {
+  .big-number {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 .footnote {
   font-size: 12px;
   color: rgb(9 56 103 / 80%);
@@ -363,6 +366,17 @@ body {
   .fade-out-enter-active,
   .fade-out-leave-active {
     transition-duration: 1ms !important;
+  }
+
+  .slidev-vclick-hidden:not(.slidev-vclick-anim-none) {
+    filter: none !important;
+    translate: none !important;
+  }
+
+  .fade-out-enter-from,
+  .fade-out-leave-to {
+    filter: none !important;
+    transform: none !important;
   }
 
   .q-bob {
@@ -549,29 +563,35 @@ body,
 
 .skills {
   position: absolute;
-  top: 2.3rem;
-  right: 3.5rem;
+  top: 2.2rem;
+  right: 3.2rem;
   width: 44%;
-  padding-left: 0.7rem;
-  border-left: 3px solid #19595B;
+  padding: 0.45rem 0.75rem;
+  background: rgb(255 255 255 / 92%);
+  border: 1px solid rgb(9 56 103 / 12%);
+  border-left: 3px solid var(--accent-text);
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 6px 18px rgb(9 56 103 / 6%);
   font-size: 0.8rem;
-  line-height: 1.35;
-  color: #093867;
+  line-height: 1.38;
+  color: var(--ink);
 }
 
 /* Go further with AI */
 .prompt {
   background: #EEF6F6;
-  border-left: 4px solid #19595B;
-  border-radius: 6px;
-  padding: 0.6rem 1rem;
+  border: 1px solid rgb(25 89 91 / 18%);
+  border-left: 4px solid var(--accent-text);
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 6px 18px rgb(9 56 103 / 6%);
+  padding: 0.65rem 1rem;
   font-size: 0.95rem;
   font-style: italic;
 }
 
 .prompt strong, .verify strong {
   font-style: normal;
-  color: #19595B;
+  color: var(--accent-text);
 }
 
 .verify {
@@ -581,10 +601,10 @@ body,
 .ai-foot {
   position: absolute;
   bottom: 3.2rem;
-  left: 3.5rem;
-  right: 3.5rem;
-  font-size: 0.8rem;
-  color: #555;
+  left: 3.2rem;
+  right: 3.2rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
 }
 
 /* Optional self-study clip badge on dense decks (Lectures 7 & 8). */

@@ -7,7 +7,7 @@
 // dashed placeholder frame.
 import { computed, ref, watch } from 'vue'
 import { useIsSlideActive, useNav } from '@slidev/client'
-import { asset } from '../utils/asset'
+import { asset, videoAsset } from '../utils/asset'
 
 const props = withDefaults(defineProps<{
   src?: string
@@ -24,9 +24,13 @@ const isActive = useIsSlideActive()
 const videoEl = ref<HTMLVideoElement | null>(null)
 const failed = ref(false)
 
-const srcUrl = computed(() => asset(props.src))
+const srcUrl = computed(() => videoAsset(props.src))
 const posterUrl = computed(() => asset(props.poster))
 const captionsUrl = computed(() => asset(props.captions))
+
+watch(srcUrl, () => {
+  failed.value = false
+})
 
 // Pause playback whenever the presenter leaves the slide.
 watch(isActive, (active) => {

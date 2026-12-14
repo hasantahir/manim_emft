@@ -12,16 +12,17 @@ const letters = 'ABCDEFGH'
 </script>
 
 <template>
-  <div class="pr">
+  <div class="pr" role="list" aria-label="Prediction options">
     <div
       v-for="(o, i) in options"
       :key="i"
+      role="listitem"
       class="pr-row"
       :class="{ right: reveal && i === props.answer, dim: reveal && props.answer >= 0 && i !== props.answer }"
     >
       <span class="pr-letter">{{ letters[i] }}</span>
       <span class="pr-text" :class="{ mono }">{{ o }}</span>
-      <span v-if="reveal && i === props.answer" class="pr-tick">correct</span>
+      <span v-if="reveal && i === props.answer" class="pr-tick" aria-live="polite">correct</span>
     </div>
   </div>
 </template>
@@ -73,5 +74,11 @@ const letters = 'ABCDEFGH'
 
 .pr-row.dim {
   opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-row {
+    transition: none !important;
+  }
 }
 </style>

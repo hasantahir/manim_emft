@@ -25,13 +25,20 @@ jobs:
         working-directory: slides
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: slides/package-lock.json
       - run: npm ci
+      # Optional: set repository variable VIDEO_BASE_URL (e.g. a GitHub Release
+      # download URL or R2/S3 base URL) in Settings -> Actions -> Variables so
+      # the deployed slides stream all 61 animations online.
       - run: npm run build:site
+        env:
+          VITE_VIDEO_BASE_URL: ${{ vars.VIDEO_BASE_URL }}
+          VITE_VIDEO_FLAT: ${{ vars.VIDEO_FLAT }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: slides/dist

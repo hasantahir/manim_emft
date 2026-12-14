@@ -15,6 +15,7 @@ drawings:
   persist: false
 mdc: true
 routerMode: hash
+preload: false
 fonts:
   provider: none
 exportFilename: ENG3023-Lecture-2-Maxwell-Integral-Form

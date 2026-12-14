@@ -7,3 +7,22 @@ export function asset(path?: string): string | undefined {
   if (path.startsWith('/')) return `${base}${path.slice(1)}`
   return `${base}${path}`
 }
+
+// Resolve lecture video MP4 URLs.
+// Locally (when VITE_VIDEO_BASE_URL is unset), videos load from public/videos/.
+// When VITE_VIDEO_BASE_URL is set (e.g. a GitHub Release download URL, R2/S3
+// bucket, or university media server), MP4s stream from that origin while
+// posters and WebVTT captions stay local in public/videos/.
+// Set VITE_VIDEO_FLAT=1 for flat hosts (auto-enabled for GitHub Releases).
+export function videoAsset(path?: string): string | undefined {
+  if (!path) return undefined
+  if (/^(https?:)?\/\//.test(path) || path.startsWith('data:')) return path
+  const remoteBase = (import.meta.env.VITE_VIDEO_BASE_URL || '').trim().replace(/\/+$/, '')
+  if (!remoteBase) return asset(path)
+
+  const rel = path.replace(/^\/?videos\//, '').replace(/^\/+/, '')
+  const isFlat = import.meta.env.VITE_VIDEO_FLAT === '1'
+    || /github\.com\/[^/]+\/[^/]+\/releases\/download\//i.test(remoteBase)
+  const target = isFlat ? (rel.split('/').pop() || rel) : rel
+  return `${remoteBase}/${target}`
+}

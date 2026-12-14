@@ -255,7 +255,8 @@ ALL_FIGURES      += $$(FIGURES_$(1))
 
 .PHONY: $(1) $(ALIAS_$(1)) videos-$(1) videos-$(ALIAS_$(1)) \
         figures-$(1) figures-$(ALIAS_$(1)) slides-$(1) slides-$(ALIAS_$(1)) \
-        dev-$(1) dev-$(ALIAS_$(1)) pdf-$(1) pdf-$(ALIAS_$(1))
+        dev-$(1) dev-$(ALIAS_$(1)) pdf-$(1) pdf-$(ALIAS_$(1)) \
+        check-contrast-$(1) check-contrast-$(ALIAS_$(1))
 
 # Full lecture build: render videos, build figures, compile Slidev deck.
 $(1): videos-$(1) figures-$(1) $(DIST_DIR)/$(1)/index.html
@@ -294,6 +295,10 @@ slides/$(1).pdf: slides/$(1).md slides/style.css $$(FIGURES_$(1)) | $(NODE_LOCK)
 
 pdf-$(1): slides/$(1).pdf
 pdf-$(ALIAS_$(1)): pdf-$(1)
+
+check-contrast-$(1): slides-$(1)
+	bash slides/scripts/run-contrast.sh $(1)
+check-contrast-$(ALIAS_$(1)): check-contrast-$(1)
 endef
 
 $(foreach d,$(DECKS),$(eval $(call DECK_RULES,$(d))))
@@ -303,7 +308,7 @@ $(foreach d,$(DECKS),$(eval $(call DECK_RULES,$(d))))
 # ---------------------------------------------------------------------------
 
 .PHONY: help list setup videos figures handouts captions site pdfs all \
-        magnetostatics-figures clean clean-videos
+        check-contrast magnetostatics-figures clean clean-videos
 
 setup: ## Install Python (uv) and Slidev (npm) dependencies
 	$(UV) sync --extra slides
@@ -325,6 +330,8 @@ site: figures handouts | $(NODE_LOCK) ## Build full student portal (all 12 decks
 	cd slides && $(NPM) run build:site
 
 pdfs: $(addprefix pdf-,$(DECKS)) ## Export tagged accessible Moodle PDFs for all 12 decks
+
+check-contrast: $(addprefix check-contrast-,$(DECKS)) ## Run WCAG 2.1 AA contrast audit on all 12 decks
 
 all: videos figures handouts captions site ## Build everything: all 61 videos, figures, handouts, captions, and portal
 
@@ -354,6 +361,7 @@ help: ## Show this help
 	@echo "  make slides-l1             Build Lecture 1's figures + Slidev deck (no video renders)"
 	@echo "  make dev-l1                Present Lecture 1 live (http://localhost:3030)"
 	@echo "  make pdf-l1                Export tagged accessible Moodle PDF (slides/lecture1.pdf)"
+	@echo "  make check-contrast-l1     Run WCAG 2.1 AA contrast audit on Lecture 1"
 	@echo ""
 	@echo "Course-wide targets:"
 	@echo "  make setup                 Install Python (uv --extra slides) and Node (npm) deps"
@@ -364,6 +372,7 @@ help: ## Show this help
 	@echo "  make captions              Regenerate WebVTT captions and video-transcripts.html"
 	@echo "  make site                  Build full student portal (all 12 decks + landing page)"
 	@echo "  make pdfs                  Export tagged accessible PDFs for all 12 decks"
+	@echo "  make check-contrast        Run WCAG 2.1 AA contrast audit across all 12 decks"
 	@echo "  make all                   Build all videos, figures, handouts, captions, and portal"
 	@echo "  make clean                 Remove built slides/dist, PDFs, and LaTeX scratch files"
 	@echo "  make clean-videos          Remove rendered media/ and copied slide MP4s"

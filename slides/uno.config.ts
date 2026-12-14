@@ -4,7 +4,7 @@ import { mergeConfigs } from 'unocss'
 
 // Quicksand for text, JetBrains Mono for code. Both ship as npm packages so
 // the deck builds and presents without a network connection.
-const sans = '"Quicksand", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif'
+const sans = '"Quicksand Variable", "Quicksand", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif'
 const mono = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
 
 // Course palette: the navy and cream of the UESTC(HN) 1005 decks, with the

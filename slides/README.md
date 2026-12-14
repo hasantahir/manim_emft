@@ -52,9 +52,13 @@ be skipped live if discussion runs long.
 * `public/videos/lecture1/` and `public/videos/part2/` ... `part6/`: the MP4s (renders of
   `eng3023/`, Blender versions where they exist), their poster frames in `posters/`, and
   their WebVTT caption tracks in `captions/`. Only posters and captions are tracked in git;
-  run `npm run collect:videos` (or unzip `slides-videos.zip` into `public/videos/`) before
-  presenting. If an MP4 is absent, `Video.vue` keeps the poster frame visible with a subtle
-  badge rather than replacing it with an empty box.
+  run `make videos` (or unzip `slides-videos.zip` into `public/videos/`) before presenting
+  locally. For **online video streaming on GitHub Pages**, upload the 61 MP4s to a GitHub
+  Release, Cloudflare R2, or university media server and set the repository Actions variable
+  `VIDEO_BASE_URL` (in **Settings → Secrets and variables → Actions → Variables**);
+  `utils/asset.ts` automatically resolves flat GitHub Release URLs as well as nested folder
+  hosts (`VITE_VIDEO_FLAT=1` forces flat filenames on other hosts). If an MP4 is absent,
+  `Video.vue` keeps the poster frame visible with a subtle badge rather than an empty box.
 * `public/videos/external/` is git-ignored: third-party clips (for example the "EMI story
   550" cartoon used in Lecture 1) go there on the lecture machine only.
 * `site/index.html` and `.github/workflows/pages.yml`: student portal landing page and

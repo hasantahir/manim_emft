@@ -123,4 +123,10 @@ const ariaLabel = computed(() => `Countdown timer ${text.value}, ${running.value
 .cd.done .cd-face {
   background: rgb(201 71 46 / 30%);
 }
+
+@media screen {
+  .cd-face {
+    font-variant-numeric: tabular-nums;
+  }
+}
 </style>
