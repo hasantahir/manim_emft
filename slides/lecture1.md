@@ -418,6 +418,7 @@ Four ways energy<br><span text="[#E0A82E]">leaves a circuit.</span>
 </h1>
 
 ---
+part: 3
 glow: left
 clicks: 1
 ---

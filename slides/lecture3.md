@@ -272,37 +272,6 @@ Clock 0:07 to 0:09 (2 min). The classic misconception: field lines that circle d
 
 ---
 part: 1
-glow: left
-clicks: 1
----
-
-<div class="cues"><span class="cue">Vote by hand</span><Countdown :seconds="30" label="commit" /></div>
-
-<div class="eyebrow">Divergence and Curl</div>
-
-# Predict: Curl Outside a Wire
-
-<div class="say small" mt-6>
-
-A long straight wire carries a steady current $I$. In the air **outside** the wire, $\vec{H}$ circles around it as $H_\phi = I/(2\pi r)$. What is $\nabla\times\vec{H}$ at a point in the air?
-
-</div>
-
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Zero', 'Points along the wire', 'Points radially outward', 'Circles with H']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-By Ampère's law $\nabla\times\vec{H} = \vec{J}$. There is **no current density** in the air outside the wire, so $\nabla\times\vec{H} = 0$ even though the field lines form closed circles.
-
-</div>
-</div>
-
-<!--
-Clock 0:09 to 0:11 (2 min). Directly reinforces P2-15-Curl: circulating field lines do not imply non-zero local curl.
--->
-
----
-part: 1
 glow: right
 ---
 

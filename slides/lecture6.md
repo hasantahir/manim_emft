@@ -803,7 +803,7 @@ Apertures, not the metal, usually limit a real enclosure: keep $l < \lambda/20$.
 
 <p class="say small" mt-6>Next: a tutorial on plane waves, losses and shielding.</p>
 
-<div class="skills"><b>Skills you used today:</b> building an estimate from parts (R + A + B); finding the weakest link in a design; using a calculator tool critically.</div>
+<div class="skills"><b>Skills you used today:</b> building an estimate from parts (R + A + B); finding the weakest link in a design; checking shielding estimates by order of magnitude.</div>
 
 <!--
 Clock 0:48 to 0:50.

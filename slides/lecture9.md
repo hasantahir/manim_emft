@@ -504,7 +504,7 @@ Clock 0:28 to 0:32 (4 min).
 -->
 
 ---
-part: 4
+part: 3
 glow: left
 clicks: 1
 ---

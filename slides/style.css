@@ -528,7 +528,16 @@ body,
 .lab b { color: var(--accent-text); }
 .lab p { margin: 0; }
 
-/* Active learning: warm-up answers and the skills line on summary slides. */
+/* Active learning: warm-up prompts, answers, and the skills line on summary slides. */
+.try {
+  border-left: 3px solid #E0A82E;
+  padding-left: 0.7rem;
+}
+
+.try p {
+  margin: 0;
+}
+
 .ans {
   margin-top: 0.4rem;
   color: #19595B;
