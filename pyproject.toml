@@ -10,6 +10,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Tagged PDF post-processing and accessibility checks in slides/scripts/.
+slides = [
+    "pikepdf>=9.0.0",
+]
 # Only the scripts in magnetostatics/archive/ need these (voice-over experiments).
 archive = [
     "manim-voiceover[gtts]>=0.4.0",

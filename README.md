@@ -23,7 +23,7 @@ The previews below are sped up and reduced to 480 px; render a scene yourself
 | ![Radiated coupling](docs/media/eng3023_l1_radiated_coupling.gif) | ![Trapezoid spectrum](docs/media/eng3023_l1_trapezoid_spectrum.gif) | ![Rise-time effect](docs/media/eng3023_l1_rise_time_effect.gif) |
 | **Radiated coupling**<br>`RadiatedCoupling` | **Spectrum of a trapezoidal clock**<br>`TrapezoidSpectrum` | **Effect of rise time on the spectrum**<br>`RiseTimeEffect` |
 
-Source: [`eng3023/`](eng3023/) (`l1_coupling.py`, `l1_spectrum.py`).
+Source: [`eng3023/`](eng3023/) (all 61 ENG3023 scenes across Parts 1–6, including 14 Blender 3D composited animations, are catalogued in [`eng3023/README.md`](eng3023/README.md); Slidev lecture decks, printable handouts and accessibility tooling live in [`slides/`](slides/README.md)).
 
 ### Magnetostatics
 
@@ -56,9 +56,15 @@ All 17 figures (sources, PDFs and SVGs) are in [`figures/`](figures/).
 
 ```text
 manim_emft/
-├── eng3023/              ENG3023 EMC course videos (see eng3023/README.md)
+├── eng3023/              61 ENG3023 EMC course videos (see eng3023/README.md)
 │   ├── style.py          shared house style (colours, LaTeX template, helpers)
-│   └── l<N>_<topic>.py   scenes for lecture N
+│   ├── l<N>_<topic>.py   Manim scenes for course block N
+│   └── blender/          Cycles 3D layer + Manim overlay pipeline (14 scenes)
+├── slides/               Slidev decks for ENG3023 Lectures 1–10 & Tutorials 1–2 (see slides/README.md)
+│   ├── figures/          TikZ figures and A4 student handouts (formula sheet, blank Smith chart)
+│   ├── public/           built SVGs, handouts, video posters and WebVTT captions
+│   ├── scripts/          accessible PDF/UA export, WCAG AA contrast check, video & caption tools
+│   └── site/             student course portal landing page (GitHub Pages)
 ├── magnetostatics/       magnetostatics lectures (div/curl, Ampère, Biot–Savart, forces, materials)
 │   ├── stills/           PNG stills that some scenes save for the slides
 │   └── archive/          earlier variants kept for reference (dark background, voice-over)
@@ -66,7 +72,7 @@ manim_emft/
 ├── docs/
 │   ├── media/            GIF previews used in this README
 │   └── make_preview.sh   turns a rendered video into a preview GIF
-├── pyproject.toml        Python dependencies (managed with uv)
+├── pyproject.toml        Python dependencies (managed with uv; optional `slides` & `archive` extras)
 └── uv.lock
 ```
 
