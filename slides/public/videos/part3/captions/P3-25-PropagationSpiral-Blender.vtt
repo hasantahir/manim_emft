@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+The phasor e^-γ z with γ = α + jβ, drawn at every z as a complex number.
+
+00:00:05.400 --> 00:00:09.900
+Lossless, α = 0: the phasor only turns, by β radians per metre.
+
+00:00:10.300 --> 00:00:14.800
+The field is the real part: its shadow on the vertical plane is cos(ω t - β z).
+
+00:00:15.200 --> 00:00:19.700
+Add loss, α > 0: the spiral shrinks by e^-α z (nepers per metre) as it turns.
+
+00:00:20.100 --> 00:00:24.600
+α sets how fast the wave dies away, β how fast its phase turns.

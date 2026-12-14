@@ -34,8 +34,8 @@ chrome: false
 THE PLAN (50 minutes).
 Part 1, lossy media, 0:02 to 0:16 (P3-25 propagation spiral).
 Part 2, loss tangent and classes of media, 0:16 to 0:27 (P3-26, Predict).
-Part 3, good conductors and skin depth, 0:27 to 0:40 (P3-27, Exercise L3.4).
-Part 4, decibels and nepers, seawater exercise, 0:40 to 0:48.
+Part 3, good conductors and skin depth, 0:27 to 0:40 (P3-27, Exercise L5.2).
+Part 4, decibels and nepers, seawater exercise (L5.3), 0:40 to 0:48.
 Close, 0:48 to 0:50.
 -->
 
@@ -93,7 +93,7 @@ glow: left
 
 Repeating last lecture's steps with $\sigma \ne 0$ gives the Helmholtz equation
 
-$$\nabla^2\vec{E}_s - \gamma^2\vec{E}_s = 0,\qquad \gamma^2 = j\omega\mu(\sigma + j\omega\varepsilon)$$
+$$\nabla^2\tilde{\vec{E}} - \gamma^2\tilde{\vec{E}} = 0,\qquad \gamma^2 = j\omega\mu(\sigma + j\omega\varepsilon)$$
 
 with the complex propagation constant
 
@@ -158,14 +158,14 @@ glow: right
 
 # A Plane Wave in a Lossy Medium
 
-<img src="/figures/lecture5/lossy-wave.svg" class="fig mt-2" style="height: 230px" alt="A red cosine wave E_x of z whose amplitude decays between gold dashed envelopes plus and minus E_0 e to the minus alpha z. A pale grey lossless cosine of constant amplitude E_0 is drawn behind it for comparison.">
+<img src=\"figures/lecture5/lossy-wave.svg" class="fig mt-2" style="height: 230px" alt="A red cosine wave E_x of z whose amplitude decays between gold dashed envelopes plus and minus E_0 e to the minus alpha z. A pale grey lossless cosine of constant amplitude E_0 is drawn behind it for comparison.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
 
-$$E_x(z,t) = E_0\,e^{-\alpha z}\cos(\omega t - \beta z)\,\hat{a}_x$$
+$$\vec{E}(z,t) = \hat{x}\,E_0\,e^{-\alpha z}\cos(\omega t - \beta z)$$
 
-$$H_y(z,t) = \frac{E_0}{|\eta|}\,e^{-\alpha z}\cos(\omega t - \beta z - \theta_\eta)\,\hat{a}_y$$
+$$\vec{H}(z,t) = \hat{y}\,\frac{E_0}{|\eta|}\,e^{-\alpha z}\cos(\omega t - \beta z - \theta_\eta)$$
 
 </div>
 <div>
@@ -259,7 +259,7 @@ $$\tan\theta = \frac{|\vec{J}_c|}{|\vec{J}_d|} = \frac{\sigma}{\omega\varepsilon
 </div>
 </div>
 
-<img src="/figures/lecture5/media-classes.svg" class="fig mt-4" style="height: 120px" alt="A horizontal axis of sigma over omega epsilon with three bands: good dielectric below 0.01 (alpha much less than beta, E and H nearly in phase; air, Teflon, FR4 at RF), lossy medium between 0.01 and 100 (both currents matter; seawater near 1 GHz), and good conductor above 100 (alpha about equal to beta, small eta at 45 degrees; metals, seawater at kHz).">
+<img src=\"figures/lecture5/media-classes.svg" class="fig mt-4" style="height: 120px" alt="A horizontal axis of sigma over omega epsilon with three bands: good dielectric below 0.01 (alpha much less than beta, E and H nearly in phase; air, Teflon, FR4 at RF), lossy medium between 0.01 and 100 (both currents matter; seawater near 1 GHz), and good conductor above 100 (alpha about equal to beta, small eta at 45 degrees; metals, seawater at kHz).">
 
 <!--
 Clock 0:16 to 0:19 (3 min). Textbooks use both tan theta and tan delta; avoid confusing the loss angle delta with the skin depth delta.
@@ -329,7 +329,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Vote by hand</span><Countdown :seconds="45" label="commit" /></div>
 
-<div class="eyebrow">Loss Tangent · Exercise L3.6</div>
+<div class="eyebrow">Loss Tangent · Exercise L5.1</div>
 
 # Predict: Seawater at 100 MHz
 
@@ -376,7 +376,7 @@ glow: left
 # Skin Depth in a Good Conductor
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture5/skin-depth.svg" class="fig" style="height: 270px" alt="Inside a shaded good conductor the field magnitude, red, decays as E_0 e to the minus z over delta. Dashed guides mark E_0 over e at z = delta; 2 delta and 3 delta are also marked. A note reads 37 percent at delta, 14 percent at 2 delta, 5 percent at 3 delta.">
+  <img src=\"figures/lecture5/skin-depth.svg" class="fig" style="height: 270px" alt="Inside a shaded good conductor the field magnitude, red, decays as E_0 e to the minus z over delta. Dashed guides mark E_0 over e at z = delta; 2 delta and 3 delta are also marked. A note reads 37 percent at delta, 14 percent at 2 delta, 5 percent at 3 delta.">
   <div>
 
 The **skin depth** $\delta$ is the distance over which the amplitude falls to $1/e$ ($37\%$):
@@ -433,7 +433,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
 
-<div class="eyebrow">Skin Depth · Exercise L3.4</div>
+<div class="eyebrow">Skin Depth · Exercise L5.2</div>
 
 # Copper at 1 MHz
 
@@ -559,7 +559,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
 
-<div class="eyebrow">Decibels and Nepers · Exercise</div>
+<div class="eyebrow">Decibels and Nepers · Exercise L5.3</div>
 
 # How Deep Can a Submarine Hear?
 
@@ -576,7 +576,7 @@ Since $80$ dB $= 9.21$ Np, the depth is $z = 9.21/\alpha = 9.21\,\delta$ in each
 
 </div>
 </div>
-<div v-click="1" class="compact mt-8">
+<div v-click="1" class="compact mt-6">
 
 | Frequency | $\alpha$ (Np/m) | Depth $z$ |
 |---|---|---|
@@ -585,7 +585,9 @@ Since $80$ dB $= 9.21$ Np, the depth is $z = 9.21/\alpha = 9.21\,\delta$ in each
 | 100 kHz | 1.26 | 7.33 m |
 | 1 MHz | 3.97 | 2.32 m |
 | 10 MHz | 12.6 | 0.733 m |
-| 100 MHz | 39.7 | 0.232 m |
+| 100 MHz* | 39.7 | 0.232 m |
+
+<p class="footnote mt-2">*Good-conductor estimate; as in Exercise L5.1, $\tan\theta \approx 8.9$ at 100 MHz, so exact $\alpha = 37.6$ Np/m and $z = 0.245$ m.</p>
 
 </div>
 </div>

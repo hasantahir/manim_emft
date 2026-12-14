@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 
-// A small timer for "work in pairs" moments. Click it to start or pause,
-// double-click to reset. It beeps nothing and moves nothing else on the slide.
+// A small timer for "work in pairs" moments. Click (or press Space/Enter when
+// focused) to start or pause; double-click or press R to reset.
 const props = withDefaults(defineProps<{ seconds?: number, label?: string }>(), { seconds: 60, label: 'click to start' })
 
 const left = ref(props.seconds)
@@ -48,15 +48,24 @@ const text = computed(() => {
 })
 const frac = computed(() => 1 - left.value / props.seconds)
 const ring = computed(() => `conic-gradient(#4FA3A5 ${frac.value * 360}deg, rgb(9 56 103 / 12%) 0)`)
+const ariaLabel = computed(() => `Countdown timer ${text.value}, ${running.value ? 'running, press to pause' : 'paused, press to start'}, press R to reset`)
 </script>
 
 <template>
-  <div class="cd" aria-hidden="true" :class="{ done: left === 0, run: running }" @click.stop="toggle" @dblclick.stop="reset">
-    <div class="cd-ring" :style="{ background: ring }">
-      <div class="cd-face">{{ text }}</div>
-    </div>
-    <div class="cd-label">{{ left === 0 ? 'time' : running ? 'running' : label }}</div>
-  </div>
+  <button
+    type="button"
+    class="cd"
+    :class="{ done: left === 0, run: running }"
+    :aria-label="ariaLabel"
+    @click.stop="toggle"
+    @dblclick.stop="reset"
+    @keydown.r.stop.prevent="reset"
+  >
+    <span class="cd-ring" :style="{ background: ring }">
+      <span class="cd-face">{{ text }}</span>
+    </span>
+    <span class="cd-label">{{ left === 0 ? 'time' : running ? 'running' : label }}</span>
+  </button>
 </template>
 
 <style scoped>
@@ -65,8 +74,18 @@ const ring = computed(() => `conic-gradient(#4FA3A5 ${frac.value * 360}deg, rgb(
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
   cursor: pointer;
   user-select: none;
+}
+
+.cd:focus-visible {
+  outline: 3px solid #E0A82E;
+  outline-offset: 4px;
+  border-radius: 12px;
 }
 
 .cd-ring {

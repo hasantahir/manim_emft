@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+A 100 MHz clock with 50 % duty cycle is a periodic trapezoidal pulse.
+
+00:00:05.400 --> 00:00:09.900
+Its spectrum contains only the odd harmonics of f_0 = 1/T = 100 MHz.
+
+00:00:10.300 --> 00:00:14.800
+The amplitudes lie under an envelope with two corner frequencies.
+
+00:00:15.200 --> 00:00:19.700
+Flat up to f_1, then -20 dB/decade up to f_2, then -40 dB/decade.

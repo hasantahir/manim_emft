@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A current I out of the page: H circles the wire, weaker as 1/r.
+
+00:00:03.900 --> 00:00:06.900
+Walk round a closed path C and add up H· dl.
+
+00:00:07.300 --> 00:00:11.800
+Far from the wire H is weaker but the path is longer: the sum stays I.
+
+00:00:12.200 --> 00:00:16.700
+Move the path off the wire: positive and negative parts cancel, the sum is zero.
+
+00:00:17.100 --> 00:00:21.600
+Ampère's law: the circulation of H equals the current through the path.

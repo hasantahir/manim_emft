@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.500
+Shunt stubs add admittances, so plot y_L = 1/z_L for Z_L = 100 + j50 Ω.
+
+00:00:04.900 --> 00:00:09.400
+Step 1: move towards the generator (clockwise) until the point reaches the g = 1 circle.
+
+00:00:09.800 --> 00:00:14.300
+Step 2: a shunt stub adds the opposite susceptance and the point slides to the centre.
+
+00:00:14.700 --> 00:00:20.700
+A short-circuited stub gives y = -jcotβl, which fixes its length.

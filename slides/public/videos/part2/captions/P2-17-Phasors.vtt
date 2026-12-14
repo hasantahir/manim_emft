@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A phasor E is a fixed complex number; e^jω t makes it rotate.
+
+00:00:03.900 --> 00:00:08.400
+The field is its real part: E(t) = Re(E e^jω t).
+
+00:00:08.800 --> 00:00:13.300
+Its time derivative is the phasor turned 90° ahead and scaled by ω (drawn to scale 0.75).
+
+00:00:13.700 --> 00:00:16.700
+So every ∂/∂ t in Maxwell's equations becomes multiplication by jω.
+
+00:00:17.100 --> 00:00:21.600
+In phasor form the curl equations contain no time derivatives: calculus becomes algebra.

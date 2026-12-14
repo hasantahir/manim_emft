@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A box with its top at V_0 and the other walls grounded. Start with V = 0 inside.
+
+00:00:03.900 --> 00:00:06.900
+Laplace's equation says each point equals the average of its neighbours.
+
+00:00:07.300 --> 00:00:11.800
+Apply that rule to every cell, again and again: the potential relaxes inward.
+
+00:00:12.200 --> 00:00:15.200
+When the picture stops changing, every cell is its neighbours' average: the solution.
+
+00:00:15.600 --> 00:00:19.100
+Equipotentials in black, and E = -∇ V in red, crossing them at right angles.

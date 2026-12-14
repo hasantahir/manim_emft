@@ -504,10 +504,10 @@ body,
 
 /* ---- ENG3023 additions: TikZ figures, equations, field colours ---- */
 .fig { display: block; margin: 0 auto; max-width: 100%; }
-.slidev-layout .katex { color: var(--ink); font-size: 1.12em; }
+.slidev-layout .katex { color: inherit; font-size: 1.12em; }
 .eq { font-size: 1.3rem; }
-.efield { color: #C62828; }
-.hfield { color: #1565C0; }
+.efield, .efield .katex { color: #C62828; }
+.hfield, .hfield .katex { color: #1565C0; }
 .slidev-layout table.compact { font-size: 0.92rem; }
 .slidev-layout table.compact td { padding: 0.32rem 0.9rem 0.32rem 0; }
 .slidev-layout .eq .katex-display { margin: 0.4rem 0; }
@@ -516,12 +516,17 @@ body,
 /* Uppercase labels must not turn sigma into Sigma */
 .slidev-layout .label .katex, .slidev-layout .eyebrow .katex, .slidev-layout th .katex, .slidev-layout .cue .katex { text-transform: none; }
 
-/* Prompts under a live explorer: one short task each, with a gold rule on the left. */
-.try {
-  border-left: 3px solid #E0A82E;
-  padding-left: 0.7rem;
+/* Lab connection callout: ties lecture theory directly to Labs 1–3. */
+.lab {
+  margin-top: 0.75rem;
+  border-left: 3px solid var(--accent-text);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink);
 }
+.lab b { color: var(--accent-text); }
+.lab p { margin: 0; }
 
-.try p {
-  margin: 0;
-}
+/* Optional self-study clip badge on dense decks (Lectures 7 & 8). */
+.cue.opt { color: var(--ink-muted); }

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A half-wave dipole carries a standing wave of current, largest at the feed and zero at the ends.
+
+00:00:03.900 --> 00:00:07.400
+Treat it as many short elements, each with its own current and path phase.
+
+00:00:07.800 --> 00:00:12.300
+Adding their fields gives a power pattern sharper than one short element.
+
+00:00:12.700 --> 00:00:19.200
+Its half-power beamwidth narrows to 78° and its input resistance is about 73 Ω.

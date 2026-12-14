@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.000
+The network from the last video matches 20 + j40 Ω exactly, but only at 1 GHz.
+
+00:00:04.400 --> 00:00:07.900
+Inside the dashed circle, |Γ| ≤ 1/3: VSWR ≤ 2, a common target.
+
+00:00:08.300 --> 00:00:12.800
+Sweep the frequency from 0.6 to 1.4 GHz and follow the input impedance.
+
+00:00:13.200 --> 00:00:20.200
+The part of the trace inside the circle is the usable band.

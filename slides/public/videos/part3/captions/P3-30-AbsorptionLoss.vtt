@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+The field that enters a metal sheet decays as e^-z/δ while it crosses it.
+
+00:00:05.400 --> 00:00:09.900
+In decibels that is a straight line: each skin depth of metal adds 20log10e ≈ 8.7 dB.
+
+00:00:10.300 --> 00:00:15.800
+Tutorial check: copper at 1 MHz.
+
+00:00:16.200 --> 00:00:21.700
+Absorption grows with thickness and with √(f): thin shields absorb little at low frequency.

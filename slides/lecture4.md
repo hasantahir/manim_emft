@@ -34,8 +34,8 @@ chrome: false
 THE PLAN (50 minutes).
 Part 1, wave equation, 0:02 to 0:14 (P3-20 leapfrog, P3-21 beads).
 Part 2, uniform plane waves, 0:14 to 0:24.
-Part 3, intrinsic impedance and phase velocity, 0:24 to 0:40 (P3-23, P3-22, Exercises L3.1 and L3.3).
-Part 4, Poynting vector, 0:40 to 0:48 (P3-24, Exercise L3.2).
+Part 3, intrinsic impedance and phase velocity, 0:24 to 0:40 (P3-23, P3-22, Exercises L4.1 and L4.2).
+Part 4, Poynting vector, 0:40 to 0:48 (P3-24, Exercise L4.3).
 Close, 0:48 to 0:50.
 -->
 
@@ -194,7 +194,7 @@ glow: right
 
 # Plane Waves and Spherical Waves
 
-<img src="/figures/lecture4/plane-spherical.svg" class="fig mt-6" style="height: 230px" alt="Red spherical wavefronts spread from a point source. Far away, a small teal box contains two nearly straight wavefronts: a patch of a spherical wave looks like a uniform plane wave.">
+<img src=\"figures/lecture4/plane-spherical.svg" class="fig mt-6" style="height: 230px" alt="Red spherical wavefronts spread from a point source. Far away, a small teal box contains two nearly straight wavefronts: a patch of a spherical wave looks like a uniform plane wave.">
 
 <ul mt-6>
   <li>A <b>uniform plane wave</b> is the simplest form of propagation.</li>
@@ -214,7 +214,7 @@ glow: left
 
 # Uniform Plane Waves in Lossless Media
 
-<img src="/figures/lecture4/plane-wave.svg" class="fig mt-2" style="height: 250px" alt="A uniform plane wave travelling along z. The electric field, red, oscillates along x; the magnetic field, blue, oscillates along y in phase with it. A gold arrow shows the Poynting vector S = E cross H along +z. The wavelength lambda is marked.">
+<img src=\"figures/lecture4/plane-wave.svg" class="fig mt-2" style="height: 250px" alt="A uniform plane wave travelling along z. The electric field, red, oscillates along x; the magnetic field, blue, oscillates along y in phase with it. A gold arrow shows the Poynting vector S = E cross H along +z. The wavelength lambda is marked.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -249,7 +249,7 @@ glow: right
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
 
-In phasor form ($e^{j\omega t}$), with $E_x(z)$ and $H_y(z)$ only, the curls reduce to
+In phasor form ($e^{j\omega t}$, dropping the tilde on $\tilde{E}_x, \tilde{H}_y$ for brevity), with $E_x(z)$ and $H_y(z)$ only, the curls reduce to
 
 $$\frac{dE_x}{dz} = -j\omega\mu H_y \qquad (1)$$
 
@@ -355,6 +355,37 @@ Clock 0:24 to 0:27 (3 min).
 -->
 
 ---
+part: 3
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue">Vote by hand</span><Countdown :seconds="30" label="commit" /></div>
+
+<div class="eyebrow">Impedance and Speed</div>
+
+# Predict: A Backward Wave's Magnetic Field
+
+<div class="say small" mt-6>
+
+A uniform plane wave travels in the **$-z$** direction. At some instant its electric field <span class="efield">$\vec{E}$</span> points along **$+\hat{x}$**. Which way does <span class="hfield">$\vec{H}$</span> point?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['+y', '−y', '+z', '−z']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+Power must flow in the direction of travel: $\vec{E}\times\vec{H}$ must point along $-\hat{z}$. Since $\hat{x}\times(-\hat{y}) = -\hat{z}$, <span class="hfield">$\vec{H}$</span> points along **$-\hat{y}$** ($H_y^- = -E_x^-/\eta$).
+
+</div>
+</div>
+
+<!--
+Clock 0:26 to 0:28 (2 min). Catches the single most common sign mistake in Tutorial 1 Problem 3 and on the exam.
+-->
+
+---
 layout: video
 part: 3
 video: /videos/part3/P3-23-IntrinsicImpedance-Blender.mp4
@@ -391,7 +422,7 @@ glow: left
 # Phase Velocity and Wavelength
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-2 items-center">
-  <img src="/figures/lecture4/snapshots.svg" class="fig" style="height: 300px" alt="Three snapshots of a red cosine wave at t = 0, T/4 and T/2. A marked crest moves to the right by u_p times delta t; one wavelength lambda = 2 pi over beta is marked.">
+  <img src=\"figures/lecture4/snapshots.svg" class="fig" style="height: 300px" alt="Three snapshots of a red cosine wave at t = 0, T/4 and T/2. A marked crest moves to the right by u_p times delta t; one wavelength lambda = 2 pi over beta is marked.">
   <div>
 
 $$E_x(z,t) = E_m\cos(\omega t - \beta z)$$
@@ -401,6 +432,8 @@ A point of constant phase has $\omega t - \beta z$ constant, so
 $$u_p = \frac{dz}{dt} = \frac{\omega}{\beta} = \frac{1}{\sqrt{\mu\varepsilon}}$$
 
 $$\lambda = \frac{2\pi}{\beta} = \frac{u_p}{f}$$
+
+<div class="lab"><b>Lab 2 connection (EM transmission line):</b> you will measure the wavelength $\lambda$ and phase velocity $u_p$ on a guided line and confirm how dielectric loading slows the wave.</div>
 
   </div>
 </div>
@@ -424,7 +457,7 @@ vtitle: Phase velocity and wavelength
 
 <div class="label">Idea</div>
 
-Ride on one crest: it moves at $u_p = \omega/\beta$. One full turn of phase in space is $\lambda = 2\pi/\beta$. The numbers are Exercise L3.3: $f = 5$ GHz, $\lambda = 3$ cm.
+Ride on one crest: it moves at $u_p = \omega/\beta$. One full turn of phase in space is $\lambda = 2\pi/\beta$. The numbers are Exercise L4.1: $f = 5$ GHz, $\lambda = 3$ cm.
 
 <div class="label">Learning outcome</div>
 
@@ -442,7 +475,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
 
-<div class="eyebrow">Impedance and Speed · Exercise L3.3</div>
+<div class="eyebrow">Impedance and Speed · Exercise L4.1</div>
 
 # A Wave in a Dielectric
 
@@ -475,7 +508,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="eyebrow">Impedance and Speed · Exercise L3.1</div>
+<div class="eyebrow">Impedance and Speed · Exercise L4.2</div>
 
 # A Magnetic Dielectric
 
@@ -583,7 +616,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
 
-<div class="eyebrow">Power Flow · Exercise L3.2</div>
+<div class="eyebrow">Power Flow · Exercise L4.3</div>
 
 # A 1 GHz Wave in Free Space
 

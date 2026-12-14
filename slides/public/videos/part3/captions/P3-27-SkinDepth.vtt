@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+A wave entering copper: E = E_0 e^-z/δ cos(ω t - z/δ).
+
+00:00:05.400 --> 00:00:09.900
+After one skin depth δ the amplitude has fallen to 1/e, about 37%.
+
+00:00:10.300 --> 00:00:14.800
+The skin depth shrinks as 1/√(f):
+
+00:00:15.200 --> 00:00:19.700
+A 1 mm copper sheet is … δ thick at 50 Hz but … δ at 1 MHz.
+
+00:00:20.100 --> 00:00:24.600
+Fields and currents stay within a few skin depths of the surface: the basis of shielding.

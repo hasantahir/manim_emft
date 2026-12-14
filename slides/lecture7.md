@@ -93,7 +93,7 @@ glow: left
 
 # Four Conditions from Four Laws
 
-<img src="/figures/lecture7/pillbox.svg" class="fig mt-1" style="height: 170px" alt="An interface between medium 1 and medium 2 carries surface charge rho s. A Gauss pillbox straddles it, with D 1n above and D 2n below; its height delta h shrinks to zero. A thin rectangular loop also straddles it, with tangential fields E 1t above and E 2t below.">
+<img src=\"figures/lecture7/pillbox.svg" class="fig mt-1" style="height: 170px" alt="An interface between medium 1 and medium 2 carries surface charge rho s. A Gauss pillbox straddles it, with D 1n above and D 2n below; its height delta h shrinks to zero. A thin rectangular loop also straddles it, with tangential fields E 1t above and E 2t below.">
 
 <div class="grid grid-cols-[1fr_1.4fr] gap-10 mt-2 items-center">
 <div class="say small">
@@ -108,7 +108,7 @@ Shrink a pillbox (Gauss) and a thin loop (Faraday, Ampère) onto the interface; 
 | Gauss, $\oint \vec{D}\cdot d\vec{S} = Q$ | $D_{1n} - D_{2n} = \rho_s$ |
 | Gauss for $\vec{B}$, $\oint \vec{B}\cdot d\vec{S} = 0$ | $B_{1n} = B_{2n}$ |
 | Faraday | $E_{1t} = E_{2t}$ |
-| Ampère | $H_{1t} - H_{2t} = J_s$ |
+| Ampère | $\hat{n}\times(\vec{H}_1 - \vec{H}_2) = \vec{J}_s$ ($H_{1t} - H_{2t} = J_s$, with $\vec{J}_s\perp\vec{H}_t$) |
 
 </div>
 </div>
@@ -153,18 +153,18 @@ clicks: 1
 # Field Lines Refract at a Dielectric Interface
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-2 items-center">
-  <img src="/figures/lecture7/refraction.svg" class="fig" style="height: 270px" alt="A red field line in medium 1 meets the interface at theta 1 from the normal and continues into medium 2, which has higher permittivity, at a larger angle theta 2. Tangential E and normal epsilon E are continuous.">
+  <img src=\"figures/lecture7/refraction.svg" class="fig" style="height: 270px" alt="A red field line in medium 1 meets the interface at theta 1 from the normal and continues into medium 2, which has higher permittivity, at a larger angle theta 2. Tangential E and normal epsilon E are continuous.">
   <div>
 
 With no surface charge, $E_{1t} = E_{2t}$ and $\varepsilon_1E_{1n} = \varepsilon_2E_{2n}$, so
 
 $$\frac{\tan\theta_1}{\tan\theta_2} = \frac{\varepsilon_1}{\varepsilon_2}$$
 
-**Example.** $\varepsilon_{r1} = 2$, $\varepsilon_{r2} = 5$, and $\vec{E}_1 = 3\hat{a}_x + 4\hat{a}_n$ V/m at the interface. Find $\vec{E}_2$.
+**Example.** $\varepsilon_{r1} = 2$, $\varepsilon_{r2} = 5$, and $\vec{E}_1 = 3\hat{x} + 4\hat{n}$ V/m at the interface. Find $\vec{E}_2$.
 
 <div v-click="1">
 
-$E_{2t} = 3$, $E_{2n} = \tfrac{2}{5}(4) = 1.6$, so $\vec{E}_2 = 3\hat{a}_x + 1.6\hat{a}_n$ V/m
+$E_{2t} = 3$, $E_{2n} = \tfrac{2}{5}(4) = 1.6$, so $\vec{E}_2 = 3\hat{x} + 1.6\hat{n}$ V/m
 
 $\theta_1 = 36.9^\circ$, $\theta_2 = 61.9^\circ$: the line bends **away** from the normal in the denser medium.
 
@@ -173,7 +173,7 @@ $\theta_1 = 36.9^\circ$, $\theta_2 = 61.9^\circ$: the line bends **away** from t
 </div>
 
 <!--
-Clock 0:07 to 0:10 (3 min). a_n is the unit normal pointing from medium 1 into medium 2.
+Clock 0:07 to 0:10 (3 min). n-hat is the unit normal pointing from medium 1 into medium 2.
 -->
 
 ---
@@ -210,7 +210,7 @@ glow: left
 
 # At a Perfect Conductor
 
-<img src="/figures/lecture7/conductor.svg" class="fig mt-2" style="height: 175px" alt="Above a perfect conductor, red E lines arrive normal to the surface and end on positive surface charges; blue H lines run parallel to the surface above a surface current J s flowing out of the page.">
+<img src=\"figures/lecture7/conductor.svg" class="fig mt-2" style="height: 175px" alt="Above a perfect conductor, red E lines arrive normal to the surface and end on positive surface charges; blue H lines run parallel to the surface above a surface current J s flowing out of the page.">
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -433,6 +433,8 @@ video: /videos/part4/P4-37-Uniqueness.mp4
 vtitle: Two methods, one answer
 ---
 
+<div class="cues"><span class="cue opt">Self-study clip</span></div>
+
 <div class="eyebrow">Uniqueness and Images</div>
 
 # Two Methods, One Answer
@@ -460,7 +462,7 @@ glow: left
 
 # The Method of Images
 
-<img src="/figures/lecture7/images.svg" class="fig mt-1" style="height: 165px" alt="Left: a charge plus q at height h above a grounded plane, with red field lines arriving normal to the plane. Right: the plane removed and an image charge minus q placed at depth h; the field lines above the dashed V = 0 mid-plane are identical, and continue smoothly to the image.">
+<img src=\"figures/lecture7/images.svg" class="fig mt-1" style="height: 165px" alt="Left: a charge plus q at height h above a grounded plane, with red field lines arriving normal to the plane. Right: the plane removed and an image charge minus q placed at depth h; the field lines above the dashed V = 0 mid-plane are identical, and continue smoothly to the image.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -514,6 +516,37 @@ Clock 0:32 to 0:34 (2 min).
 
 ---
 part: 3
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue">Vote by hand</span><Countdown :seconds="30" label="commit" /></div>
+
+<div class="eyebrow">Uniqueness and Images</div>
+
+# Predict: Where Does the Image Solution Apply?
+
+<div class="say small" mt-6>
+
+A charge $+q$ sits at height $h$ above a grounded conducting plane ($z = 0$). We replace the plane by an image $-q$ at $z = -h$ and compute $V(x,y,z)$ from the pair. Where is this potential valid?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Above the plane (z ≥ 0) only', 'Everywhere in space', 'Below the plane (z ≤ 0) only', 'Only on the plane z = 0']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+Only in the **real** region $z \ge 0$. Inside the grounded conductor ($z < 0$) the true field is **zero**—the image charge is a mathematical substitute, not a real charge sitting below the metal.
+
+</div>
+</div>
+
+<!--
+Clock 0:33 to 0:35 (2 min). Catches the most common exam error on image-theory problems.
+-->
+
+---
+part: 3
 glow: right
 ---
 
@@ -529,6 +562,8 @@ A wire of radius $a$ at height $h$ above a ground plane behaves like the wire pl
 $$C' = \frac{2\pi\varepsilon}{\cosh^{-1}(h/a)} \approx \frac{2\pi\varepsilon}{\ln(2h/a)}$$
 
 For $a = 0.5$ mm, $h = 5$ mm in air: $C' \approx 18.6$ pF/m.
+
+<div class="lab"><b>Lab 1 connection (Crosstalk):</b> moving a trace closer to the ground plane pulls its field lines into the plane and reduces mutual capacitance $C_{12}$ and loop area.</div>
 
 </div>
 <div>
@@ -598,6 +633,8 @@ video: /videos/part4/P4-39-SeparationOfVariables.mp4
 vtitle: Separation of variables as a Fourier series
 ---
 
+<div class="cues"><span class="cue opt">Self-study clip</span></div>
+
 <div class="eyebrow">Solving Laplace</div>
 
 # Building the Trough Term by Term
@@ -626,7 +663,7 @@ glow: right
 # Finite Differences: Laplace as an Average
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-10 mt-2 items-center">
-  <img src="/figures/lecture7/stencil.svg" class="fig" style="height: 230px" alt="A square grid with spacing h. The node V i,j, red, is joined to its four neighbours V i plus 1,j, V i minus 1,j, V i,j plus 1 and V i,j minus 1.">
+  <img src=\"figures/lecture7/stencil.svg" class="fig" style="height: 230px" alt="A square grid with spacing h. The node V i,j, red, is joined to its four neighbours V i plus 1,j, V i minus 1,j, V i,j plus 1 and V i,j minus 1.">
   <div>
 
 Replace derivatives by differences on a grid of spacing $h$:

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+Think of the field values E_x(z) as beads on a string.
+
+00:00:03.900 --> 00:00:06.900
+Right side: the curvature ∂^2 E_x/∂ z^2 at each bead (green arrows).
+
+00:00:07.300 --> 00:00:10.300
+Left side: that curvature sets each bead's acceleration. Bent down, it accelerates down.
+
+00:00:10.700 --> 00:00:15.200
+Each bead only moves up and down, yet the shape travels at u = 1/√(muε).
+
+00:00:15.600 --> 00:00:19.600
+In free space this speed is the speed of light.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+The load z_L = 1.2 + j0.6 at the end of a line.
+
+00:00:03.900 --> 00:00:08.400
+Moving towards the generator multiplies Γ by e^-j2β d: a clockwise turn at constant |Γ|.
+
+00:00:08.800 --> 00:00:12.300
+A quarter wavelength is a half-turn, so z_in = 1/z_L: the quarter-wave transformer.
+
+00:00:12.700 --> 00:00:17.200
+Half a wavelength brings the point back: the input impedance repeats every λ/2.

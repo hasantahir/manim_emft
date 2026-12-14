@@ -88,5 +88,10 @@ with pdf.open_metadata(set_pikepdf_as_editor=False) as meta:
     meta['dc:language'] = ['en-GB']
     meta['pdfuaid:part'] = '1'
 pdf.Root.Lang = pikepdf.String('en-GB')
+vp = pdf.Root.get('/ViewerPreferences')
+if vp is None:
+    pdf.Root.ViewerPreferences = pikepdf.Dictionary(DisplayDocTitle=True)
+else:
+    vp['/DisplayDocTitle'] = True
 pdf.save(dst)
 print(f'wrapped {wrapped} decorative drawing operations as artifacts -> {dst}')

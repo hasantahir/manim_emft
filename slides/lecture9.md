@@ -212,7 +212,7 @@ $$\vec{A}(t) = \frac{\mu}{4\pi}\int_v \frac{\vec{J}(t - R/c)}{R}\,dv$$
 
 In phasor form the delay is a phase factor:
 
-$$\vec{A}_s = \frac{\mu}{4\pi}\int_v \frac{\vec{J}_s\,e^{-jkR}}{R}\,dv,\qquad k = \frac{2\pi}{\lambda}$$
+$$\tilde{\vec{A}} = \frac{\mu}{4\pi}\int_v \frac{\tilde{\vec{J}}\,e^{-jkR}}{R}\,dv,\qquad k = \frac{2\pi}{\lambda}$$
 
 The recipe for any antenna:
 
@@ -274,7 +274,7 @@ glow: right
 # Fields of a Short Current Element
 
 <div class="grid grid-cols-[1fr_1.4fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture9/dipole-geometry.svg" class="fig" style="height: 230px" alt="A short current element I d l at the origin along z. A point P at distance r and angle theta from the z axis has a red E theta vector, a blue H phi vector circulating round the z axis, and the Poynting vector S along a r.">
+  <img src=\"figures/lecture9/dipole-geometry.svg" class="fig" style="height: 230px" alt="A short current element I d l at the origin along z. A point P at distance r and angle theta from the z axis has a red E theta vector, a blue H phi vector circulating round the z axis, and the Poynting vector S along a r.">
   <div>
 
 A uniform current $I_0$ on a length $d\ell \ll \lambda$ along $z$ gives $A_z = \dfrac{\mu I_0\,d\ell}{4\pi r}e^{-jkr}$, and then
@@ -302,7 +302,7 @@ glow: left
 # Near Field and Far Field
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture9/field-terms.svg" class="fig" style="height: 260px" alt="Log-log plot of the three terms in the dipole field against k r: 1 over k r cubed (static, stored energy), 1 over k r squared (induction), and 1 over k r (radiation). All three are equal at k r = 1, r = lambda over 2 pi. The near field is to the left, the far field to the right.">
+  <img src=\"figures/lecture9/field-terms.svg" class="fig" style="height: 260px" alt="Log-log plot of the three terms in the dipole field against k r: 1 over k r cubed (static, stored energy), 1 over k r squared (induction), and 1 over k r (radiation). All three are equal at k r = 1, r = lambda over 2 pi. The near field is to the left, the far field to the right.">
   <div>
 
 The three terms are equal at $kr = 1$, i.e. $r = \lambda/2\pi$.
@@ -321,6 +321,37 @@ At a 3 m test distance, $\lambda/2\pi = 3$ m at about 16 MHz: below that the tes
 
 <!--
 Clock 0:21 to 0:24 (3 min).
+-->
+
+---
+part: 3
+glow: right
+clicks: 1
+---
+
+<div class="cues"><span class="cue">Vote by hand</span><Countdown :seconds="30" label="commit" /></div>
+
+<div class="eyebrow">The Hertzian Dipole</div>
+
+# Predict: Near Field or Far Field at 3 m?
+
+<div class="say small" mt-6>
+
+An EMC test measures a small product at $r = 3$ m. At **$100$ MHz** ($\lambda = 3$ m), where does the antenna sit?
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Far field (r > λ/2π)', 'Near field (r < λ/2π)', 'Exactly on the boundary', 'Depends on the transmit power']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+The boundary is $\lambda/2\pi = 3/(2\pi) \approx 0.48$ m. Since $3\ \text{m} \gg 0.48\ \text{m}$, the 3 m chamber is in the **far field** at 100 MHz (it only drops into the near field below $\approx 16$ MHz).
+
+</div>
+</div>
+
+<!--
+Clock 0:23 to 0:25 (2 min). Reinforces the 3 m EMC test-distance rule of thumb before the exercise.
 -->
 
 ---
@@ -389,12 +420,12 @@ For $kr \gg 1$:
 
 $$E_\theta = \frac{j\eta kI_0\,d\ell}{4\pi r}\sin\theta\,e^{-jkr},\qquad H_\phi = \frac{E_\theta}{\eta}$$
 
-- <span class="efield">$\vec{E}$</span> $\perp$ <span class="hfield">$\vec{H}$</span> $\perp$ $\hat{a}_r$: a spherical wave that looks plane locally.
+- <span class="efield">$\vec{E}$</span> $\perp$ <span class="hfield">$\vec{H}$</span> $\perp$ $\hat{r}$: a spherical wave that looks plane locally.
 - Falls as $1/r$; grows with frequency through $k$.
 - Radiation intensity $U \propto \sin^2\theta$: nothing along the axis, maximum broadside.
 
 </div>
-  <img src="/figures/lecture9/pattern.svg" class="fig" style="height: 230px" alt="Left: E-plane polar pattern of a short dipole, a red figure of eight sin squared theta with nulls along the vertical dipole axis and half-power lines at 45 degrees either side of broadside, giving a 90 degree beamwidth. Right: H-plane pattern, a circle, the same in every direction around the axis.">
+  <img src=\"figures/lecture9/pattern.svg" class="fig" style="height: 230px" alt="Left: E-plane polar pattern of a short dipole, a red figure of eight sin squared theta with nulls along the vertical dipole axis and half-power lines at 45 degrees either side of broadside, giving a 90 degree beamwidth. Right: H-plane pattern, a circle, the same in every direction around the axis.">
 </div>
 
 <!--
@@ -535,40 +566,6 @@ About 46 dB over the limit, from a tenth of a milliwatt. Real emissions are smal
 
 <!--
 Clock 0:42 to 0:48 (6 min). The limit quoted is the FCC Class B value for 88 to 216 MHz at 3 m (150 microvolts per metre).
--->
-
----
-glow: left
----
-
-<div class="eyebrow">Try It · Live</div>
-
-# Dipole Explorer
-
-<div class="mt-3">
-<Explorer tab="antenna" q="a-L=5" :w="880" :h="290" />
-</div>
-
-<div class="grid grid-cols-3 gap-5 mt-1 text-sm leading-snug">
-<div class="try">
-
-It opens on a $0.05\lambda$ dipole, the 15 cm wire at 100 MHz. Why is $R$ a quarter of our 1.97 $\Omega$?
-
-</div>
-<div class="try">
-
-Grow it to $\lambda/2$. Watch $D$ reach 1.64 and $R$ reach 73 $\Omega$.
-
-</div>
-<div class="try">
-
-Past $\lambda$ the broadside lobe splits. Where does the power go?
-
-</div>
-</div>
-
-<!--
-Optional, 3 min. A short centre-fed wire has a triangular current, not the uniform current of the Hertzian dipole, so R is a quarter: 0.49 ohm.
 -->
 
 ---

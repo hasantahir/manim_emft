@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+Electric field E of conductor 1, held at voltage V_1 above the ground plane.
+
+00:00:05.400 --> 00:00:09.900
+Field lines that end on conductor 2 represent the mutual capacitance C_m.
+
+00:00:10.300 --> 00:00:14.800
+When V_1 changes, the induced charge on conductor 2 changes, so a current i_2 flows.

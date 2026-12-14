@@ -1,0 +1,23 @@
+#!/bin/sh
+# Build the complete ENG3023 static course portal into slides/dist/:
+#   - all 10 lectures and 2 tutorials (each with --base ./)
+#   - the landing page (site/index.html)
+#   - printable handouts and animation transcripts (public/handouts/)
+set -e
+cd "$(dirname "$0")/.."
+
+DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 lecture8 tutorial2 lecture9 lecture10"
+mkdir -p dist
+
+for d in $DECKS; do
+  echo "=== Building $d ==="
+  npx slidev build "$d.md" --out "dist/$d" --base ./
+done
+
+cp site/index.html dist/index.html
+if [ -d public/handouts ]; then
+  mkdir -p dist/handouts
+  cp -R public/handouts/. dist/handouts/
+fi
+
+echo "Built course portal in slides/dist/"

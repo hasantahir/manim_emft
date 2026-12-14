@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+A forward wave: the whole pattern slides towards +z.
+
+00:00:05.400 --> 00:00:09.900
+Ride one crest: its phase stays constant, so it moves at u = ω/β.
+
+00:00:10.300 --> 00:00:13.300
+Neighbouring crests are 2π/β apart: the wavelength.
+
+00:00:13.700 --> 00:00:21.200
+Exercise L3.3: read β and u from the expression, then varepsilon_r and η.

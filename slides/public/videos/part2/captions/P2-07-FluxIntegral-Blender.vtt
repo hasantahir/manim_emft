@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.500
+Uniform field E crossing a flat surface split into small patches Δ A.
+
+00:00:04.900 --> 00:00:08.900
+Each patch has a unit normal n and contributes E·n Δ A.
+
+00:00:09.300 --> 00:00:13.800
+Tilt the surface by θ: every contribution shrinks by cosθ, so Φ = EAcosθ.
+
+00:00:14.200 --> 00:00:18.700
+At θ = 90° the normal is perpendicular to E: no field crosses, Φ = 0.

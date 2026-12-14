@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A trough: top held at V_0, other sides grounded. Try V = X(x) Y(y).
+
+00:00:03.900 --> 00:00:06.900
+Each term sin(nπ x/a)sinh(nπ y/a) satisfies Laplace's equation and the grounded sides.
+
+00:00:07.300 --> 00:00:11.800
+Add terms one at a time so that their sum matches V_0 along the top.
+
+00:00:12.200 --> 00:00:15.700
+The sum converges to V_0; the overshoot at the corners is the Gibbs phenomenon.
+
+00:00:16.100 --> 00:00:20.600
+Below the top the sinh ratio kills high n quickly: a few terms describe most of the trough.

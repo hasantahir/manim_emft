@@ -48,7 +48,7 @@ glow: right
 # The Rules on One Page
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2 items-center">
-  <img src="/figures/lecture8/smith-chart.svg" class="fig" style="height: 270px" alt="A Smith chart with the short circuit at the left, the open circuit at the right and the match at the centre; the upper half is inductive and the lower half capacitive.">
+  <img src=\"figures/lecture8/smith-chart.svg" class="fig" style="height: 270px" alt="A Smith chart with the short circuit at the left, the open circuit at the right and the match at the centre; the upper half is inductive and the lower half capacitive.">
   <div>
 
 $\Gamma = \dfrac{z - 1}{z + 1}$, $\ \text{VSWR} = \dfrac{1 + |\Gamma|}{1 - |\Gamma|}$, $\ RL = -20\log_{10}|\Gamma|$
@@ -164,7 +164,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Shunt First</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the g = 1 circle?<br><span text="[#E0A82E]">Start with a shunt part.</span>
+Inside the r = 1 circle?<br><span text="[#E0A82E]">Start with a shunt part.</span>
 </h1>
 
 ---
@@ -244,7 +244,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Series First</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the r = 1 circle?<br><span text="[#E0A82E]">Start with a series part.</span>
+Inside the g = 1 circle?<br><span text="[#E0A82E]">Start with a series part.</span>
 </h1>
 
 ---
@@ -357,7 +357,7 @@ Normalise first, and say which grid ($Z$ or $Y$) you are reading.
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
 
-Decide the order from where the load sits: inside $g = 1$ shunt first, inside $r = 1$ series first.
+Decide the order from where the load sits: inside $r = 1$ ($g_L < 1$) shunt first, inside $g = 1$ ($r_L < 1$) series first, outside both either works.
 
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
