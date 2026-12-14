@@ -374,7 +374,7 @@ clicks: 1
 
 <div class="eyebrow">Reflection · Problem 7</div>
 
-# A 1 MHz Wave Meets the Sea
+# A 1 MHz Wave Incident on Seawater
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -414,7 +414,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Shielding</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-The metal is easy.<br><span text="[#E0A82E]">The slot is not.</span>
+Solid metal attenuates strongly;<br><span text="[#E0A82E]">apertures set the limit.</span>
 </h1>
 
 ---
@@ -505,12 +505,13 @@ Clock 0:40 to 0:48.
 -->
 
 ---
+part: 4
 glow: right
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Habits Worth Keeping
+# Problem-Solving Checklist
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>

@@ -165,7 +165,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Shunt First</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the r = 1 circle?<br><span text="[#E0A82E]">Start with a shunt part.</span>
+Inside the r = 1 circle?<br><span text="[#E0A82E]">Start with a shunt element.</span>
 </h1>
 
 ---
@@ -210,14 +210,14 @@ clicks: 1
 
 Match $Z_L = 60 + j30\ \Omega$ to $50\ \Omega$ at 1 GHz.
 
-1. Show that a shunt part must sit next to the load.
-2. Find where the $g_L$ circle meets $r = 1$.
+1. Show that a shunt element must sit next to the load.
+2. Find where the $g_L$ circle intersects $r = 1$.
 3. Give both networks with component values.
 
 </div>
 <div v-click="1">
 
-$y_L = 0.667 - j0.333$: $g_L < 1$, so shunt first. The $g = 0.667$ circle meets $r = 1$ at $y = 0.667 \pm j0.471$.
+$y_L = 0.667 - j0.333$: $g_L < 1$, so shunt first. The $g = 0.667$ circle intersects $r = 1$ at $y = 0.667 \pm j0.471$.
 
 | | Shunt ($\Delta b$) | Then $z$ | Series ($\Delta x$) |
 |---|---|---|---|
@@ -245,7 +245,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Series First</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the g = 1 circle?<br><span text="[#E0A82E]">Start with a series part.</span>
+Inside the g = 1 circle?<br><span text="[#E0A82E]">Start with a series element.</span>
 </h1>
 
 ---
@@ -265,14 +265,14 @@ clicks: 1
 
 A small printed antenna measures $Z_L = 20 - j10\ \Omega$ at 2.4 GHz. Match it to $50\ \Omega$.
 
-1. Which part goes next to the load?
-2. Find where the $r_L$ circle meets the $g = 1$ circle.
+1. Which element goes next to the load?
+2. Find where the $r_L$ circle intersects the $g = 1$ circle.
 3. Give both networks with component values.
 
 </div>
 <div v-click="1">
 
-$z_L = 0.4 - j0.2$, $y_L = 2 + j1$: $g_L > 1$ but $r_L < 1$, so series first. The $r = 0.4$ circle meets $g = 1$ at $z = 0.4 \pm j0.490$.
+$z_L = 0.4 - j0.2$, $y_L = 2 + j1$: $g_L > 1$ but $r_L < 1$, so series first. The $r = 0.4$ circle intersects $g = 1$ at $z = 0.4 \pm j0.490$.
 
 | | Series ($\Delta x$) | Then $y$ | Shunt ($\Delta b$) |
 |---|---|---|---|
@@ -343,12 +343,13 @@ Clock 0:40 to 0:48.
 -->
 
 ---
+part: 4
 glow: right
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Habits Worth Keeping
+# Problem-Solving Checklist
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>

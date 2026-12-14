@@ -520,8 +520,8 @@ body,
 .fig { display: block; margin: 0 auto; max-width: 100%; }
 .slidev-layout .katex { color: inherit; font-size: 1.12em; }
 .eq { font-size: 1.3rem; }
-.efield, .efield .katex { color: #C62828; }
-.hfield, .hfield .katex { color: #1565C0; }
+.efield, .efield .katex { color: #B01C1C; }
+.hfield, .hfield .katex { color: #0D4FA3; }
 .slidev-layout table.compact { font-size: 0.92rem; }
 .slidev-layout table.compact td { padding: 0.32rem 0.9rem 0.32rem 0; }
 .slidev-layout .eq .katex-display { margin: 0.4rem 0; }

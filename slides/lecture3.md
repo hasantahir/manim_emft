@@ -72,14 +72,14 @@ Gauss's law for magnetism, $\oint \vec{B}\cdot d\vec{S} = 0$.
 
 <div v-click="1" class="ans">
 
-Without it, Ampère's law gives two different answers for two surfaces on the same loop round a charging capacitor.
+Without it, Ampère's law gives two different answers for two surfaces on the same loop around a charging capacitor.
 
 </div>
 </div>
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
 - Is displacement current a real current? *No charge moves, but it makes $\vec{H}$ just like a conduction current.*
 - When do I use Gauss's law? *Only when symmetry makes $\vec{D}$ constant over the surface.*
@@ -93,41 +93,27 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# Is Seawater a Conductor?
-
-<div class="say" mt-8>
-
-A chemist says seawater conducts. A microwave engineer says it is a lossy dielectric. **Who is right?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. Both, at different frequencies: today's ratio sigma / omega epsilon settles it.
--->
-
----
 glow: right
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
 # From a Region to a Point
 
-<div class="grid grid-cols-2 gap-12 mt-8">
+<div class="try mt-3" text-base>
+
+**Today's problem:** A chemist classifies seawater as a conductor; a microwave engineer treats it as a lossy dielectric. **Which description is correct?** *(Settled today via the loss-tangent ratio $\sigma / \omega\varepsilon$.)*
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6">
 <div>
 
 <div class="label">Integral form (Lecture 2)</div>
 
 Fields over a finite surface or around a closed path: $\oint_S$ and $\oint_C$.
 
-Global, averaged behaviour: total flux, total circulation.
+Global, averaged behaviour: total flux and total circulation.
 
 </div>
 <div>
@@ -136,15 +122,15 @@ Global, averaged behaviour: total flux, total circulation.
 
 Fields at each point in space: $\nabla\cdot$ and $\nabla\times$.
 
-Local behaviour: is there a source here? Is the field circulating here?
+Local behaviour: source density and circulation density at a point.
 
 </div>
 </div>
 
-<p class="say" mt-10>Not new laws: the <span class="mark">same four equations</span>, written locally.</p>
+<p class="say small" mt-6>Not new physical laws: the <span class="mark">same four equations</span>, expressed locally.</p>
 
 <!--
-Clock 0:01 to 0:02.
+Clock 0:03 to 0:05 (2 min). Introduce the seawater question and motivate differential form.
 -->
 
 ---
@@ -156,7 +142,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Divergence and Curl</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Does it spread out?<br><span text="[#E0A82E]">Does it swirl?</span>
+Flux density and circulation<br><span text="[#E0A82E]">at a single point.</span>
 </h1>
 
 ---
@@ -226,7 +212,7 @@ clicks: 1
 
 <div class="say small" mt-4 mr-32>
 
-A ring of compasses round a wire carrying a few amps: the needles form a circle. Outside the wire, the curl of $\vec{H}$ is:
+A ring of compasses around a wire carrying a few amps: the needles form a circle. Outside the wire, the curl of $\vec{H}$ is:
 
 </div>
 
@@ -255,7 +241,7 @@ vtitle: Curl as local rotation
 
 <div class="eyebrow">Divergence and Curl</div>
 
-# Curl: Where Does the Paddle Wheel Turn?
+# Curl as Local Circulation
 
 ::right::
 
@@ -306,7 +292,7 @@ vtitle: Stokes and divergence theorems by tiling
 
 <div class="label">Idea</div>
 
-Tile a surface into small cells. Shared inner edges cancel, so the circulations of all cells add up to the circulation round the outer edge. The same cancellation over shared faces gives the divergence theorem.
+Tile a surface into small cells. Shared inner edges cancel, so the circulations of all cells add up to the circulation around the outer edge. The same cancellation over shared faces gives the divergence theorem.
 
 <div class="label">Learning outcome</div>
 
@@ -479,7 +465,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Materials</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-How real materials<br><span text="[#E0A82E]">answer the fields.</span>
+Constitutive response<br><span text="[#E0A82E]">of real media.</span>
 </h1>
 
 ---
@@ -777,6 +763,7 @@ Clock 0:45 to 0:48 (3 min).
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -801,6 +788,7 @@ The material has not changed; the frequency decides which term in $\nabla\times\
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -831,13 +819,14 @@ glow: right
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. The Socratic instruction matters: without it, AI simply hands over the answer.
 -->
 
 ---
+part: 4
 glow: right
 ---
 

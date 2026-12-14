@@ -7,18 +7,18 @@ Manim and Blender animations of this repository.
 
 | Deck | File | Slides | Videos | Script suffix |
 |---|---|---|---|---|
-| Lecture 1: Introduction to EMC | `lecture1.md` | 36 | 7 | `l1` |
-| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 25 | 7 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 26 | 6 | `l3` |
-| Lecture 4: Plane waves in lossless media | `lecture4.md` | 25 | 5 | `l4` |
-| Lecture 5: Lossy media and skin depth | `lecture5.md` | 23 | 3 | `l5` |
-| Lecture 6: Reflection and shielding | `lecture6.md` | 22 | 5 | `l6` |
+| Lecture 1: Introduction to EMC | `lecture1.md` | 36 | 6 | `l1` |
+| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 29 | 7 | `l2` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 29 | 6 | `l3` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 29 | 5 | `l4` |
+| Lecture 5: Lossy media and skin depth | `lecture5.md` | 27 | 3 | `l5` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 27 | 5 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 28 | 8 | `l7` |
-| Lecture 8: Smith chart and matching | `lecture8.md` | 23 | 9 | `l8` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 32 | 8 | `l7` |
+| Lecture 8: Smith chart and matching | `lecture8.md` | 28 | 9 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 22 | 6 | `l9` |
-| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 21 | 5 | `l10` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 26 | 6 | `l9` |
+| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 26 | 5 | `l10` |
 
 ## Run
 

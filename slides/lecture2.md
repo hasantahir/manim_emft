@@ -81,7 +81,7 @@ About $-6$ dB: the envelope there scales as $1/t_r$.
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
 - Why does a faster edge matter if the clock frequency is the same? *The edge sets the high harmonics, not the clock.*
 - Is crosstalk electric or magnetic? *Both: capacitive couples on $dV/dt$, inductive on $dI/dt$.*
@@ -95,62 +95,48 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# A Motor Cable Next to a Sensor
-
-<div class="say" mt-8>
-
-A motor cable carrying 10 A switches in 1 $\mu$s. A sensor cable runs alongside it for 2 m, 5 cm away, its two wires 1 cm apart. **How many volts appear in the sensor loop?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. Leave it open; students often guess microvolts.
--->
-
----
 glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
 # How Can One Circuit Disturb Another Without Touching It?
 
-<div class="grid grid-cols-3 gap-8 mt-10">
+<div class="try mt-3" text-base>
+
+**Today's problem:** A motor cable carrying $10\ \text{A}$ switches in $1\ \mu\text{s}$. A sensor cable runs parallel to it for $2\ \text{m}$, $5\ \text{cm}$ away, with conductor spacing $1\ \text{cm}$. **What voltage is induced in the sensor loop?** *(Solved before the end of the lecture.)*
+
+</div>
+
+<div class="grid grid-cols-3 gap-8 mt-6">
 <div v-click="1">
 
 <div class="label efield">Electric-field coupling</div>
 
-**Charge and voltage** make <span class="efield">$\vec{E}$</span>: capacitive coupling. *Gauss's law.*
+**Charge and voltage** generate <span class="efield">$\vec{E}$</span>: capacitive coupling. *Gauss's law.*
 
 </div>
 <div v-click="2">
 
 <div class="label hfield">Magnetic-field coupling</div>
 
-**Current and loop area** make <span class="hfield">$\vec{H}$</span>: inductive coupling. *Ampère and Faraday.*
+**Current and loop area** generate <span class="hfield">$\vec{H}$</span>: inductive coupling. *Ampère and Faraday.*
 
 </div>
 <div v-click="3">
 
 <div class="label">Radiated coupling</div>
 
-**Time-varying $\vec{E}$ and $\vec{H}$** regenerate each other: waves. *Displacement current.*
+**Time-varying $\vec{E}$ and $\vec{H}$** regenerate each other as waves. *Displacement current.*
 
 </div>
 </div>
 
-<p class="say small" mt-10>Goal: explain each EMC mechanism with <span class="mark">one of Maxwell's equations</span>.</p>
+<p class="say small" mt-6>Goal: link each EMC coupling mechanism to <span class="mark">one of Maxwell's equations</span>.</p>
 
 <!--
-Clock 0:01 to 0:03 (2 min). The three coupling paths of Lecture 1, now with the law behind each.
+Clock 0:03 to 0:05 (2 min). Introduce the motor/sensor problem (students often guess microvolts) and map Lecture 1's coupling paths onto Maxwell's laws.
 -->
 
 ---
@@ -381,7 +367,7 @@ clicks: 1
 
 <div class="eyebrow">Gauss's Laws · Solution L2.1</div>
 
-# A Gaussian Cylinder Does the Work
+# Exploiting Cylindrical Symmetry with Gauss's Law
 
 ::right::
 
@@ -487,7 +473,7 @@ glow: right
   <div>
     <p class="say small">
 
-The circulation of $\vec{H}$ round a closed path equals the current through it.
+The circulation of $\vec{H}$ around a closed path equals the current through it.
 
 </p>
 
@@ -572,7 +558,7 @@ clicks: 1
 
 <div class="eyebrow">Demo · Faraday · Predict</div>
 
-# Drop It from Higher
+# Induced EMF and Rate of Change of Flux
 
 <div class="say small" mt-4 mr-32>
 
@@ -761,6 +747,7 @@ Clock 0:43 to 0:47 (4 min). The bridge to plane waves: Lecture 4 turns these two
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -776,7 +763,7 @@ $\Phi = \dfrac{\mu_0 I \ell}{2\pi}\ln\dfrac{6}{5} = \dfrac{(4\pi\times10^{-7})(1
 
 $|\mathcal{E}| = \Delta\Phi/\Delta t = 0.73\ \mu\text{Wb} / 1\ \mu\text{s} \approx 0.7$ V
 
-Faraday's law gives the three cures: **smaller loop** (twist the pair), **more distance**, **slower edges**.
+Faraday's law identifies three mitigation levers: **reduce loop area** (twist the pair), **increase separation**, and **limit $di/dt$** (slower switching edges).
 
 </div>
 
@@ -785,6 +772,7 @@ Faraday's law gives the three cures: **smaller loop** (twist the pair), **more d
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -815,13 +803,14 @@ glow: right
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. Students often forget the field falls as 1/d; the hand check catches a uniform-field shortcut.
 -->
 
 ---
+part: 4
 glow: left
 ---
 

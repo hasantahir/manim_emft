@@ -78,7 +78,7 @@ $E = 5e^{-j30^\circ}$ V/m.
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
 - Why phasors? *They turn $\partial/\partial t$ into $j\omega$, so the equations become algebra.*
 - Divergence or curl? *Divergence: does the field spread from here? Curl: does it circulate here?*
@@ -92,34 +92,14 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# Fields Round a Wi-Fi Router
-
-<div class="say" mt-8>
-
-A router radiates 100 mW, equally in all directions. **How strong are $E$ and $H$ 3 m away, and which way does the energy flow?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. Students rarely have a feel for V/m; this gives one.
--->
-
----
 glow: right
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
 # How Do Electric and Magnetic Fields Travel?
 
-<div class="grid grid-cols-[1fr_1fr] gap-10 mt-6 items-center">
+<div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
 In a homogeneous, source-free, lossless medium ($\rho_v = 0$, $\sigma = 0$, $\vec{J} = 0$):
@@ -128,15 +108,21 @@ $$\nabla\times\vec{E} = -\mu\frac{\partial\vec{H}}{\partial t}\qquad\text{(Farad
 
 $$\nabla\times\vec{H} = \varepsilon\frac{\partial\vec{E}}{\partial t}\qquad\text{(Maxwell–Ampère)}$$
 
+<p class="say small" mt-4>A changing <span class="hfield">H</span> induces a circulating <span class="efield">E</span>; a changing <span class="efield">E</span> induces a circulating <span class="hfield">H</span>—together they <span class="mark">propagate</span>.</p>
+
 </div>
 <div>
-  <p class="say small">A changing <span class="hfield">H</span> makes a circulating <span class="efield">E</span>; a changing <span class="efield">E</span> makes a circulating <span class="hfield">H</span>.</p>
-  <p class="say small" mt-6>Together they <span class="mark">propagate</span>.</p>
+<div class="try" text-base>
+
+**Today's problem:** A Wi-Fi access point radiates $100\ \text{mW}$ isotropically. **What are the electric and magnetic field strengths $3\ \text{m}$ away, and in which direction does power flow?**
+
+</div>
+<p class="muted" text-base mt-4>We will derive the wave equation, intrinsic impedance $\eta$, and Poynting vector $\vec{S}$ to answer this quantitatively before the end of the lecture.</p>
 </div>
 </div>
 
 <!--
-Clock 0:01 to 0:02. Lecture 2 ended on this pair; today we solve it.
+Clock 0:03 to 0:05 (2 min). Introduce the Wi-Fi field-strength question (builds intuition for V/m and mA/m) and start from the coupled curl equations from Lecture 2.
 -->
 
 ---
@@ -160,7 +146,7 @@ vtitle: E and H regenerate each other
 
 <div class="eyebrow">The Wave Equation</div>
 
-# The Leapfrog
+# Mutual Regeneration of $\vec{E}$ and $\vec{H}$
 
 ::right::
 
@@ -377,6 +363,37 @@ Clock 0:21 to 0:24 (3 min).
 -->
 
 ---
+part: 2
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+
+<div class="eyebrow">Demo · Polarisation · Predict</div>
+
+# Wire-Grid Polariser at 45°
+
+<div class="say small" mt-4 mr-32>
+
+A 10 GHz transmitter and receiver are crossed at 90°, so the detector reads zero. Inserting a wire-grid polariser at 45° between them causes the reading to:
+
+</div>
+
+<div class="grid grid-cols-2 gap-12 mt-6 items-start">
+  <Predict :mono="false" :options="['Stay at zero', 'Rise', 'Fall below zero']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-lg>
+
+A wire grid transmits the $\vec{E}$ component perpendicular to its wires. Oriented at $45^\circ$, it projects $\vec{E}$ onto the $45^\circ$ axis, which in turn has a non-zero component along the receiver: $\cos 45^\circ \cos 45^\circ = 0.5$ of the incident field amplitude.
+
+</div>
+</div>
+
+<!--
+Live demo (about 6 minutes, predict–observe–explain). Kit: 10.5 GHz microwave teaching kit (Gunn transmitter, horn receiver with detector, wire-grid polariser). Relocated into Part 2 so polarisation is demonstrated directly alongside TEM plane-wave geometry.
+-->
+
+---
 layout: section
 no: 3
 chrome: false
@@ -482,40 +499,6 @@ $$\eta = \frac{\eta_0}{\sqrt{\varepsilon_r}}\quad(\mu_r = 1)$$
 
 <!--
 Clock 0:27 to 0:29 (2 min).
--->
-
----
-part: 3
-glow: left
-clicks: 1
----
-
-<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
-
-<div class="eyebrow">Demo · Polarisation · Predict</div>
-
-# A Third Grid
-
-<div class="say small" mt-4 mr-32>
-
-A 10 GHz transmitter and receiver are crossed at 90°, so the meter reads zero. I slide a wire grid at 45° between them. The reading will:
-
-</div>
-
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Stay at zero', 'Rise', 'Fall below zero']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-A grid passes the $\vec{E}$ component across its wires. At 45° it turns $\vec{E}$ halfway, so part of it lines up with the receiver: $\cos 45^\circ\cos 45^\circ = 0.5$ of the field.
-
-Then: a metal plate makes a standing wave; minima every $\lambda/2 \approx 1.4$ cm give $c = 2 \times \text{spacing} \times f$.
-
-</div>
-</div>
-
-<!--
-Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: 10.5 GHz microwave teaching kit (borrow from Physics): Gunn transmitter, horn receiver with meter, wire grid, reflector. Fallback: a filmed microwave-oven chocolate test (lambda / 2 about 6 cm at 2.45 GHz); never run an oven in the theatre.
-To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
 -->
 
 ---
@@ -755,6 +738,7 @@ Clock 0:45 to 0:48 (3 min).
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -777,6 +761,7 @@ The energy flows along $\vec{E}\times\vec{H}$, straight out from the router.
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -784,7 +769,7 @@ glow: right
 
 <div class="eyebrow">Go further with AI</div>
 
-# Simulate the Leapfrog
+# Simulate a 1D FDTD Wave
 
 <div class="say small" mt-3>Have AI write a 1D FDTD simulation of E and H stepping past each other.</div>
 
@@ -807,13 +792,14 @@ glow: right
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. If the pulse blows up, ask the AI about the Courant condition; that is a good learning moment.
 -->
 
 ---
+part: 4
 glow: right
 ---
 

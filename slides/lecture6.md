@@ -79,7 +79,7 @@ $\delta = 1/\sqrt{\pi f\mu_0\sigma} \approx 66\ \mu$m.
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
 - Why does loss make $\eta$ complex? *$\vec{E}$ and $\vec{H}$ fall out of phase when conduction current flows.*
 - Good conductor or full expressions? *Compute $\sigma/\omega\varepsilon$ first: much greater than 1, good conductor.*
@@ -93,58 +93,35 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# A Metal Box That Fails
-
-<div class="say" mt-8>
-
-A laptop's enclosure is 1 mm of aluminium, yet the laptop fails a radiated-emissions test at 1 GHz. **The metal should give well over 100 dB. Where is the field getting out?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. Students will say the metal is too thin; today shows it is the openings.
--->
-
----
 glow: right
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
 # Why Shield?
 
-<div class="grid grid-cols-[1fr_1fr] gap-10 mt-6 items-center">
+<div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-A shield is a conducting barrier between a source and a receptor. It works on the **radiated** coupling path, both ways:
-
-- keeps a product's own emissions inside its enclosure,
-- keeps outside fields away from sensitive circuits.
-
-Its performance is the **shielding effectiveness**
+A shield is a conducting barrier inserted into the **radiated** coupling path—both to contain emissions and to protect susceptible circuits:
 
 $$SE = 20\log_{10}\frac{|E_i|}{|E_t|}\ \text{dB}$$
 
+Every $20\ \text{dB}$ is a factor of ten reduction in field strength.
+
 </div>
 <div>
-  <p class="say small">Every 20 dB is a factor of ten in field strength.</p>
-  <p class="say small" mt-6>
+<div class="try" text-base>
 
-Today we build $SE$ from the plane-wave results of the last two lectures: <span class="mark">impedance</span> and <span class="mark">skin depth</span>.
+**Today's problem:** A laptop enclosure is $1\ \text{mm}$ aluminium—which theoretically provides well over $100\ \text{dB}$ of attenuation at $1\ \text{GHz}$—yet the unit fails radiated-emissions testing. **Where is the field escaping?**
 
-</p>
+</div>
+<p class="say small" mt-5>Today we build $SE$ from <span class="mark">impedance mismatch</span> and <span class="mark">skin depth</span>—and see why apertures dominate.</p>
 </div>
 </div>
 
 <!--
-Clock 0:01 to 0:02. Link back to Lecture 1: source, coupling path, receptor.
+Clock 0:03 to 0:05 (2 min). Link back to Lecture 1 (source, path, receptor) and introduce the enclosure-seam problem.
 -->
 
 ---
@@ -385,7 +362,7 @@ vtitle: Reflection loss
 
 <div class="eyebrow">Reflection Loss</div>
 
-# A Wave Meets a Copper Sheet
+# Normal Incidence on a Copper Sheet
 
 ::right::
 
@@ -622,7 +599,7 @@ clicks: 1
 
 <div class="say small" mt-4 mr-32>
 
-A 2.4 GHz Bluetooth beacon sits inside a metal tin. A phone outside reads its signal strength. Which slot in the lid leaks more?
+A 2.4 GHz Bluetooth beacon sits inside a metallic enclosure while a receiver outside reads its signal strength. Which aperture in the lid leaks more?
 
 </div>
 
@@ -661,7 +638,7 @@ vtitle: Slot leakage
 
 <div class="label">Idea</div>
 
-Currents induced on the shield must flow round a slot of length $l$, and the slot re-radiates on the far side. As $l$ approaches $\lambda/2$ the leakage rises sharply and the shielding vanishes.
+Currents induced on the shield must flow around a slot of length $l$, and the slot re-radiates on the far side. As $l$ approaches $\lambda/2$ the leakage rises sharply and the shielding vanishes.
 
 <div class="label">Learning outcome</div>
 
@@ -713,6 +690,7 @@ Clock 0:44 to 0:48 (4 min).
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -735,6 +713,7 @@ The weakest opening sets the shielding. Keep every opening below $\lambda/20 = 1
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -765,13 +744,14 @@ glow: right
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. Expect the AI to over-rate the metal and under-rate the slot; the slot usually decides it.
 -->
 
 ---
+part: 4
 glow: left
 ---
 

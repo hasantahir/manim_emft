@@ -79,7 +79,7 @@ Around $r = \lambda/2\pi$.
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
 - Why do accelerated charges radiate but steady currents do not? *Only a change in velocity sends a kink out along the field lines.*
 - Why is $R_{rad}$ so small for a short wire? *It scales as $(d\ell/\lambda)^2$.*
@@ -93,55 +93,33 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# Passes Bare, Fails with a Cable
-
-<div class="say" mt-8>
-
-A product passes its radiated-emissions test with nothing plugged in, then fails by 8 dB once its 1 m USB cable is attached. **Nothing inside changed. Why?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. Solved in the exercise Which Current Fails the Test?
--->
-
----
 glow: right
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
-# From Building Block to Real Antennas
+# From Elementary Dipoles to Real Antennas
 
-<div class="grid grid-cols-[1fr_1fr] gap-10 mt-6 items-center">
+<div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-Lecture 9 built the Hertzian dipole: a uniform current on a length $d\ell \ll \lambda$. Real antennas are longer, and their currents are not uniform.
+Lecture 9 developed the Hertzian dipole ($d\ell \ll \lambda$). Real antennas and cables are longer and carry non-uniform currents—yet superposition still applies: sum the delayed fields of short current elements along the conductor.
 
-The same method still works: treat the antenna as many short elements, each with its own current and delay, and add their fields.
-
-Today: one real antenna, how to describe any antenna with a few numbers, what happens with two, and why the cable on your desk is the antenna that matters most in EMC.
+Any conductor carrying current where its length is not negligible compared with $\lambda$ acts as an antenna—including **attached cables**.
 
 </div>
 <div>
-  <p class="say small">
+<div class="try" text-base>
 
-An antenna is anything that carries current at a frequency where its size is not small compared with $\lambda$.
+**Today's problem:** A product passes radiated-emissions testing standalone, then exceeds the limit by $8\ \text{dB}$ once a $1\ \text{m}$ USB cable is attached—with no internal circuit changes. **Why?**
 
-</p>
-  <p class="say small" mt-6>That includes <span class="mark">cables</span>.</p>
+</div>
+<p class="say small" mt-5>Today: half-wave dipoles, directivity, arrays, and why <span class="mark">common-mode cable currents</span> dominate EMC emissions.</p>
 </div>
 </div>
 
 <!--
-Clock 0:01 to 0:02.
+Clock 0:03 to 0:05 (2 min). Introduce the attached-cable compliance problem (resolved quantitatively in Part 4) and motivate superposition from short dipoles to real antennas.
 -->
 
 ---
@@ -504,7 +482,7 @@ You move the two conductors of a cable **twice as close together** (halving $s$)
   <Predict :mono="false" :options="['Differential mode only', 'Common mode only', 'Both modes equally', 'Neither mode']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
   <div v-click="1" text-lg>
 
-Only **differential mode** ($|E_D| \propto s$). Common-mode current flows the same way on both wires, so $|E_C| \propto I_C f L/d$ does **not** depend on $s$—tighter spacing or twisting alone will not cure common-mode radiation.
+Only **differential mode** ($|E_D| \propto s$). Common-mode current flows in the same direction on both conductors, so $|E_C| \propto I_C f L/d$ does **not** depend on $s$—tighter spacing or twisting alone will not suppress common-mode radiation.
 
 </div>
 </div>
@@ -527,7 +505,7 @@ clicks: 1
 
 <div class="say small" mt-4 mr-32>
 
-A spectrum analyser 30 cm from a 1 m USB cable powering a noisy board. I clip a ferrite onto the cable. The emission peak falls by about:
+A spectrum analyser 30 cm from a 1 m USB cable powering an active digital board. Clipping a ferrite choke onto the cable reduces the emission peak by approximately:
 
 </div>
 
@@ -580,7 +558,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
 
-<div class="eyebrow">Antennas in EMC · Exercise</div>
+<div class="eyebrow">Antennas in EMC · Back to the Problem</div>
 
 # Which Current Fails the Test?
 
@@ -590,8 +568,8 @@ clicks: 1
 A 1 m ribbon cable ($s = 1.27$ mm) carries a 30 MHz clock harmonic: $I_D = 20$ mA and a stray $I_C = 20\ \mu$A. The limit is $40$ dB$\mu$V/m at 3 m.
 
 1. Find $|E_D|$ and $|E_C|$ in dB$\mu$V/m.
-2. Which dominates?
-3. Suggest two fixes.
+2. Which mode dominates?
+3. Propose two mitigation measures.
 
 </div>
 <div v-click="1">
@@ -600,9 +578,9 @@ $|E_D| = 101\ \mu$V/m $= 40$ dB$\mu$V/m
 
 $|E_C| = 252\ \mu$V/m $= 48$ dB$\mu$V/m
 
-The common-mode current, a thousand times smaller, fails by 8 dB.
+The common-mode current—a thousand times smaller—exceeds the limit by 8 dB.
 
-Fixes: a ferrite choke on the cable (raises the common-mode impedance), better bonding of the cable screen or ground to the chassis, filtering at the connector, or a shorter cable.
+Mitigation: a ferrite choke on the cable (raises common-mode impedance), low-impedance bonding of the cable shield to the chassis, common-mode filtering at the connector, or a shorter cable.
 
 </div>
 </div>
@@ -673,6 +651,7 @@ Clock 0:43 to 0:47 (4 min including discussion).
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -703,13 +682,14 @@ glow: right
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. This is close to what a graduate EMC engineer would be asked to draft in week one.
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -747,6 +727,7 @@ Clock 0:47 to 0:49.
 -->
 
 ---
+part: 4
 glow: left
 ---
 

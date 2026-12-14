@@ -78,7 +78,7 @@ Along $\vec{E}\times\vec{H}$, that is $+\hat{z}$.
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
 - Why is $\eta$ a resistance if nothing is dissipated? *It is the ratio $E/H$ in a travelling wave, like $Z_0$ of a line.*
 - Peak or RMS in the Poynting vector? *With peak phasors, $S_{av} = \tfrac{1}{2}\mathrm{Re}(\vec{E}\times\vec{H}^*)$.*
@@ -92,51 +92,35 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# Foil Stops a Phone but Not a Hum
-
-<div class="say" mt-8>
-
-Wrap a phone in kitchen foil (16 $\mu$m of aluminium) and calls drop. Hold the same foil next to a 50 Hz transformer and its magnetic field goes straight through. **Why does the same sheet behave so differently?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. This sets up the skin-depth idea and the demo.
--->
-
----
 glow: right
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
 # Real Materials Conduct
 
-<div class="grid grid-cols-[1fr_1fr] gap-10 mt-6 items-center">
+<div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-Last lecture assumed $\sigma = 0$. In a real medium a field drives a conduction current $\vec{J}_c = \sigma\vec{E}$, so Maxwell–Ampère in phasor form becomes
+Lecture 4 assumed $\sigma = 0$. In a real medium an electric field drives a conduction current $\vec{J}_c = \sigma\vec{E}$, so Maxwell–Ampère in phasor form becomes
 
 $$\nabla\times\vec{H} = \sigma\vec{E} + j\omega\varepsilon\vec{E} = (\sigma + j\omega\varepsilon)\,\vec{E}$$
 
-The conduction current turns field energy into heat: the wave is **attenuated**.
+Conduction current dissipates field energy as heat, **attenuating** the wave.
 
 </div>
 <div>
-  <p class="say small">Seawater, soil, PCB laminate, human tissue and metal enclosures are all lossy.</p>
-  <p class="say small" mt-6>The amount of loss decides whether a material <span class="mark">passes</span> a wave or <span class="mark">blocks</span> it.</p>
+<div class="try" text-base>
+
+**Today's problem:** Aluminium foil ($16\ \mu\text{m}$) blocks a mobile-phone signal ($\sim 2\ \text{GHz}$) yet allows a $50\ \text{Hz}$ transformer magnetic field to pass almost unchanged. **Why does the same sheet behave so differently?**
+
+</div>
+<p class="say small" mt-5>The balance of $\sigma$ and $\omega\varepsilon$ determines whether a medium <span class="mark">transmits</span> a wave or <span class="mark">attenuates</span> it.</p>
 </div>
 </div>
 
 <!--
-Clock 0:01 to 0:02. Today's results feed straight into shielding next lecture.
+Clock 0:03 to 0:05 (2 min). Introduce the aluminium-foil problem and transition from lossless to lossy media.
 -->
 
 ---
@@ -211,7 +195,7 @@ vtitle: The propagation factor as a shrinking helix
 
 <div class="label">Idea</div>
 
-The phasor $e^{-\gamma z} = e^{-\alpha z}e^{-j\beta z}$ traced along $z$: $\beta$ turns it round the axis, $\alpha$ pulls it in towards the axis. Its shadow on the real plane is the attenuated cosine.
+The phasor $e^{-\gamma z} = e^{-\alpha z}e^{-j\beta z}$ traced along $z$: $\beta$ turns it around the axis, $\alpha$ pulls it in towards the axis. Its shadow on the real plane is the attenuated cosine.
 
 <div class="label">Learning outcome</div>
 
@@ -482,11 +466,11 @@ clicks: 1
 
 <div class="eyebrow">Demo · Eddy Currents · Predict</div>
 
-# Three Pipes
+# Eddy-Current Damping in Conductors
 
 <div class="say small" mt-4 mr-32>
 
-The same strong magnet is dropped down 1 m pipes of copper, aluminium and plastic. Rank the fall times.
+An identical neodymium magnet is dropped down 1 m tubes of copper, aluminium, and plastic. Rank the fall times from longest to shortest.
 
 </div>
 
@@ -494,9 +478,9 @@ The same strong magnet is dropped down 1 m pipes of copper, aluminium and plasti
   <Predict :mono="false" :options="['Copper slowest, plastic fastest', 'Aluminium slowest, plastic fastest', 'All the same', 'Plastic slowest']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
   <div v-click="1" text-lg>
 
-The moving magnet induces eddy currents that oppose its motion (Lenz). Larger $\sigma$ means larger currents and more drag: copper ($5.8\times10^7$ S/m), then aluminium ($3.5\times10^7$), then plastic (free fall, about 0.45 s).
+The moving magnet induces quasi-static eddy currents that oppose its motion (Faraday–Lenz). Higher conductivity $\sigma$ produces stronger opposing currents: copper ($5.8\times10^7$ S/m), then aluminium ($3.5\times10^7$ S/m), then plastic (free fall, $\approx 0.45$ s).
 
-The same induced currents are what stop a wave entering a conductor within a few $\delta$.
+At RF, those same induced opposing currents confine fields to a thin surface layer of depth $\delta = 1/\sqrt{\pi f \mu \sigma}$.
 
 </div>
 </div>
@@ -730,6 +714,7 @@ Clock 0:47 to 0:48.
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -754,6 +739,7 @@ Low-frequency magnetic shielding needs thick or high-$\mu$ material (next lectur
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -761,7 +747,7 @@ glow: right
 
 <div class="eyebrow">Go further with AI</div>
 
-# A Skin-Depth Explorer
+# Computing Skin Depth Across Materials
 
 <div class="say small" mt-3>Build a tool that compares skin depth for any metal from 50 Hz to 10 GHz.</div>
 
@@ -784,13 +770,14 @@ glow: right
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. The steel result surprises students; it is μr doing the work.
 -->
 
 ---
+part: 4
 glow: left
 ---
 

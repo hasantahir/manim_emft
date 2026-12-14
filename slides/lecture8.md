@@ -79,7 +79,7 @@ The average of its four neighbours.
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
 - Why does the image disappear below the plane? *It only reproduces the field above; below, the field is zero.*
 - Poisson or Laplace? *Poisson where there is charge, Laplace in charge-free regions.*
@@ -93,57 +93,33 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# An Antenna That Wastes Power
-
-<div class="say" mt-8>
-
-A 2.4 GHz chip antenna on a battery-powered sensor measures $20 + j40\ \Omega$. **What fraction of the transmitter's power never leaves, and how can two small parts fix it?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. Battery life ties matching to sustainability.
--->
-
----
 glow: right
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
 # Why Match?
 
-<div class="grid grid-cols-[1fr_1fr] gap-10 mt-6 items-center">
+<div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-When a load $Z_L$ differs from the reference impedance $Z_0$ (usually $50\ \Omega$), part of the incident power is reflected.
+When a load $Z_L$ differs from the reference impedance $Z_0$ (typically $50\ \Omega$), part of the incident power is reflected—reducing power delivered to an antenna and causing ringing on interconnects.
 
-- Less power reaches the load, an antenna for example.
-- Reflections on interconnects cause ringing, which radiates and couples.
-- Instruments, cables and filters are specified for $50\ \Omega$.
-
-A **matching network** of lossless parts transforms $Z_L$ to $Z_0$ at the design frequency.
+A **matching network** of lossless reactive elements transforms $Z_L$ to $Z_0$ at the design frequency.
 
 </div>
 <div>
-  <p class="say small">
+<div class="try" text-base>
 
-Lecture 6 met $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$ for waves. Today the same ratio, for circuits.
+**Today's problem:** A $2.4\ \text{GHz}$ chip antenna on a battery-powered sensor measures $Z_L = 20 + j40\ \Omega$. **What fraction of incident power is reflected, and how can two lumped reactive elements match it to $50\ \Omega$?**
 
-</p>
-  <p class="say small" mt-6>The Smith chart turns every matching calculation into <span class="mark">moves along circles</span>.</p>
+</div>
+<p class="say small" mt-5>The Smith chart turns impedance matching into <span class="mark">trajectories along circles</span>.</p>
 </div>
 </div>
 
 <!--
-Clock 0:01 to 0:02.
+Clock 0:03 to 0:05 (2 min). Link Lecture 6's wave reflection coefficient to circuit matching and introduce the 2.4 GHz chip-antenna problem.
 -->
 
 ---
@@ -378,7 +354,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Lumped Matching</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Two parts,<br><span text="[#E0A82E]">two moves to the centre.</span>
+Two reactive elements,<br><span text="[#E0A82E]">two trajectories to the centre.</span>
 </h1>
 
 ---
@@ -400,7 +376,7 @@ A NanoVNA on the projector shows a 200 Ω load at $r = 4$. I solder a capacitor 
 </div>
 
 <div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Clockwise along its constant-g circle', 'Up along its constant-r circle', 'Straight to the centre', 'Anticlockwise round the chart']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <Predict :mono="false" :options="['Clockwise along its constant-g circle', 'Up along its constant-r circle', 'Straight to the centre', 'Anticlockwise around the chart']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
   <div v-click="1" text-lg>
 
 A shunt element adds susceptance, so $g$ stays at 0.25 and the point swings clockwise onto the $r = 1$ circle at $1 - j1.73$.
@@ -422,17 +398,17 @@ glow: right
 
 <div class="eyebrow">Lumped Matching</div>
 
-# Each Part Moves the Point Along One Circle
+# Impedance Trajectories of Lumped Elements
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-4">
 <div class="compact">
 
-| Part | Adds | Moves along | Direction |
+| Element | Adds | Trajectory | Direction |
 |---|---|---|---|
-| Series L | $+jx$ | constant-$r$ circle | clockwise (up) |
-| Series C | $-jx$ | constant-$r$ circle | anticlockwise (down) |
-| Shunt C | $+jb$ | constant-$g$ circle | clockwise |
-| Shunt L | $-jb$ | constant-$g$ circle | anticlockwise |
+| Series $L$ | $+jx$ | constant-$r$ circle | clockwise (up) |
+| Series $C$ | $-jx$ | constant-$r$ circle | anticlockwise (down) |
+| Shunt $C$ | $+jb$ | constant-$g$ circle | clockwise |
+| Shunt $L$ | $-jb$ | constant-$g$ circle | anticlockwise |
 
 </div>
 <div>
@@ -445,7 +421,7 @@ $$C_{\text{shunt}} = \frac{b}{\omega Z_0},\qquad L_{\text{shunt}} = \frac{Z_0}{\
 
 <p class="say small" mt-2>
 
-Lossless parts never change $r$ (series) or $g$ (shunt).
+Lossless elements leave $r$ invariant (series) or $g$ invariant (shunt).
 
 </p>
 
@@ -453,29 +429,29 @@ Lossless parts never change $r$ (series) or $g$ (shunt).
 </div>
 
 <!--
-Clock 0:24 to 0:27 (3 min). x and b are the normalised changes.
+Clock 0:24 to 0:27 (3 min). x and b are the normalised reactance and susceptance changes.
 -->
 
 ---
 layout: video
 part: 3
 video: /videos/part5/P5-46-ElementMoves.mp4
-vtitle: Series and shunt parts move along circles
+vtitle: Series and shunt elements move along circles
 ---
 
 <div class="eyebrow">Lumped Matching</div>
 
-# Four Parts, Four Moves
+# Four Lumped Elements, Four Trajectories
 
 ::right::
 
 <div class="label">Idea</div>
 
-Starting from $z = 0.5$, each single lossless part (series L, series C, shunt L, shunt C) moves the point along one circle in a set direction.
+Starting from $z = 0.5$, each lossless element (series $L$, series $C$, shunt $L$, shunt $C$) traces a distinct constant-$r$ or constant-$g$ arc.
 
 <div class="label">Learning outcome</div>
 
-Predict the path of a point when a series or shunt L or C is added.
+Predict the Smith-chart trajectory when a series or shunt $L$ or $C$ is added.
 
 <!--
 Clock 0:27 to 0:29 (2 min).
@@ -491,11 +467,11 @@ clicks: 1
 
 <div class="eyebrow">Lumped Matching</div>
 
-# Predict: The Last Move
+# Predict: The Final Trajectory
 
 <div class="say small" mt-6>
 
-An L-network ends with a **series** part next to the source. Along which circle must the point travel on its final move into the centre?
+An L-network ends with a **series** element next to the source. Along which circle must the impedance travel on its final step to the centre?
 
 </div>
 
@@ -503,9 +479,9 @@ An L-network ends with a **series** part next to the source. Along which circle 
   <Predict :options="['The g = 1 circle', 'The r = 1 circle', 'The constant-|Γ| circle', 'The x = 0 line']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
   <div v-click="1" text-lg>
 
-A series part keeps $r$ fixed, and the centre has $r = 1$, so the last move must run along the $r = 1$ circle.
+A series element holds $r$ constant, and the matched centre lies on $r = 1$, so the final step must follow the $r = 1$ circle.
 
-The first (shunt) part must therefore bring the load onto the $r = 1$ circle.
+The first (shunt) element must therefore bring the load onto the $r = 1$ circle.
 
 </div>
 </div>
@@ -528,18 +504,18 @@ glow: right
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
 
-**If $g_L \le 1$** (load **outside** the $g = 1$ circle, including inside $r = 1$): shunt part next to the load.
+**If $g_L \le 1$** (load **outside** the $g = 1$ circle, including inside $r = 1$): shunt element next to the load.
 
-1. Plot $y_L$; slide along its $g$ circle to meet the $r = 1$ circle (read as $z$).
-2. Slide along $r = 1$ to the centre with a series part.
+1. Plot $y_L$; trace along its constant-$g$ circle to intersect $r = 1$ (read as $z$).
+2. Trace along $r = 1$ to the centre with a series element.
 
 </div>
 <div>
 
-**If $r_L \le 1$** (load **outside** the $r = 1$ circle, including inside $g = 1$): mirror the steps, series part next to the load, then shunt.
+**If $r_L \le 1$** (load **outside** the $r = 1$ circle, including inside $g = 1$): mirror the steps—series element next to the load, then shunt.
 
 - Loads **outside both** circles ($r_L \le 1$ and $g_L \le 1$) admit all four networks (two shunt-first, two series-first).
-- Prefer the one with smaller parts, a DC path, or the better bandwidth.
+- Select by practical component values, DC path, or bandwidth.
 
 </div>
 </div>
@@ -563,11 +539,11 @@ vtitle: L-network match with two solutions
 
 <div class="label">Idea</div>
 
-To match $Z_L = 20 + j40\ \Omega$ to $50\ \Omega$ at 1 GHz, the last move must run along $r = 1$. So the first, a shunt part, slides along the load's $g$ circle until it meets $r = 1$. There are two crossings, so two networks.
+To match $Z_L = 20 + j40\ \Omega$ to $50\ \Omega$ at 1 GHz, the final step runs along $r = 1$. The first (shunt) element therefore traces along the load's constant-$g$ circle until it intersects $r = 1$. Two intersections yield two matching networks.
 
 <div class="label">Learning outcome</div>
 
-Find both L-network solutions and convert the moves to component values.
+Find both L-network solutions and convert the normalised trajectories to component values.
 
 <!--
 Clock 0:33 to 0:35 (2 min).
@@ -589,7 +565,7 @@ clicks: 1
 
 $z_L = 0.4 + j0.8$, $y_L = 0.5 - j1.0$
 
-The $g = 0.5$ circle meets $r = 1$ at $y = 0.5 \pm j0.5$.
+The $g = 0.5$ circle intersects $r = 1$ at $y = 0.5 \pm j0.5$.
 
 <div v-click="1">
 
@@ -699,20 +675,21 @@ Clock 0:44 to 0:47 (3 min). More sections, or a path that stays close to the cen
 -->
 
 ---
+part: 4
 glow: right
 ---
 
 <div class="eyebrow">Back to the Problem</div>
 
-# 38% Reflected, Fixed with Two Parts
+# 38% Reflected, Matched with Two Elements
 
 <div class="mt-6" text-lg>
 
 $\Gamma = \dfrac{(20 + j40) - 50}{(20 + j40) + 50} = \dfrac{-30 + j40}{70 + j40}$, $|\Gamma| = 50/80.6 = 0.62$
 
-$|\Gamma|^2 = 0.38$: 38% of the power is reflected, a mismatch loss of about 2.1 dB.
+$|\Gamma|^2 = 0.38$: 38% of the incident power is reflected, a mismatch loss of about 2.1 dB.
 
-An L-network (the worked example today, at 1 GHz) moves the point to the centre of the chart; at 2.4 GHz the same method gives new values.
+An L-network (worked at 1 GHz above) transforms the load to the centre of the chart; at 2.4 GHz the same procedure yields scaled component values.
 
 </div>
 
@@ -721,6 +698,7 @@ An L-network (the worked example today, at 1 GHz) moves the point to the centre 
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -751,13 +729,14 @@ glow: right
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. Have students compare the two L-network solutions; one is usually broader.
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -778,7 +757,7 @@ The Smith chart is the $z$ grid drawn on the $\Gamma$ plane; $y$ is a half-turn 
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
 
-Series parts move along constant $r$, shunt parts along constant $g$; an L-network is two such moves.
+Series elements trace constant-$r$ circles, shunt elements trace constant-$g$ circles; an L-network combines two such trajectories.
 
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>

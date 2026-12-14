@@ -79,7 +79,7 @@ Reflection $R$, absorption $A$, multiple re-reflections $B$.
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
 - Why is a magnetic field near a source hard to shield? *Low wave impedance means little reflection loss.*
 - When can I drop $B$? *When $A$ exceeds about 10 dB.*
@@ -93,55 +93,33 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# Where Does the Return Current Flow?
-
-<div class="say" mt-8>
-
-A PCB trace runs 1 mm above a solid ground plane. **Where in the plane does its return current flow, and what happens if we cut a slot in the plane under the trace?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. Leads into the image method and the EMC image slide.
--->
-
----
 glow: right
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
 # Why Boundary Value Problems?
 
-<div class="grid grid-cols-[1fr_1fr] gap-10 mt-6 items-center">
+<div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-Maxwell's equations hold everywhere, but a real problem is defined by its **edges**: a trace above a ground plane, a cable inside a shield, a box with metal walls.
+Maxwell's equations hold everywhere, but an engineering problem is determined by its **boundaries**: a trace above a ground plane, a cable inside a shield, or a metallic enclosure.
 
-A **boundary value problem** asks: given the equation inside a region and the values on its boundary, what is the field?
-
-- The capacitance and inductance of a PCB trace,
-- the field inside an enclosure,
-- the answers of every EMC field solver,
-
-all come from solving one.
+A **boundary value problem** asks: given the governing PDE inside a region and values on its boundary, what is the field? Trace capacitance, enclosure fields, and numerical field solvers all rest on this framework.
 
 </div>
 <div>
-  <p class="say small">Maxwell's equations tell the field how to vary. The boundary tells it <span class="mark">where to start</span>.</p>
-  <p class="say small" mt-6>Today: the rules at interfaces, the equation inside, and four ways to solve it.</p>
+<div class="try" text-base>
+
+**Today's problem:** A PCB trace runs $1\ \text{mm}$ above a solid ground plane. **How is its return current distributed across the plane, and what happens if a slot cuts the plane beneath the trace?**
+
+</div>
+<p class="say small" mt-5>Maxwell's equations specify how a field varies; <span class="mark">boundary conditions</span> fix the unique solution.</p>
 </div>
 </div>
 
 <!--
-Clock 0:01 to 0:02.
+Clock 0:03 to 0:05 (2 min). Introduce the PCB return-current problem and motivate boundary conditions, Laplace's equation, and image theory.
 -->
 
 ---
@@ -487,9 +465,9 @@ so $\nabla W = 0$ everywhere and $W = 0$.
 </div>
 <div>
 
-- Any method is allowed: guessing, symmetry, images, series, numerics.
-- If the guess fits the equation and the boundary, stop: it is right.
-- The same idea lets a field solver check its own answer.
+- Any valid construction is admissible: trial solution (ansatz), symmetry, images, series, or numerics.
+- Once a solution satisfies both the PDE and all boundary conditions, it is **unique**.
+- The same principle lets a numerical field solver verify convergence.
 
 </div>
 </div>
@@ -855,20 +833,23 @@ Clock 0:45 to 0:48 (3 min).
 -->
 
 ---
+part: 4
 glow: right
 ---
 
 <div class="eyebrow">Back to the Problem</div>
 
-# Right Under the Trace
+# Concentrated Beneath the Trace
 
 <div class="mt-6" text-lg>
 
-By images, the plane's current density follows the field of the trace and its image:
+In the quasi-TEM limit, the high-frequency return-current density on the ground plane follows the same Lorentzian distribution as the electrostatic image charge:
 
-$J_s(x) \propto \dfrac{h}{h^2 + x^2}$, so half the return current flows within $\pm h = \pm 1$ mm of the trace.
+$$J_s(x) \propto \frac{h}{h^2 + x^2}$$
 
-A slot under the trace forces the current round it: a big loop, more inductance, more emission. Never route a fast trace across a split plane.
+Half of the return current flows within $\pm h = \pm 1\ \text{mm}$ directly beneath the trace.
+
+A slot cut under the trace forces return current to detour around it, enlarging the loop area, increasing inductance, and raising radiated emissions. Never route a high-speed trace across a split reference plane.
 
 </div>
 
@@ -877,6 +858,7 @@ A slot under the trace forces the current round it: a big loop, more inductance,
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -907,13 +889,14 @@ glow: right
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. A good extension: ask the AI to add a grounded plane and compare with the method of images.
 -->
 
 ---
+part: 4
 glow: right
 ---
 

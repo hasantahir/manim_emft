@@ -79,10 +79,10 @@ Clockwise (upwards) along its constant-$r$ circle.
 </div>
 <div>
 
-<div class="label">You asked</div>
+<div class="label">Common questions</div>
 
-- Why go to admittance for shunt parts? *Shunt susceptances add, just as series reactances add in impedance.*
-- Which L-network do I pick? *Either; the one with fewer or more practical parts, or the better bandwidth.*
+- Why use admittance for shunt elements? *Shunt susceptances add directly, just as series reactances add in impedance.*
+- Which L-network should I choose? *Prefer practical component values, a required DC path, or wider bandwidth.*
 
 </div>
 </div>
@@ -93,54 +93,38 @@ Clock: first 3 minutes. Retrieval practice: students answer both on paper with n
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Today's Problem</div>
-
-# Does a Short Wire Fail the Test?
-
-<div class="say" mt-8>
-
-A 15 cm wire on a board carries just 10 mA of a 100 MHz harmonic. **Is that enough to fail a radiated-emissions limit 3 m away?**
-
-</div>
-
-<p class="say small" mt-8>Keep it in mind: we solve it with today's ideas before the end of the lecture.</p>
-
-<!--
-1 minute. Solved in the exercise near the end of the lecture (A Short Wire at 100 MHz).
--->
-
----
 glow: right
 ---
 
-<div class="eyebrow">Today</div>
+<div class="eyebrow">Today · Motivating Problem</div>
 
 # Every Changing Current Is an Antenna
 
-<div class="grid grid-cols-[1fr_1fr] gap-10 mt-6 items-center">
+<div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-Antennas are designed to radiate. In EMC most radiators are **unintended**:
+Antennas are designed to radiate. In EMC, most radiators are **unintended**:
 
 - cables carrying stray currents,
 - PCB traces and their return paths,
 - slots and seams in enclosures,
-- heatsinks and brackets.
+- heatsinks and mechanical brackets.
 
-Radiated-emission tests measure the field they produce at 3 m or 10 m. To predict it we start from the current.
+Radiated-emission tests measure the field at $3\ \text{m}$ or $10\ \text{m}$; predicting it starts from the current distribution.
 
 </div>
 <div>
-  <p class="say small">So far the waves arrived from nowhere. Today we find their <span class="mark">source</span>.</p>
-  <p class="say small" mt-6>Lecture 1's radiated coupling path, now with numbers.</p>
+<div class="try" text-base>
+
+**Today's problem:** A $15\ \text{cm}$ conductor on a PCB carries $10\ \text{mA}$ (peak) at a $100\ \text{MHz}$ harmonic. **Is that sufficient to exceed a Class B radiated-emissions limit at $3\ \text{m}$?**
+
+</div>
+<p class="say small" mt-5>Lecture 1's radiated coupling path, now derived from its <span class="mark">current source</span>.</p>
 </div>
 </div>
 
 <!--
-Clock 0:01 to 0:02.
+Clock 0:03 to 0:05 (2 min). Introduce the 15 cm wire problem (resolved quantitatively in Part 4) and motivate radiation from currents.
 -->
 
 ---
@@ -152,7 +136,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Accelerated Charges</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Shake a charge,<br><span text="[#E0A82E]">and the news spreads at c.</span>
+Accelerating a charge<br><span text="[#E0A82E]">launches a disturbance at c.</span>
 </h1>
 
 ---
@@ -199,17 +183,17 @@ vtitle: Radiation from an accelerated charge
 
 <div class="eyebrow">Accelerated Charges</div>
 
-# The Kink in the Field Lines
+# Transverse Field Perturbation
 
 ::right::
 
 <div class="label">Idea</div>
 
-A charge at rest is pushed briefly to the right and stops. Beyond $r = ct$ the lines still point to the old position; inside they point to the new one. In the shell between, drawn from the exact Liénard–Wiechert field, the lines turn sideways: a transverse field falling as $1/r$.
+A charge at rest accelerates briefly and stops. Beyond $r = ct$ the field lines still point to the old position; inside they point to the new one. In the shell between, drawn from the exact Liénard–Wiechert field, the lines acquire a transverse component falling as $1/r$.
 
 <div class="label">Learning outcome</div>
 
-Explain radiation as the outward-travelling news of an acceleration.
+Explain radiation as an outward-propagating transverse field perturbation caused by charge acceleration.
 
 <!--
 Clock 0:05 to 0:07 (2 min).
@@ -256,7 +240,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Retarded Potentials</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-The field arrives<br><span text="[#E0A82E]">a little late.</span>
+Finite propagation delay:<br><span text="[#E0A82E]">retarded potentials.</span>
 </h1>
 
 ---
@@ -286,7 +270,7 @@ In phasor form the delay is a phase factor:
 
 $$\tilde{\vec{A}} = \frac{\mu}{4\pi}\int_v \frac{\tilde{\vec{J}}\,e^{-jkR}}{R}\,dv,\qquad k = \frac{2\pi}{\lambda}$$
 
-The recipe for any antenna:
+General procedure for radiation analysis:
 
 1. current $\to$ $\vec{A}$ (integrate),
 2. $\vec{H} = \frac{1}{\mu}\nabla\times\vec{A}$,
@@ -333,7 +317,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · The Hertzian Dipole</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-The smallest antenna,<br><span text="[#E0A82E]">the building block.</span>
+The elementary radiator:<br><span text="[#E0A82E]">the Hertzian dipole.</span>
 </h1>
 
 ---
@@ -346,7 +330,7 @@ glow: right
 # Fields of a Short Current Element
 
 <div class="grid grid-cols-[1fr_1.4fr] gap-8 mt-2 items-center">
-  <img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 230px" alt="A short current element I d l at the origin along z. A point P at distance r and angle theta from the z axis has a red E theta vector, a blue H phi vector circulating round the z axis, and the Poynting vector S along a r.">
+  <img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 230px" alt="A short current element I d l at the origin along z. A point P at distance r and angle theta from the z axis has a red E theta vector, a blue H phi vector circulating around the z axis, and the Poynting vector S along a r.">
   <div>
 
 A uniform current $I_0$ on a length $d\ell \ll \lambda$ along $z$ gives $A_z = \dfrac{\mu I_0\,d\ell}{4\pi r}e^{-jkr}$, and then
@@ -547,13 +531,13 @@ vtitle: Radiation pattern in 3D and in dB
 
 <div class="eyebrow">The Hertzian Dipole</div>
 
-# The Doughnut
+# The Toroidal Radiation Pattern
 
 ::right::
 
 <div class="label">Idea</div>
 
-The E-plane cut, $\sin^2\theta$, swept round the dipole axis fills a doughnut. On a decibel polar plot the nulls deepen and the half-power beamwidth reads $90^\circ$.
+Sweeping the E-plane pattern $\sin^2\theta$ around the dipole axis forms a toroidal (doughnut-shaped) 3D pattern. On a decibel polar plot the axial nulls deepen and the half-power beamwidth reads $90^\circ$.
 
 <div class="label">Learning outcome</div>
 
@@ -643,7 +627,7 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
 
-<div class="eyebrow">Radiated Power · Exercise</div>
+<div class="eyebrow">Radiated Power · Back to the Problem</div>
 
 # A Short Wire at 100 MHz
 
@@ -675,6 +659,7 @@ Clock 0:42 to 0:48 (6 min). The limit quoted is the FCC Class B value for 88 to 
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -684,7 +669,7 @@ glow: right
 
 # Patterns for Any Dipole
 
-<div class="say small" mt-3>Plot radiation patterns for any dipole length and watch the doughnut change.</div>
+<div class="say small" mt-3>Plot far-field radiation patterns for varying dipole lengths and observe how the pattern evolves.</div>
 
 <div grid grid-cols-2 gap-8 mt-6>
 <div class="prompt">
@@ -698,20 +683,21 @@ glow: right
 
 **Then verify it**
 
-- Short dipole: sin θ and D = 1.5
-- Half-wave dipole: D ≈ 1.64
-- Compare with the doughnut demo
+- Short dipole: $\sin\theta$ pattern and $D = 1.5$
+- Half-wave dipole: $D \approx 1.64$
+- Compare with the dipole rotation measurement ($|S_{21}|$ vs. angle)
 
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 2 minutes in class; the task itself is after the lecture. Beyond L = 1.25λ the main lobe splits; let students find it themselves.
 -->
 
 ---
+part: 4
 glow: left
 ---
 
@@ -732,7 +718,7 @@ Fields follow the current with the delay $e^{-jkr}$; the near/far boundary is $r
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
 
-A short dipole radiates $E_\theta \propto \sin\theta/r$: a doughnut with a $90^\circ$ beamwidth.
+A short dipole radiates $E_\theta \propto \sin\theta/r$: a toroidal pattern with a $90^\circ$ half-power beamwidth.
 
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>

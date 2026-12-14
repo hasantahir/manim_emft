@@ -6,7 +6,7 @@ info: |
   of every interference problem, the four coupling paths, and why fast edges radiate.
   Hasan T Abbas, University of Glasgow.
 lectureTag: 'ENG3023 · Lecture 1'
-parts: ['The Course', 'What Is EMC?', 'Coupling Paths', 'Spectra and Cures']
+parts: ['The Course', 'What Is EMC?', 'Coupling Paths', 'Spectra and Mitigation']
 highlighter: shiki
 colorSchema: light
 transition: fade-out
@@ -39,7 +39,7 @@ Opening, 0:00 to 0:03: three questions for today.
 Part 1, the course, 0:03 to 0:10.
 Part 2, what is EMC, 0:10 to 0:22.
 Part 3, coupling paths, 0:22 to 0:36, four short videos.
-Part 4, spectra and cures, 0:36 to 0:47, two short videos.
+Part 4, spectra and mitigation, 0:36 to 0:47, two short videos.
 Close, 0:47 to 0:50.
 
 VIDEOS. Every video is about 30 seconds with no sound. Play it once without talking, then say the learning outcome in one sentence. If time is short, skip the radiated-coupling video (it returns in the antennas lectures).
@@ -59,7 +59,7 @@ clicks: 3
 <div class="flex flex-col gap-6 mt-6">
   <div v-click="1" class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span><b class="say small">Why can a TV booster disturb an aircraft?</b> <span text-lg>Every interference problem has a source, a path and a receptor.</span></span></div>
   <div v-click="2" class="numrow"><span class="big-number text-gradient" text-4xl>2</span><span><b class="say small">How does energy get from one circuit to another?</b> <span text-lg>Four coupling paths: shared impedance, electric field, magnetic field, radiation.</span></span></div>
-  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span><b class="say small">Why do fast digital edges cause trouble?</b> <span text-lg>Their spectrum reaches high frequencies, where wires radiate.</span></span></div>
+  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span><b class="say small">Why do fast digital edges cause electromagnetic emissions?</b> <span text-lg>Their spectrum extends to high frequencies, where conductors radiate efficiently.</span></span></div>
 </div>
 
 <p class="say small" mt-8>By the end you should be able to <span class="mark">name the source, path and receptor</span> of any interference problem.</p>
@@ -102,7 +102,7 @@ glow: left
 <div>
   <div class="label">The examination</div>
   <ul>
-    <li>Same format as last year: two sections.</li>
+    <li>Two sections (100 marks total):</li>
     <li><b>Section A</b>: attempt all questions (50 marks).</li>
     <li><b>Section B</b>: answer two of three questions (50 marks).</li>
   </ul>
@@ -164,7 +164,7 @@ glow: left
 
 <ul mt-8>
   <li>Timetabled practical sessions; all three labs run concurrently.</li>
-  <li>Each lab report answers 10 to 20 questions (shown in <b><i>bold italic</i></b> in the lab sheet).</li>
+  <li>Each lab report answers the assessed questions (marked in <b><i>bold italic</i></b> in the lab sheet).</li>
 </ul>
 
 <!--
@@ -285,41 +285,18 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">What Is EMC?</div>
+<div class="eyebrow">What Is EMC? · Case Study</div>
 
-# A Real Case: a TV Booster and an Aircraft
+# A TV Booster and an Aircraft
 
-<div class="grid grid-cols-[1.5fr_1fr] gap-10 mt-6 items-center">
-  <Video src="/videos/external/emi-story-550.mp4" title="EMI story 550: a boy's TV booster interfered with aircraft" />
-  <div>
-    <p class="say small">A faulty TV antenna booster in a house near an airport <span class="mark">radiated</span> on frequencies used by aircraft.</p>
-    <p text-lg mt-6>Nothing was connected to the aircraft. The interference travelled <b>through the air</b>.</p>
-  </div>
-</div>
+<img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-4" style="height: 295px" alt="A house with a roof aerial and a TV booster on the wall radiates electric-field wavefronts, drawn in red, towards a climbing aircraft. Labels underneath: source (emission), path (air, by radiation), receptor (immunity).">
+
+<p class="say small text-center" mt-4>A faulty domestic TV antenna booster near an airport radiated in the aviation band: <span class="mark">emission</span> at the source, a <span class="mark">radiated path</span> through the air, and a <span class="mark">receptor</span> with insufficient immunity.</p>
 
 <!--
-Clock 0:13 to 0:15 (2 min).
+Clock 0:13 to 0:16 (3 min).
 
-The cartoon video "EMI Story No 550" from last year's deck. It is not in the public repository (third-party content): copy it to slides/public/videos/external/emi-story-550.mp4 on the lecture machine and the placeholder becomes the video.
--->
-
----
-part: 2
-glow: right
----
-
-<div class="eyebrow">What Is EMC?</div>
-
-# So What Is It About?
-
-<img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-6" style="height: 300px" alt="A house with a roof aerial and a TV booster on the wall radiates electric-field wavefronts, drawn in red, towards a climbing aircraft. Labels underneath: source (emission), path (air, by radiation), receptor (immunity).">
-
-<p class="say small text-center" mt-6>Emission at the <span class="mark">source</span>, a <span class="mark">path</span> through the air, and a <span class="mark">receptor</span> without enough immunity.</p>
-
-<!--
-Clock 0:15 to 0:16 (1 min).
-
-Map the story onto three words. Emission is what the source puts out; immunity is how much a receptor can tolerate. Every EMC standard sets limits on one or the other.
+Map the case study onto three terms: emission is what the source radiates or conducts; immunity is what the receptor can tolerate. Every EMC standard sets limits on one or the other. (Optional offline clip: EMI Story No. 550 if played locally in theatre.)
 -->
 
 ---
@@ -428,11 +405,11 @@ clicks: 1
 
 <div class="eyebrow">Demo · Coupling Paths · Predict</div>
 
-# Which One Is Loudest?
+# Which Device Produces the Strongest Emission?
 
 <div class="say small" mt-4 mr-32>
 
-A cheap AM radio, tuned between stations, meets three everyday devices at 10 cm. Which will it hear loudest?
+A portable AM receiver, tuned between stations, is placed 10 cm from three everyday devices. Which produces the strongest interference?
 
 </div>
 
@@ -440,7 +417,7 @@ A cheap AM radio, tuned between stations, meets three everyday devices at 10 cm.
   <Predict :mono="false" :options="['Laptop charger', 'LED driver', 'Microcontroller board', 'None of them']" :answer="-1" :reveal="$nav.isPrintMode || $clicks >= 1" />
   <div v-click="1" text-lg>
 
-There is no single right answer: it depends on the device. For the loudest one, name the **source** (switching node), the **path** (radiated, or conducted along the cable) and the **receptor** (the radio's ferrite rod).
+There is no single right answer: it depends on the switching topology and filtering of each device. For the strongest emitter, identify the **source** (switching node), the **path** (radiated, or conducted along the cable) and the **receptor** (the receiver's ferrite-rod antenna).
 
 </div>
 </div>
@@ -495,7 +472,7 @@ $$v_{\text{noise}} = I_S\, Z_c$$
 <!--
 Clock 0:24 to 0:26 (2 min).
 
-Play the video once without talking. Then: the shared conductor is not a perfect zero-volt reference; it has resistance and, at high frequency, inductance. Any current of the source circuit through it appears in the receptor loop. Cure: separate returns, or a solid ground plane so that Z_c is tiny.
+Play the video once without talking. Then: the shared conductor is not a perfect zero-volt reference; it has resistance and, at high frequency, inductance. Any current of the source circuit through it appears in the receptor loop. Mitigation: separate return paths, or a solid ground plane so that Z_c is minimal.
 -->
 
 ---
@@ -632,7 +609,7 @@ clicks: 1
   <Predict :mono="false" :options="['Common impedance', 'Electric field', 'Magnetic field', 'Radiated']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
   <div v-click="1" text-lg>
 
-The motor current flows through the <b>shared</b> ground track. Its voltage drop $I\,Z_c$ adds to the sensor signal. Cure: give the motor its own return.
+The motor current flows through the <b>shared</b> ground track. Its voltage drop $I\,Z_c$ adds to the sensor signal. Mitigation: provide a dedicated return path for the motor.
 
 </div>
 </div>
@@ -649,7 +626,7 @@ no: 4
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Spectra and Cures</div>
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Spectra and Mitigation</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
 Fast edges carry<br><span text="[#E0A82E]">high frequencies.</span>
@@ -721,7 +698,7 @@ clicks: 1
 
 <div class="say small" mt-4 mr-32>
 
-A square wave from a microcontroller on the scope's FFT. I switch in an RC filter that doubles the rise time. Well above $1/\pi t_r$, the harmonics change by about:
+A microcontroller clock is displayed on an oscilloscope FFT. Switching in an RC low-pass filter doubles the rise time $\tau_r$. Well above $f_2 = 1/(\pi\tau_r)$, the harmonic amplitude changes by approximately:
 
 </div>
 
@@ -729,7 +706,7 @@ A square wave from a microcontroller on the scope's FFT. I switch in an RC filte
   <Predict :mono="false" :options="['0 dB', '-3 dB', '-6 dB', '-20 dB']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
   <div v-click="1" text-lg>
 
-Above $f_2 = 1/\pi t_r$ the envelope falls at $-40$ dB/decade and scales as $1/t_r$. Doubling $t_r$ halves the amplitude there: $20\log_{10}(1/2) \approx -6$ dB.
+Above $f_2 = 1/(\pi\tau_r)$ the envelope falls at $-40$ dB/decade and scales as $1/\tau_r$. Doubling $\tau_r$ halves the amplitude there: $20\log_{10}(1/2) \approx -6$ dB.
 
 </div>
 </div>
@@ -744,15 +721,15 @@ part: 4
 glow: left
 ---
 
-<div class="eyebrow">Spectra</div>
+<div class="eyebrow">Spectra · Worked Example</div>
 
-# Slower Edges, Quieter Spectrum
+# Slower Edges, Lower High-Frequency Emissions
 
-<img :src="'figures/lecture1/trapezoid-bound.svg'" class="fig mt-2" style="height: 300px" alt="Left: one period T of a trapezoidal pulse of amplitude A and width tau measured at half height, drawn with a fast rise time of 10 ns (solid navy) and a slow one of 50 ns (dashed teal). Right: the bound on its spectrum in dB against log frequency: flat at 2 A tau over T, falling at minus 20 dB per decade above 1 over pi tau, and at minus 40 dB per decade above 1 over pi tau_r. The slow edge turns down earlier, so its high-frequency content is lower.">
+<img :src="'figures/lecture1/trapezoid-bound.svg'" class="fig mt-2" style="height: 270px" alt="Left: one period T of a trapezoidal pulse of amplitude A and width tau measured at half height, drawn with a fast rise time of 10 ns (solid navy) and a slow one of 50 ns (dashed teal). Right: the bound on its spectrum in dB against log frequency: flat at 2 A tau over T, falling at minus 20 dB per decade above 1 over pi tau, and at minus 40 dB per decade above 1 over pi tau_r. The slow edge turns down earlier, so its high-frequency content is lower.">
 
-<div class="say small text-center" mt-4>
+<div class="say small text-center" mt-3>
 
-Edges five times slower: the second corner moves five times lower, and every harmonic above $1/\pi\tau_r$ drops by $20\log_{10}5 \approx$ <span class="mark">14 dB</span>.
+Increasing $\tau_r$ from $10\ \text{ns}$ to $50\ \text{ns}$ lowers $f_2 = 1/(\pi\tau_r)$ from **$31.8\ \text{MHz}$ to $6.4\ \text{MHz}$**, cutting every harmonic above $31.8\ \text{MHz}$ by $20\log_{10}(5) \approx$ <span class="mark">14 dB</span>.
 
 </div>
 
@@ -795,7 +772,7 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Cures</div>
+<div class="eyebrow">Mitigation</div>
 
 # Three Ways to Prevent Interference
 
@@ -870,78 +847,30 @@ part: 4
 glow: left
 ---
 
-<div class="eyebrow">Why It Matters</div>
+<div class="eyebrow">Historical Context</div>
 
-# Wherever There Is an Electronic Device
-
-<div class="grid grid-cols-[1fr_1.6fr] gap-10 mt-6 items-center">
-<div>
-  <ul text-lg>
-    <li>Automobiles and electric vehicles</li>
-    <li>Telecommunications</li>
-    <li>Defence and security</li>
-    <li>Medical diagnosis and treatment</li>
-    <li>Aerospace</li>
-  </ul>
-  <p class="say small" mt-6>The spectrum is <span class="mark">valuable</span>: the UK 4G auction (2013) raised £2.34 billion.</p>
-</div>
-<div>
-  <img :src="'figures/lecture1/band-plan.svg'" class="fig" style="height: 230px" alt="The UK 2018 spectrum award. The 3.4 GHz band from 3410 to 3600 MHz is split between Vodafone (3410 to 3460), Three (3460 to 3480), UK Broadband (3480 to 3500), Telefonica (3500 to 3540), EE (3540 to 3580) and UK Broadband (3580 to 3600). The 2.3 GHz band, 2350 to 2390 MHz, went to Telefonica. 190 MHz in total sold for about 1.37 billion pounds.">
-  <p class="footnote text-center" mt-2>Ofcom's 2018 award of the 2.3 and 3.4 GHz bands (for 4G and 5G)</p>
-</div>
-</div>
-
-<!--
-Clock (spare, if time).
-
-Every operator pays for a slice of spectrum and expects nobody else to pollute it. Ofcom's UK frequency allocation table runs to well over a hundred pages. Emissions limits protect these investments.
--->
-
----
-part: 4
-glow: right
----
-
-<div class="eyebrow">History</div>
-
-# A Glance at the History of EMC
-
-<img :src="'figures/lecture1/timeline.svg'" class="fig mt-8" style="height: 260px" alt="Timeline: 1865, Maxwell's equations predict electromagnetic waves; 1887, Hertz makes and detects radio waves; 1901, Marconi crosses the Atlantic; 1920s, broadcast radio and interference as noise; 1940s, radar in wartime and radiated susceptibility; 1960s and 70s, integrated circuits bring ESD, EMP and power-line transients; 1996, the EU EMC Directive comes into force, now the UK EMC Regulations 2016; today, phones, IoT, medical devices and electric vehicles, with simulation tools in every design.">
-
-<!--
-Clock (spare, if time).
-
-EMC began with Hertz and Marconi; radio broadcasting turned interference into "noise"; radar in the two world wars made radiated susceptibility a military problem; integrated circuits brought ESD, EMP and power-line transients; modelling tools over the last twenty years changed how EMC is designed in. Next: portable and medical electronics, IoT and robotics, low-power, high-density electronics.
--->
-
----
-part: 4
-glow: left
----
-
-<div class="eyebrow">Hall of Fame</div>
-
-# James Clerk Maxwell (1831 to 1879)
+# James Clerk Maxwell (1831–1879)
 
 <div class="grid grid-cols-[1fr_1.6fr] gap-12 mt-6 items-center">
   <img :src="'assets/maxwell.jpg'" class="mx-auto" style="height: 340px; border-radius: 6px" alt="Photograph of James Clerk Maxwell in later life, with a full white beard.">
   <div>
-    <p class="say small">A Scot who unified electricity, magnetism and light, and predicted electromagnetic waves.</p>
+    <p class="say small">A Scottish physicist who unified electricity, magnetism and light, and predicted electromagnetic waves.</p>
     <ul mt-6>
-      <li>First paper at 14; professor at 25.</li>
+      <li>First published paper at 14; professor at 25.</li>
       <li><i>A Dynamical Theory of the Electromagnetic Field</i>, 1865.</li>
-      <li>Every coupling path today is one of his equations. That is Lecture 2.</li>
+      <li>Each coupling path introduced today corresponds to one of his equations (Lecture 2).</li>
     </ul>
   </div>
 </div>
 
 <!--
-Clock 0:47 to 0:48 (1 min).
+Clock 0:46 to 0:47 (1 min).
 
-Born in Edinburgh, studied at Edinburgh and Cambridge, professor at Marischal College, Aberdeen at 25 (Lord Kelvin became professor at Glasgow at 22). His 1865 paper turned Faraday's "lines of force" into fields. Died at 48. Videos: youtube.com/watch?v=DlMufPAtf4M (Kathy Loves Physics) and youtube.com/watch?v=v40OcJ7rfSE (Gresham College).
+Born in Edinburgh, studied at Edinburgh and Cambridge, professor at Marischal College, Aberdeen at 25 (Lord Kelvin became professor at Glasgow at 22). His 1865 paper turned Faraday's "lines of force" into fields. Died at 48.
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -949,36 +878,37 @@ glow: right
 
 <div class="eyebrow">Go further with AI</div>
 
-# Your Own Spectrum Plotter
+# Build a Trapezoidal Spectrum Plotter
 
-<div class="say small" mt-3>Build a tool that shows how rise time shapes the spectrum of any clock.</div>
+<div class="say small" mt-3>Write a short script showing how rise time $\tau_r$ shapes the harmonic envelope of a digital clock.</div>
 
 <div grid grid-cols-2 gap-8 mt-6>
 <div class="prompt">
 
 **Start from a prompt like**
 
-“Write a Python script that plots the spectrum envelope of a trapezoidal clock with frequency f, duty cycle 50% and rise time tr, on log-log axes, with both corner frequencies marked. Let me change tr with a slider.”
+“Write a Python script that plots the spectrum envelope of a trapezoidal clock with frequency f, duty cycle 50% and rise time tau_r, on log-log axes, with both corner frequencies marked. Let me vary tau_r interactively.”
 
 </div>
 <div class="verify">
 
 **Then verify it**
 
-- Corners at 1/(πτ) and 1/(πtr), slopes −20 and −40 dB/decade
-- Halve tr: the second corner moves up by 2×
-- Compare with the tinySA trace from today's demo
+- Corner frequencies at $1/(\pi\tau)$ and $1/(\pi\tau_r)$; slopes $-20$ and $-40$ dB/decade
+- Halving $\tau_r$ shifts the second corner up by $2\times$
+- Compare against the oscilloscope FFT / spectrum analyser trace
 
 </div>
 </div>
 
-<div class="ai-foot">Copilot is free with your UofG account. Note the tool and the prompt that worked, and add good prompts to the class library.</div>
+<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
-2 minutes in class; the task itself is after the lecture. Point out that the script would take an hour by hand and five minutes with AI; the learning is in the checks.
+Clock 0:47 to 0:48 (1 min in class; the task itself is after the lecture). The learning is in checking the output against hand calculations.
 -->
 
 ---
+part: 4
 glow: right
 ---
 
@@ -987,7 +917,7 @@ glow: right
 # What to Remember
 
 <div class="flex flex-col gap-5 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span text-lg>Every EMC problem has a <b>source</b>, a <b>coupling path</b> and a <b>receptor</b>. Weaken one and the problem goes.</span></div>
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span text-lg>Every EMC problem has a <b>source</b>, a <b>coupling path</b> and a <b>receptor</b>; attenuating any one suppresses the interference.</span></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
 
 Four paths: <b>common impedance</b>, <b class="efield">electric field</b> ($C\,dv/dt$), <b class="hfield">magnetic field</b> ($M\,di/dt$), <b>radiation</b>.
