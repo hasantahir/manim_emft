@@ -22,17 +22,17 @@ Manim and Blender animations of this repository.
 
 ## Run
 
-    npm install
-    npm run dev:l1          # present from http://localhost:3030 (o = overview, p = presenter view)
-    npm run build:l1        # static site in dist/lecture1
-    npm run build:site      # build all 12 decks + landing page + handouts into dist/
-    npm run export:l1       # tagged accessible PDF lecture1.pdf (needs python3 + pikepdf)
-    npm run export:all      # export tagged accessible PDFs for all 12 decks
-    # likewise dev:l2 ... dev:l10, dev:t1, dev:t2 for the other lectures and tutorials
-    npm run figures         # rebuild every TikZ figure across lecture* and tutorial*
-    npm run collect:videos  # copy rendered Manim/Blender MP4s into public/videos/
-    npm run captions        # regenerate WebVTT captions and video-transcripts.html
-    npm run check:contrast  # WCAG 2.1 AA contrast audit against a built deck
+From the **repository root**, use the [`Makefile`](../Makefile) to build videos, figures, slides, and Moodle PDFs for any lecture in one command:
+
+```bash
+make l1             # render Lecture 1 videos + build figures + compile slides
+make dev-l1         # present Lecture 1 live at http://localhost:3030 (o = overview, p = presenter view)
+make pdf-l1         # export tagged accessible PDF slides/lecture1.pdf
+make site           # build all 12 decks + landing page + handouts into slides/dist/
+make help           # full target list (l1..l10, t1, t2, QUALITY=l, BLENDER=1, etc.)
+```
+
+Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).
 
 Every slide's speaker notes begin with its clock window (50-minute lecture). In denser
 decks (Lectures 7 and 8), optional revision clips are badged `Self-study clip` so they can
