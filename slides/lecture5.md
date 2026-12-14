@@ -116,7 +116,11 @@ Conduction current dissipates field energy as heat, **attenuating** the wave.
 **Today's problem:** Aluminium foil ($16\ \mu\text{m}$) blocks a mobile-phone signal ($\sim 2\ \text{GHz}$) yet allows a $50\ \text{Hz}$ transformer magnetic field to pass almost unchanged. **Why does the same sheet behave so differently?**
 
 </div>
-<p class="say small" mt-5>The balance of $\sigma$ and $\omega\varepsilon$ determines whether a medium <span class="mark">transmits</span> a wave or <span class="mark">attenuates</span> it.</p>
+<div class="say small" mt-5>
+
+The balance of $\sigma$ and $\omega\varepsilon$ determines whether a medium <span class="mark">transmits</span> a wave or <span class="mark">attenuates</span> it.
+
+</div>
 </div>
 </div>
 
@@ -678,7 +682,11 @@ Since $80$ dB $= 9.21$ Np, the depth is $z = 9.21/\alpha = 9.21\,\delta$ in each
 | 10 MHz | 12.6 | 0.733 m |
 | 100 MHz* | 39.7 | 0.232 m |
 
-<p class="footnote mt-2">*Good-conductor estimate; as in Exercise L5.1, $\tan\theta \approx 8.9$ at 100 MHz, so exact $\alpha = 37.6$ Np/m and $z = 0.245$ m.</p>
+<div class="footnote mt-2">
+
+*Good-conductor estimate; as in Exercise L5.1, $\tan\theta \approx 8.9$ at 100 MHz, so exact $\alpha = 37.6$ Np/m and $z = 0.245$ m.
+
+</div>
 
 </div>
 </div>

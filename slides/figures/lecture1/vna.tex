@@ -1,28 +1,43 @@
-\documentclass[tikz,border=6pt]{standalone}
+\documentclass[tikz,border=8pt]{standalone}
 \input{emc-style}
 \begin{document}
-\begin{tikzpicture}
-  % instrument
-  \draw[line width=1.6pt, fill=white, rounded corners=4pt] (0,0) rectangle (7,3.6);
-  \draw[line width=1.2pt, fill=fog] (0.4,0.9) rectangle (4.2,3.2);
-  % screen trace (S21 like)
-  \draw[teal, line width=1.4pt, smooth, samples=80, domain=0.6:4.0] plot (\x, {2.6-0.9*exp(-((\x-2.4)^2)/0.25)});
-  \draw[ink!50, line width=0.6pt] (0.6,1.2) -- (4.0,1.2);
-  \node[font=\sffamily\scriptsize, text=teal] at (2.3,2.95) {$|S_{21}|$};
-  \foreach \x in {4.8,5.4,6.0} \foreach \y in {2.9,2.4,1.9} \draw[line width=0.8pt, fill=fog] (\x,\y) circle (0.16);
-  \node[font=\sffamily\scriptsize\bfseries] at (5.4,3.35) {VNA};
-  % ports
-  \foreach \x/\p in {1.5/1,5.5/2} {
-     \draw[line width=1.3pt, fill=goldL!50] (\x-0.25,0) rectangle (\x+0.25,0.35);
-     \node[font=\sffamily\scriptsize] at (\x,0.6) {port \p};
+\begin{tikzpicture}[line cap=round, line join=round]
+  % Instrument chassis
+  \draw[line width=1.5pt, fill=white, rounded corners=5pt] (0,0) rectangle (7.2,3.7);
+  % Display bezel & subtle graticule
+  \draw[line width=1.15pt, fill=fog!65, rounded corners=2pt] (0.4,0.9) rectangle (4.3,3.25);
+  \foreach \y in {1.45, 2.0, 2.55} \draw[ink!18, line width=0.5pt] (0.45,\y) -- (4.25,\y);
+  \foreach \x in {1.35, 2.35, 3.35} \draw[ink!18, line width=0.5pt] (\x,0.95) -- (\x,3.20);
+  % S21 notch trace
+  \draw[teal, line width=1.5pt, smooth, samples=80, domain=0.6:4.1]
+    plot (\x, {2.65 - 1.0*exp(-((\x-2.35)^2)/0.26)});
+  \node[font=\sffamily\scriptsize\bfseries, text=teal] at (2.35,3.0) {$|S_{21}|$};
+  % Keypad buttons
+  \foreach \x in {4.9,5.55,6.2} \foreach \y in {2.85,2.3,1.75}
+    \draw[line width=0.8pt, fill=fog] (\x,\y) circle (0.16);
+  \node[font=\sffamily\scriptsize\bfseries] at (5.55,3.38) {VNA};
+
+  % Coaxial ports
+  \foreach \x/\p in {1.5/1, 5.7/2} {
+    \draw[line width=1.25pt, fill=goldL!55] (\x-0.25,0) rectangle (\x+0.25,0.36);
+    \node[font=\sffamily\scriptsize] at (\x,0.62) {port \p};
   }
-  % cables and device under test
-  \draw[line width=2.2pt, sky!80!ink] (1.5,0) .. controls (1.5,-1.2) and (2.0,-1.6) .. (2.8,-1.6);
-  \draw[line width=2.2pt, sky!80!ink] (5.5,0) .. controls (5.5,-1.2) and (5.0,-1.6) .. (4.2,-1.6);
-  \node[draw=ink, fill=goldL!45, line width=1.3pt, minimum width=1.4cm, minimum height=0.7cm, font=\sffamily\scriptsize\bfseries] (D) at (3.5,-1.6) {DUT};
-  % signal arrows
-  \draw[->, line width=1.1pt, efield] (2.2,-2.15) -- node[below, font=\sffamily\scriptsize] {incident} (3.1,-2.15);
-  \draw[->, line width=1.1pt, ink] (2.95,-2.65) -- node[below, font=\sffamily\scriptsize] {reflected, $S_{11}$} (2.05,-2.65);
-  \draw[->, line width=1.1pt, teal] (3.9,-2.15) -- node[below, font=\sffamily\scriptsize] {transmitted, $S_{21}$} (4.8,-2.15);
+
+  % Coaxial test cables and DUT
+  \draw[line width=2.2pt, sky!75!ink] (1.5,0) .. controls (1.5,-1.15) and (2.0,-1.55) .. (2.85,-1.55);
+  \draw[line width=2.2pt, sky!75!ink] (5.7,0) .. controls (5.7,-1.15) and (5.2,-1.55) .. (4.35,-1.55);
+  \node[draw=ink, fill=goldL!45, rounded corners=2.5pt, line width=1.3pt,
+        minimum width=1.5cm, minimum height=0.72cm,
+        font=\sffamily\scriptsize\bfseries] (D) at (3.6,-1.55) {DUT};
+
+  % Clean, well-spaced wave arrows
+  \draw[-{Stealth[length=6pt]}, line width=1.2pt, efield] (1.75,-2.22) -- (3.05,-2.22);
+  \node[font=\sffamily\scriptsize, text=efield, anchor=north] at (2.4,-2.28) {incident};
+
+  \draw[-{Stealth[length=6pt]}, line width=1.2pt, ink] (3.05,-2.88) -- (1.75,-2.88);
+  \node[font=\sffamily\scriptsize, text=ink, anchor=north] at (2.4,-2.94) {reflected, $S_{11}$};
+
+  \draw[-{Stealth[length=6pt]}, line width=1.2pt, teal] (4.15,-2.22) -- (5.45,-2.22);
+  \node[font=\sffamily\scriptsize, text=teal, anchor=north] at (4.8,-2.28) {transmitted, $S_{21}$};
 \end{tikzpicture}
 \end{document}

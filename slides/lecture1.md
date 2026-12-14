@@ -58,17 +58,17 @@ clicks: 3
 # Three Questions for Today
 
 <div class="flex flex-col gap-6 mt-6">
-  <div v-click="1" class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span><b class="say small">Why can a TV booster disturb an aircraft?</b> <span text-lg>Every interference problem has a source, a path and a receptor.</span></span></div>
-  <div v-click="2" class="numrow"><span class="big-number text-gradient" text-4xl>2</span><span><b class="say small">How does energy get from one circuit to another?</b> <span text-lg>Four coupling paths: shared impedance, electric field, magnetic field, radiation.</span></span></div>
-  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span><b class="say small">Why do fast digital edges cause electromagnetic emissions?</b> <span text-lg>Their spectrum extends to high frequencies, where conductors radiate efficiently.</span></span></div>
+  <div v-click="1" class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span><b class="say small">Have you ever wondered why phones must be placed in airplane mode during take-off and landing?</b> <span text-lg>Radiated emissions can couple into sensitive avionics and navigation receivers.</span></span></div>
+  <div v-click="2" class="numrow"><span class="big-number text-gradient" text-4xl>2</span><span><b class="say small">Why are mobile phones restricted on petrol-station forecourts whilst refuelling?</b> <span text-lg>RF energy, switching currents, or electrostatic discharge can pose an ignition or metering-interference risk around flammable vapour.</span></span></div>
+  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span><b class="say small">Why must wireless devices be kept away from pacemakers and sensitive hospital equipment?</b> <span text-lg>Unintended electromagnetic fields can disrupt life-critical sensors and implanted electronics.</span></span></div>
 </div>
 
-<p class="say small" mt-8>By the end you should be able to <span class="mark">name the source, path and receptor</span> of any interference problem.</p>
+<p class="say small" mt-6>All three are <span class="mark">electromagnetic compatibility</span> problems: a source, a coupling path, and a susceptible receptor.</p>
 
 <!--
 Clock 0:01 to 0:03 (2 min).
 
-One question per click. These three questions are the spine of the whole course: question 2 is answered by Maxwell's equations (Lectures 2 and 3), question 3 by plane waves, shielding and antennas.
+One question per click. Three everyday, safety-critical EMC scenarios — aviation, hazardous atmospheres (petrol forecourts), and medical environments — showing why EMC is a legal and engineering requirement. By the end of today's lecture students can map any such case onto source, coupling path, and receptor.
 -->
 
 ---
@@ -881,7 +881,11 @@ glow: right
 
 # Build a Trapezoidal Spectrum Plotter
 
-<div class="say small" mt-3>Write a short script showing how rise time $\tau_r$ shapes the harmonic envelope of a digital clock.</div>
+<div class="say small" mt-3>
+
+Write a short script showing how rise time $\tau_r$ shapes the harmonic envelope of a digital clock.
+
+</div>
 
 <div grid grid-cols-2 gap-8 mt-6>
 <div class="prompt">

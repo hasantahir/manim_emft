@@ -648,7 +648,11 @@ $$C' = \frac{2\pi\varepsilon}{\cosh^{-1}(h/a)} \approx \frac{2\pi\varepsilon}{\l
 
 For $a = 0.5$ mm, $h = 5$ mm in air: $C' \approx 18.6$ pF/m.
 
-<div class="lab"><b>Lab 1 connection (Crosstalk):</b> moving a trace closer to the ground plane pulls its field lines into the plane and reduces mutual capacitance $C_{12}$ and loop area.</div>
+<div class="lab">
+
+<b>Lab 1 connection (Crosstalk):</b> moving a trace closer to the ground plane pulls its field lines into the plane and reduces mutual capacitance $C_{12}$ and loop area.
+
+</div>
 
 </div>
 <div>

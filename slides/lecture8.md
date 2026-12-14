@@ -157,7 +157,11 @@ $$\text{VSWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|},\qquad RL = -20\log_{10}|\Gamm
 
 and the fraction of power delivered, $1 - |\Gamma|^2$.
 
-<div class="lab"><b>Labs 2 &amp; 3 connection:</b> the VNA measures $S_{11} = \Gamma$ directly in dB (return loss) and plots it straight onto the Smith chart.</div>
+<div class="lab">
+
+<b>Labs 2 &amp; 3 connection:</b> the VNA measures $S_{11} = \Gamma$ directly in dB (return loss) and plots it straight onto the Smith chart.
+
+</div>
 
 </div>
 <div class="compact">

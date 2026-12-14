@@ -117,7 +117,11 @@ Every $20\ \text{dB}$ is a factor of ten reduction in field strength.
 **Today's problem:** A laptop enclosure is $1\ \text{mm}$ aluminium—which theoretically provides well over $100\ \text{dB}$ of attenuation at $1\ \text{GHz}$—yet the unit fails radiated-emissions testing. **Where is the field escaping?**
 
 </div>
-<p class="say small" mt-5>Today we build $SE$ from <span class="mark">impedance mismatch</span> and <span class="mark">skin depth</span>—and see why apertures dominate.</p>
+<div class="say small" mt-5>
+
+Today we build $SE$ from <span class="mark">impedance mismatch</span> and <span class="mark">skin depth</span>—and see why apertures dominate.
+
+</div>
 </div>
 </div>
 

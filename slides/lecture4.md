@@ -118,7 +118,11 @@ $$\nabla\times\vec{H} = \varepsilon\frac{\partial\vec{E}}{\partial t}\qquad\text
 **Today's problem:** A Wi-Fi access point radiates $100\ \text{mW}$ isotropically. **What are the electric and magnetic field strengths $3\ \text{m}$ away, and in which direction does power flow?**
 
 </div>
-<p class="muted" text-base mt-4>We will derive the wave equation, intrinsic impedance $\eta$, and Poynting vector $\vec{S}$ to answer this quantitatively before the end of the lecture.</p>
+<div class="muted" text-base mt-4>
+
+We will derive the wave equation, intrinsic impedance $\eta$, and Poynting vector $\vec{S}$ to answer this quantitatively before the end of the lecture.
+
+</div>
 </div>
 </div>
 
@@ -523,7 +527,11 @@ $$u_p = \frac{dz}{dt} = \frac{\omega}{\beta} = \frac{1}{\sqrt{\mu\varepsilon}}$$
 
 $$\lambda = \frac{2\pi}{\beta} = \frac{u_p}{f}$$
 
-<div class="lab"><b>Lab 2 connection (EM transmission line):</b> you will measure the wavelength $\lambda$ and phase velocity $u_p$ on a guided line and confirm how dielectric loading slows the wave.</div>
+<div class="lab">
+
+<b>Lab 2 connection (EM transmission line):</b> you will measure the wavelength $\lambda$ and phase velocity $u_p$ on a guided line and confirm how dielectric loading slows the wave.
+
+</div>
 
   </div>
 </div>

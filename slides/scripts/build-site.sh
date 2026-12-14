@@ -19,5 +19,9 @@ if [ -d public/handouts ]; then
   mkdir -p dist/handouts
   cp -R public/handouts/. dist/handouts/
 fi
+if [ -d public/assets ]; then
+  mkdir -p dist/assets
+  cp public/assets/brocade-pattern.png public/assets/UoG_keyline_clear.svg public/assets/motif-block*.png dist/assets/
+fi
 
 echo "Built course portal in slides/dist/"
