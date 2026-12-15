@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage{eng3023-handout}
+
+\begin{document}
+\handouttitle{Lecture 5}{Lossy Media and Skin Depth}{Why foil stops a phone signal but not a transformer's field}
+
+\begin{outcomes}
+  \item Derive the complex propagation constant $\gamma = \alpha + \je\beta$ of a lossy medium and the exact expressions for $\alpha$ and $\beta$.
+  \item Derive and interpret the complex intrinsic impedance $\eta = |\eta|\angle\theta_\eta$, and the phase lag of $\Hv$ behind $\Ev$.
+  \item Use the loss tangent $\sigma/\omega\eps$ to classify a medium, and apply the good-dielectric and good-conductor approximations.
+  \item Calculate the skin depth $\delta = 1/\sqrt{\pi f\mu\sigma}$ and judge whether a sheet of metal is electrically thick.
+  \item Find the surface resistance of a conductor and estimate the high-frequency resistance of a wire.
+  \item Convert attenuation between nepers and decibels.
+\end{outcomes}
+
+\noindent Lecture~4 assumed $\sigma = 0$. Every real medium conducts to some degree, and in a conductor the electric field of a wave drives a current that dissipates the wave's energy as heat. This handout extends every plane-wave result to lossy media, then focuses on good conductors, where the field is confined to a thin surface layer: the skin depth. That one length explains why metal enclosures shield, why wires have higher resistance at high frequency, and why low-frequency magnetic fields are so hard to stop.
+
+\handouttoc
+
+%======================================================================
+\section{Plane waves in a lossy medium}
+
+\subsection{The complex propagation constant}
+
+With $\Jv = \sigma\Ev$ the phasor Maxwell--Ampère law is
+\begin{equation}
+\curl\Hv = \sigma\Ev + \je\omega\eps\Ev = (\sigma + \je\omega\eps)\,\Ev .
+\end{equation}
+Repeating the steps of Lecture~4 (curl of Faraday's law, substitute, use $\divg\Ev = 0$) gives the Helmholtz equation
+\begin{equation}
+\nabla^2\Ev - \gamma^2\Ev = 0,\qquad
+\gamma^2 = \je\omega\mu(\sigma + \je\omega\eps),
+\label{eq:helm}
+\end{equation}
+where $\gamma$ is the \textbf{complex propagation constant}, chosen with positive real part:
+\begin{equation}
+\gamma = \alpha + \je\beta,\qquad \alpha\ \text{attenuation constant (\si{Np/m})},\quad \beta\ \text{phase constant (\si{rad/m})}.
+\end{equation}
+For a wave along $+z$ the solution is $E_x(z) = E_0\e^{-\gamma z} = E_0\e^{-\alpha z}\e^{-\je\beta z}$.
+
+\subsection{Solving for \texorpdfstring{$\alpha$}{alpha} and \texorpdfstring{$\beta$}{beta}}
+
+Expand $\gamma^2 = (\alpha + \je\beta)^2 = \alpha^2 - \beta^2 + 2\je\alpha\beta$ and equate it to $-\omega^2\mu\eps + \je\omega\mu\sigma$:
+\[
+\alpha^2 - \beta^2 = -\omega^2\mu\eps,\qquad 2\alpha\beta = \omega\mu\sigma .
+\]
+Taking the magnitude of both sides gives a third relation, $\alpha^2 + \beta^2 = |\gamma|^2 = \omega^2\mu\eps\sqrt{1 + (\sigma/\omega\eps)^2}$. Adding and subtracting it from the first,
+\begin{keyresult}[Attenuation and phase constants]
+\begin{align}
+\alpha &= \omega\sqrt{\frac{\mu\eps}{2}}\left[\sqrt{1 + \Big(\frac{\sigma}{\omega\eps}\Big)^2} - 1\right]^{1/2}\ \si{Np/m},\label{eq:alpha}\\
+\beta &= \omega\sqrt{\frac{\mu\eps}{2}}\left[\sqrt{1 + \Big(\frac{\sigma}{\omega\eps}\Big)^2} + 1\right]^{1/2}\ \si{rad/m}.\label{eq:beta}
+\end{align}
+\end{keyresult}
+With $\sigma = 0$ these reduce to $\alpha = 0$ and $\beta = \omega\sqrt{\mu\eps}$, as in Lecture~4. Loss always increases $\beta$: the wave in a lossy medium is slower and has a shorter wavelength than in the same medium without loss.
+
+\subsection{The fields}
+
+Restoring time, the fields of a plane wave travelling along $+z$ are
+\begin{equation}
+\Ev(z,t) = \uvec x\,E_0\e^{-\alpha z}\cos(\omega t - \beta z),\qquad
+\Hv(z,t) = \uvec y\,\frac{E_0}{|\eta|}\e^{-\alpha z}\cos(\omega t - \beta z - \theta_\eta).
+\end{equation}
+The amplitude falls by a factor $1/\e$ every $1/\alpha$ metres, and $\Hv$ lags $\Ev$ by the angle $\theta_\eta$ of the intrinsic impedance (Figure~\ref{fig:lossy}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emcmid, width=14cm, height=5.6cm, xmin=0, xmax=4.3, ymin=-1.15, ymax=1.15,
+    xlabel={$z/\lambda$}, ytick={-1,0,1}, xtick={1,2,3,4},
+    legend style={draw=none, fill=white, font=\small, at={(0.98,0.98)}, anchor=north east}]
+  \addplot[efield, samples=300, domain=0:4.2] {exp(-0.45*x)*cos(deg(2*pi*x))};
+  \addlegendentry{$E_x/E_0$}
+  \addplot[hfield, samples=300, domain=0:4.2] {0.8*exp(-0.45*x)*cos(deg(2*pi*x) - 30)};
+  \addlegendentry{$\eta_0 H_y/E_0$ (lags by $\theta_\eta$)}
+  \addplot[grey, dashed, samples=50, domain=0:4.2] {exp(-0.45*x)};
+  \addplot[grey, dashed, samples=50, domain=0:4.2] {-exp(-0.45*x)};
+  \addlegendentry{envelope $\e^{-\alpha z}$}
+\end{axis}
+\end{tikzpicture}
+\caption{A snapshot of a plane wave in a lossy medium. Both fields decay as $\e^{-\alpha z}$, and $\Hv$ lags $\Ev$ in phase.}
+\label{fig:lossy}
+\end{figure}
+
+\video{P3-25}{\emph{Propagation spiral} (also in 3D) traces $\e^{-\gamma z}$ along $z$ as a helix: $\beta$ turns the phasor around the axis, $\alpha$ pulls it in. Its shadow on the real plane is the attenuated cosine.}
+
+\subsection{Intrinsic impedance of a lossy medium}
+
+From Faraday's law, $\Hv = \frac{1}{\eta}\uvec z\times\Ev$ still holds, now with
+\begin{keyresult}[Complex intrinsic impedance]
+\begin{equation}
+\eta = \frac{\je\omega\mu}{\gamma} = \sqrt{\frac{\je\omega\mu}{\sigma + \je\omega\eps}} = |\eta|\,\e^{\je\theta_\eta},\qquad
+|\eta| = \frac{\sqrt{\mu/\eps}}{\left[1 + (\sigma/\omega\eps)^2\right]^{1/4}},\qquad
+\tan 2\theta_\eta = \frac{\sigma}{\omega\eps}.
+\label{eq:eta}
+\end{equation}
+\end{keyresult}
+Since $\sigma/\omega\eps$ ranges from 0 to $\infty$, $\theta_\eta$ lies between $0^\circ$ (perfect dielectric) and $45^\circ$ (good conductor). The magnitude $|\eta|$ is always smaller than $\sqrt{\mu/\eps}$: for a given $E$, a lossy medium carries a larger $H$, consistent with the extra conduction current.
+
+\subsection{Power}
+
+The time-average Poynting vector becomes
+\begin{equation}
+\langle\Sv\rangle = \frac12\Re\{\Ev\times\Hv^*\} = \uvec z\,\frac{E_0^2}{2|\eta|}\,\e^{-2\alpha z}\cos\theta_\eta .
+\end{equation}
+Power falls twice as fast as field, as $\e^{-2\alpha z}$, and the factor $\cos\theta_\eta$ accounts for the phase difference between $\Ev$ and $\Hv$.
+
+%======================================================================
+\section{The loss tangent}
+
+\subsection{Two currents at right angles}
+
+The total current density in the medium is
+\begin{equation}
+\Jv = \underbrace{\sigma\Ev}_{\Jv_c} + \underbrace{\je\omega\eps\Ev}_{\Jv_d},
+\end{equation}
+the conduction current in phase with $\Ev$ and the displacement current $90^\circ$ ahead of it (Figure~\ref{fig:currents}). Their ratio is the \textbf{loss tangent}
+\begin{equation}
+\tan\theta = \frac{|\Jv_c|}{|\Jv_d|} = \frac{\sigma}{\omega\eps},\qquad \theta = 2\theta_\eta .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[->, grey] (-0.3,0) -- (4.2,0) node[right, text=ink] {$\Re$ (in phase with $\Ev$)};
+  \draw[->, grey] (0,-0.3) -- (0,2.8) node[above, text=ink] {$\Im$};
+  \draw[->, line width=1.6pt, efield] (0,0) -- (3.4,0) node[below, pos=0.6] {$\Jv_c = \sigma\Ev$};
+  \draw[->, line width=1.6pt, teal] (0,0) -- (0,2.0) node[left, pos=0.6] {$\Jv_d = \je\omega\eps\Ev$};
+  \draw[->, line width=1.6pt, ink] (0,0) -- (3.4,2.0) node[above right] {$\Jv$};
+  \draw[dashed, grey] (3.4,0) -- (3.4,2.0) -- (0,2.0);
+  \draw[gold] (0,1.0) arc (90:30.5:1.0); \node[gold] at (0.65,1.2) {$\theta$};
+  \node[lbl, anchor=west, text width=62mm] at (5.4,1.2) {$\tan\theta = \sigma/\omega\eps$.\\[3pt] Large $\theta$: conduction dominates, the medium is a conductor. Small $\theta$: displacement dominates, the medium is a dielectric.};
+\end{tikzpicture}
+\caption{Conduction and displacement current densities as phasors.}
+\label{fig:currents}
+\end{figure}
+
+The loss tangent depends on frequency, so one material can belong to different classes at different frequencies. As a rule of thumb:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\sigma/\omega\eps < 0.01$ & good (low-loss) dielectric \\
+$0.01 < \sigma/\omega\eps < 100$ & quasi-conductor: use the exact expressions~\eqref{eq:alpha}--\eqref{eq:eta} \\
+$\sigma/\omega\eps > 100$ & good conductor \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\video{P3-26}{\emph{Loss tangent} sweeps seawater ($\sigma = \SI{4}{S/m}$, $\eps_r = 80$) up in frequency: it moves from good conductor, through quasi-conductor, towards dielectric.}
+
+\subsection{Approximations}
+
+\paragraph{Good dielectric.} For $x = \sigma/\omega\eps \ll 1$, $\sqrt{1+x^2} \approx 1 + x^2/2$, so the bracket in~\eqref{eq:alpha} is $x/\sqrt2$ and
+\begin{equation}
+\alpha \approx \frac{\sigma}{2}\sqrt{\frac{\mu}{\eps}} = \frac{\sigma\eta}{2},\qquad \beta \approx \omega\sqrt{\mu\eps},\qquad \eta\approx\sqrt{\mu/\eps}.
+\end{equation}
+The wave travels essentially as in a lossless medium but slowly loses amplitude.
+
+\paragraph{Good conductor.} For $\sigma/\omega\eps \gg 1$, $\gamma^2 \approx \je\omega\mu\sigma$. Since $\sqrt{\je} = \e^{\je\pi/4} = (1+\je)/\sqrt2$,
+\begin{equation}
+\gamma \approx (1+\je)\sqrt{\frac{\omega\mu\sigma}{2}} = (1+\je)\sqrt{\pi f\mu\sigma},
+\qquad\text{so}\qquad \alpha = \beta = \sqrt{\pi f\mu\sigma},
+\end{equation}
+and
+\begin{equation}
+\eta = \frac{\je\omega\mu}{\gamma} \approx (1+\je)\sqrt{\frac{\pi f\mu}{\sigma}} = \sqrt{\frac{\omega\mu}{\sigma}}\,\angle45^\circ .
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\caption{Plane-wave parameters in the two limiting classes.}
+\label{tab:approx}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Good dielectric ($\sigma/\omega\eps\ll1$) & Good conductor ($\sigma/\omega\eps\gg1$)\\
+\midrule
+$\alpha$ & $\dfrac{\sigma}{2}\sqrt{\dfrac{\mu}{\eps}}$ & $\sqrt{\pi f\mu\sigma}$ \\
+$\beta$ & $\omega\sqrt{\mu\eps}$ & $\sqrt{\pi f\mu\sigma}$ \\
+$\eta$ & $\sqrt{\mu/\eps}\,\angle0^\circ$ & $\sqrt{\omega\mu/\sigma}\,\angle45^\circ$ \\
+$u_p$ & $1/\sqrt{\mu\eps}$ & $\sqrt{4\pi f/\mu\sigma}$ (very slow) \\
+Examples & air, PTFE, FR-4 at RF & copper, aluminium, seawater at kHz \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}{Seawater at \SI{100}{MHz}}
+Seawater has $\sigma = \SI{4}{S/m}$ and $\eps_r = 81$. Which approximation applies at \SI{100}{MHz}? Find $\alpha$.
+
+\solution $\sigma/\omega\eps = 4/(2\pi\times10^8\times81\times\SI{8.854e-12}{}) = 8.9$, between 0.01 and 100, so neither limit holds. From~\eqref{eq:alpha}, $\omega\sqrt{\mu\eps/2} = \SI{13.34}{m^{-1}}$ and $\sqrt{1+8.9^2} = 8.94$, so $\alpha = 13.34\sqrt{7.94} = \SI{37.6}{Np/m}$. The good-conductor formula would give $\sqrt{\pi f\mu\sigma} = \SI{39.7}{Np/m}$, about 6\% too high.
+\end{example}
+
+\begin{deeper}[dielectric loss in PCB laminates]
+In a laminate such as FR-4 the loss comes mainly from the lag of molecular polarisation behind the field, not from free charges. It is described by a complex permittivity $\eps = \eps'(1 - \je\tan\delta)$, and the good-dielectric result becomes $\alpha \approx \frac{\beta}{2}\tan\delta = \frac{\pi\sqrt{\eps_r}}{\lambda_0}\tan\delta$. For FR-4 ($\eps_r = 4.4$, $\tan\delta = 0.02$) at \SI{5}{GHz} this gives $\alpha \approx \SI{2.2}{Np/m}$, or about \SI{0.19}{dB/cm}. Over a \SI{30}{cm} backplane trace that is nearly \SI{6}{dB} from the dielectric alone, which is why high-speed links use low-loss laminates.
+\end{deeper}
+
+%======================================================================
+\section{Skin depth}
+
+\subsection{Definition}
+
+The \textbf{skin depth} (or depth of penetration) is the distance over which the amplitude of a wave falls to $1/\e \approx 37\%$ of its value:
+\begin{keyresult}[Skin depth of a good conductor]
+\begin{equation}
+\delta = \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}},\qquad
+\gamma = \frac{1+\je}{\delta},\qquad
+\eta = \frac{1+\je}{\sigma\delta},\qquad
+\lambda = 2\pi\delta,\qquad u_p = \omega\delta.
+\label{eq:delta}
+\end{equation}
+\end{keyresult}
+
+Higher frequency, higher conductivity or higher permeability all make the skin thinner. Within a good conductor the wave is overdamped: in one wavelength ($2\pi\delta$) its amplitude falls by $\e^{-2\pi}$, to 0.2\%. Fields and currents in a good conductor therefore live within a few skin depths of its surface.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=13cm, height=6.5cm, xmode=log, ymode=log, xmin=10, xmax=1e10, ymin=1e-7, ymax=1e-1,
+    xlabel={frequency $f$ (Hz)}, ylabel={skin depth $\delta$ (m)}, grid=major, grid style={fog},
+    legend style={draw=none, fill=white, font=\small, at={(0.98,0.98)}, anchor=north east}]
+  \addplot[ink, domain=10:1e10, samples=20] {1/sqrt(pi*x*4*pi*1e-7*5.8e7)};
+  \addlegendentry{copper}
+  \addplot[teal, dashed, domain=10:1e10, samples=20] {1/sqrt(pi*x*4*pi*1e-7*3.5e7)};
+  \addlegendentry{aluminium}
+  \addplot[gold, domain=10:1e10, samples=20] {1/sqrt(pi*x*200*4*pi*1e-7*1e7)};
+  \addlegendentry{steel ($\mu_r = 200$)}
+  \addplot[grey, dotted, domain=10:1e10, samples=20] {1/sqrt(pi*x*4*pi*1e-7*4)};
+  \addlegendentry{seawater (good-conductor formula)}
+  \draw[efield, dashed] (axis cs:10,16e-6) -- (axis cs:1e10,16e-6) node[pos=0.05, above, font=\small] {\SI{16}{\micro m} foil};
+\end{axis}
+\end{tikzpicture}
+\caption{Skin depth against frequency. Every line has slope $-1/2$ on log-log axes. Steel, despite its lower conductivity, has the thinnest skin because of its permeability. (The seawater line is valid only below about \SI{10}{MHz}.)}
+\label{fig:delta}
+\end{figure}
+
+\begin{example}{Copper at \SI{1}{MHz}}
+Copper has $\sigma = \SI{5.8e7}{S/m}$ and $\mu = \mu_0$. At \SI{1}{MHz} find $\gamma$, $\delta$, $\eta$, $u_p$ and $\lambda$ inside the copper.
+
+\solution $\sigma/\omega\eps_0 \approx 10^{12}$, a very good conductor, and
+\[
+\alpha = \beta = \sqrt{\pi\times10^6\times4\pi\times10^{-7}\times5.8\times10^7} = \SI{1.51e4}{m^{-1}},
+\]
+so $\gamma = 1.51\times10^4(1+\je)$\,\si{m^{-1}} and $\delta = \SI{66}{\micro m}$. Then $\eta = (1+\je)/(\sigma\delta) = \SI{3.69e-4}{\ohm}\angle45^\circ$, a millionth of $\eta_0$. Inside the copper $u_p = \omega\delta = \SI{415}{m/s}$, slower than sound in air, and $\lambda = 2\pi\delta = \SI{0.42}{mm}$.
+\end{example}
+
+\video{P3-27}{\emph{Skin depth} sends a wave into copper and shows $E_0\e^{-z/\delta}\cos(\omega t - z/\delta)$ dying away; a \SI{1}{mm} sheet is about $0.1\delta$ thick at \SI{50}{Hz} but $15\delta$ at \SI{1}{MHz}.}
+
+\begin{table}[ht]
+\centering
+\caption{Skin depth of common metals at \SI{10}{GHz}.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metal & $\sigma$ (\si{S/m}) & $\delta$ (\si{\micro m}) \\
+\midrule
+Silver & \num{6.17e7} & 0.64 \\
+Copper & \num{5.80e7} & 0.66 \\
+Gold & \num{4.10e7} & 0.79 \\
+Aluminium & \num{3.82e7} & 0.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{inpractice}[eddy-current damping]
+Drop identical magnets down tubes of copper, aluminium and plastic. In the metal tubes the moving magnet induces eddy currents that, by Lenz's law, oppose its motion; the higher the conductivity, the stronger the opposing currents and the slower the fall. Copper is slowest, then aluminium; in plastic the magnet falls freely in about \SI{0.45}{s} over \SI{1}{m}. At radio frequencies the same opposing currents are what stop the field penetrating more than a few skin depths.
+\end{inpractice}
+
+\subsection{Surface current and surface resistance}
+
+Inside a good conductor occupying $z>0$, the current density follows the field: $J_x(z) = \sigma E_x(z) = J_0\e^{-(1+\je)z/\delta}$. The total current per unit width is
+\begin{equation}
+J_s = \int_0^\infty J_0\e^{-(1+\je)z/\delta}\,\dd z = \frac{J_0\delta}{1+\je}.
+\end{equation}
+The voltage per unit length along the surface is $E_x(0) = J_0/\sigma$, so the impedance of a unit square of surface is
+\begin{equation}
+Z_s = \frac{E_x(0)}{J_s} = \frac{1+\je}{\sigma\delta} = R_s + \je X_s,\qquad
+R_s = \frac{1}{\sigma\delta} = \sqrt{\frac{\pi f\mu}{\sigma}}\ \ \si{\ohm}\text{ per square}.
+\label{eq:rs}
+\end{equation}
+The surface impedance equals the intrinsic impedance $\eta$ of the conductor. Its real part $R_s$ is the resistance that a slab of thickness $\delta$ would have if the current were spread uniformly through it: as far as loss is concerned, the current behaves as if it flowed uniformly in one skin depth and not at all below.
+
+\begin{example}{AC resistance of a wire}
+Estimate the resistance per metre of a copper wire of diameter \SI{1}{mm} at d.c.\ and at \SI{10}{MHz}.
+
+\solution At d.c., $R' = 1/(\sigma\pi a^2) = 1/(5.8\times10^7\times\pi\times(0.5\times10^{-3})^2) = \SI{22}{m\ohm/m}$. At \SI{10}{MHz}, $\delta = \SI{20.9}{\micro m} \ll a$, so the current flows in a layer of thickness $\delta$ around the circumference:
+\[
+R'_\text{ac} \approx \frac{R_s}{2\pi a} = \frac{1}{\sigma\,2\pi a\,\delta} = \SI{0.26}{\ohm/m},
+\]
+about $a/2\delta \approx 12$ times the d.c.\ value. Resistance rises as $\sqrt f$; plating, surface roughness and stranding (Litz wire) all matter at high frequency.
+\end{example}
+
+\subsection{Skin depth and EMC}
+
+\begin{itemize}
+  \item A shield several skin depths thick strongly attenuates the part of a wave that enters it. This \emph{absorption loss} is $8.7$\,dB per skin depth (Section~\ref{sec:np}). Lecture~6 adds the reflection at the shield surfaces.
+  \item At \SI{50}{Hz}, copper has $\delta \approx \SI{9.3}{mm}$ and aluminium \SI{12}{mm}: sheets of practical thickness do almost nothing to low-frequency magnetic fields. Steel ($\mu_r\approx200$) has $\delta \approx \SI{1.6}{mm}$, and mu-metal is better still.
+  \item Return currents on a ground plane flow on the surface nearest the signal trace, within a skin depth, which is why a plane can carry an outgoing signal on one side and an independent current on the other at high frequency.
+\end{itemize}
+
+%======================================================================
+\section{Nepers and decibels}
+\label{sec:np}
+
+Over a distance $z$ the field falls by the ratio $E(0)/E(z) = \e^{\alpha z}$. Expressed with the natural logarithm this is $\alpha z$ \textbf{nepers}; with $20\log_{10}$ it is
+\begin{equation}
+20\log_{10}\e^{\alpha z} = 20\,\alpha z\log_{10}\e = 8.686\,\alpha z\ \text{dB},\qquad 1\ \text{Np} = \SI{8.686}{dB}.
+\end{equation}
+For power, $10\log_{10}\e^{2\alpha z}$ gives the same $8.686\,\alpha z$\,dB, so the decibel attenuation is the same whether we count field or power. One skin depth of travel costs exactly 1~Np, or \SI{8.7}{dB}; a factor of $10^4$ in field ($\SI{80}{dB}$) is $\ln10^4 = \SI{9.21}{Np}$.
+
+\begin{example}{How deep can a submarine receive?}
+Seawater has $\sigma = \SI{4}{S/m}$. A receiver tolerates \SI{80}{dB} of attenuation. At what depth is that reached at \SI{1}{kHz}, \SI{1}{MHz} and \SI{100}{MHz}?
+
+\solution \SI{80}{dB} is \SI{9.21}{Np}, so the depth is $z = 9.21/\alpha$. With the good-conductor formula, $\alpha = \sqrt{\pi f\mu_0\sigma}$:
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$f$ & $\alpha$ (\si{Np/m}) & depth $z$ \\
+\midrule
+\SI{1}{kHz} & 0.126 & \SI{73}{m} \\
+\SI{10}{kHz} & 0.397 & \SI{23}{m} \\
+\SI{1}{MHz} & 3.97 & \SI{2.3}{m} \\
+\SI{100}{MHz} & 37.6 (exact) & \SI{0.25}{m} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Only very low frequencies reach useful depths, which is why submarines use VLF (3--\SI{30}{kHz}) and ELF transmitters, with enormous antennas and very low data rates.
+\end{example}
+
+%======================================================================
+\section{Back to the opening problem}
+
+Aluminium foil \SI{16}{\micro m} thick blocks a phone signal but not a transformer's magnetic field. For aluminium ($\sigma = \SI{3.5e7}{S/m}$):
+\begin{itemize}
+  \item at \SI{900}{MHz}, $\delta = \SI{2.8}{\micro m}$, so the foil is $5.6\delta$ thick and absorbs about $5.6\times8.7 \approx \SI{49}{dB}$ before reflection is even counted;
+  \item at \SI{50}{Hz}, $\delta = \SI{12}{mm}$: the foil is about a thousandth of a skin depth, and the field passes almost unchanged.
+\end{itemize}
+Low-frequency magnetic shielding needs thick or high-permeability material, a point made quantitative in Lecture~6.
+
+\begin{table}[ht]
+\centering
+\caption{Lossless and lossy media compared.}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Property & Lossless ($\sigma = 0$) & Lossy ($\sigma \neq 0$) \\
+\midrule
+Propagation constant & $\gamma = \je\beta$ & $\gamma = \alpha + \je\beta$ \\
+Phase constant & $\beta = \omega\sqrt{\mu\eps}$ & larger than $\omega\sqrt{\mu\eps}$ \\
+Intrinsic impedance & $\sqrt{\mu/\eps}$, real & $|\eta|\angle\theta_\eta$, $0\le\theta_\eta\le45^\circ$ \\
+Field amplitude & constant & falls as $\e^{-\alpha z}$ \\
+Power density & constant & falls as $\e^{-2\alpha z}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Summary}
+
+\begin{keyresult}[What to remember]
+\begin{itemize}
+  \item Loss makes $\gamma = \alpha + \je\beta$ complex: $\beta$ turns the wave, $\alpha$ shrinks it. $\eta$ becomes complex and $\Hv$ lags $\Ev$ by up to $45^\circ$.
+  \item The loss tangent $\sigma/\omega\eps$ classifies a medium at a given frequency.
+  \item In a good conductor $\alpha = \beta = 1/\delta$, $\delta = 1/\sqrt{\pi f\mu\sigma}$ and $\eta = (1+\je)/\sigma\delta$, tiny compared with \SI{377}{\ohm}.
+  \item The surface resistance $R_s = 1/\sigma\delta$ makes conductor loss rise as $\sqrt f$.
+  \item $\SI{1}{Np} = \SI{8.686}{dB}$; each skin depth of travel costs \SI{8.7}{dB}.
+\end{itemize}
+\end{keyresult}
+
+\section*{Further reading}
+\begin{itemize}
+  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~7.4--7.6 (lossy media, skin depth, current flow in a good conductor).
+  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Section~10.1 (shielding: skin depth and absorption).
+  \item D.~M.~Pozar, \emph{Microwave Engineering}: Section~1.7 (surface resistance and conductor loss).
+\end{itemize}
+
+\begin{problems}
+  \item Show that~\eqref{eq:alpha} and~\eqref{eq:beta} satisfy $\alpha^2 - \beta^2 = -\omega^2\mu\eps$ and $2\alpha\beta = \omega\mu\sigma$.
+  \item Wet soil has $\sigma = \SI{e-2}{S/m}$, $\eps_r = 15$. At \SI{1}{MHz} and \SI{1}{GHz} classify the medium and find $\alpha$, $\beta$ and $\eta$.
+  \ans{\SI{1}{MHz}: $\sigma/\omega\eps = 12$, quasi-conductor, $\alpha \approx \SI{0.19}{Np/m}$; \SI{1}{GHz}: 0.012, good dielectric, $\alpha \approx \SI{0.49}{Np/m}$, $\eta \approx \SI{97}{\ohm}$.}
+  \item Find the thickness of (a) copper and (b) steel ($\sigma = \SI{e7}{S/m}$, $\mu_r = 200$) that gives \SI{40}{dB} of absorption at \SI{50}{Hz} and at \SI{1}{MHz}.
+  \ans{40 dB $=4.6\delta$. Copper: \SI{43}{mm}, \SI{0.30}{mm}; steel: \SI{7.3}{mm}, \SI{16}{\micro m}.}
+  \item A microstrip trace is \SI{0.2}{mm} wide and carries a \SI{1}{GHz} current. Treating the current as flowing in one skin depth on the underside of the copper only, estimate the resistance per centimetre.
+  \ans{$R_s = \SI{8.2}{m\ohm}$, $R' \approx R_s/w = \SI{0.41}{\ohm/cm}$ (the top surface and edges reduce this in practice).}
+  \item Show that in a good conductor the time-average power absorbed per unit area of surface is $\frac12|J_s|^2R_s$, using the Poynting vector just inside the surface.
+  \item A \SI{2.4}{GHz} wave enters lean beef, approximated by $\eps_r = 50$, $\sigma = \SI{2}{S/m}$. Find the depth at which the power density has fallen to $1/\e^2$ of its surface value. (This is why microwave ovens cook from the outside in.)
+  \ans{$\sigma/\omega\eps = 0.30$; $\alpha = \SI{52}{Np/m}$, depth $1/\alpha \approx \SI{1.9}{cm}$.}
+\end{problems}
+
+\end{document}

@@ -1,0 +1,201 @@
+% eng3023-handout.sty -- shared look for the ENG3023 lecture handouts.
+% Field colours follow the course rule: electric field RED, magnetic field
+% BLUE, always. Other accents (navy, teal, gold) never stand for a field.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{eng3023-handout}[2026/12/15 ENG3023 handout style]
+
+\RequirePackage[a4paper,top=24mm,bottom=26mm,inner=24mm,outer=24mm,headsep=8mm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage[british]{babel}
+\RequirePackage{microtype}
+\RequirePackage{amsmath,amssymb,amsthm,bm,mathtools}
+\RequirePackage{esvect}
+\RequirePackage[per-mode=symbol,separate-uncertainty]{siunitx}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,array,tabularx}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage[siunitx,RPvoltages]{circuitikz}
+\RequirePackage{pgfplots}
+\RequirePackage{float}
+\RequirePackage{needspace}
+\RequirePackage{multicol}
+\RequirePackage{hyperref}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,shapes.geometric,backgrounds,fit,3d,angles,quotes}
+
+% ---------------------------------------------------------------- colours
+\definecolor{ink}{HTML}{093867}     % navy: text accents and lines
+\definecolor{inksoft}{HTML}{32506E}
+\definecolor{efield}{HTML}{C62828}  % electric field
+\definecolor{hfield}{HTML}{1565C0}  % magnetic field
+\definecolor{teal}{HTML}{19595B}
+\definecolor{tealL}{HTML}{4FA3A5}
+\definecolor{gold}{HTML}{B07D10}
+\definecolor{goldL}{HTML}{E0A82E}
+\definecolor{power}{HTML}{6A1B9A}   % Poynting vector / power flow
+\definecolor{sky}{HTML}{8FB8DE}
+\definecolor{fog}{HTML}{E6E9EE}
+\definecolor{paper}{HTML}{FFFCEE}
+\definecolor{grey}{HTML}{555555}
+
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal,
+  pdfauthor={Hasan T Abbas},pdfcreator={LaTeX}}
+
+% ---------------------------------------------------------------- maths
+\DeclareRobustCommand{\vec}[1]{\vv{#1}}
+\newcommand{\uvec}[1]{\hat{\bm{#1}}}          % unit vector, e.g. \uvec{x}
+\newcommand{\Ev}{\vec{E}}
+\newcommand{\Hv}{\vec{H}}
+\newcommand{\Dv}{\vec{D}}
+\newcommand{\Bv}{\vec{B}}
+\newcommand{\Jv}{\vec{J}}
+\newcommand{\Sv}{\vec{S}}
+\newcommand{\Av}{\vec{A}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\diff}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\pdiff}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\divg}{\nabla\cdot}
+\newcommand{\curl}{\nabla\times}
+\newcommand{\dS}{\,\dd\vec{s}}
+\newcommand{\dl}{\,\dd\vec{l}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\ef}[1]{{\color{efield}#1}}       % colour a symbol as E
+\newcommand{\hf}[1]{{\color{hfield}#1}}       % colour a symbol as H
+\newcommand{\eps}{\varepsilon}
+\newcommand{\je}{\mathrm{j}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dB}{\,\mathrm{dB}}
+
+% ---------------------------------------------------------------- tikz
+\tikzset{
+  every picture/.style={line width=0.9pt, >={Stealth[length=6pt]}},
+  box/.style={draw=ink, rounded corners=3pt, line width=1pt, align=center, inner sep=6pt, fill=white},
+  flow/.style={-{Stealth[length=8pt,width=6pt]}, line width=1.5pt, draw=ink},
+  lbl/.style={font=\small, text=ink, align=center},
+  capt/.style={font=\small\bfseries, text=teal},
+  efl/.style={draw=efield, line width=1.1pt},
+  hfl/.style={draw=hfield, line width=1.1pt},
+  pfl/.style={draw=power, line width=1.6pt, -{Stealth[length=8pt]}},
+  conductor/.style={fill=fog, draw=inksoft, line width=0.8pt},
+  midarrow/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=6pt]}}}},
+  midarrow/.default=0.55,
+}
+\ctikzset{bipoles/thickness=1.4, bipoles/length=1.1cm, inductor=cute}
+\pgfplotsset{
+  emc/.style={axis lines=left, axis line style={ink, -{Stealth[length=5pt]}},
+    tick style={ink}, ticklabel style={font=\footnotesize},
+    label style={font=\small}, every axis plot/.append style={line width=1.3pt},
+    /pgf/number format/1000 sep={}},
+  emcmid/.style={emc, axis lines=middle},
+}
+
+% ---------------------------------------------------------------- page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\linespread{1.06}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont={bf,color=ink},margin=8mm}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+
+\newcommand{\ruledtitle}[2]{\parbox{\linewidth}{\raggedright#1#2\par\kern4pt{\color{gold}\hrule height 0.8pt}}}
+\titleformat{name=\section}{\needspace{8\baselineskip}\Large\sffamily\bfseries\color{ink}}{}{0pt}{\ruledtitle{\thesection\hspace{0.7em}}}
+\titleformat{name=\section,numberless}{\needspace{8\baselineskip}\Large\sffamily\bfseries\color{ink}}{}{0pt}{\ruledtitle{}}
+\titleformat{\subsection}{\needspace{5\baselineskip}\large\sffamily\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{teal}}{}{0em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\setcounter{tocdepth}{1}
+\newcommand{\lecturetag}{}
+\newcommand{\lecturetitle}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{inksoft}ENG3023 Electromagnetic Compatibility}
+\fancyhead[R]{\sffamily\footnotesize\color{inksoft}\lecturetag}
+\fancyfoot[L]{\sffamily\footnotesize\color{inksoft}\lecturetitle}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{fog}\hrule height 0.6pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------------------------------------------------------------- boxes
+\tcbset{emcbase/.style={enhanced, breakable, boxrule=0.6pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=white, before skip=10pt, after skip=10pt}}
+
+% Key result: a boxed equation worth remembering
+\newtcolorbox{keyresult}[1][Key result]{emcbase, colback=ink!4, colframe=ink, title={#1}}
+% Worked example, numbered within the section
+\newcounter{example}[section]
+\renewcommand{\theexample}{\thesection.\arabic{example}}
+\newenvironment{example}[1]{\refstepcounter{example}%
+  \begin{tcolorbox}[emcbase, colback=white, colframe=teal, title={Worked example \theexample: #1}]}
+  {\end{tcolorbox}}
+\newcommand{\solution}{\par\smallskip{\sffamily\bfseries\small\color{teal}Solution.}\enspace}
+
+% Going deeper: material beyond the slides
+\newtcolorbox{deeper}[1][]{emcbase, colback=goldL!7, colframe=gold, title={Going deeper\ifx\relax#1\relax\else: #1\fi}}
+% EMC in practice: the engineering consequence
+\newtcolorbox{inpractice}[1][]{emcbase, colback=tealL!8, colframe=tealL!70!teal, title={EMC in practice\ifx\relax#1\relax\else: #1\fi}}
+% Common pitfall
+\newtcolorbox{pitfall}{emcbase, colback=efield!4, colframe=efield!75!black, title={Common pitfall}}
+% Pointer to an animation shown in the lecture
+\newcommand{\video}[2]{\par\smallskip\noindent
+  \begin{tcolorbox}[enhanced, boxrule=0pt, frame hidden, borderline west={2.5pt}{0pt}{gold}, colback=goldL!6,
+    left=8pt, right=6pt, top=3pt, bottom=3pt, arc=0pt, before skip=6pt, after skip=8pt]
+  {\sffamily\small\bfseries\color{gold}Animation #1.}\enspace{\small #2}
+  \end{tcolorbox}}
+% Quick self-check question with a hidden-in-plain-sight answer
+\newcommand{\selfcheck}[2]{\par\noindent
+  \begin{tcolorbox}[enhanced, boxrule=0.4pt, colframe=fog!60!ink, colback=fog!35, arc=2pt,
+    left=8pt, right=8pt, top=4pt, bottom=4pt, before skip=8pt, after skip=8pt]
+  {\sffamily\small\bfseries\color{ink}Check.}\enspace #1\par
+  {\small\color{grey}\textit{Answer:} #2}
+  \end{tcolorbox}}
+
+% ---------------------------------------------------------------- title block
+% \handouttitle{Lecture 4}{Plane Waves in Lossless Media}{one-line summary}
+\newcommand{\handouttitle}[3]{%
+  \renewcommand{\lecturetag}{#1}\renewcommand{\lecturetitle}{#2}%
+  \hypersetup{pdftitle={ENG3023 #1: #2}}%
+  \thispagestyle{plain}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[ink] (current page.north west) rectangle ([yshift=-7mm]current page.north east);
+    \fill[gold] ([yshift=-7mm]current page.north west) rectangle ([yshift=-8.2mm]current page.north east);
+  \end{tikzpicture}%
+  \vspace*{-4mm}
+  {\sffamily\small\bfseries\color{teal}ENG3023 Electromagnetic Compatibility\hfill Lecture handout}\par
+  \vspace{6mm}
+  {\sffamily\color{inksoft}\large #1}\par\vspace{1mm}
+  {\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont #2\par}
+  \vspace{2mm}{\large\itshape\color{inksoft}#3\par}
+  \vspace{3mm}{\sffamily\small Hasan T Abbas\quad\textperiodcentered\quad James Watt School of Engineering, University of Glasgow}\par
+  \vspace{2mm}{\color{gold}\rule{\linewidth}{0.8pt}}\par\vspace{2mm}}
+
+% Two-column contents list
+\makeatletter
+\newcommand{\handouttoc}{{\small\setlength{\parskip}{0pt}\setlength{\columnsep}{10mm}%
+  \vspace{4pt}{\sffamily\bfseries\color{ink}Contents}\par\vspace{-2pt}
+  \begin{multicols}{2}\@starttoc{toc}\end{multicols}}\clearpage}
+\makeatother
+% Learning outcomes and how this handout relates to the lecture
+\newenvironment{outcomes}{\begin{tcolorbox}[emcbase, colback=ink!3, colframe=ink!70, title={After working through this handout you should be able to}]
+  \begin{enumerate}[label=\textbf{\color{ink}LO\arabic*}, leftmargin=3.2em, itemsep=1pt]}
+  {\end{enumerate}\end{tcolorbox}}
+
+% End-of-handout problems, with short answers
+\newcounter{problem}
+\newenvironment{problems}{\section*{Problems}\addcontentsline{toc}{section}{Problems}%
+  \begin{enumerate}[label=\textbf{\color{ink}P\arabic*.}, leftmargin=2.4em, itemsep=6pt]}{\end{enumerate}}
+\newcommand{\ans}[1]{\par{\small\color{grey}\textit{Answer:} #1}}
+
+\endinput

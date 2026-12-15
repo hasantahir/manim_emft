@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage{eng3023-handout}
+
+\begin{document}
+\handouttitle{Lecture 1}{Introduction to EMC}{Sources, coupling paths and receptors, and why fast edges matter}
+
+\begin{outcomes}
+  \item Define electromagnetic compatibility (EMC) and electromagnetic interference (EMI), and state the three conditions a compatible system must meet.
+  \item Describe any interference problem as a source, a coupling path and a receptor, and name the lever that acts on each.
+  \item Distinguish the four coupling paths (common-impedance, electric-field, magnetic-field and radiated) and write the circuit law for each.
+  \item Derive the crosstalk voltage of a capacitively coupled pair of conductors and identify its low- and high-frequency limits.
+  \item Derive the spectrum of a trapezoidal clock signal, sketch its bound from $A$, $\tau$, $\tau_r$ and $T$, and estimate the effect of the rise time in decibels.
+  \item Express voltages, fields and powers in the logarithmic units used in EMC standards.
+\end{outcomes}
+
+\noindent This handout follows the four parts of Lecture~1 and goes further than the slides in three places: the circuit model of crosstalk (Section~\ref{sec:cap}), the Fourier analysis behind the trapezoidal spectrum (Section~\ref{sec:spectra}), and the decibel units used in every EMC standard (Section~\ref{sec:db}). Boxes marked \emph{Going deeper} are not needed for the examination but will make later lectures easier.
+
+\handouttoc
+
+%======================================================================
+\section{What is electromagnetic compatibility?}
+
+Every electronic circuit that carries a changing current is, whether we intend it or not, a transmitter; and every conductor that can carry a current is, whether we intend it or not, a receiver. A clock line on a printed circuit board radiates harmonics of its frequency; a cable plugged into the same board picks them up and conducts them somewhere else. Electromagnetic compatibility is the discipline of designing equipment so that these unintended transmitters and receivers do no harm.
+
+\begin{keyresult}[Definition]
+\textbf{Electromagnetic compatibility (EMC)} is the ability of equipment to function satisfactorily in its electromagnetic environment without introducing intolerable electromagnetic disturbances to anything in that environment.
+
+A system is electromagnetically compatible if
+\begin{enumerate}[label=(\roman*)]
+  \item it does not cause interference with other systems (it meets its \emph{emission} limits),
+  \item it is not susceptible to emissions from other systems (it meets its \emph{immunity} requirements), and
+  \item it does not cause interference with itself (\emph{self-compatibility}, often called signal integrity).
+\end{enumerate}
+\end{keyresult}
+
+\textbf{Electromagnetic interference (EMI)} is the degradation in performance of a device, equipment or system caused by an electromagnetic disturbance. When the disturbance lies in the radio band it is also called radio-frequency interference (RFI). EMI usually originates in one of three ways:
+\begin{itemize}
+  \item \emph{non-linearity}, which produces harmonics of a clock or a carrier (a switching transistor is a strongly non-linear element);
+  \item \emph{reactive coupling} through the electric field (a mutual capacitance) or the magnetic field (a mutual inductance) between neighbouring conductors;
+  \item \emph{radiation}, when wires, traces and slots behave as antennas.
+\end{itemize}
+
+\subsection{The three elements of every EMC problem}
+
+Every interference problem, however complicated, can be split into three parts (Figure~\ref{fig:sprl}): a \textbf{source} (emitter) that produces the disturbance, a \textbf{coupling path} along which energy travels, and a \textbf{receptor} (a susceptible device) whose performance is degraded.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=22mm]
+  \node[box, minimum width=32mm, minimum height=14mm] (s) {\textbf{Source}\\[-1pt]\small emitter};
+  \node[box, minimum width=36mm, minimum height=14mm, right=of s] (p) {\textbf{Coupling path}\\[-1pt]\small conducted or radiated};
+  \node[box, minimum width=32mm, minimum height=14mm, right=of p] (r) {\textbf{Receptor}\\[-1pt]\small susceptible device};
+  \draw[flow] (s) -- (p);
+  \draw[flow] (p) -- (r);
+  \node[lbl, below=3mm of s, text width=36mm] {\small Lever 1: suppress the emission at its source};
+  \node[lbl, below=3mm of p, text width=40mm] {\small Lever 2: make the path inefficient (shield, filter, separate)};
+  \node[lbl, below=3mm of r, text width=36mm] {\small Lever 3: harden the receptor (immunity)};
+\end{tikzpicture}
+\caption{The source, path, receptor model. Weakening any one of the three removes the interference; in practice the cheapest lever is usually the one closest to the source.}
+\label{fig:sprl}
+\end{figure}
+
+This decomposition is more than book-keeping. It tells us that there are exactly three things we can do about interference, and it tells us which physical law to reach for. The emission is governed by the time signal and the circuit that carries it (Section~\ref{sec:spectra}); the path is governed by Maxwell's equations (Lectures 2 to 7 and 9 to 10); and the receptor's susceptibility is often a matter of bandwidth and of the loop or wire it presents.
+
+\begin{example}{A TV booster and an aircraft}
+A faulty domestic television antenna amplifier near an airport began to oscillate and radiated a signal in the aviation band. Pilots on approach reported interference on the air traffic control frequency. Identify the three elements and propose a fix for each.
+
+\solution The \emph{source} is the oscillating amplifier (an unintended emission from a non-linear, unstable circuit). The \emph{path} is radiation from the amplifier and the down-lead cable, which act as an antenna, through free space to the aircraft. The \emph{receptor} is the aircraft's VHF receiver, which is designed to be sensitive in exactly that band, so it cannot be hardened against an in-band signal. The practical fix is therefore at the source: repair or remove the amplifier. A path fix (shielding the amplifier and filtering its cable) would also work, but a receptor fix is impossible here.
+\end{example}
+
+\subsection{EMC is a legal requirement}
+
+In the United Kingdom, equipment placed on the market must satisfy the \emph{Electromagnetic Compatibility Regulations 2016}; in the European Union the equivalent is the EMC Directive 2014/30/EU, and in the United States the FCC rules (Part 15 for digital devices). Compliance is normally demonstrated against harmonised product standards, for example EN~55032 (CISPR~32) for the emissions of multimedia equipment and EN~55035 for its immunity. These standards specify limits in decibel units, which is why Section~\ref{sec:db} introduces them early.
+
+\begin{inpractice}[emission limits]
+For a Class~B (residential) product, CISPR~32 limits the radiated electric field measured at \SI{10}{m} to \SI{30}{dB\micro V/m} between \SI{30}{MHz} and \SI{230}{MHz}, and \SI{37}{dB\micro V/m} from \SI{230}{MHz} to \SI{1}{GHz} (quasi-peak detector). Thirty \si{dB\micro V/m} is only about \SI{32}{\micro V/m}, a tiny field. A single unshielded cable carrying a few microamperes of common-mode current can exceed it, as you will calculate in Lecture~10.
+\end{inpractice}
+
+%======================================================================
+\section{Four coupling paths}
+\label{sec:paths}
+
+Energy can leave a circuit and reach another in four distinct ways (Figure~\ref{fig:paths}). The first is \emph{conducted}; the second and third act through the \emph{near field}, where electric and magnetic effects can be separated; the fourth acts through the \emph{far field}, where they travel together as a wave.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={transform shape}]
+  % 1 common impedance
+  \begin{scope}
+    \node[capt] at (1.8,3.0) {1. Common impedance};
+    \draw (0,2.2) -- (3.6,2.2);
+    \draw (0,1.2) -- (3.6,1.2);
+    \draw[line width=2pt, inksoft] (0,0.2) -- (3.6,0.2);
+    \draw (0.3,2.2) -- (0.3,0.2); \draw (3.3,1.2) -- (3.3,0.2);
+    \node[lbl, font=\footnotesize] at (0.9,2.45) {source};
+    \node[lbl, font=\footnotesize] at (2.6,1.45) {receptor};
+    \node[lbl, font=\footnotesize, below] at (1.8,0.15) {shared return $Z_c$};
+    \node[lbl, font=\footnotesize] at (1.8,-0.75) {$v_n = I_S Z_c$};
+  \end{scope}
+  % 2 capacitive
+  \begin{scope}[xshift=4.6cm]
+    \node[capt] at (1.8,3.0) {2. Electric field};
+    \fill[ink] (0.6,2.0) circle (0.18); \fill[ink] (3.0,2.0) circle (0.18);
+    \foreach \a in {-30,-15,0,15,30} \draw[efl, midarrow] (0.8,2.0) .. controls (1.8,{2.0+\a/30}) .. (2.8,2.0);
+    \node[lbl, font=\footnotesize] at (0.6,1.4) {source};
+    \node[lbl, font=\footnotesize] at (3.0,1.4) {receptor};
+    \node[lbl, font=\footnotesize] at (1.8,0.6) {mutual capacitance $C_m$};
+    \node[lbl, font=\footnotesize] at (1.8,-0.75) {$i_2 = C_m\,\dd v_1/\dd t$};
+  \end{scope}
+  % 3 inductive
+  \begin{scope}[xshift=9.2cm]
+    \node[capt] at (1.8,3.0) {3. Magnetic field};
+    \draw[line width=1.4pt] (0.4,0.4) -- (0.4,2.5);
+    \draw[->, line width=1.2pt] (0.62,2.0) -- (0.62,2.5) node[right, lbl, font=\footnotesize] {$i_1$};
+    \foreach \r in {0.35,0.65} \draw[hfl] (0.4,1.6) ellipse ({\r} and {\r*0.35});
+    \draw[line width=1.1pt] (1.8,0.7) rectangle (3.2,2.2);
+    \foreach \y in {0.95,1.45,1.95} {\node[hfield, font=\scriptsize] at (2.15,\y) {$\otimes$}; \node[hfield, font=\scriptsize] at (2.85,\y) {$\otimes$};}
+    \node[lbl, font=\footnotesize] at (2.3,0.35) {mutual inductance $M$};
+    \node[lbl, font=\footnotesize] at (1.8,-0.75) {$v_2 = M\,\dd i_1/\dd t$};
+  \end{scope}
+  % 4 radiated
+  \begin{scope}[xshift=13.8cm]
+    \node[capt] at (1.6,3.0) {4. Radiated};
+    \draw[line width=1.4pt] (0.2,0.9) -- (0.2,2.3);
+    \foreach \r in {0.5,0.9,1.3} \draw[efield!80, line width=0.9pt] ({0.2+\r*cos(40)},{1.6+\r*sin(40)}) arc (40:-40:\r);
+    \draw[line width=1.4pt] (2.7,1.1) -- (2.7,2.1);
+    \node[lbl, font=\footnotesize] at (1.5,0.35) {wave, $r > \lambda/2\pi$};
+    \node[lbl, font=\footnotesize] at (1.5,-0.75) {$|\vec E|/|\vec H| = \eta_0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The four coupling paths. Electric-field lines are drawn in red and magnetic-field lines in blue throughout this course.}
+\label{fig:paths}
+\end{figure}
+
+\subsection{Common-impedance coupling}
+
+When two circuits share a conductor, usually a return (``ground'') path, the current of one flows through the shared impedance $Z_c$ and develops a voltage that the other circuit sees in series with its own signal:
+\begin{equation}
+v_\text{noise} = I_S\,Z_c = I_S\,(R_c + \je\omega L_c).
+\label{eq:cic}
+\end{equation}
+At high frequencies the inductive part dominates. A short printed-circuit track has a self-inductance of roughly \SI{1}{nH/mm}, so the noise is better written in the time domain as $v_\text{noise} \approx L_c\,\dd i_S/\dd t$.
+
+\begin{example}{A motor drive and a sensor sharing a ground track}
+A motor driver switches \SI{2}{A} in \SI{50}{ns}. Its return current shares \SI{20}{mm} of ground track with a sensor amplifier that has a gain of 100. Estimate the voltage spike at the amplifier input and at its output.
+
+\solution With $L_c \approx \SI{1}{nH/mm}\times\SI{20}{mm} = \SI{20}{nH}$,
+\[
+v_\text{noise} \approx L_c\frac{\Delta i}{\Delta t} = \SI{20e-9}{H}\times\frac{\SI{2}{A}}{\SI{50e-9}{s}} = \SI{0.8}{V}.
+\]
+After a gain of 100 this is far beyond the supply rails; the amplifier saturates on every motor edge. The remedy is to give the motor a separate return path that joins the sensor ground at a single point, or to use a solid ground plane, whose inductance is much lower than that of a track.
+\end{example}
+
+\subsection{Electric-field (capacitive) coupling}
+\label{sec:cap}
+
+When two conductors are close, some of the electric field lines leaving one end on the other. This is a mutual capacitance $C_m$ (in the circuit model below we call it $C_{12}$). A changing voltage $v_1$ on the source conductor drives a displacement current $i_2 = C_m\,\dd v_1/\dd t$ into the receptor circuit.
+
+\begin{figure}[ht]
+\centering
+\begin{circuitikz}[scale=0.95, transform shape]
+  \draw (0,0) to[sV, l=$V_S$] (0,1.6) to[R, l=$R_{S1}$] (0,3.2) -- (2.4,3.2);
+  \draw (2.4,3.2) to[R, l_=$R_{L1}$, *-*] (2.4,0);
+  \draw (2.4,3.2) -- (4.4,3.2) to[C, l=$C_{12}$, color=efield, *-] (6.6,3.2) -- (9.6,3.2);
+  \draw (4.4,3.2) to[C, l_=$C_1$, -*] (4.4,0);
+  \draw (6.6,3.2) to[C, l=$C_2$, *-*] (6.6,0);
+  \draw (8.1,3.2) to[R, l=$R_{S2}$, *-*] (8.1,0);
+  \draw (9.6,3.2) to[R, l=$R_{L2}$] (9.6,0);
+  \draw (0,0) -- (9.6,0);
+  \node[lbl, above] at (3.4,3.25) {$V_1$};
+  \node[lbl, above] at (7.6,3.25) {$V_R$};
+  \node[capt] at (1.2,4.1) {source line};
+  \node[capt] at (8.6,4.1) {receptor line};
+\end{circuitikz}
+\caption{Lumped model of two wires above a ground plane, valid when the wires are electrically short ($\ell \ll \lambda$). $C_1$ and $C_2$ are the capacitances of each wire to ground and $C_{12}$ the mutual capacitance between them.}
+\label{fig:capmodel}
+\end{figure}
+
+Let $V_1$ be the voltage of the source wire with respect to ground and write $R = R_{S2}\parallel R_{L2}$ for the two terminations of the receptor wire in parallel. The receptor node sees $C_{12}$ in series from $V_1$, and $C_2$ in parallel with $R$ to ground. Treating this as a voltage divider in phasor form,
+\begin{equation}
+\frac{V_R}{V_1} = \frac{R\parallel \dfrac{1}{\je\omega C_2}}{\dfrac{1}{\je\omega C_{12}} + R\parallel \dfrac{1}{\je\omega C_2}}
+= \frac{\je\omega R\,C_{12}}{1 + \je\omega R\,(C_{12}+C_2)}.
+\label{eq:crosstalk}
+\end{equation}
+Equation~\eqref{eq:crosstalk} is a first-order high-pass response with a corner at $\omega_c = 1/[R(C_{12}+C_2)]$. Its two limits carry the physics:
+\begin{align}
+\omega \ll \omega_c:&\quad V_R \approx \je\omega R\,C_{12}\,V_1 &&\text{(rises at \SI{20}{dB/decade}, proportional to $\dd v_1/\dd t$)},\\
+\omega \gg \omega_c:&\quad V_R \approx \frac{C_{12}}{C_{12}+C_2}\,V_1 &&\text{(a capacitive divider, independent of frequency)}.
+\end{align}
+At low frequencies the coupled voltage is proportional to the receptor termination $R$: a high-impedance receptor (a sensor input, say) is much more vulnerable to electric-field coupling than a low-impedance one. Reducing $C_{12}$ (more spacing, or a grounded guard trace between the conductors) or increasing $C_2$ (a receptor routed close to its ground plane) both help.
+
+\begin{deeper}[why the coupling depends on spacing]
+For two thin wires of radius $a$ at height $h$ above a ground plane and separated by $s$, the method of images (Lecture~7) gives a mutual capacitance per unit length that, for $h \ll s$, falls roughly as $(h/s)^2$. Doubling the separation therefore reduces $C_{12}$ by about a factor of four, or \SI{12}{dB} of crosstalk at low frequency, whereas halving the height above ground has a similar effect at no cost in board area. This is why fast signals are routed on layers adjacent to a solid plane.
+\end{deeper}
+
+\begin{inpractice}[Lab 1]
+In the crosstalk laboratory you measure $V_R/V_1$ for a parallel-trace fixture against frequency and termination. Plot your data on log-log axes: you should see the \SI{20}{dB/decade} rise predicted by~\eqref{eq:crosstalk}, and the level should scale with $R$. A more complete model also contains a mutual inductance (next subsection); with low-impedance terminations it is the inductive term that dominates.
+\end{inpractice}
+
+\subsection{Magnetic-field (inductive) coupling}
+
+The magnetic flux produced by a current $i_1$ links the loop formed by a neighbouring circuit. By Faraday's law (Lecture~2) the changing flux induces an electromotive force (emf) in that loop,
+\begin{equation}
+v_2 = M\,\frac{\dd i_1}{\dd t}\qquad\text{or, in phasor form,}\qquad V_2 = \je\omega M\,I_1 ,
+\end{equation}
+where the mutual inductance $M = \Phi_{21}/I_1$ is the flux through loop 2 per ampere in circuit 1.
+
+\begin{example}{Mutual inductance of a wire and a rectangular loop}
+A long straight wire carries $i_1$. A rectangular loop of length $\ell$ along the wire and width $w$ lies in the same plane, with its near side at distance $d$. Find $M$, and evaluate it for $\ell = \SI{50}{mm}$, $w = \SI{5}{mm}$, $d = \SI{2}{mm}$.
+
+\solution The magnetic flux density of a long wire at distance $\rho$ is $B = \mu_0 i_1/(2\pi\rho)$ (Ampère's law, Lecture~2), directed normal to the plane of the loop. Integrating over the loop,
+\[
+\Phi_{21} = \int_d^{d+w} \frac{\mu_0 i_1}{2\pi\rho}\,\ell\,\dd\rho = \frac{\mu_0 \ell\, i_1}{2\pi}\ln\frac{d+w}{d}
+\quad\Longrightarrow\quad
+M = \frac{\mu_0\ell}{2\pi}\ln\!\Big(1+\frac{w}{d}\Big).
+\]
+Numerically, $M = (2\times10^{-7})(0.05)\ln(3.5) = \SI{12.5}{nH}$. A current edge of \SI{1}{A} in \SI{10}{ns} then induces $v_2 = M\,\dd i/\dd t = \SI{1.25}{V}$.
+\end{example}
+
+The result shows the two practical levers directly: $M$ grows with the \emph{loop area} (through $\ell$ and $w$) and falls with \emph{distance}. Twisting a pair of wires makes the induced emfs of adjacent half-twists cancel, which is equivalent to reducing the net loop area to almost zero.
+
+\subsection{Radiated coupling}
+
+Close to a source the electric and magnetic fields behave like the quasi-static fields of a capacitor and an inductor, and the two previous paths describe the coupling. Far from the source, at distances greater than about
+\begin{equation}
+r \approx \frac{\lambda}{2\pi} = \frac{c}{2\pi f},
+\end{equation}
+the fields detach from the source and travel together as an electromagnetic wave whose electric and magnetic field strengths are locked in the ratio
+\begin{equation}
+\frac{|\vec E|}{|\vec H|} = \eta_0 = \sqrt{\frac{\mu_0}{\eps_0}} \approx \SI{377}{\ohm}.
+\end{equation}
+This is the intrinsic impedance of free space, derived in Lecture~4; the near-field to far-field transition is derived in Lecture~9. At \SI{30}{MHz}, the lower end of radiated-emission testing, $\lambda/2\pi \approx \SI{1.6}{m}$, so a measurement at \SI{3}{m} is barely in the far field; at \SI{1}{GHz} it is \SI{48}{mm}.
+
+\selfcheck{A motor drive and a sensor amplifier on one board share a thin ground track. When the motor starts, the sensor reading jumps. Which path is responsible?}{Common-impedance coupling: the motor current flows through the shared track and its $I Z_c$ drop appears in series with the sensor signal.}
+
+%======================================================================
+\section{The spectrum of a digital signal}
+\label{sec:spectra}
+
+Whether an emission is conducted or radiated, its strength at a given frequency depends on how much of the source signal lies at that frequency. Digital signals are periodic, so they contain only the harmonics $n f_0$ of the clock frequency $f_0 = 1/T$, and the amplitude of each harmonic is fixed by the shape of the waveform.
+
+\subsection{Fourier series}
+
+A periodic signal $v(t)$ with period $T$ can be written as
+\begin{equation}
+v(t) = c_0 + \sum_{n=1}^{\infty} 2|c_n|\cos(n\omega_0 t + \angle c_n),\qquad
+c_n = \frac{1}{T}\int_{t_1}^{t_1+T} v(t)\,\e^{-\je n\omega_0 t}\,\dd t ,
+\label{eq:fs}
+\end{equation}
+with $\omega_0 = 2\pi/T$. The quantity $2|c_n|$ is the amplitude of the $n$th harmonic, the number a spectrum analyser displays (in decibels).
+
+For an ideal square wave switching between $+A$ and $-A$ with a 50\% duty cycle the integral gives
+\begin{equation}
+v(t) = \frac{4A}{\pi}\sum_{n\ \text{odd}}\frac{1}{n}\sin(n\omega_0 t),
+\end{equation}
+so the harmonic amplitudes fall only as $1/n$, that is at \SI{20}{dB} per decade of frequency, without limit. An ideal square wave has infinitely fast edges, and its spectrum never ends. Every harmonic is a frequency at which a wire can radiate.
+
+\subsection{The trapezoidal waveform}
+
+A real clock has finite rise and fall times. Figure~\ref{fig:trap} defines the trapezoidal model: amplitude $A$, period $T$, pulse width $\tau$ measured at half amplitude, and equal rise and fall times $\tau_r = \tau_f$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm, y=1cm]
+  \draw[->] (-0.2,0) -- (7.3,0) node[right] {$t$};
+  \draw[->] (0,-0.2) -- (0,2.9) node[above] {$v(t)$};
+  \draw[ink, line width=1.6pt] (0,0) -- (0.4,2.2) -- (3.0,2.2) -- (3.4,0) -- (6.0,0) -- (6.4,2.2) -- (7.0,2.2);
+  \draw[dashed, grey] (0,2.2) node[left, text=ink] {$A$} -- (0.4,2.2);
+  \draw[dashed, grey] (0.2,1.1) -- (0.2,-0.6); \draw[dashed, grey] (3.2,1.1) -- (3.2,-0.6);
+  \draw[<->] (0.2,-0.5) -- node[below] {$\tau$} (3.2,-0.5);
+  \draw[dashed, grey] (6.0,0) -- (6.0,-1.2);
+  \draw[<->] (0,-1.1) -- node[below] {$T$} (6.0,-1.1);
+  \draw[<->] (0,2.55) -- node[above] {$\tau_r$} (0.4,2.55);
+  \draw[<->] (3.0,2.55) -- node[above] {$\tau_f$} (3.4,2.55);
+  \draw[dashed, grey] (0.4,2.2) -- (0.4,2.7); \draw[dashed, grey] (3.0,2.2) -- (3.0,2.7); \draw[dashed, grey] (3.4,0) -- (3.4,2.7);
+\end{tikzpicture}
+\caption{The trapezoidal model of a clock or data signal.}
+\label{fig:trap}
+\end{figure}
+
+\begin{deeper}[deriving the trapezoid spectrum]
+Differentiating a trapezoid twice gives a train of impulses: $v'(t)$ is a pair of rectangular pulses of height $\pm A/\tau_r$ and width $\tau_r$, and $v''(t)$ is four impulses of weight $\pm A/\tau_r$. Since differentiation multiplies the $n$th Fourier coefficient by $\je n\omega_0$, the coefficients of the impulses divided by $(\je n\omega_0)^2$ give those of $v(t)$. Carrying this through and taking the origin at the start of the rise yields
+\begin{equation}
+c_n = A\,\frac{\tau}{T}\;\frac{\sin(n\pi\tau/T)}{n\pi\tau/T}\;\frac{\sin(n\pi\tau_r/T)}{n\pi\tau_r/T}\;\e^{-\je n\omega_0(\tau+\tau_r)/2},
+\qquad c_0 = A\frac{\tau}{T}.
+\label{eq:trapcn}
+\end{equation}
+The spectrum is the product of two $\operatorname{sinc}$ functions, one set by the pulse width and one by the rise time. This is the frequency-domain statement that a trapezoid is the convolution of a rectangular pulse of width $\tau$ with a rectangular pulse of width $\tau_r$.
+\end{deeper}
+
+\subsection{The spectral bound}
+
+Equation~\eqref{eq:trapcn} oscillates, so for design we use an envelope. Because $|\sin x/x| \le 1$ and $|\sin x/x| \le 1/|x|$, each $\operatorname{sinc}$ factor is bounded by the smaller of $1$ and $1/|x|$. Replacing $n f_0$ by a continuous frequency $f$, the amplitude of the one-sided spectrum $2|c_n|$ lies below
+\begin{equation}
+\boxed{\;|V(f)| \le 2A\frac{\tau}{T}\times
+\begin{cases}
+1, & f < f_1,\\[2pt]
+\dfrac{1}{\pi f\tau}, & f_1 < f < f_2,\\[8pt]
+\dfrac{1}{\pi f\tau}\,\dfrac{1}{\pi f\tau_r}, & f > f_2,
+\end{cases}
+\qquad f_1 = \frac{1}{\pi\tau},\quad f_2 = \frac{1}{\pi\tau_r}.\;}
+\label{eq:bound}
+\end{equation}
+On log-log axes the bound is three straight lines (Figure~\ref{fig:bound}): flat at $2A\tau/T$, then falling at \SI{-20}{dB/decade} above the first corner $f_1$, then at \SI{-40}{dB/decade} above the second corner $f_2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=13cm, height=6.8cm, xmode=log, xmin=1e5, xmax=1e9, ymin=-85, ymax=10,
+    xtick={1e5,1e6,1e7,1e8,1e9}, xticklabels={\SI{100}{kHz},\SI{1}{MHz},\SI{10}{MHz},\SI{100}{MHz},\SI{1}{GHz}},
+    ytick={0,-20,-40,-60,-80}, ylabel={level relative to $2A\tau/T$ (dB)}, xlabel={frequency $f$},
+    grid=major, grid style={fog}, legend style={draw=none, font=\small, at={(0.02,0.04)}, anchor=south west}]
+  \def\fa{636620}
+  \addplot[ink, samples=300, domain=1e5:1e9]
+     {x<\fa ? 0 : (x<3.18e7 ? -20*log10(x/\fa) : -20*log10(3.18e7/\fa)-40*log10(x/3.18e7))};
+  \addlegendentry{$\tau_r = \SI{10}{ns}$}
+  \addplot[teal, dashed, samples=300, domain=1e5:1e9]
+     {x<\fa ? 0 : (x<6.37e6 ? -20*log10(x/\fa) : -20*log10(6.37e6/\fa)-40*log10(x/6.37e6))};
+  \addlegendentry{$\tau_r = \SI{50}{ns}$}
+  \draw[gold, dashed] (axis cs:\fa,-85) -- (axis cs:\fa,5);
+  \node[text=gold, anchor=south west, font=\small] at (axis cs:\fa,-30) {$f_1 = 1/\pi\tau$};
+  \draw[gold, dashed] (axis cs:3.18e7,-85) -- (axis cs:3.18e7,-10);
+  \node[text=gold, anchor=south west, font=\small] at (axis cs:3.18e7,-12) {$f_2 = 1/\pi\tau_r$};
+  \node[rotate=-17, font=\small] at (axis cs:4e6,-11) {$-20$ dB/dec};
+  \node[rotate=-32, font=\small] at (axis cs:2.2e8,-46) {$-40$ dB/dec};
+  \draw[<->, efield] (axis cs:3e8,-54) -- node[right, font=\small] {14 dB} (axis cs:3e8,-68);
+\end{axis}
+\end{tikzpicture}
+\caption{Spectral bound of a \SI{1}{MHz} clock ($T = \SI{1}{\micro s}$, $\tau = \SI{0.5}{\micro s}$) with two rise times. Slowing the edges moves $f_2$ down and lowers every harmonic above the old $f_2$ by $20\log_{10}(50/10) \approx \SI{14}{dB}$, while the low harmonics are unchanged.}
+\label{fig:bound}
+\end{figure}
+
+\video{L1-5 and L1-6}{\emph{Trapezoid spectrum} and \emph{Effect of the rise time} build the bound term by term and show the harmonics sinking as the edges slow.}
+
+\begin{example}{Harmonic level of a microcontroller clock}
+A \SI{10}{MHz} clock swings \SI{5}{V} with 50\% duty cycle and rise and fall times of \SI{2}{ns}. Estimate the bound on its 31st harmonic, in \si{dB\micro V}.
+
+\solution $T = \SI{100}{ns}$, $\tau = \SI{50}{ns}$, so $2A\tau/T = \SI{5}{V}$, or $20\log_{10}(5/10^{-6}) = \SI{134.0}{dB\micro V}$. The corners are $f_1 = 1/(\pi\times\SI{50}{ns}) = \SI{6.37}{MHz}$ and $f_2 = 1/(\pi\times\SI{2}{ns}) = \SI{159}{MHz}$. The 31st harmonic, at \SI{310}{MHz}, lies above both, so
+\[
+|V| \le \SI{5}{V}\times\frac{6.37}{310}\times\frac{159}{310} = \SI{52.7}{mV}
+\quad\Longrightarrow\quad 134.0 - 33.7 - 5.8 = \SI{94.4}{dB\micro V}.
+\]
+If the rise time could be slowed to \SI{5}{ns} without breaking the timing budget, $f_2$ would fall to \SI{63.7}{MHz} and the bound at \SI{310}{MHz} would drop by a further $20\log_{10}(5/2) = \SI{8}{dB}$.
+\end{example}
+
+\begin{pitfall}
+The bound is an \emph{envelope}, not the spectrum. With a 50\% duty cycle the factor $\sin(n\pi\tau/T)$ vanishes for every even $n$, so even harmonics are missing altogether. A small asymmetry between $\tau_r$ and $\tau_f$, or a duty cycle slightly away from 50\%, brings them back, which is why measured spectra of ``square'' clocks always show some even harmonics.
+\end{pitfall}
+
+\subsection{Design rule: use the slowest edge you can afford}
+
+Three consequences of~\eqref{eq:bound} guide digital design for EMC:
+\begin{enumerate}
+  \item The low-frequency content is set by $A$ and the duty cycle; only lowering the amplitude reduces it.
+  \item Above $f_2$ the spectrum scales as $1/\tau_r$: doubling the rise time halves the amplitude there, a reduction of \SI{6}{dB}.
+  \item The high-frequency content, which radiates most efficiently from short wires and slots, is therefore controlled almost entirely by the rise time. Series resistors on clock lines, slew-rate-limited drivers and spread-spectrum clocking all exploit this.
+\end{enumerate}
+
+%======================================================================
+\section{Decibel units in EMC}
+\label{sec:db}
+
+Emission limits, receiver sensitivities and shielding performance span many orders of magnitude, so EMC uses logarithmic units throughout. A power ratio in decibels is $10\log_{10}(P_2/P_1)$; because power is proportional to the square of voltage or field strength in the same impedance, a voltage or field ratio is $20\log_{10}(V_2/V_1)$. Absolute quantities are referred to a stated reference.
+
+\begin{table}[ht]
+\centering
+\caption{Logarithmic units used in EMC standards and measurements.}
+\label{tab:db}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Unit & Definition & Typical use \\
+\midrule
+\si{dBm} & $10\log_{10}(P/\SI{1}{mW})$ & receiver and transmitter power \\
+\si{dB\micro V} & $20\log_{10}(V/\SI{1}{\micro V})$ & conducted emissions, spectrum analyser readings \\
+\si{dB\micro A} & $20\log_{10}(I/\SI{1}{\micro A})$ & common-mode current on cables \\
+\si{dB\micro V/m} & $20\log_{10}(E/\SI{1}{\micro V/m})$ & radiated emission limits \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In a \SI{50}{\ohm} system, $P = V^2/50$, so $0~\si{dBm}$ corresponds to $V = \sqrt{0.05} = \SI{224}{mV}$, which is \SI{107}{dB\micro V}. Hence the useful conversion
+\begin{equation}
+\text{dB\si{\micro V}} = \text{dBm} + 107 \qquad (\SI{50}{\ohm}).
+\end{equation}
+
+\begin{example}{How small is the limit?}
+Express the Class~B radiated limit of \SI{30}{dB\micro V/m} as a field strength, and compare it with the field of a \SI{1}{W} transmitter at \SI{10}{m}, which is about \SI{0.55}{V/m}.
+
+\solution $E = 10^{30/20}\,\si{\micro V/m} = \SI{31.6}{\micro V/m}$. The transmitter field is $20\log_{10}(0.55/10^{-6}) = \SI{115}{dB\micro V/m}$, some \SI{85}{dB} (a factor of about 17\,000 in field) above the limit. An unintended emitter must be quieter than a deliberate one by a very large margin.
+\end{example}
+
+%======================================================================
+\section{Self-compatibility and the scope of the course}
+
+The third condition of compatibility, that a system must not interfere with itself, is usually called \emph{signal integrity}. Its main mechanisms are reflections at impedance discontinuities (stubs, vias, connectors), crosstalk between neighbouring traces (Section~\ref{sec:cap}), and power and ground noise from simultaneous switching. The labs examine the first two directly: Lab~2 visualises guided waves and Lab~3 shows the overshoot and ringing of a fast step on mismatched lines.
+
+\begin{table}[ht]
+\centering
+\caption{Where each EMC problem is treated in ENG3023.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Problem & Where it is covered \\
+\midrule
+Conducted and radiated emissions & Maxwell's equations (L2, L3); antennas and common-mode radiation (L9, L10) \\
+Radiated susceptibility and shielding & Plane waves, lossy media and shielding (L4--L6, Tutorial 1) \\
+Fields near conductors and dielectrics & Boundary value problems (L7) \\
+Matching and reflections & Smith chart and matching networks (L8, Tutorial 2); Labs 2 and 3 \\
+Crosstalk & This lecture; Lab 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Summary}
+
+\begin{keyresult}[What to remember]
+\begin{itemize}
+  \item Every EMC problem has a \textbf{source}, a \textbf{coupling path} and a \textbf{receptor}; weakening any one suppresses the interference.
+  \item Four paths: common impedance ($v = I Z_c$), electric field ($i = C_m\,\dd v/\dd t$), magnetic field ($v = M\,\dd i/\dd t$) and radiation ($|\vec E|/|\vec H| = \eta_0$ for $r > \lambda/2\pi$).
+  \item Capacitive crosstalk rises at \SI{20}{dB/decade} up to $\omega_c = 1/[R(C_{12}+C_2)]$ and then levels off at $C_{12}/(C_{12}+C_2)$.
+  \item The spectrum of a trapezoid is bounded by $2A\tau/T$, falling at \SI{-20}{dB/decade} above $1/\pi\tau$ and at \SI{-40}{dB/decade} above $1/\pi\tau_r$.
+  \item EMC limits are written in \si{dB\micro V}, \si{dB\micro A} and \si{dB\micro V/m}; $\text{dB\si{\micro V}} = \text{dBm} + 107$ in \SI{50}{\ohm}.
+\end{itemize}
+\end{keyresult}
+
+\section*{Further reading}
+\begin{itemize}
+  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}, 2nd ed., Wiley, 2006: Chapter~1 (EMC concepts and units) and Chapter~3 (spectra of digital signals).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Chapter~2 (cabling and crosstalk) and Chapter~3 (grounding).
+  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}, Pearson: Chapter~1 for a review of phasors and complex numbers.
+\end{itemize}
+
+\begin{problems}
+  \item List the source, path and receptor in each case, and propose one fix acting on each element: (a) a mobile phone producing a buzz in a car radio; (b) a switched-mode charger causing a touchscreen to register false touches; (c) a lightning strike near an overhead line damaging a modem.
+  \ans{(c) source: lightning current; path: conducted surge along the line and induced voltage in the loop; receptor: modem line interface. Fixes: none at the source, surge arresters on the path, a protected line interface at the receptor.}
+  \item Two traces are \SI{100}{mm} long with $C_{12} = \SI{0.1}{pF/mm}$ and $C_2 = \SI{0.5}{pF/mm}$. The receptor is terminated in \SI{1}{k\ohm} at both ends. Find the corner frequency of~\eqref{eq:crosstalk} and $|V_R/V_1|$ at \SI{1}{MHz} and at \SI{1}{GHz}. Is the lumped model valid at \SI{1}{GHz}?
+  \ans{$R = \SI{500}{\ohm}$, $C_{12}+C_2 = \SI{60}{pF}$, $f_c = \SI{5.3}{MHz}$; \num{0.031} ($\SI{-30}{dB}$) at \SI{1}{MHz}; \num{0.167} ($\SI{-15.6}{dB}$) at \SI{1}{GHz}. No: at \SI{1}{GHz}, $\lambda \approx \SI{150}{mm}$ on FR-4, comparable to the trace length.}
+  \item A \SI{40}{mm} by \SI{40}{mm} receptor loop has its near side \SI{10}{mm} from a long wire carrying a \SI{100}{kHz} sinusoidal current of \SI{2}{A} peak. Find the peak induced voltage. By what factor does it change if the loop is moved to \SI{40}{mm}?
+  \ans{$M = \SI{12.9}{nH}$, $V = \omega M I = \SI{16}{mV}$; at \SI{40}{mm}, $M = \SI{5.5}{nH}$, a factor of \num{0.43}.}
+  \item A \SI{25}{MHz} clock of \SI{3.3}{V} amplitude has a 50\% duty cycle and \SI{1}{ns} edges. (a) Find $f_1$ and $f_2$. (b) Estimate the bound at \SI{525}{MHz} in \si{dB\micro V}. (c) What rise time is needed to reduce this by \SI{10}{dB}?
+  \ans{(a) \SI{15.9}{MHz}, \SI{318}{MHz}; (b) $\approx \SI{95.6}{dB\micro V}$; (c) $\tau_r = \SI{3.2}{ns}$, with $f_2$ now below \SI{525}{MHz}.}
+  \item Show that for a trapezoid with $\tau_r \ll \tau$ the total energy per period above $f_2$ is a small fraction of the total. Hence explain why slowing the edges hardly affects the logic levels yet greatly reduces radiated emissions.
+  \item Convert: (a) \SI{-30}{dBm} to \si{dB\micro V} in \SI{50}{\ohm}; (b) \SI{40}{dB\micro A} to \si{\micro A}; (c) \SI{2}{mV/m} to \si{dB\micro V/m}.
+  \ans{(a) \SI{77}{dB\micro V}; (b) \SI{100}{\micro A}; (c) \SI{66}{dB\micro V/m}.}
+\end{problems}
+
+\end{document}
