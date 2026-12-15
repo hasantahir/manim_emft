@@ -604,7 +604,7 @@ body,
   background: rgb(224 168 46 / 12%);
   border: 1px solid rgb(176 125 16 / 26%);
   border-radius: 10px;
-  padding: 0.5rem 0.85rem;
+  padding: 0.4rem 0.8rem;
 }
 
 .try p {
@@ -671,31 +671,31 @@ body,
 .deriv {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
 }
 
 .dstep {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: 1.4rem;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.2rem;
   align-items: center;
-  padding: 0.3rem 0;
+  padding: 0.2rem 0;
   border-bottom: 1px solid rgb(9 56 103 / 10%);
 }
 
 /* Stacked variant when paired beside a figure: reasoning label above, full-width equation below. */
 .deriv.stack {
-  gap: 0.38rem;
-  margin-top: 0.15rem;
+  gap: 0.22rem;
+  margin-top: 0.1rem;
 }
 
 .deriv.stack .dstep {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.14rem;
-  padding: 0.26rem 0 0.36rem;
+  gap: 0.1rem;
+  padding: 0.18rem 0 0.24rem;
 }
 
 .deriv.stack .dwhy {
@@ -714,8 +714,8 @@ body,
 }
 
 .dmath {
-  font-size: 1.04rem;
-  line-height: 1.32;
+  font-size: 0.94rem;
+  line-height: 1.3;
   color: var(--ink);
 }
 
@@ -745,13 +745,13 @@ body,
 }
 
 .dcheck {
-  margin-top: 0.5rem;
+  margin-top: 0.3rem;
   background: rgb(25 89 91 / 7%);
   border: 1px solid rgb(25 89 91 / 20%);
   border-radius: 10px;
-  padding: 0.5rem 0.85rem;
-  font-size: 0.88rem;
-  line-height: 1.4;
+  padding: 0.4rem 0.78rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
   color: var(--ink);
 }
 
@@ -772,4 +772,63 @@ body,
   border-radius: 999px;
   padding: 0.28rem 0.8rem;
   letter-spacing: 0.11em;
+}
+
+.cue.exam {
+  color: var(--bad-text);
+  background: rgb(201 71 46 / 8%);
+  border: 1px solid rgb(201 71 46 / 24%);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
+  letter-spacing: 0.11em;
+}
+
+/* Two-column widescreen Summary grid so the 4 takeaways + Next + Further reading breathe above the footer. */
+.sum-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-top: 1rem;
+}
+
+.sum-grid .numrow {
+  grid-template-columns: 2.4rem 1fr;
+  align-items: start;
+}
+
+.sum-grid .numrow > .big-number {
+  font-size: 1.9rem !important;
+  line-height: 1.1;
+  height: auto;
+  padding-top: 0.1rem;
+}
+
+.sum-grid .numrow > div {
+  font-size: 0.98rem;
+  line-height: 1.42;
+}
+
+.sum-grid .numrow p {
+  margin: 0;
+}
+
+/* Further reading footer strip on Summary slides: soft uniform frame, no vertical bar. */
+.reading {
+  margin-top: 0.55rem;
+  background: rgb(9 56 103 / 5%);
+  border: 1px solid rgb(9 56 103 / 15%);
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.84rem;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.reading b,
+.reading strong {
+  color: var(--accent-text);
+}
+
+.reading p {
+  margin: 0;
 }

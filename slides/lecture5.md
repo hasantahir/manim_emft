@@ -91,7 +91,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Complex Propagation</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Conductivity turns $\beta$<br><span text="[#E0A82E]">into a complex number $\gamma$.</span>
+Conductivity turns β<br><span text="[#E0A82E]">into a complex number γ.</span>
 </h1>
 
 ---
@@ -503,34 +503,94 @@ glow: right
 
 # Four Ideas to Carry Forward
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="sum-grid">
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>1</span><div text-base>
 
 **Complex propagation:** conductivity replaces $j\omega\varepsilon \to \sigma + j\omega\varepsilon$, giving $\gamma = \alpha + j\beta = \sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$ and decay $e^{-\alpha z}$ ($8.686\,\alpha\ \text{dB/m}$).
 
 </div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>2</span><div text-base>
 
 **Check $\sigma/(\omega\varepsilon)$ first:** classifies a medium at your frequency as a good dielectric ($\ll 1$), general lossy, or good conductor ($\gg 1$).
 
 </div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>3</span><div text-base>
 
 **Skin depth:** $\delta = 1/\sqrt{\pi f\mu\sigma}$ falls as $1/\sqrt{f}$; every skin depth attenuates fields by $8.69\ \text{dB}$ ($37\%$).
 
 </div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>4</span><div text-base>
 
 **Conductor impedance:** $\eta_c = (1+j)/(\sigma\delta)$ has tiny milliohm magnitude and a $45^\circ$ phase lag — the key to metallic reflection in Lecture 6.
 
 </div></div>
 </div>
 
-<p class="say small" mt-6>Next lecture: <span class="mark">reflection and shielding</span> — and why one slot can ruin a $200\ \text{dB}$ enclosure.</p>
+<p class="say small" mt-3>Next lecture: <span class="mark">reflection and shielding</span> — and why one slot can ruin a 200 dB enclosure.</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Appendix B (§B.6.2, §B.6.4–B.6.5, pp. 918–927: lossy waves, conductors vs. dielectrics, skin depth) and Ch. 5 (§5.1.1, §5.2, pp. 304–315: skin effect in wires &amp; PCB lands).
+
+</div>
 
 <!--
 Clock 0:48 to 0:50 (2 min).
 Calm close.
+-->
+
+---
+part: 3
+glow: left
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Skin Depth &amp; Surface Impedance</div>
+
+# Review Question: Avionics Bay Aluminium Wall at 4 MHz
+
+<div class="try mt-3" text-base>
+
+An avionics bay wall is $t = 0.5\ \text{mm}$ aluminium ($\sigma = 3.5\times 10^7\ \text{S/m}$, $\mu_r = 1$). At $f = 4\ \text{MHz}$, **(a)** justify the good-conductor approximation and find the skin depth $\delta$ *(3 marks)*, **(b)** compute the absorption loss $A$ in dB *(3 marks)*, and **(&#99;)** find the complex surface impedance $\eta_c$ *(2 marks)*.
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\frac{\sigma}{\omega\varepsilon_0} = 1.6\times 10^{11} \gg 100 \;\implies\; \delta = \frac{1}{\sqrt{\pi f\mu_0\sigma}} = \mathbf{42.5\ \mu\text{m}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Check regime first**, then evaluate $\delta$ *(3 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$A = 8.686\,\frac{t}{\delta} = 8.686\,\frac{500\ \mu\text{m}}{42.5\ \mu\text{m}} = \mathbf{102\ \text{dB}}$$
+
+</div>
+<div class="dwhy">
+
+**(b) Absorption loss:** wall is $11.8$ skin depths thick *(3 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**(&#99;) Complex impedance:** $\eta_c = \dfrac{1+j}{\sigma\delta} = (1+j)\,0.67\ \text{m}\Omega \;\Rightarrow\; |\eta_c| = \mathbf{0.95\ \text{m}\Omega}\,\angle 45^\circ$ *(2 marks)*. **Examiner's tip:** writing $\eta_c = (1+j)/(\sigma\delta)$ avoids re-typing $\pi f\mu/\sigma$ and prevents arithmetic slips.
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

@@ -344,7 +344,7 @@ $$R = 20\log_{10}\!\left(\frac{377}{4 \times 4.75\times 10^{-4}}\right) = \mathb
 </div>
 <div v-click="3" class="dcheck">
 
-**Solid-wall total:** $SE = 106 + 102 + 0 = \mathbf{208\ \text{dB}}$ — a field attenuation of $2.5\times 10^{10}$! In practice, *no* real enclosure ever achieves $208\ \text{dB}$ because of two realities: **near-field magnetic sources** and **seams/apertures**.
+**Solid-wall total:** $SE = 106 + 102 + 0 = \mathbf{208\ \text{dB}}$! By contrast, a modern **CFRP carbon-fibre aircraft fuselage** ($\sigma \sim 2\times 10^4\ \text{S/m}$, $\delta \approx 3.6\ \text{mm}$ at $1\ \text{MHz}$) needs embedded copper mesh for lightning/HIRF shielding — and *every* enclosure is limited by **near-field magnetism** and **seams/apertures**.
 
 </div>
 </div>
@@ -491,34 +491,94 @@ glow: left
 
 # Four Ideas to Carry Forward
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="sum-grid">
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>1</span><div text-base>
 
 **Boundary reflection:** $\Gamma = (\eta_2-\eta_1)/(\eta_2+\eta_1)$ and $\tau = 1+\Gamma$ — identical algebra to transmission lines ($Z_0, Z_L$) in Labs 2 &amp; 3.
 
 </div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>2</span><div text-base>
 
 **Solid metal shield:** $SE = R + A + B$ with $R = 20\log_{10}(\eta_0/4|\eta_s|)$ and $A = 8.69\,(t/\delta)\ \text{dB}$.
 
 </div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>3</span><div text-base>
 
 **Low-frequency magnetic fields** have tiny wave impedance $Z_w \ll 377\ \Omega$, collapsing reflection — use high-$\mu_r$ ferrous shields.
 
 </div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>4</span><div text-base>
 
 **Real enclosures are limited by seams and cables:** $SE_{\text{slot}} \approx 20\log_{10}(\lambda/2\ell_{\text{max}})$; replace long slots with arrays of small holes.
 
 </div></div>
 </div>
 
-<p class="say small" mt-6>Next: <span class="mark">Tutorial 1</span> on plane waves &amp; shielding, then <span class="mark">Block 4: Boundary Value Problems</span>.</p>
+<p class="say small" mt-2.5>Next: <span class="mark">Tutorial 1</span> on plane waves &amp; shielding, then <span class="mark">Block 4: Boundary Value Problems</span>.</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Ch. 7 (§7.6.2, pp. 470–479: normal incidence) and Ch. 10 (§10.1–10.5, pp. 713–750: $SE = R + A + B$, near-field sources, magnetic shields, apertures).
+
+</div>
 
 <!--
 Clock 0:47 to 0:50 (3 min).
 Calm finish to Block 3.
+-->
+
+---
+part: 3
+glow: right
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Solid Shield vs. Lid Seam</div>
+
+# Review Question: 0.5 mm Copper Box With a 5 cm Seam
+
+<div class="try mt-3" text-base>
+
+A $t = 0.5\ \text{mm}$ copper enclosure ($\sigma = 5.8\times 10^7\ \text{S/m}$) has $\delta = 66\ \mu\text{m}$ and $|\eta_s| = 0.37\ \text{m}\Omega$ at $1\ \text{MHz}$. **(a)** Compute the solid-wall plane-wave $SE = R + A + B$ at $1\ \text{MHz}$. *(5 marks)* **(b)** A $5\ \text{cm}$ gasketless lid seam is tested at $600\ \text{MHz}$ ($\lambda = 50\ \text{cm}$): find $SE_{\text{slot}}$, and recalculate if screws divide it into five $1\ \text{cm}$ gaps. *(5 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$R = 20\log_{10}\!\left(\frac{377}{4\times 3.7\times 10^{-4}}\right) = \mathbf{108\ \text{dB}}, \quad A = 8.686\,\frac{500}{66} = \mathbf{65.8\ \text{dB}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Solid wall ($1\ \text{MHz}$):** $A \gg 10\ \text{dB} \Rightarrow B \approx 0$; total $SE = \mathbf{174\ \text{dB}}$ *(5 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$SE_{\text{slot}} = 20\log_{10}\!\left(\frac{50\ \text{cm}}{2\times 5\ \text{cm}}\right) = 20\log_{10}(5) = \mathbf{14.0\ \text{dB}}$$
+
+</div>
+<div class="dwhy">
+
+**(b) Single $5\ \text{cm}$ seam at $600\ \text{MHz}$:** collapses shielding to $14\ \text{dB}$ *(2 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**Five $1\ \text{cm}$ gaps:** $SE = 20\log_{10}\!\left(\dfrac{50}{2\times 1}\right) - 10\log_{10}(5) = 28.0 - 7.0 = \mathbf{21.0\ \text{dB}}$ *(3 marks)*. **Examiner's tip:** always state explicitly *why* you set $B \approx 0$ ($A \gtrsim 10\ \text{dB}$) to earn the full method mark.
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

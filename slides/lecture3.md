@@ -609,7 +609,7 @@ glow: left
 
 # Four Ideas to Carry Forward
 
-<div class="flex flex-col gap-4 mt-6">
+<div class="sum-grid">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
 
 **Divergence and Stokes's theorems** turn integral laws into point-form PDEs ($\nabla\cdot\vec{D}=\rho_v$, $\nabla\cdot\vec{B}=0$, $\nabla\times\vec{E}=-\partial\vec{B}/\partial t$, $\nabla\times\vec{H}=\vec{J}+\partial\vec{D}/\partial t$).
@@ -632,11 +632,71 @@ glow: left
 </div></div>
 </div>
 
-<p class="say small" mt-6>Next lecture: combining the two curl equations to derive <span class="mark">plane electromagnetic waves</span>.</p>
+<p class="say small" mt-4>Next lecture: combining the two curl equations to derive <span class="mark">plane electromagnetic waves</span>.</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Appendix A (pp. 859–867: phasors), Appendix B (§B.1, §B.2.4–B.2.5, §B.4, pp. 872–909), Ch. 1 (§1.4, pp. 14–23: electrical dimensions), and Ch. 11 (§11.1, pp. 758–766).
+
+</div>
 
 <!--
 Clock 0:48 to 0:50 (2 min).
-Calm close. Point students to the extra divergence, theorems, and phasor animations on the course portal for independent review.
+Calm close.
+-->
+
+---
+part: 3
+glow: right
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Material Classification &amp; Lumped Validity</div>
+
+# Review Question: Wet Soil Across Frequency
+
+<div class="try mt-3" text-base>
+
+Wet ground has conductivity $\sigma = 0.02\ \text{S/m}$ and relative permittivity $\varepsilon_r = 15$. **(a)** Find the crossover frequency $f_x$ where $|\vec{J}_c| = |\vec{J}_d|$. *(3 marks)* **(b)** Classify the medium at $100\ \text{kHz}$ and $2.4\ \text{GHz}$. *(3 marks)* **(&#99;)** Can a $12\ \text{cm}$ air-routed harness be treated as a lumped circuit at $1\ \text{GHz}$? *(2 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$f_x = \frac{\sigma}{2\pi\varepsilon_r\varepsilon_0} = \frac{0.02}{2\pi(15)(8.854\times 10^{-12})} = \mathbf{24.0\ \text{MHz}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Crossover frequency:** $|\sigma\vec{E}| = |\omega\varepsilon\vec{E}|$ *(3 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$100\ \text{kHz}:\ \frac{\sigma}{\omega\varepsilon} = \frac{f_x}{f} = \mathbf{240}\ (\text{conductor}); \qquad 2.4\ \text{GHz}:\ \frac{f_x}{f} = \mathbf{0.01}\ (\text{dielectric})$$
+
+</div>
+<div class="dwhy">
+
+**(b) Shortcut $\sigma/(\omega\varepsilon) = f_x/f$:** fast, error-free exam check! *(3 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**(&#99;) Lumped validity:** at $1\ \text{GHz}$ in air, $\lambda = 30\ \text{cm}$, so $\ell/\lambda = 12/30 = 0.4$ (far above $\lambda/10$) — **no**, lumped KVL breaks down and distributed / radiation effects apply *(2 marks)*.
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

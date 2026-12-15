@@ -506,7 +506,7 @@ glow: right
 
 # Four Ideas to Carry Forward
 
-<div class="flex flex-col gap-4 mt-6">
+<div class="sum-grid">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
 
 **Boundary conditions** come from shrinking a pillbox and loop: tangential $\vec{E}$ and normal $\vec{B}$ are always continuous; on a PEC shield, $\hat{n}\cdot\vec{D} = \rho_s$ and $\hat{n}\times\vec{H} = \vec{J}_s$.
@@ -529,11 +529,71 @@ glow: right
 </div></div>
 </div>
 
-<p class="say small" mt-6>Next block: <span class="mark">The Smith Chart and Impedance Matching</span> (Lecture 8 &amp; Tutorial 2).</p>
+<p class="say small" mt-4>Next block: <span class="mark">The Smith Chart and Impedance Matching</span> (Lecture 8 &amp; Tutorial 2).</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Appendix B (§B.3, §B.7, pp. 902–907, 927–930: boundary conditions &amp; Laplace), Ch. 7 (§7.6.1, p. 470: images), and Ch. 11 (§11.2.4–11.2.5, pp. 787–796: PCB image planes). *Companion:* Ulaby Ch. 4.
+
+</div>
 
 <!--
 Clock 0:47 to 0:50 (3 min).
 Calm close.
+-->
+
+---
+part: 3
+glow: left
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Refraction &amp; PCB Return-Current Width</div>
+
+# Review Question: Dielectric Interface &amp; Image Plane
+
+<div class="try mt-3" text-base>
+
+**(a)** An electric field line in air ($\varepsilon_{r1} = 1$) strikes a charge-free FR-4 surface ($\varepsilon_{r2} = 4.4$) at $\theta_1 = 30^\circ$ from the normal. Find the angle $\theta_2$ inside the FR-4. *(4 marks)* **(b)** A PCB clock trace lies $h = 0.25\ \text{mm}$ above a solid ground plane. Find the total strip width ($2x_0$) carrying **$75\%$** of the high-frequency return current. *(4 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\tan\theta_2 = \frac{\varepsilon_{r2}}{\varepsilon_{r1}}\tan\theta_1 = 4.4\tan 30^\circ = 2.540 \;\implies\; \theta_2 = \mathbf{68.5^\circ}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Field-line refraction:** higher $\varepsilon_r$ bends $\vec{E}$ closer to the surface *(4 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\frac{2}{\pi}\arctan\!\left(\frac{x_0}{h}\right) = 0.75 \;\implies\; \frac{x_0}{h} = \tan(67.5^\circ) = 2.414$$
+
+</div>
+<div class="dwhy">
+
+**(b) Invert cumulative current integral** ($\frac{3\pi}{8}\ \text{rad} = 67.5^\circ$) *(2 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**Total strip width:** $x_0 = 2.414(0.25\ \text{mm}) = 0.604\ \text{mm} \;\Rightarrow\; 2x_0 = \mathbf{1.21\ \text{mm}}$ *(2 marks)*. **Examiner's tip:** read carefully whether the question asks for half-width $x_0$ or total strip width $2x_0$!
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

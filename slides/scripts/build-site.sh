@@ -6,7 +6,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
-DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 lecture8 tutorial2 lecture9 lecture10"
+DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 lecture8 tutorial2 lecture9 lecture10 revision1 revision2"
 mkdir -p dist
 
 for d in $DECKS; do

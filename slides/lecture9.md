@@ -95,7 +95,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Vector Potential A</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-From a current source $\vec{J}$<br><span text="[#E0A82E]">to the retarded potential $\vec{A}$.</span>
+From a current source J<br><span text="[#E0A82E]">to the retarded potential A.</span>
 </h1>
 
 ---
@@ -510,7 +510,7 @@ glow: left
 
 # Four Ideas to Carry Forward
 
-<div class="flex flex-col gap-4 mt-6">
+<div class="sum-grid">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
 
 **Retarded vector potential:** the Lorenz gauge turns Maxwell's equations into $\nabla^2\vec{A} + k^2\vec{A} = -\mu\vec{J}$, solved by $\vec{A} = \hat{z}\,\frac{\mu_0 I\Delta\ell}{4\pi r}e^{-jkr}$.
@@ -533,11 +533,71 @@ glow: left
 </div></div>
 </div>
 
-<p class="say small" mt-6>Final lecture: <span class="mark">half-wave dipoles, arrays, common-mode cable radiation, and Friis links</span>.</p>
+<p class="say small" mt-4>Final lecture: <span class="mark">half-wave dipoles, arrays, common-mode cable radiation, and Friis links</span>.</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Ch. 7 (§7.1.1, pp. 421–426: Hertzian electric dipole, near/far fields &amp; radiation resistance) and Ch. 2 (§2.1.6, pp. 78–79: why microamp currents fail regulatory limits).
+
+</div>
 
 <!--
 Clock 0:47 to 0:50 (3 min).
 Calm close.
+-->
+
+---
+part: 3
+glow: right
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Short Wire Far Field &amp; Radiation Resistance</div>
+
+# Review Question: A 15 cm Wire Carrying 2 mA at 50 MHz
+
+<div class="try mt-3" text-base>
+
+A straight $15\ \text{cm}$ wire carries $I = 2\ \text{mA}$ at $f = 50\ \text{MHz}$ ($\lambda = 6.0\ \text{m}$). **(a)** Verify that $r = 3\ \text{m}$ is in the far field. *(2 marks)* **(b)** Compute the broadside electric field $|E_\theta|$ at $3\ \text{m}$ in $\text{dB}\mu\text{V/m}$ and compare with the $40\ \text{dB}\mu\text{V/m}$ CISPR 32 Class B limit. *(4 marks)* **(&#99;)** Find its radiation resistance $R_r$. *(2 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$r_{\text{ff}} = \frac{\lambda}{2\pi} = \frac{6.0}{2\pi} = \mathbf{0.955\ \text{m}} < 3\ \text{m}, \qquad \frac{\Delta\ell}{\lambda} = \frac{0.15}{6.0} = 0.025 \ll 1$$
+
+</div>
+<div class="dwhy">
+
+**(a) Check both assumptions:** electrically short wire AND far-field distance *(2 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$|E_\theta| = \frac{60\pi\,I\,\Delta\ell}{\lambda r} = \frac{188.5(2\times 10^{-3})(0.15)}{(6.0)(3.0)} = \mathbf{3.14\ \text{mV/m}} = \mathbf{69.9\ \text{dB}\mu\text{V/m}}$$
+
+</div>
+<div class="dwhy">
+
+**(b) Far field:** $20\log_{10}(3140\ \mu\text{V/m}) = 69.9\ \text{dB}\mu\text{V/m}$ — **FAILS by $+30\ \text{dB}$** *(4 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**(&#99;) Radiation resistance:** $R_r = 80\pi^2(\Delta\ell/\lambda)^2 = 80\pi^2(0.025)^2 = \mathbf{0.49\ \Omega}$ *(2 marks)*. **Examiner's tip:** convert V/m to $\mu\text{V/m}$ ($\times 10^6$, i.e. $+120\ \text{dB}$) before taking $20\log_{10}$ for $\text{dB}\mu\text{V/m}$!
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

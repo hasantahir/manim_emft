@@ -461,7 +461,7 @@ glow: left
 
 # Four Ideas to Carry Forward
 
-<div class="flex flex-col gap-4 mt-6">
+<div class="sum-grid">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
 
 **Smith chart geometry:** inverting $\Gamma = (z-1)/(z+1)$ maps constant-$r$ and constant-$x$ lines into orthogonal circles inside the unit disc $|\Gamma| \le 1$.
@@ -484,11 +484,71 @@ glow: left
 </div></div>
 </div>
 
-<p class="say small" mt-6>Next: <span class="mark">Tutorial 2</span> (hands-on Smith chart design), then <span class="mark">Block 6: Antennas &amp; Radiation</span>.</p>
+<p class="say small" mt-4>Next: <span class="mark">Tutorial 2</span> (hands-on Smith chart design), then <span class="mark">Block 6: Antennas &amp; Radiation</span>.</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Ch. 4 (§4.5, pp. 260–273: phasor transmission lines &amp; reflections) and Ch. 7 (§7.4.5, pp. 463–466: impedance matching). *Companion:* Pozar, *Microwave Engineering*, Ch. 2 &amp; Ch. 5 (Smith chart, L-networks &amp; stubs).
+
+</div>
 
 <!--
 Clock 0:47 to 0:50 (3 min).
 Calm close.
+-->
+
+---
+part: 3
+glow: right
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
+
+<div class="eyebrow">Self-Check · VSWR &amp; Low-Pass L-Network Design</div>
+
+# Review Question: Matching $Z_L = 100\ \Omega$ to $50\ \Omega$ at 500 MHz
+
+<div class="try mt-3" text-base>
+
+A $Z_0 = 50\ \Omega$ coaxial feed drives a resistive load $Z_L = 100\ \Omega$ at $f = 500\ \text{MHz}$. **(a)** Compute $\Gamma_L$, VSWR, and return loss in dB. *(4 marks)* **(b)** Design a **low-pass** L-network (shunt $C_p$ at the load + series $L_s$) to match $Z_L$ to $50\ \Omega$ at $500\ \text{MHz}$. *(6 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$z_L = 2.0 \;\Rightarrow\; \Gamma_L = \frac{2-1}{2+1} = \mathbf{\frac{1}{3}}, \quad \text{VSWR} = \mathbf{2.0}, \quad \text{RL} = 20\log_{10}(3) = \mathbf{9.5\ \text{dB}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Mismatch metrics:** $|\Gamma_L|^2 = 1/9 = 11.1\%$ power reflected *(4 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$y_L = 0.5 \;\xrightarrow{\;\Delta b = +0.5\;}\; y_1 = 0.5 + j0.5 \iff z_1 = 1 - j1 \;\xrightarrow{\;\Delta x = +1\;}\; z = 1$$
+
+</div>
+<div class="dwhy">
+
+**(b) Smith chart path:** ride $g = 0.5$ to $r = 1$ at $1 - j1$, then cancel $-j1$ with $+j1$ *(3 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**Component values ($\omega = 2\pi\cdot 500\ \text{MHz}$):** $C_p = \dfrac{0.5}{\omega Z_0} = \mathbf{3.18\ \text{pF}}$, $L_s = \dfrac{Z_0}{\omega} = \mathbf{15.9\ \text{nH}}$ *(3 marks)*. **Examiner's tip:** confirm $r_L = 2 > 1$ (equivalently $g_L = 0.5 < 1$) so the **shunt** element sits on the load side!
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

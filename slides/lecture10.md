@@ -475,24 +475,84 @@ glow: left
 
 # Source, Coupling Path, and Receptor — Now Quantified
 
-<div class="compact mt-4">
+<div class="compact mt-2" style="font-size: 0.82rem; line-height: 1.32">
 
-| Block | Core physics &amp; analytical tool | Practical engineering capability you now own |
+| Block | Core physics &amp; analytical tool | Practical engineering capability |
 |---|---|---|
-| **1 · EMC Intro** | Trapezoidal spectrum ($\operatorname{sinc}^2$), crosstalk transfer function | Bound clock harmonics; slow edges ($f_2 = 1/\pi\tau_r$) to pass CISPR 32 |
-| **2 · Maxwell** | Integral &amp; differential laws, KVL limit, phasors, $\sigma/(\omega\varepsilon)$ | Derive mutual inductance $M$; know when PCB traces stop obeying KVL |
-| **3 · Waves &amp; Shielding** | Wave equation, $\delta = 1/\sqrt{\pi f\mu\sigma}$, $SE = R + A + B$, slots | Size metal enclosures, pick steel for low-$f$ magnetism, eliminate long slots |
-| **4 · BVPs** | Boundary conditions, Laplace, Method of Images, finite differences | Calculate coax $C'$, apply the PCB $3h$ return-current rule, sanity-check solvers |
-| **5 · Smith Chart** | Circle map $\Gamma(z)$, L-networks, single-stub matching | Eliminate reflections ($S_{11} < -10\ \text{dB}$) with real SMD or printed stubs |
-| **6 · Antennas** | Retarded $\vec{A}$, Hertzian &amp; $\lambda/2$ dipoles, arrays, Friis | Predict $48\ \mu\text{A}$ wire limits, suppress common mode with ferrites, close RF links |
+| **1 · EMC** | Trapezoid spectrum ($\operatorname{sinc}^2$), crosstalk TF | Bound harmonics; slow $\tau_r$ ($f_2 = 1/\pi\tau_r$) for CISPR 32 |
+| **2 · Maxwell** | Integral/diff. laws, KVL limit, $\sigma/(\omega\varepsilon)$ | Derive mutual $M$; spot distributed PCB traces |
+| **3 · Shielding** | Wave eq., $\delta = 1/\sqrt{\pi f\mu\sigma}$, $SE = R+A+B$ | Size enclosures, pick steel for low-$f$ $H$, split slots |
+| **4 · BVPs** | Boundary conditions, Laplace, images, FDM | Compute coax $C'$, PCB $3h$ rule, verify EM solvers |
+| **5 · Smith** | Circle map $\Gamma(z)$, L-networks, stubs | Match loads ($S_{11} < -10\ \text{dB}$) with SMD or stubs |
+| **6 · Antennas** | Retarded $\vec{A}$, dipoles, arrays, Friis | Predict $48\ \mu\text{A}$ limits, choke CM with ferrites |
 
 </div>
 
-<p class="say small text-center" mt-5>Every EMC failure in your career decomposes into <span class="mark">source, path, and receptor</span> — and you now have the analytical tools to control all three.</p>
+<p class="say small text-center" mt-2 style="font-size: 0.96rem">Every EMC failure decomposes into <span class="mark">source, path, and receptor</span> — and you now own the tools for all three.</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Ch. 7 (§7.2–7.5, pp. 429–470: half-wave dipole, arrays, directivity/gain, Friis) and Ch. 8 (§8.1.1–8.1.3, pp. 504–518: differential- vs. common-mode cable emissions).
+
+</div>
 
 <!--
 Clock 0:45 to 0:50 (5 min).
-Unhurried, proud final synthesis tying all 10 lectures back to Lecture 1 Slide 2. Thank the class warmly and invite questions before exam revision!
+Unhurried, proud final synthesis tying all 10 lectures back to Lecture 1 Slide 2.
+-->
+
+---
+part: 3
+glow: right
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
+
+<div class="eyebrow">Self-Check · UAV Telemetry Link Budget</div>
+
+# Review Question: 2.4 GHz UAV-to-Ground Friis Link
+
+<div class="try mt-3" text-base>
+
+A UAV transmits $P_t = 250\ \text{mW}$ ($+24\ \text{dBm}$) at $2.4\ \text{GHz}$ ($\lambda = 0.125\ \text{m}$) via a half-wave dipole ($G_t = 2.15\ \text{dBi}$) to a ground-station array ($G_r = 10\ \text{dBi}$) at range $r = 2\ \text{km}$. **(a)** Find the free-space path loss in dB. *(4 marks)* **(b)** Compute $P_r$ in dBm and the fade margin above a $-90\ \text{dBm}$ receiver sensitivity. *(4 marks)* **(&#99;)** How does $P_r$ change if range doubles to $4\ \text{km}$? *(2 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\text{FSPL} = 20\log_{10}\!\left(\frac{4\pi r}{\lambda}\right) = 20\log_{10}\!\left(\frac{4\pi\cdot 2000}{0.125}\right) = \mathbf{106.1\ \text{dB}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Free-space path loss:** check $4\pi r/\lambda = 2.01\times 10^5$ *(4 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$P_r = P_t + G_t + G_r - \text{FSPL} = 24 + 2.15 + 10 - 106.1 = \mathbf{-70.0\ \text{dBm}}$$
+
+</div>
+<div class="dwhy">
+
+**(b) Received power:** $20.0\ \text{dB}$ margin above $-90\ \text{dBm}$ sensitivity *(4 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**(&#99;) Doubling range ($2 \to 4\ \text{km}$):** since $P_r \propto 1/r^2$, received power drops by $20\log_{10}(2) = \mathbf{6.0\ \text{dB}}$ to $-76.0\ \text{dBm}$ (still $14\ \text{dB}$ margin!) *(2 marks)*. **Examiner's tip:** always keep $r$ and $\lambda$ in metres before taking $20\log_{10}$.
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

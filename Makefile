@@ -48,7 +48,7 @@ DIST_DIR     := slides/dist
 NODE_LOCK    := slides/node_modules/.package-lock.json
 
 DECKS := lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 \
-         lecture7 lecture8 tutorial2 lecture9 lecture10
+         lecture7 lecture8 tutorial2 lecture9 lecture10 revision1 revision2
 
 ALIAS_lecture1  := l1
 ALIAS_lecture2  := l2
@@ -62,6 +62,8 @@ ALIAS_lecture8  := l8
 ALIAS_tutorial2 := t2
 ALIAS_lecture9  := l9
 ALIAS_lecture10 := l10
+ALIAS_revision1 := r1
+ALIAS_revision2 := r2
 
 # ---------------------------------------------------------------------------
 # Video rules: one real file target per MP4 in slides/public/videos/

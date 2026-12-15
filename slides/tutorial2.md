@@ -87,7 +87,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
 <div class="eyebrow">Reading the Chart · Problem 1</div>
 
@@ -126,7 +126,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
 <div class="eyebrow">Reading the Chart · Problem 2</div>
 
@@ -200,7 +200,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="600" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~10 min</span></div>
 
 <div class="eyebrow">Shunt First · Problem 3</div>
 
@@ -255,7 +255,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="600" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~10 min</span></div>
 
 <div class="eyebrow">Series First · Problem 4</div>
 
@@ -310,7 +310,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
 <div class="eyebrow">Other Matches · Problem 5</div>
 

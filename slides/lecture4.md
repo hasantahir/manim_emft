@@ -365,7 +365,7 @@ chrome: false
 <div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Impedance &amp; Power</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-$E$ and $H$ travel locked<br><span text="[#E0A82E]">in a fixed ratio.</span>
+E and H travel locked<br><span text="[#E0A82E]">in a fixed ratio.</span>
 </h1>
 
 ---
@@ -544,7 +544,7 @@ $$|H_0| = \frac{|E_0|}{\eta_0} = \frac{0.82\ \text{V/m}}{377\ \Omega} = \mathbf{
 </div>
 <div v-click="4" class="dcheck">
 
-**EMC &amp; safety engineering context:** $0.58\ \text{V/m}$ rms is $100\times$ below the ICNIRP public exposure limit ($61\ \text{V/m}$) and comfortably below the **$3\ \text{V/m}$** IEC 61000-4-3 residential immunity test — yet at $r = 30\ \text{cm}$ it jumps $10\times$ to $5.8\ \text{V/m}$ rms!
+**EMC &amp; Aerospace context:** $0.58\ \text{V/m}$ rms sits below the **$3\ \text{V/m}$** IEC 61000-4-3 residential immunity test (though at $30\ \text{cm}$ it hits $5.8\ \text{V/m}$!). By contrast, aircraft avionics face radar transmitters and are tested under **RTCA DO-160 / HIRF** up to **$100\text{–}200\ \text{V/m}$**!
 
 </div>
 </div>
@@ -563,7 +563,7 @@ glow: right
 
 # Four Ideas to Carry Forward
 
-<div class="flex flex-col gap-4 mt-6">
+<div class="sum-grid">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
 
 **Wave equation:** taking the curl of Faraday and substituting Maxwell–Ampère yields $\nabla^2\vec{E} - \mu\varepsilon\,\partial^2\vec{E}/\partial t^2 = 0$ with speed $u = 1/\sqrt{\mu\varepsilon}$.
@@ -586,15 +586,75 @@ glow: right
 </div></div>
 </div>
 
-<div class="say small" mt-6>
+<div class="say small" mt-4>
 
 Next lecture: adding conductivity $\sigma$ — <span class="mark">lossy media and skin depth</span>.
 
 </div>
 
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Appendix B (§B.5, §B.6.1, §B.6.3, pp. 909–922: lossless plane waves, $\eta$, and Poynting vector) and Ch. 2 (§2.2.1, §2.2.4, pp. 81–82: radiated immunity &amp; commercial aircraft).
+
+</div>
+
 <!--
 Clock 0:47 to 0:50 (3 min).
-Unhurried close. Mention the bead-chain, travelling-wave, and FDTD Python notebook resources available on the portal.
+Unhurried close.
+-->
+
+---
+part: 3
+glow: left
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Backward Plane Wave in a Dielectric</div>
+
+# Review Question: Fields and Power in a Lossless Substrate
+
+<div class="try mt-3" text-base>
+
+A $1.5\ \text{GHz}$ uniform plane wave propagates in a lossless non-magnetic dielectric ($\varepsilon_r = 9$) with $\vec{E}(z,t) = \hat{x}\,12\cos(\omega t + \beta z)\ \text{V/m}$. Find **(a)** $u_p$, $\lambda$, and $\eta$ *(3 marks)*, **(b)** the magnetic field $\vec{H}(z,t)$ *(3 marks)*, and **(&#99;)** the time-average Poynting vector $\vec{S}_{\text{av}}$ *(2 marks)*.
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$u_p = \frac{c}{\sqrt{9}} = \mathbf{1.0\times 10^8\ \text{m/s}}, \quad \lambda = \frac{u_p}{f} = \mathbf{6.67\ \text{cm}}, \quad \eta = \frac{377}{\sqrt{9}} = \mathbf{125.7\ \Omega}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Medium properties:** $\sqrt{\varepsilon_r} = 3$ slows $u_p$, shrinks $\lambda$, and lowers $\eta$ *(3 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\vec{H}(z,t) = -\hat{y}\,\frac{12}{125.7}\cos(\omega t + \beta z) = -\hat{y}\,\mathbf{95.5}\cos(\omega t + \beta z)\ \text{mA/m}$$
+
+</div>
+<div class="dwhy">
+
+**(b) Direction:** $+\beta z$ means travel in **$-\hat{z}$**; $\hat{x}\times(-\hat{y}) = -\hat{z}$ *(3 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**(&#99;) Time-average power:** $\vec{S}_{\text{av}} = -\hat{z}\,\dfrac{|E_0|^2}{2\eta} = -\hat{z}\,\dfrac{144}{2(125.7)} = -\hat{z}\,\mathbf{0.573\ \text{W/m}^2}$ *(2 marks)*. **Examiner's tip:** always check the sign in $(\omega t \pm \beta z)$ before writing the direction of $\vec{H}$ and $\vec{S}_{\text{av}}$.
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

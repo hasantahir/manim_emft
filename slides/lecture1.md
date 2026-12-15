@@ -376,7 +376,7 @@ glow: left
 
 # A Sharp Edge Requires High-Frequency Harmonics
 
-<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-2" style="height: 265px" alt="Left: a square wave with its fundamental sine and partial sum of odd harmonics 1 to 15. Right: discrete odd harmonic lines falling as 1/n.">
+<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-2" style="height: 205px" alt="Left: a square wave with its fundamental sine and partial sum of odd harmonics 1 to 15. Right: discrete odd harmonic lines falling as 1/n.">
 
 <div class="eq text-center" mt-2>
 
@@ -568,7 +568,7 @@ glow: left
 
 # Four Ideas to Carry Forward
 
-<div class="flex flex-col gap-5 mt-6">
+<div class="sum-grid">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span text-lg><b>EMC is a legal and safety requirement:</b> every failure decomposes into a <b>source</b>, a <b>coupling path</b>, and a <b>receptor</b>.</span></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
 
@@ -583,11 +583,71 @@ glow: left
   <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><span text-lg><b>Design hierarchy:</b> control rise times and return loops at the source first — before adding shields.</span></div>
 </div>
 
-<p class="say small" mt-7>Next lecture: <span class="mark">Maxwell's equations</span> — deriving electric and magnetic coupling directly from the field laws.</p>
+<p class="say small" mt-5>Next lecture: <span class="mark">Maxwell's equations</span> — deriving electric and magnetic coupling directly from the field laws.</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Ch. 1 (§1.1–1.5, pp. 1–42), Ch. 2 (§2.1.2, §2.1.4, §2.2.4, pp. 55–82), Ch. 3 (§3.2.1–3.2.2, pp. 118–137), and Ch. 9 (§9.4.1, pp. 595–604).
+
+</div>
 
 <!--
 Clock 0:48 to 0:50 (2 min).
-Calm, clean finish. Mention that the extra coupling-path animations and Python spectrum-plotter exercise are available on the course portal for self-study.
+Calm, clean finish. Point students to Paul's exact chapters and the optional self-check exam question on the next slide.
+-->
+
+---
+part: 3
+glow: right
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Trapezoidal Clock Spectrum</div>
+
+# Review Question: Bounding a 25 MHz Clock
+
+<div class="try mt-3" text-base>
+
+A $25\ \text{MHz}$ digital clock ($50\%$ duty cycle, amplitude $A = 3.3\ \text{V}$) has rise and fall times $\tau_r = 4\ \text{ns}$. **(a)** Calculate both spectral corner frequencies $f_1$ and $f_2$. *(4 marks)* **(b)** If a series resistor increases $\tau_r$ to $10\ \text{ns}$, by how many dB are harmonics above $80\ \text{MHz}$ reduced? *(4 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$T = \frac{1}{25\ \text{MHz}} = 40\ \text{ns} \;\Rightarrow\; \tau = 20\ \text{ns}, \qquad f_1 = \frac{1}{\pi\tau} = \mathbf{15.9\ \text{MHz}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) First corner:** $50\%$ duty cycle sets pulse width $\tau = T/2$ *(2 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$f_2 = \frac{1}{\pi\tau_r} = \frac{1}{\pi(4\ \text{ns})} = \mathbf{79.6\ \text{MHz}}, \qquad f_2' = \frac{1}{\pi(10\ \text{ns})} = \mathbf{31.8\ \text{MHz}}$$
+
+</div>
+<div class="dwhy">
+
+**(a–b) Second corner** shifts down by $2.5\times$ when $\tau_r$ slows $4 \to 10\ \text{ns}$ *(3 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**(b) High-frequency reduction ($f > 79.6\ \text{MHz}$):** envelope scales as $1/\tau_r$, giving $20\log_{10}(10/4) = \mathbf{8.0\ \text{dB}}$ reduction *(3 marks)*. **Examiner's tip:** always check that $\tau_r \ll \tau$ (here $10\ \text{ns} < 20\ \text{ns}$, leaving a valid flat top).
+
+</div>
+</div>
+
+<!--
+Optional in-class walkthrough or independent post-lecture exam practice. Click step-by-step to verify against hand working.
 -->
 
 ---

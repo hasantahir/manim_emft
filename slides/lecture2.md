@@ -697,7 +697,7 @@ glow: left
 
 # Four Laws, Four Engineering Principles
 
-<div class="flex flex-col gap-4 mt-6">
+<div class="sum-grid">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
 
 **Gauss (electric):** $\oint \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ — symmetry yields $E = \rho_l/(2\pi\varepsilon_0 r)$ and governs high-voltage clearance and capacitive coupling.
@@ -720,11 +720,71 @@ glow: left
 </div></div>
 </div>
 
-<p class="say small" mt-6>Next lecture: Maxwell's equations <span class="mark">at a point</span> — divergence, curl, and phasors.</p>
+<p class="say small" mt-4>Next lecture: Maxwell's equations <span class="mark">at a point</span> — divergence, curl, and phasors.</p>
+
+<div class="reading">
+
+**Further reading — Paul (2nd ed.):** Appendix B (§B.2.1–B.2.3, pp. 881–900: Faraday, Ampère, Gauss), Ch. 5 (§5.1.2, pp. 308–312: wire mutual inductance), and Ch. 9 (§9.8, pp. 677–698: twisted wires).
+
+</div>
 
 <!--
 Clock 0:47 to 0:50 (3 min).
-Unhurried close. Mention that the flux, Gauss, and Ampère animations plus the Python harness-sweep exercise are available on the course portal for independent study.
+Unhurried close. Point students to Paul's Appendix B and the exam-style review question on the next slide.
+-->
+
+---
+part: 3
+glow: right
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Ampère &amp; Faraday Harness Coupling</div>
+
+# Review Question: Actuator Cable Beside a Sensor Loop
+
+<div class="try mt-3" text-base>
+
+An actuator cable switches $15\ \text{A}$ in $0.3\ \mu\text{s}$ and runs $\ell = 1.0\ \text{m}$ parallel to a sensor loop of width $w = 1\ \text{cm}$ at spacing $d = 4\ \text{cm}$. **(a)** Derive $M$ by integrating $B_\phi(r)$ across the loop. *(5 marks)* **(b)** Find $|v_{\text{ind}}|$ and state the error of the uniform-field approximation $B(d)A$. *(5 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$M = \frac{\mu_0\ell}{2\pi}\ln\!\left(\frac{d+w}{d}\right) = (2\times 10^{-7})(1.0)\ln\!\left(\frac{5}{4}\right) = \mathbf{44.6\ \text{nH}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Exact integral** of $B_\phi(r) = \mu_0 I/(2\pi r)$ from $r = d$ to $d + w$ *(5 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$|v_{\text{ind}}| = M\left|\frac{dI}{dt}\right| = (44.6\times 10^{-9})\frac{15}{0.3\times 10^{-6}} = \mathbf{2.23\ \text{V}}$$
+
+</div>
+<div class="dwhy">
+
+**(b) Faraday's law:** $dI/dt = 50\ \text{A}/\mu\text{s}$ induces over $2\ \text{V}$! *(3 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**Uniform-field comparison:** $M_{\text{approx}} = \dfrac{\mu_0\ell w}{2\pi d} = 50.0\ \text{nH}$ — overestimates by **$+12\%$** because $B_\phi$ weakens across the loop *(2 marks)*. **Examiner's tip:** always write the integral limits $d$ and $d+w$ in matching units (both cm or both m).
+
+</div>
+</div>
+
+<!--
+Optional self-check / exam walkthrough slide.
 -->
 
 ---

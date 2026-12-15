@@ -98,7 +98,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
 <div class="eyebrow">Lossless Media · Problem 1</div>
 
@@ -138,7 +138,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~3 min</span></div>
 
 <div class="eyebrow">Lossless Media · Problem 2</div>
 
@@ -176,7 +176,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
 <div class="eyebrow">Lossless Media · Problem 3</div>
 
@@ -228,7 +228,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
 <div class="eyebrow">Lossy Media · Problem 4</div>
 
@@ -273,7 +273,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
 <div class="eyebrow">Lossy Media · Problem 5</div>
 
@@ -315,7 +315,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
 <div class="eyebrow">Lossy Media · Problem 6</div>
 
@@ -371,7 +371,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
 <div class="eyebrow">Reflection · Problem 7</div>
 
@@ -424,7 +424,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
 <div class="eyebrow">Shielding · Problem 8</div>
 
@@ -469,7 +469,7 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
 <div class="eyebrow">Shielding · Problem 9</div>
 
