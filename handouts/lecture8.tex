@@ -100,7 +100,7 @@ Every constant-$r$ circle passes through the open-circuit point $\Gamma = 1$, as
   \pgfmathsetmacro{\gm}{\SR*0.277}
   \draw[teal, dashed, line width=0.9pt] (0,0) circle (\gm);
   \draw[teal, ->, line width=1.2pt] (0,0) -- \zpt{1.2}{0.6};
-  \fill[efield!0, draw=ink, line width=1pt, fill=gold] \zpt{1.2}{0.6} circle (0.09);
+  \fill[white, draw=ink, line width=1pt, fill=gold] \zpt{1.2}{0.6} circle (0.09);
   \node[anchor=south west, font=\small] at \zpt{1.2}{0.6} {$z = 1.2 + \je0.6$};
   \fill[teal] (\gm,0) circle (0.06);
   \node[teal, font=\small, anchor=north] at (\gm+0.25,-0.05) {VSWR};
@@ -164,14 +164,14 @@ Shunt $L$ & $-\je b$ & constant-$g$ circle & anticlockwise & $L = Z_0/(\omega|b|
   \smithchart[3.0]
   \fill[ink] \zpt{0.5}{0} circle (0.08);
   \node[anchor=north east, font=\small] at \zpt{0.5}{0} {$z = 0.5$};
-  \draw[efield, line width=1.6pt, ->] plot[domain=0:1.2, samples=40] ({\SR*gre(0.5,\x)},{\SR*gim(0.5,\x)});
-  \draw[efield!60, line width=1.6pt, ->, dashed] plot[domain=0:-1.2, samples=40] ({\SR*gre(0.5,\x)},{\SR*gim(0.5,\x)});
-  \draw[hfield, line width=1.6pt, ->] plot[domain=0:1.2, samples=40] ({-\SR*gre(2,\x)},{-\SR*gim(2,\x)});
-  \draw[hfield!60, line width=1.6pt, ->, dashed] plot[domain=0:-1.2, samples=40] ({-\SR*gre(2,\x)},{-\SR*gim(2,\x)});
-  \node[lbl, anchor=west, text width=50mm, align=left] at (4.2,1.4) {\textcolor{efield}{\rule[2pt]{14pt}{1.6pt}} series $L$ (up)\\ \textcolor{efield!60}{\rule[2pt]{5pt}{1.6pt}\,\rule[2pt]{5pt}{1.6pt}} series $C$ (down)\\[3pt] constant-$r$ circle};
-  \node[lbl, anchor=west, text width=50mm, align=left] at (4.2,-1.4) {\textcolor{hfield}{\rule[2pt]{14pt}{1.6pt}} shunt $C$ (down)\\ \textcolor{hfield!60}{\rule[2pt]{5pt}{1.6pt}\,\rule[2pt]{5pt}{1.6pt}} shunt $L$ (up)\\[3pt] constant-$g$ circle};
+  \draw[seriesc, line width=1.6pt, ->] plot[domain=0:1.2, samples=40] ({\SR*gre(0.5,\x)},{\SR*gim(0.5,\x)});
+  \draw[seriesc!60, line width=1.6pt, ->, dashed] plot[domain=0:-1.2, samples=40] ({\SR*gre(0.5,\x)},{\SR*gim(0.5,\x)});
+  \draw[shuntc, line width=1.6pt, ->] plot[domain=0:1.2, samples=40] ({-\SR*gre(2,\x)},{-\SR*gim(2,\x)});
+  \draw[shuntc!60, line width=1.6pt, ->, dashed] plot[domain=0:-1.2, samples=40] ({-\SR*gre(2,\x)},{-\SR*gim(2,\x)});
+  \node[lbl, anchor=west, text width=50mm, align=left] at (4.2,1.4) {\textcolor{seriesc}{\rule[2pt]{14pt}{1.6pt}} series $L$ (up)\\ \textcolor{seriesc!60}{\rule[2pt]{5pt}{1.6pt}\,\rule[2pt]{5pt}{1.6pt}} series $C$ (down)\\[3pt] constant-$r$ circle};
+  \node[lbl, anchor=west, text width=50mm, align=left] at (4.2,-1.4) {\textcolor{shuntc}{\rule[2pt]{14pt}{1.6pt}} shunt $C$ (down)\\ \textcolor{shuntc!60}{\rule[2pt]{5pt}{1.6pt}\,\rule[2pt]{5pt}{1.6pt}} shunt $L$ (up)\\[3pt] constant-$g$ circle};
 \end{tikzpicture}
-\caption{Four lossless elements added to $z = 0.5$ trace four distinct arcs. (Colours here distinguish series from shunt, not fields.)}
+\caption{Four lossless elements added to $z = 0.5$ trace four distinct arcs.}
 \label{fig:moves}
 \end{figure}
 
@@ -213,16 +213,16 @@ Solution~2 uses two capacitors and blocks d.c.; solution~1 passes d.c.\ through 
 \centering
 \begin{tikzpicture}
   \smithchart[3.3]
-  \draw[teal!70, line width=0.8pt, dashed] (0.5*\SR,0) circle (0.5*\SR);
-  \node[teal, font=\scriptsize, fill=white, inner sep=1pt] at (0.5*\SR,0.62*\SR) {$r = 1$};
-  \draw[gold, line width=0.8pt, dashed] ({-\SR/3},0) circle ({2*\SR/3});
-  \node[gold, font=\scriptsize, fill=white, inner sep=1pt] at ({-\SR/3},{-0.72*\SR}) {$g = 0.5$};
+  \draw[ink!45, line width=0.8pt, dashed] (0.5*\SR,0) circle (0.5*\SR);
+  \node[ink!70, font=\scriptsize, fill=white, inner sep=1pt] at (0.5*\SR,0.62*\SR) {$r = 1$};
+  \draw[ink!45, line width=0.8pt, dashed] ({-\SR/3},0) circle ({2*\SR/3});
+  \node[ink!70, font=\scriptsize, fill=white, inner sep=1pt] at ({-\SR/3},{-0.72*\SR}) {$g = 0.5$};
   % solution 1: shunt C from b=-1 to b=+0.5 along g=0.5, then series L from x=-1 to 0 along r=1
-  \draw[hfield, line width=1.8pt, ->] plot[domain=-1:0.5, samples=50] ({-\SR*gre(0.5,\x)},{-\SR*gim(0.5,\x)});
-  \draw[efield, line width=1.8pt, ->] plot[domain=-1:0, samples=50] ({\SR*gre(1,\x)},{\SR*gim(1,\x)});
+  \draw[shuntc, line width=1.8pt, ->] plot[domain=-1:0.5, samples=50] ({-\SR*gre(0.5,\x)},{-\SR*gim(0.5,\x)});
+  \draw[seriesc, line width=1.8pt, ->] plot[domain=-1:0, samples=50] ({\SR*gre(1,\x)},{\SR*gim(1,\x)});
   % solution 2
-  \draw[hfield!55, line width=1.4pt, dashed, ->] plot[domain=-1:-0.5, samples=30] ({-\SR*gre(0.5,\x)},{-\SR*gim(0.5,\x)});
-  \draw[efield!55, line width=1.4pt, dashed, ->] plot[domain=1:0, samples=50] ({\SR*gre(1,\x)},{\SR*gim(1,\x)});
+  \draw[shuntc!55, line width=1.4pt, dashed, ->] plot[domain=-1:-0.5, samples=30] ({-\SR*gre(0.5,\x)},{-\SR*gim(0.5,\x)});
+  \draw[seriesc!55, line width=1.4pt, dashed, ->] plot[domain=1:0, samples=50] ({\SR*gre(1,\x)},{\SR*gim(1,\x)});
   \fill[ink] \zpt{0.4}{0.8} circle (0.09) node[above left, font=\small] {$z_L$};
   \fill[gold] (0,0) circle (0.08);
   \node[lbl, anchor=west, text width=52mm, align=left] at (4.3,1.0) {Solution 1 (solid):\\ shunt $C$ along $g = 0.5$, then series $L$ along $r = 1$.};
