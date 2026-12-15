@@ -3,65 +3,83 @@
 \begin{document}
 \begin{tikzpicture}[line cap=round, line join=round]
   % Ground horizon
-  \draw[ink!45, line width=1.1pt] (-1.0,0) -- (13.4,0);
+  \draw[ink!45, line width=1.1pt] (-1.0,0) -- (13.6,0);
 
-  % Domestic building (clean architectural silhouette)
-  \fill[fog!75] (0.2,0) rectangle (3.1,2.35);
-  \draw[ink, line width=1.4pt] (0.2,0) rectangle (3.1,2.35);
-  % Roof
-  \fill[white] (-0.15,2.35) -- (1.65,3.55) -- (3.45,2.35) -- cycle;
-  \draw[ink, line width=1.45pt] (-0.15,2.35) -- (1.65,3.55) -- (3.45,2.35) -- cycle;
-  % Door
-  \fill[white] (0.50,0) rectangle (1.18,1.25);
-  \draw[ink, line width=1.2pt] (0.50,0) rectangle (1.18,1.25);
-  \fill[ink] (1.06,0.62) circle (0.045);
-  % Faulty TV booster box inside house, wired up to rooftop Yagi aerial
-  \node[draw=ink, fill=goldL!45, rounded corners=3pt, line width=1.25pt,
-        minimum width=1.55cm, minimum height=0.88cm,
-        font=\sffamily\small\bfseries, align=center] (B) at (2.15,1.42) {TV\\[-1pt]booster};
-  \draw[ink, line width=1.2pt] (B.north) -- (2.15,2.35);
+  % Airport runway strip on the right
+  \fill[ink!18] (8.1,-0.12) rectangle (13.1,0.12);
+  \draw[ink!70, line width=1.1pt] (8.1,0.12) -- (13.1,0.12) (8.1,-0.12) -- (13.1,-0.12);
+  \draw[white, dashed, line width=1.2pt] (8.45,0) -- (12.75,0);
 
-  % Rooftop Yagi aerial (radiating element at top)
-  \coordinate (ANT) at (2.15,4.15);
-  \draw[ink, line width=1.45pt] (2.15,3.20) -- (2.15,4.50);
-  \draw[ink, line width=1.3pt] (1.62,4.45) -- (2.68,4.45);
-  \draw[ink, line width=1.3pt] (1.72,4.20) -- (2.58,4.20);
-  \draw[ink, line width=1.3pt] (1.84,3.95) -- (2.46,3.95);
-  \fill[efield] (2.15,4.20) circle (0.08);
+  % Modern 5G C-band cellular monopole tower on the left
+  % Tapered steel mast
+  \fill[fog!90, draw=ink, line width=1.35pt]
+    (1.38,0) -- (1.92,0) -- (1.76,4.25) -- (1.54,4.25) -- cycle;
+  % Top antenna mounting ring / collar
+  \draw[ink, line width=1.4pt] (1.12,3.95) -- (2.18,3.95);
+  \draw[ink, line width=1.4pt] (1.18,3.60) -- (2.12,3.60);
+  % Three modern rectangular 5G MIMO panel antennas at the top
+  \fill[white, draw=ink, line width=1.25pt, rounded corners=1.5pt]
+    (0.95,3.42) rectangle (1.22,4.48);
+  \fill[white, draw=ink, line width=1.25pt, rounded corners=1.5pt]
+    (1.50,3.48) rectangle (1.80,4.55);
+  \fill[goldL!55, draw=ink, line width=1.35pt, rounded corners=1.5pt]
+    (2.08,3.42) rectangle (2.36,4.48);
+  % Active sector feed point on right-facing panel
+  \coordinate (ANT) at (2.36,3.98);
+  \fill[efield] (ANT) circle (0.085);
 
-  % Radiated wavefronts emanating cleanly from the rooftop aerial toward the aircraft
-  \foreach \r/\op in {1.3/0.95, 2.1/0.82, 2.9/0.68, 3.7/0.54, 4.5/0.40} {
-    \draw[efield, line width=1.55pt, opacity=\op]
-      ($(ANT)+(-12:\r)$) arc (-12:20:\r);
+  % Base-station outdoor equipment cabinet beside mast
+  \fill[fog!80, draw=ink, line width=1.25pt, rounded corners=2pt]
+    (-0.25,0) rectangle (0.98,1.15);
+  \draw[ink!60, line width=0.9pt] (-0.05,0.86) -- (0.78,0.86) (-0.05,0.68) -- (0.78,0.68);
+  \fill[teal] (0.68,0.34) circle (0.055);
+  % Clean 5G badge label cleanly beside the mast
+  \node[lbl, font=\sffamily\normalsize\bfseries, text=ink, align=left, anchor=west]
+    at (2.15,1.65) {5G base station\\[-1pt]\normalfont\small 3.7--3.98 GHz};
+
+  % Radiated 5G wavefronts propagating from MIMO panel toward aircraft
+  \foreach \r/\op in {1.25/0.95, 2.05/0.82, 2.85/0.68, 3.65/0.54, 4.45/0.40} {
+    \draw[efield, line width=1.6pt, opacity=\op]
+      ($(ANT)+(-14:\r)$) arc (-14:18:\r);
   }
-  \draw[-{Stealth[length=7pt]}, efield, line width=1.2pt, dashed]
-    ($(ANT)+(4:0.95)$) -- ($(ANT)+(4:5.15)$);
-  % Label placed cleanly ABOVE the highest wavefront arc (never overlapping!)
-  \node[lbl, text=efield, font=\sffamily\normalsize\bfseries] at (5.05,6.05) {$\vec{E}$ (radiated wave)};
+  \draw[-{Stealth[length=7.5pt]}, efield, line width=1.25pt, dashed]
+    ($(ANT)+(2:0.85)$) -- ($(ANT)+(2:5.15)$);
+  % Label cleanly ABOVE highest wavefront arc
+  \node[lbl, text=efield, font=\sffamily\normalsize\bfseries] at (5.35,5.75) {$\vec{E}$ (radiated 5G wave)};
 
-  % Sleek climbing commercial aircraft silhouette
-  \begin{scope}[shift={(10.6,4.55)}, rotate=10, scale=0.95]
+  % Subtle teal radar altimeter beam from aircraft belly down to runway
+  \fill[tealL!22] (10.35,3.85) -- (9.35,0.14) -- (11.35,0.14) -- cycle;
+  \draw[teal, dashed, line width=1.05pt, -{Stealth[length=6pt]}] (10.35,3.85) -- (10.35,0.22);
+
+  % Sleek commercial aircraft on final approach (gently pitched toward runway)
+  \begin{scope}[shift={(10.45,4.20)}, rotate=-4, scale=0.95]
+    % Tail fin
     \fill[sky!60, draw=ink, line width=1.25pt]
-      (-2.15,0.18) -- (-2.85,1.05) -- (-2.42,1.05) -- (-1.65,0.22) -- cycle;
+      (2.15,0.18) -- (2.85,1.05) -- (2.42,1.05) -- (1.65,0.22) -- cycle;
+    % Fuselage (facing left, descending toward runway)
     \fill[sky!35, draw=ink, line width=1.35pt]
-      (-2.35,-0.16) -- (1.85,-0.24)
-      .. controls (2.55,-0.20) and (2.65,0.12) .. (2.05,0.26)
-      -- (-2.15,0.24) .. controls (-2.45,0.20) and (-2.50,-0.08) .. (-2.35,-0.16) -- cycle;
-    \fill[ink!85] (1.72,0.16) -- (2.14,0.12) -- (2.04,0.02) -- (1.68,0.05) -- cycle;
-    \foreach \x in {1.25,0.88,0.51,0.14,-0.23,-0.60,-0.97,-1.34}
+      (2.35,-0.16) -- (-1.85,-0.24)
+      .. controls (-2.55,-0.20) and (-2.65,0.12) .. (-2.05,0.26)
+      -- (2.15,0.24) .. controls (2.45,0.20) and (2.50,-0.08) .. (2.35,-0.16) -- cycle;
+    % Cockpit window
+    \fill[ink!85] (-1.72,0.16) -- (-2.14,0.12) -- (-2.04,0.02) -- (-1.68,0.05) -- cycle;
+    % Cabin windows
+    \foreach \x in {-1.25,-0.88,-0.51,-0.14,0.23,0.60,0.97,1.34}
       \fill[ink] (\x,0.08) circle (0.048);
+    % Wing & engine pod
     \fill[sky!75, draw=ink, line width=1.25pt]
-      (0.55,-0.05) -- (-0.95,-1.22) -- (-1.42,-1.18) -- (-0.25,-0.04) -- cycle;
+      (-0.55,-0.05) -- (0.95,-1.12) -- (1.42,-1.08) -- (0.25,-0.04) -- cycle;
     \fill[fog, draw=ink, line width=1.05pt, rounded corners=2pt]
-      (-0.15,-0.65) rectangle (0.35,-0.40);
+      (-0.35,-0.62) rectangle (0.15,-0.38);
   \end{scope}
 
-  % Clear receptor label well below aircraft
-  \node[lbl, font=\sffamily\normalsize] at (10.6,2.15) {aircraft navigation\\and VHF radio};
+  % Clear receptor label cleanly beside altimeter beam
+  \node[lbl, font=\sffamily\normalsize\bfseries, text=teal, align=left, anchor=west]
+    at (11.05,1.75) {radio altimeter\\[-1pt]\normalfont\small 4.2--4.4 GHz};
 
-  % Clean bottom triad labels (large & back-row legible)
-  \node[capt, font=\sffamily\normalsize\bfseries, align=center] at (1.65,-0.88) {SOURCE\\[1pt]\normalfont\normalsize emission};
-  \node[capt, font=\sffamily\normalsize\bfseries, align=center] at (6.1,-0.88) {PATH\\[1pt]\normalfont\normalsize air (radiation)};
-  \node[capt, font=\sffamily\normalsize\bfseries, align=center] at (10.6,-0.88) {RECEPTOR\\[1pt]\normalfont\normalsize immunity};
+  % Clean bottom triad labels
+  \node[capt, font=\sffamily\normalsize\bfseries, align=center] at (1.65,-0.92) {SOURCE\\[1pt]\normalfont\normalsize emission};
+  \node[capt, font=\sffamily\normalsize\bfseries, align=center] at (6.05,-0.92) {PATH\\[1pt]\normalfont\normalsize air (radiation)};
+  \node[capt, font=\sffamily\normalsize\bfseries, align=center] at (10.45,-0.92) {RECEPTOR\\[1pt]\normalfont\normalsize immunity};
 \end{tikzpicture}
 \end{document}

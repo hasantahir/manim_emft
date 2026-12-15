@@ -226,15 +226,15 @@ glow: left
 
 <div class="eyebrow">What Is EMC? · Real-World Case Study</div>
 
-# A Faulty TV Booster and an Aircraft
+# 5G Masts and Aircraft Radio Altimeters
 
-<img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-3" style="height: 315px" alt="A house with a rooftop aerial and an internal TV booster radiates red electric-field wavefronts toward a climbing commercial aircraft. Underneath: Source (emission), Path (air, radiation), Receptor (immunity).">
+<img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-3" style="height: 315px" alt="A modern 5G C-band cellular tower (3.7 to 3.98 GHz) radiates red electric-field wavefronts across an airport approach corridor toward a landing commercial aircraft using its 4.2 to 4.4 GHz radio altimeter. Underneath: Source (emission), Path (air, radiation), Receptor (immunity).">
 
-<p class="say small text-center" mt-3>A domestic TV booster near an airport oscillated in the aviation VHF band: <span class="mark">emission</span> at the source, a <span class="mark">radiated path</span> through air, and a <span class="mark">receptor</span> with limited immunity.</p>
+<p class="say small text-center" mt-3>When 5G C-band rolled out near airports (2022–23), <span class="mark">adjacent-band emissions</span> threatened aircraft <span class="mark">radio altimeters</span> — fixed with RF filters, antenna tilt limits, and stricter immunity.</p>
 
 <!--
 Clock 0:12 to 0:15 (3 min).
-Full-width figure so every label is effortless to read. Real historical EMI incidents like faulty domestic TV amplifiers interfering with airport approach frequencies show immediately why EMC is regulated by law.
+Full-width modern real-world case study every student immediately recognises: the global 5G C-band (3.7–3.98 GHz) vs. aircraft radio altimeter (4.2–4.4 GHz) EMC clash. Highlights that EMC involves BOTH emission control at the source AND front-end receiver immunity at the receptor!
 -->
 
 ---
