@@ -390,7 +390,7 @@ clicks: 1
 
 <div class="eyebrow">The Hertzian Dipole</div>
 
-# Predict: Near Field or Far Field at 3 m?
+# Predict: Near or Far at 3 m?
 
 <div class="say small" mt-6>
 

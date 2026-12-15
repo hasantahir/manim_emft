@@ -458,7 +458,7 @@ clicks: 1
 
 <div class="eyebrow">Impedance and Speed</div>
 
-# Predict: A Backward Wave's Magnetic Field
+# Predict: The Backward Wave
 
 <div class="say small" mt-6>
 

@@ -471,7 +471,7 @@ clicks: 1
 
 <div class="eyebrow">Demo · Eddy Currents · Predict</div>
 
-# Eddy-Current Damping in Conductors
+# Eddy-Current Damping
 
 <div class="say small" mt-4 mr-32>
 
@@ -656,7 +656,7 @@ clicks: 1
 
 <div class="eyebrow">Decibels and Nepers · Exercise L5.3</div>
 
-# How Deep Can a Submarine Hear?
+# Submarine Radio Depth
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-2">
 <div>

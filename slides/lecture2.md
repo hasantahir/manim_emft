@@ -559,7 +559,7 @@ clicks: 1
 
 <div class="eyebrow">Demo · Faraday · Predict</div>
 
-# Induced EMF and Rate of Change of Flux
+# Induced EMF and Flux Change
 
 <div class="say small" mt-4 mr-32>
 

@@ -375,7 +375,7 @@ clicks: 1
 
 <div class="eyebrow">Reflection · Problem 7</div>
 
-# A 1 MHz Wave Incident on Seawater
+# 1 MHz Wave on Seawater
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>

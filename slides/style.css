@@ -275,6 +275,12 @@ body {
   padding-right: 17.5rem;
 }
 
+/* The timer's caption hangs below the title line: keep the lead-in clear of it. */
+.slidev-layout:has(.cues) h1 + p,
+.slidev-layout:has(.cues) h1 + .say {
+  padding-right: 9rem;
+}
+
 .cues {
   position: absolute;
   top: 1.6rem;

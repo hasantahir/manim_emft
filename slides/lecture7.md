@@ -609,7 +609,7 @@ clicks: 1
 
 <div class="eyebrow">Uniqueness and Images</div>
 
-# Predict: Where Does the Image Solution Apply?
+# Predict: Where Images Apply
 
 <div class="say small" mt-6>
 

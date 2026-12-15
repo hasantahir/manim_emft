@@ -59,7 +59,7 @@ clicks: 7
 
 <div class="flex flex-col gap-6 mt-6">
   <div v-click="1" class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span><b class="say small">Have you ever wondered why phones must be placed in airplane mode during take-off and landing?</b> <span v-click="2" text-lg>Radiated emissions can couple into sensitive avionics and navigation receivers.</span></span></div>
-  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>2</span><span><b class="say small">Why are mobile phones restricted on petrol-station forecourts whilst refuelling?</b> <span v-click="4" text-lg>RF energy, switching currents, or electrostatic discharge can pose an ignition or metering-interference risk around flammable vapour.</span></span></div>
+  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>2</span><span><b class="say small">Why are mobile phones restricted on petrol-station forecourts whilst refuelling?</b> <span v-click="4" text-lg>Mostly precaution: no fire has been traced to a phone's RF. The documented ignition source is electrostatic discharge from a charged body touching the nozzle.</span></span></div>
   <div v-click="5" class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span><b class="say small">Why must wireless devices be kept away from pacemakers and sensitive hospital equipment?</b> <span v-click="6" text-lg>Unintended electromagnetic fields can disrupt life-critical sensors and implanted electronics.</span></span></div>
 </div>
 
@@ -218,20 +218,18 @@ glow: left
 
 # How to Study This Course
 
-<div class="grid grid-cols-[1fr_1.5fr] gap-10 mt-4 items-center">
-<div>
-  <div class="flex flex-col gap-4">
-    <div class="numrow"><span class="big-number text-gradient" text-3xl>1</span><span><b>Understand the physics</b>: Maxwell's equations, waves, antennas</span></div>
-    <div class="numrow"><span class="big-number text-gradient" text-3xl>2</span><span><b>Model</b>: circuits first, then numerical field solvers</span></div>
-    <div class="numrow"><span class="big-number text-gradient" text-3xl>3</span><span><b>Measure</b>: instruments and test setups</span></div>
-  </div>
-  <p class="say small" mt-8>Practise problems every week. EMC is learnt by <span class="mark">doing</span>.</p>
+<div class="grid grid-cols-3 gap-6 mt-2">
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>1</span><span><b>Understand the physics</b>: Maxwell's equations, waves, antennas</span></div>
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>2</span><span><b>Model</b>: circuits first, then numerical field solvers</span></div>
+  <div class="numrow"><span class="big-number text-gradient" text-3xl>3</span><span><b>Measure</b>: instruments and test setups</span></div>
 </div>
-<div class="flex flex-col gap-3">
-  <div><img :src="'figures/lecture1/anechoic.svg'" class="fig" style="height: 165px" alt="Schematic of a semi-anechoic chamber: a shielded room lined with RF-absorbing cones. The equipment under test sits on a turntable and radiates; an antenna on a mast scans in height and feeds an EMI receiver outside the room."><div class="footnote text-center">Anechoic chamber: measures radiated emissions</div></div>
-  <div><img :src="'figures/lecture1/vna.svg'" class="fig" style="height: 140px" alt="Schematic of a vector network analyser with two ports connected by cables to a device under test. Arrows show the incident wave, the reflected wave S11 and the transmitted wave S21."><div class="footnote text-center">Vector network analyser: measures reflection and transmission</div></div>
+
+<div class="grid grid-cols-[1.45fr_1fr] gap-8 mt-4 items-end">
+  <div><img :src="'figures/lecture1/anechoic.svg'" class="fig" style="height: 215px" alt="Schematic of a semi-anechoic chamber: a shielded room lined with RF-absorbing cones. The equipment under test sits on a turntable and radiates; an antenna on a mast scans in height and feeds an EMI receiver outside the room."><div class="footnote text-center">Anechoic chamber: measures radiated emissions</div></div>
+  <div><img :src="'figures/lecture1/vna.svg'" class="fig" style="height: 215px" alt="Schematic of a vector network analyser with two ports connected by cables to a device under test. Arrows show the incident wave, the reflected wave S11 and the transmitted wave S21."><div class="footnote text-center">Vector network analyser: measures reflection and transmission</div></div>
 </div>
-</div>
+
+<p class="say small" mt-3>Practise problems every week. EMC is learnt by <span class="mark">doing</span>.</p>
 
 <!--
 Clock 0:09 to 0:10 (1 min).
@@ -260,7 +258,7 @@ glow: right
 
 <div class="eyebrow">What Is EMC?</div>
 
-# Why Switch Off Devices for Take-Off?
+# Phones at Take-Off
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-6 items-center">
   <div>
@@ -406,7 +404,7 @@ clicks: 1
 
 <div class="eyebrow">Demo · Coupling Paths · Predict</div>
 
-# Which Device Produces the Strongest Emission?
+# Which Device Emits Most?
 
 <div class="say small" mt-4 mr-32>
 

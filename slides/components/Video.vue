@@ -63,7 +63,7 @@ watch(isActive, (active) => {
     <div v-else-if="posterUrl" class="vid-fallback" role="img" :aria-label="`Still from the video: ${title}`">
       <img :src="posterUrl" :alt="`Still from the video: ${title}`" class="vid-media">
       <div class="vid-badge" aria-hidden="true">
-        <span>Video available in lecture / Moodle</span>
+        <span>▶ Video available in lecture / Moodle</span>
       </div>
     </div>
     <div v-else class="vid-ph" role="img" :aria-label="`Video placeholder: ${title}`">
@@ -91,13 +91,10 @@ watch(isActive, (active) => {
   width: 100%;
 }
 .vid-badge {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgb(9 56 103 / 88%);
-  color: #fffcee;
+  /* Below the still, never on it: Manim frames carry captions along the bottom. */
+  margin-top: 6px;
+  text-align: right;
+  color: var(--ink-muted);
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
