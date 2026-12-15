@@ -24,13 +24,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Tutorial 2: <span>Smith Chart</span></h1>
 
 <div class="cv-sub">Matching networks, worked on the chart</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
 THE PLAN (50 minutes). Hand out printed Smith charts; students work in pairs with a compass.
@@ -391,3 +391,5 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: antennas, from current to radiation</div>
+
+<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>

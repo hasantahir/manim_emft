@@ -24,13 +24,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Introduction to <span>EMC</span></h1>
 
 <div class="cv-sub">Lecture 1: sources, coupling paths and receptors</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
 Thirty seconds. Welcome. This first lecture is an overview: what EMC means, why it is a legal requirement, the three elements of every interference problem, the four ways energy couples from a source to a receptor, and why fast digital edges are the main source of trouble.
@@ -50,7 +50,7 @@ Revised from the earlier ENG3023 Lecture 1 deck. The course arrangement follows 
 
 ---
 glow: right
-clicks: 3
+clicks: 7
 ---
 
 <div class="eyebrow">Today</div>
@@ -58,17 +58,17 @@ clicks: 3
 # Three Questions for Today
 
 <div class="flex flex-col gap-6 mt-6">
-  <div v-click="1" class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span><b class="say small">Have you ever wondered why phones must be placed in airplane mode during take-off and landing?</b> <span text-lg>Radiated emissions can couple into sensitive avionics and navigation receivers.</span></span></div>
-  <div v-click="2" class="numrow"><span class="big-number text-gradient" text-4xl>2</span><span><b class="say small">Why are mobile phones restricted on petrol-station forecourts whilst refuelling?</b> <span text-lg>RF energy, switching currents, or electrostatic discharge can pose an ignition or metering-interference risk around flammable vapour.</span></span></div>
-  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span><b class="say small">Why must wireless devices be kept away from pacemakers and sensitive hospital equipment?</b> <span text-lg>Unintended electromagnetic fields can disrupt life-critical sensors and implanted electronics.</span></span></div>
+  <div v-click="1" class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span><b class="say small">Have you ever wondered why phones must be placed in airplane mode during take-off and landing?</b> <span v-click="2" text-lg>Radiated emissions can couple into sensitive avionics and navigation receivers.</span></span></div>
+  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>2</span><span><b class="say small">Why are mobile phones restricted on petrol-station forecourts whilst refuelling?</b> <span v-click="4" text-lg>RF energy, switching currents, or electrostatic discharge can pose an ignition or metering-interference risk around flammable vapour.</span></span></div>
+  <div v-click="5" class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span><b class="say small">Why must wireless devices be kept away from pacemakers and sensitive hospital equipment?</b> <span v-click="6" text-lg>Unintended electromagnetic fields can disrupt life-critical sensors and implanted electronics.</span></span></div>
 </div>
 
-<p class="say small" mt-6>All three are <span class="mark">electromagnetic compatibility</span> problems: a source, a coupling path, and a susceptible receptor.</p>
+<p v-click="7" class="say small" mt-6>All three are <span class="mark">electromagnetic compatibility</span> problems: a source, a coupling path, and a susceptible receptor.</p>
 
 <!--
 Clock 0:01 to 0:03 (2 min).
 
-One question per click. Three everyday, safety-critical EMC scenarios — aviation, hazardous atmospheres (petrol forecourts), and medical environments — showing why EMC is a legal and engineering requirement. By the end of today's lecture students can map any such case onto source, coupling path, and receptor.
+Predict, then reveal: each question appears on one click and its answer on the next, so ask the room for a guess before you click again. The closing line comes last. Three everyday, safety-critical EMC scenarios — aviation, hazardous atmospheres (petrol forecourts), and medical environments — showing why EMC is a legal and engineering requirement. By the end of today's lecture students can map any such case onto source, coupling path, and receptor.
 -->
 
 ---
@@ -954,3 +954,5 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: Maxwell's equations and their links to EMC</div>
+
+<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
