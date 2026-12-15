@@ -57,8 +57,8 @@ clicks: 1
 <div class="flex flex-col gap-4">
 <div class="try" text-base>
 
-**Today's engineering questions:**
-1. Standard $1\ \text{oz}$ PCB copper is **$35\ \mu\text{m}$** thick. Why does DC use the whole cross-section while a $100\ \text{MHz}$ clock crowds into the top **$6.6\ \mu\text{m}$**?
+**Year-2 EMFT vs. EMC reality:** textbook EMFT often treats metals as impenetrable PECs ($\sigma\to\infty$). In EMC, finite conductivity governs trace loss, shield absorption, and submarine communications:
+1. Standard $1\ \text{oz}$ PCB copper is **$35\ \mu\text{m}$** thick — why does DC use the full wire while $100\ \text{MHz}$ crowds into the top **$6.6\ \mu\text{m}$**?
 2. Why can a submerged submarine receive **$20\ \text{kHz}$ VLF** through seawater, yet lose $100\ \text{MHz}$ FM within centimetres?
 
 </div>
@@ -432,19 +432,19 @@ glow: right
 
 <div class="compact mt-3">
 
-| Frequency | Copper ($\sigma=5.8\times 10^7$) | Mild steel ($\mu_r \approx 200$) | Seawater ($\sigma = 4$) | Engineering consequence |
-|---|---|---|---|---|
-| **$50\ \text{Hz}$** | $9.3\ \text{mm}$ | $1.6\ \text{mm}$ | $35.6\ \text{m}$ | Mains busbars use full cross-section; steel shields $50\ \text{Hz}$ far better than copper |
-| **$20\ \text{kHz}$** | $0.47\ \text{mm}$ | $80\ \mu\text{m}$ | **$1.78\ \text{m}$** | Submarine VLF ($4.9\ \text{dB/m}$): penetrates $15\ \text{m}$ ($73\ \text{dB}$ loss) |
-| **$100\ \text{kHz}$** | **$209\ \mu\text{m}$** | $36\ \mu\text{m}$ | $0.80\ \text{m}$ | $35\ \mu\text{m}$ PCB copper is $0.17\delta$ — uniform current, poor absorption shield |
-| **$100\ \text{MHz}$** | **$6.6\ \mu\text{m}$** | — | $2.5\ \text{cm}$ | $35\ \mu\text{m}$ PCB copper is $5.3\delta$ — current crowds to the surface; RF resistance rises |
-| **$10\ \text{GHz}$** | **$0.66\ \mu\text{m}$** | — | — | Waveguides are **silver-plated** ($\sim 3\ \mu\text{m}$): bulk brass never sees the current! |
+| Frequency | Copper ($\mu_r=1$) | Mild steel ($\mu_r \approx 500$) | Mu-metal ($\mu_r \approx 30{,}000$) | Seawater ($\sigma = 4$) | Engineering consequence |
+|---|---|---|---|---|---|
+| **$50\ \text{Hz}$** | $9.3\ \text{mm}$ | $1.0\ \text{mm}$ | **$0.32\ \text{mm}$** | $35.6\ \text{m}$ | High-$\mu_r$ alloys divert $50\ \text{Hz}$ flux where copper fails |
+| **$20\ \text{kHz}$** | $0.47\ \text{mm}$ | $50\ \mu\text{m}$ | $\mu_r$ rolling off | **$1.78\ \text{m}$** | Submarine VLF ($4.9\ \text{dB/m}$): penetrates $15\ \text{m}$ ($73\ \text{dB}$) |
+| **$100\ \text{kHz}$** | **$209\ \mu\text{m}$** | $23\ \mu\text{m}$ | — | $0.80\ \text{m}$ | $35\ \mu\text{m}$ PCB foil is $0.17\delta$ — uniform $J$, low absorption |
+| **$100\ \text{MHz}$** | **$6.6\ \mu\text{m}$** | — | — | $2.5\ \text{cm}$ | $35\ \mu\text{m}$ PCB foil is $5.3\delta$ — $R_{\text{AC}}$ climbs as $\sqrt{f}$ |
+| **$10\ \text{GHz}$** | **$0.66\ \mu\text{m}$** | — | — | — | Waveguides are **silver-plated** ($\sim 3\ \mu\text{m}$): core carries $0\%$ |
 
 </div>
 
-<div class="dcheck mt-4">
+<div class="dcheck mt-3">
 
-**Answering both opening questions:** at $100\ \text{MHz}$, a $35\ \mu\text{m}$ PCB trace is $5.3\delta$ deep so AC resistance climbs as $\sqrt{f}$ (and $100\ \text{MHz}$ radio vanishes in centimetres of seawater), whereas at $20\ \text{kHz}$ seawater's $\delta = 1.78\ \text{m}$ lets VLF reach submerged submarines!
+**Magnetic-alloy caveat (Ott §6.8 · Sevgi Tables 3.3–3.4):** Mu-metal ($\mu_r \sim 30{,}000$) and Permalloy ($\sim 80{,}000$) shine at $50\ \text{Hz}$–$10\ \text{kHz}$, but **$\mu_r$ drops steeply with frequency**, **saturates in strong fields**, and degrades if dropped or bent after annealing!
 
 </div>
 
@@ -464,9 +464,9 @@ glow: left
 
 <div class="grid grid-cols-3 gap-7 mt-5" text-base>
 <div>
-<div class="label">1. Surface finish matters</div>
+<div class="label">1. AC resistance &amp; surface finish</div>
 
-At $1\ \text{GHz}$ ($\delta_{\text{Cu}} = 2.1\ \mu\text{m}$), surface roughness, solder-mask copper oxide, or nickel under-plating ($\mu_r > 1$) dominates trace loss and shield seam contact resistance.
+For a round wire of radius $a \gg \delta$, $R_{\text{AC}}/R_{\text{DC}} \approx a/(2\delta) \propto \sqrt{f}$ *(Ott §5.5.3)*: a $1\ \text{mm}$-diameter copper wire at $10\ \text{MHz}$ has **$12\times$** its DC resistance! At $1\ \text{GHz}$ ($\delta_{\text{Cu}} = 2.1\ \mu\text{m}$), roughness and ENIG nickel plating dominate loss.
 
 </div>
 <div>
@@ -530,7 +530,7 @@ glow: right
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Appendix B (§B.6.2, §B.6.4–B.6.5, pp. 918–927: lossy waves, conductors vs. dielectrics, skin depth) and Ch. 5 (§5.1.1, §5.2, pp. 304–315: skin effect in wires &amp; PCB lands).
+**Further reading — Paul (2nd ed.):** App. B (§B.6.2, §B.6.4–B.6.5, pp. 918–927), Ch. 5 (§5.1.1, §5.2). &nbsp; **Companions:** **Ott (2009)** §5.5 (pp. 208–215: AC wire resistance), §6.4, §6.8 (pp. 260–265: magnetic shields); **Sevgi (2017)** §3.3, §4.2.1.
 
 </div>
 

@@ -212,7 +212,7 @@ glow: right
 
 <div class="lab mt-4">
 
-**Lab 2 connection (VNA):** the Vector Network Analyser plots $S_{11}(f) = \Gamma(f)$ directly on this exact chart as frequency sweeps.
+**Lab 2 connection (Why S-parameters replace $Z/Y$ at RF · Sevgi §4.8):** true open circuits radiate and short circuits carry lead inductance (and destabilise amplifiers). A VNA terminates ports in $50\ \Omega$ and plots $S_{11}(f) = \Gamma(f)$ straight onto this chart!
 
 </div>
 </div>
@@ -244,9 +244,9 @@ glow: left
 
 # Extracting $|\Gamma|$, VSWR, and Return Loss From One Plot
 
-<div class="grid grid-cols-[1.05fr_1fr] gap-8 mt-3 items-center">
+<div class="grid grid-cols-[1.05fr_1fr] gap-8 mt-2 items-center">
 <div>
-<img :src="'figures/lecture8/smith-read.svg'" class="fig" style="height: 280px" alt="Normalised load z = 1.2 + j0.6 plotted on the Smith chart showing radius |Gamma| = 0.28 at 56 degrees and dashed circle crossing the real axis at VSWR = 1.77.">
+<img :src="'figures/lecture8/smith-read.svg'" class="fig" style="height: 265px" alt="Normalised load z = 1.2 + j0.6 plotted on the Smith chart showing radius |Gamma| = 0.28 at 56 degrees and dashed circle crossing the real axis at VSWR = 1.77.">
 </div>
 <div text-base>
 
@@ -256,7 +256,7 @@ Example load $Z_L = 60 + j30\ \Omega$ on $Z_0 = 50\ \Omega$ $\Rightarrow$ $z_L =
 - **VSWR:** swing a compass to the right-hand real axis ($r > 1$) $\Rightarrow$ $\text{VSWR} = \dfrac{1+|\Gamma|}{1-|\Gamma|} = \mathbf{1.77}$.
 - **Return loss:** $\text{RL} = -20\log_{10}|\Gamma| = \mathbf{11.1\ \text{dB}}$ (only $|\Gamma|^2 = 7.8\%$ power reflected).
 
-<div class="dcheck mt-3">
+<div class="dcheck mt-2">
 
 **Admittance $y = 1/z$ in one move:** since $y = \dfrac{1-\Gamma}{1+\Gamma} = \dfrac{1+(-\Gamma)}{1-(-\Gamma)}$, converting impedance $\leftrightarrow$ admittance is a **$180^\circ$ rotation** straight across the centre!
 
@@ -423,17 +423,17 @@ glow: right
 
 <div class="eyebrow">Above 2 GHz · Distributed Stub Matching &amp; Bandwidth</div>
 
-# When Lumped Inductors Fail: Single-Stub PCB Matching
+# Single-Stub PCB Matching &amp; Line Constants
 
-<div class="grid grid-cols-2 gap-10 mt-4 items-start">
+<div class="grid grid-cols-2 gap-10 mt-3 items-start">
 <div text-base>
 
 <div class="label">Why printed stubs replace SMD inductors at GHz</div>
 
-Above $\sim 2\text{–}3\ \text{GHz}$, parasitic capacitance makes SMD inductors self-resonate. Instead, we print two PCB trace segments:
+Above $\sim 2\text{–}3\ \text{GHz}$, parasitic capacitance makes SMD inductors self-resonate. Instead, print two PCB trace segments:
 
-1. **Line length $d$:** rotate $y_L$ clockwise along the constant-$|\Gamma|$ circle until it hits the **$g = 1$** circle ($y = 1 + jb$).
-2. **Shunt open/short stub $\ell_s$:** adds pure susceptance $-jb$ to cancel $+jb$ right into $(0,0)$.
+1. **Line length $d$:** rotate $y_L$ clockwise at constant $|\Gamma|$ onto the **$g = 1$** circle ($y = 1 + jb$).
+2. **Shunt open/short stub $\ell_s$:** adds pure susceptance $-jb$ to pull straight into $(0,0)$.
 
 </div>
 <div text-base>
@@ -441,10 +441,16 @@ Above $\sim 2\text{–}3\ \text{GHz}$, parasitic capacitance makes SMD inductors
 <div class="label">Real-world bandwidth check</div>
 
 - A match is exact at **one frequency $f_0$**; away from $f_0$, $\omega L$, $1/(\omega C)$, and $\beta d$ drift off $(0,0)$.
-- Practical RF specifications ask for **$S_{11} < -10\ \text{dB}$** ($|\Gamma| < 0.316$, $\text{VSWR} < 1.92$, $>90\%$ power delivered) across the operating band.
-- Higher load $Q = |X_L|/R_L$ means narrower bandwidth — Tutorial 2 practises both L-network and stub design hands-on!
+- Practical RF specs ask for **$S_{11} < -10\ \text{dB}$** ($|\Gamma| < 0.316$, $\text{VSWR} < 1.92$, $>90\%$ delivered) across the band.
+- Higher load $Q = |X_L|/R_L$ means narrower bandwidth — Tutorial 2 practises both L-network and stub design!
 
 </div>
+</div>
+
+<div class="dcheck mt-3">
+
+**Ott's universal transmission-line identity (§5.6.4):** every uniform line with impedance $Z_0$ and dielectric $\varepsilon_r$ satisfies $L' = \dfrac{Z_0\sqrt{\varepsilon_r}}{c}$ and $C' = \dfrac{\sqrt{\varepsilon_r}}{c Z_0}$ — so *every* $50\ \Omega$ FR-4 trace ($\varepsilon_r \approx 4$) has **$L' = 333\ \text{nH/m}$** and **$C' = 133\ \text{pF/m}$** regardless of geometry!
+
 </div>
 
 <!--
@@ -488,7 +494,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 4 (§4.5, pp. 260–273: phasor transmission lines &amp; reflections) and Ch. 7 (§7.4.5, pp. 463–466: impedance matching). *Companion:* Pozar, *Microwave Engineering*, Ch. 2 &amp; Ch. 5 (Smith chart, L-networks &amp; stubs).
+**Further reading — Paul (2nd ed.):** Ch. 4 (§4.5, pp. 260–273), Ch. 7 (§7.4.5). &nbsp; **Companions:** **Ott (2009)** §5.6 (pp. 215–225: transmission lines); **Sevgi (2017)** §4.8 (pp. 89–95: S-parameters), §10.7.4 (pp. 280–286: matching); Pozar Ch. 2 &amp; 5.
 
 </div>
 

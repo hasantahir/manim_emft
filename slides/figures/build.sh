@@ -18,7 +18,11 @@ for dir in $DIRS; do
     TEXINPUTS=".:$(pwd):" pdflatex -interaction=nonstopmode -halt-on-error \
       -output-directory "$BUILD/$dir" "$tex" > "$BUILD/$dir/$name.out" 2>&1 \
       || { echo "FAILED: $tex (see figures/$BUILD/$dir/$name.out)"; tail -20 "$BUILD/$dir/$name.out"; exit 1; }
-    pdf2svg "$BUILD/$dir/$name.pdf" "$OUT/$dir/$name.svg"
+    if command -v pdf2svg >/dev/null 2>&1; then
+      pdf2svg "$BUILD/$dir/$name.pdf" "$OUT/$dir/$name.svg"
+    else
+      pdftocairo -svg "$BUILD/$dir/$name.pdf" "$OUT/$dir/$name.svg"
+    fi
     echo "built $OUT/$dir/$name.svg"
   done
 done

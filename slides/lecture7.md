@@ -63,7 +63,7 @@ clicks: 1
 </div>
 <div class="muted" text-base>
 
-Solving fields inside real cables, PCBs, and shields requires **boundary conditions**, **Laplace's equation**, **images**, and — when geometry gets complex — **numerical discretisation**.
+Building on your Year-2 electrostatics, we push deeper into **boundary conditions**, **Laplace's equation**, **images**, **measured PCB return-path discontinuities**, and **numerical finite differences**.
 
 </div>
 </div>
@@ -356,13 +356,53 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 
 <div class="lab mt-2" style="font-size: 0.88rem">
 
-**Lab 1 connection (Crosstalk):** lowering trace height $h$ pulls both electric flux and return current tightly under the trace, cutting crosstalk to neighbouring traces (the PCB **"3$h$ spacing rule"**!).
+**Lab 1 connection (Crosstalk):** for $x \gg h$, $J_s(x)/J_s(0) \approx (h/x)^2$ *(Ott §10.6.1)* — halving trace height $h$ cuts crosstalk by **$4\times$ ($-12\ \text{dB}$)** without widening board spacing!
 
 </div>
 
 <!--
-Clock 0:30 to 0:35 (5 min).
+Clock 0:30 to 0:33 (3 min).
 Every practising PCB layout engineer uses the "3h spacing rule" and "never cross a ground split". Here, students derive BOTH rules in two clean lines from Method of Images + boundary condition J_s = n x H!
+-->
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Hardware Proof · Measured PCB Ground-Plane Slots (Ott §16.3.1, Table 16-1)</div>
+
+# Measured Ground-Plane Slots (Ott Table 16-1)
+
+<div class="grid grid-cols-[1.08fr_1fr] gap-8 mt-2 items-center">
+<div>
+<img :src="'figures/lecture7/ground-slot.svg'" class="fig" style="height: 255px" alt="Three PCB ground plane cases: solid plane with tight return current underneath the trace, slotted plane forcing return current into a wide radiating detour, and a row of non-overlapping vias letting current weave between holes cleanly.">
+</div>
+<div>
+<div class="label">Drop across 1 in of plane (10 MHz, 3 ns edge)</div>
+<div class="compact mt-2">
+
+| Ground-plane geometry | Measured $V_{\text{gnd}}$ | Penalty |
+|---|---|---|
+| **Solid copper plane** | **$15\ \text{mV}$** | $0\ \text{dB}$ |
+| **$0.5\ \text{in}$ slot** | $26\ \text{mV}$ | $+4.8\ \text{dB}$ |
+| **$1.0\ \text{in}$ slot** | $49\ \text{mV}$ | $+10.3\ \text{dB}$ |
+| **$1.5\ \text{in}$ slot** | **$75\ \text{mV}$** | **$+14.0\ \text{dB}$ ($5\times$!)** |
+| **15 non-overlapping vias (1 in)** | **$15\ \text{mV}$** | **$0\ \text{dB}$!** |
+
+</div>
+</div>
+</div>
+
+<div class="dcheck mt-3">
+
+**PCB takeaway (Ott §16.3.1 · Sevgi §10.6):** never route fast clocks across a split plane — and leave copper webs between connector via antipads so high-frequency return current never detours!
+
+</div>
+
+<!--
+Clock 0:33 to 0:36 (3 min).
+Students love real lab data: Ott's Table 16-1 proves quantitatively why overlapping via antipads ("Swiss cheese" slots) blow up ground-plane impedance by +14 dB, while keeping tiny copper bridges between holes drops the penalty back to 0 dB!
 -->
 
 ---
@@ -533,7 +573,7 @@ glow: right
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Appendix B (§B.3, §B.7, pp. 902–907, 927–930: boundary conditions &amp; Laplace), Ch. 7 (§7.6.1, p. 470: images), and Ch. 11 (§11.2.4–11.2.5, pp. 787–796: PCB image planes). *Companion:* Ulaby Ch. 4.
+**Further reading — Paul (2nd ed.):** App. B (§B.3, §B.7), Ch. 7 (§7.6.1), Ch. 11 (§11.2.4–11.2.5). &nbsp; **Companions:** **Ott (2009)** §10.6 (pp. 391–409: plane current distribution), §16.1–16.3 (pp. 622–635: slots &amp; stackup); **Sevgi (2017)** §10.6; Ulaby Ch. 4.
 
 </div>
 

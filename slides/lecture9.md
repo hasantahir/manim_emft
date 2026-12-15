@@ -63,7 +63,7 @@ clicks: 1
 </div>
 <div class="muted" text-base>
 
-In EMC, *every* piece of copper carrying a time-varying current is an unintentional antenna. Today we derive the exact link from current $I$ to radiated electric field $|\vec{E}|$.
+In Year-2 EMFT you met dipoles as intentional transmitters. In EMC, *every* piece of copper carrying a time-varying current is an unintentional antenna — and we must also know how compliance test antennas convert fields into receiver readings.
 
 </div>
 </div>
@@ -497,8 +497,59 @@ $$I_{\text{max}} = \frac{E_{\text{limit}}\,\lambda r}{60\pi\,\Delta\ell} = \frac
 </div>
 
 <!--
-Clock 0:42 to 0:47 (5 min).
+Clock 0:42 to 0:45 (3 min).
 Close the loop on Slide 2 with genuine impact! Students now understand VISCERALLY why a stray 50 uA ground-loop current on an attached cable fails compliance even when the board itself is well-designed.
+-->
+
+---
+part: 3
+glow: left
+---
+
+<div class="eyebrow">Compliance Measurement · Turning Voltage Into Field Strength (Sevgi §5.3.1, §5.6 · Ott §18.9)</div>
+
+# Antenna Factor $AF$ &amp; Broadband EMC Antennas
+
+<div class="grid grid-cols-[1.08fr_1fr] gap-8 mt-3 items-start">
+<div text-base>
+
+<div class="label">
+
+How an EMI receiver measures $E$ in $\text{dB}\mu\text{V/m}$
+
+</div>
+
+An EMI receiver measures only a $50\ \Omega$ port voltage $V_{\text{rec}}$. The calibrated **Antenna Factor** $AF \equiv E / V_{\text{rec}}\ [\text{m}^{-1}]$ converts it to incident field:
+
+$$E\,[\text{dB}\mu\text{V/m}] = V_{\text{rec}}\,[\text{dB}\mu\text{V}] + AF\,[\text{dB/m}] + L_{\text{cable}}\,[\text{dB}]$$
+
+$$AF\,[\text{dB/m}] = 20\log_{10} f_{\text{MHz}} - G_{\text{dBi}} - 29.79 \quad (50\ \Omega)$$
+
+<div class="dcheck mt-2.5">
+
+**Chamber check ($100\ \text{MHz}$ dipole, $G = 2.15\ \text{dBi}$):** $AF = 40 - 2.15 - 29.79 = \mathbf{8.1\ \text{dB/m}}$. A receiver reading $35\ \text{dB}\mu\text{V}$ ($+1\ \text{dB}$ cable loss) gives $E = \mathbf{44.1\ \text{dB}\mu\text{V/m}}$ — **FAILS** $40\ \text{dB}\mu\text{V/m}$!
+
+</div>
+</div>
+<div>
+<div class="label">EMC antennas prioritise bandwidth over gain</div>
+<div class="compact mt-2">
+
+| EMC Test Antenna | Typical Band | Primary Measurement |
+|---|---|---|
+| **Shielded loop** | $9\ \text{kHz} - 30\ \text{MHz}$ | Near-field $H$ (MIL-STD RE101) |
+| **Biconical** | $30 - 300\ \text{MHz}$ | Lower VHF radiated emissions |
+| **Log-periodic (LPDA)** | $200\ \text{MHz} - 1\ \text{GHz}$ | UHF radiated emissions |
+| **Bilog (hybrid)** | $30\ \text{MHz} - 2\ \text{GHz}$ | Single-sweep CISPR 32 testing |
+| **Double-ridged horn** | $1 - 18\ \text{GHz}$ | Microwave emissions &amp; HIRF |
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:45 to 0:48 (3 min).
+Directly bridges antenna theory to real compliance labs (Sevgi Ch. 5 & Ott Ch. 18): unlike comms antennas (maximising gain at one channel), EMC antennas are engineered for smooth, calibrated Antenna Factor across decades of frequency!
 -->
 
 ---
@@ -537,7 +588,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 7 (§7.1.1, pp. 421–426: Hertzian electric dipole, near/far fields &amp; radiation resistance) and Ch. 2 (§2.1.6, pp. 78–79: why microamp currents fail regulatory limits).
+**Further reading — Paul (2nd ed.):** Ch. 7 (§7.1.1, pp. 421–426), Ch. 2 (§2.1.6). &nbsp; **Companions:** **Ott (2009)** §12.1, §18.9 (pp. 465–470, 713–716); **Sevgi (2017)** §5.3.1, §5.6 (pp. 112–113, 149–152: Antenna Factor &amp; EMC antennas).
 
 </div>
 

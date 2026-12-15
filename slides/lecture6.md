@@ -104,7 +104,7 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Analytical Tool 1 · Normal Incidence at a Boundary</div>
+<div class="eyebrow">Analytical Tool 1 · Normal Incidence Recall → Shielding</div>
 
 # Deriving Reflection $\Gamma$ and Transmission $\tau$
 
@@ -375,9 +375,9 @@ glow: left
 
 # Low-Frequency Magnetic Sources Bypass Reflection Loss
 
-<div class="grid grid-cols-2 gap-8 mt-3 items-center">
+<div class="grid grid-cols-2 gap-8 mt-2 items-center">
 <div>
-<img :src="'figures/lecture6/wave-impedance.svg'" class="fig" style="height: 245px" alt="Wave impedance Z_w against r/lambda: electric sources start high (thousands of ohms) and fall to 377 ohms; magnetic sources start very low (ohms) and rise to 377 ohms.">
+<img :src="'figures/lecture6/wave-impedance.svg'" class="fig" style="height: 225px" alt="Wave impedance Z_w against r/lambda: electric sources start high (thousands of ohms) and fall to 377 ohms; magnetic sources start very low (ohms) and rise to 377 ohms.">
 <div class="footnote text-center mt-1">
 
 Near a magnetic loop ($r \ll \lambda/2\pi$), $Z_w \approx \omega\mu_0 r \ll 377\ \Omega$
@@ -385,7 +385,7 @@ Near a magnetic loop ($r \ll \lambda/2\pi$), $Z_w \approx \omega\mu_0 r \ll 377\
 </div>
 </div>
 <div>
-<img :src="'figures/lecture6/se-plot.svg'" class="fig" style="height: 245px" alt="Shielding effectiveness of 0.5 mm copper from 100 Hz to 1 MHz: plane-wave SE stays above 135 dB, whereas near-field magnetic SE collapses to 6 dB at 100 Hz.">
+<img :src="'figures/lecture6/se-plot.svg'" class="fig" style="height: 225px" alt="Shielding effectiveness of 0.5 mm copper from 100 Hz to 1 MHz: plane-wave SE stays above 135 dB, whereas near-field magnetic SE collapses to 6 dB at 100 Hz.">
 <div class="footnote text-center mt-1">
 
 $0.5\ \text{mm}$ copper: $135\ \text{dB}$ for plane waves, only **$6\ \text{dB}$** for a $100\ \text{Hz}$ magnetic loop!
@@ -394,7 +394,7 @@ $0.5\ \text{mm}$ copper: $135\ \text{dB}$ for plane waves, only **$6\ \text{dB}$
 </div>
 </div>
 
-<div class="say small text-center" mt-4>
+<div class="say small text-center" mt-2.5>
 
 Replace $\eta_0$ by $Z_w$ in $R = 20\log_{10}\frac{Z_w}{4|\eta_s|}$: when $Z_w$ is tiny, reflection collapses — use **high-$\mu_r$ steel** to divert magnetic flux (and maximise $A \propto \sqrt{\mu_r}$).
 
@@ -478,8 +478,86 @@ $$SE = 20\log_{10}(50) - 10\log_{10}(10) = 34 - 10 = \mathbf{24\ \text{dB}}$$
 </div>
 
 <!--
-Clock 0:41 to 0:47 (6 min).
+Clock 0:41 to 0:44 (3 min).
 Close the loop on Slide 2! Students walk away with a priceless real-world EMC rule: split every long slot into small perforations, place lid-fastener screws at <= lambda/20 spacing, and filter every cable that crosses the shield boundary.
+-->
+
+---
+part: 3
+glow: left
+---
+
+<div class="eyebrow">Reality 3 · Cables Crossing the Shield (Ott §2.11, §2.15 · Sevgi §10.4.1)</div>
+
+# Cable Shield Terminations: Pigtails vs. 360° Glands
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-3 items-center">
+<div>
+<img :src="'figures/lecture6/pigtail-gland.svg'" class="fig" style="height: 270px" alt="Comparison of a poor pigtail cable shield termination concentrating shield current onto a single inductive wire versus a 360-degree circumferential coaxial gland bonding uniformly to the enclosure bulkhead.">
+</div>
+<div text-base>
+
+<div class="label">
+
+Transfer impedance $Z_T$ (shield quality)
+
+</div>
+
+$$Z_T \equiv \frac{V_{\text{inner}}}{\ell\,I_{\text{shield}}}\quad\left[\text{m}\Omega/\text{m}\right]$$
+
+- **Lower $Z_T$ = better shield:** braided shields leak above $\sim 1\ \text{MHz}$ as weave inductance rises; **foil + braid** keeps $Z_T$ low to GHz.
+- **Why pigtails fail (Ott §2.15.1):** bunching a braid into a $2\ \text{cm}$ wire adds $\sim 20\ \text{nH}$ ($12\ \Omega$ at $100\ \text{MHz}$) and breaks circumferential current symmetry — turning the cable into an antenna!
+- **Golden rule:** always terminate cable shields **360°** around the perimeter right at the enclosure bulkhead (BNC/N connector or EMC cable gland).
+
+</div>
+</div>
+
+<!--
+Clock 0:44 to 0:46 (2 min).
+One of Henry Ott's most famous practical lessons: "Most shielded cable problems are the result of improper shield terminations." Never let a cable shield enter a metal box via a pigtail!
+-->
+
+---
+part: 3
+glow: right
+---
+
+<div class="eyebrow">Real Enclosures · Vents, Gaskets &amp; Cavity Resonance (Ott §6.11–6.17 · Sevgi §10.3)</div>
+
+# Waveguide Vents, Gaskets, and Negative Shielding
+
+<div class="grid grid-cols-2 gap-8 mt-3 items-start">
+<div>
+<div class="label">Waveguide-below-cutoff vents &amp; gaskets (Ott §6.11–6.12)</div>
+<div text-sm mt-2>
+
+Turn a cooling hole into a short tube of width $w$ and depth $d$ operating far below cutoff ($f \ll f_c = c/2w$):
+
+$$A_{\text{rect}} \approx 27.3\,\frac{d}{w}\ \text{dB}, \qquad A_{\text{circ}} \approx 32\,\frac{d}{D}\ \text{dB}$$
+
+- A **honeycomb vent** with depth $d = 3w$ delivers **$> 80\ \text{dB}$** while passing full cooling airflow!
+- **Conductive gaskets &amp; corrosion:** compress seams with fingerstock/elastomer gaskets — and match electrochemical potentials (bare copper on aluminium corrodes in humid aerospace/marine service, creating an insulating seam!).
+
+</div>
+</div>
+<div>
+<div class="label text-warm">Cavity resonance &amp; negative SE (Ott §6.17 · Sevgi §7.3)</div>
+<div text-sm mt-2>
+
+A closed metal box $(l \times h \times w)$ is a **cavity resonator** with resonant frequencies:
+
+$$f_{kmn} = 150\sqrt{\left(\frac{k}{l}\right)^2 + \left(\frac{m}{h}\right)^2 + \left(\frac{n}{w}\right)^2}\ \text{MHz}$$
+
+- **Example ($30\times 20\times 10\ \text{cm}$ box):** lowest mode ($k=1,m=1,n=0$) resonates at **$901\ \text{MHz}$**!
+- At resonance, internal standing waves can **amplify fields by $20\text{–}40\ \text{dB}$** — producing **negative shielding effectiveness**! Fix by damping with RF absorber foam or adding internal partitions.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:46 to 0:48 (2 min).
+Year-2 EMFT never warns students that a shielded metal box can actually AMPLIFY internal noise at its cavity modes (negative SE in Sevgi Fig. 10.18). Paired with honeycomb vents and galvanic corrosion, this gives students true senior-level EMC enclosure mastery.
 -->
 
 ---
@@ -518,7 +596,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 7 (§7.6.2, pp. 470–479: normal incidence) and Ch. 10 (§10.1–10.5, pp. 713–750: $SE = R + A + B$, near-field sources, magnetic shields, apertures).
+**Further reading — Paul (2nd ed.):** Ch. 7 (§7.6.2), Ch. 10 (§10.1–10.5, pp. 713–750). &nbsp; **Companions:** **Ott (2009)** §2.15 (pp. 84–94: pigtails), §6.10–6.17 (pp. 267–296: vents, gaskets &amp; cavities); **Sevgi (2017)** §7.3, §10.3–10.4.
 
 </div>
 

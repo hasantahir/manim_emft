@@ -398,8 +398,45 @@ $$|E_{\text{CM}}| = \frac{60\pi(20\times 10^{-6})(1)}{(3)(3)} = 419\ \mu\text{V/
 </div>
 
 <!--
-Clock 0:34 to 0:40 (6 min).
+Clock 0:34 to 0:38 (4 min).
 Close the loop on Slide 2! Students will never look at the plastic cylinder on their laptop charger or USB cable the same way again — they now know the exact Maxwell + array physics inside it!
+-->
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Bench Engineering · Ferrite Physics &amp; Diagnostics (Ott §5.7, §18.8 · Sevgi §10.2.3)</div>
+
+# How Ferrites Absorb RF Noise — and Ott's EMC Crash Cart
+
+<div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-3 items-center">
+<div>
+<img :src="'figures/lecture10/ferrite-impedance.svg'" class="fig" style="height: 245px" alt="Log-log impedance plot of a NiZn ferrite bead from 1 MHz to 1 GHz showing inductive reactance X_L peaking around 15 MHz and resistive loss R dominating from 20 to 300 MHz so RF common-mode energy is dissipated as heat.">
+<div class="footnote text-center mt-1">
+
+$Z(f) = R(f) + jX_L(f)$: above $\sim 20\ \text{MHz}$, **NiZn** ferrites are **resistive** — turning CM noise into heat without ringing! (*MnZn* serves $< 5\ \text{MHz}$.)
+
+</div>
+</div>
+<div>
+<div class="label">Ott's precompliance crash cart (§18.8)</div>
+<div class="mt-2" text-sm>
+
+- **1. Split-core RF current probe:** clamps around cables to find the worst $I_{\text{CM}}$ offender in minutes.
+- **2. Near-field $H$ &amp; $E$ sniffer probes:** pinpoint leaking PCB clocks, regulators, and enclosure seams.
+- **3. Clamp-on NiZn ferrites:** looping a cable $N$ times multiplies impedance by **$N^2$** ($2$ turns $\Rightarrow 4\times Z_{\text{CM}}$).
+- **4. Conductive copper tape:** seals lid seams during tests to separate chassis leakage from cable radiation.
+- **5. SMD decoupling &amp; series-$R$ kit:** trims edge rates ($f_2 = 1/\pi\tau_r$) and bypasses IC pins on the spot.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:38 to 0:41 (3 min).
+Two unforgettable real-world engineering takeaways from Ott (2009) and Sevgi (2017): (1) a ferrite bead is NOT a lossless choke at 100 MHz — its real resistance R(f) absorbs noise cleanly as heat; (2) every EMC engineer keeps a "crash cart" of five simple diagnostic items to debug hardware before booking an expensive chamber!
 -->
 
 ---
@@ -449,12 +486,12 @@ $$S_{\text{av}}(r) = \frac{P_t\,G_t}{4\pi r^2}, \qquad P_r = S_{\text{av}}(r)\,A
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$\frac{P_r}{P_t} = G_t G_r\!\left(\frac{\lambda}{4\pi r}\right)^2, \qquad P_r\big|_{\text{dBm}} = P_t + G_t + G_r - \text{FSPL}$$
+$$\frac{P_r}{P_t} = (1-|\Gamma_t|^2)(1-|\Gamma_r|^2)\,G_t G_r\!\left(\frac{\lambda}{4\pi r}\right)^2, \qquad P_r\big|_{\text{dBm}} = P_t + G_t + G_r - \text{FSPL}$$
 
 </div>
 <div class="dwhy">
 
-**2. Friis equation:** free-space path loss $\text{FSPL} = 20\log_{10}(4\pi r/\lambda)$ rises $6\ \text{dB}$ per distance doubling!
+**2. Friis equation (with L8 mismatch factors!):** $\text{FSPL} = 20\log_{10}(4\pi r/\lambda)$ rises $6\ \text{dB}$ per distance doubling!
 
 </div>
 </div>
@@ -480,11 +517,11 @@ glow: left
 | Block | Core physics &amp; analytical tool | Practical engineering capability |
 |---|---|---|
 | **1 · EMC** | Trapezoid spectrum ($\operatorname{sinc}^2$), crosstalk TF | Bound harmonics; slow $\tau_r$ ($f_2 = 1/\pi\tau_r$) for CISPR 32 |
-| **2 · Maxwell** | Integral/diff. laws, KVL limit, $\sigma/(\omega\varepsilon)$ | Derive mutual $M$; spot distributed PCB traces |
-| **3 · Shielding** | Wave eq., $\delta = 1/\sqrt{\pi f\mu\sigma}$, $SE = R+A+B$ | Size enclosures, pick steel for low-$f$ $H$, split slots |
-| **4 · BVPs** | Boundary conditions, Laplace, images, FDM | Compute coax $C'$, PCB $3h$ rule, verify EM solvers |
-| **5 · Smith** | Circle map $\Gamma(z)$, L-networks, stubs | Match loads ($S_{11} < -10\ \text{dB}$) with SMD or stubs |
-| **6 · Antennas** | Retarded $\vec{A}$, dipoles, arrays, Friis | Predict $48\ \mu\text{A}$ limits, choke CM with ferrites |
+| **2 · Maxwell** | Integral/diff. laws, KVL limit, real passives | Derive $M$; spot ground myths &amp; self-resonant caps |
+| **3 · Shielding** | Wave eq., $Z_w$, $\delta$, $SE = R+A+B$, cavities | Size shields, 360° glands, honeycomb vents &amp; slots |
+| **4 · BVPs** | Boundary conditions, Laplace, images, FDM | Compute coax $C'$, PCB $3h$ rule, avoid ground slots |
+| **5 · Smith** | Circle map $\Gamma(z)$, S-params, L-nets, stubs | Match loads ($S_{11} < -10\ \text{dB}$) with SMD or stubs |
+| **6 · Antennas** | Retarded $\vec{A}$, $AF$, arrays, ferrites, Friis | Convert $V\to E$, predict $48\ \mu\text{A}$ limits, choke CM |
 
 </div>
 
@@ -492,7 +529,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 7 (§7.2–7.5, pp. 429–470: half-wave dipole, arrays, directivity/gain, Friis) and Ch. 8 (§8.1.1–8.1.3, pp. 504–518: differential- vs. common-mode cable emissions).
+**Further reading — Paul (2nd ed.):** Ch. 7 (§7.2–7.5), Ch. 8 (§8.1). &nbsp; **Companions:** **Ott (2009)** §5.7 (pp. 225–233: ferrites), §12.3–12.4, §18.8 (pp. 711–713: crash cart); **Sevgi (2017)** §4.6, §5.2, §10.2.3.
 
 </div>
 

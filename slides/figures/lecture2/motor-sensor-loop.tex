@@ -5,45 +5,45 @@
   % Motor-drive power cable along the top (y = 3.9)
   \draw[line width=3pt, ink] (-0.2,3.9) -- (8.8,3.9);
   \draw[line width=1.6pt, efield, -{Stealth[length=8pt]}] (2.4,3.9) -- (4.1,3.9);
-  \node[lbl, font=\sffamily\bfseries\small, anchor=west] at (-0.2,4.35) {Motor-drive power cable};
-  \node[lbl, text=efield, font=\sffamily\bfseries\small, anchor=west] at (4.35,4.35) {$I(t) = 20\text{ A}$ in $0.5\ \mu\text{s}$};
+  \node[lbl, font=\sffamily\bfseries\normalsize, anchor=west] at (-0.2,4.4) {Motor-drive power cable};
+  \node[lbl, text=efield, font=\sffamily\bfseries\normalsize, anchor=west] at (4.55,4.4) {$I(t) = 20\text{ A}$ in $0.5\ \mu\text{s}$};
 
   % Magnetic field callout in clean open space between power cable and loop
-  \node[lbl, text=hfield, font=\sffamily\footnotesize] at (5.35,3.05) {$B_\phi(r) = \dfrac{\mu_0 I}{2\pi r}$ ($\otimes$ into page)};
+  \node[lbl, text=hfield, font=\sffamily\small] at (5.45,3.1) {$B_\phi(r) = \dfrac{\mu_0 I}{2\pi r}$ ($\otimes$ into page)};
 
-  % Sensor harness loop below: x from 1.25 to 7.35 (length l), y from 0.55 to 2.25 (width w)
-  % Shaded integration strip at r (between y = 1.12 and y = 1.56)
-  \fill[tealL!24] (1.25,1.12) rectangle (7.35,1.56);
-  \draw[teal, line width=0.9pt, dashed] (1.25,1.12) -- (7.35,1.12) (1.25,1.56) -- (7.35,1.56);
+  % Sensor harness loop below: x from 1.25 to 7.35 (length l), y from 0.45 to 2.25 (width w)
+  % Shaded integration strip at r (between y = 1.08 and y = 1.60)
+  \fill[tealL!24] (1.25,1.08) rectangle (7.35,1.60);
+  \draw[teal, line width=0.9pt, dashed] (1.25,1.08) -- (7.35,1.08) (1.25,1.60) -- (7.35,1.60);
 
   % Loop outline (signal + return conductors)
-  \draw[line width=2pt, ink] (1.25,2.25) -- (7.35,2.25) -- (7.35,0.55) -- (1.25,0.55);
+  \draw[line width=2pt, ink] (1.25,2.25) -- (7.35,2.25) -- (7.35,0.45) -- (1.25,0.45);
 
   % Left ECU / sensor box and right termination Z_L box
-  \node[box, fill=goldL!24, minimum width=1.45cm, minimum height=1.85cm, font=\sffamily\bfseries\footnotesize] at (0.52,1.4) {3.3 V\\ECU /\\sensor};
-  \node[box, fill=white, minimum width=0.72cm, minimum height=0.88cm, font=\sffamily\footnotesize] at (7.35,1.4) {$Z_L$};
+  \node[box, fill=goldL!24, minimum width=1.55cm, minimum height=1.95cm, font=\sffamily\bfseries\small] at (0.48,1.35) {3.3 V\\ECU /\\sensor};
+  \node[box, fill=white, minimum width=0.80cm, minimum height=0.92cm, font=\sffamily\small] at (7.35,1.35) {$Z_L$};
 
   % Magnetic field B(r) into the page (crosses)
   \foreach \x in {2.15,3.4,4.65,5.9} {
-    \node[text=hfield, font=\bfseries\normalsize] at (\x,1.91) {$\otimes$};
-    \node[text=hfield!70, font=\bfseries\small] at (\x,0.85) {$\otimes$};
+    \node[text=hfield, font=\bfseries\normalsize] at (\x,1.93) {$\otimes$};
+    \node[text=hfield!70, font=\bfseries\small] at (\x,0.76) {$\otimes$};
   }
 
   % Strip label and dr bracket cleanly left of Z_L
-  \node[lbl, text=teal, font=\sffamily\bfseries\footnotesize] at (4.35,1.34) {strip $dS = \ell\,dr$};
-  \draw[<->, line width=0.9pt, teal] (6.28,1.56) -- node[right, lbl, text=teal, font=\sffamily\footnotesize] {$dr$} (6.28,1.12);
+  \node[lbl, text=teal, font=\sffamily\bfseries\small] at (4.40,1.34) {strip $dS = \ell\,dr$};
+  \draw[<->, line width=0.9pt, teal] (6.28,1.60) -- node[right, lbl, text=teal, font=\sffamily\small] {$dr$} (6.28,1.08);
 
   % Induced voltage label inside left end of loop
-  \node[lbl, text=efield, font=\sffamily\bfseries\footnotesize] at (1.72,1.34) {$v_{\text{ind}}$};
+  \node[lbl, text=efield, font=\sffamily\bfseries\small] at (1.72,1.34) {$v_{\text{ind}}$};
 
   % Radial coordinate r from wire down to strip
-  \draw[->, line width=1.1pt, teal] (2.78,3.9) -- node[left, lbl, text=teal, font=\sffamily\bfseries\footnotesize, pos=0.52] {$r$} (2.78,1.34);
+  \draw[->, line width=1.1pt, teal] (2.78,3.9) -- node[left, lbl, text=teal, font=\sffamily\bfseries\small, pos=0.52] {$r$} (2.78,1.34);
 
   % Dimension arrows d and w cleanly to the right of Z_L
-  \draw[<->, line width=1pt, ink] (8.25,3.9) -- node[right, lbl, font=\sffamily\footnotesize] {$d = 5\text{ cm}$} (8.25,2.25);
-  \draw[<->, line width=1pt, ink] (8.25,2.25) -- node[right, lbl, font=\sffamily\footnotesize] {$w = 1\text{ cm}$} (8.25,0.55);
+  \draw[<->, line width=1pt, ink] (8.3,3.9) -- node[right, lbl, font=\sffamily\small] {$d = 5\text{ cm}$} (8.3,2.25);
+  \draw[<->, line width=1pt, ink] (8.3,2.25) -- node[right, lbl, font=\sffamily\small] {$w = 1\text{ cm}$} (8.3,0.45);
 
   % Length l along the bottom
-  \draw[<->, line width=1pt, ink] (1.25,0.08) -- node[below, lbl, font=\sffamily\footnotesize] {parallel run $\ell = 1.5\text{ m}$} (7.35,0.08);
+  \draw[<->, line width=1pt, ink] (1.25,-0.02) -- node[below, lbl, font=\sffamily\small] {parallel run $\ell = 1.5\text{ m}$} (7.35,-0.02);
 \end{tikzpicture}
 \end{document}

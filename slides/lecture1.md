@@ -140,7 +140,7 @@ glow: right
 
 </div>
 
-<p class="say small" mt-4>Plus <span class="mark">two revision sessions</span> (worked problems + mock exam) and <span class="mark">three laboratories</span> (15%).</p>
+<p class="say small" mt-4>Building on your Year-2 Electromagnetics — plus <span class="mark">two revision sessions</span> (worked problems + mock exam) and <span class="mark">three laboratories</span> (15%).</p>
 
 <!--
 Clock 0:06 to 0:08 (2 min).
@@ -168,11 +168,11 @@ glow: left
 </div>
 <div>
   <div class="label">Core Textbook &amp; Companions</div>
-  <ul class="mt-3 space-y-2" text-base>
-    <li><b>C. R. Paul</b>, <i>Introduction to Electromagnetic Compatibility</i> (2nd ed., Wiley) — <b>core textbook</b>; exact page readings on every lecture's summary slide.</li>
-    <li><b>F. T. Ulaby</b>, <i>Fundamentals of Applied Electromagnetics</i> — field theory &amp; BVPs.</li>
-    <li><b>D. M. Pozar</b>, <i>Microwave Engineering</i> — Smith chart &amp; matching networks.</li>
-    <li><b>Online:</b> <a href="https://learnemc.com/">learnemc.com</a> &amp; <a href="https://www.emcstandards.co.uk/">emcstandards.co.uk</a>.</li>
+  <ul class="mt-3 space-y-1.5" text-sm>
+    <li><b>C. R. Paul</b>, <i>Introduction to Electromagnetic Compatibility</i> (2nd ed., Wiley) — <b>core textbook</b>; exact readings on every summary slide.</li>
+    <li><b>H. W. Ott</b>, <i>Electromagnetic Compatibility Engineering</i> (Wiley, 2009) — practical grounding, shielding, passives &amp; PCB layout.</li>
+    <li><b>L. Sevgi</b>, <i>A Practical Guide to EMC Engineering</i> (Artech House, 2017) — compliance testing, antennas &amp; systems design.</li>
+    <li><b>F. T. Ulaby</b> (fields &amp; BVPs) · <b>D. M. Pozar</b> (Smith chart &amp; RF) · <a href="https://learnemc.com/">learnemc.com</a>.</li>
   </ul>
 </div>
 </div>
@@ -268,19 +268,20 @@ glow: left
 <div>
   <div class="label">The Four Aspects of EMC</div>
   <table class="compact mt-3">
-    <thead><tr><th></th><th>Conducted (via wires)</th><th>Radiated (through air)</th></tr></thead>
+    <thead><tr><th></th><th>Conducted (150 kHz – 30 MHz)</th><th>Radiated (30 MHz – 6 GHz)</th></tr></thead>
     <tbody>
-      <tr><td><b>Emission</b><br><span class="muted" text-xs>what you put out</span></td><td>Noise currents pushed onto mains power or signal cables</td><td>Electromagnetic waves launched by enclosures &amp; cables</td></tr>
+      <tr><td><b>Emission</b><br><span class="muted" text-xs>what you put out</span></td><td>Noise voltages (dBµV) pushed onto mains power or signal cables</td><td>EM waves (dBµV/m) launched by enclosures &amp; cables</td></tr>
       <tr><td><b>Immunity</b><br><span class="muted" text-xs>what you tolerate</span></td><td>Surviving surges, EFT bursts &amp; RF injected on cables</td><td>Operating reliably inside external RF &amp; radar fields</td></tr>
     </tbody>
   </table>
+  <p class="footnote mt-2">30 MHz marks the classic compliance handover: cables dominate conduction below it and radiation above it.</p>
 </div>
 <div>
   <div class="label">Why EMC Is Mandatory</div>
-  <ul class="mt-3 space-y-2.5" text-base>
-    <li><b>Legal gate to market:</b> products cannot be legally sold in the UK, EU, or US without passing <b>UKCA / CE / FCC</b> (CISPR 32) limits.</li>
-    <li><b>Safety-critical sectors:</b> aircraft avionics (<b>RTCA DO-160</b>), vehicles (<b>CISPR 25</b>), and medical implants face far stricter immunity tests.</li>
-    <li><b>Cost of late fixes:</b> solving EMC at PCB design costs pennies; failing in an anechoic chamber delays launch by months.</li>
+  <ul class="mt-3 space-y-2" text-base>
+    <li><b>Legal gate to market:</b> EU Directive <b>2014/30/EU</b>, UK <b>UKCA / OFCOM</b>, and US <b>FCC</b> (CISPR 32) mandate compliance before sale.</li>
+    <li><b>Safety-critical sectors:</b> avionics (<b>RTCA DO-160</b>), defence (<b>MIL-STD-461G / DEFSTAN 59-411</b>), and automotive (<b>CISPR 25</b>).</li>
+    <li><b>Systems vs. crisis design:</b> building EMC into the PCB costs pennies; band-aid fixes after chamber failure delay launch by months.</li>
   </ul>
 </div>
 </div>
@@ -519,7 +520,7 @@ glow: right
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 1 (§1.1–1.5, pp. 1–42: EMC overview, history &amp; standards), Ch. 2 (§2.1.2, §2.1.4, pp. 55–72: conducted/radiated paths), and Ch. 3 (§3.2.1–3.2.2, pp. 118–137: trapezoidal clock spectra).
+**Further reading — Paul (2nd ed.):** Ch. 1 (§1.1–1.5, pp. 1–42), Ch. 2 (§2.1.2–2.1.4), Ch. 3 (§3.2, pp. 118–137). &nbsp; **Companions:** **Ott (2009)** Ch. 1 (pp. 3–38: regulations &amp; coupling paths); **Sevgi (2017)** Ch. 1 (pp. 1–32: 30 MHz boundary, Crisis vs. Systems approach).
 
 </div>
 

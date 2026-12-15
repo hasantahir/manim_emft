@@ -122,7 +122,7 @@ $$\vec{D} = \varepsilon\vec{E}, \qquad \vec{B} = \mu\vec{H}, \qquad \vec{J} = \s
 </div>
 </div>
 
-<p class="say small" mt-5>Today we work over <span class="mark">surfaces</span> and <span class="mark">closed loops</span> — the natural language of cables, traces, and shields.</p>
+<p class="say small" mt-5>You met these four laws in Year-2 EMFT — today we turn them from ideal physics into <span class="mark">quantitative cable, harness, and EMC-probe tools</span>.</p>
 
 <!--
 Clock 0:04 to 0:07 (3 min).
@@ -306,7 +306,7 @@ clicks: 4
 <img :src="'figures/lecture2/ampere-wire.svg'" class="fig" style="height: 235px" alt="A straight conductor carrying current I surrounded by concentric blue magnetic field circles H and a dashed circular Amperian contour C.">
 <div v-click="4" class="dcheck mt-2.5">
 
-**Our motor cable ($I = 20\ \text{A}$, $r = 5\ \text{cm}$):** $B_\phi = \dfrac{(4\pi\times 10^{-7})(20)}{2\pi(0.05)} = \mathbf{80\ \mu\text{T}}$ — stronger than Earth's field ($\sim 50\ \mu\text{T}$), switching in $0.5\ \mu\text{s}$.
+**Our motor cable ($I = 20\ \text{A}$, $r = 5\ \text{cm}$):** $B_\phi = \mathbf{80\ \mu\text{T}}$ (stronger than Earth's $50\ \mu\text{T}$), switching in $0.5\ \mu\text{s}$. &nbsp; **EMC instrument link:** a split-ferrite **clamp-on current probe** applies Ampère's law in reverse — measuring common-mode cable noise without cutting a single wire!
 
 </div>
 </div>
@@ -520,13 +520,13 @@ $$|v_{\text{ind}}| = \underbrace{\frac{\mu_0 \ell}{2\pi}\ln\!\left(1 + \frac{w}{
 
 | Design change | Analytical factor | New spike | Practical trade-off |
 |---|---|---|---|
-| **1. Twist the sensor pair** | Alternating flux cancels ($-20$ to $-40\ \text{dB}$) | **$< 0.2\ \text{V}$** | Almost zero cost; standard in CAN &amp; Ethernet |
+| **1. Twist the sensor pair** | Alternating half-twists cancel flux ($-20$ to $-40\ \text{dB}$) | **$< 0.2\ \text{V}$** | Near-zero cost; standard in CAN &amp; Ethernet *(Ott §2.12)* |
 | **2. Increase spacing** ($5 \to 20\ \text{cm}$) | $\ln(21/20)/\ln(6/5) = 0.27$ ($-11\ \text{dB}$) | **$0.59\ \text{V}$** | Needs physical room in vehicle loom / chassis |
 | **3. Slow gate drive** ($0.5 \to 2\ \mu\text{s}$) | $1/4$ ($-12\ \text{dB}$) | **$0.55\ \text{V}$** | Higher transistor switching loss &amp; heatsink heat |
 
 </div>
 
-<p class="muted" text-sm mt-3><b>Question for the room:</b> on an existing vehicle wiring harness, which lever would you apply first — and why might the power-electronics team push back on lever 3?</p>
+<p class="muted" text-sm mt-3><b>Practical insight (Ott §2.12):</b> a coax shield only blocks magnetic coupling when the return current actually flows on the shield; twisting cancels pickup directly in the wires — and works even at low frequencies where thin shields fail.</p>
 
 <!--
 Clock 0:34 to 0:37 (3 min).
@@ -724,7 +724,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Appendix B (§B.2.1–B.2.3, pp. 881–900: Faraday, Ampère, Gauss), Ch. 5 (§5.1.2, pp. 308–312: wire mutual inductance), and Ch. 9 (§9.8, pp. 677–698: twisted wires).
+**Further reading — Paul (2nd ed.):** App. B (§B.2.1–B.2.3, pp. 881–900), Ch. 5 (§5.1.2), Ch. 9 (§9.8). &nbsp; **Companions:** **Ott (2009)** Ch. 2 (§2.1–2.4, §2.12, pp. 44–55, 75–79: cabling &amp; twisted pair), §18.3 (current probes); **Sevgi (2017)** §3.2, §8.6.1.
 
 </div>
 

@@ -62,7 +62,7 @@ clicks: 1
 </div>
 <div class="muted" text-base>
 
-We will uncouple Maxwell's curl equations into the wave equation, derive the intrinsic impedance $\eta$ and Poynting vector $\vec{S}$, and calculate the exact field strengths before we finish.
+Building on your Year-2 plane-wave theory, we sharpen the analytical tools — intrinsic impedance $\eta$, **near- vs. far-field wave impedance**, and Poynting flux $\vec{S}$ — and benchmark them against real immunity limits.
 
 </div>
 </div>
@@ -423,8 +423,38 @@ $$\tilde{E}_x^-(z) = E_0^- e^{+j\beta z} \;\implies\; \tilde{H}_y^-(z) = -\frac{
 </div>
 
 <!--
-Clock 0:30 to 0:36 (6 min).
+Clock 0:30 to 0:35 (5 min).
 Highlight step 3 carefully: students often forget WHY the reflected magnetic field carries a minus sign in Lecture 6. Seeing it fall naturally out of differentiating e^{+j beta z} — and confirming it physically via E x H pointing in -z — builds real analytical command.
+-->
+
+---
+part: 3
+glow: right
+---
+
+<div class="eyebrow">EMC Extension · Beyond Year-2 Plane Waves (Ott §6.1–6.2 · Sevgi §5.5)</div>
+
+# Near-Field vs. Far-Field Wave Impedance $Z_w$
+
+<div class="compact mt-3">
+
+| Region / Source | Wave impedance $Z_w = E/H$ | Physical character | Shielding consequence (preview of L6) |
+|---|---|---|---|
+| **Far field** ($r \gg \lambda/2\pi$) | $Z_w = \eta_0 = \mathbf{377\ \Omega}$ | Plane wave ($\vec{E}\perp\vec{H}$ in phase) | Standard plane-wave reflection + absorption |
+| **Near-field electric dipole** (high-$V$, low-$I$) | $Z_w \approx \dfrac{1}{\omega\varepsilon_0 r} \gg 377\ \Omega$ *(k$\Omega$s)* | <span class="efield">E-field dominant</span> (high-Z source) | Huge mismatch vs. metal $\eta_c \to$ **easy to reflect** |
+| **Near-field magnetic loop** (low-$V$, high-$I$) | $Z_w \approx \omega\mu_0 r \ll 377\ \Omega$ *(few $\Omega$)* | <span class="hfield">H-field dominant</span> (low-Z source) | Small mismatch vs. metal $\eta_c \to$ **hard to reflect!** |
+
+</div>
+
+<div class="dcheck mt-4">
+
+**Transition boundary $r = \lambda/(2\pi) \approx 0.16\lambda$:** at $100\ \text{MHz}$ ($\lambda = 3\ \text{m}$), the near field ends at **$48\ \text{cm}$** — so a $3\ \text{m}$ compliance chamber is far-field, whereas PCB-to-enclosure walls ($2\ \text{cm}$ away) are deep in the near field! At $50\ \text{Hz}$ ($\lambda = 6000\ \text{km}$), every lab is permanently near-field.
+
+</div>
+
+<!--
+Clock 0:35 to 0:38 (3 min).
+This is the exact bridge between Year-2 EMFT ("Z = 377 ohms everywhere") and real EMC engineering (Ott Ch. 6 & Sevgi Fig. 5.32). Students immediately see why a switching supply inductor 2 cm from a shield wall behaves completely differently from a far-field plane wave!
 -->
 
 ---
@@ -594,7 +624,7 @@ Next lecture: adding conductivity $\sigma$ — <span class="mark">lossy media an
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Appendix B (§B.5, §B.6.1, §B.6.3, pp. 909–922: lossless plane waves, $\eta$, and Poynting vector) and Ch. 2 (§2.2.1, §2.2.4, pp. 81–82: radiated immunity &amp; commercial aircraft).
+**Further reading — Paul (2nd ed.):** App. B (§B.5, §B.6.1, §B.6.3, pp. 909–922), Ch. 2 (§2.2.1, §2.2.4). &nbsp; **Companions:** **Ott (2009)** §6.1–6.2 (pp. 238–243: near/far fields &amp; wave impedance); **Sevgi (2017)** §5.5 (pp. 146–148).
 
 </div>
 

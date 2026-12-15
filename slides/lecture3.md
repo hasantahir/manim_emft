@@ -62,7 +62,7 @@ clicks: 1
 </div>
 <div class="muted" text-base>
 
-In Lecture 2 we integrated fields over surfaces and loops. To describe how a wave propagates point-by-point along that trace — and to derive circuit theory as a low-frequency limit — we shrink Maxwell's equations to **a single point**.
+In Year-2 EMFT you met point-form Maxwell's equations. Today we use them to derive **exactly where circuit theory stops working** — and why real components and "ground" behave nothing like ideal schematics at RF.
 
 </div>
 </div>
@@ -393,15 +393,66 @@ glow: right
 <div class="label">What changes at high frequency</div>
 
 - **Resistance rises:** skin effect crowds current to the surface (Lecture 5).
-- **Wires become inductors:** even $1\ \text{cm}$ of straight wire has $\sim 10\ \text{nH}$ ($\sim 6.3\ \Omega$ at $100\ \text{MHz}$).
+- **Wires become inductors:** $1\ \text{cm}$ of straight wire has $\sim 8\text{–}10\ \text{nH}$ ($\sim 6.3\ \Omega$ at $100\ \text{MHz}$).
 - **Gaps become capacitors:** displacement current crosses PCB gaps and enclosure seams.
 
 </div>
 </div>
 
 <!--
-Clock 0:26 to 0:30 (4 min).
-Directly ties students' first- and second-year circuit intuition to field theory (from HFCS L1). Mention the rule of thumb "10 nH per cm of wire" — EMC engineers use it constantly to estimate lead inductance on decoupling capacitors!
+Clock 0:26 to 0:29 (3 min).
+Directly ties students' first- and second-year circuit intuition to field theory (from HFCS L1). Mention the rule of thumb "8-10 nH per cm of wire" — EMC engineers use it constantly to estimate lead inductance on decoupling capacitors!
+-->
+
+---
+part: 2
+glow: left
+---
+
+<div class="eyebrow">Real-World Hardware · Ott &amp; Sevgi Bench Essentials</div>
+
+# Why Ideal Passives and "Ground" Fail at RF
+
+<div class="grid grid-cols-[1.05fr_1.1fr] gap-9 mt-3 items-start">
+<div>
+<div class="label">Non-ideal components (Ott §5.1 · Sevgi §4.2)</div>
+<div class="compact mt-2">
+
+| Component | Hidden parasitic | Useful ceiling ($f_0$) |
+|---|---|---|
+| **Straight lead / trace** | $L \approx 8\text{–}10\ \text{nH/cm}$ | $j6\ \Omega/\text{cm}$ at $100\ \text{MHz}$ |
+| **Electrolytic cap** | High ESR &amp; winding $L$ | $\sim 100\ \text{kHz}$ (bulk only) |
+| **Leaded ceramic cap** | Lead $L \approx 8\text{–}15\ \text{nH}$ | $\sim 20\text{–}50\ \text{MHz}$ |
+| **SMD ceramic (0402)** | Body $L \approx 0.4\ \text{nH}$ | $\sim 0.5\text{–}1\ \text{GHz}$ |
+
+</div>
+<div class="dcheck mt-1.5" style="font-size: 0.85rem">
+
+**Self-resonance $f_0 = 1/(2\pi\sqrt{LC})$:** above $f_0$, a decoupling capacitor acts as an **inductor** — always place low-$L$ SMD ceramics right next to IC pins.
+
+</div>
+</div>
+<div>
+<div class="label">Ott's four grounding myths (Ott §3.1.7 · Sevgi §4.5)</div>
+<div class="mt-2" text-sm>
+
+- **Myth 1 — "Earth is a low-impedance path":** **False.** Soil impedance is orders of magnitude higher than copper.
+- **Myth 2 — "Earth is an equipotential":** **False.** Lightning ($10\ \text{kA}/\mu\text{s}$) induces $>100\ \text{kV}$ across metres of ground.
+- **Myth 3 — "Wire impedance is set by resistance":** **False.** Inductive reactance $\omega L$ dominates copper above a few kHz.
+- **Myth 4 — "Low-noise circuits need earth ground":** **False.** Aircraft, satellites &amp; EVs run fine without earth!
+
+</div>
+<div class="lab mt-2.5" style="font-size: 0.85rem">
+
+**EMC definition of ground:** not "0 V everywhere", but a **low-impedance return path** back to the source.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:29 to 0:33 (4 min).
+High-impact practical slide directly from Henry Ott (2009) and Levent Sevgi (2017). Students who already took Year-2 EMFT remember this slide for their entire engineering career: capacitors turn into inductors above self-resonance, and "ground" is never an equipotential sink!
 -->
 
 ---
@@ -636,7 +687,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Appendix A (pp. 859–867: phasors), Appendix B (§B.1, §B.2.4–B.2.5, §B.4, pp. 872–909), Ch. 1 (§1.4, pp. 14–23: electrical dimensions), and Ch. 11 (§11.1, pp. 758–766).
+**Further reading — Paul (2nd ed.):** App. A &amp; B (§B.1–B.4), Ch. 1 (§1.4), Ch. 11 (§11.1). &nbsp; **Companions:** **Ott (2009)** §3.1.7 (pp. 119–120: grounding myths), §5.1–5.5 (pp. 194–215: real passives); **Sevgi (2017)** §4.2, §4.5 (pp. 66–87).
 
 </div>
 
