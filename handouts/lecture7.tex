@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage{eng3023-handout}
+
+\begin{document}
+\handouttitle{Lecture 7}{Boundary Value Problems}{Interfaces, conductors, images and Laplace's equation}
+
+\begin{outcomes}
+  \item Derive the four electromagnetic boundary conditions from the integral laws, and apply them at dielectric interfaces and at perfect conductors.
+  \item Derive Poisson's and Laplace's equations and interpret the Laplacian as curvature, or as the departure from a local average.
+  \item State and prove the uniqueness theorem, and explain why it licenses guessing a solution.
+  \item Solve problems with the method of images, including the capacitance of a wire above a ground plane and the distribution of return current beneath a trace.
+  \item Solve Laplace's equation in a rectangular region by separation of variables.
+  \item Discretise Laplace's equation by finite differences and solve a small grid by relaxation.
+\end{outcomes}
+
+\noindent Maxwell's equations hold everywhere, but they do not by themselves determine a field: the same equations govern a trace above a ground plane, a cable inside a shield and a whole metal enclosure. What distinguishes these problems is their \emph{boundaries}. A boundary value problem asks: given the governing equation inside a region and conditions on its boundary, what is the field? This handout develops the conditions that apply at interfaces, the equation that governs the potential, and three ways of solving it. It goes beyond the lecture in the proofs and in the derivations of the image and series results.
+
+\handouttoc
+
+%======================================================================
+\section{Boundary conditions}
+
+\subsection{Deriving the four conditions}
+
+Let a surface separate medium~1 from medium~2, with unit normal $\uvec n$ pointing from 2 into 1. We apply each integral law to a region that straddles the surface and then shrink it onto the surface (Figure~\ref{fig:pillbox}).
+
+\paragraph{Normal components: the pillbox.} Take a short cylinder (a pillbox) with faces of area $\Delta S$ on either side of the interface and height $\Delta h$. Apply Gauss's law. As $\Delta h\to0$ the flux through the curved side vanishes, leaving $(D_{1n} - D_{2n})\Delta S$, while the enclosed charge tends to $\rho_s\Delta S$, where $\rho_s$ is the surface charge density on the interface. Hence $D_{1n} - D_{2n} = \rho_s$. The same argument with $\oint\Bv\cdot\dS = 0$ gives $B_{1n} = B_{2n}$.
+
+\paragraph{Tangential components: the thin loop.} Take a rectangular loop of length $\Delta\ell$ along the interface and height $\Delta h$ across it. Apply Faraday's law. As $\Delta h\to0$ the short sides contribute nothing and the area of the loop, and therefore the flux through it, vanishes, so $(E_{1t} - E_{2t})\Delta\ell = 0$. Ampère's law gives $(H_{1t} - H_{2t})\Delta\ell = J_s\Delta\ell$, where $J_s$ (\si{A/m}) is a surface current flowing across the loop; a finite volume current density contributes nothing in the limit, but a current sheet does.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[fog!70] (-0.5,-1.6) rectangle (7.5,0);
+  \draw[ink, line width=1.1pt] (-0.5,0) -- (7.5,0);
+  \node[lbl, anchor=west] at (7.9,0.5) {medium 1 ($\eps_1,\mu_1$)};
+  \node[lbl, anchor=west] at (7.9,-0.6) {medium 2 ($\eps_2,\mu_2$)};
+  % pillbox
+  \draw[inksoft, fill=white, fill opacity=0.6] (0.6,-0.45) rectangle (2.2,0.45);
+  \draw[inksoft] (1.4,0.45) ellipse (0.8 and 0.12);
+  \draw[inksoft, dashed] (1.4,-0.45) ellipse (0.8 and 0.12);
+  \draw[efl, ->] (1.4,0.45) -- (1.4,1.35) node[above] {$D_{1n}$};
+  \draw[efl, ->] (1.4,-1.35) -- (1.4,-0.45) node[pos=0.1, right] {$D_{2n}$};
+  \draw[<->] (2.45,-0.45) -- node[right, font=\small] {$\Delta h\to0$} (2.45,0.45);
+  \node[capt] at (1.4,-2.0) {pillbox: Gauss};
+  \node[font=\small, ink] at (0.2,0.15) {$\rho_s$};
+  % loop
+  \draw[ink, line width=1pt, midarrow=0.3, midarrow=0.8] (5.0,-0.35) -- (6.8,-0.35) -- (6.8,0.35) -- (5.0,0.35) -- cycle;
+  \draw[efl, ->] (5.2,0.7) -- (6.6,0.7) node[right] {$E_{1t}$};
+  \draw[efl, ->] (5.2,-0.75) -- (6.6,-0.75) node[right] {$E_{2t}$};
+  \draw[<->] (5.0,1.05) -- node[above, font=\small] {$\Delta\ell$} (6.8,1.05);
+  \node[capt] at (5.9,-2.0) {thin loop: Faraday, Ampère};
+\end{tikzpicture}
+\caption{Shrinking a pillbox and a thin loop onto an interface. Only the faces and sides parallel to the interface survive.}
+\label{fig:pillbox}
+\end{figure}
+
+\begin{keyresult}[Boundary conditions]
+\begin{align}
+\uvec n\cdot(\Dv_1 - \Dv_2) &= \rho_s & D_{1n} - D_{2n} &= \rho_s\\
+\uvec n\cdot(\Bv_1 - \Bv_2) &= 0 & B_{1n} &= B_{2n}\\
+\uvec n\times(\Ev_1 - \Ev_2) &= 0 & E_{1t} &= E_{2t}\\
+\uvec n\times(\Hv_1 - \Hv_2) &= \Jv_s & H_{1t} - H_{2t} &= J_s\ \ (\Jv_s\perp\Hv_t)
+\end{align}
+Tangential $\Ev$ and normal $\Bv$ are always continuous. Normal $\Dv$ jumps by the surface charge and tangential $\Hv$ by the surface current.
+\end{keyresult}
+
+\video{P4-33}{\emph{Pillbox boundary} shrinks the pillbox and the loop onto the interface.}
+
+\subsection{Refraction at a dielectric interface}
+
+Between two dielectrics there is normally no free surface charge, so $E_{1t} = E_{2t}$ and $\eps_1E_{1n} = \eps_2E_{2n}$. Writing $\theta$ for the angle a field line makes with the normal, $\tan\theta = E_t/E_n$, so
+\begin{equation}
+\frac{\tan\theta_1}{\tan\theta_2} = \frac{\eps_1}{\eps_2}.
+\end{equation}
+Field lines bend \emph{away} from the normal on entering the medium of higher permittivity, and $|\Dv|$ is larger there while $|\Ev|$ is smaller.
+
+\begin{example}{Field across an interface}
+Medium~1 has $\eps_{r1} = 2$ and medium~2 has $\eps_{r2} = 5$. At the interface $\Ev_1 = 3\uvec x + 4\uvec n$\,\si{V/m}, with $\uvec x$ tangential. Find $\Ev_2$ and the angles.
+
+\solution $E_{2t} = E_{1t} = 3$ and $E_{2n} = (\eps_1/\eps_2)E_{1n} = 1.6$, so $\Ev_2 = 3\uvec x + 1.6\uvec n$\,\si{V/m}. Then $\theta_1 = \arctan(3/4) = 36.9^\circ$ and $\theta_2 = \arctan(3/1.6) = 61.9^\circ$. Check: $\tan\theta_1/\tan\theta_2 = 0.75/1.875 = 0.4 = 2/5$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[fog!70] (-3,-2.2) rectangle (3,0);
+  \draw[ink, line width=1.1pt] (-3,0) -- (3,0);
+  \draw[dashed, grey] (0,-2.2) -- (0,2.2);
+  \draw[efl, line width=1.5pt, ->] (-1.2,1.6) -- (0,0);
+  \draw[efl, line width=1.5pt, ->] (0,0) -- (1.87,-1.0);
+  \draw[gold] (0,0.8) arc (90:126.9:0.8); \node[gold] at (-0.3,1.05) {$\theta_1$};
+  \draw[gold] (0,-0.8) arc (-90:-28.1:0.8); \node[gold] at (0.45,-1.05) {$\theta_2$};
+  \node[lbl, anchor=west] at (3.1,0.8) {$\eps_{r1} = 2$};
+  \node[lbl, anchor=west] at (3.1,-0.8) {$\eps_{r2} = 5$};
+\end{tikzpicture}
+\caption{A field line refracts away from the normal on entering the denser dielectric.}
+\label{fig:refract}
+\end{figure}
+
+\video{P4-34}{\emph{Field-line refraction} raises $\eps_2$ and shows the lines bending further from the normal.}
+
+\begin{inpractice}[fields in a PCB]
+A microstrip trace has field lines partly in the laminate ($\eps_r\approx4.4$) and partly in air. Because $E_t$ is continuous and $D_n$ is continuous at the air--laminate interface, the field is not purely TEM, the wave speed is between $c$ and $c/\sqrt{4.4}$, and designers use an \emph{effective} permittivity. Field solvers in PCB tools solve exactly the boundary value problem described here.
+\end{inpractice}
+
+\subsection{At a perfect conductor}
+
+Inside a perfect conductor ($\sigma\to\infty$) all time-varying fields vanish: any electric field would drive an infinite current, and (by Lecture~5) the skin depth is zero. Setting the medium-2 fields to zero:
+\begin{equation}
+E_t = 0,\qquad D_n = \rho_s,\qquad H_t = J_s,\qquad B_n = 0 .
+\end{equation}
+The electric field meets a conducting surface at right angles and the surface is an equipotential; field lines end on surface charges. The magnetic field skims along the surface, supported by a surface current $\Jv_s = \uvec n\times\Hv$. A real metal at high frequency behaves almost identically, with the surface charge and current spread over a few skin depths.
+
+\video{P4-35}{\emph{Conductor boundary} shows $\Ev$ lines ending on surface charge and $\Hv$ carried by surface current.}
+
+\begin{inpractice}[how a shield works, in boundary-condition terms]
+A shield does not ``block'' a field the way a wall blocks light. The incident field induces on the shield exactly the surface charges and currents whose own field cancels the incident field inside. Anything that prevents those currents from flowing (a slot across their path, a seam with poor contact) leaves the cancellation incomplete, which is the boundary-condition explanation of aperture leakage (Lecture~6).
+\end{inpractice}
+
+%======================================================================
+\section{Poisson's and Laplace's equations}
+
+\subsection{Derivation}
+
+In a static (or slowly varying) problem, $\curl\Ev = 0$, so $\Ev$ can be written as the gradient of a scalar potential, $\Ev = -\nabla V$. In a linear, homogeneous medium, Gauss's law $\divg(\eps\Ev) = \rho_v$ then becomes
+\begin{keyresult}[Poisson's and Laplace's equations]
+\begin{equation}
+\nabla^2V = -\frac{\rho_v}{\eps}\quad\text{(Poisson)},\qquad\qquad \nabla^2V = 0\quad\text{(Laplace, where $\rho_v = 0$)}.
+\end{equation}
+\end{keyresult}
+In most EMC geometries the charge sits on conductors held at known voltages, with charge-free space between them, so Laplace's equation applies in the region of interest and the conductors supply the boundary conditions.
+
+\begin{table}[ht]
+\centering
+\caption{The Laplacian in the three coordinate systems.}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Cartesian & $\nabla^2V = \dfrac{\partial^2V}{\partial x^2} + \dfrac{\partial^2V}{\partial y^2} + \dfrac{\partial^2V}{\partial z^2}$\\
+Cylindrical & $\nabla^2V = \dfrac{1}{r}\pdiff{}{r}\Big(r\pdiff{V}{r}\Big) + \dfrac{1}{r^2}\dfrac{\partial^2V}{\partial\phi^2} + \dfrac{\partial^2V}{\partial z^2}$\\
+Spherical & $\nabla^2V = \dfrac{1}{R^2}\pdiff{}{R}\Big(R^2\pdiff{V}{R}\Big) + \dfrac{1}{R^2\sin\theta}\pdiff{}{\theta}\Big(\sin\theta\pdiff{V}{\theta}\Big) + \dfrac{1}{R^2\sin^2\theta}\dfrac{\partial^2V}{\partial\phi^2}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Curvature means charge}
+
+In one dimension Poisson's equation reads $\dd^2V/\dd x^2 = -\rho_v/\eps$: the \emph{curvature} of the potential is set by the local charge. In a charge-free gap between two plates, $V$ is a straight line and $E$ is uniform. Add a layer of positive charge and $V$ bends downward there only; on either side it is straight again, with a different slope, so $E$ is uniform on each side and jumps across the layer, as the boundary condition $D_{1n} - D_{2n} = \rho_s$ requires.
+
+\video{P4-40}{\emph{Poisson curvature} adds a charge layer between two plates and shows $V$ bending only where the charge is.}
+
+\begin{deeper}[the mean-value property]
+A solution of Laplace's equation has no local maxima or minima inside its region: at every point, $V$ equals the average of $V$ over any sphere (or, in two dimensions, circle) centred there. The finite-difference form in Section~\ref{sec:fd} is the discrete version of this statement. One consequence is \emph{Earnshaw's theorem}: a charge cannot be held in stable equilibrium by electrostatic forces alone, because the potential has no minimum in which to trap it.
+\end{deeper}
+
+\begin{example}{Capacitance of a coaxial cable from Laplace's equation}
+A coaxial cable has inner radius $a$ at $V_0$ and outer radius $b$ at 0 V. Solve Laplace's equation for $V(r)$ and find $C'$.
+
+\solution By symmetry $V = V(r)$, so $\frac{1}{r}\frac{\dd}{\dd r}\big(r\frac{\dd V}{\dd r}\big) = 0$. Integrating twice, $V = A\ln r + B$. Applying $V(a) = V_0$ and $V(b) = 0$,
+\[
+V(r) = V_0\,\frac{\ln(b/r)}{\ln(b/a)},\qquad E_r = -\diff{V}{r} = \frac{V_0}{r\ln(b/a)}.
+\]
+The surface charge on the inner conductor is $\rho_s = \eps E_r(a)$, giving $Q' = 2\pi a\rho_s = 2\pi\eps V_0/\ln(b/a)$ and $C' = 2\pi\eps/\ln(b/a)$, the same result obtained from Gauss's law in Lecture~2: about \SI{106}{pF/m} for $a = \SI{0.45}{mm}$, $b = \SI{1.47}{mm}$, $\eps_r = 2.25$.
+\end{example}
+
+%======================================================================
+\section{Uniqueness}
+
+\begin{keyresult}[Uniqueness theorem]
+If $V$ satisfies Poisson's equation in a region and takes prescribed values on the boundary of the region (or, on parts of the boundary, prescribed normal derivatives), then $V$ is the \emph{only} such solution.
+\end{keyresult}
+
+\paragraph{Proof.} Suppose $V_1$ and $V_2$ both satisfy the equation and the boundary values. Their difference $W = V_1 - V_2$ satisfies Laplace's equation inside and $W = 0$ on the boundary. Apply the divergence theorem to $W\nabla W$, using $\divg(W\nabla W) = |\nabla W|^2 + W\nabla^2W = |\nabla W|^2$:
+\[
+\int_V|\nabla W|^2\,\dd V = \oint_S W\,\nabla W\cdot\dS = 0,
+\]
+because $W = 0$ on $S$. The integrand on the left is never negative, so $\nabla W = 0$ everywhere: $W$ is constant, and since it is zero on the boundary, $W = 0$. (If the normal derivative is prescribed instead, $\nabla W\cdot\dS = 0$ on that part and the same conclusion holds, up to a constant.)
+
+The practical consequence is liberating: \emph{any} method that produces a function satisfying both the equation and the boundary conditions has produced the answer. Symmetry arguments, inspired guesses, image charges, series and numerical grids are all equally valid.
+
+\video{P4-37}{\emph{Uniqueness} solves a line charge above a ground plane twice, once by an image and once by relaxing a grid, and overlays the two sets of equipotentials.}
+
+%======================================================================
+\section{The method of images}
+
+\subsection{A point charge above a ground plane}
+
+A charge $q$ sits at height $h$ above a grounded, infinite conducting plane $z = 0$. We need $V$ in $z>0$ with $V = 0$ on the plane and $V\to0$ far away. Remove the plane and place an \emph{image} charge $-q$ at $z = -h$. The potential of the pair,
+\begin{equation}
+V = \frac{q}{4\pi\eps}\left(\frac{1}{R_+} - \frac{1}{R_-}\right),\quad R_\pm = \sqrt{x^2+y^2+(z\mp h)^2},
+\end{equation}
+satisfies Poisson's equation in $z>0$ (the only charge there is $q$) and is zero on $z = 0$, where $R_+ = R_-$. By uniqueness it is the field above the plane. It is \emph{not} the field below the plane: inside the conductor the field is zero, and the image is a fiction valid only in the real region.
+
+The induced surface charge follows from $\rho_s = \eps E_z$ at $z = 0^+$:
+\begin{equation}
+\rho_s = -\frac{qh}{2\pi(x^2+y^2+h^2)^{3/2}},\qquad
+\int\rho_s\,\dd S = -\frac{qh}{2\pi}\int_0^\infty\frac{2\pi\rho\,\dd\rho}{(\rho^2+h^2)^{3/2}} = -q .
+\end{equation}
+All the flux leaving $q$ ends on the plane.
+
+\subsection{A line charge above a ground plane}
+
+The two-dimensional version, a line charge $\rho_l$ at height $h$, is the one that matters for wires and traces. With the image $-\rho_l$ at depth $h$, the potential is
+\begin{equation}
+V = \frac{\rho_l}{2\pi\eps}\ln\frac{r_-}{r_+},
+\label{eq:line}
+\end{equation}
+where $r_\pm$ are the distances to the charge and its image. The equipotentials $r_-/r_+ = k$ are circles (circles of Apollonius) with centres at height $h(k^2+1)/(k^2-1)$ and radii $2hk/(k^2-1)$, and the field lines are arcs of circles through the charge and its image (Figure~\ref{fig:images}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \def\h{1.0}
+  \begin{scope}
+    \clip (-4.2,0) rectangle (4.2,3.6);
+    % field lines: circles centred on (c,0) through (0, +-h)
+    \foreach \c in {-3.0,-1.6,-0.8,-0.3,0.3,0.8,1.6,3.0}
+      \draw[efl, line width=0.9pt] (\c,0) circle ({sqrt(\c*\c+\h*\h)});
+    \draw[efl, line width=0.9pt] (0,0) -- (0,3.6);
+    % equipotentials
+    \foreach \k in {1.5,2.2,3.5,6} {
+      \pgfmathsetmacro{\yc}{\h*(\k*\k+1)/(\k*\k-1)}
+      \pgfmathsetmacro{\rr}{2*\h*\k/(\k*\k-1)}
+      \draw[ink!45, dashed, line width=0.8pt] (0,\yc) circle (\rr);
+    }
+  \end{scope}
+  \fill[fog] (-4.2,-0.9) rectangle (4.2,0);
+  \draw[ink, line width=1.3pt] (-4.2,0) -- (4.2,0);
+  \fill[efield] (0,\h) circle (0.09); \node[right, font=\small] at (0.1,\h+0.15) {$+\rho_l$};
+  \draw[efield, dashed] (0,-\h*0.7) circle (0.09);
+  \node[font=\small, text=grey, left] at (-0.2,-0.6) {image $-\rho_l$ below (not to scale)};
+  \node[lbl, anchor=west] at (4.3,2.6) {\small field lines (red)};
+  \node[lbl, anchor=west] at (4.3,2.1) {\small equipotentials (dashed)};
+  \node[lbl, anchor=west] at (4.3,-0.45) {\small grounded plane};
+\end{tikzpicture}
+\caption{A line charge above a ground plane. In the real region the field is exactly that of the charge and an image of opposite sign at the same depth below the plane: field lines are circular arcs that meet the plane at right angles, and equipotentials are circles around the charge.}
+\label{fig:images}
+\end{figure}
+
+\video{P4-38}{\emph{Method of images} shows the charge's own field meeting the plane at an angle, then adds the image and keeps the real half.}
+
+\begin{example}{Capacitance of a wire above a ground plane}
+A wire of radius $a$ runs at height $h$ above a ground plane. Find its capacitance per unit length, and evaluate it for $a = \SI{0.5}{mm}$, $h = \SI{5}{mm}$ in air.
+
+\solution The surface of the wire must be an equipotential. One of the circles of~\eqref{eq:line} has centre at height $h$ and radius $a$; equating gives $k + 1/k = 2h/a$, i.e.\ $\ln k = \cosh^{-1}(h/a)$. The wire's potential is then $V = (\rho_l/2\pi\eps)\cosh^{-1}(h/a)$, so
+\[
+C' = \frac{2\pi\eps}{\cosh^{-1}(h/a)} \approx \frac{2\pi\eps}{\ln(2h/a)}\quad(h\gg a).
+\]
+For $h/a = 10$, $\cosh^{-1}10 = 2.99$ and $C' = \SI{18.6}{pF/m}$. Lowering the wire to $h = \SI{1}{mm}$ raises it to \SI{42}{pF/m}: the field is pulled into the plane.
+\end{example}
+
+\begin{example}{Where is the 50\% line?}
+On conductive paper a small dot electrode of radius $a = \SI{2}{mm}$ is held at \SI{10}{V}, \SI{10}{cm} from a straight bar at 0~V. Where does the \SI{5}{V} line cross the line joining them?
+
+\solution In two dimensions the dot is a line charge and the bar a ground plane, so $V \propto\ln(r_-/r_+)$. At the dot's surface $r_+ = a$ and $r_-\approx 2d$, so $V_\text{dot}\propto\ln(2d/a) = \ln100$. The 5~V line needs $\ln(r_-/r_+) = \frac12\ln100$, i.e.\ $r_-/r_+ = 10$. At distance $x$ from the dot along the line, $r_+ = x$ and $r_- = 2d - x = 20 - x$\,cm, so $x = \SI{1.8}{cm}$. Half the voltage is dropped within 2~cm of a 2~mm electrode: the field is strongly concentrated at small conductors, which is why sharp points break down first.
+\end{example}
+
+\subsection{Return current beneath a trace}
+
+At high frequency the return current of a trace flows in the ground plane directly beneath it. In the quasi-TEM picture the surface current density is proportional to the induced surface charge, which for a line source at height $h$ is
+\begin{equation}
+J_s(x) = \frac{I}{\pi}\,\frac{h}{h^2 + x^2},
+\label{eq:lorentz}
+\end{equation}
+where $x$ is the horizontal distance from the trace. This integrates to $I$, and
+\[
+\int_{-h}^{h}J_s\,\dd x = \frac{I}{\pi}\big[2\arctan(1)\big] = \frac{I}{2}:
+\]
+half the return current flows within $\pm h$ of the point directly below the trace, and 80\% within $\pm3h$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12cm, height=5cm, xmin=-8, xmax=8, ymin=0, ymax=1.1, xlabel={$x/h$}, ylabel={$J_s/J_s(0)$},
+    xtick={-8,-6,-4,-2,-1,0,1,2,4,6,8}, ytick={0,0.5,1}]
+  \addplot[ink, fill=tealL!25, samples=200, domain=-1:1] {1/(1+x^2)} \closedcycle;
+  \addplot[ink, samples=300, domain=-8:8] {1/(1+x^2)};
+  \node[font=\small, teal] at (axis cs:0,0.35) {50\%};
+\end{axis}
+\end{tikzpicture}
+\caption{The return-current density in a ground plane beneath a trace at height $h$.}
+\label{fig:lorentz}
+\end{figure}
+
+\begin{inpractice}[never route across a split plane]
+Because the return current wants to flow directly beneath the trace, a slot cut in the plane under the trace forces it to detour around the slot. The loop formed by signal and return grows from about $h$ times the trace length to something set by the slot, its inductance rises, and the loop radiates (Lecture~9) and couples to its neighbours (Lecture~1). Halving $h$ halves the loop area and narrows the return path. This is the boundary-value-problem basis of the rule ``always route fast signals over an unbroken reference plane''.
+\end{inpractice}
+
+%======================================================================
+\section{Separation of variables}
+
+\subsection{The rectangular trough}
+
+Consider a long rectangular trough of width $a$ and height $b$ whose lid ($y = b$) is held at $V_0$ while the other three sides are grounded. We seek $V(x,y)$ satisfying Laplace's equation inside. Try a product $V = X(x)Y(y)$:
+\[
+X''Y + XY'' = 0\quad\Longrightarrow\quad \frac{X''}{X} = -\frac{Y''}{Y} = -k^2 .
+\]
+The left side depends only on $x$ and the middle only on $y$, so both equal a constant, written $-k^2$. Hence $X'' + k^2X = 0$ and $Y'' - k^2Y = 0$.
+
+\begin{itemize}
+  \item $V = 0$ at $x = 0$ and $x = a$ requires $X = \sin(kx)$ with $k = n\pi/a$, $n = 1,2,\dots$
+  \item $V = 0$ at $y = 0$ requires $Y = \sinh(ky)$.
+\end{itemize}
+Each product $\sin(n\pi x/a)\sinh(n\pi y/a)$ satisfies Laplace's equation and the three grounded walls. The general solution is a superposition,
+\[
+V(x,y) = \sum_{n=1}^\infty c_n\sin\frac{n\pi x}{a}\sinh\frac{n\pi y}{a},
+\]
+and the coefficients are fixed by the lid. At $y = b$ we need $\sum_n c_n\sinh(n\pi b/a)\sin(n\pi x/a) = V_0$ for $0<x<a$: a Fourier sine series. Multiplying by $\sin(m\pi x/a)$ and integrating over $0<x<a$ (the sines are orthogonal),
+\[
+c_m\sinh\frac{m\pi b}{a}\cdot\frac a2 = V_0\int_0^a\sin\frac{m\pi x}{a}\,\dd x = \frac{V_0a}{m\pi}\big(1 - \cos m\pi\big),
+\]
+which is $2V_0a/(m\pi)$ for odd $m$ and zero for even $m$. Therefore
+\begin{keyresult}[Potential in a rectangular trough]
+\begin{equation}
+V(x,y) = \frac{4V_0}{\pi}\sum_{n\ \text{odd}}\frac{1}{n}\,\sin\frac{n\pi x}{a}\,\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)} .
+\label{eq:trough}
+\end{equation}
+\end{keyresult}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.4cm, height=7.4cm, view={0}{90}, xmin=0, xmax=1, ymin=0, ymax=1, axis equal image,
+    xlabel={$x/a$}, ylabel={$y/b$}, colormap={warm}{color=(white) color=(goldL!60) color=(gold) color=(ink)},
+    colorbar, colorbar style={ylabel={$V/V_0$}, width=0.3cm}, point meta min=0, point meta max=1,
+    tick label style={font=\footnotesize}]
+  \addplot3[surf, shader=interp, samples=36, domain=0:1, y domain=0:1]
+    {min(1,4/pi*( sin(deg(pi*x))*sinh(pi*y)/sinh(pi)
+      + sin(deg(3*pi*x))*sinh(3*pi*y)/(3*sinh(3*pi))
+      + sin(deg(5*pi*x))*sinh(5*pi*y)/(5*sinh(5*pi))
+      + sin(deg(7*pi*x))*sinh(7*pi*y)/(7*sinh(7*pi)) ))};
+\end{axis}
+\end{tikzpicture}
+\caption{The potential in a square trough ($a = b$) with the lid at $V_0$, from the first four terms of~\eqref{eq:trough}. The centre is at exactly $V_0/4$ (see the check in Section~\ref{sec:fd}).}
+\label{fig:trough}
+\end{figure}
+
+Two features of~\eqref{eq:trough} are worth noticing. Away from the lid, the high-order terms decay rapidly, as $\e^{-n\pi(b-y)/a}$, so a few terms suffice inside. Right at the lid the series converges slowly and overshoots near the corners (the Gibbs phenomenon), where the boundary condition is discontinuous.
+
+\video{P4-39}{\emph{Separation of variables} adds the terms one at a time and shows the sum converging to $V_0$ along the lid.}
+
+%======================================================================
+\section{Finite differences and relaxation}
+\label{sec:fd}
+
+\subsection{Laplace as an average}
+
+Expand $V$ in a Taylor series about a grid node on a square mesh of spacing $h$:
+\[
+V(x\pm h,y) = V \pm hV_x + \tfrac{h^2}{2}V_{xx} \pm\tfrac{h^3}{6}V_{xxx} + O(h^4).
+\]
+Adding the two, $V_{xx} \approx [V(x+h,y) - 2V + V(x-h,y)]/h^2$, with an error of order $h^2$. Doing the same in $y$ and substituting into Poisson's equation gives, at node $(i,j)$,
+\begin{keyresult}[Five-point finite-difference equation]
+\begin{equation}
+V_{i,j} = \frac14\left(V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1}\right) + \frac{h^2\rho_v}{4\eps}.
+\end{equation}
+For Laplace's equation, each node is the average of its four neighbours.
+\end{keyresult}
+
+\paragraph{Relaxation.} Fix the boundary nodes at their prescribed values, guess the interior (zero, say), and sweep repeatedly through the grid replacing each node by the average of its neighbours. The process converges to the solution. Using each new value as soon as it is computed (Gauss--Seidel) roughly halves the number of sweeps, and over-correcting by a factor $1<\omega<2$ (successive over-relaxation) reduces it dramatically. Commercial field solvers apply the same ideas, or finite elements, to far larger grids.
+
+\video{P4-36}{\emph{Laplace relaxation} lets a grid with the lid at $V_0$ relax inward sweep by sweep, then draws $\Ev = -\nabla V$ crossing the equipotentials at right angles.}
+
+\begin{example}{Relax a grid by hand}
+A square box is divided into a $3\times3$ grid of cells, leaving four interior nodes. The top wall is at \SI{100}{V} and the other walls are grounded. Find the interior potentials.
+
+\solution By symmetry the two upper nodes share a value $V_a$ and the two lower nodes $V_b$. Averaging the four neighbours of each:
+\[
+V_a = \tfrac14(100 + 0 + V_a + V_b),\qquad V_b = \tfrac14(V_a + 0 + V_b + 0).
+\]
+The second gives $V_a = 3V_b$; the first, $3V_a = 100 + V_b$. Hence $V_a = \SI{37.5}{V}$ and $V_b = \SI{12.5}{V}$.
+
+\emph{Check by superposition:} rotate the problem through $90^\circ$ four times and add the four solutions. The sum has every wall at \SI{100}{V}, so (by uniqueness) the potential is \SI{100}{V} everywhere, and each interior node must average to \SI{25}{V} over the four rotations. Indeed each node takes the values $37.5, 37.5, 12.5, 12.5$ in the four rotations, averaging 25. The same argument shows that the centre of the trough in Figure~\ref{fig:trough} is at exactly $V_0/4$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[ink, line width=1.2pt] (0,0) rectangle (3,3);
+  \draw[efield, line width=2.4pt] (0,3) -- (3,3) node[right, text=ink] {\SI{100}{V}};
+  \foreach \x in {1,2} { \draw[fog!50!ink] (\x,0) -- (\x,3); \draw[fog!50!ink] (0,\x) -- (3,\x); }
+  \foreach \x in {1,2} {
+    \fill[ink] (\x,2) circle (0.07); \node[above right, font=\small] at (\x,2) {$V_a$};
+    \fill[ink] (\x,1) circle (0.07); \node[above right, font=\small] at (\x,1) {$V_b$};
+  }
+  \node[below] at (1.5,0) {0 V};
+  \node[left] at (0,1.5) {0 V};
+  \node[right] at (3,1.5) {0 V};
+\end{tikzpicture}
+\caption{The $3\times3$ grid of the worked example.}
+\end{figure}
+
+%======================================================================
+\section{Summary}
+
+\begin{keyresult}[What to remember]
+\begin{itemize}
+  \item Tangential $\Ev$ and normal $\Bv$ are continuous; normal $\Dv$ jumps by $\rho_s$ and tangential $\Hv$ by $J_s$.
+  \item At a conductor $\Ev$ is normal and $\Hv$ tangential; at a dielectric interface field lines refract as $\tan\theta_1/\tan\theta_2 = \eps_1/\eps_2$.
+  \item $\nabla^2V = -\rho_v/\eps$; by uniqueness, any solution that satisfies the equation and the boundary is the solution.
+  \item Images for planes (wire above ground: $C' = 2\pi\eps/\cosh^{-1}(h/a)$; return current $\propto h/(h^2+x^2)$), series for simple boxes, relaxation for everything else.
+\end{itemize}
+\end{keyresult}
+
+\section*{Further reading}
+\begin{itemize}
+  \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~3 (Laplace's equation, uniqueness, images, separation of variables) is the best single reference for this lecture.
+  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~4.8--4.10 and 5.6 (boundary conditions, images).
+  \item M.~N.~O.~Sadiku, \emph{Numerical Techniques in Electromagnetics}, CRC Press: Chapter~3 (finite differences) for the numerical side.
+  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Chapter~4 (per-unit-length parameters of wires above ground).
+\end{itemize}
+
+\begin{problems}
+  \item The plane $z = 0$ separates air ($z>0$) from a dielectric with $\eps_r = 4$ ($z<0$). In the air, $\Ev_1 = 2\uvec x - 3\uvec y + 5\uvec z$\,\si{V/m}. Find $\Ev_2$, $\Dv_2$ and the angles both fields make with the normal, assuming no surface charge.
+  \ans{$\Ev_2 = 2\uvec x - 3\uvec y + 1.25\uvec z$; $\theta_1 = 35.8^\circ$, $\theta_2 = 70.9^\circ$.}
+  \item A point charge $q$ is \SI{1}{cm} above a grounded plane. Find the force on it, and the surface charge density on the plane directly beneath it.
+  \ans{$F = q^2/(16\pi\eps_0h^2)$ towards the plane; $\rho_s = -q/(2\pi h^2)$.}
+  \item Two parallel wires of radius $a$ are separated by $d$ (centre to centre) in air. Using the result for a wire above a plane, show that their capacitance per unit length is $C' = \pi\eps/\cosh^{-1}(d/2a)$. Evaluate it for $a = \SI{0.25}{mm}$, $d = \SI{2}{mm}$.
+  \ans{\SI{13.5}{pF/m}.}
+  \item Find the fraction of the return current flowing within $\pm2$~mm of the centreline beneath a trace at height \SI{0.2}{mm}. What about \SI{1}{mm}?
+  \ans{$\tfrac{2}{\pi}\arctan(10) = 94\%$; $\tfrac{2}{\pi}\arctan 2 = 70\%$.}
+  \item For the trough with $a = b$, evaluate the first two non-zero terms of~\eqref{eq:trough} at the centre and compare with the exact value $V_0/4$.
+  \ans{First term $0.2537V_0$; first two $0.2499V_0$.}
+  \item Write a short program (or ask an AI assistant for one, then check it) that relaxes a $50\times50$ grid for the trough problem. Compare its centre value with $V_0/4$ and plot the error against the number of sweeps for Jacobi and Gauss--Seidel iteration.
+\end{problems}
+
+\end{document}

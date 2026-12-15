@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage{eng3023-handout}
+
+\begin{document}
+\handouttitle{Lecture 6}{Reflection and Shielding}{Impedance mismatch, skin depth, and the holes that undo them}
+
+\begin{outcomes}
+  \item Derive the reflection and transmission coefficients $\Gamma$ and $\tau$ for normal incidence on a planar boundary, and check power conservation.
+  \item Describe the standing wave formed by incident and reflected waves and compute its standing-wave ratio.
+  \item Define shielding effectiveness and derive its three parts: reflection loss $R$, absorption loss $A$ and the re-reflection correction $B$.
+  \item Explain how the wave impedance of a near-field source changes the reflection loss, and why low-frequency magnetic fields are hard to shield.
+  \item Estimate the leakage through apertures and seams, and set a maximum aperture size for a required shielding effectiveness.
+\end{outcomes}
+
+\noindent A shield is a conducting barrier placed in the radiated coupling path, either to keep emissions in or to keep interference out. This handout builds the shielding effectiveness of a metal sheet from two ingredients met already: the impedance mismatch between free space and a metal, which reflects almost all of an incident wave, and the skin depth, which absorbs what gets in. It then shows why, in practice, the openings in an enclosure and not the metal set its performance.
+
+\handouttoc
+
+%======================================================================
+\section{Reflection at a planar boundary}
+
+\subsection{Normal incidence}
+
+A uniform plane wave travelling along $+z$ in medium~1 ($\eta_1$) meets the plane $z=0$, beyond which lies medium~2 ($\eta_2$). Part of the wave is reflected back into medium~1 and part is transmitted into medium~2 (Figure~\ref{fig:boundary}). With all electric fields along $\uvec x$,
+\begin{align*}
+\text{incident:}\quad & \Ev_i = \uvec x\,E_{i0}\e^{-\je\beta_1z}, & \Hv_i &= \uvec y\,\frac{E_{i0}}{\eta_1}\e^{-\je\beta_1z},\\
+\text{reflected:}\quad & \Ev_r = \uvec x\,E_{r0}\e^{+\je\beta_1z}, & \Hv_r &= -\uvec y\,\frac{E_{r0}}{\eta_1}\e^{+\je\beta_1z},\\
+\text{transmitted:}\quad & \Ev_t = \uvec x\,E_{t0}\e^{-\je\beta_2z}, & \Hv_t &= \uvec y\,\frac{E_{t0}}{\eta_2}\e^{-\je\beta_2z}.
+\end{align*}
+The minus sign in $\Hv_r$ is the backward-wave rule of Lecture~4: $\Ev_r\times\Hv_r$ must point along $-z$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[fog!70] (0,-2) rectangle (5,2.2);
+  \draw[ink, line width=1.2pt] (0,-2) -- (0,2.2);
+  \node[lbl, anchor=south] at (-2.6,2.25) {medium 1: $\eta_1$, $\beta_1$};
+  \node[lbl, anchor=south] at (2.5,2.25) {medium 2: $\eta_2$, $\beta_2$};
+  \node[lbl] at (0,-2.3) {$z = 0$};
+  % incident
+  \draw[pfl] (-5,1.0) -- (-1.2,1.0); \node[above, font=\small] at (-2.6,1.0) {incident $E_{i0}$};
+  \draw[pfl, draw=power!60] (-1.2,-0.2) -- (-5,-0.2); \node[below, font=\small] at (-3.2,-0.2) {reflected $E_{r0} = \Gamma E_{i0}$};
+  \draw[pfl] (0.4,0.4) -- (4.4,0.4); \node[above, font=\small] at (2.4,0.4) {transmitted $E_{t0} = \tau E_{i0}$};
+  \draw[efl, ->] (-4.7,1.0) -- (-4.7,1.7) node[left, text=efield] {$\Ev$};
+  \node[hfield] at (-4.3,1.0) {$\odot$}; \node[hfield, font=\small] at (-4.3,1.45) {$\Hv$};
+  \draw[->] (3.6,-1.5) -- (4.6,-1.5) node[right] {$z$};
+  \draw[->] (3.6,-1.5) -- (3.6,-0.7) node[above] {$x$};
+\end{tikzpicture}
+\caption{A plane wave at normal incidence on a planar boundary.}
+\label{fig:boundary}
+\end{figure}
+
+\subsection{Boundary conditions and the coefficients}
+
+Lecture~7 shows from Faraday's and Ampère's laws that, in the absence of a surface current, the tangential components of $\Ev$ and $\Hv$ are continuous across any boundary. Both fields here are tangential, so at $z = 0$:
+\begin{equation}
+E_{i0} + E_{r0} = E_{t0},\qquad \frac{E_{i0} - E_{r0}}{\eta_1} = \frac{E_{t0}}{\eta_2}.
+\end{equation}
+Solving the two equations for the ratios:
+\begin{keyresult}[Reflection and transmission coefficients]
+\begin{equation}
+\Gamma = \frac{E_{r0}}{E_{i0}} = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1},\qquad
+\tau = \frac{E_{t0}}{E_{i0}} = \frac{2\eta_2}{\eta_2 + \eta_1} = 1 + \Gamma .
+\label{eq:gamma}
+\end{equation}
+\end{keyresult}
+
+The algebra is identical to that of a transmission line terminated in a load, $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, with the intrinsic impedances playing the parts of $Z_0$ and $Z_L$. This is the reflection coefficient you measure as $S_{11}$ on a network analyser in the labs and use on the Smith chart in Lecture~8.
+
+\subsection{Power}
+
+For lossless media the time-average power densities are $|E|^2/2\eta$, so the reflected and transmitted fractions of the incident power are
+\begin{equation}
+\frac{S_r}{S_i} = |\Gamma|^2,\qquad \frac{S_t}{S_i} = |\tau|^2\frac{\eta_1}{\eta_2} = 1 - |\Gamma|^2 .
+\end{equation}
+Note that $\tau$ can exceed 1 (when $\eta_2 > \eta_1$) without violating energy conservation: a larger field in a higher-impedance medium carries less power per unit $E^2$.
+
+\begin{table}[ht]
+\centering
+\caption{Special cases of normal incidence.}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Case & Impedances & $\Gamma$ & What happens \\
+\midrule
+Matched media & $\eta_2 = \eta_1$ & 0 & no reflection; all power transmitted \\
+Lower impedance & $\eta_2 < \eta_1$ & negative & partial reflection, phase inverted \\
+Higher impedance & $\eta_2 > \eta_1$ & positive & partial reflection, in phase \\
+Perfect conductor & $\eta_2 = 0$ & $-1$ & total reflection; pure standing wave \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}{Air onto glass}
+A plane wave in air meets a lossless dielectric with $\eps_r = 4$ at normal incidence. What fraction of the power is reflected?
+
+\solution $\eta_2 = 377/\sqrt4 = \SI{188.5}{\ohm}$, so $\Gamma = (188.5-377)/(188.5+377) = -1/3$ and $\tau = 2/3$. The reflected power is $|\Gamma|^2 = 1/9 \approx 11\%$; the other 89\% enters the glass. Check: $|\tau|^2\eta_1/\eta_2 = (4/9)(2) = 8/9$.
+\end{example}
+
+\subsection{The standing wave}
+
+In medium~1 the total field is the sum of incident and reflected waves:
+\begin{equation}
+E_1(z) = E_{i0}\left(\e^{-\je\beta_1z} + \Gamma\e^{\je\beta_1z}\right),\qquad
+|E_1(z)| = |E_{i0}|\,\big|1 + \Gamma\e^{\je2\beta_1z}\big| .
+\end{equation}
+The magnitude oscillates in $z$ between $|E_{i0}|(1+|\Gamma|)$ and $|E_{i0}|(1-|\Gamma|)$, with maxima and minima a quarter-wavelength apart. Their ratio is the \textbf{standing-wave ratio}
+\begin{equation}
+S = \frac{|E|_\text{max}}{|E|_\text{min}} = \frac{1+|\Gamma|}{1-|\Gamma|}.
+\end{equation}
+For a perfect conductor, $\Gamma = -1$ and $|E_1(z)| = 2|E_{i0}||\sin\beta_1z|$: the electric field vanishes at the conductor and at every half-wavelength from it, while the magnetic field is doubled at the surface (Figure~\ref{fig:sw}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=13cm, height=5.5cm, xmin=-1.05, xmax=0.05, ymin=0, ymax=2.2,
+    xlabel={$z/\lambda_1$}, ylabel={$|E_1|/|E_{i0}|$}, xtick={-1,-0.75,-0.5,-0.25,0}, ytick={0,0.5,1,1.5,2},
+    legend style={draw=none, fill=white, font=\small, at={(0.02,0.98)}, anchor=north west}]
+  \addplot[ink, samples=300, domain=-1:0] {sqrt((1-1/3*cos(deg(4*pi*x)))^2 + (1/3*sin(deg(4*pi*x)))^2)};
+  \addlegendentry{$\Gamma = -1/3$ (glass), $S = 2$}
+  \addplot[efield, samples=300, domain=-1:0] {2*abs(sin(deg(2*pi*x)))};
+  \addlegendentry{$\Gamma = -1$ (perfect conductor)}
+  \draw[fill=fog, draw=inksoft] (axis cs:0,0) rectangle (axis cs:0.05,2.2);
+\end{axis}
+\end{tikzpicture}
+\caption{Standing-wave envelopes in front of a boundary at $z = 0$. The pattern repeats every half-wavelength.}
+\label{fig:sw}
+\end{figure}
+
+\video{P3-28}{\emph{Reflection at a boundary} sends a wave onto a matched medium, a dielectric with $\eps_r = 4$ and a perfect conductor in turn, and shows the standing-wave envelope growing with $|\Gamma|$.}
+
+\begin{inpractice}[Labs 2 and 3]
+Replace $\eta_1$ and $\eta_2$ by $Z_0$ and $Z_L$ and the same equations describe a transmission line: the standing wave you observe in Lab~2, and the reflected step that adds to or subtracts from the incident one in Lab~3. Open circuit: $\Gamma = +1$; short circuit: $\Gamma = -1$; matched: $\Gamma = 0$.
+\end{inpractice}
+
+%======================================================================
+\section{Shielding effectiveness}
+
+\subsection{Definition}
+
+The \textbf{shielding effectiveness} of a barrier is the ratio, in decibels, of the field that would be present without the shield to the field present with it:
+\begin{equation}
+SE = 20\log_{10}\frac{|E_i|}{|E_t|}\ \text{dB}\qquad\text{(or the same with $H$)}.
+\end{equation}
+Every \SI{20}{dB} is a factor of ten in field. For a solid, infinite planar shield of thickness $t$ in the path of a plane wave, the transmitted field can be calculated exactly and factorised into three terms (Figure~\ref{fig:slab}):
+\begin{keyresult}[Shielding effectiveness of a solid sheet]
+\begin{equation}
+SE = R + A + B\ \ \text{dB}
+\end{equation}
+$R$, the \emph{reflection loss} at the two faces; $A$, the \emph{absorption loss} inside the metal; and $B$, a correction (usually negative) for the waves that bounce back and forth inside the sheet.
+\end{keyresult}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[fog] (0,-1.9) rectangle (1.4,2.0);
+  \draw[inksoft] (0,-1.9) -- (0,2.0); \draw[inksoft] (1.4,-1.9) -- (1.4,2.0);
+  \node[lbl] at (0.7,2.3) {metal, $\eta_s$};
+  \node[lbl] at (-2.6,2.3) {air, $\eta_0$}; \node[lbl] at (4.0,2.3) {air, $\eta_0$};
+  \draw[<->] (0,-2.2) -- node[below] {$t$} (1.4,-2.2);
+  \draw[pfl] (-4.5,1.5) -- (-0.1,1.5) node[pos=0.4, above, font=\small] {$E_i$};
+  \draw[pfl, draw=power!50] (-0.1,1.1) -- (-4.5,1.1) node[pos=0.4, below, font=\small] {$\Gamma\approx-1$};
+  % decaying wave inside
+  \draw[pfl, line width=1.2pt] (0.05,0.5) -- (1.35,0.5);
+  \draw[efield, line width=1.2pt, domain=0:1.4, samples=60] plot (\x, {0.5+0.6*exp(-1.6*\x)});
+  \node[font=\small, anchor=west] at (1.5,0.95) {$\tau_1E_i\e^{-t/\delta}$};
+  \draw[power!60, line width=1pt, ->] (1.35,0.0) -- (0.05,0.0);
+  \draw[power!40, line width=1pt, ->] (0.05,-0.4) -- (1.35,-0.4);
+  \node[font=\small, anchor=east, text width=26mm, align=right] at (-0.15,-0.2) {re-reflections ($B$)};
+  \draw[pfl] (1.5,-1.2) -- (4.8,-1.2) node[pos=0.5, below, font=\small] {$E_t = \tau_1\tau_2E_i\e^{-\gamma t}\cdots$};
+\end{tikzpicture}
+\caption{A plane wave meeting a metal sheet. Almost all of it is reflected at the first face; what enters decays across the thickness; at the second face most of what arrives is reflected back inside again.}
+\label{fig:slab}
+\end{figure}
+
+\subsection{Reflection loss}
+
+Ignoring absorption for the moment, the wave crosses two boundaries: air to metal and metal to air. With $|\eta_s| \ll \eta_0$,
+\begin{equation}
+\tau_1 = \frac{2\eta_s}{\eta_0 + \eta_s} \approx \frac{2\eta_s}{\eta_0},\qquad
+\tau_2 = \frac{2\eta_0}{\eta_0 + \eta_s} \approx 2 .
+\end{equation}
+The first face lets in only a tiny field; the second face doubles it, but twice almost nothing is still almost nothing. Together the two faces pass $\tau_1\tau_2 \approx 4\eta_s/\eta_0$, so
+\begin{equation}
+R = 20\log_{10}\frac{\eta_0}{4|\eta_s|}\ \text{dB},\qquad |\eta_s| = \sqrt{\frac{\omega\mu}{\sigma}} .
+\label{eq:R}
+\end{equation}
+Since $|\eta_s| \propto \sqrt f$, $R$ falls by \SI{10}{dB} per decade of frequency. Notice that the reflection loss does not depend on the thickness: even a very thin metal film reflects a plane wave strongly.
+
+\begin{example}{Reflection loss of copper at \SI{1}{MHz}}
+From Lecture~5, $|\eta_s| = \SI{3.69e-4}{\ohm}$ for copper at \SI{1}{MHz}. Hence
+$R = 20\log_{10}\big(377/(4\times3.69\times10^{-4})\big) = 20\log_{10}(2.55\times10^5) \approx \SI{108}{dB}$.
+\end{example}
+
+\video{P3-29}{\emph{Reflection loss} follows a wave onto a copper sheet: $\Gamma \approx -1$ at the first face, the field doubling at the second, $4\eta_s/\eta_0$ getting through.}
+
+\subsection{Absorption loss}
+
+The field that enters decays as $\e^{-\gamma z}$, with $|\e^{-\gamma t}| = \e^{-t/\delta}$, so
+\begin{equation}
+A = 20\log_{10}\e^{t/\delta} = 8.686\,\frac{t}{\delta}\ \text{dB}.
+\label{eq:A}
+\end{equation}
+$A$ grows linearly with thickness and as $\sqrt f$ through $\delta$. Unlike $R$, it does not depend on the impedance of the incident wave, which makes it the only reliable defence against low-frequency magnetic fields.
+
+\video{P3-30}{\emph{Absorption loss} plots the field across a \SI{0.5}{mm} copper sheet at \SI{1}{MHz} in decibels: a straight line falling \SI{8.7}{dB} per skin depth.}
+
+\subsection{Multiple reflections}
+
+The wave that reaches the second face is mostly reflected back (with coefficient $q = (\eta_0 - \eta_s)/(\eta_0+\eta_s) \approx 1$ inside the metal), crosses the sheet again, is reflected again at the first face, and so on. Each round trip contributes a further transmitted wave, multiplied by $q^2\e^{-2\gamma t}$. Summing the geometric series,
+\[
+E_t = \tau_1\tau_2\e^{-\gamma t}E_i\left(1 + q^2\e^{-2\gamma t} + q^4\e^{-4\gamma t} + \cdots\right) = \frac{\tau_1\tau_2\e^{-\gamma t}}{1 - q^2\e^{-2\gamma t}}\,E_i ,
+\]
+and taking $20\log_{10}|E_i/E_t|$ gives $SE = R + A + B$ with
+\begin{equation}
+B = 20\log_{10}\left|1 - q^2\e^{-2\gamma t}\right|\ \text{dB},\qquad q = \frac{\eta_0 - \eta_s}{\eta_0 + \eta_s}.
+\label{eq:B}
+\end{equation}
+$B \le 0$ in practice: the re-reflected waves add to the transmitted one. Once $A \gtrsim \SI{10}{dB}$ (thickness above about one skin depth) the factor $\e^{-2\gamma t}$ is small and $B$ is negligible. For thin shields at low frequency, $B$ can cancel much of $R$.
+
+\begin{example}{A \SI{0.5}{mm} copper shield at \SI{1}{MHz}}
+Find the shielding effectiveness of a \SI{0.5}{mm} copper sheet for a plane wave at \SI{1}{MHz}.
+
+\solution $\delta = \SI{66}{\micro m}$, so $t = 7.6\delta$ and $A = 8.686\times7.6 \approx \SI{66}{dB}$. From the previous example $R \approx \SI{108}{dB}$, and $B \approx 0$ because $A \gg \SI{10}{dB}$. Therefore $SE \approx 108 + 66 = \SI{174}{dB}$, a reduction of the field by a factor of about $5\times10^8$. No measurement system could even detect what gets through; the metal itself is not the weak point of a real shield.
+\end{example}
+
+%======================================================================
+\section{Near-field sources}
+
+\subsection{Wave impedance}
+
+Equation~\eqref{eq:R} assumed a plane wave, with $|E|/|H| = \eta_0$. Close to a source, at distances $r < \lambda/2\pi$, the ratio of the fields, the \textbf{wave impedance} $Z_w = |E|/|H|$, depends on the type of source (Lecture~9 derives it):
+\begin{itemize}
+  \item a high-voltage, low-current source (a short wire, an electric dipole) produces mainly an electric field, with $|Z_w| \approx 1/(\omega\eps_0 r) > \eta_0$;
+  \item a high-current, low-voltage source (a loop, a transformer, a motor) produces mainly a magnetic field, with $|Z_w| \approx \omega\mu_0 r < \eta_0$.
+\end{itemize}
+Beyond $r \approx \lambda/2\pi$ both tend to $\eta_0$ (Figure~\ref{fig:zw}). The reflection loss is then
+\begin{equation}
+R = 20\log_{10}\frac{|Z_w|}{4|\eta_s|}\ \text{dB}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12.5cm, height=6.2cm, xmode=log, ymode=log, xmin=0.01, xmax=10, ymin=10, ymax=1e4,
+    xlabel={distance $r/\lambda$}, ylabel={$|Z_w|$ (\si{\ohm})}, grid=major, grid style={fog},
+    legend style={draw=none, fill=white, font=\small, at={(0.98,0.98)}, anchor=north east}]
+  \addplot[efield, samples=200, domain=0.01:10] {377*sqrt(((1-1/(2*pi*x)^2)^2 + 1/(2*pi*x)^2)/(1+1/(2*pi*x)^2))};
+  \addlegendentry{electric source (short wire)}
+  \addplot[hfield, samples=200, domain=0.01:10] {377/sqrt(((1-1/(2*pi*x)^2)^2 + 1/(2*pi*x)^2)/(1+1/(2*pi*x)^2))};
+  \addlegendentry{magnetic source (small loop)}
+  \addplot[grey, dashed, domain=0.01:10, samples=2] {377};
+  \draw[gold, dashed] (axis cs:0.159,10) -- (axis cs:0.159,1e4);
+  \node[gold, anchor=south west, font=\small] at (axis cs:0.17,12) {$r = \lambda/2\pi$};
+  \node[font=\small, anchor=south] at (axis cs:3,377) {$\eta_0 = \SI{377}{\ohm}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Wave impedance of the two elementary sources against distance (exact fields of a short dipole and a small loop, broadside). In the near field an electric source has a high impedance and a magnetic source a low one; both become a plane wave in the far field.}
+\label{fig:zw}
+\end{figure}
+
+\subsection{Why low-frequency magnetic fields are hard to shield}
+
+For a magnetic source, $Z_w = \omega\mu_0 r$ and $|\eta_s| = \sqrt{\omega\mu/\sigma}$, so $R \propto 20\log_{10}\sqrt{\omega}\,r$: the reflection loss falls with decreasing frequency and decreasing distance, and can vanish. At the same time $A$ is small because $\delta$ is large. Both mechanisms fail together.
+
+\begin{example}{A transformer behind a copper sheet}
+A \SI{0.5}{mm} copper sheet is \SI{10}{cm} from a \SI{100}{Hz} magnetic source. Estimate $SE$.
+
+\solution $|\eta_s| = \sqrt{2\pi\times100\times4\pi\times10^{-7}/5.8\times10^7} = \SI{3.7e-6}{\ohm}$ and $Z_w = \omega\mu_0 r = \SI{7.9e-5}{\ohm}$, so $R = 20\log_{10}\big(7.9\times10^{-5}/(4\times3.7\times10^{-6})\big) \approx \SI{15}{dB}$. With $\delta = \SI{6.6}{mm}$, $t/\delta = 0.076$ and $A \approx \SI{0.7}{dB}$. Because the sheet is so thin, the re-reflection term~\eqref{eq:B} (with $\eta_0$ replaced by $Z_w$) is large: evaluating it gives $B \approx \SI{-9}{dB}$. Altogether $SE \approx \SI{6}{dB}$, compared with \SI{174}{dB} for a plane wave at \SI{1}{MHz}.
+\end{example}
+
+The remedy is to raise $A$: use thicker metal, or a high-permeability material (steel, mu-metal) that shrinks $\delta$ through $\mu$. A second mechanism also helps for static and very-low-frequency fields: a high-$\mu$ enclosure offers the flux a low-reluctance path around the protected region, \emph{diverting} it rather than reflecting or absorbing it.
+
+\video{P3-31}{\emph{Shielding effectiveness} stacks $R$, $A$ and $B$ for \SI{0.5}{mm} copper from \SI{100}{Hz} to \SI{1}{MHz}, first for a plane wave, then for a magnetic source \SI{10}{cm} away.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12.5cm, height=6.4cm, xmode=log, xmin=100, xmax=1e8, ymin=0, ymax=300,
+    xlabel={frequency $f$ (Hz)}, ylabel={loss (dB)}, grid=major, grid style={fog},
+    legend style={draw=none, fill=white, font=\small, at={(0.02,0.98)}, anchor=north west}]
+  % copper, t = 0.5 mm
+  \addplot[ink, samples=60, domain=100:1e8] {20*log10(377/(4*sqrt(2*pi*x*4*pi*1e-7/5.8e7)))};
+  \addlegendentry{$R$, plane wave}
+  \addplot[hfield, samples=60, domain=100:1e8] {max(0,20*log10(2*pi*x*4*pi*1e-7*0.1/(4*sqrt(2*pi*x*4*pi*1e-7/5.8e7))))};
+  \addlegendentry{$R$, magnetic source at \SI{10}{cm}}
+  \addplot[gold, samples=60, domain=100:1e8] {min(300,8.686*0.0005*sqrt(pi*x*4*pi*1e-7*5.8e7))};
+  \addlegendentry{$A$, \SI{0.5}{mm} copper}
+\end{axis}
+\end{tikzpicture}
+\caption{Reflection and absorption losses of \SI{0.5}{mm} copper. The plane-wave reflection loss falls slowly; the magnetic-source reflection loss rises from almost nothing; absorption rises as $\sqrt f$ and dominates above about \SI{100}{kHz}. ($B$, important only below a few kilohertz here, is omitted.)}
+\label{fig:se}
+\end{figure}
+
+%======================================================================
+\section{Apertures and seams}
+
+\subsection{A slot is an antenna}
+
+A real enclosure has seams, ventilation holes, display windows, connectors and cable entries. The field outside induces currents on the shield, and those currents must flow around any opening. A long, narrow slot interrupts them strongly and re-radiates on the far side: it behaves as a \emph{slot antenna}, which by Babinet's principle is the complement of a dipole of the same length. It radiates most efficiently, and so leaks most, at resonance, when its length $\ell \approx \lambda/2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[fog] (0,0) rectangle (7,3);
+  \draw[inksoft] (0,0) rectangle (7,3);
+  \fill[white] (2,1.35) rectangle (5,1.65); \draw[inksoft] (2,1.35) rectangle (5,1.65);
+  \foreach \y in {0.4,0.75,2.25,2.6} \draw[ink!60, ->] (0.3,\y) -- (6.7,\y);
+  \draw[ink!60, ->] (0.3,1.1) -- (1.6,1.1) .. controls (1.9,1.1) and (1.9,1.25) .. (2.0,1.25) -- (5.0,1.25) .. controls (5.1,1.25) and (5.1,1.1) .. (5.4,1.1) -- (6.7,1.1);
+  \draw[ink!60, ->] (0.3,1.9) -- (1.6,1.9) .. controls (1.9,1.9) and (1.9,1.75) .. (2.0,1.75) -- (5.0,1.75) .. controls (5.1,1.75) and (5.1,1.9) .. (5.4,1.9) -- (6.7,1.9);
+  \foreach \x in {2.3,2.8,...,4.8} \draw[efl, ->] (\x,1.37) -- (\x,1.63);
+  \draw[<->] (2,0.95) -- node[below, font=\small, fill=fog, inner sep=1pt] {$\ell$} (5,0.95);
+  \node[lbl, anchor=west, text width=55mm] at (7.4,1.5) {Surface currents (grey) must divert around the slot. The voltage across it (red $\Ev$) drives radiation on the far side. The longest dimension $\ell$ sets the leakage.};
+\end{tikzpicture}
+\caption{Currents on a shield detour around a slot, which then behaves as an antenna.}
+\label{fig:slot}
+\end{figure}
+
+\begin{keyresult}[Aperture leakage (rule of thumb)]
+For a slot whose longest dimension is $\ell < \lambda/2$,
+\begin{equation}
+SE \approx 20\log_{10}\frac{\lambda}{2\ell}\ \text{dB}.
+\label{eq:slot}
+\end{equation}
+At $\ell = \lambda/2$ the shield does nothing; $\ell = \lambda/20$ keeps \SI{20}{dB}; $\ell = \lambda/200$ keeps \SI{40}{dB}.
+\end{keyresult}
+
+\video{P3-32}{\emph{Slot leakage} (also in 3D) lengthens a slot towards $\lambda/2$ and shows the leakage rising sharply.}
+
+\begin{example}{Short slot or long slot?}
+A \SI{2.4}{GHz} beacon sits inside a metal box. Compare a \SI{1}{cm} slot with a \SI{6}{cm} slot in the lid.
+
+\solution $\lambda = \SI{12.5}{cm}$. The \SI{1}{cm} slot gives $SE \approx 20\log_{10}(12.5/2) \approx \SI{16}{dB}$. The \SI{6}{cm} slot is almost exactly $\lambda/2$: $SE \approx 20\log_{10}(12.5/12) \approx \SI{0.4}{dB}$, no shield at all. Length, not area, sets the leakage: a \SI{6}{cm} by \SI{1}{mm} slot leaks far more than a \SI{1}{cm} by \SI{1}{cm} square hole of larger area.
+\end{example}
+
+\begin{example}{The longest allowed seam}
+A product must keep \SI{20}{dB} of shielding up to \SI{3}{GHz}. What is the longest allowed seam or opening?
+
+\solution $\lambda = c/f = \SI{10}{cm}$ and \SI{20}{dB} needs $\lambda/2\ell = 10$, so $\ell \le \lambda/20 = \SI{5}{mm}$. Hence many small holes instead of one long slot, conductive gaskets or closely spaced screws along seams, and filtered or bonded cable entries.
+\end{example}
+
+\begin{deeper}[arrays of holes and waveguide below cut-off]
+Two refinements are often used (Ott, Chapter~6). First, for $n$ identical small holes spread over an area, the leakage adds roughly in power, so the shielding falls by about $20\log_{10}\sqrt n = 10\log_{10}n$ dB relative to one hole: a panel of 100 holes loses about \SI{20}{dB} relative to a single hole. Second, an aperture that is deep compared with its width acts as a \emph{waveguide below cut-off}: fields decay exponentially along it. For a rectangular opening of width $\ell$ and depth $d$, the extra attenuation is about $27.3\,d/\ell$ dB, for a circular hole of diameter $D$ about $32\,d/D$ dB. A honeycomb ventilation panel with cells three times as deep as they are wide adds some \SI{80}{dB}, which is how shielded rooms are ventilated.
+\end{deeper}
+
+\begin{inpractice}[the laptop that fails its emissions test]
+A laptop case in \SI{1}{mm} aluminium should offer well over \SI{100}{dB} at \SI{1}{GHz}, yet the product fails radiated emissions. A \SI{10}{cm} ventilation slot or poorly bonded seam at \SI{1}{GHz} ($\lambda = \SI{30}{cm}$) gives $SE \approx 20\log_{10}(30/20) \approx \SI{3.5}{dB}$. The weakest opening sets the shielding. Every opening should be kept below $\lambda/20 = \SI{1.5}{cm}$ at the highest frequency of concern, and cables crossing the shield must be filtered or have their screens bonded all round where they enter: a cable through a hole carries current straight through the shield and defeats it entirely.
+\end{inpractice}
+
+%======================================================================
+\section{Summary}
+
+\begin{keyresult}[What to remember]
+\begin{itemize}
+  \item $\Gamma = (\eta_2-\eta_1)/(\eta_2+\eta_1)$ and $\tau = 1+\Gamma$; reflected power is $|\Gamma|^2$; $S = (1+|\Gamma|)/(1-|\Gamma|)$.
+  \item $SE = R + A + B$, with $R = 20\log_{10}(|Z_w|/4|\eta_s|)$, $A = 8.686\,t/\delta$, and $B$ negligible once $A > \SI{10}{dB}$.
+  \item Plane waves and electric fields are easy to shield; low-frequency magnetic fields need thick or high-$\mu$ material.
+  \item Apertures, not the metal, limit a real enclosure: $SE \approx 20\log_{10}(\lambda/2\ell)$, so keep every opening below $\lambda/20$ for \SI{20}{dB}.
+\end{itemize}
+\end{keyresult}
+
+\section*{Further reading}
+\begin{itemize}
+  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Chapter~10 (shielding), the source of the $R + A + B$ formulation used here.
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}: Chapter~6 (shielding), especially apertures, seams and waveguides below cut-off.
+  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~8.1--8.2 (reflection at normal incidence).
+\end{itemize}
+
+\begin{problems}
+  \item A plane wave in air meets seawater ($\sigma = \SI{4}{S/m}$, $\eps_r = 81$) at \SI{1}{MHz}. Find $\Gamma$, and the fraction of power that enters the sea.
+  \ans{$\sigma/\omega\eps \approx 890$, so $\eta_s = 0.99(1+\je)\,\si{\ohm}$; $\Gamma \approx -0.995 + \je0.005$, and about 1\% of the power enters the sea.}
+  \item Show that $|\Gamma|^2 + |\tau|^2\eta_1/\eta_2 = 1$ for real $\eta_1$, $\eta_2$.
+  \item Find $R$, $A$ and $SE$ for \SI{1}{mm} aluminium ($\sigma = \SI{3.5e7}{S/m}$) at \SI{1}{GHz}. Compare with a \SI{10}{cm} slot in the same enclosure.
+  \ans{$R \approx \SI{76}{dB}$, $\delta = \SI{2.7}{\micro m}$, $A \approx \SI{3200}{dB}$ (meaningless in practice); the slot gives \SI{3.5}{dB}.}
+  \item Estimate $SE$ of \SI{1}{mm} steel ($\sigma = \SI{e7}{S/m}$, $\mu_r = 200$) for a \SI{50}{Hz} magnetic source \SI{20}{cm} away, ignoring $B$. Compare with \SI{1}{mm} copper.
+  \ans{Steel: $|\eta_s| = \SI{8.9e-5}{\ohm}$ exceeds $Z_w/4$ ($Z_w = \SI{7.9e-5}{\ohm}$), so there is no useful reflection loss (the formula gives a negative $R$ and is outside its range); $\delta = \SI{1.6}{mm}$, $A \approx \SI{5.5}{dB}$. Copper: $R \approx \SI{18}{dB}$ but $A \approx \SI{0.9}{dB}$ and $B$ is strongly negative. Flux diversion by the steel's permeability, not modelled here, is what really helps.}
+  \item A shielded enclosure must provide \SI{40}{dB} at \SI{1}{GHz}. What is the longest allowed slot? If ventilation is instead provided by 50 round holes of diameter $D$ in a \SI{1}{mm} sheet, what is the largest $D$ (ignore the waveguide effect)?
+  \ans{$\ell \le \SI{1.5}{mm}$; with 50 holes, $20\log(\lambda/2D) - 17 \ge 40$, so $D \le \SI{0.21}{mm}$; using thicker material and the waveguide effect relaxes this greatly.}
+\end{problems}
+
+\end{document}
