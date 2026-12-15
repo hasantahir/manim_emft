@@ -24,13 +24,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Tutorial 1: <span>Waves and Shields</span></h1>
 
 <div class="cv-sub">Worked problems for Lectures 4 to 6</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
 THE PLAN (50 minutes). Students work in pairs; each problem has a timer, then the answer is revealed with a click.
@@ -375,7 +375,7 @@ clicks: 1
 
 <div class="eyebrow">Reflection · Problem 7</div>
 
-# A 1 MHz Wave Incident on Seawater
+# 1 MHz Wave on Seawater
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -553,3 +553,5 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: boundary value problems</div>
+
+<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>

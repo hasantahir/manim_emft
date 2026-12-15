@@ -25,13 +25,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Antennas I: <span>Current to Radiation</span></h1>
 
 <div class="cv-sub">Lecture 9: how a changing current launches a wave</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
 THE PLAN (50 minutes).
@@ -390,7 +390,7 @@ clicks: 1
 
 <div class="eyebrow">The Hertzian Dipole</div>
 
-# Predict: Near Field or Far Field at 3 m?
+# Predict: Near or Far at 3 m?
 
 <div class="say small" mt-6>
 
@@ -747,3 +747,5 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: half-wave dipoles, arrays and common-mode radiation</div>
+
+<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>

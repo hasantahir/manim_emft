@@ -24,13 +24,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Maxwell's Equations, <span>Part 1</span></h1>
 
 <div class="cv-sub">Lecture 2: the integral form, and why circuits couple without touching</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
 THE PLAN (50 minutes).
@@ -559,7 +559,7 @@ clicks: 1
 
 <div class="eyebrow">Demo · Faraday · Predict</div>
 
-# Induced EMF and Rate of Change of Flux
+# Induced EMF and Flux Change
 
 <div class="say small" mt-4 mr-32>
 
@@ -860,3 +860,5 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: Maxwell's equations in differential form</div>
+
+<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>

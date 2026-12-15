@@ -25,13 +25,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Boundary Value <span>Problems</span></h1>
 
 <div class="cv-sub">Lecture 7: what the edges of a problem decide about the inside</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
 THE PLAN (50 minutes).
@@ -609,7 +609,7 @@ clicks: 1
 
 <div class="eyebrow">Uniqueness and Images</div>
 
-# Predict: Where Does the Image Solution Apply?
+# Predict: Where Images Apply
 
 <div class="say small" mt-6>
 
@@ -950,3 +950,5 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: the Smith chart</div>
+
+<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>

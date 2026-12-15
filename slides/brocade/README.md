@@ -26,3 +26,7 @@ LIBROCADE_DIR=/path/to/LiBrocade bash slides/brocade/build-librocade.sh
 ```
 
 The earlier Python prototypes (`li_brocade_glasgow.py`, `li_brocade_photo.py`) remain in this folder for reference.
+
+## Quiet covers (Dec 2026)
+
+The cover and end slides no longer use the full brocade backgrounds, which competed with the title. They show plain course paper, the block's motif (`cover-motif-blockN.png`) beside the title and one slim woven band (`cover-band.png`) along the foot. Both are cut from the brocade PNGs by `python3 brocade/make-cover-crops.py` (run from `slides/`); rerun it after rebuilding the brocade.

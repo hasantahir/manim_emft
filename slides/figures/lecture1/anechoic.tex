@@ -21,9 +21,9 @@
   \draw[ink, line width=1.2pt] (2.6,1.45) -- (2.6,2.15);
   \node[draw=ink, fill=goldL!45, rounded corners=2.5pt, line width=1.3pt,
         minimum width=1.3cm, minimum height=0.8cm,
-        font=\sffamily\scriptsize\bfseries] (E) at (2.6,2.55) {EUT};
+        font=\sffamily\large\bfseries] (E) at (2.6,2.55) {EUT};
   % Clean turntable label placed inside clear chamber space above cones
-  \node[lbl, font=\sffamily\scriptsize, text=inksoft] at (2.6,0.90) {turntable};
+  \node[lbl, font=\sffamily\large, text=inksoft] at (2.6,0.90) {turntable};
 
   % Radiated wavefronts from EUT (electric field: red)
   \foreach \r/\op in {1.05/0.95, 1.65/0.78, 2.25/0.62, 2.85/0.46} {
@@ -36,15 +36,15 @@
   \draw[ink, line width=1.3pt, fill=sky!55] (7.5,3.25) -- (6.65,3.62) -- (6.65,2.88) -- cycle;
   % Height scan indicator (clear of right wall cones)
   \draw[{Stealth[length=5pt]}-{Stealth[length=5pt]}, line width=1pt, ink!70] (8.05,1.95) -- (8.05,4.15);
-  \node[right, font=\sffamily\scriptsize, text=inksoft, align=left] at (8.12,3.05) {height\\[-1pt]scan};
+  \node[right, font=\sffamily\large, text=inksoft, align=left] at (8.12,3.05) {height\\[-1pt]scan};
 
   % Bulkhead feedthrough & external EMI receiver
   \fill[goldL!60, draw=ink, line width=0.9pt] (10.05,1.28) rectangle (10.35,1.56);
-  \node[box, font=\sffamily\scriptsize\bfseries, fill=white, minimum width=2.05cm, inner sep=6pt]
+  \node[box, font=\sffamily\large\bfseries, fill=white, minimum width=2.05cm, inner sep=6pt]
     (RX) at (12.6,2.85) {EMI receiver\\or spectrum\\analyser};
   \draw[ink, line width=1.25pt] (7.5,1.42) -- (10.05,1.42);
   \draw[ink, line width=1.25pt] (10.35,1.42) -- (11.15,1.42) |- (RX.west);
 
-  \node[lbl, font=\sffamily\scriptsize, text=inksoft, anchor=north] at (5.1,-0.18) {RF-absorbing cones line a shielded room};
+  \node[lbl, font=\sffamily\large, text=inksoft, anchor=north] at (5.1,-0.18) {RF-absorbing cones line a shielded room};
 \end{tikzpicture}
 \end{document}

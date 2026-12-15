@@ -24,13 +24,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Lossy Media and <span>Skin Depth</span></h1>
 
 <div class="cv-sub">Lecture 5: where the wave's energy goes</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
 THE PLAN (50 minutes).
@@ -471,7 +471,7 @@ clicks: 1
 
 <div class="eyebrow">Demo · Eddy Currents · Predict</div>
 
-# Eddy-Current Damping in Conductors
+# Eddy-Current Damping
 
 <div class="say small" mt-4 mr-32>
 
@@ -656,7 +656,7 @@ clicks: 1
 
 <div class="eyebrow">Decibels and Nepers · Exercise L5.3</div>
 
-# How Deep Can a Submarine Hear?
+# Submarine Radio Depth
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-2">
 <div>
@@ -835,3 +835,5 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: reflection and shielding</div>
+
+<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
