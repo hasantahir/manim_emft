@@ -3,41 +3,41 @@
 \begin{document}
 \begin{tikzpicture}[line cap=round, line join=round]
   % Instrument chassis
-  \draw[line width=1.5pt, fill=white, rounded corners=5pt] (0,0) rectangle (7.2,3.7);
+  \draw[line width=1.6pt, fill=white, rounded corners=5pt] (0,0) rectangle (7.6,3.9);
   % Display bezel & subtle graticule
-  \draw[line width=1.15pt, fill=fog!65, rounded corners=2pt] (0.4,0.9) rectangle (4.3,3.25);
-  \foreach \y in {1.45, 2.0, 2.55} \draw[ink!18, line width=0.5pt] (0.45,\y) -- (4.25,\y);
-  \foreach \x in {1.35, 2.35, 3.35} \draw[ink!18, line width=0.5pt] (\x,0.95) -- (\x,3.20);
+  \draw[line width=1.2pt, fill=fog!65, rounded corners=2pt] (0.4,0.95) rectangle (4.5,3.45);
+  \foreach \y in {1.5, 2.1, 2.7} \draw[ink!18, line width=0.5pt] (0.45,\y) -- (4.45,\y);
+  \foreach \x in {1.4, 2.45, 3.5} \draw[ink!18, line width=0.5pt] (\x,1.0) -- (\x,3.40);
   % S21 notch trace
-  \draw[teal, line width=1.5pt, smooth, samples=80, domain=0.6:4.1]
-    plot (\x, {2.65 - 1.0*exp(-((\x-2.35)^2)/0.26)});
-  \node[font=\sffamily\scriptsize\bfseries, text=teal] at (2.35,3.0) {$|S_{21}|$};
+  \draw[teal, line width=1.7pt, smooth, samples=80, domain=0.6:4.3]
+    plot (\x, {2.80 - 1.05*exp(-((\x-2.45)^2)/0.28)});
+  \node[font=\sffamily\small\bfseries, text=teal] at (2.45,3.16) {$|S_{21}|$};
   % Keypad buttons
-  \foreach \x in {4.9,5.55,6.2} \foreach \y in {2.85,2.3,1.75}
-    \draw[line width=0.8pt, fill=fog] (\x,\y) circle (0.16);
-  \node[font=\sffamily\scriptsize\bfseries] at (5.55,3.38) {VNA};
+  \foreach \x in {5.15,5.85,6.55} \foreach \y in {2.95,2.35,1.75}
+    \draw[line width=0.85pt, fill=fog] (\x,\y) circle (0.17);
+  \node[font=\sffamily\normalsize\bfseries] at (5.85,3.52) {VNA};
 
   % Coaxial ports
-  \foreach \x/\p in {1.5/1, 5.7/2} {
-    \draw[line width=1.25pt, fill=goldL!55] (\x-0.25,0) rectangle (\x+0.25,0.36);
-    \node[font=\sffamily\scriptsize] at (\x,0.62) {port \p};
+  \foreach \x/\p in {1.6/1, 6.0/2} {
+    \draw[line width=1.3pt, fill=goldL!55] (\x-0.28,0) rectangle (\x+0.28,0.38);
+    \node[font=\sffamily\small] at (\x,0.68) {port \p};
   }
 
   % Coaxial test cables and DUT
-  \draw[line width=2.2pt, sky!75!ink] (1.5,0) .. controls (1.5,-1.15) and (2.0,-1.55) .. (2.85,-1.55);
-  \draw[line width=2.2pt, sky!75!ink] (5.7,0) .. controls (5.7,-1.15) and (5.2,-1.55) .. (4.35,-1.55);
-  \node[draw=ink, fill=goldL!45, rounded corners=2.5pt, line width=1.3pt,
-        minimum width=1.5cm, minimum height=0.72cm,
-        font=\sffamily\scriptsize\bfseries] (D) at (3.6,-1.55) {DUT};
+  \draw[line width=2.4pt, sky!75!ink] (1.6,0) .. controls (1.6,-1.18) and (2.1,-1.60) .. (2.95,-1.60);
+  \draw[line width=2.4pt, sky!75!ink] (6.0,0) .. controls (6.0,-1.18) and (5.5,-1.60) .. (4.65,-1.60);
+  \node[draw=ink, fill=goldL!45, rounded corners=3pt, line width=1.35pt,
+        minimum width=1.65cm, minimum height=0.82cm,
+        font=\sffamily\normalsize\bfseries] (D) at (3.8,-1.60) {DUT};
 
-  % Clean, well-spaced wave arrows
-  \draw[-{Stealth[length=6pt]}, line width=1.2pt, efield] (1.75,-2.22) -- (3.05,-2.22);
-  \node[font=\sffamily\scriptsize, text=efield, anchor=north] at (2.4,-2.28) {incident};
+  % Clean, well-spaced wave arrows with large labels
+  \draw[-{Stealth[length=6.5pt]}, line width=1.3pt, efield] (1.65,-2.35) -- (3.15,-2.35);
+  \node[font=\sffamily\small\bfseries, text=efield, anchor=north] at (2.4,-2.42) {incident};
 
-  \draw[-{Stealth[length=6pt]}, line width=1.2pt, ink] (3.05,-2.88) -- (1.75,-2.88);
-  \node[font=\sffamily\scriptsize, text=ink, anchor=north] at (2.4,-2.94) {reflected, $S_{11}$};
+  \draw[-{Stealth[length=6.5pt]}, line width=1.3pt, ink] (3.15,-3.15) -- (1.65,-3.15);
+  \node[font=\sffamily\small\bfseries, text=ink, anchor=north] at (2.4,-3.22) {reflected, $S_{11}$};
 
-  \draw[-{Stealth[length=6pt]}, line width=1.2pt, teal] (4.15,-2.22) -- (5.45,-2.22);
-  \node[font=\sffamily\scriptsize, text=teal, anchor=north] at (4.8,-2.28) {transmitted, $S_{21}$};
+  \draw[-{Stealth[length=6.5pt]}, line width=1.3pt, teal] (4.45,-2.35) -- (5.95,-2.35);
+  \node[font=\sffamily\small\bfseries, text=teal, anchor=north] at (5.2,-2.42) {transmitted, $S_{21}$};
 \end{tikzpicture}
 \end{document}

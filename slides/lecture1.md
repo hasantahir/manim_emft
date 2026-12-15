@@ -2,13 +2,12 @@
 theme: default
 title: 'ENG3023 Electromagnetic Compatibility, Lecture 1: Introduction to EMC'
 info: |
-  ENG3023 Electromagnetic Compatibility (EMC). Lecture 1: real-world compliance,
-  the source–path–receptor model, coupling-path circuit analysis, and deriving the
-  trapezoidal spectral envelope.
+  ENG3023 Electromagnetic Compatibility (EMC). Lecture 1: course guide, real-world
+  interference, the source–path–receptor model, coupling paths, and why fast edges matter.
   Hasan T Abbas, University of Glasgow.
 block: 1
 lectureTag: 'ENG3023 · Lecture 1'
-parts: ['What Is EMC?', 'Coupling Paths', 'Spectra & Mitigation']
+parts: ['The Course', 'What Is EMC?', 'Coupling Paths', 'Spectra & Design']
 highlighter: shiki
 colorSchema: light
 transition: fade-out
@@ -29,20 +28,13 @@ chrome: false
 
 <h1 class="cv-title">Introduction to <span>EMC</span></h1>
 
-<div class="cv-sub">Lecture 1: real-world interference, coupling paths, and signal spectra</div>
+<div class="cv-sub">Lecture 1: course overview, real-world interference, and coupling paths</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
 
 <!--
-Welcome. Take a calm, unhurried pace throughout — 19 slides for 50 minutes (roughly 3 minutes per slide).
-
-THE ARC (50 minutes):
-- Opening (0:00–0:07): Three everyday safety-critical questions + course overview.
-- Part 1, What Is EMC? (0:07–0:17): A real CISPR 32 radiated-emissions failure, UK legal framework, and the source–path–receptor model.
-- Part 2, Coupling Paths (0:17–0:32): The four mechanisms, step-by-step derivation of the capacitive crosstalk transfer function, Video 1 (magnetic-field coupling), and a quiet diagnostic pause.
-- Part 3, Spectra & Mitigation (0:32–0:50): Why a 50 MHz clock radiates at 250 MHz, step-by-step derivation of the trapezoidal envelope, fixing our failing board by slowing the rise time, Video 2 (rise-time effect), mitigation levers, and summary.
-
-Additional animations (common-impedance, capacitive, radiated, trapezoid intro) remain available on the course portal for independent review.
+Clock 0:00 to 0:01 (1 min).
+Warm, unhurried welcome to ENG3023. Set the tone for the semester: today is our big-picture orientation — what EMC is, why it is a legal and safety requirement across aerospace, robotics, and electronics, how the course and labs work, and the four physical ways interference travels. Starting in Lecture 2 we turn up the analytical volume with Maxwell's equations.
 -->
 
 ---
@@ -50,66 +42,33 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Opening · Everyday Practicalities</div>
+<div class="eyebrow">Today · Everyday Engineering Puzzles</div>
 
 # Three Questions for Today
 
-<div class="flex flex-col gap-6 mt-7">
-  <div v-click="1" class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span><b class="say small">Have you ever wondered why phones must be placed in airplane mode during take-off and landing?</b> <span text-lg>Radiated emissions can couple into sensitive avionics and navigation receivers.</span></span></div>
-  <div v-click="2" class="numrow"><span class="big-number text-gradient" text-4xl>2</span><span><b class="say small">Why are mobile phones restricted on petrol-station forecourts whilst refuelling?</b> <span text-lg>RF energy, switching currents, or electrostatic discharge can pose an ignition or metering-interference risk around flammable vapour.</span></span></div>
-  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span><b class="say small">Why must wireless devices be kept away from pacemakers and sensitive hospital equipment?</b> <span text-lg>Unintended electromagnetic fields can disrupt life-critical sensors and implanted electronics.</span></span></div>
+<div class="flex flex-col gap-2.5 mt-3">
+  <div v-click="1" class="numrow"><span class="big-number text-gradient" text-3xl>1</span><div text-base>
+
+<b>Have you ever wondered why phones must be placed in airplane mode during take-off and landing?</b> Radiated signals can couple into sensitive avionics and navigation receivers during critical flight phases.
+
+</div></div>
+  <div v-click="2" class="numrow"><span class="big-number text-gradient" text-3xl>2</span><div text-base>
+
+<b>Why are mobile phones restricted on petrol-station forecourts whilst refuelling?</b> RF energy, switching currents, or electrostatic discharge can pose an ignition or metering-interference risk around flammable vapour.
+
+</div></div>
+  <div v-click="3" class="numrow"><span class="big-number text-gradient" text-3xl>3</span><div text-base>
+
+<b>Why must wireless devices be kept away from pacemakers and sensitive hospital equipment?</b> Unintended electromagnetic fields can disrupt life-critical medical sensors and implanted electronics.
+
+</div></div>
 </div>
 
-<p class="say small" mt-8>All three are <span class="mark">electromagnetic compatibility</span> problems: a source, a coupling path, and a susceptible receptor.</p>
+<p class="say small" mt-4>All three are <span class="mark">electromagnetic compatibility</span> problems: a source, a coupling path, and a susceptible receptor.</p>
 
 <!--
-Clock 0:00 to 0:04 (4 min).
-Pause briefly after each question to let students reflect. Do not rush to answers. Every case in aviation, hazardous atmospheres, and medicine comes down to the same engineering discipline: controlling unintended electromagnetic energy.
--->
-
----
-glow: left
----
-
-<div class="eyebrow">The Course</div>
-
-# ENG3023 at a Glance
-
-<div class="grid grid-cols-[1.4fr_1fr] gap-8 mt-3 items-start">
-<div>
-
-<table class="compact" style="font-size: 0.84rem; line-height: 1.32">
-  <thead><tr><th style="width:9%">Block</th><th style="width:43%">Topic</th><th>Engineering capability</th></tr></thead>
-  <tbody>
-    <tr><td><b>1</b></td><td>Introduction to EMC</td><td>Diagnose source, path, receptor; bound spectra</td></tr>
-    <tr><td><b>2</b></td><td>Maxwell's equations &amp; EMC</td><td>Calculate coupling from integral &amp; point laws</td></tr>
-    <tr><td><b>3</b></td><td>Plane waves &amp; shielding</td><td>Size enclosures for skin depth &amp; shielding loss</td></tr>
-    <tr><td><b>4</b></td><td>Boundary value problems</td><td>Apply boundary conditions, images, Laplace</td></tr>
-    <tr><td><b>5</b></td><td>Smith chart &amp; matching</td><td>Design lumped-element &amp; stub matches</td></tr>
-    <tr><td><b>6</b></td><td>Antennas &amp; radiation</td><td>Estimate wire &amp; common-mode emissions</td></tr>
-  </tbody>
-</table>
-
-</div>
-<div>
-  <div class="label">Assessment</div>
-  <div class="flex gap-8 items-end mt-1">
-    <div><div class="big-number text-gradient" text-4xl>85%</div><div text-sm mt-1>exam (Sec. A + 2/3 Sec. B)</div></div>
-    <div><div class="big-number text-warm" text-4xl>15%</div><div text-sm mt-1>three labs</div></div>
-  </div>
-  <div class="label" mt-4>Three concurrent laboratories</div>
-  <ul text-sm>
-    <li><b>Lab 1:</b> Crosstalk between parallel traces</li>
-    <li><b>Lab 2:</b> Electromagnetic transmission line (VNA)</li>
-    <li><b>Lab 3:</b> Step response — reflections and ringing</li>
-  </ul>
-  <p class="footnote" mt-3>Core texts: C. R. Paul, F. T. Ulaby, D. M. Pozar. Full reading list, extra animations, and lab sheets are on Moodle and the course portal.</p>
-</div>
-</div>
-
-<!--
-Clock 0:04 to 0:07 (3 min).
-One composed overview slide rather than five administrative slides. Emphasise that every block builds towards real measurement and design skills — understanding the physics, modelling analytically, and verifying in the lab.
+Clock 0:01 to 0:03 (2 min).
+Reveal one question per click. Pause briefly after each question to invite the room into the subject before giving the headline link.
 -->
 
 ---
@@ -118,44 +77,74 @@ no: 1
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · What Is EMC?</div>
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · The Course</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Every product must pass<br><span text="[#E0A82E]">before it can be sold.</span>
+What we cover,<br><span text="[#E0A82E]">and how it is assessed.</span>
 </h1>
+
+---
+part: 1
+glow: left
+---
+
+<div class="eyebrow">The Course · Assessment &amp; Support</div>
+
+# Course Information
+
+<div class="grid grid-cols-[1fr_1.2fr] gap-12 mt-6 items-start">
+<div>
+  <div class="label">Assessment</div>
+  <div class="flex gap-10 items-end mt-3">
+    <div><div class="big-number text-gradient" text-6xl>85%</div><div text-lg mt-2>examination</div></div>
+    <div><div class="big-number text-warm" text-6xl>15%</div><div text-lg mt-2>lab reports &amp; attendance</div></div>
+  </div>
+  <div class="lab mt-6">
+    <b>Support built in:</b> dedicated tutorial sessions, end-of-lecture exam practice from Lecture 2 onward, and two final revision sessions (worked problems + full mock exam walkthrough).
+  </div>
+</div>
+<div>
+  <div class="label">The Examination (100 marks)</div>
+  <ul class="mt-3 space-y-2" text-lg>
+    <li><b>Section A (50 marks):</b> attempt all short analytical &amp; conceptual questions.</li>
+    <li><b>Section B (50 marks):</b> choose two of three structured design &amp; calculation questions (25 marks each).</li>
+  </ul>
+  <p class="footnote" mt-6>Full specification: Course Catalogue, <a href="https://www.gla.ac.uk/coursecatalogue/course/?code=ENG3023">gla.ac.uk/coursecatalogue/course/?code=ENG3023</a>.</p>
+</div>
+</div>
+
+<!--
+Clock 0:03 to 0:06 (3 min).
+Reassure students early about how the course is structured and supported: clear exam format, regular worked examples starting next lecture, scheduled tutorials, and two dedicated revision sessions at the end of term.
+-->
 
 ---
 part: 1
 glow: right
 ---
 
-<div class="eyebrow">Real-World Anchor · Compliance Testing</div>
+<div class="eyebrow">The Course · Six Blocks</div>
 
-# A Product Fails in the Anechoic Chamber
+# Course Roadmap
 
-<div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-3 items-center">
-<div>
-<img :src="'figures/lecture1/cispr-mask.svg'" class="fig" style="height: 295px" alt="CISPR 32 Class B 3 m radiated emissions plot from 30 MHz to 1 GHz. The legal limit line sits at 40 dBuV/m up to 230 MHz and 47 dBuV/m above 230 MHz. Odd harmonics of a 50 MHz digital clock appear as vertical stems; the 3rd harmonic at 150 MHz exceeds the limit by 8 dB and the 5th harmonic at 250 MHz exceeds it by 6 dB, failing compliance.">
-<div class="footnote text-center mt-1">
+<div class="compact mt-3">
 
-Measured $3\ \text{m}$ radiated emissions of a $50\ \text{MHz}$ microcontroller board ($\tau_r = 2\ \text{ns}$)
-
-</div>
-</div>
-<div text-base>
-<div class="say small mb-4">No electronic product can legally enter the UK or EU market without meeting EMC limits.</div>
-
-- **Law:** UK EMC Regulations 2016 (UKCA) and EU Directive 2014/30/EU (CE).
-- **Three criteria:** does not disturb others, tolerates its environment, and does not disturb itself.
-- **Today's question:** how do we bring those $150$ and $250\ \text{MHz}$ peaks below the limit — without redesigning the entire product?
+| Block | Topic | What you will be able to do |
+|---|---|---|
+| **1** | Introduction to EMC *(1 lecture)* | Name the source, path and receptor; spot the coupling path |
+| **2** | Maxwell's equations &amp; EMC *(2 lectures)* | Turn each field law into a quantitative coupling &amp; KVL-limit tool |
+| **3** | Plane waves, skin depth &amp; shielding *(3 lectures + Tutorial 1)* | Calculate shielding effectiveness $SE = R + A + B$ and aperture leaks |
+| **4** | Boundary value problems *(1 lecture)* | Solve Laplace's equation, method of images, and PCB return paths |
+| **5** | Smith chart &amp; matching networks *(1 lecture + Tutorial 2)* | Design lumped L-networks and stub matches graphically &amp; analytically |
+| **6** | Antennas &amp; radiation *(2 lectures)* | Predict wire &amp; cable emissions against CISPR limits and RF link budgets |
 
 </div>
-</div>
+
+<p class="say small" mt-4>Plus <span class="mark">two revision sessions</span> (worked problems + mock exam) and <span class="mark">three laboratories</span> (15%).</p>
 
 <!--
-Clock 0:07 to 0:12 (5 min).
-Linger on this plot — this is what real EMC engineers stare at in a compliance lab (3 m semi-anechoic chamber, £2,000+ per day of test time).
-Notice the fundamental clock is only 50 MHz, yet the compliance failure is at 150 MHz (3rd harmonic, +8 dB) and 250 MHz (5th harmonic, +6 dB). By the end of this lecture we will derive the mathematics behind those peaks and bring both under the limit quantitatively.
+Clock 0:06 to 0:08 (2 min).
+Highlight the natural progression: today is conceptual orientation; from Block 2 onward we build the mathematical tools step by step and apply them to real aerospace, robotics, and electronics problems.
 -->
 
 ---
@@ -163,27 +152,59 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">What Is EMC? · From Field Failure to Model</div>
+<div class="eyebrow">The Course · Practicals &amp; Textbook</div>
 
-# Source, Coupling Path, and Receptor
+# Laboratories &amp; Essential Reading
 
-<div class="grid grid-cols-2 gap-8 mt-4 items-center">
+<div class="grid grid-cols-[1.08fr_1fr] gap-10 mt-5 items-start">
+<div>
+  <div class="label">Three Laboratories (15%)</div>
+  <div class="flex flex-col gap-3.5 mt-3">
+    <div class="numrow"><span class="big-number text-gradient" text-3xl>1</span><div text-base><b>Crosstalk:</b> coupling between neighbouring PCB traces</div></div>
+    <div class="numrow"><span class="big-number text-gradient" text-3xl>2</span><div text-base><b>EM transmission line:</b> waves &amp; reflections on guided structures</div></div>
+    <div class="numrow"><span class="big-number text-gradient" text-3xl>3</span><div text-base><b>Step response:</b> fast edges, impedance mismatch &amp; ringing</div></div>
+  </div>
+  <p class="footnote mt-4">All three labs run concurrently; each report answers the <b><i>bold italic</i></b> questions in the lab sheet.</p>
+</div>
+<div>
+  <div class="label">Core Textbook &amp; Companions</div>
+  <ul class="mt-3 space-y-2" text-base>
+    <li><b>C. R. Paul</b>, <i>Introduction to Electromagnetic Compatibility</i> (2nd ed., Wiley) — <b>core textbook</b>; exact page readings on every lecture's summary slide.</li>
+    <li><b>F. T. Ulaby</b>, <i>Fundamentals of Applied Electromagnetics</i> — field theory &amp; BVPs.</li>
+    <li><b>D. M. Pozar</b>, <i>Microwave Engineering</i> — Smith chart &amp; matching networks.</li>
+    <li><b>Online:</b> <a href="https://learnemc.com/">learnemc.com</a> &amp; <a href="https://www.emcstandards.co.uk/">emcstandards.co.uk</a>.</li>
+  </ul>
+</div>
+</div>
+
+<!--
+Clock 0:08 to 0:10 (2 min).
+Point out that Clayton Paul (2nd ed.) is the main course textbook and that every lecture's summary slide lists exact sections and page numbers for follow-up reading.
+-->
+
+---
+part: 1
+glow: right
+---
+
+<div class="eyebrow">The Course · Instruments You Will Meet</div>
+
+# How EMC Is Measured in Practice
+
+<div class="grid grid-cols-[1.22fr_1fr] gap-8 mt-4 items-center">
   <div>
-    <img :src="'figures/lecture1/emi-scenario.svg'" class="fig" style="height: 245px" alt="A house with a rooftop aerial and a faulty TV booster radiates electric-field wavefronts towards an aircraft. Labels identify source (emission), path (air radiation), and receptor (immunity).">
-    <div class="footnote text-center mt-2">Real case: a faulty domestic TV booster radiating into the 108–137 MHz aviation band</div>
+    <img :src="'figures/lecture1/anechoic.svg'" class="fig" style="height: 290px" alt="Schematic of a semi-anechoic chamber: a shielded room lined with RF-absorbing cones. The equipment under test sits on a turntable and radiates toward a mast-mounted receiving antenna connected to an external EMI receiver.">
+    <p class="footnote text-center mt-2"><b>Anechoic chamber:</b> measures radiated emissions free from room reflections</p>
   </div>
   <div>
-    <img :src="'figures/lecture1/three-elements.svg'" class="fig" style="height: 245px" alt="Block diagram showing Source, Coupling Path (conduction or radiation), and Receptor, with practical engineering examples under each column.">
-    <div class="footnote text-center mt-2">Every EMC problem maps onto three elements</div>
+    <img :src="'figures/lecture1/vna.svg'" class="fig" style="height: 290px" alt="Schematic of a two-port vector network analyser connected by coaxial cables to a device under test, showing incident, reflected S11, and transmitted S21 waves.">
+    <p class="footnote text-center mt-2"><b>Vector network analyser (VNA):</b> measures reflection (<i>S</i><sub>11</sub>) &amp; transmission (<i>S</i><sub>21</sub>)</p>
   </div>
 </div>
 
-<p class="say small text-center" mt-6>Attenuate <span class="mark">any one</span> of the three elements and the interference disappears.</p>
-
 <!--
-Clock 0:12 to 0:17 (5 min).
-Walk calmly from the concrete aviation incident (left) to the universal engineering model (right).
-Notice that high-speed PCB traces appear in both Source and Receptor columns: a circuit can disturb itself (signal integrity, criterion 3).
+Clock 0:10 to 0:12 (2 min).
+Give both instruments generous visual breathing room so every label reads cleanly from the back row. Students will use VNAs directly in the labs and see anechoic compliance measurements throughout the course.
 -->
 
 ---
@@ -192,167 +213,81 @@ no: 2
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Coupling Paths</div>
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · What Is EMC?</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Four ways energy<br><span text="[#E0A82E]">reaches a victim circuit.</span>
+Every device is a transmitter,<br><span text="[#E0A82E]">and a receiver.</span>
 </h1>
+
+---
+part: 2
+glow: left
+---
+
+<div class="eyebrow">What Is EMC? · Real-World Case Study</div>
+
+# A Faulty TV Booster and an Aircraft
+
+<img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-3" style="height: 315px" alt="A house with a rooftop aerial and an internal TV booster radiates red electric-field wavefronts toward a climbing commercial aircraft. Underneath: Source (emission), Path (air, radiation), Receptor (immunity).">
+
+<p class="say small text-center" mt-3>A domestic TV booster near an airport oscillated in the aviation VHF band: <span class="mark">emission</span> at the source, a <span class="mark">radiated path</span> through air, and a <span class="mark">receptor</span> with limited immunity.</p>
+
+<!--
+Clock 0:12 to 0:15 (3 min).
+Full-width figure so every label is effortless to read. Real historical EMI incidents like faulty domestic TV amplifiers interfering with airport approach frequencies show immediately why EMC is regulated by law.
+-->
 
 ---
 part: 2
 glow: right
 ---
 
-<div class="eyebrow">Coupling Paths · The Four Mechanisms</div>
+<div class="eyebrow">What Is EMC? · The Universal Model</div>
 
-# Conducted, Near-Field, and Far-Field Coupling
+# The Three Elements of Every EMC Problem
 
-<img :src="'figures/lecture1/coupling-mechanisms.svg'" class="fig mt-2" style="height: 350px" alt="Four schematics: 1 common impedance through shared return Z_g; 2 electric-field capacitive coupling i = C12 dv/dt; 3 magnetic-field inductive coupling v = M di/dt; 4 radiated far-field coupling with E perpendicular to H at distance much greater than lambda over 2 pi.">
+<img :src="'figures/lecture1/three-elements.svg'" class="fig mt-3" style="height: 325px" alt="Block diagram showing Source (emitter) connected by a broad Coupling path arrow (conduction or radiation) to Receptor (victim device), with real-world examples listed cleanly under each column.">
 
-<div class="say small text-center" mt-3>
-
-**Conducted:** path 1 &nbsp;·&nbsp; **Near field** ($r \ll \lambda/2\pi$): paths <span class="efield">2</span> and <span class="hfield">3</span> &nbsp;·&nbsp; **Far field** ($r \gg \lambda/2\pi$): path 4.
-
-</div>
+<p class="say small text-center" mt-3>Compatibility fails only when <span class="mark">all three</span> are present at the same time — remove or weaken any one and the interference stops.</p>
 
 <!--
-Clock 0:17 to 0:21 (4 min).
-Take time to read all four diagrams aloud:
-1. Shared return impedance Z_g — wire resistance and inductance carry source current into the receptor reference.
-2. Electric field (capacitive) — driven by voltage swings dv/dt; dominates in high-impedance circuits.
-3. Magnetic field (inductive) — driven by current swings di/dt; dominates in low-impedance power loops.
-4. Radiated (far field) — E and H propagate together once distance exceeds about lambda / (2 pi) (~0.5 m at 100 MHz).
+Clock 0:15 to 0:18 (3 min).
+Full-width diagram. Point out that a device like a high-speed data trace or a mobile phone appears in BOTH the Source and Receptor columns — modern systems must coexist peacefully with themselves as well as their neighbours.
 -->
 
 ---
 part: 2
 glow: left
-clicks: 4
 ---
 
-<div class="eyebrow">Analytical Tool 1 · Capacitive Crosstalk</div>
+<div class="eyebrow">What Is EMC? · Four Faces &amp; Regulation</div>
 
-# Deriving the Crosstalk Transfer Function
+# Emission, Immunity &amp; Legal Compliance
 
-<div class="grid grid-cols-[1.02fr_1.28fr] gap-8 mt-2 items-start">
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-5 items-start">
 <div>
-<img :src="'figures/lecture1/capacitive-coupling.svg'" class="fig" style="height: 205px" alt="Circuit model of two parallel wires above a ground plane: Line 1 (source) couples through mutual capacitance C12 to Line 2 (receptor) with ground capacitance C2 and parallel termination R_eq.">
-<div v-click="4" class="dcheck mt-3">
-
-**PCB check:** $C_{12}=0.5\ \text{pF}$, $C_2=5\ \text{pF}$, $R_{\text{eq}}=50\ \Omega$ $\Rightarrow$ $f_c = 579\ \text{MHz}$. At $100\ \text{MHz}$, $|V_2/V_1| \approx 1.6\%$ ($-36\ \text{dB}$); halve $R_{\text{eq}}$ or double spacing to halve pickup.
-
+  <div class="label">The Four Aspects of EMC</div>
+  <table class="compact mt-3">
+    <thead><tr><th></th><th>Conducted (via wires)</th><th>Radiated (through air)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Emission</b><br><span class="muted" text-xs>what you put out</span></td><td>Noise currents pushed onto mains power or signal cables</td><td>Electromagnetic waves launched by enclosures &amp; cables</td></tr>
+      <tr><td><b>Immunity</b><br><span class="muted" text-xs>what you tolerate</span></td><td>Surviving surges, EFT bursts &amp; RF injected on cables</td><td>Operating reliably inside external RF &amp; radar fields</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="lab mt-2" style="font-size: 0.86rem">
-
-**Lab 1:** sweep frequency and load resistance on a parallel-trace fixture to measure both regimes.
-
-</div>
-</div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
-
-$$j\omega C_{12}(V_1 - V_2) = \left(\frac{1}{R_{\text{eq}}} + j\omega C_2\right)V_2$$
-
-</div>
-<div class="dwhy">
-
-**1. KCL at receptor node** with $R_{\text{eq}} = R_{S2}\parallel R_{L2}$
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$\frac{V_2}{V_1} = \frac{j\omega R_{\text{eq}} C_{12}}{1 + j\omega R_{\text{eq}}(C_{12} + C_2)}$$
-
-</div>
-<div class="dwhy">
-
-**2. Solve for $V_2/V_1$:** a single-pole high-pass transfer function
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$\left|\frac{V_2}{V_1}\right| \approx \begin{cases} \omega R_{\text{eq}} C_{12}, & \omega R_{\text{eq}} C_{\text{tot}} \ll 1 \\[3pt] \dfrac{C_{12}}{C_{12}+C_2}, & \omega R_{\text{eq}} C_{\text{tot}} \gg 1 \end{cases}$$
-
-</div>
-<div class="dwhy">
-
-**3. Limiting regimes:** rises $+20\ \text{dB/dec}$, then flattens to a divider
-
-</div>
-</div>
+<div>
+  <div class="label">Why EMC Is Mandatory</div>
+  <ul class="mt-3 space-y-2.5" text-base>
+    <li><b>Legal gate to market:</b> products cannot be legally sold in the UK, EU, or US without passing <b>UKCA / CE / FCC</b> (CISPR 32) limits.</li>
+    <li><b>Safety-critical sectors:</b> aircraft avionics (<b>RTCA DO-160</b>), vehicles (<b>CISPR 25</b>), and medical implants face far stricter immunity tests.</li>
+    <li><b>Cost of late fixes:</b> solving EMC at PCB design costs pennies; failing in an anechoic chamber delays launch by months.</li>
+  </ul>
 </div>
 </div>
 
 <!--
-Clock 0:21 to 0:27 (6 min).
-Work through this calmly, one click at a time — this is our first guided analytical derivation.
-1. State the model: two short parallel traces (electrically short compared with wavelength) so lumped capacitances C12 and C2 apply.
-2. KCL at node 2 gives the exact ratio without guessing.
-3. Always inspect both limits: below the corner frequency, lower termination resistance R_eq cuts capacitive crosstalk proportionally; above the corner, the circuit is purely a capacitive divider C12 / (C12 + C2).
-4. Sanity check with realistic FR-4 numbers so students feel the order of magnitude (picofarads, tens of millivolts).
--->
-
----
-layout: video
-part: 2
-video: /videos/lecture1/L1-3-MagneticFieldCoupling.mp4
-vtitle: Magnetic-field coupling
----
-
-<div class="eyebrow">Coupling Paths · Video 1 of 2</div>
-
-# Magnetic-Field (Inductive) Coupling
-
-::right::
-
-<div class="label">What to watch</div>
-
-Time-varying current $i_1(t)$ sets up <span class="hfield">magnetic flux</span> (blue) that threads the area of the neighbouring loop, inducing a series voltage:
-
-$$v_2 = M\,\frac{di_1}{dt}$$
-
-<div class="label" mt-4>Engineering rule</div>
-
-Every reduction in **receptor loop area** directly reduces $M$. Route signals close to their return conductor — in Lecture 2 we will derive $M$ from Ampère's and Faraday's laws.
-
-<!--
-Clock 0:27 to 0:29 (2 min).
-Play the silent 30-second animation once without talking, then let the single equation settle. Notice the symmetry with capacitive coupling: electric couples in parallel (i = C dv/dt), magnetic couples in series (v = M di/dt).
--->
-
----
-part: 2
-glow: right
-clicks: 1
----
-
-<div class="cues"><span class="cue calm">Pause · discuss with a neighbour</span></div>
-
-<div class="eyebrow">Diagnostic Check · Coupling Paths</div>
-
-# Which Path Dominates Here?
-
-<div class="say small" mt-5>A 24 V DC motor drive and a millivolt temperature-sensor amplifier share a thin PCB ground track. Every time the motor starts, the sensor reading jumps.</div>
-
-<div class="grid grid-cols-[1fr_1.1fr] gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Common-impedance coupling', 'Electric-field (capacitive) coupling', 'Magnetic-field (inductive) coupling', 'Far-field radiated coupling']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-**Primary path: common impedance.** The motor's return current flows through the shared ground track impedance $Z_g = R + j\omega L$, adding a voltage error $I_{\text{motor}} Z_g$ directly in series with the sensor input.
-
-**Practical fix:** separate high-current power returns from sensitive analogue returns (star ground or a low-impedance solid ground plane).
-
-</div>
-</div>
-
-<!--
-Clock 0:29 to 0:32 (3 min).
-No countdown timer — give the room an unhurried minute to talk quietly, then ask for reasoning rather than just a letter. Acknowledge students who mention inductive coupling: motor start-up also has high di/dt, so magnetic coupling can coexist, but the diagnostic clue is the shared thin ground track.
+Clock 0:18 to 0:22 (4 min).
+Clear, jargon-free explanation of the 2x2 EMC matrix (Conducted/Radiated x Emission/Immunity) and why every engineering discipline in this room — EEE, Mechatronics, Robotics, Aerospace — encounters EMC standards.
 -->
 
 ---
@@ -361,207 +296,196 @@ no: 3
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Spectra &amp; Mitigation</div>
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Coupling Paths</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Why a 50 MHz clock<br><span text="[#E0A82E]">fails at 250 MHz.</span>
+Four ways energy escapes<br><span text="[#E0A82E]">from source to receptor.</span>
 </h1>
 
 ---
 part: 3
-glow: left
----
-
-<div class="eyebrow">Spectra · Harmonics of a Digital Signal</div>
-
-# A Sharp Edge Requires High-Frequency Harmonics
-
-<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-2" style="height: 205px" alt="Left: a square wave with its fundamental sine and partial sum of odd harmonics 1 to 15. Right: discrete odd harmonic lines falling as 1/n.">
-
-<div class="eq text-center" mt-2>
-
-$$v(t) = \frac{4A}{\pi}\sum_{n\ \text{odd}} \frac{1}{n}\sin(2\pi n f_0 t)$$
-
-</div>
-
-<div class="say small text-center" mt-2>
-
-A $50\ \text{MHz}$ clock has harmonics at $150,\ 250,\ 350\ \text{MHz}\dots$ — directly inside the <span class="mark">CISPR 32</span> and aviation bands, where short PCB cables radiate efficiently.
-
-</div>
-
-<!--
-Clock 0:32 to 0:35 (3 min).
-Connect directly back to our compliance failure on Slide 5: the clock rate is only 50 MHz, yet its odd harmonics land at 150 MHz (3rd) and 250 MHz (5th). An ideal square wave falls only as 1/n (-20 dB/decade) forever — real digital drivers have finite rise time tau_r, which gives us an engineering lever.
--->
-
----
-part: 3
 glow: right
-clicks: 4
 ---
 
-<div class="eyebrow">Analytical Tool 2 · Fourier Envelope</div>
+<div class="eyebrow">Coupling Paths · Big Picture</div>
 
-# Where the Two Spectral Corners Come From
+# The Four Coupling Mechanisms
 
-<div class="muted" text-base mt-1>
+<img :src="'figures/lecture1/coupling-mechanisms.svg'" class="fig mt-2" style="height: 355px" alt="Four labelled mechanisms: 1 Common impedance via shared return Z_c; 2 Electric field (capacitive) i = C12 dv/dt; 3 Magnetic field (inductive) v = M di/dt; 4 Radiated far field where E is perpendicular to H at distances much larger than lambda over 2 pi.">
 
-Model a real digital clock as a symmetrical trapezoid of amplitude $A$, pulse width $\tau$, rise/fall time $\tau_r$, and period $T = 1/f_0$.
-
-</div>
-
-<div class="deriv">
-<div v-click="1" class="dstep">
-<div class="dmath">
-
-$$v''(t) \;\longrightarrow\; \text{four impulses of area }\pm\frac{A}{\tau_r}$$
-
-</div>
-<div class="dwhy">
-
-**Differentiate twice:** ramps become steps ($\times j\omega$), steps become impulses ($\times (j\omega)^2$)
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$|c_n| = 2A\,\frac{\tau}{T}\left|\operatorname{sinc}(n f_0 \tau)\right|\left|\operatorname{sinc}(n f_0 \tau_r)\right|$$
-
-</div>
-<div class="dwhy">
-
-**Divide by $(j2\pi n f_0)^2$:** exact harmonic amplitudes, where $\operatorname{sinc}(x) = \dfrac{\sin(\pi x)}{\pi x}$
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$f_1 = \frac{1}{\pi\tau} \;\;(-20\ \text{dB/dec}), \qquad f_2 = \frac{1}{\pi\tau_r} \;\;(-40\ \text{dB/dec})$$
-
-</div>
-<div class="dwhy">
-
-**Upper bound $|\sin(\pi x)| \le 1$:** flat $2A\tau/T$, then $1/f$ above $f_1$, then $1/f^2$ above $f_2$
-
-</div>
-</div>
-<div v-click="4" class="dcheck">
-
-**Sanity check ($\tau_r \to 0$):** as the edge becomes infinitely sharp, $f_2 \to \infty$ and $\operatorname{sinc}(n f_0 \tau_r) \to 1$, recovering the ideal square-wave $1/n$ roll-off. Above $f_2$, the envelope scales as **$1/\tau_r$**.
-
-</div>
-</div>
+<p class="say small text-center" mt-2>Conducted: <span class="mark">1</span>. &nbsp; Near field: <span class="mark">2</span> and <span class="mark">3</span>. &nbsp; Far field: <span class="mark">4</span>.</p>
 
 <!--
-Clock 0:35 to 0:41 (6 min).
-This derivation is a hallmark of analytical mastery: instead of asking students to memorise "1/(pi tau) and 1/(pi tau_r)", we show in three clean steps that differentiating twice turns a trapezoid into four impulses whose Fourier transform is trivial.
-Point out the symmetry of the two sinc factors: pulse width tau governs the first corner; rise time tau_r governs the second corner. And the tau_r -> 0 check confirms consistency with the previous slide.
--->
-
----
-part: 3
-glow: left
-clicks: 2
----
-
-<div class="eyebrow">Back to Our Failing Board · Quantitative Fix</div>
-
-# Bringing the 50 MHz Clock Under the Limit
-
-<div class="grid grid-cols-[1.12fr_1fr] gap-7 mt-2 items-center">
-<div>
-<img :src="'figures/lecture1/trapezoid-bound.svg'" class="fig" style="height: 255px" alt="Time-domain trapezoid with fast and slow rise times alongside its log-log spectral envelope showing the flat region, -20 dB/decade region above 1/(pi tau), and -40 dB/decade region above 1/(pi tau_r).">
-</div>
-<div class="flex flex-col gap-2.5">
-<div text-sm>
-
-Failing board: $f_0 = 50\ \text{MHz}$ ($\tau = 10\ \text{ns}$), $\tau_r = 2\ \text{ns}$ $\Rightarrow$ $f_1 = 31.8\ \text{MHz}$, $f_2 = \mathbf{159\ \text{MHz}}$.
-
-</div>
-<div v-click="1" class="try" text-sm>
-
-**Design change:** add a $33\ \Omega$ series resistor (or lower GPIO drive) to slow $\tau_r$ from **$2\ \text{ns}$ to $6\ \text{ns}$** ($8\ \text{ns}$ flat top): $f_2' = 1/(\pi\cdot 6\ \text{ns}) = \mathbf{53.1\ \text{MHz}}$.
-
-</div>
-<div v-click="2" class="dcheck" style="margin-top: 0; font-size: 0.88rem">
-
-**Result on both failing peaks:**
-- $150\ \text{MHz}$: $-20\log_{10}(150/53.1) = \mathbf{-9.0\ \text{dB}}$ ($+8 \to -1.0\ \text{dB}$, **PASS**)
-- $250\ \text{MHz}$: $-20\log_{10}(6/2) = \mathbf{-9.5\ \text{dB}}$ ($+6 \to -3.5\ \text{dB}$, **PASS**)
-
-</div>
-</div>
-</div>
-
-<!--
-Clock 0:41 to 0:44 (3 min).
-Close the loop on Slide 5! A single £0.01 series resistor or software drive-strength setting turns an +8 dB compliance failure into a pass — while preserving the 50 MHz clock frequency and timing margin. That is the power of analytical EMC design over trial-and-error shielding.
+Clock 0:22 to 0:25 (3 min).
+Walk calmly around all four panels. Emphasise intuition today: Path 1 needs a shared wire; Paths 2 and 3 happen between nearby circuits via electric and magnetic fields; Path 4 happens at larger distances when E and H detach as a propagating wave. Starting in Lecture 2 we derive Paths 2, 3, and 4 rigorously from Maxwell's equations.
 -->
 
 ---
 layout: video
 part: 3
-video: /videos/lecture1/L1-6-RiseTimeEffect.mp4
-vtitle: Effect of the rise time
+video: /videos/lecture1/L1-2-ElectricFieldCoupling.mp4
+vtitle: Electric-field (capacitive) coupling
 ---
 
-<div class="eyebrow">Spectra · Video 2 of 2</div>
+<div class="eyebrow">Coupling Paths · Mechanism 2</div>
 
-# Effect of the Rise Time
+# Electric-Field (Capacitive) Coupling
 
 ::right::
 
-<div class="label">What to watch</div>
+<div class="label">Physical intuition</div>
 
-As $\tau_r$ increases, the second corner $f_2 = 1/(\pi\tau_r)$ slides left and every high-frequency harmonic above it drops.
+A changing voltage $v_1(t)$ on a source conductor sends <span class="efield">electric field lines</span> onto a nearby receptor conductor — acting like a hidden parasitic capacitor $C_{12}$.
 
-<div class="label" mt-4>Notice what stays unchanged</div>
+$$i_2 = C_{12}\,\frac{dv_1}{dt}$$
 
-The pulse width $\tau$ — and therefore the fundamental clock and low harmonics — remain intact. **Always use the slowest edge your timing budget allows.**
+<div class="lab mt-3">
 
-<!--
-Clock 0:44 to 0:46 (2 min).
-Play once in silence. Let students watch the high-order stems sink while the low harmonics hold steady.
--->
+<b>Lab 1 preview (Crosstalk):</b> you will measure how spacing, frequency, and shielding affect this exact coupled signal on parallel PCB traces.
 
----
-part: 3
-glow: right
----
-
-<div class="eyebrow">Mitigation &amp; Self-Compatibility</div>
-
-# Engineering Hierarchy — and Signal Integrity
-
-<div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-3 items-center">
-  <div>
-    <img :src="'figures/lecture1/prevention.svg'" class="fig" style="height: 255px" alt="Source, coupling path, and receptor with three numbered mitigation levers: 1 suppress emission at source, 2 weaken coupling path by layout or shielding, 3 increase receptor immunity.">
-    <div class="footnote text-center mt-2">Cost rises left to right: fix at the source in design, not with last-minute shields</div>
-  </div>
-  <div>
-    <div class="label">Self-compatibility (Signal Integrity)</div>
-    <p text-base>A board can fail its own logic timing long before it reaches an anechoic chamber:</p>
-    <ul mt-2 text-base>
-      <li><b>Reflections:</b> impedance mismatch causes overshoot and ringing.</li>
-      <li><b>Crosstalk:</b> nearby traces inject false transitions.</li>
-    </ul>
-    <div class="lab mt-3">
-      <b>Lab 3 connection:</b> you will drive a fast step into open, shorted, and matched lines and measure ringing directly on the oscilloscope.
-    </div>
-  </div>
 </div>
 
 <!--
-Clock 0:46 to 0:48 (2 min).
-Emphasise the practical engineering hierarchy: slowing an edge or tightening a PCB return loop costs pennies during design; retrofitting a shielded enclosure after a chamber failure costs orders of magnitude more.
+Clock 0:25 to 0:29 (4 min).
+Play the 30-second animation silently once, then connect what students saw to the intuitive rule i_2 = C_12 dv_1/dt: faster voltage transitions (larger dv/dt) and closer wires (larger C_12) push more noise current into the neighbour.
+-->
+
+---
+layout: video
+part: 3
+video: /videos/lecture1/L1-3-MagneticFieldCoupling.mp4
+vtitle: Magnetic-field (inductive) coupling
+---
+
+<div class="eyebrow">Coupling Paths · Mechanism 3</div>
+
+# Magnetic-Field (Inductive) Coupling
+
+::right::
+
+<div class="label">Physical intuition</div>
+
+A changing current $i_1(t)$ creates a <span class="hfield">magnetic field</span> whose flux threads a nearby victim loop — acting like an unintended transformer of mutual inductance $M$.
+
+$$v_2 = M\,\frac{di_1}{dt}$$
+
+<div class="lab mt-3">
+
+<b>Coming in Lecture 2:</b> we will derive $M$ directly from Ampère's and Faraday's laws for a real motor–sensor cable harness.
+
+</div>
+
+<!--
+Clock 0:29 to 0:33 (4 min).
+Play silently once, then highlight the visual contrast with capacitive coupling: electric coupling is driven by voltage swings (dv/dt) and blocked by a grounded metal screen; magnetic coupling is driven by current swings (di/dt) and shrinks dramatically when you twist wires or shrink loop area.
 -->
 
 ---
 part: 3
 glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue calm">Think &amp; discuss · ~2 min</span></div>
+
+<div class="eyebrow">Quick Diagnostic · Putting the Four Paths Together</div>
+
+# Spot the Dominant Coupling Path
+
+<div class="try mt-4" text-lg>
+
+A robotics controller board reads a low-voltage strain-gauge sensor cleanly — until a $24\ \text{V}$ brushed DC motor spins up on the same PCB. Both circuits share a single long, thin ground return track back to the battery. **Which coupling path is the prime suspect, and what is the simplest layout fix?**
+
+</div>
+
+<div v-click="1" class="dcheck mt-6" style="font-size: 0.98rem; line-height: 1.5">
+
+**Path 1 — Common-impedance coupling ($v_{\text{noise}} = I_{\text{motor}}\,Z_c$):** the motor's large return current creates a voltage drop across the shared track's resistance and inductance, shifting the sensor's ground reference. **Simplest fix:** give the motor and sensor separate return paths to a single star point (or use a solid ground plane). *(Note: high $di/dt$ from motor commutation can also add magnetic coupling if the harnesses run side-by-side!)*
+
+</div>
+
+<!--
+Clock 0:33 to 0:36 (3 min).
+Give the room two calm minutes to discuss with a neighbour — no ticking clock. Reward students who also spot secondary magnetic coupling from the motor's commutation current!
+-->
+
+---
+layout: section
+no: 4
+chrome: false
+---
+
+<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Spectra &amp; Design</div>
+
+<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
+Why a 50 MHz clock<br><span text="[#E0A82E]">causes trouble at 250 MHz.</span>
+</h1>
+
+---
+part: 4
+glow: left
+---
+
+<div class="eyebrow">Signal Spectra · The Core Intuition</div>
+
+# Sharp Edges Carry High Harmonics
+
+<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-2" style="height: 290px" alt="Left: a time-domain square wave built from its fundamental sine wave and the sum of odd harmonics 1 through 15. Right: discrete odd harmonic amplitudes falling slowly as 1/f.">
+
+<div class="say small text-center mt-3">
+
+A $50\ \text{MHz}$ digital clock does not live only at $50\ \text{MHz}$ — its sharp transitions generate strong harmonics at <span class="mark">$150,\ 250,\ 350\ \text{MHz}\dots$</span> right inside aviation and compliance bands.
+
+</div>
+
+<!--
+Clock 0:36 to 0:39 (3 min).
+Full-width figure. Keep it strictly conceptual today: Fourier synthesis tells us that sharp corners in time require high-frequency harmonics in frequency. Because short cables become efficient antennas at hundreds of megahertz, it is usually the 3rd, 5th, or 7th harmonic — not the clock fundamental — that fails an EMC test.
+-->
+
+---
+part: 4
+glow: right
+---
+
+<div class="eyebrow">Signal Spectra · Your First EMC Design Lever</div>
+
+# Slower Edges, Quieter Emissions
+
+<img :src="'figures/lecture1/trapezoid-bound.svg'" class="fig mt-2" style="height: 305px" alt="Left: one period of a trapezoidal clock comparing a fast edge (solid navy) and a slower edge (dashed teal). Right: log-log spectral envelope showing flat region, -20 dB/decade roll-off above f1 = 1/(pi tau), and steeper -40 dB/decade roll-off above f2 = 1/(pi tau_r).">
+
+<div class="say small text-center mt-3">
+
+Above the second corner $f_2 = 1/(\pi\tau_r)$, emissions roll off twice as fast ($-40\ \text{dB/dec}$): <span class="mark">never use a faster edge than your circuit actually needs.</span>
+
+</div>
+
+<!--
+Clock 0:39 to 0:43 (4 min).
+Full-width figure — every axis tick and corner label is now large and legible. Give the crisp engineering rule of thumb: pulse width tau sets the first corner f1 = 1/(pi tau); rise time tau_r sets the second corner f2 = 1/(pi tau_r). Slowing tau_r (for instance with a small series resistor or lower GPIO drive strength) shifts f2 to the left and quietly trims high-frequency harmonics without touching the clock rate.
+-->
+
+---
+part: 4
+glow: left
+---
+
+<div class="eyebrow">Design Philosophy · Engineering Hierarchy</div>
+
+# Where to Control Interference
+
+<img :src="'figures/lecture1/prevention.svg'" class="fig mt-4" style="height: 300px" alt="Three-step EMC control hierarchy across Source, Coupling path, and Receptor: 1 Suppress at the source (slow rise times, shrink loops); 2 Break the coupling path (increase spacing, add a metal shield); 3 Harden the receptor (filtering, differential signalling).">
+
+<p class="say small text-center" mt-4>Always follow the hierarchy <span class="mark">1 → 2 → 3</span>: suppressing noise at the source is cheaper, lighter, and more reliable than bolting shields on at the end.</p>
+
+<!--
+Clock 0:43 to 0:46 (3 min).
+Full-width figure. Great takeaway for Aerospace and Robotics students too: every extra metal shield adds mass, cost, and thermal headaches — good layout and sensible edge speeds come first.
+-->
+
+---
+part: 4
+glow: right
 ---
 
 <div class="eyebrow">Summary</div>
@@ -569,48 +493,56 @@ glow: left
 # Four Ideas to Carry Forward
 
 <div class="sum-grid">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span text-lg><b>EMC is a legal and safety requirement:</b> every failure decomposes into a <b>source</b>, a <b>coupling path</b>, and a <b>receptor</b>.</span></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div>
 
-**Four coupling paths:** common impedance ($I Z_g$), <span class="efield">capacitive</span> ($C_{12}\,dv/dt$), <span class="hfield">inductive</span> ($M\,di/dt$), and far-field radiation ($r \gg \lambda/2\pi$).
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-**Analytical insight:** capacitive crosstalk behaves as a high-pass filter; a trapezoidal clock rolls off at $-20$ then $-40\ \text{dB/dec}$ past $f_2 = 1/(\pi\tau_r)$.
+**Source – Path – Receptor:** every EMC failure requires all three; weaken or break any one to restore compatibility.
 
 </div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><span text-lg><b>Design hierarchy:</b> control rise times and return loops at the source first — before adding shields.</span></div>
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div>
+
+**Four coupling paths:** common impedance ($I Z_c$), <span class="efield">capacitive</span> ($C_{12}\,dv/dt$), <span class="hfield">inductive</span> ($M\,di/dt$), and far-field radiation.
+
+</div></div>
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div>
+
+**Fast edges drive emissions:** sharp digital transitions push harmonic energy far above the clock rate ($f_2 = 1/\pi\tau_r$).
+
+</div></div>
+  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div>
+
+**Design hierarchy:** control edges and return loops at the source first — before adding shields or filters.
+
+</div></div>
 </div>
 
-<p class="say small" mt-5>Next lecture: <span class="mark">Maxwell's equations</span> — deriving electric and magnetic coupling directly from the field laws.</p>
+<p class="say small" mt-4>Next lecture: <span class="mark">turning up the analytical volume</span> — deriving electric and magnetic coupling directly from Maxwell's equations.</p>
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 1 (§1.1–1.5, pp. 1–42), Ch. 2 (§2.1.2, §2.1.4, §2.2.4, pp. 55–82), Ch. 3 (§3.2.1–3.2.2, pp. 118–137), and Ch. 9 (§9.4.1, pp. 595–604).
+**Further reading — Paul (2nd ed.):** Ch. 1 (§1.1–1.5, pp. 1–42: EMC overview, history &amp; standards), Ch. 2 (§2.1.2, §2.1.4, pp. 55–72: conducted/radiated paths), and Ch. 3 (§3.2.1–3.2.2, pp. 118–137: trapezoidal clock spectra).
 
 </div>
 
 <!--
-Clock 0:48 to 0:50 (2 min).
-Calm, clean finish. Point students to Paul's exact chapters and the optional self-check exam question on the next slide.
+Clock 0:46 to 0:48 (2 min).
+Calm, unhurried close. Point students to the exact Clayton Paul reading for Week 1, and preview that Block 2 (Lectures 2 and 3) is where we bring in the full mathematical toolkit.
 -->
 
 ---
-part: 3
-glow: right
+part: 4
+glow: left
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+<div class="cues"><span class="cue calm">Self-Check · Conceptual Warm-Up</span></div>
 
-<div class="eyebrow">Self-Check · Trapezoidal Clock Spectrum</div>
+<div class="eyebrow">Before Lecture 2 · Check Your Intuition</div>
 
-# Review Question: Bounding a 25 MHz Clock
+# Quick Conceptual Review
 
 <div class="try mt-3" text-base>
 
-A $25\ \text{MHz}$ digital clock ($50\%$ duty cycle, amplitude $A = 3.3\ \text{V}$) has rise and fall times $\tau_r = 4\ \text{ns}$. **(a)** Calculate both spectral corner frequencies $f_1$ and $f_2$. *(4 marks)* **(b)** If a series resistor increases $\tau_r$ to $10\ \text{ns}$, by how many dB are harmonics above $80\ \text{MHz}$ reduced? *(4 marks)*
+A drone's flight controller sits $3\ \text{cm}$ from a brushless motor ESC (electronic speed controller) switching $30\ \text{A}$ pulses, causing occasional compass glitches. **(a)** Identify the **source**, **coupling path**, and **receptor**. **(b)** Is this primarily a conducted, near-field, or far-field problem? **(&#99;)** Name two practical design changes — one at the source and one on the path.
 
 </div>
 
@@ -618,36 +550,37 @@ A $25\ \text{MHz}$ digital clock ($50\%$ duty cycle, amplitude $A = 3.3\ \text{V
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$T = \frac{1}{25\ \text{MHz}} = 40\ \text{ns} \;\Rightarrow\; \tau = 20\ \text{ns}, \qquad f_1 = \frac{1}{\pi\tau} = \mathbf{15.9\ \text{MHz}}$$
+**Source:** ESC switching stage &nbsp;·&nbsp; **Receptor:** magnetometer / compass
 
 </div>
 <div class="dwhy">
 
-**(a) First corner:** $50\%$ duty cycle sets pulse width $\tau = T/2$ *(2 marks)*
+**(a) Triad:** large switching $di/dt$ currents in the ESC power loop disturb the sensitive magnetic sensor
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$f_2 = \frac{1}{\pi\tau_r} = \frac{1}{\pi(4\ \text{ns})} = \mathbf{79.6\ \text{MHz}}, \qquad f_2' = \frac{1}{\pi(10\ \text{ns})} = \mathbf{31.8\ \text{MHz}}$$
+**Near-field magnetic (inductive)** &nbsp;($3\ \text{cm} \ll \lambda/2\pi$)
 
 </div>
 <div class="dwhy">
 
-**(a–b) Second corner** shifts down by $2.5\times$ when $\tau_r$ slows $4 \to 10\ \text{ns}$ *(3 marks)*
+**(b) Regime:** at kHz–MHz switching rates, $3\ \text{cm}$ is deep in the near field (plus possible shared-ground conduction)
 
 </div>
 </div>
 <div v-click="3" class="dcheck">
 
-**(b) High-frequency reduction ($f > 79.6\ \text{MHz}$):** envelope scales as $1/\tau_r$, giving $20\log_{10}(10/4) = \mathbf{8.0\ \text{dB}}$ reduction *(3 marks)*. **Examiner's tip:** always check that $\tau_r \ll \tau$ (here $10\ \text{ns} < 20\ \text{ns}$, leaving a valid flat top).
+**(&#99;) Practical fixes:** *(Source)* twist the ESC power/return wires tightly to collapse the current loop area, and add local decoupling capacitors right at the ESC; *(Path)* separate the compass onto a mast away from the power bus and route power &amp; sensor returns separately.
 
 </div>
 </div>
 
 <!--
-Optional in-class walkthrough or independent post-lecture exam practice. Click step-by-step to verify against hand working.
+Clock 0:48 to 0:50 (2 min).
+Friendly, zero-algebra conceptual check that ties directly to aerospace/robotics and reinforces the three-element model before students leave Week 1.
 -->
 
 ---
@@ -659,4 +592,4 @@ chrome: false
 
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
-<div class="cv-sub">Next: Maxwell's equations in integral form</div>
+<div class="cv-sub">Next: Maxwell's equations in integral form (Block 2)</div>
