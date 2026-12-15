@@ -624,7 +624,7 @@ Next lecture: adding conductivity $\sigma$ — <span class="mark">lossy media an
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** App. B (§B.5, §B.6.1, §B.6.3, pp. 909–922), Ch. 2 (§2.2.1, §2.2.4). &nbsp; **Companions:** **Ott (2009)** §6.1–6.2 (pp. 238–243: near/far fields &amp; wave impedance); **Sevgi (2017)** §5.5 (pp. 146–148).
+**Further reading — Paul et al. (3rd ed.):** App. B (§B.5, §B.6.1, §B.6.3, pp. 725–738), Ch. 2 (§2.2.1, §2.2.4, pp. 62–63). &nbsp; **Companions:** **Ott (2009)** §6.1–6.2 (pp. 238–243: wave impedance); **Sevgi (2017)** §5.5 (pp. 146–148).
 
 </div>
 

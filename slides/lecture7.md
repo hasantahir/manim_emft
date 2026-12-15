@@ -522,7 +522,7 @@ glow: left
 |---|---|---|---|
 | **FDTD** *(Time domain)* | CST Studio, OpenEMS | Central differences in space &amp; time (Yee lattice, Lecture 4) | Broadband transient EMI, full-chassis shielding &amp; slots (one run $\to$ FFT) |
 | **FEM** *(Frequency domain)* | Ansys HFSS, COMSOL | Tetrahedral finite elements solving $\nabla\times\nabla\times\vec{E} - k^2\vec{E} = 0$ | Curved connectors, vias, cavities, high-$Q$ filters at discrete frequencies |
-| **MoM** *(Surface integral)* | FEKO, NEC | Discretises *only* metal surfaces &amp; wires (no air-box mesh) | Wire harnesses, car-body antennas, open-area radiation |
+| **MoM** *(Surface integral)* | FEKO, NEC *(Paul 3e §7.8)* | Discretises *only* metal surfaces &amp; wires (no air-box mesh) | Wire harnesses, car-body antennas, open-area radiation |
 
 </div>
 
@@ -573,7 +573,7 @@ glow: right
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** App. B (§B.3, §B.7), Ch. 7 (§7.6.1), Ch. 11 (§11.2.4–11.2.5). &nbsp; **Companions:** **Ott (2009)** §10.6 (pp. 391–409: plane current distribution), §16.1–16.3 (pp. 622–635: slots &amp; stackup); **Sevgi (2017)** §10.6; Ulaby Ch. 4.
+**Further reading — Paul et al. (3rd ed.):** App. B (§B.3, §B.7, pp. 720–724, 741–744), Ch. 7 (§7.6.1, §7.8), Ch. 11 (§11.2.4–11.2.5, pp. 621–629). &nbsp; **Companions:** **Ott (2009)** §10.6, §16.1–16.3; **Sevgi (2017)** §10.6; Ulaby Ch. 4.
 
 </div>
 

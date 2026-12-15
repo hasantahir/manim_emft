@@ -530,7 +530,7 @@ glow: right
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** App. B (§B.6.2, §B.6.4–B.6.5, pp. 918–927), Ch. 5 (§5.1.1, §5.2). &nbsp; **Companions:** **Ott (2009)** §5.5 (pp. 208–215: AC wire resistance), §6.4, §6.8 (pp. 260–265: magnetic shields); **Sevgi (2017)** §3.3, §4.2.1.
+**Further reading — Paul et al. (3rd ed.):** App. B (§B.6.2, §B.6.4–B.6.5, pp. 734–741), Ch. 5 (§5.1.1, §5.2, §5.7, pp. 223–235, 255–258). &nbsp; **Companions:** **Ott (2009)** §5.5, §6.4, §6.8; **Sevgi (2017)** §3.3, §4.2.1.
 
 </div>
 

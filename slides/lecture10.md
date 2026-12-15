@@ -529,7 +529,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 7 (§7.2–7.5), Ch. 8 (§8.1). &nbsp; **Companions:** **Ott (2009)** §5.7 (pp. 225–233: ferrites), §12.3–12.4, §18.8 (pp. 711–713: crash cart); **Sevgi (2017)** §4.6, §5.2, §10.2.3.
+**Further reading — Paul et al. (3rd ed.):** Ch. 5 (§5.8–5.9, pp. 258–264: ferrites), Ch. 7 (§7.2–7.5, §7.8, pp. 332–368, 388–390), Ch. 8 (§8.1, pp. 398–414), Ch. 11 (§11.5). &nbsp; **Companions:** **Ott (2009)** §5.7, §12.3–12.4, §18.8; **Sevgi (2017)** §4.6, §5.2, §10.2.3.
 
 </div>
 

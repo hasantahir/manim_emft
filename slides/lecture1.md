@@ -164,12 +164,12 @@ glow: left
     <div class="numrow"><span class="big-number text-gradient" text-3xl>2</span><div text-base><b>EM transmission line:</b> waves &amp; reflections on guided structures</div></div>
     <div class="numrow"><span class="big-number text-gradient" text-3xl>3</span><div text-base><b>Step response:</b> fast edges, impedance mismatch &amp; ringing</div></div>
   </div>
-  <p class="footnote mt-4">All three labs run concurrently; each report answers the <b><i>bold italic</i></b> questions in the lab sheet.</p>
+  <p class="footnote mt-4">All three labs run concurrently; each report answers the <b><i>bold italic</i></b> questions (see Paul 3rd ed. App. D.2 for LTspice lab checks).</p>
 </div>
 <div>
   <div class="label">Core Textbook &amp; Companions</div>
   <ul class="mt-3 space-y-1.5" text-sm>
-    <li><b>C. R. Paul</b>, <i>Introduction to Electromagnetic Compatibility</i> (2nd ed., Wiley) — <b>core textbook</b>; exact readings on every summary slide.</li>
+    <li><b>C. R. Paul, R. C. Scully &amp; M. A. Steffka</b>, <i>Introduction to EMC</i> (<b>3rd ed., Wiley, 2023</b>) — <b>core textbook</b>; exact page readings on every summary slide.</li>
     <li><b>H. W. Ott</b>, <i>Electromagnetic Compatibility Engineering</i> (Wiley, 2009) — practical grounding, shielding, passives &amp; PCB layout.</li>
     <li><b>L. Sevgi</b>, <i>A Practical Guide to EMC Engineering</i> (Artech House, 2017) — compliance testing, antennas &amp; systems design.</li>
     <li><b>F. T. Ulaby</b> (fields &amp; BVPs) · <b>D. M. Pozar</b> (Smith chart &amp; RF) · <a href="https://learnemc.com/">learnemc.com</a>.</li>
@@ -179,7 +179,7 @@ glow: left
 
 <!--
 Clock 0:08 to 0:10 (2 min).
-Point out that Clayton Paul (2nd ed.) is the main course textbook and that every lecture's summary slide lists exact sections and page numbers for follow-up reading.
+Point out that Paul, Scully & Steffka (3rd ed., Wiley, 2023) is the core course textbook (with Ott 2009 and Sevgi 2017 as practical companions), and that every lecture's summary slide plus the Reading & Lab Guide PDF lists exact sections and page numbers.
 -->
 
 ---
@@ -279,7 +279,7 @@ glow: left
 <div>
   <div class="label">Why EMC Is Mandatory</div>
   <ul class="mt-3 space-y-2" text-base>
-    <li><b>Legal gate to market:</b> EU Directive <b>2014/30/EU</b>, UK <b>UKCA / OFCOM</b>, and US <b>FCC</b> (CISPR 32) mandate compliance before sale.</li>
+    <li><b>Legal gate to market:</b> EU Directive <b>2014/30/EU</b>, UK <b>UKCA / OFCOM</b>, and US <b>FCC</b> (<b>CISPR 32</b>, up to 5th harmonic / 40 GHz; 54 dBµV/m AV above 1 GHz).</li>
     <li><b>Safety-critical sectors:</b> avionics (<b>RTCA DO-160</b>), defence (<b>MIL-STD-461G / DEFSTAN 59-411</b>), and automotive (<b>CISPR 25</b>).</li>
     <li><b>Systems vs. crisis design:</b> building EMC into the PCB costs pennies; band-aid fixes after chamber failure delay launch by months.</li>
   </ul>
@@ -520,7 +520,7 @@ glow: right
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 1 (§1.1–1.5, pp. 1–42), Ch. 2 (§2.1.2–2.1.4), Ch. 3 (§3.2, pp. 118–137). &nbsp; **Companions:** **Ott (2009)** Ch. 1 (pp. 3–38: regulations &amp; coupling paths); **Sevgi (2017)** Ch. 1 (pp. 1–32: 30 MHz boundary, Crisis vs. Systems approach).
+**Further reading — Paul, Scully &amp; Steffka (3rd ed.):** Ch. 1 (§1.1–1.3, pp. 1–30), Ch. 2 (§2.1.2–2.1.4, pp. 40–54), Ch. 3 (§3.2, pp. 93–111), App. E (pp. 823–826). &nbsp; **Companions:** **Ott (2009)** Ch. 1; **Sevgi (2017)** Ch. 1.
 
 </div>
 

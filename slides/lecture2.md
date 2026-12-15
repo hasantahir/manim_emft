@@ -724,7 +724,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** App. B (§B.2.1–B.2.3, pp. 881–900), Ch. 5 (§5.1.2), Ch. 9 (§9.8). &nbsp; **Companions:** **Ott (2009)** Ch. 2 (§2.1–2.4, §2.12, pp. 44–55, 75–79: cabling &amp; twisted pair), §18.3 (current probes); **Sevgi (2017)** §3.2, §8.6.1.
+**Further reading — Paul et al. (3rd ed.):** App. B (§B.2.1–B.2.3, pp. 701–718), Ch. 5 (§5.1.2, pp. 229–230), Ch. 9 (§9.6, pp. 529–549: twisted wires). &nbsp; **Companions:** **Ott (2009)** Ch. 2 (§2.1–2.4, §2.12), §18.3; **Sevgi (2017)** §3.2, §8.6.1.
 
 </div>
 

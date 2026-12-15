@@ -494,7 +494,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 4 (§4.5, pp. 260–273), Ch. 7 (§7.4.5). &nbsp; **Companions:** **Ott (2009)** §5.6 (pp. 215–225: transmission lines); **Sevgi (2017)** §4.8 (pp. 89–95: S-parameters), §10.7.4 (pp. 280–286: matching); Pozar Ch. 2 &amp; 5.
+**Further reading — Paul et al. (3rd ed.):** Ch. 4 (§4.4–4.5, pp. 170–210: signal integrity &amp; phasor TLs), Ch. 7 (§7.4.5, pp. 362–365). &nbsp; **Companions:** **Ott (2009)** §5.6; **Sevgi (2017)** §4.8, §10.7.4; Pozar Ch. 2 &amp; 5.
 
 </div>
 

@@ -596,7 +596,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 7 (§7.6.2), Ch. 10 (§10.1–10.5, pp. 713–750). &nbsp; **Companions:** **Ott (2009)** §2.15 (pp. 84–94: pigtails), §6.10–6.17 (pp. 267–296: vents, gaskets &amp; cavities); **Sevgi (2017)** §7.3, §10.3–10.4.
+**Further reading — Paul et al. (3rd ed.):** Ch. 7 (§7.6.2, pp. 368–376), Ch. 9 (§9.5.4, pp. 518–519: pigtails), Ch. 10 (§10.1–10.5, pp. 557–590). &nbsp; **Companions:** **Ott (2009)** §2.15, §6.10–6.17; **Sevgi (2017)** §7.3, §10.3–10.4.
 
 </div>
 

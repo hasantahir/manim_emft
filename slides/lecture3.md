@@ -687,7 +687,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** App. A &amp; B (§B.1–B.4), Ch. 1 (§1.4), Ch. 11 (§11.1). &nbsp; **Companions:** **Ott (2009)** §3.1.7 (pp. 119–120: grounding myths), §5.1–5.5 (pp. 194–215: real passives); **Sevgi (2017)** §4.2, §4.5 (pp. 66–87).
+**Further reading — Paul et al. (3rd ed.):** App. A (pp. 683–692), App. B (§B.1–B.4, pp. 694–725), Ch. 1 (§1.2, pp. 9–16), Ch. 5 (§5.3–5.6), Ch. 11 (§11.1, pp. 597–605). &nbsp; **Companions:** **Ott (2009)** §3.1.7, §5.1–5.5; **Sevgi (2017)** §4.2, §4.5.
 
 </div>
 

@@ -527,7 +527,7 @@ $$AF\,[\text{dB/m}] = 20\log_{10} f_{\text{MHz}} - G_{\text{dBi}} - 29.79 \quad 
 
 <div class="dcheck mt-2.5">
 
-**Chamber check ($100\ \text{MHz}$ dipole, $G = 2.15\ \text{dBi}$):** $AF = 40 - 2.15 - 29.79 = \mathbf{8.1\ \text{dB/m}}$. A receiver reading $35\ \text{dB}\mu\text{V}$ ($+1\ \text{dB}$ cable loss) gives $E = \mathbf{44.1\ \text{dB}\mu\text{V/m}}$ — **FAILS** $40\ \text{dB}\mu\text{V/m}$!
+**Chamber check ($100\ \text{MHz}$ dipole, $G = 2.15\ \text{dBi}$):** $AF = 40 - 2.15 - 29.79 = \mathbf{8.1\ \text{dB/m}}$. In $50\ \Omega$, $\text{dB}\mu\text{V} = \text{dBm} + 107$ *(Paul 3e Eq. 1.72)*: reading $-72\ \text{dBm}$ ($35\ \text{dB}\mu\text{V}$) $+1\ \text{dB}$ cable loss gives $E = \mathbf{44.1\ \text{dB}\mu\text{V/m}}$ — **FAILS** $40\ \text{dB}\mu\text{V/m}$!
 
 </div>
 </div>
@@ -588,7 +588,7 @@ glow: left
 
 <div class="reading">
 
-**Further reading — Paul (2nd ed.):** Ch. 7 (§7.1.1, pp. 421–426), Ch. 2 (§2.1.6). &nbsp; **Companions:** **Ott (2009)** §12.1, §18.9 (pp. 465–470, 713–716); **Sevgi (2017)** §5.3.1, §5.6 (pp. 112–113, 149–152: Antenna Factor &amp; EMC antennas).
+**Further reading — Paul et al. (3rd ed.):** Ch. 1 (§1.3, p. 28: dBm/dBµV), Ch. 2 (§2.1.6, pp. 60–62), Ch. 7 (§7.1.1, §7.4.3, §7.7, pp. 325–330, 356–359, 381–388). &nbsp; **Companions:** **Ott (2009)** §12.1, §18.9; **Sevgi (2017)** §5.3.1, §5.6.
 
 </div>
 
