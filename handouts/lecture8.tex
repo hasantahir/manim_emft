@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage{eng3023-handout}
+
+\begin{document}
+\handouttitle{Lecture 8}{The Smith Chart and Matching Networks}{Impedance matching as trajectories on circles}
+
+\begin{outcomes}
+  \item Compute the reflection coefficient, VSWR, return loss and mismatch loss of a load.
+  \item Derive the constant-$r$ circles and constant-$x$ arcs of the Smith chart from the bilinear map $\Gamma = (z-1)/(z+1)$.
+  \item Read impedances and admittances from the chart, and convert between them by a half-turn.
+  \item Predict the trajectory produced by adding a series or shunt inductor or capacitor.
+  \item Design both L-network solutions for a given load and convert them to component values.
+  \item Use a length of line as a rotation on the chart, design a single-stub match, and judge the bandwidth of a match.
+\end{outcomes}
+
+\noindent Lecture~6 showed that a wave meeting a change of impedance is partly reflected. The same is true of a signal arriving at a load whose impedance differs from the reference impedance $Z_0$ of the system (normally \SI{50}{\ohm}): part of the incident power comes back, less reaches an antenna, and interconnects ring. A \emph{matching network} of lossless reactive elements transforms the load to $Z_0$ at the design frequency. The Smith chart turns that design into a geometric construction with two arcs. This handout derives the chart, then uses it to design matching networks.
+
+\handouttoc
+
+%======================================================================
+\section{The reflection coefficient of a load}
+
+A load $Z_L$ terminating a system of reference impedance $Z_0$ reflects a fraction of the incident wave given by the same expression as for a plane wave at a boundary:
+\begin{equation}
+\Gamma = \frac{Z_L - Z_0}{Z_L + Z_0} = \frac{z - 1}{z + 1} = |\Gamma|\,\e^{\je\theta_\Gamma},\qquad z = \frac{Z_L}{Z_0} = r + \je x .
+\label{eq:gamma}
+\end{equation}
+Working with the \textbf{normalised impedance} $z$ makes every result independent of the particular $Z_0$. From $|\Gamma|$ follow the figures quoted on datasheets:
+\begin{keyresult}[Figures of merit of a load]
+\begin{gather}
+\text{VSWR} = \frac{1+|\Gamma|}{1-|\Gamma|},\qquad
+RL = -20\log_{10}|\Gamma|\ \text{dB},\\
+\frac{P_\text{del}}{P_\text{inc}} = 1 - |\Gamma|^2,\qquad
+ML = -10\log_{10}(1-|\Gamma|^2)\ \text{dB}.
+\end{gather}
+\end{keyresult}
+$RL$ is the return loss (a large number is good) and $ML$ the mismatch loss. A vector network analyser measures $\Gamma$ directly as $S_{11}$.
+
+\begin{table}[ht]
+\centering
+\caption{Reference loads.}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Load & $z$ & $\Gamma$ & VSWR & $RL$ \\
+\midrule
+Matched & 1 & 0 & 1 & $\infty$ \\
+Short circuit & 0 & $-1$ & $\infty$ & \SI{0}{dB} \\
+Open circuit & $\infty$ & $+1$ & $\infty$ & \SI{0}{dB} \\
+\SI{100}{\ohm} on \SI{50}{\ohm} & 2 & $1/3$ & 2 & \SI{9.5}{dB} \\
+Any passive load & $r\ge0$ & $|\Gamma|\le1$ & $\ge1$ & $\ge\SI{0}{dB}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}{A chip antenna}
+A \SI{2.4}{GHz} chip antenna measures $Z_L = 20 + \je40\,\si{\ohm}$. What fraction of the incident power is reflected from a \SI{50}{\ohm} feed?
+
+\solution $\Gamma = (-30 + \je40)/(70 + \je40)$, so $|\Gamma| = 50/80.6 = 0.62$. Then $|\Gamma|^2 = 0.38$: 38\% of the power is reflected, a mismatch loss of \SI{2.1}{dB}, and VSWR $= 4.3$. Section~\ref{sec:lmatch} matches this load with two components.
+\end{example}
+
+\subsection{\texorpdfstring{$\Gamma$}{Gamma} seen along a line}
+
+If the load is reached through a length $d$ of line of characteristic impedance $Z_0$, the reflection coefficient seen at the input is
+\begin{equation}
+\Gamma(d) = \Gamma_L\,\e^{-\je2\beta d}.
+\label{eq:rot}
+\end{equation}
+Its magnitude is unchanged (the line is lossless) but its angle decreases by $2\beta d$: the point \emph{rotates clockwise} about the origin of the $\Gamma$ plane, one full turn for every half-wavelength. This is the only transmission-line result we need here.
+
+\video{P5-41}{\emph{Reflection on a line} shows the reflected wave and $\Gamma(d)$ turning as the observer moves towards the generator.}
+
+%======================================================================
+\section{The Smith chart}
+
+\subsection{The map from \texorpdfstring{$z$}{z} to \texorpdfstring{$\Gamma$}{Gamma}}
+
+Equation~\eqref{eq:gamma} is a \emph{bilinear} (M\"obius) map. It sends the whole right half of the $z$ plane ($r\ge0$, every passive load) into the unit disc $|\Gamma|\le1$. The Smith chart is simply the grid of lines of constant $r$ and constant $x$ drawn in the $\Gamma$ plane.
+
+Write $\Gamma = u + \je v$ and invert~\eqref{eq:gamma}: $z = (1+\Gamma)/(1-\Gamma)$. Separating real and imaginary parts,
+\[
+r = \frac{1 - u^2 - v^2}{(1-u)^2 + v^2},\qquad x = \frac{2v}{(1-u)^2 + v^2}.
+\]
+Rearranging each into the equation of a circle:
+\begin{keyresult}[Smith-chart circles]
+\begin{align}
+\text{constant } r:&\quad \Big(u - \frac{r}{1+r}\Big)^2 + v^2 = \Big(\frac{1}{1+r}\Big)^2, &\text{centre }\Big(\frac{r}{1+r},\,0\Big),\ \text{radius }\frac{1}{1+r};\\
+\text{constant } x:&\quad (u-1)^2 + \Big(v - \frac1x\Big)^2 = \Big(\frac1x\Big)^2, &\text{centre }\Big(1,\,\frac1x\Big),\ \text{radius }\frac{1}{|x|}.
+\end{align}
+\end{keyresult}
+Every constant-$r$ circle passes through the open-circuit point $\Gamma = 1$, as does every constant-$x$ arc. The $r = 0$ circle is the rim, $|\Gamma| = 1$; the centre is $z = 1$, the match. Inductive loads ($x>0$) lie in the upper half, capacitive loads in the lower half.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[3.2]
+  \fill[ink] (-\SR,0) circle (0.08) node[left] {\small short};
+  \fill[ink] (\SR,0) circle (0.08) node[right] {\small open};
+  \fill[gold] (0,0) circle (0.08);
+  % load 1.2 + j0.6
+  \pgfmathsetmacro{\gm}{\SR*0.277}
+  \draw[teal, dashed, line width=0.9pt] (0,0) circle (\gm);
+  \draw[teal, ->, line width=1.2pt] (0,0) -- \zpt{1.2}{0.6};
+  \fill[white, draw=ink, line width=1pt, fill=gold] \zpt{1.2}{0.6} circle (0.09);
+  \node[anchor=south west, font=\small] at \zpt{1.2}{0.6} {$z = 1.2 + \je0.6$};
+  \fill[teal] (\gm,0) circle (0.06);
+  \node[teal, font=\small, anchor=north] at (\gm+0.25,-0.05) {VSWR};
+  \node[lbl, text=teal, align=left, anchor=west] at (4.4,2.4) {upper half: inductive, $x>0$};
+  \node[lbl, text=teal, align=left, anchor=west] at (4.4,-2.4) {lower half: capacitive, $x<0$};
+  \node[lbl, align=left, anchor=west] at (4.4,0.9) {rim: $|\Gamma| = 1$, $r = 0$};
+  \node[lbl, align=left, anchor=west] at (4.4,0.3) {centre: $z = 1$, matched};
+  \node[lbl, align=left, anchor=west, text width=46mm] at (4.4,-0.6) {dashed: constant $|\Gamma|$; it crosses the right-hand axis at $r = $ VSWR};
+\end{tikzpicture}
+\caption{The impedance Smith chart, with the load $Z_L = 60 + \je30\,\si{\ohm}$ on \SI{50}{\ohm}.}
+\label{fig:smith}
+\end{figure}
+
+\video{P5-42}{\emph{M\"obius map} bends the grid of the right half $z$-plane, point by point, into the disc.}
+
+\subsection{Reading the chart}
+
+\begin{example}{Reading a load}
+Plot $Z_L = 60 + \je30\,\si{\ohm}$ on a \SI{50}{\ohm} chart and read $|\Gamma|$, its angle and the VSWR.
+
+\solution Normalise: $z = 1.2 + \je0.6$. The point lies on the $r = 1.2$ circle and the $x = 0.6$ arc (Figure~\ref{fig:smith}). Its distance from the centre, as a fraction of the rim radius, is $|\Gamma| = 0.28$, and its angle is $56^\circ$ (by calculation, $\Gamma = (0.2+\je0.6)/(2.2+\je0.6)$). A circle centred on the chart through the point crosses the right-hand axis at $r = 1.77$, which is the VSWR: on the real axis to the right of the centre $z = r = (1+|\Gamma|)/(1-|\Gamma|)$. Every load on that circle shares the same $|\Gamma|$, VSWR and return loss.
+\end{example}
+
+\video{P5-43}{\emph{Reading the chart} plots a short, a match, an open and then $60 + \je30\,\si{\ohm}$, reading $|\Gamma|$ with a compass.}
+
+\subsection{Admittances are a half-turn away}
+
+Shunt elements add admittances, so we also need $y = 1/z = g + \je b$. Since
+\[
+\frac{y-1}{y+1} = \frac{1/z - 1}{1/z + 1} = -\frac{z-1}{z+1} = -\Gamma,
+\]
+the admittance of a load is found by rotating its impedance point through $180^\circ$ about the centre. Equivalently, keep the point fixed and rotate the whole grid by $180^\circ$: that rotated grid is the \textbf{admittance chart}, on which the same dot reads $g + \je b$. A combined \emph{ZY chart} overlays both grids. On the admittance grid, capacitive susceptance ($b>0$) lies in the lower half and inductive in the upper half.
+
+\video{P5-45}{\emph{Admittance chart} turns the grid by half a revolution.}
+
+%======================================================================
+\section{Lumped-element trajectories}
+
+A lossless reactance added in \textbf{series} changes $x$ but not $r$, so the point moves along its constant-$r$ circle. A lossless susceptance added in \textbf{shunt} changes $b$ but not $g$, so the point moves along its constant-$g$ circle (Figure~\ref{fig:moves}). The directions follow from the signs: a series inductor adds $+\je x$ (up, clockwise round the open circuit), a shunt capacitor adds $+\je b$ (down on the chart, also clockwise).
+
+\begin{table}[ht]
+\centering
+\caption{Trajectories of lossless lumped elements on the impedance chart.}
+\label{tab:moves}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Element & Adds & Moves along & Direction & Value at $\omega$ \\
+\midrule
+Series $L$ & $+\je x$ & constant-$r$ circle & clockwise & $L = xZ_0/\omega$ \\
+Series $C$ & $-\je x$ & constant-$r$ circle & anticlockwise & $C = 1/(\omega|x|Z_0)$ \\
+Shunt $C$ & $+\je b$ & constant-$g$ circle & clockwise & $C = b/(\omega Z_0)$ \\
+Shunt $L$ & $-\je b$ & constant-$g$ circle & anticlockwise & $L = Z_0/(\omega|b|)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[3.0]
+  \fill[ink] \zpt{0.5}{0} circle (0.08);
+  \node[anchor=north east, font=\small] at \zpt{0.5}{0} {$z = 0.5$};
+  \draw[seriesc, line width=1.6pt, ->] plot[domain=0:1.2, samples=40] ({\SR*gre(0.5,\x)},{\SR*gim(0.5,\x)});
+  \draw[seriesc!60, line width=1.6pt, ->, dashed] plot[domain=0:-1.2, samples=40] ({\SR*gre(0.5,\x)},{\SR*gim(0.5,\x)});
+  \draw[shuntc, line width=1.6pt, ->] plot[domain=0:1.2, samples=40] ({-\SR*gre(2,\x)},{-\SR*gim(2,\x)});
+  \draw[shuntc!60, line width=1.6pt, ->, dashed] plot[domain=0:-1.2, samples=40] ({-\SR*gre(2,\x)},{-\SR*gim(2,\x)});
+  \node[lbl, anchor=west, text width=50mm, align=left] at (4.2,1.4) {\textcolor{seriesc}{\rule[2pt]{14pt}{1.6pt}} series $L$ (up)\\ \textcolor{seriesc!60}{\rule[2pt]{5pt}{1.6pt}\,\rule[2pt]{5pt}{1.6pt}} series $C$ (down)\\[3pt] constant-$r$ circle};
+  \node[lbl, anchor=west, text width=50mm, align=left] at (4.2,-1.4) {\textcolor{shuntc}{\rule[2pt]{14pt}{1.6pt}} shunt $C$ (down)\\ \textcolor{shuntc!60}{\rule[2pt]{5pt}{1.6pt}\,\rule[2pt]{5pt}{1.6pt}} shunt $L$ (up)\\[3pt] constant-$g$ circle};
+\end{tikzpicture}
+\caption{Four lossless elements added to $z = 0.5$ trace four distinct arcs.}
+\label{fig:moves}
+\end{figure}
+
+\video{P5-46}{\emph{Element moves} adds each of the four elements to $z = 0.5$ in turn.}
+
+%======================================================================
+\section{L-network matching}
+\label{sec:lmatch}
+
+\subsection{The strategy}
+
+An L-network uses two reactive elements, one in shunt and one in series. Work backwards from the goal. If the element nearest the source is in \emph{series}, its arc must end at the centre, and a series element moves along a constant-$r$ circle, so the final arc lies on the $r = 1$ circle. The first (shunt) element must therefore carry the load along its constant-$g$ circle until it meets the $r = 1$ circle. The mirror-image design (series element at the load, then shunt) ends on the $g = 1$ circle.
+
+\begin{keyresult}[Choosing the topology]
+\begin{itemize}
+  \item If $g_L < 1$ (the load lies outside the $g = 1$ circle): shunt element next to the load, then series. The constant-$g$ circle meets $r = 1$ at two points, giving two solutions.
+  \item If $r_L < 1$ (outside the $r = 1$ circle): series element next to the load, then shunt.
+  \item Loads outside both circles admit all four networks; choose by component values, whether a d.c.\ path is needed, or bandwidth.
+\end{itemize}
+\end{keyresult}
+
+\begin{example}{Matching $20 + \je40\,\si{\ohm}$ to \SI{50}{\ohm} at \SI{1}{GHz}}
+Design both shunt-first L-networks.
+
+\solution Normalise: $z_L = 0.4 + \je0.8$, so $y_L = 1/z_L = 0.5 - \je1.0$. Since $g_L = 0.5 < 1$, a shunt-first network works. The $g = 0.5$ circle meets the $r = 1$ circle where $y = 0.5\pm\je0.5$ (check: $1/(0.5+\je0.5) = 1 - \je1$, which has $r = 1$). $Z_0 = \SI{50}{\ohm}$ and $\omega = 2\pi\times10^9$.
+
+\emph{Solution 1.} Shunt $\Delta b = +1.5$ (capacitor) takes $y$ to $0.5 + \je0.5$, i.e.\ $z = 1 - \je1$. A series $\Delta x = +1$ (inductor) reaches the centre:
+\[
+C = \frac{1.5}{\omega\times50} = \SI{4.77}{pF},\qquad L = \frac{1\times50}{\omega} = \SI{7.96}{nH}.
+\]
+\emph{Solution 2.} Shunt $\Delta b = +0.5$ takes $y$ to $0.5 - \je0.5$, i.e.\ $z = 1 + \je1$. A series $\Delta x = -1$ (capacitor) reaches the centre:
+\[
+C_\text{shunt} = \frac{0.5}{\omega\times50} = \SI{1.59}{pF},\qquad C_\text{series} = \frac{1}{\omega\times1\times50} = \SI{3.18}{pF}.
+\]
+Solution~2 uses two capacitors and blocks d.c.; solution~1 passes d.c.\ through the inductor.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[3.3]
+  \draw[ink!45, line width=0.8pt, dashed] (0.5*\SR,0) circle (0.5*\SR);
+  \node[ink!70, font=\scriptsize, fill=white, inner sep=1pt] at (0.5*\SR,0.62*\SR) {$r = 1$};
+  \draw[ink!45, line width=0.8pt, dashed] ({-\SR/3},0) circle ({2*\SR/3});
+  \node[ink!70, font=\scriptsize, fill=white, inner sep=1pt] at ({-\SR/3},{-0.72*\SR}) {$g = 0.5$};
+  % solution 1: shunt C from b=-1 to b=+0.5 along g=0.5, then series L from x=-1 to 0 along r=1
+  \draw[shuntc, line width=1.8pt, ->] plot[domain=-1:0.5, samples=50] ({-\SR*gre(0.5,\x)},{-\SR*gim(0.5,\x)});
+  \draw[seriesc, line width=1.8pt, ->] plot[domain=-1:0, samples=50] ({\SR*gre(1,\x)},{\SR*gim(1,\x)});
+  % solution 2
+  \draw[shuntc!55, line width=1.4pt, dashed, ->] plot[domain=-1:-0.5, samples=30] ({-\SR*gre(0.5,\x)},{-\SR*gim(0.5,\x)});
+  \draw[seriesc!55, line width=1.4pt, dashed, ->] plot[domain=1:0, samples=50] ({\SR*gre(1,\x)},{\SR*gim(1,\x)});
+  \fill[ink] \zpt{0.4}{0.8} circle (0.09) node[above left, font=\small] {$z_L$};
+  \fill[gold] (0,0) circle (0.08);
+  \node[lbl, anchor=west, text width=52mm, align=left] at (4.3,1.0) {Solution 1 (solid):\\ shunt $C$ along $g = 0.5$, then series $L$ along $r = 1$.};
+  \node[lbl, anchor=west, text width=52mm, align=left] at (4.3,-1.0) {Solution 2 (dashed):\\ shunt $C$ to $1 + \je1$, then series $C$.};
+\end{tikzpicture}
+\caption{The two shunt-first L-networks for $z_L = 0.4 + \je0.8$.}
+\label{fig:lmatch}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{circuitikz}[scale=0.9, transform shape]
+  \draw (0,0) to[sV, l={\SI{50}{\ohm} source}] (0,2.4) -- (1,2.4) to[L, l={\SI{7.96}{nH}}, *-*] (3.6,2.4) -- (5.6,2.4) to[generic, l={$Z_L = 20 + \je40\,\si{\ohm}$}] (5.6,0) -- (0,0);
+  \draw (3.6,2.4) to[C, l_={\SI{4.77}{pF}}, -*] (3.6,0);
+  \node[lbl, font=\small] at (1.7,3.4) {$Z_\text{in} = \SI{50}{\ohm}$ here};
+\end{circuitikz}
+\caption{Solution 1 as a circuit: the shunt element sits next to the load.}
+\end{figure}
+
+\video{P5-47}{\emph{L-network match} draws both solutions for $20 + \je40\,\si{\ohm}$.}
+
+\begin{inpractice}[a live demonstration]
+A \SI{200}{\ohm} resistor on a \SI{50}{\ohm} NanoVNA sits at $r = 4$. Soldering a capacitor across it moves the point clockwise along $g = 0.25$ to $1 - \je1.73$ on the $r = 1$ circle, and a series inductor then climbs the $r = 1$ circle to the centre. With $Q = \sqrt{200/50 - 1} = 1.73$, at \SI{10}{MHz} the values are $C = Q/(\omega\times200) = \SI{138}{pF}$ and $L = Q\times50/\omega = \SI{1.38}{\micro H}$; standard \SI{150}{pF} and \SI{1.5}{\micro H} parts give a VSWR below 1.2.
+\end{inpractice}
+
+\begin{deeper}[the L-network formula and its \texorpdfstring{$Q$}{Q}]
+For a resistive load $R_L > Z_0$, the chart construction reduces to a formula. The shunt element must turn $R_L$ into a series combination $Z_0 + \je X$, which requires the \emph{loaded} quality factor $Q = \sqrt{R_L/Z_0 - 1}$; then $|B| = Q/R_L$ and $|X| = QZ_0$. The same $Q$ governs bandwidth: the fractional bandwidth of an L-match is roughly $1/Q$, so transforming a large impedance ratio in one step is inherently narrow-band. Splitting the transformation into two or more L-sections with intermediate impedances $\sqrt{R_LZ_0}$ lowers the $Q$ of each and widens the band. The ultimate limit for a load with reactance is set by the Bode--Fano criterion, which bounds $\int\ln(1/|\Gamma(\omega)|)\,\dd\omega$.
+\end{deeper}
+
+%======================================================================
+\section{Lines, stubs and bandwidth}
+
+\subsection{A line rotates the point}
+
+By~\eqref{eq:rot}, adding a length $d$ of \SI{50}{\ohm} line in front of a load rotates its point clockwise about the centre by $2\beta d = 4\pi d/\lambda$. A quarter wavelength is a half-turn, so it turns an impedance into its normalised inverse, $z_\text{in} = 1/z_L$. In unnormalised form, a quarter-wave section of impedance $Z_1$ transforms $Z_L$ to $Z_1^2/Z_L$, which gives the \textbf{quarter-wave transformer}: a real load $R_L$ is matched to $Z_0$ by a quarter-wave section of impedance $Z_1 = \sqrt{Z_0R_L}$. Half a wavelength brings the point back to where it started.
+
+\video{P5-44}{\emph{Line rotation} turns the point at constant $|\Gamma|$ as line is added.}
+
+\subsection{The single-stub match}
+
+A short-circuited stub of length $\ell$ placed in shunt is a pure susceptance $y_\text{stub} = -\je\cot\beta\ell$. Combined with a length of line, it gives a single-stub match:
+\begin{enumerate}
+  \item plot $y_L$ and rotate it clockwise (towards the generator) to the $g = 1$ circle, at $y = 1 + \je b$; the distance travelled is $d$;
+  \item cancel $\je b$ with a stub of susceptance $-\je b$.
+\end{enumerate}
+
+\begin{example}{Single-stub match}
+Match $Z_L = 100 + \je50\,\si{\ohm}$ to a \SI{50}{\ohm} line with a short-circuited shunt stub.
+
+\solution $z_L = 2 + \je1$ and $y_L = 0.4 - \je0.2$. Rotating towards the generator, the point first reaches the $g = 1$ circle at $y = 1 + \je1$, after $d = 0.199\lambda$. A stub with $y_\text{stub} = -\je1$ requires $\cot\beta\ell = 1$, i.e.\ $\ell = \lambda/8$. (A second solution is $d = 0.375\lambda$, $y = 1 - \je1$, with a $3\lambda/8$ stub.)
+\end{example}
+
+\video{P5-48}{\emph{Single-stub match} rotates $y_L$ to the $g = 1$ circle and cancels the susceptance.}
+
+\subsection{Bandwidth}
+
+Every element's reactance depends on frequency, so a match is exact at one frequency only. As the frequency is swept, the input impedance traces a curve that passes through the centre at the design frequency; the band over which it stays inside a chosen circle, typically VSWR $\le2$ ($|\Gamma|\le1/3$), is the usable bandwidth. Figure~\ref{fig:bw} compares the two solutions found above, with the antenna modelled as \SI{20}{\ohm} in series with \SI{6.37}{nH}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12.5cm, height=5.6cm, xmin=0.5, xmax=1.5, ymin=0, ymax=0.7,
+    xlabel={frequency (GHz)}, ylabel={$|\Gamma_\text{in}|$}, grid=major, grid style={fog},
+    legend style={draw=none, fill=white, font=\small, at={(0.98,0.98)}, anchor=north east}]
+  \addplot[ink, smooth] coordinates {(0.500,0.4494) (0.525,0.4459) (0.550,0.4414) (0.575,0.4356) (0.600,0.4285) (0.625,0.4199) (0.650,0.4098) (0.675,0.3980) (0.700,0.3843) (0.725,0.3685) (0.750,0.3504) (0.775,0.3299) (0.800,0.3067) (0.825,0.2805) (0.850,0.2513) (0.875,0.2187) (0.900,0.1825) (0.925,0.1425) (0.950,0.0988) (0.975,0.0513) (1.000,0.0000) (1.025,0.0547) (1.050,0.1124) (1.075,0.1724) (1.100,0.2340) (1.125,0.2963) (1.150,0.3582) (1.175,0.4187) (1.200,0.4769) (1.225,0.5321) (1.250,0.5835) (1.275,0.6308) (1.300,0.6737) (1.325,0.7124) (1.350,0.7469) (1.375,0.7775) (1.400,0.8044) (1.425,0.8280) (1.450,0.8486) (1.475,0.8666) (1.500,0.8824)};
+  \addlegendentry{solution 1 (shunt $C$, series $L$)}
+  \addplot[teal, dashed, smooth] coordinates {(0.500,0.7707) (0.525,0.7443) (0.550,0.7163) (0.575,0.6866) (0.600,0.6552) (0.625,0.6221) (0.650,0.5874) (0.675,0.5511) (0.700,0.5133) (0.725,0.4742) (0.750,0.4338) (0.775,0.3923) (0.800,0.3499) (0.825,0.3067) (0.850,0.2630) (0.875,0.2189) (0.900,0.1747) (0.925,0.1304) (0.950,0.0865) (0.975,0.0429) (1.000,0.0000) (1.025,0.0422) (1.050,0.0834) (1.075,0.1236) (1.100,0.1627) (1.125,0.2005) (1.150,0.2371) (1.175,0.2723) (1.200,0.3061) (1.225,0.3385) (1.250,0.3696) (1.275,0.3992) (1.300,0.4275) (1.325,0.4545) (1.350,0.4802) (1.375,0.5046) (1.400,0.5277) (1.425,0.5498) (1.450,0.5706) (1.475,0.5905) (1.500,0.6092)};
+  \addlegendentry{solution 2 (shunt $C$, series $C$)}
+  \addplot[gold, domain=0.5:1.5] {1/3};
+  \addlegendentry{VSWR $= 2$}
+\end{axis}
+\end{tikzpicture}
+\caption{Reflection at the input of the two L-networks against frequency. Both are perfect at \SI{1}{GHz}; the range over which $|\Gamma|<1/3$ is the usable band.}
+\label{fig:bw}
+\end{figure}
+
+\video{P5-49}{\emph{Match bandwidth} sweeps the matched antenna from 0.6 to \SI{1.4}{GHz} and shows the locus curling past the centre.}
+
+%======================================================================
+\section{Summary}
+
+\begin{keyresult}[What to remember]
+\begin{itemize}
+  \item $\Gamma = (z-1)/(z+1)$; VSWR, return loss and mismatch loss follow from $|\Gamma|$.
+  \item The Smith chart is the $z$ grid drawn on the $\Gamma$ plane: constant-$r$ circles and constant-$x$ arcs. $y$ is a half-turn away.
+  \item Series elements move along constant-$r$ circles, shunt elements along constant-$g$ circles; an L-network combines the two to reach the centre.
+  \item A line rotates the point clockwise at constant $|\Gamma|$; $\lambda/4$ inverts the impedance.
+  \item A match is exact at one frequency and holds over a band set roughly by $1/Q$.
+\end{itemize}
+\end{keyresult}
+
+\section*{Further reading}
+\begin{itemize}
+  \item D.~M.~Pozar, \emph{Microwave Engineering}: Sections~2.4 (the Smith chart) and 5.1--5.2 (L-networks and single-stub matching).
+  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~2.9--2.11.
+  \item C.~Bowick, \emph{RF Circuit Design}, Newnes: Chapter~4 (impedance matching), very practical.
+\end{itemize}
+
+\begin{problems}
+  \item Find $\Gamma$, VSWR, return loss and mismatch loss for (a) $Z_L = 25\,\si{\ohm}$, (b) $Z_L = 50 - \je50\,\si{\ohm}$, on a \SI{50}{\ohm} system.
+  \ans{(a) $-1/3$, 2, \SI{9.5}{dB}, \SI{0.51}{dB}; (b) $0.447\angle{-63.4^\circ}$, 2.62, \SI{7.0}{dB}, \SI{0.97}{dB}.}
+  \item Show that the constant-$|\Gamma|$ circle through a load crosses the positive real axis at $r = $ VSWR.
+  \item Design both shunt-first L-networks to match $Z_L = 10 - \je15\,\si{\ohm}$ to \SI{50}{\ohm} at \SI{2.4}{GHz}. Is a series-first network also possible?
+  \ans{$y_L = 1.54 + \je2.31$, $g_L > 1$: shunt-first is not possible. Series-first: $z_L = 0.2 - \je0.3$; series $\Delta x = +0.7$ or $+0.1$ to reach $g = 1$ at $z = 0.2\pm\je0.4$, then shunt $b = \mp2$.}
+  \item A \SI{75}{\ohm} video cable is to feed a \SI{300}{\ohm} antenna through a quarter-wave transformer. Find the transformer impedance, and its length at \SI{100}{MHz} in polyethylene-filled line ($\eps_r = 2.25$).
+  \ans{\SI{150}{\ohm}; \SI{0.5}{m}.}
+  \item For the \SI{200}{\ohm} demonstration load, compute the fractional bandwidth over which VSWR $<2$ for the 150~pF / 1.5~\si{\micro H} match, either numerically or with the $1/Q$ estimate.
+  \ans{$1/Q \approx 58\%$; a numerical sweep gives a somewhat smaller value.}
+\end{problems}
+
+\end{document}

@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage{eng3023-handout}
+
+\begin{document}
+\handouttitle{Tutorial 2}{Smith Chart}{Matching networks, worked on the chart}
+
+\begin{outcomes}
+  \item Plot an impedance and its admittance on the Smith chart and read $\Gamma$, VSWR and return loss.
+  \item Decide from the position of a load whether an L-network must start with a shunt or a series element.
+  \item Design both L-network solutions on the chart, check them algebraically and convert them to component values.
+  \item Design a quarter-wave transformer and explain why it only matches real loads.
+\end{outcomes}
+
+\noindent These are the five problems worked in the tutorial, with full solutions and charts, followed by further practice. Do each problem on a printed chart first (a blank chart is in the course handouts), then compare your arcs with the figures here. Every graphical answer is also checked algebraically: the chart gives insight, the algebra gives accuracy.
+
+\handouttoc
+
+%======================================================================
+\section{The rules on one page}
+
+\begin{keyresult}[Smith chart toolkit]
+\[
+z = \frac{Z}{Z_0},\qquad \Gamma = \frac{z - 1}{z + 1},\qquad \text{VSWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|},\qquad RL = -20\log_{10}|\Gamma|,\qquad y = \frac1z .
+\]
+\begin{itemize}
+  \item $y$ is the point $z$ turned through $180^\circ$ about the centre.
+  \item A series $L$ or $C$ moves the point along a constant-$r$ circle ($L$ up, $C$ down).
+  \item A shunt $C$ or $L$ moves the point along a constant-$g$ circle ($C$ clockwise, $L$ anticlockwise).
+  \item $g_L < 1$: shunt element next to the load. $r_L < 1$: series element next to the load.
+\end{itemize}
+Component values, with $x$ and $b$ normalised:
+\[
+\text{series: } L = \frac{xZ_0}{\omega},\quad C = \frac{1}{\omega|x|Z_0};\qquad
+\text{shunt: } C = \frac{b}{\omega Z_0},\quad L = \frac{Z_0}{\omega|b|}.
+\]
+\end{keyresult}
+
+\begin{deeper}[The intersections in closed form]
+The chart construction can always be checked with two lines of algebra. A shunt-first network must carry $y_L = g_L + \je b_L$ along its $g$ circle to a point $y = g_L + \je b$ whose impedance has $r = 1$:
+\[
+\operatorname{Re}\frac{1}{g_L + \je b} = \frac{g_L}{g_L^2 + b^2} = 1 \quad\Longrightarrow\quad b = \pm\sqrt{g_L - g_L^2},
+\]
+which has real solutions only if $g_L \le 1$: the load must lie outside the $g = 1$ circle. Likewise a series-first network moves $z_L$ to $z = r_L + \je x$ with $g = 1$, which gives $x = \pm\sqrt{r_L - r_L^2}$ and needs $r_L\le1$. The two signs are the two solutions.
+\end{deeper}
+
+%======================================================================
+\section{Reading the chart}
+
+\begin{example}{A capacitive load}
+$Z_L = 25 - \je50\,\si{\ohm}$ on a \SI{50}{\ohm} system. Plot $z_L$ and $y_L$; read $|\Gamma|$ and its angle; find the VSWR, the return loss and the fraction of power delivered.
+\solution Normalise: $z_L = 0.5 - \je1$, in the lower (capacitive) half of the chart, where the $r = 0.5$ circle meets the $x = -1$ arc. The admittance is diametrically opposite:
+\[
+y_L = \frac{1}{0.5 - \je1} = \frac{0.5 + \je1}{1.25} = 0.4 + \je0.8 .
+\]
+By calculation,
+\[
+\Gamma = \frac{-0.5 - \je1}{1.5 - \je1} = 0.62\angle{-82.9^\circ},\qquad \text{VSWR} = \frac{1.62}{0.38} = 4.27,\qquad RL = \SI{4.2}{dB},
+\]
+and the power delivered is $1 - |\Gamma|^2 = 62\%$. On the chart, $|\Gamma|$ is the distance from the centre as a fraction of the radius, and the VSWR is where the constant-$|\Gamma|$ circle crosses the right-hand real axis (Figure~\ref{fig:p1}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[2.9]
+  \fill[gold] (0,0) circle (0.07);
+  \pgfmathsetmacro{\gm}{0.6202*\SR}
+  \draw[ink!55, dashed, line width=0.8pt] (0,0) circle (\gm);
+  \draw[ink, ->, line width=1.1pt] (0,0) -- \zpt{0.5}{-1};
+  \fill[ink] \zpt{0.5}{-1} circle (0.08) node[below left, font=\small] {$z_L = 0.5 - \je1$};
+  \fill[teal] \ypt{0.5}{-1} circle (0.08) node[above right, font=\small, text=teal] {$y_L = 0.4 + \je0.8$};
+  \draw[teal, dashed, line width=0.8pt] \zpt{0.5}{-1} -- \ypt{0.5}{-1};
+  \fill[ink] (\gm,0) circle (0.05);
+  \node[font=\scriptsize, fill=white, inner sep=1pt, anchor=south west] at (\gm,0.05) {VSWR $= 4.27$};
+  \node[lbl, anchor=west, text width=50mm, align=left] at (3.8,0.6) {$|\Gamma| = 0.62$ (dashed circle)\\ $\angle\Gamma = -82.9^\circ$\\[3pt] \textcolor{teal}{$y_L$: the half-turn of $z_L$}};
+\end{tikzpicture}
+\caption{Problem 1 on the chart. The admittance reading is taken on the same point turned through $180^\circ$; it reads correctly on the admittance (rotated) grid.}
+\label{fig:p1}
+\end{figure}
+
+\begin{example}{A dipole on a \SI{50}{\ohm} cable}
+A thin half-wave dipole has an input impedance of about $73 + \je42.5\,\si{\ohm}$ (Lecture~10). Find $\Gamma$ and the VSWR on a \SI{50}{\ohm} cable, the fraction of transmitter power radiated (ignoring losses), and decide whether to match it.
+\solution $z = 1.46 + \je0.85$:
+\[
+\Gamma = \frac{0.46 + \je0.85}{2.46 + \je0.85} = 0.37\angle42.5^\circ,\qquad \text{VSWR} = \frac{1.37}{0.63} = 2.18,
+\]
+and $1 - |\Gamma|^2 = 86\%$ of the power is delivered; the rest returns towards the transmitter. A VSWR a little above 2 is tolerable for many receivers but not for a transmitter specified at 1.5 or below. In practice the dipole is shortened slightly to make it resonant ($x = 0$, $Z\approx\SI{70}{\ohm}$, VSWR $= 1.4$), and a balun is fitted so that the coaxial cable's outer conductor does not carry a common-mode current, which would make the cable radiate (Lecture~10).
+\end{example}
+
+%======================================================================
+\section{Shunt first}
+
+\begin{example}{Both solutions for \texorpdfstring{$60 + \je30\,\si{\ohm}$}{60 + j30 ohm}}
+Match $Z_L = 60 + \je30\,\si{\ohm}$ to \SI{50}{\ohm} at \SI{1}{GHz}. Show that a shunt element must sit next to the load, find where the $g_L$ circle meets $r = 1$, and give both networks with component values.
+\solution $z_L = 1.2 + \je0.6$ and $y_L = 0.667 - \je0.333$. Here $r_L > 1$, so a series element first is impossible, but $g_L < 1$: shunt first. From the closed form, $b = \pm\sqrt{0.667 - 0.444} = \pm0.471$, so the $g = 0.667$ circle meets $r = 1$ at $y = 0.667\pm\je0.471$. With $\omega = 2\pi\times10^9$ and $Z_0 = \SI{50}{\ohm}$:
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+& Shunt ($\Delta b$) & Then $z$ & Series ($\Delta x$) \\
+\midrule
+1 & $+0.805$: $C = \SI{2.56}{pF}$ & $1 - \je0.707$ & $+0.707$: $L = \SI{5.63}{nH}$ \\
+2 & $-0.138$: $L = \SI{57.6}{nH}$ & $1 + \je0.707$ & $-0.707$: $C = \SI{4.50}{pF}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Check solution 1}: the shunt capacitor gives $y = 0.667 + \je0.471$, whose impedance is $1/(0.667 + \je0.471) = 1 - \je0.707$; the series inductor adds $+\je0.707$ and leaves $z = 1$.
+
+Solution 1 is the one in the animation. Solution 2 needs a \SI{58}{nH} inductor, which at \SI{1}{GHz} would be hard to build with a self-resonant frequency well above the operating frequency.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[3.1]
+  \draw[ink!45, line width=0.8pt, dashed] (0.5*\SR,0) circle (0.5*\SR);
+  \node[ink!70, font=\scriptsize, fill=white, inner sep=1pt] at (0.5*\SR,0.58*\SR) {$r = 1$};
+  % g = 0.667 circle on admittance grid: centre at -g/(1+g), radius 1/(1+g)
+  \draw[ink!45, line width=0.8pt, dashed] ({-\SR*0.4},0) circle ({\SR*0.6});
+  \node[ink!70, font=\scriptsize, fill=white, inner sep=1pt] at ({-\SR*0.4},{-0.66*\SR}) {$g = 0.667$};
+  % solution 1
+  \draw[shuntc, line width=1.8pt, ->] plot[domain=-0.333:0.471, samples=40] ({-\SR*gre(0.667,\x)},{-\SR*gim(0.667,\x)});
+  \draw[seriesc, line width=1.8pt, ->] plot[domain=-0.707:0, samples=40] ({\SR*gre(1,\x)},{\SR*gim(1,\x)});
+  % solution 2
+  \draw[shuntc!60, line width=1.4pt, dashed, ->] plot[domain=-0.333:-0.471, samples=20] ({-\SR*gre(0.667,\x)},{-\SR*gim(0.667,\x)});
+  \draw[seriesc!60, line width=1.4pt, dashed, ->] plot[domain=0.707:0, samples=40] ({\SR*gre(1,\x)},{\SR*gim(1,\x)});
+  \fill[ink] \zpt{1.2}{0.6} circle (0.08) node[above right, font=\small] {$z_L$};
+  \fill[gold] (0,0) circle (0.07);
+  \node[lbl, anchor=west, text width=50mm, align=left] at (3.9,1.2) {\textcolor{shuntc}{\rule[2pt]{14pt}{1.8pt}} shunt (constant $g$)\\ \textcolor{seriesc}{\rule[2pt]{14pt}{1.8pt}} series (constant $r$)};
+  \node[lbl, anchor=west, text width=50mm, align=left] at (3.9,-0.6) {Solution 1 (solid): shunt $C$, then series $L$.\\[2pt] Solution 2 (dashed): shunt $L$, then series $C$.};
+\end{tikzpicture}
+\caption{Problem 3: both shunt-first networks for $z_L = 1.2 + \je0.6$. The shunt arcs follow the $g = 0.667$ circle of the admittance grid; the series arcs follow $r = 1$ to the centre.}
+\label{fig:p3}
+\end{figure}
+
+\video{P5-50}{\emph{Tutorial match} carries $60 + \je30\,\si{\ohm}$ to the centre along solution~1.}
+
+%======================================================================
+\section{Series first}
+
+\begin{example}{A small antenna at \SI{2.4}{GHz}}
+A small printed antenna measures $Z_L = 20 - \je10\,\si{\ohm}$ at \SI{2.4}{GHz}. Match it to \SI{50}{\ohm}: decide which element goes next to the load, find where the $r_L$ circle meets $g = 1$, and give both networks.
+\solution $z_L = 0.4 - \je0.2$ and $y_L = 2 + \je1$. Now $g_L > 1$, so shunt first is impossible, but $r_L < 1$: series first. From the closed form, $x = \pm\sqrt{0.4 - 0.16} = \pm0.490$, so the $r = 0.4$ circle meets $g = 1$ at $z = 0.4\pm\je0.490$. With $\omega = 2\pi\times2.4\times10^9 = \SI{1.51e10}{rad/s}$:
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+& Series ($\Delta x$) & Then $y$ & Shunt ($\Delta b$) \\
+\midrule
+A & $+0.690$: $L = \SI{2.29}{nH}$ & $1 - \je1.22$ & $+1.22$: $C = \SI{1.62}{pF}$ \\
+B & $-0.290$: $C = \SI{4.58}{pF}$ & $1 + \je1.22$ & $-1.22$: $L = \SI{2.71}{nH}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Check solution A}: $z = 0.4 + \je0.490$ has $y = (0.4 - \je0.490)/(0.16 + 0.24) = 1 - \je1.22$; the shunt capacitor adds $+\je1.22$ and leaves $y = 1$.
+
+Each path is two arcs: the first on the impedance grid, the second on the admittance grid. Solution~B puts a series capacitor in the signal path, which also blocks d.c.: useful if the antenna feed must not short a bias voltage.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[3.1]
+  \draw[ink!45, line width=0.8pt, dashed] (-0.5*\SR,0) circle (0.5*\SR);
+  \node[ink!70, font=\scriptsize, fill=white, inner sep=1pt] at (-0.5*\SR,0.58*\SR) {$g = 1$};
+  % solution A
+  \draw[seriesc, line width=1.8pt, ->] plot[domain=-0.2:0.49, samples=40] ({\SR*gre(0.4,\x)},{\SR*gim(0.4,\x)});
+  \draw[shuntc, line width=1.8pt, ->] plot[domain=-1.225:0, samples=50] ({-\SR*gre(1,\x)},{-\SR*gim(1,\x)});
+  % solution B
+  \draw[seriesc!60, line width=1.4pt, dashed, ->] plot[domain=-0.2:-0.49, samples=20] ({\SR*gre(0.4,\x)},{\SR*gim(0.4,\x)});
+  \draw[shuntc!60, line width=1.4pt, dashed, ->] plot[domain=1.225:0, samples=50] ({-\SR*gre(1,\x)},{-\SR*gim(1,\x)});
+  \fill[ink] \zpt{0.4}{-0.2} circle (0.08) node[right, font=\small, xshift=2pt] {$z_L$};
+  \fill[gold] (0,0) circle (0.07);
+  \node[lbl, anchor=west, text width=50mm, align=left] at (3.9,1.2) {\textcolor{seriesc}{\rule[2pt]{14pt}{1.8pt}} series (constant $r$)\\ \textcolor{shuntc}{\rule[2pt]{14pt}{1.8pt}} shunt (constant $g$)};
+  \node[lbl, anchor=west, text width=50mm, align=left] at (3.9,-0.6) {A (solid): series $L$, then shunt $C$.\\[2pt] B (dashed): series $C$, then shunt $L$.};
+\end{tikzpicture}
+\caption{Problem 4: both series-first networks for $z_L = 0.4 - \je0.2$. The series arcs follow $r = 0.4$ to the $g = 1$ circle; the shunt arcs follow $g = 1$ to the centre.}
+\label{fig:p4}
+\end{figure}
+
+%======================================================================
+\section{Other matches}
+
+\begin{example}{A quarter-wave transformer}
+A \SI{100}{\ohm} resistive load must be matched to \SI{50}{\ohm} at \SI{1}{GHz} with a length of line. What characteristic impedance $Z_1$ must the line have, and how long is it on FR-4 ($\eps_r = 4.4$)? Show the move on the chart, and explain why this only works for real loads.
+\solution A quarter-wave line inverts the normalised impedance: $z_\text{in} = 1/z_L$, that is $Z_\text{in} = Z_1^2/Z_L$. For $Z_\text{in} = \SI{50}{\ohm}$,
+\[
+Z_1 = \sqrt{50\times100} = \SI{70.7}{\ohm}.
+\]
+The wavelength on the board is $\lambda = c/(f\sqrt{\eps_r}) = 0.3/2.10 = \SI{14.3}{cm}$, so $\ell = \lambda/4 = \SI{3.6}{cm}$ (ignoring the fringing field of a real microstrip, which lowers the effective permittivity and lengthens the line slightly).
+
+On a chart normalised to \SI{70.7}{\ohm}, $z_L = 1.41$. Moving a quarter-wavelength towards the generator is a half-turn clockwise around the constant-$|\Gamma|$ circle, which lands on $z_\text{in} = 1/1.41 = 0.707$: \SI{50}{\ohm} (Figure~\ref{fig:p5}).
+
+A half-turn of a point on the real axis lands on the real axis, so a real load gives a real input. A complex load lands off the axis, so it needs a length of line or a reactive part first to make it real.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[2.6]
+  \pgfmathsetmacro{\gq}{0.1716*\SR}
+  \draw[power, line width=1.8pt, ->] (\gq,0) arc[start angle=0, end angle=-180, radius=\gq];
+  \fill[ink] (\gq,0) circle (0.07); \node[font=\small, anchor=south west, fill=white, inner sep=1pt] at (\gq,0.12) {$z_L = 1.41$};
+  \fill[ink] (-\gq,0) circle (0.07); \node[font=\small, anchor=south east, fill=white, inner sep=1pt] at (-\gq,0.12) {$z_\text{in} = 0.707$};
+  \node[lbl, anchor=west, text width=58mm, align=left] at (3.3,0.4) {Chart normalised to $Z_1 = \SI{70.7}{\ohm}$.\\[2pt] \textcolor{power}{$\lambda/4$ of line: a half-turn clockwise} (towards the generator).\\[2pt] $0.707\times70.7 = \SI{50}{\ohm}$.};
+\end{tikzpicture}
+\caption{Problem 5: the quarter-wave transformer as a half-turn on a chart normalised to the line's own impedance.}
+\label{fig:p5}
+\end{figure}
+
+\begin{inpractice}[Bandwidth]
+Both the L-network and the quarter-wave transformer match exactly at one frequency only. The quarter-wave transformer is exact where the line is $\lambda/4$; for a \SI{2}{:}\SI{1}{} impedance ratio it keeps the VSWR below 1.2 over about $\pm17\%$ of the design frequency. Higher ratios narrow the band; cascading two or more sections with intermediate impedances widens it.
+\end{inpractice}
+
+%======================================================================
+\section{Problem-solving checklist}
+
+\begin{keyresult}[Before you start, and before you finish]
+\begin{enumerate}
+  \item Normalise first, and say which grid ($Z$ or $Y$) you are reading.
+  \item Decide the order from where the load sits: $g_L < 1$ allows shunt first, $r_L < 1$ allows series first; when both hold, all four networks work.
+  \item Every L-network has two solutions; choose on part size, d.c.\ path and bandwidth.
+  \item Check the answer: $Z_\text{in}$ of the finished network should equal $Z_0$.
+\end{enumerate}
+\end{keyresult}
+
+\section*{Further reading}
+\begin{itemize}
+  \item D.~M.~Pozar, \emph{Microwave Engineering}, 4th ed.: Sections~5.1 (L-networks) and 5.4 (quarter-wave transformer).
+  \item C.~Bowick, \emph{RF Circuit Design}, 2nd ed.: Chapter~4 (impedance matching with the Smith chart).
+\end{itemize}
+
+\begin{problems}
+  \item $Z_L = 100 + \je100\,\si{\ohm}$ on \SI{50}{\ohm}. Find $\Gamma$, the VSWR, the return loss and the power delivered.
+  \ans{$z = 2 + \je2$, $\Gamma = 0.62\angle29.7^\circ$, VSWR $= 4.27$, $RL = \SI{4.2}{dB}$, 62\%. (Same $|\Gamma|$ as Problem~1: both loads lie on the same circle.)}
+  \item Match $Z_L = 100 + \je100\,\si{\ohm}$ to \SI{50}{\ohm} at \SI{500}{MHz} with an L-network. Which element goes next to the load? Give both solutions.
+  \ans{$y_L = 0.25 - \je0.25$: shunt first; $b = \pm0.433$. (1) shunt $C = \SI{4.35}{pF}$ ($\Delta b = +0.683$), series $L = \SI{27.6}{nH}$ ($x = +1.732$). (2) shunt $L = \SI{87}{nH}$ ($\Delta b = -0.183$), series $C = \SI{3.68}{pF}$.}
+  \item Design a quarter-wave transformer to match a \SI{25}{\ohm} load to \SI{50}{\ohm}.
+  \ans{$Z_1 = \sqrt{25\times50} = \SI{35.4}{\ohm}$, length $\lambda/4$ in the line.}
+  \item Show that a trimmed dipole with $Z = \SI{70}{\ohm}$ on a \SI{50}{\ohm} cable has VSWR $1.4$, and find the fraction of power reflected.
+  \ans{$\Gamma = 20/120 = 0.167$, VSWR $= 1.4$, $|\Gamma|^2 = 2.8\%$ reflected.}
+  \item For the load of Problem~4, show algebraically that no shunt-first L-network exists.
+  \ans{$g_L = 2 > 1$, so $b = \pm\sqrt{g_L - g_L^2}$ has no real solution.}
+\end{problems}
+
+\end{document}
