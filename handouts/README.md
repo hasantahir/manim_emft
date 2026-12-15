@@ -33,8 +33,9 @@ Needs `texlive-latex-extra texlive-pictures texlive-science texlive-fonts-recomm
 
 ## Style
 
-All handouts use `eng3023-handout.sty`: red is reserved for electric fields and blue for
-magnetic fields; vectors carry an arrow (`\vec`, `\Ev`, `\Hv`, ...). The package provides
-the boxes (`keyresult`, `example` + `\solution`, `deeper`, `inpractice`, `pitfall`,
+All handouts use `eng3023-handout.sty`. The text is grayscale and plain, with no coloured
+boxes; colour appears only in figures, where red is reserved for electric fields and blue for
+magnetic fields. Vectors carry an arrow (`\vec`, `\Ev`, `\Hv`, ...). The package provides
+the plain headed blocks (`keyresult`, `example` + `\solution`, `deeper`, `inpractice`, `pitfall`,
 `\video`, `\selfcheck`), `outcomes`, `problems` + `\ans`, and a TikZ Smith chart
 (`\smithchart[radius]`, `\zpt{r}{x}`, `\ypt{g}{b}`).
