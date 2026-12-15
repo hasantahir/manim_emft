@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage{eng3023-handout}
+
+\begin{document}
+\handouttitle{Lecture 9}{Antennas I: from Current to Radiation}{Accelerated charges, retarded potentials and the Hertzian dipole}
+
+\begin{outcomes}
+  \item Explain why accelerated charges, and therefore changing currents, radiate, and why the radiated field falls as $1/r$.
+  \item Derive the retarded vector potential from Maxwell's equations and interpret the factor $\e^{-\je kr}$ as a propagation delay.
+  \item Derive the complete fields of a Hertzian (short) dipole, and identify the near-field and far-field terms and the boundary $r = \lambda/2\pi$.
+  \item Sketch and interpret the radiation pattern of a short dipole and read its half-power beamwidth.
+  \item Derive the radiated power and radiation resistance of a short dipole and of a small loop.
+  \item Estimate the radiated field of a short conductor and compare it with an emission limit.
+\end{outcomes}
+
+\noindent Lecture~1 listed radiation as the fourth coupling path. Antennas are designed to radiate, but in EMC most radiators are unintended: cables carrying stray currents, PCB traces and their return paths, slots and seams, heatsinks and brackets. An emissions test measures the field at \SI{3}{m} or \SI{10}{m}; predicting that field starts from the current that produces it. This handout builds the chain from current to field for the simplest radiator, the short current element, from which every other antenna can be assembled.
+
+\handouttoc
+
+%======================================================================
+\section{Why accelerated charges radiate}
+
+\subsection{Three charges}
+
+\begin{itemize}
+  \item A charge \emph{at rest} has a radial field falling as $1/r^2$. Its power flux through a large sphere is zero: no radiation.
+  \item A charge in \emph{uniform motion} carries its field along with it. By relativity it is a charge at rest seen by a moving observer, so it cannot radiate either.
+  \item An \emph{accelerated} charge is different. Suppose a charge at rest is briefly accelerated and then moves (or stops). Information about the change travels outward at $c$. At time $t$ after the event, field lines beyond $r = ct$ still point to where the charge would have been, while those inside point to where it is. Field lines are continuous, so in the thin shell between they must run sideways: a \emph{transverse kink} (Figure~\ref{fig:kink}).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % outer lines centred at old position (0,0), inner lines centred at new position (0.6,0)
+  \def\ri{2.1} \def\ro{2.5}
+  \draw[grey, dashed] (0.3,0) circle (\ri); \draw[grey, dashed] (0,0) circle (\ro);
+  \foreach \a in {0,30,...,330} {
+    \draw[efl] (0.6,0) -- ++(\a:{\ri-0.25});
+    \draw[efl] (\a:\ro) -- (\a:4.0);
+    \draw[efl] ($(0.6,0)+(\a:{\ri-0.25})$) -- (\a:\ro);
+  }
+  \fill[efield] (0.6,0) circle (0.1);
+  \draw[ink!50, ->] (0,-0.35) -- (0.6,-0.35); \node[font=\scriptsize, text=ink] at (0.3,-0.6) {moved};
+  \node[lbl, anchor=west, text width=58mm] at (4.6,1.0) {Inside $r = ct$: lines point to the new position.\\[2pt] Outside: lines still point to the old position.\\[2pt] In the shell: a transverse kink that travels outward at $c$ and whose field falls only as $1/r$.};
+\end{tikzpicture}
+\caption{Field lines of a charge that has been briefly accelerated (schematic). The animation P6-51 draws this exactly from the Li\'enard--Wiechert field.}
+\label{fig:kink}
+\end{figure}
+
+\subsection{Why \texorpdfstring{$1/r$}{1/r} matters}
+
+The radial field inside and outside the shell falls as $1/r^2$, but the transverse field in the shell falls only as $1/r$: as the shell grows, its thickness ($c$ times the duration of the acceleration) stays fixed while the sideways displacement of the line stays fixed in angle, so the transverse component grows relative to the radial one in proportion to $r$. A field falling as $1/r$ gives a power density falling as $1/r^2$, and the power through a sphere of any radius is then the same. That power has left the source for good: it is \emph{radiated}.
+
+\begin{keyresult}[Larmor formula]
+The power radiated by a charge $q$ with acceleration $a$ (at speeds small compared with $c$) is
+\begin{equation}
+P = \frac{q^2a^2}{6\pi\eps_0c^3},
+\end{equation}
+radiated with an intensity proportional to $\sin^2\theta$, where $\theta$ is measured from the direction of acceleration: strongest broadside, zero along the line of acceleration.
+\end{keyresult}
+
+\video{P6-51}{\emph{Kink radiation} draws the exact Li\'enard--Wiechert field lines of a charge that accelerates briefly and stops; the kink travels outward at $c$.}
+
+\subsection{From charges to currents}
+
+A current is moving charge, $I = \dd q/\dd t$, so a \emph{changing} current is accelerating charge. For a short wire of length $\dd\ell$ carrying charges $q$ that move with velocity $v$, $I\,\dd\ell = qv$, and differentiating, $\dd\ell\,\dd I/\dd t = qa$. Every conductor whose current changes therefore radiates. A d.c.\ current does not; a sinusoidal current at frequency $f$ radiates continuously at $f$; and fast edges, with large $\dd I/\dd t$, radiate strongly at high frequencies, as the spectrum of Lecture~1 predicted.
+
+%======================================================================
+\section{Retarded potentials}
+
+\subsection{The vector potential}
+
+Because $\divg\Bv = 0$, $\Bv$ can always be written as the curl of a vector potential, $\Bv = \curl\Av$. Faraday's law then gives $\curl(\Ev + \partial\Av/\partial t) = 0$, so $\Ev = -\nabla V - \partial\Av/\partial t$. Substituting both into Maxwell--Ampère and choosing the \emph{Lorenz gauge}, $\divg\Av = -\mu\eps\,\partial V/\partial t$, decouples the equations into
+\begin{equation}
+\nabla^2\Av - \mu\eps\frac{\partial^2\Av}{\partial t^2} = -\mu\Jv,
+\label{eq:waveA}
+\end{equation}
+a wave equation driven by the current. For static currents the solution is the familiar $\Av = \frac{\mu}{4\pi}\int\Jv/R\,\dd v$. For changing currents, the effect of each current element arrives at a distance $R$ only after the travel time $R/u$:
+\begin{keyresult}[Retarded vector potential]
+\begin{equation}
+\Av(\vec r,t) = \frac{\mu}{4\pi}\int_v\frac{\Jv(\vec r', t - R/u)}{R}\,\dd v',
+\qquad\text{in phasor form}\qquad
+\Av = \frac{\mu}{4\pi}\int_v\frac{\Jv\,\e^{-\je kR}}{R}\,\dd v',
+\end{equation}
+with $R = |\vec r - \vec r'|$ and $k = \omega/u = 2\pi/\lambda$.
+\end{keyresult}
+
+The delay $R/u$ becomes the phase factor $\e^{-\je kR}$: one radian of phase for every $\lambda/2\pi$ of distance. Nothing arrives before the signal has had time to travel.
+
+\video{P6-52}{\emph{Retarded potential} switches on a current element and shows that a point at distance $r$ feels nothing until $r/c$ later.}
+
+\begin{keyresult}[The radiation recipe]
+\begin{enumerate}
+  \item From the current, integrate to find $\Av$.
+  \item $\Hv = \frac{1}{\mu}\curl\Av$.
+  \item Away from the source, $\Ev = \frac{1}{\je\omega\eps}\curl\Hv$.
+\end{enumerate}
+\end{keyresult}
+
+%======================================================================
+\section{The Hertzian dipole}
+
+\subsection{Setting up}
+
+The elementary radiator is a short current element: a uniform current $I_0$ on a length $\dd\ell\ll\lambda$ along $z$ at the origin (Figure~\ref{fig:geom}). In practice it is a short wire with capacitive end-loads, or simply a small piece of any longer current distribution. Since $\dd\ell\ll\lambda$ and $\dd\ell\ll r$, $R\approx r$ for every point of the element and the integral is trivial:
+\begin{equation}
+\Av = \uvec z\,\frac{\mu I_0\,\dd\ell}{4\pi r}\,\e^{-\je kr}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (0,0) -- (0,3.2) node[above] {$z$};
+  \draw[->] (0,0) -- (3.4,0) node[right] {$y$};
+  \draw[->] (0,0) -- (-1.6,-1.2) node[below left] {$x$};
+  \draw[line width=3pt, ink] (0,-0.4) -- (0,0.4);
+  \draw[->, line width=1.2pt, gold] (0.25,-0.3) -- (0.25,0.3) node[right, font=\small] {$I_0$};
+  \draw[<->] (-0.3,-0.4) -- node[left, font=\small] {$\dd\ell$} (-0.3,0.4);
+  \coordinate (P) at (2.4,2.2);
+  \draw[dashed] (0,0) -- (P) node[pos=0.55, above left] {$r$};
+  \fill[ink] (P) circle (0.06) node[above right] {$P$};
+  \draw (0,1.0) arc (90:42.5:1.0); \node at (0.35,1.2) {$\theta$};
+  \draw[efl, ->, line width=1.4pt] (P) -- ++(0.65,-0.71) node[right, text=efield] {$E_\theta$};
+  \node[hfield] at ($(P)+(0.45,0.25)$) {$\otimes$};
+  \node[hfield, anchor=west] at ($(P)+(0.6,0.3)$) {$H_\phi$};
+  \draw[pfl] (P) -- ++(0.7,0.64) node[above right, text=power] {$\Sv$};
+\end{tikzpicture}
+\caption{A Hertzian dipole at the origin and the field components at a distant point $P$.}
+\label{fig:geom}
+\end{figure}
+
+\subsection{The fields}
+
+In spherical components $A_r = A_z\cos\theta$ and $A_\theta = -A_z\sin\theta$. Only the $\phi$ component of the curl survives (using the spherical curl from the Lecture~3 handout):
+\[
+H_\phi = \frac{1}{\mu r}\left[\pdiff{(rA_\theta)}{r} - \pdiff{A_r}{\theta}\right].
+\]
+Carrying out the derivatives (the $\e^{-\je kr}$ factor produces the $\je k$ terms), and then taking the curl of $\Hv$ for $\Ev$:
+\begin{keyresult}[Fields of a Hertzian dipole]
+\begin{align}
+H_\phi &= \frac{\je kI_0\,\dd\ell\sin\theta}{4\pi r}\left[1 + \frac{1}{\je kr}\right]\e^{-\je kr},\\
+E_\theta &= \frac{\je\eta kI_0\,\dd\ell\sin\theta}{4\pi r}\left[1 + \frac{1}{\je kr} - \frac{1}{(kr)^2}\right]\e^{-\je kr},\\
+E_r &= \frac{\eta I_0\,\dd\ell\cos\theta}{2\pi r^2}\left[1 + \frac{1}{\je kr}\right]\e^{-\je kr}.
+\end{align}
+\end{keyresult}
+
+\subsection{Near field and far field}
+
+Each field has terms falling as $1/r$, $1/r^2$ and (for $\Ev$) $1/r^3$. Their magnitudes in $E_\theta$ are in the ratio $1 : 1/kr : 1/(kr)^2$, all equal at $kr = 1$, i.e.\ at
+\begin{equation}
+r = \frac{\lambda}{2\pi}.
+\end{equation}
+\begin{itemize}
+  \item \textbf{Near field}, $r\ll\lambda/2\pi$: the $1/r^3$ term in $\Ev$ (the field of a static dipole with charges $\pm I_0/\je\omega$) and the $1/r^2$ term in $\Hv$ (the Biot--Savart field of the current) dominate. They are in phase quadrature, so they store energy and return it to the source each cycle. The ratio $|E|/|H|$ is not $\eta$: it is large for this electric source (Lecture~6).
+  \item \textbf{Far field}, $r\gg\lambda/2\pi$: only the $1/r$ terms survive. $E_\theta$ and $H_\phi$ are in phase, perpendicular to each other and to $\uvec r$, with $E_\theta/H_\phi = \eta$: locally a plane wave.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12cm, height=6cm, xmode=log, ymode=log, xmin=0.1, xmax=10, ymin=1e-3, ymax=1e3,
+    xlabel={$kr = 2\pi r/\lambda$}, ylabel={relative magnitude}, grid=major, grid style={fog},
+    legend style={draw=none, fill=white, font=\small, at={(0.98,0.98)}, anchor=north east}]
+  \addplot[efield, domain=0.1:10, samples=2] {1/x};  \addlegendentry{$1/kr$: radiation}
+  \addplot[ink, dashed, domain=0.1:10, samples=2] {1/x^2}; \addlegendentry{$1/(kr)^2$: induction}
+  \addplot[teal, dotted, line width=1.6pt, domain=0.1:10, samples=2] {1/x^3}; \addlegendentry{$1/(kr)^3$: quasi-static}
+  \draw[gold, dashed] (axis cs:1,1e-3) -- (axis cs:1,1e3);
+  \node[gold, font=\small, anchor=south west] at (axis cs:1.05,2e-3) {$r = \lambda/2\pi$};
+\end{axis}
+\end{tikzpicture}
+\caption{The three terms of $E_\theta$ (dropping the common factor). They cross at $kr = 1$; beyond it the radiation term dominates.}
+\label{fig:terms}
+\end{figure}
+
+\video{P6-53}{\emph{Near and far field} plots the three terms and their crossover.}
+
+\begin{example}{Near or far at \SI{3}{m}?}
+A small product is measured at \SI{3}{m}. Is the receiving antenna in the near or far field at \SI{100}{MHz}? At what frequency does the measurement fall into the near field?
+
+\solution At \SI{100}{MHz}, $\lambda/2\pi = 3/(2\pi) = \SI{0.48}{m}\ll\SI{3}{m}$: far field. The boundary $\lambda/2\pi = \SI{3}{m}$ corresponds to $\lambda = \SI{18.8}{m}$, i.e.\ about \SI{16}{MHz}. Below that, a \SI{3}{m} test is in the near field, and the measured $E$ depends on the type of source, which is one reason radiated-emission tests start at \SI{30}{MHz}.
+\end{example}
+
+\video{P6-54}{\emph{Dipole field lines}, drawn from the exact solution: near the dipole the lines stretch and snap back as the charges swap ends; each half-cycle a closed loop pinches off and travels outward.}
+
+%======================================================================
+\section{The far field and the radiation pattern}
+
+For $kr\gg1$:
+\begin{keyresult}[Far field of a short dipole]
+\begin{equation}
+E_\theta = \frac{\je\eta kI_0\,\dd\ell}{4\pi r}\sin\theta\,\e^{-\je kr},\qquad H_\phi = \frac{E_\theta}{\eta}.
+\label{eq:far}
+\end{equation}
+\end{keyresult}
+Three features carry over to every antenna: the field falls as $1/r$; it is proportional to frequency through $k$ (for a given current); and its dependence on direction separates into a \emph{pattern} factor, here $\sin\theta$. The radiation intensity (power per unit solid angle) is $U = r^2\langle S\rangle\propto\sin^2\theta$: nothing along the axis, maximum broadside. Rotated about the axis, the pattern is a torus (a doughnut). The half-power points are where $\sin^2\theta = 1/2$, at $\theta = 45^\circ$ and $135^\circ$, so the half-power beamwidth is $90^\circ$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \begin{scope}
+    \foreach \r in {0.5,1.0,1.5} \draw[fog!70!ink] (0,0) circle (\r);
+    \draw[fog!70!ink] (-1.7,0) -- (1.7,0); \draw[fog!70!ink] (0,-1.7) -- (0,1.7);
+    \draw[efield, line width=1.6pt, smooth, samples=120] plot[domain=0:360] (\x: {1.5*sin(\x)*sin(\x)});
+    \draw[line width=3pt, ink] (0,-0.25) -- (0,0.25);
+    \draw[gold, dashed] (0,0) -- (45:1.7); \draw[gold, dashed] (0,0) -- (-45:1.7);
+    \node[gold, font=\small] at (1.5,1.0) {$-3$\,dB};
+    \node[font=\small] at (0,1.95) {$\theta = 0$ (axis)};
+    \node[capt] at (0,-2.1) {E-plane: $\sin^2\theta$ (linear power)};
+  \end{scope}
+  \begin{scope}[xshift=5.2cm]
+    \foreach \r in {0.5,1.0,1.5} \draw[fog!70!ink] (0,0) circle (\r);
+    \draw[efield, line width=1.6pt] (0,0) circle (1.5);
+    \fill[ink] (0,0) circle (0.12);
+    \node[capt] at (0,-2.1) {H-plane: uniform};
+    \node[font=\small] at (0,1.95) {seen along the axis};
+  \end{scope}
+\end{tikzpicture}
+\caption{Radiation pattern of a short dipole. The E-plane contains the dipole axis; the H-plane is perpendicular to it.}
+\label{fig:pattern}
+\end{figure}
+
+\video{P6-55}{\emph{Radiation pattern} (also in 3D) sweeps the $\sin^2\theta$ cut around the axis to form the torus, and replots it in decibels.}
+
+\begin{inpractice}[pointing a dipole at the receiver]
+Two identical dipoles \SI{1}{m} apart on a NanoVNA, side by side, give a healthy $|S_{21}|$. Rotating the transmitting dipole until it points at the receiver drives the signal into a deep null: charges accelerate along the wire, and nothing radiates along it. At $45^\circ$ the received power is down by about \SI{3}{dB}. Turning the receiver $90^\circ$ about the line joining them gives another deep drop, this time from polarisation mismatch: the incoming $\Ev$ is perpendicular to the receiving wire. For EMC this is why emissions tests rotate the product on a turntable and measure with both antenna polarisations.
+\end{inpractice}
+
+%======================================================================
+\section{Radiated power and radiation resistance}
+
+\subsection{Summing the sphere}
+
+The time-average power density in the far field is $\langle S_r\rangle = |E_\theta|^2/2\eta$. Integrating over a sphere of radius $r$, with $\dd S = r^2\sin\theta\,\dd\theta\,\dd\phi$,
+\[
+P_\text{rad} = \int_0^{2\pi}\!\!\int_0^\pi\frac{\eta k^2I_0^2\dd\ell^2}{32\pi^2r^2}\sin^2\theta\;r^2\sin\theta\,\dd\theta\,\dd\phi
+= \frac{\eta k^2I_0^2\dd\ell^2}{32\pi^2}\cdot2\pi\cdot\frac43 .
+\]
+The radius cancels, as it must for radiated power. With $\eta = 120\pi$ and $k = 2\pi/\lambda$:
+\begin{keyresult}[Radiated power and radiation resistance of a short dipole]
+\begin{equation}
+P_\text{rad} = 40\pi^2I_0^2\left(\frac{\dd\ell}{\lambda}\right)^2\ \si{W},\qquad
+R_\text{rad} = \frac{2P_\text{rad}}{I_0^2} = 80\pi^2\left(\frac{\dd\ell}{\lambda}\right)^2\ \si{\ohm}.
+\end{equation}
+\end{keyresult}
+The \textbf{radiation resistance} is the resistance that would dissipate the radiated power if it carried the antenna current. It is where the power leaves the circuit.
+
+\video{P6-56}{\emph{Radiated power} (also in 3D) cuts the sphere into strips of constant $\theta$ and sums them.}
+
+For a short antenna $R_\text{rad}$ is tiny: at $\dd\ell = \lambda/50$ it is \SI{0.32}{\ohm}. Compared with the ohmic loss resistance $R_\text{loss}$ of the wire, the antenna is inefficient,
+\begin{equation}
+e = \frac{R_\text{rad}}{R_\text{rad} + R_\text{loss}},
+\end{equation}
+and it presents a large capacitive reactance, which makes it hard to drive. In EMC that is good news: short traces and wires are poor antennas. But $R_\text{rad}$ grows as $f^2$, so the same conductor becomes a much better antenna as the harmonics climb.
+
+\begin{deeper}[the small loop: a magnetic dipole]
+A small loop of area $A$ carrying $I_0$ (circumference $\ll\lambda$) is the \emph{dual} of the short dipole: its far field is
+\begin{equation}
+E_\phi = \frac{\eta k^2I_0A}{4\pi r}\sin\theta\,\e^{-\je kr},\qquad
+R_\text{rad} = 320\pi^4\left(\frac{A}{\lambda^2}\right)^2\ \si{\ohm},
+\end{equation}
+with $\theta$ measured from the loop's axis. Two things matter for EMC. First, the loop's field grows as $f^2$ (one factor from $\dd I/\dd t$, one from the cancellation of opposite sides of the loop), against $f$ for the dipole. Second, it is proportional to the loop area: the current loop formed by a trace and its return path is exactly such a radiator, which is the \emph{differential-mode} emission of Lecture~10. Keeping the return path close beneath the trace (Lecture~7) keeps $A$ small.
+\end{deeper}
+
+\begin{example}{A short wire at \SI{100}{MHz}}
+A \SI{15}{cm} conductor carries a uniform \SI{10}{mA} (peak) at \SI{100}{MHz}. Treating it as a Hertzian dipole, find $R_\text{rad}$, $P_\text{rad}$ and the peak broadside field at \SI{3}{m}. Compare with a Class~B limit of \SI{43.5}{dB\micro V/m} at \SI{3}{m}.
+
+\solution $\lambda = \SI{3}{m}$, so $\dd\ell/\lambda = 0.05$ and $R_\text{rad} = 80\pi^2(0.05)^2 = \SI{1.97}{\ohm}$. Then $P_\text{rad} = \frac12(0.01)^2(1.97) = \SI{99}{\micro W}$. At \SI{3}{m}, $kr = 6.3$: far field. From~\eqref{eq:far},
+\[
+|E| = \frac{\eta kI_0\,\dd\ell}{4\pi r} = \frac{377\times2.09\times0.01\times0.15}{4\pi\times3} = \SI{31}{mV/m} = \SI{90}{dB\micro V/m}.
+\]
+That is about \SI{46}{dB} over the limit from a tenth of a milliwatt. Real emissions are smaller because the return current usually runs close by and its field nearly cancels (Lecture~10), but the scale is the lesson: very small currents on unintended antennas break emission limits.
+\end{example}
+
+%======================================================================
+\section{Summary}
+
+\begin{keyresult}[What to remember]
+\begin{itemize}
+  \item Accelerated charges, and so changing currents, radiate; the radiated field falls as $1/r$, carrying power to infinity.
+  \item Fields follow the current with the delay $\e^{-\je kr}$; the near/far boundary is $r = \lambda/2\pi$.
+  \item A short dipole radiates $E_\theta = \je\eta kI_0\dd\ell\sin\theta\,\e^{-\je kr}/4\pi r$: a toroidal pattern with a $90^\circ$ half-power beamwidth.
+  \item $R_\text{rad} = 80\pi^2(\dd\ell/\lambda)^2$ for a short dipole and $320\pi^4(A/\lambda^2)^2$ for a small loop: tiny for small radiators, rising fast with frequency.
+\end{itemize}
+\end{keyresult}
+
+\section*{Further reading}
+\begin{itemize}
+  \item C.~A.~Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley: Sections~4.2 (infinitesimal dipole) and 5.2 (small loop).
+  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Sections~7.1--7.2 (elemental dipoles) as the basis of emission models.
+  \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Sections~10.2 and 11.1--11.2 (retarded potentials, dipole radiation, Larmor formula).
+\end{itemize}
+
+\begin{problems}
+  \item Verify that $H_\phi$ above follows from $\Av = \uvec z\,\mu I_0\dd\ell\,\e^{-\je kr}/(4\pi r)$ by carrying out the curl in spherical coordinates.
+  \item At what distance from a \SI{27}{MHz} citizens' band transmitter does the far-field term of $E_\theta$ become ten times larger than the other two combined (roughly)?
+  \ans{$kr\approx10$, so $r\approx\SI{18}{m}$.}
+  \item A \SI{5}{cm} wire on a board carries \SI{1}{mA} at \SI{300}{MHz}. Find $R_\text{rad}$, $P_\text{rad}$ and the maximum field at \SI{3}{m} in \si{dB\micro V/m}.
+  \ans{$R_\text{rad} = \SI{1.97}{\ohm}$, $P_\text{rad} = \SI{0.99}{\micro W}$, $E = \SI{3.1}{mV/m} = \SI{70}{dB\micro V/m}$.}
+  \item A short dipole has $\dd\ell = \lambda/20$ and is made of wire with $R_\text{loss} = \SI{1}{\ohm}$. Find its efficiency. What happens to the efficiency if the frequency is halved?
+  \ans{$R_\text{rad} = \SI{1.97}{\ohm}$, $e = 66\%$; at half the frequency $R_\text{rad} = \SI{0.49}{\ohm}$ and (with $R_\text{loss}$ falling as $\sqrt f$) $e\approx 41\%$.}
+  \item A trace and its return form a loop of \SI{2}{cm^2} carrying \SI{10}{mA} at \SI{200}{MHz}. Find the maximum far field at \SI{3}{m} and compare it with that of a \SI{2}{cm} short dipole carrying the same current.
+  \ans{Loop: $E = \SI{0.35}{mV/m}$ (\SI{51}{dB\micro V/m}); dipole: $E = \SI{8.4}{mV/m}$ (\SI{78}{dB\micro V/m}). The small loop is the weaker radiator at this frequency, but its field grows as $f^2$.}
+  \item Use the Larmor formula to show that the power radiated by a short dipole agrees with $P_\text{rad}$ above. (Hint: replace $q^2a^2$ by the time average of $(\dd\ell\,\dd I/\dd t)^2$.)
+\end{problems}
+
+\end{document}
