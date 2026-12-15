@@ -198,4 +198,35 @@
   \begin{enumerate}[label=\textbf{\color{ink}P\arabic*.}, leftmargin=2.4em, itemsep=6pt]}{\end{enumerate}}
 \newcommand{\ans}[1]{\par{\small\color{grey}\textit{Answer:} #1}}
 
+% ---------------------------------------------------------------- Smith chart
+% gre/gim map a normalised impedance r + jx to the reflection coefficient.
+\tikzset{declare function={
+  gre(\r,\x) = (\r*\r + \x*\x - 1)/((\r+1)*(\r+1) + \x*\x);
+  gim(\r,\x) = 2*\x/((\r+1)*(\r+1) + \x*\x);
+}}
+% \smithchart[radius in cm]: impedance grid (r circles, x arcs) with labels
+\newcommand{\smithchart}[1][3]{%
+  \def\SR{#1}%
+  \draw[ink, line width=1.1pt, fill=white] (0,0) circle (\SR);
+  \begin{scope}
+    \clip (0,0) circle (\SR);
+    \foreach \rr in {0.2,0.5,1,2,5}
+      \draw[ink!28, line width=0.5pt] ({\SR*\rr/(1+\rr)},0) circle ({\SR/(1+\rr)});
+    \foreach \xx in {0.2,0.5,1,2,5} {
+      \draw[ink!28, line width=0.5pt] (\SR,{\SR/\xx}) circle ({\SR/\xx});
+      \draw[ink!28, line width=0.5pt] (\SR,{-\SR/\xx}) circle ({\SR/\xx});
+    }
+  \end{scope}
+  \draw[ink!28, line width=0.5pt] (-\SR,0) -- (\SR,0);
+  \foreach \rr in {0.2,0.5,1,2,5}
+    \node[font=\scriptsize, text=ink!65, fill=white, inner sep=0.5pt, anchor=south west] at ({\SR*(\rr-1)/(\rr+1)},0.02) {\rr};
+  \foreach \xx in {0.2,0.5,1,2,5} {
+    \node[font=\scriptsize, text=ink!65] at ({1.09*\SR*gre(0,\xx)},{1.09*\SR*gim(0,\xx)}) {$+\xx$};
+    \node[font=\scriptsize, text=ink!65] at ({1.09*\SR*gre(0,-\xx)},{1.09*\SR*gim(0,-\xx)}) {$-\xx$};
+  }
+}
+% point at normalised impedance z = r + jx, or admittance y = g + jb
+\newcommand{\zpt}[2]{({\SR*gre(#1,#2)},{\SR*gim(#1,#2)})}
+\newcommand{\ypt}[2]{({-\SR*gre(#1,#2)},{-\SR*gim(#1,#2)})}
+
 \endinput
