@@ -5,6 +5,9 @@
 import { computed } from 'vue'
 import { configs } from '@slidev/client'
 import { asset } from '../utils/asset'
+import { isVhs } from '../utils/skin'
+import VhsBackdrop from '../components/VhsBackdrop.vue'
+import VhsGrain from '../components/VhsGrain.vue'
 
 const props = defineProps<{ no?: string | number, block?: number | string }>()
 const blockNo = computed(() => props.block ?? (configs as any).block)
@@ -13,10 +16,12 @@ const motif = computed(() => blockNo.value ? asset(`/assets/motif-block${blockNo
 
 <template>
   <div class="slidev-layout lec-dark section-layout">
+    <VhsBackdrop v-if="isVhs" :sun="false" />
     <img v-if="motif" :src="motif" class="sec-motif" alt="" role="presentation">
     <div class="sec-body">
       <slot />
     </div>
+    <VhsGrain v-if="isVhs" />
   </div>
 </template>
 

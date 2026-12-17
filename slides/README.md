@@ -69,6 +69,36 @@ be skipped live if discussion runs long.
   `brocade/`, `scripts/`: shared theme, keyboard-accessible `Countdown.vue`, auto-pausing
   `Video.vue`, and PDF/UA + WCAG AA verification scripts.
 
+## Skins: classic or VHS
+
+The decks have two looks that share the same markdown. Nothing in `lecture*.md` or
+`tutorial*.md` changes when you switch.
+
+* **classic** (default): course paper, Li brocade covers, Quicksand.
+* **vhs**: public-access VHS. Covers, part dividers and end slides get a teal-to-magenta
+  backdrop with a grid floor, scanlines, a tracking band, film grain and an on-screen display
+  (PLAY, SP, channel, timecode). Content slides stay white with faint grain, Bungee titles,
+  Atkinson Hyperlegible body text and a black tape-strip footer. Maths, figures, videos and
+  the red E / blue H colours are unchanged.
+
+Switch for one run with an environment variable, or for one deck with a headmatter line:
+
+```bash
+npm run dev:vhs -- lecture6.md                     # present Lecture 6 in VHS
+VITE_SKIN=vhs npm run build:l6                     # build one deck in VHS
+VITE_SKIN=vhs npm run export:l6                    # accessible PDF in VHS
+npm run build:site:vhs                             # the whole portal in VHS
+```
+
+```yaml
+skin: vhs        # in a deck's headmatter, to make VHS that deck's default
+```
+
+The environment variable wins over the headmatter. The skin lives in `utils/skin.ts`
+(chooses it), `setup/main.ts` (adds `skin-vhs` to the page), `skins/vhs.css` (all rules
+scoped to `html.skin-vhs`, grain tiles in `skins/vhs/`) and `components/Vhs*.vue` (backdrop,
+grain, cover clip art), which the layouts show only when the skin is on.
+
 ## Active learning in every lecture
 
 Each lecture deck follows the same routine (added by `scripts/add_active_learning.py`):
