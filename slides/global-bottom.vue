@@ -2,6 +2,8 @@
 import { computed } from 'vue'
 import { configs, useNav } from '@slidev/client'
 import GlowLayer from './components/GlowLayer.vue'
+import VhsGrain from './components/VhsGrain.vue'
+import { isVhs } from './utils/skin'
 
 // Footer for content slides: a thin gradient bar, the lecture tag, a four-step
 // map of the lecture that lights the current part, and the slide number.
@@ -22,7 +24,12 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 
 <template>
   <Transition name="chrome">
-    <GlowLayer v-if="showChrome" />
+    <GlowLayer v-if="showChrome && !isVhs" />
+  </Transition>
+  <Transition name="chrome">
+    <div v-if="showChrome && isVhs" class="vhs-content-bg" aria-hidden="true">
+      <VhsGrain light />
+    </div>
   </Transition>
   <div class="lec-chrome" aria-hidden="true">
     <Transition name="chrome">

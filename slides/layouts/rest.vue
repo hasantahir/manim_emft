@@ -1,14 +1,19 @@
 <script setup lang="ts">
 // Break slide: matching projector-proof light Li brocade borders with open pane.
 import { asset } from '../utils/asset'
+import { isVhs } from '../utils/skin'
+import VhsBackdrop from '../components/VhsBackdrop.vue'
+import VhsGrain from '../components/VhsGrain.vue'
 </script>
 
 <template>
   <div class="slidev-layout lec-brocade rest-layout">
-    <img :src="asset('/assets/brocade-break.png')" class="bro" alt="" role="presentation">
+    <VhsBackdrop v-if="isVhs" />
+    <img v-else :src="asset('/assets/brocade-break.png')" class="bro" alt="" role="presentation">
     <div class="cover-body">
       <slot />
     </div>
+    <VhsGrain v-if="isVhs" />
   </div>
 </template>
 

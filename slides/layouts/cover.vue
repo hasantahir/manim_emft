@@ -7,6 +7,10 @@
 import { computed } from 'vue'
 import { configs } from '@slidev/client'
 import { asset } from '../utils/asset'
+import { isVhs } from '../utils/skin'
+import VhsBackdrop from '../components/VhsBackdrop.vue'
+import VhsGrain from '../components/VhsGrain.vue'
+import VhsClipArt from '../components/VhsClipArt.vue'
 
 const props = defineProps<{ block?: number | string }>()
 const blockNo = computed(() => props.block ?? (configs as any).block)
@@ -15,12 +19,15 @@ const motif = computed(() => blockNo.value ? asset(`/assets/cover-motif-block${b
 
 <template>
   <div class="slidev-layout lec-brocade cover-layout">
+    <VhsBackdrop v-if="isVhs" />
     <img :src="asset('/assets/UoG_keyline.svg')" class="cover-logo" alt="University of Glasgow">
     <div class="cover-body">
       <slot />
     </div>
     <img v-if="motif" :src="motif" class="cover-motif" alt="" role="presentation">
     <img :src="asset('/assets/cover-band.png')" class="cover-band" alt="" role="presentation">
+    <VhsClipArt v-if="isVhs" />
+    <VhsGrain v-if="isVhs" />
   </div>
 </template>
 

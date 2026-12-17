@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "slidev lecture1.md --open",
+    "dev:vhs": "VITE_SKIN=vhs slidev",
     "dev:l1": "slidev lecture1.md --open",
     "build:l1": "slidev build lecture1.md --out dist/lecture1 --base ./",
     "export:l1": "sh scripts/export-accessible-pdf.sh lecture1",
@@ -41,6 +42,7 @@
     "build:t2": "slidev build tutorial2.md --out dist/tutorial2 --base ./",
     "export:t2": "sh scripts/export-accessible-pdf.sh tutorial2",
     "build:site": "sh scripts/build-site.sh",
+    "build:site:vhs": "VITE_SKIN=vhs sh scripts/build-site.sh",
     "export:all": "for d in lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 lecture8 tutorial2 lecture9 lecture10; do sh scripts/export-accessible-pdf.sh $d; done",
     "figures": "sh figures/build.sh",
     "collect:videos": "sh scripts/collect-videos.sh",
@@ -49,7 +51,10 @@
   },
   "dependencies": {
     "@fontsource-variable/quicksand": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/bungee": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.2.0",
+    "@fontsource/vt323": "^5.3.1",
     "@slidev/cli": "53.0.0",
     "@slidev/theme-default": "^0.25.0",
     "playwright-chromium": "^1.50.0",
