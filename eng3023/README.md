@@ -107,6 +107,19 @@ Shared helpers (captions, field symbols, crossing counts, live readouts) are in 
 | 60 | Differential vs common-mode radiation from cables | `l6_antennas.py` | `CommonModeRadiation` |
 | 61 | Friis link budget | `l6_antennas.py` | `FriisLink` |
 
+## Tutorial 3: case study, EMC inside a quantum processor
+
+Based on Molavi et al., [arXiv:2609.22442](https://arxiv.org/abs/2609.22442). Core concept: a
+two-pad qubit picks up the *difference* of the package cavity mode across it, so its coupling
+follows the slope of the mode.
+
+| # | Topic | File | Scene |
+| --- | --- | --- | --- |
+| T3-1 | The package box as a resonant cavity (TM110, 7.07 to 6.5 GHz) | `t3_package.py` | `BoxMode` |
+| T3-2 | Differential pickup: coupling follows the slope of the mode | `t3_package.py` | `DifferentialPickup` |
+| T3-3 | Coupling map across the 10 by 10 qubit array | `t3_package.py` | `CouplingMap` |
+| T3-4 | Avoided crossing: the minimum gap is 2g | `t3_package.py` | `AvoidedCrossing` |
+
 ## Blender 3D layer
 
 The 3D videos also have a Blender version: lit, solid geometry rendered with Cycles, with a projector-friendly

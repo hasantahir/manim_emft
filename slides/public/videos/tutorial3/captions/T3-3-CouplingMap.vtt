@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+The box mode seen from above, with a 10 by 10 array of qubits at 3 mm pitch.
+
+00:00:05.400 --> 00:00:09.900
+Each qubit's pads lie along x, so it feels the slope of the mode along x.
+
+00:00:10.300 --> 00:00:13.800
+A pale band down the middle feels nothing; qubits by the left and right walls feel most.
+
+00:00:14.200 --> 00:00:18.700
+Turn every qubit by 90° and the map turns with it: orientation is a design choice.

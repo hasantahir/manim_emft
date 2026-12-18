@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.000
+Side view of the box mode: vertical E, strongest at the centre, zero at the walls.
+
+00:00:05.400 --> 00:00:09.900
+Each pad takes on a potential set by the field above it.
+
+00:00:10.300 --> 00:00:13.300
+The junction feels only the difference between its pads.
+
+00:00:13.700 --> 00:00:18.200
+Slide the qubit across the box and record the difference.
+
+00:00:18.600 --> 00:00:21.600
+At the centre the field is flat: both pads agree, so the coupling is zero.
+
+00:00:22.000 --> 00:00:25.500
+Coupling follows the slope of the mode: strongest near the walls, zero at the centre.
