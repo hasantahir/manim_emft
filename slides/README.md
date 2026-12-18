@@ -15,6 +15,7 @@ Manim and Blender animations of this repository.
 | Lecture 6: Reflection and shielding | `lecture6.md` | 27 | 5 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
 | Lecture 7: Boundary value problems | `lecture7.md` | 32 | 8 | `l7` |
+| Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
 | Lecture 8: Smith chart and matching | `lecture8.md` | 28 | 9 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
 | Lecture 9: Antennas I, current to radiation | `lecture9.md` | 26 | 6 | `l9` |
@@ -28,7 +29,7 @@ From the **repository root**, use the [`Makefile`](../Makefile) to build videos,
 make l1             # render Lecture 1 videos + build figures + compile slides
 make dev-l1         # present Lecture 1 live at http://localhost:3030 (o = overview, p = presenter view)
 make pdf-l1         # export tagged accessible PDF slides/lecture1.pdf
-make site           # build all 12 decks + landing page + handouts into slides/dist/
+make site           # build all 13 decks + landing page + handouts into slides/dist/
 make help           # full target list (l1..l10, t1, t2, QUALITY=l, BLENDER=1, etc.)
 ```
 
@@ -62,7 +63,7 @@ be skipped live if discussion runs long.
 * `public/videos/external/` is git-ignored: third-party clips (for example the "EMI story
   550" cartoon used in Lecture 1) go there on the lecture machine only.
 * `site/index.html` and `.github/workflows/pages.yml`: student portal landing page and
-  GitHub Pages deployment workflow for all 12 decks and handouts.
+  GitHub Pages deployment workflow for all 13 decks and handouts.
 * `utils/asset.ts`: resolves `public/` paths against `import.meta.env.BASE_URL` so static
   builds with `--base ./` work cleanly on subpaths (GitHub Pages or Moodle).
 * `layouts/`, `components/`, `style.css`, `uno.config.ts`, `setup/`, `global-bottom.vue`,
