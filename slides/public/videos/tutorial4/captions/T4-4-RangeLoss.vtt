@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.000
+Friis: the received signal falls by 20 dB for every factor of ten in distance.
+
+00:00:04.400 --> 00:00:07.900
+The link works while the signal stays 15 dB above the noise: here, out to 10 m.
+
+00:00:08.300 --> 00:00:12.800
+USB 3.0 raises the floor by 20 dB. The range falls by the same factor of ten, to 1 m.
+
+00:00:13.200 --> 00:00:17.700
+A better bonded connector takes 10 dB off the noise: the range grows 3.2 times.
+
+00:00:18.100 --> 00:00:23.100
+Every decibel of noise removed along the path comes back as range.

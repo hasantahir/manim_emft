@@ -88,6 +88,10 @@ MANIFEST = [
     ("tutorial3", "T3-2-DifferentialPickup", "t3_package.py", "DifferentialPickup", "Two pads pick up the field difference"),
     ("tutorial3", "T3-3-CouplingMap", "t3_package.py", "CouplingMap", "Coupling map across the qubit array"),
     ("tutorial3", "T3-4-AvoidedCrossing", "t3_package.py", "AvoidedCrossing", "Avoided crossing: the gap is 2g"),
+    ("tutorial4", "T4-1-DataSpectrum", "t4_usb_wifi.py", "DataSpectrum", "Spectrum of USB 3.0 data across the 2.4 GHz band"),
+    ("tutorial4", "T4-2-NoiseFloor", "t4_usb_wifi.py", "NoiseFloor", "In-band noise cannot be filtered out"),
+    ("tutorial4", "T4-3-ConnectorLeak", "t4_usb_wifi.py", "ConnectorLeak", "A poor connector bond drives the cable shield"),
+    ("tutorial4", "T4-4-RangeLoss", "t4_usb_wifi.py", "RangeLoss", "A higher noise floor shortens the range"),
 ]
 
 TEX_MAP = [

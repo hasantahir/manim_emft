@@ -48,7 +48,7 @@ DIST_DIR     := slides/dist
 NODE_LOCK    := slides/node_modules/.package-lock.json
 
 DECKS := lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 \
-         lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10
+         lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4
 
 ALIAS_lecture1  := l1
 ALIAS_lecture2  := l2
@@ -63,6 +63,7 @@ ALIAS_tutorial2 := t2
 ALIAS_tutorial3 := t3
 ALIAS_lecture9  := l9
 ALIAS_lecture10 := l10
+ALIAS_tutorial4 := t4
 
 # ---------------------------------------------------------------------------
 # Video rules: one real file target per MP4 in slides/public/videos/
@@ -216,6 +217,12 @@ $(eval $(call BLENDER_VIDEO,lecture10,part6,P6-59-TwoElementArray-Blender,l6_ant
 $(eval $(call BLENDER_VIDEO,lecture10,part6,P6-60-CommonModeRadiation-Blender,l6_antennas,CommonModeRadiation,common_mode.py,l6_overlays.py,CommonModeOverlay,29.4))
 $(eval $(call MANIM_VIDEO,lecture10,part6,P6-61-FriisLink,l6_antennas,FriisLink))
 
+# --- Tutorial 4: case study, USB 3.0 noise in the Wi-Fi band (4 videos) ---
+$(eval $(call MANIM_VIDEO,tutorial4,tutorial4,T4-1-DataSpectrum,t4_usb_wifi,DataSpectrum))
+$(eval $(call MANIM_VIDEO,tutorial4,tutorial4,T4-2-NoiseFloor,t4_usb_wifi,NoiseFloor))
+$(eval $(call MANIM_VIDEO,tutorial4,tutorial4,T4-3-ConnectorLeak,t4_usb_wifi,ConnectorLeak))
+$(eval $(call MANIM_VIDEO,tutorial4,tutorial4,T4-4-RangeLoss,t4_usb_wifi,RangeLoss))
+
 # ---------------------------------------------------------------------------
 # TikZ figures and printable A4 handouts
 # ---------------------------------------------------------------------------
@@ -252,7 +259,7 @@ $(NODE_LOCK): slides/package.json slides/package-lock.json
 
 # ---------------------------------------------------------------------------
 # Per-deck targets: <deck>, videos-<deck>, figures-<deck>, slides-<deck>,
-#                   dev-<deck>, pdf-<deck>  (plus short aliases l1..l10, t1..t3)
+#                   dev-<deck>, pdf-<deck>  (plus short aliases l1..l10, t1..t4)
 # ---------------------------------------------------------------------------
 
 define DECK_RULES
@@ -359,7 +366,7 @@ list: ## Show every deck with its alias, video count, and figure count
 help: ## Show this help
 	@echo "ENG3023 build targets"
 	@echo ""
-	@echo "Per-lecture workflow (replace lecture1/l1 with lecture1..lecture10, tutorial1..tutorial3 or l1..l10, t1..t3):"
+	@echo "Per-lecture workflow (replace lecture1/l1 with lecture1..lecture10, tutorial1..tutorial4 or l1..l10, t1..t4):"
 	@echo "  make lecture1              Render videos + build figures + compile Lecture 1 slides"
 	@echo "  make l1 QUALITY=l          Fast 480p preview build of Lecture 1"
 	@echo "  make l2 BLENDER=1          Render 3D scenes with Cycles/Blender instead of Manim"

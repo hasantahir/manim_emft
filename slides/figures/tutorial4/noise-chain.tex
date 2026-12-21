@@ -1,0 +1,14 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \node[box, minimum width=3.4cm, minimum height=1.5cm] (s) at (0,0) {\textbf{Source}\\USB 3.0 lane};
+  \node[box, minimum width=3.4cm, minimum height=1.5cm] (p) at (5.6,0) {\textbf{Path}\\connector, cable};
+  \node[box, minimum width=3.4cm, minimum height=1.5cm] (r) at (11.2,0) {\textbf{Receptor}\\Wi-Fi antenna};
+  \draw[flow] (s) -- (p);
+  \draw[flow] (p) -- (r);
+  \node[lbl, below=5pt of s] {2.5 mW in total,\\5 Gbit/s};
+  \node[lbl, below=5pt of p, text=gold] {coupling: ? dB};
+  \node[lbl, below=5pt of r] {floor of $-95$ dBm\\lifted by 20 dB};
+\end{tikzpicture}
+\end{document}

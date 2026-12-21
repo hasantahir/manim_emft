@@ -120,6 +120,19 @@ follows the slope of the mode.
 | T3-3 | Coupling map across the 10 by 10 qubit array | `t3_package.py` | `CouplingMap` |
 | T3-4 | Avoided crossing: the minimum gap is 2g | `t3_package.py` | `AvoidedCrossing` |
 
+## Tutorial 4: case study, USB 3.0 noise in the 2.4 GHz Wi-Fi band
+
+Based on Intel document [327216](https://www.usb.org/sites/default/files/327216.pdf). Core concept:
+noise inside the receiver's own band cannot be filtered out, so it must be stopped at the source
+or along the path.
+
+| # | Topic | File | Scene |
+| --- | --- | --- | --- |
+| T4-1 | Spectrum of USB 3.0 data across the 2.4 GHz band | `t4_usb_wifi.py` | `DataSpectrum` |
+| T4-2 | In-band noise cannot be filtered out | `t4_usb_wifi.py` | `NoiseFloor` |
+| T4-3 | A poor connector bond drives the cable shield | `t4_usb_wifi.py` | `ConnectorLeak` |
+| T4-4 | A higher noise floor shortens the range | `t4_usb_wifi.py` | `RangeLoss` |
+
 ## Blender 3D layer
 
 The 3D videos also have a Blender version: lit, solid geometry rendered with Cycles, with a projector-friendly

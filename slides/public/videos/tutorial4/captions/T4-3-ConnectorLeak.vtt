@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+The connector shell should be joined to the chassis all the way round.
+
+00:00:03.900 --> 00:00:06.900
+If the bond is poor, noise current through its inductance leaves a voltage between them.
+
+00:00:07.300 --> 00:00:11.800
+That voltage drives the cable shield as an antenna: E spreads out at 2.45 GHz.
+
+00:00:12.200 --> 00:00:16.700
+Four bonds in parallel instead of one: a quarter of the inductance, a quarter of the voltage.
+
+00:00:17.100 --> 00:00:21.600
+The field falls by 12 dB everywhere. The metal was never the weak point: the joint was.

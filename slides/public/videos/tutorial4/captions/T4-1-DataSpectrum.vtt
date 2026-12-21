@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+A USB 3.0 lane sends 5 billion random-looking bits each second.
+
+00:00:03.900 --> 00:00:08.400
+The power of random data spreads over a sinc^2 spectrum, first null at 1/T_b = 5 GHz.
+
+00:00:08.800 --> 00:00:11.800
+The 2.4 GHz radio band lies inside the main lobe, only 3.7 dB below the peak.
+
+00:00:12.200 --> 00:00:16.700
+Slow the data to the USB 2.0 rate: the main lobe shrinks away from the band.
+
+00:00:17.100 --> 00:00:22.100
+The data rate, not a faulty device, puts the noise in the 2.4 GHz band. 5 GHz Wi-Fi sits by the null.
