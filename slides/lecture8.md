@@ -591,6 +591,22 @@ Clock 0:35 to 0:39 (4 min). Z0 = 50 ohm, omega = 2 pi 1e9. Solution 2 blocks DC;
 -->
 
 ---
+part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# Design the Match Yourself
+
+<Notebook name="l8_smith_match" title="Smith chart L-network design" />
+
+<!--
+3 to 5 minutes. Shunt C then series L. Drag the shunt C until the teal arc lands on the r = 1 circle (about 4.8 pF), then the series L to the centre (about 8 nH). Read the 10 dB band on the right. Switch the reveal on to show all four textbook solutions; ask which one passes DC.
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l8_smith_match.py on the lecture PC.
+-->
+
+---
 layout: section
 no: 4
 chrome: false

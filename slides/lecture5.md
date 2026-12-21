@@ -562,6 +562,22 @@ Clock 0:33 to 0:37 (4 min). Point out how tiny eta is compared with 377 ohm: tha
 
 ---
 part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# Explore a Lossy Medium
+
+<Notebook name="l5_lossy_wave" title="Plane wave in a lossy medium" />
+
+<!--
+3 to 5 minutes. Start on seawater at 100 MHz (quasi-conductor). Drag the frequency down to 1 kHz: the loss tangent rises past 100 and the angle of eta goes to 45 degrees. Switch to copper and read 66 um at 1 MHz, matching the previous slide. Drag omega t to show H lagging E. Ask: at what frequency does seawater stop being a conductor?
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l5_lossy_wave.py on the lecture PC.
+-->
+
+---
+part: 3
 glow: left
 ---
 

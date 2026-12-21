@@ -30,6 +30,19 @@ def _():
 
 @app.cell
 def _(mo):
+    # `?embed` in the URL: compact layout for a slide, no page chrome.
+    embed = "embed" in mo.query_params()
+    embed_css = mo.Html(
+        "<style>[data-testid=watermark],[data-testid=notebook-actions-dropdown]{display:none!important}"
+        "#App>div{padding:0 .25rem!important}#App .m-auto{max-width:none!important;min-width:0!important;"
+        "padding-bottom:0!important}#App{overflow:hidden!important}.marimo-cell{margin:0!important}"
+        "body,#App{background:transparent!important}</style>"
+    )
+    return embed, embed_css
+
+
+@app.cell
+def _(embed, mo):
     mo.md(r"""
     ## Draft a shielding budget
 
@@ -44,15 +57,25 @@ def _(mo):
 
     **Learning outcome:** say which term dominates for a given source, metal and frequency,
     and show that the seams, not the metal, usually set the real shielding.
-    """)
+    """) if not embed else None
     return
 
 
 @app.cell
 def _(mo):
+    # Optional presets from the URL, e.g. ?embed&t=1000&slot=100&f=1e9 (Tutorial 1).
+    _qp = mo.query_params()
+
+    def preset(key, default, steps=None):
+        try:
+            v = float(_qp.get(key))
+        except (TypeError, ValueError):
+            return default
+        return min(steps, key=lambda s: abs(s - v)) if steps else v
+
     metals = {
         "Copper": (5.8e7, 1.0),
-        "Aluminium": (3.5e7, 1.0),
+        "Aluminium": (3.82e7, 1.0),
         "Steel (μr = 200)": (1.0e7, 200.0),
         "Stainless steel": (1.4e6, 1.0),
     }
@@ -62,27 +85,17 @@ def _(mo):
         value="Plane wave (far field)",
         label="Source",
     )
-    t_um = mo.ui.slider(steps=[1, 2, 5, 10, 20, 35, 50, 100, 200, 500, 1000, 2000], value=500,
-                        label="Thickness $t$ (µm)", show_value=True)
-    r_cm = mo.ui.slider(1, 100, step=1, value=10, label="Source distance $r$ (cm)", show_value=True)
-    slot_mm = mo.ui.slider(steps=[0, 1, 2, 5, 10, 20, 50, 100, 150], value=0,
-                           label=r"Slot length $\ell$ (mm, 0 = none)", show_value=True)
-    f_marker = mo.ui.slider(steps=[1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 2.4e9, 5e9, 1e10], value=1e6,
+    _t_steps = [1, 2, 5, 10, 20, 35, 50, 100, 200, 500, 1000, 2000]
+    _slot_steps = [0, 1, 2, 5, 10, 15, 20, 50, 100, 150]
+    _f_steps = [1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 2.4e9, 5e9, 1e10]
+    t_um = mo.ui.slider(steps=_t_steps, value=preset("t", 500, _t_steps),
+                        label="Thickness (µm)", show_value=True)
+    r_cm = mo.ui.slider(1, 100, step=1, value=10, label="Distance $r$ (cm)", show_value=True)
+    slot_mm = mo.ui.slider(steps=_slot_steps, value=preset("slot", 0, _slot_steps),
+                           label=r"Slot $\ell$ (mm)", show_value=True)
+    f_marker = mo.ui.slider(steps=_f_steps, value=preset("f", 1e6, _f_steps),
                             label="Read out at $f$")
     return f_marker, metal, metals, r_cm, slot_mm, source, t_um
-
-
-@app.cell
-def _(f_marker, metal, mo, r_cm, slot_mm, source, t_um):
-    mo.hstack(
-        [
-            mo.vstack([metal, t_um, slot_mm, f_marker]),
-            mo.vstack([source, r_cm]),
-        ],
-        justify="start",
-        gap=3,
-    )
-    return
 
 
 @app.cell
@@ -120,10 +133,10 @@ def _(C0, ETA0, MU0, metal, metals, np, r_cm, slot_mm, source, t_um):
 
 
 @app.cell
-def _(C_A, C_B, C_R, C_SE, C_SLOT, GREY, INK, budget, f_marker, np, plt):
+def _(C_A, C_B, C_R, C_SE, C_SLOT, GREY, INK, budget, embed, f_marker, np, plt):
     f = np.logspace(4, 10, 400)
     b = budget(f)
-    fig, ax = plt.subplots(figsize=(8, 3.8))
+    fig, ax = plt.subplots(figsize=(5.6, 2.9) if embed else (8, 3.8))
     ax.semilogx(f, b["R"], color=C_R, lw=2, label="$R$ (reflection)")
     ax.semilogx(f, b["A"], color=C_A, lw=2, label="$A$ (absorption)")
     ax.semilogx(f, b["B"], color=C_B, lw=2, label="$B$ (re-reflection)")
@@ -132,17 +145,20 @@ def _(C_A, C_B, C_R, C_SE, C_SLOT, GREY, INK, budget, f_marker, np, plt):
         ax.semilogx(f, b["slot"], color=C_SLOT, lw=1.6, ls="--", label="slot limit")
         ax.fill_between(f, -20, b["total"], color=C_SLOT, alpha=0.08, lw=0)
     ax.axvline(f_marker.value, color=GREY, lw=1)
-    ax.set_ylim(-20, 250)
+    ax.set_ylim(-20, 330 if embed else 250)
     ax.set_xlim(f[0], f[-1])
     ax.set_xlabel("frequency $f$ (Hz)")
     ax.set_ylabel("dB")
     ax.axhline(0, color=INK, lw=0.6)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    ax.legend(frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=9)
+    if embed:
+        ax.legend(frameon=False, ncol=2, loc="upper left", fontsize=8)
+    else:
+        ax.legend(frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=9)
     fig.tight_layout()
-    fig
-    return
+    plot = fig
+    return (plot,)
 
 
 @app.cell
@@ -164,12 +180,44 @@ def _(budget, f_marker, mo, np):
     if p["slot"] is not None:
         cards.append(mo.stat(label="with the slot", value=db(p["total"]),
                              caption="the slot wins" if p["slot"] < p["SE"] else "the metal wins"))
-    mo.hstack(cards, justify="space-between", wrap=True)
+    return (cards,)
+
+
+@app.cell
+def _(cards, embed, embed_css, f_marker, metal, mo, plot, r_cm, slot_mm, source, t_um):
+    if embed:
+        _view = mo.vstack(
+            [
+                embed_css,
+                mo.hstack(
+                    [mo.vstack([metal, source, r_cm, t_um, slot_mm, f_marker], gap=0.4), plot],
+                    justify="start",
+                    align="center",
+                    gap=0.5,
+                    widths=[1.25, 2],
+                ),
+                mo.hstack([cards[0]] + cards[2:], justify="space-between"),
+            ],
+            gap=0.3,
+        )
+    else:
+        _view = mo.vstack(
+            [
+                mo.hstack(
+                    [mo.vstack([metal, t_um, slot_mm, f_marker]), mo.vstack([source, r_cm])],
+                    justify="start",
+                    gap=3,
+                ),
+                plot,
+                mo.hstack(cards, justify="space-between", wrap=True),
+            ]
+        )
+    _view
     return
 
 
 @app.cell
-def _(mo):
+def _(embed, mo):
     mo.md(r"""
     ### Try this
 
@@ -177,7 +225,7 @@ def _(mo):
     2. **Switch to a magnetic source at 10 cm.** $R$ collapses at 10 kHz. Which metal rescues you, and through which term?
     3. **Add a 50 mm slot.** Read the total at 1 GHz and 2.4 GHz. Then predict the slot length that keeps 20 dB at 2.4 GHz and check it.
     4. **Thin copper foil (35 µm) at 1 MHz.** Compare with the slide "A 0.5 mm Copper Shield at 1 MHz".
-    """)
+    """) if not embed else None
     return
 
 

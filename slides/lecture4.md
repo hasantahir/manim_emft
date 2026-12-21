@@ -632,6 +632,22 @@ Clock 0:38 to 0:40 (2 min), or homework.
 -->
 
 ---
+part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# A Pulse Meets a Dielectric
+
+<Notebook name="l4_fdtd_wave" title="1D FDTD leapfrog wave entering a dielectric" />
+
+<!--
+3 to 5 minutes, after Exercise L4.1. Step the clock with the Step / play control until the pulse hits the slab. Ask first: will the reflected pulse be upright or inverted, and how tall? Then read Gamma = -1/3 and tau = 2/3 off the dotted lines. Point out that eta0 H is twice E inside the slab (eta = 188 ohm). Last: set the Courant number to 1.02 and run to n = 600 to show the instability. Students extend this notebook in the Go further with AI task.
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l4_fdtd_wave.py on the lecture PC.
+-->
+
+---
 layout: section
 no: 4
 chrome: false
