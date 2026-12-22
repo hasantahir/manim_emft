@@ -40,7 +40,19 @@ def _(mo):
         "padding-bottom:0!important}#App{overflow:hidden!important}.marimo-cell{margin:0!important}"
         "body,#App{background:transparent!important}</style>"
     )
-    return embed, embed_css
+
+    def mini_stats(items):
+        """Compact readouts for the slide view: (label, value, note) triples, stacked."""
+        rows = "".join(
+            f'<div style="margin:0 0 .55rem 0"><div style="font-size:11px;color:#666">{a}</div>'
+            f'<div style="font-size:19px;font-weight:700;color:#1a1a1a;line-height:1.15">{b}</div>'
+            + (f'<div style="font-size:10.5px;color:#777">{c}</div>' if c else "")
+            + "</div>"
+            for a, b, c in items
+        )
+        return mo.Html(f"<div>{rows}</div>")
+
+    return embed, embed_css, mini_stats
 
 
 @app.cell
@@ -73,12 +85,12 @@ def _(mo):
         except (TypeError, ValueError):
             return default
 
-    r_load = mo.ui.slider(5, 200, step=1, value=preset("R", 20, 5, 200), label=r"Load $R_L$ (Ω)", show_value=True)
-    x_load = mo.ui.slider(-150, 150, step=1, value=preset("X", 40, -150, 150), label=r"Load $X_L$ (Ω)", show_value=True)
+    r_load = mo.ui.slider(5, 200, step=1, value=preset("R", 20, 5, 200), label=r"$R_L$ (Ω)", show_value=True)
+    x_load = mo.ui.slider(-150, 150, step=1, value=preset("X", 40, -150, 150), label=r"$X_L$ (Ω)", show_value=True)
     kinds = ["none", "shunt C", "shunt L", "series L", "series C"]
     kind1 = mo.ui.dropdown(kinds, value="shunt C", label="1st, at the load")
     kind2 = mo.ui.dropdown(kinds, value="series L", label="2nd")
-    reveal = mo.ui.switch(label="Show the two textbook solutions")
+    reveal = mo.ui.switch(label="Textbook solutions")
     return kind1, kind2, r_load, reveal, x_load
 
 
@@ -194,45 +206,70 @@ def _(Z0, np, zl):
 def _(GRID, INK, LOAD, SERIES, SHUNT, embed, f_band, g_band, g_end, gamma, kind1, kind2, np, path1, path2, plt):
     def smith_grid(ax):
         t = np.linspace(0, 2 * np.pi, 400)
-        ax.plot(np.cos(t), np.sin(t), color=INK, lw=1)
-        for r in (0.2, 0.5, 1, 2, 5):
+        ax.fill(np.cos(t), np.sin(t), color="#FAFAFC", zorder=0)
+        r_vals = np.geomspace(1e-3, 60, 500)
+        # admittance grid, faint and dashed (teal family, like the shunt arcs)
+        for g_ in (0.2, 0.5, 1, 2, 5):
+            c, rad = -g_ / (1 + g_), 1 / (1 + g_)
+            ax.plot(c + rad * np.cos(t), rad * np.sin(t), color="#B2DFDB", lw=0.6, ls=(0, (3, 3)), zorder=1)
+        # impedance grid
+        for r in (0.2, 0.5, 2, 5):
             c, rad = r / (1 + r), 1 / (1 + r)
-            ax.plot(c + rad * np.cos(t), rad * np.sin(t), color=GRID, lw=0.7)
-        r_vals = np.geomspace(1e-3, 50, 400)
+            ax.plot(c + rad * np.cos(t), rad * np.sin(t), color=GRID, lw=0.7, zorder=1)
         for x in (0.2, 0.5, 1, 2, 5):
-            for s in (1, -1):
-                g = gamma(50 * (r_vals + 1j * s * x))
-                ax.plot(g.real, g.imag, color=GRID, lw=0.7)
-        ax.plot([-1, 1], [0, 0], color=GRID, lw=0.7)
-        for x, lbl in ((1, "j1"), (-1, "−j1")):
+            for s_ in (1, -1):
+                g = gamma(50 * (r_vals + 1j * s_ * x))
+                ax.plot(g.real, g.imag, color=GRID, lw=0.7, zorder=1)
+        ax.plot([-1, 1], [0, 0], color=GRID, lw=0.7, zorder=1)
+        # the two circles every two-element match lands on: r = 1 and g = 1
+        ax.plot(0.5 + 0.5 * np.cos(t), 0.5 * np.sin(t), color="#B39DDB", lw=1.6, zorder=2)
+        ax.plot(-0.5 + 0.5 * np.cos(t), 0.5 * np.sin(t), color="#80CBC4", lw=1.6, zorder=2)
+        ax.plot(np.cos(t), np.sin(t), color=INK, lw=1.6, zorder=3)
+        for x, lbl in ((1, "+j1"), (-1, "−j1")):
             p = gamma(50 * (0 + 1j * x))
-            ax.text(p.real * 1.1, p.imag * 1.1, lbl, fontsize=7, color=INK, ha="center", va="center")
+            ax.text(p.real * 1.12, p.imag * 1.12, lbl, fontsize=7, color=INK, ha="center", va="center")
+        ax.text(0.5, -0.07, "r = 1", fontsize=6.5, color="#5E35B1", ha="center", va="top")
+        ax.text(-0.5, -0.07, "g = 1", fontsize=6.5, color="#00796B", ha="center", va="top")
         ax.set_aspect("equal")
-        ax.set_xlim(-1.08, 1.08)
-        ax.set_ylim(-1.08, 1.08)
+        ax.set_xlim(-1.12, 1.12)
+        ax.set_ylim(-1.12, 1.12)
         ax.axis("off")
+
+    def path_with_arrow(ax, path, col):
+        ax.plot(path.real, path.imag, color="white", lw=5.5, solid_capstyle="round", zorder=4)
+        ax.plot(path.real, path.imag, color=col, lw=3.0, solid_capstyle="round", zorder=5)
+        if len(path) > 10 and abs(path[-1] - path[-6]) > 1e-3:
+            ax.annotate("", xy=(path[-1].real, path[-1].imag), xytext=(path[-6].real, path[-6].imag),
+                        arrowprops=dict(arrowstyle="-|>", color=col, lw=2.0, mutation_scale=14), zorder=6)
 
     def colour(kind):
         return SHUNT if kind.startswith("shunt") else SERIES
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(6.3, 3.0) if embed else (8.4, 3.8), gridspec_kw={"width_ratios": [1.15, 1]}
+        1, 2, figsize=(5.3, 3.4) if embed else (8.4, 3.8), gridspec_kw={"width_ratios": [1.5, 1]}
     )
     smith_grid(ax1)
     if kind1.value != "none":
-        ax1.plot(path1.real, path1.imag, color=colour(kind1.value), lw=2.4)
+        path_with_arrow(ax1, path1, colour(kind1.value))
     if kind2.value != "none":
-        ax1.plot(path2.real, path2.imag, color=colour(kind2.value), lw=2.4)
-    ax1.plot(path1.real[0], path1.imag[0], "s", color=LOAD, ms=6)
-    ax1.text(path1.real[0] + 0.05, path1.imag[0] + 0.06, "$z_L$", fontsize=9)
-    ax1.plot(g_end.real, g_end.imag, "o", color=INK, ms=6, mfc="white", mew=1.5)
-    ax1.plot(0, 0, "+", color=INK, ms=8)
+        path_with_arrow(ax1, path2, colour(kind2.value))
+    ax1.plot(path1.real[0], path1.imag[0], "s", color=LOAD, ms=7, zorder=7)
+    ax1.text(path1.real[0] + 0.06, path1.imag[0] + 0.07, "$z_L$", fontsize=10, zorder=7)
+    ax1.plot(g_end.real, g_end.imag, "o", color=INK, ms=8, mfc="#FFD54F", mew=1.6, zorder=7)
+    ax1.plot(0, 0, "+", color=INK, ms=9, mew=1.4, zorder=7)
 
     rl = -20 * np.log10(np.maximum(g_band, 1e-6))
-    ax2.plot(f_band / 1e9, rl, color=INK, lw=2)
-    ax2.axhline(10, color=GRID, lw=1, ls="--")
+    ok = rl >= 10
+    ax2.fill_between(f_band / 1e9, 0, rl, where=ok, color="#C8E6C9", lw=0, interpolate=True)
+    ax2.plot(f_band / 1e9, rl, color=INK, lw=2.2)
+    ax2.axhline(10, color="#9E9E9E", lw=1, ls="--")
     ax2.text(0.52, 11, "10 dB", fontsize=7, color=INK)
+    if ok.any():
+        f_ok = f_band[ok] / 1e9
+        ax2.text(f_ok.mean(), 2.0, f"{(f_ok.max() - f_ok.min()) * 1e3:.0f} MHz", ha="center", fontsize=8,
+                 color="#2E7D32", fontweight="bold")
     ax2.axvline(1.0, color=GRID, lw=0.8)
+    ax2.grid(axis="y", color="#EEEEEE", lw=0.6)
     ax2.set_ylim(0, 40)
     ax2.set_xlim(0.5, 1.5)
     ax2.set_xlabel("frequency (GHz)")
@@ -245,9 +282,15 @@ def _(GRID, INK, LOAD, SERIES, SHUNT, embed, f_band, g_band, g_end, gamma, kind1
 
 
 @app.cell
-def _(g_end, mo, np, reveal, solutions):
+def _(g_end, mini_stats, mo, np, reveal, solutions):
     m = abs(g_end)
     vswr = (1 + m) / (1 - m) if m < 0.999 else np.inf
+    mini = mini_stats([
+        ("|Γ| at 1 GHz", f"{m:.3f}", "matched" if m < 0.05 else ""),
+        ("return loss", f"{-20 * np.log10(max(m, 1e-6)):.1f} dB", ""),
+        ("VSWR", f"{vswr:.2f}" if np.isfinite(vswr) else "∞", ""),
+        ("power reflected", f"{100 * m**2:.1f} %", ""),
+    ])
     stats = [
         mo.stat(label="|Γ| at 1 GHz", value=f"{m:.3f}"),
         mo.stat(label="return loss", value=f"{-20 * np.log10(max(m, 1e-6)):.1f} dB"),
@@ -257,16 +300,16 @@ def _(g_end, mo, np, reveal, solutions):
     ]
     if reveal.value:
         sol = mo.md(
-            "**Textbook solutions** (load end first): "
-            + "; ".join(f"{i + 1}) {a}, then {b}" for i, (a, b) in enumerate(solutions))
+            "**Textbook solutions** (load end first)\n\n"
+            + "\n".join(f"{i + 1}. {a}, then {b}" for i, (a, b) in enumerate(solutions))
         )
     else:
         sol = None
-    return sol, stats
+    return mini, sol, stats
 
 
 @app.cell
-def _(embed, embed_css, kind1, kind2, mo, plot, r_load, reveal, sol, stats, val1, val2, x_load):
+def _(embed, embed_css, kind1, kind2, mini, mo, plot, r_load, reveal, sol, stats, val1, val2, x_load):
     _controls = mo.vstack(
         [r_load, x_load, mo.hstack([kind1, val1], justify="start"), mo.hstack([kind2, val2], justify="start"), reveal],
         gap=0.5,
@@ -276,15 +319,18 @@ def _(embed, embed_css, kind1, kind2, mo, plot, r_load, reveal, sol, stats, val1
             [
                 embed_css,
                 mo.hstack(
-                    [mo.vstack([r_load, x_load, kind1, val1, kind2, val2, reveal], gap=0.45), plot],
-                    justify="start",
+                    [
+                        mo.vstack([r_load, x_load, kind1, val1, kind2, val2, reveal], gap=0.45),
+                        plot,
+                        sol.style({"font-size": "0.72rem"}) if sol is not None else mini,
+                    ],
+                    justify="space-between",
                     align="center",
-                    gap=1,
-                    widths=[1, 2.2],
+                    gap=0.5,
+                    widths=[1.05, 1.9, 0.75],
                 ),
-                sol if sol is not None else mo.hstack(stats, justify="space-between"),
             ],
-            gap=0.3,
+            gap=0,
         )
     else:
         _view = mo.vstack([_controls, plot, mo.hstack(stats, justify="space-between", wrap=True), sol])

@@ -41,7 +41,19 @@ def _(mo):
         "padding-bottom:0!important}#App{overflow:hidden!important}.marimo-cell{margin:0!important}"
         "body,#App{background:transparent!important}</style>"
     )
-    return embed, embed_css
+
+    def mini_stats(items):
+        """Compact readouts for the slide view: (label, value, note) triples, stacked."""
+        rows = "".join(
+            f'<div style="margin:0 0 .55rem 0"><div style="font-size:11px;color:#666">{a}</div>'
+            f'<div style="font-size:19px;font-weight:700;color:#1a1a1a;line-height:1.15">{b}</div>'
+            + (f'<div style="font-size:10.5px;color:#777">{c}</div>' if c else "")
+            + "</div>"
+            for a, b, c in items
+        )
+        return mo.Html(f"<div>{rows}</div>")
+
+    return embed, embed_css, mini_stats
 
 
 @app.cell
@@ -76,10 +88,10 @@ def _(mo, np):
     }
     material = mo.ui.dropdown(list(materials), value="Seawater", label="Material")
     freqs = [float(f"{x:.3g}") for x in np.logspace(3, 10, 71)]  # 1 kHz .. 10 GHz
-    freq = mo.ui.slider(steps=freqs, value=freqs[50], label="$f$, 1 kHz to 10 GHz")
+    freq = mo.ui.slider(steps=freqs, value=freqs[50], label="$f$")
     log_sigma = mo.ui.slider(-4, 8, step=0.1, value=0.6, label=r"$\log_{10}\sigma$ (Custom)")
     eps_r = mo.ui.slider(1, 100, step=1, value=81, label=r"$\varepsilon_r$ (Custom)")
-    wt = mo.ui.slider(0, 360, step=5, value=0, label=r"Time $\omega t$ (deg)", show_value=True)
+    wt = mo.ui.slider(0, 345, step=15, value=0, label=r"$\omega t$ (°)", show_value=True)
     return eps_r, freq, log_sigma, material, materials, wt
 
 
@@ -138,7 +150,7 @@ def _(E_COL, GREY, H_COL, INK, alpha, beta, delta, embed, eta, lam, np, plt, wt)
 
 
 @app.cell
-def _(delta, eta, f, lam, loss_tan, mo, np, regime):
+def _(delta, eta, f, lam, loss_tan, mini_stats, mo, np, regime):
     def eng(x, unit):
         if not np.isfinite(x):
             return "∞"
@@ -158,11 +170,37 @@ def _(delta, eta, f, lam, loss_tan, mo, np, regime):
             caption=f"H lags E by {np.degrees(np.angle(eta)):.1f}°",
         ),
     ]
-    return (stats,)
+    mini = mini_stats([
+        ("frequency", eng(f, "Hz"), ""),
+        ("loss tangent σ/ωε", f"{loss_tan:.3g}", regime),
+        ("skin depth δ", eng(delta, "m"), f"λ = {eng(lam, 'm')}"),
+        ("|η|", eng(abs(eta), "Ω"), f"H lags E by {np.degrees(np.angle(eta)):.1f}°"),
+    ])
+    return mini, stats
 
 
 @app.cell
-def _(embed, embed_css, eps_r, freq, log_sigma, material, mo, plot, stats, wt):
+def _(alpha, beta, embed, loss_tan, mo, np, wt):
+    # Blender frames (notebooks/blender/l5_lossy.py): the picture depends only on the loss
+    # tangent (log10 from -2 to 3 in steps of 0.5) and on omega t (every 15 degrees).
+    _i = int(np.clip(np.round((np.log10(max(loss_tan, 1e-12)) + 2) / 0.5), 0, 10))
+    _ab = alpha / beta
+    _span = 2.0 if _ab <= 0 else min(2.0, 5.0 / (2 * np.pi * _ab))
+    view3d = mo.image(
+        src=str(mo.notebook_location() / "public" / "l5" / f"p{_i}_t{int(wt.value):03d}.webp"),
+        height=320 if embed else None,
+        width=None if embed else "100%",
+        alt="A plane wave inside the medium in 3D: red E arrows and blue H arrows decaying with depth",
+    )
+    legend3d = mo.md(
+        rf"red $\vec{{E}}$ · blue $|\eta|\vec{{H}}$ · grey $e^{{-\alpha z}}$ · black $z = \delta$ · "
+        rf"{_span:.2g} $\lambda$ shown"
+    ).style({"font-size": "0.72rem", "color": "#555", "text-align": "center"})
+    return legend3d, view3d
+
+
+@app.cell
+def _(embed, embed_css, eps_r, freq, legend3d, log_sigma, material, mini, mo, plot, stats, view3d, wt):
     if embed:
         _view = mo.vstack(
             [
@@ -170,16 +208,16 @@ def _(embed, embed_css, eps_r, freq, log_sigma, material, mo, plot, stats, wt):
                 mo.hstack(
                     [
                         mo.vstack([material, freq, wt, log_sigma, eps_r], gap=0.6),
-                        plot,
+                        mo.vstack([view3d, legend3d], gap=0, align="center"),
+                        mini,
                     ],
-                    justify="start",
+                    justify="space-between",
                     align="center",
-                    gap=1,
-                    widths=[1, 2.1],
+                    gap=0.6,
+                    widths=[1.05, 1.9, 0.75],
                 ),
-                mo.hstack(stats, justify="space-between"),
             ],
-            gap=0.4,
+            gap=0,
         )
     else:
         _view = mo.vstack(
@@ -187,6 +225,8 @@ def _(embed, embed_css, eps_r, freq, log_sigma, material, mo, plot, stats, wt):
                 mo.hstack([material, freq], justify="start", gap=2),
                 mo.hstack([log_sigma, eps_r], justify="start", gap=2),
                 wt,
+                view3d,
+                legend3d,
                 plot,
                 mo.hstack(stats, justify="space-between", wrap=True),
             ]

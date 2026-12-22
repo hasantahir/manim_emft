@@ -42,7 +42,19 @@ def _(mo):
         "padding-bottom:0!important}#App{overflow:hidden!important}.marimo-cell{margin:0!important}"
         "body,#App{background:transparent!important}</style>"
     )
-    return embed, embed_css
+
+    def mini_stats(items):
+        """Compact readouts for the slide view: (label, value, note) triples, stacked."""
+        rows = "".join(
+            f'<div style="margin:0 0 .55rem 0"><div style="font-size:11px;color:#666">{a}</div>'
+            f'<div style="font-size:19px;font-weight:700;color:#1a1a1a;line-height:1.15">{b}</div>'
+            + (f'<div style="font-size:10.5px;color:#777">{c}</div>' if c else "")
+            + "</div>"
+            for a, b, c in items
+        )
+        return mo.Html(f"<div>{rows}</div>")
+
+    return embed, embed_css, mini_stats
 
 
 @app.cell
@@ -69,9 +81,31 @@ def _(mo):
     sweeps = mo.ui.slider(steps=[0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000], value=20,
                           label="Sweeps", show_value=True)
     method = mo.ui.radio(["Jacobi", "Over-relaxation (SOR)"], value="Jacobi", label="Method")
-    grid = mo.ui.slider(steps=[11, 21, 41, 81], value=41, label="Grid size", show_value=True)
+    grid = mo.ui.slider(steps=[21, 41, 81], value=41, label="Grid size", show_value=True)
     terms = mo.ui.slider(1, 41, step=2, value=21, label="Series terms", show_value=True)
-    return grid, method, sweeps, terms
+    show = mo.ui.radio(["Relaxation", "Series"], value="Relaxation", label="3D view", inline=True)
+    return grid, method, show, sweeps, terms
+
+
+@app.cell
+def _(embed, grid, method, mo, show, sweeps, terms):
+    # Blender frames (notebooks/blender/l7_surface.py), one per slider combination.
+    _loc = mo.notebook_location() / "public" / "l7"
+    if show.value == "Series":
+        _name = f"series_{terms.value}"
+    else:
+        _m = "sor" if method.value.startswith("Over") else "jacobi"
+        _name = f"relax_{_m}_{grid.value}_{sweeps.value}"
+    view3d = mo.image(
+        src=str(_loc / f"{_name}.webp"),
+        height=335 if embed else None,
+        width=None if embed else "100%",
+        alt="The potential in the trough drawn as a 3D sheet with red E arrows running downhill",
+    )
+    legend3d = mo.md(
+        r"red: $\vec{E} = -\nabla V$ · black: equipotentials $0.1\,V_0$ apart"
+    ).style({"font-size": "0.72rem", "color": "#555", "text-align": "center"})
+    return legend3d, view3d
 
 
 @app.cell
@@ -155,7 +189,13 @@ def _(E_COL, GREY, INK, N, POT, SERIES, V_r, V_s, X, Y, c, embed, np, plt, x):
 
 
 @app.cell
-def _(V_r, V_s, c, err, mo):
+def _(V_r, V_s, c, err, mini_stats, mo):
+    mini = mini_stats([
+        ("centre V, relaxed", f"{V_r[c, c]:.3f} V₀", ""),
+        ("centre V, series", f"{V_s[c, c]:.3f} V₀", ""),
+        ("exact (symmetry)", "0.250 V₀", "a quarter of V₀"),
+        ("relaxation error", f"{err:.4f} V₀", "converged" if err < 0.0005 else "keep sweeping"),
+    ])
     stats = [
         mo.stat(label="V at the centre, relaxed", value=f"{V_r[c, c]:.3f} V₀"),
         mo.stat(label="V at the centre, series", value=f"{V_s[c, c]:.3f} V₀"),
@@ -163,31 +203,36 @@ def _(V_r, V_s, c, err, mo):
         mo.stat(label="centre error, relaxed", value=f"{err:.4f} V₀",
                 caption="converged" if err < 0.0005 else "keep sweeping"),
     ]
-    return (stats,)
+    return mini, stats
 
 
 @app.cell
-def _(embed, embed_css, grid, method, mo, plot, stats, sweeps, terms):
+def _(embed, embed_css, grid, legend3d, method, mini, mo, plot, show, stats, sweeps, terms, view3d):
     if embed:
         _view = mo.vstack(
             [
                 embed_css,
                 mo.hstack(
-                    [mo.vstack([sweeps, method, grid, terms], gap=0.6), plot],
-                    justify="start",
+                    [
+                        mo.vstack([show, sweeps, method, grid, terms], gap=0.55),
+                        mo.vstack([view3d, legend3d], gap=0, align="center"),
+                        mini,
+                    ],
+                    justify="space-between",
                     align="center",
-                    gap=1,
-                    widths=[1, 2.3],
+                    gap=0.6,
+                    widths=[1.05, 1.7, 0.75],
                 ),
-                mo.hstack(stats, justify="space-between"),
             ],
-            gap=0.4,
+            gap=0,
         )
     else:
         _view = mo.vstack(
             [
                 mo.hstack([sweeps, method], justify="start", gap=2),
-                mo.hstack([grid, terms], justify="start", gap=2),
+                mo.hstack([grid, terms, show], justify="start", gap=2),
+                view3d,
+                legend3d,
                 plot,
                 mo.hstack(stats, justify="space-between", wrap=True),
             ]

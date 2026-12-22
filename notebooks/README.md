@@ -45,3 +45,31 @@ fallback: `marimo run notebooks/<name>.py` on the lecture PC.
 
 The Explore slides are inserted by `slides/scripts/add_notebooks.py`
 (idempotent), which also holds each slide's speaker notes.
+
+## 3D pictures (Blender)
+
+The 3D views in L4, L5, L6 and L7 are rendered ahead of time in Blender, one
+WebP frame for every slider combination, and the notebook shows the frame that
+matches the sliders. The numbers next to the picture are still computed live.
+L8 stays 2D because the Smith chart is a chart.
+
+| Notebook | Script | Frames | What the frames vary |
+|---|---|---|---|
+| L4 FDTD pulse | `blender/l4_fdtd.py` | 145 | slab εr (2, 4, 6.25, 9), time step, Courant number |
+| L5 lossy wave | `blender/l5_lossy.py` | 264 | loss tangent (10^-2 to 10^3), ωt every 15° |
+| L6 slot leakage | `blender/l6_slot.py` | 120 | slot length ℓ/λ (0.003 to 0.5, or no slot), wave phase |
+| L7 Laplace | `blender/l7_surface.py` | 99 | Jacobi/SOR, grid size, sweeps, or series terms |
+
+Frames live in `notebooks/public/<lecture>/` (about 16 MB, tracked) and
+`build.sh` copies them next to the exported pages. To re-render one set
+(Blender 5.3 as the `bpy` Python module, Cycles on the CPU, a few seconds a frame):
+
+```sh
+cd notebooks/blender
+python l5_lossy.py -- --out ../public/l5          # skips frames that exist
+python l5_lossy.py -- --out ../public/l5 --only p6_t000 --samples 32
+python crop_frames.py ../public/l5                # trim the white margin
+```
+
+The scripts reuse `eng3023/blender/bl_common.py` (palette, materials, camera)
+through `blender/nb_common.py`. Red is only for E and blue only for H.

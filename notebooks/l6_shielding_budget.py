@@ -38,7 +38,19 @@ def _(mo):
         "padding-bottom:0!important}#App{overflow:hidden!important}.marimo-cell{margin:0!important}"
         "body,#App{background:transparent!important}</style>"
     )
-    return embed, embed_css
+
+    def mini_stats(items):
+        """Compact readouts for the slide view: (label, value, note) triples, stacked."""
+        rows = "".join(
+            f'<div style="margin:0 0 .55rem 0"><div style="font-size:11px;color:#666">{a}</div>'
+            f'<div style="font-size:19px;font-weight:700;color:#1a1a1a;line-height:1.15">{b}</div>'
+            + (f'<div style="font-size:10.5px;color:#777">{c}</div>' if c else "")
+            + "</div>"
+            for a, b, c in items
+        )
+        return mo.Html(f"<div>{rows}</div>")
+
+    return embed, embed_css, mini_stats
 
 
 @app.cell
@@ -80,7 +92,7 @@ def _(mo):
         "Stainless steel": (1.4e6, 1.0),
     }
     metal = mo.ui.dropdown(list(metals), value="Aluminium", label="Metal")
-    source = mo.ui.radio(
+    source = mo.ui.dropdown(
         ["Plane wave (far field)", "Electric source (high Z)", "Magnetic source (low Z)"],
         value="Plane wave (far field)",
         label="Source",
@@ -89,13 +101,15 @@ def _(mo):
     _slot_steps = [0, 1, 2, 5, 10, 15, 20, 50, 100, 150]
     _f_steps = [1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 2.4e9, 5e9, 1e10]
     t_um = mo.ui.slider(steps=_t_steps, value=preset("t", 500, _t_steps),
-                        label="Thickness (µm)", show_value=True)
-    r_cm = mo.ui.slider(1, 100, step=1, value=10, label="Distance $r$ (cm)", show_value=True)
+                        label="$t$ (µm)", show_value=True)
+    r_cm = mo.ui.slider(1, 100, step=1, value=10, label="$r$ (cm)", show_value=True)
     slot_mm = mo.ui.slider(steps=_slot_steps, value=preset("slot", 0, _slot_steps),
                            label=r"Slot $\ell$ (mm)", show_value=True)
     f_marker = mo.ui.slider(steps=_f_steps, value=preset("f", 1e6, _f_steps),
                             label="Read out at $f$")
-    return f_marker, metal, metals, r_cm, slot_mm, source, t_um
+    phase = mo.ui.slider(0, 330, step=30, value=90, label=r"$\omega t$ (°)", show_value=True)
+    picture = mo.ui.radio(["3D wall", "SE chart"], value="3D wall", label="Picture", inline=True)
+    return f_marker, metal, metals, phase, picture, r_cm, slot_mm, source, t_um
 
 
 @app.cell
@@ -136,7 +150,7 @@ def _(C0, ETA0, MU0, metal, metals, np, r_cm, slot_mm, source, t_um):
 def _(C_A, C_B, C_R, C_SE, C_SLOT, GREY, INK, budget, embed, f_marker, np, plt):
     f = np.logspace(4, 10, 400)
     b = budget(f)
-    fig, ax = plt.subplots(figsize=(5.6, 2.9) if embed else (8, 3.8))
+    fig, ax = plt.subplots(figsize=(4.6, 3.3) if embed else (8, 3.8))
     ax.semilogx(f, b["R"], color=C_R, lw=2, label="$R$ (reflection)")
     ax.semilogx(f, b["A"], color=C_A, lw=2, label="$A$ (absorption)")
     ax.semilogx(f, b["B"], color=C_B, lw=2, label="$B$ (re-reflection)")
@@ -162,7 +176,7 @@ def _(C_A, C_B, C_R, C_SE, C_SLOT, GREY, INK, budget, embed, f_marker, np, plt):
 
 
 @app.cell
-def _(budget, f_marker, mo, np):
+def _(budget, f_marker, mini_stats, mo, np):
     p = {k: (None if v is None else float(np.atleast_1d(v)[0])) for k, v in budget(np.array([f_marker.value])).items()}
     fm = f_marker.value
     f_txt = f"{fm / 1e9:g} GHz" if fm >= 1e9 else f"{fm / 1e6:g} MHz" if fm >= 1e6 else f"{fm / 1e3:g} kHz"
@@ -180,34 +194,73 @@ def _(budget, f_marker, mo, np):
     if p["slot"] is not None:
         cards.append(mo.stat(label="with the slot", value=db(p["total"]),
                              caption="the slot wins" if p["slot"] < p["SE"] else "the metal wins"))
-    return (cards,)
+    _items = [("at f", f_txt, f"δ = {p['delta'] * 1e6:.3g} µm"),
+              ("R, reflection", db(p["R"]), ""),
+              ("A, absorption", db(p["A"]), ""),
+              ("SE of the sheet", db(p["SE"]), "")]
+    if p["slot"] is not None:
+        _items.append(("SE with the slot", db(p["total"]),
+                       "the slot wins" if p["slot"] < p["SE"] else "the metal wins"))
+    mini = mini_stats(_items)
+    return cards, mini
 
 
 @app.cell
-def _(cards, embed, embed_css, f_marker, metal, mo, plot, r_cm, slot_mm, source, t_um):
+def _(C0, embed, f_marker, mo, np, phase, slot_mm):
+    # Blender frames (notebooks/blender/l6_slot.py): log10(l / lambda) from -2.5 to log10(0.5)
+    # in steps of 0.25, and 12 wave phases.
+    _k = int(phase.value // 30) % 12
+    if slot_mm.value == 0:
+        _name = f"noslot_ph{_k}"
+    else:
+        _lol = slot_mm.value * 1e-3 * f_marker.value / C0
+        _i = int(np.clip(np.round((np.log10(_lol) + 2.5) / 0.25), 0, 8))
+        _name = f"l{_i}_ph{_k}"
+    view3d = mo.image(
+        src=str(mo.notebook_location() / "public" / "l6" / f"{_name}.webp"),
+        height=300 if embed else None,
+        width=None if embed else "100%",
+        alt="A plane wave striking a metal wall with a slot; the slot re-radiates on the far side",
+    )
+    _lol_txt = "no slot" if slot_mm.value == 0 else f"ℓ/λ = {slot_mm.value * 1e-3 * f_marker.value / C0:.3g}"
+    legend3d = mo.md(
+        rf"red $\vec{{E}}$ · grey: wavefronts · leak $\approx 2\ell/\lambda$ · {_lol_txt}"
+    ).style({"font-size": "0.72rem", "color": "#555", "text-align": "center"})
+    return legend3d, view3d
+
+
+@app.cell
+def _(cards, embed, embed_css, f_marker, legend3d, metal, mini, mo, phase, picture, plot, r_cm, slot_mm, source, t_um,
+      view3d):
     if embed:
+        _pic = mo.vstack([view3d, legend3d], gap=0, align="center") if picture.value == "3D wall" else plot
         _view = mo.vstack(
             [
                 embed_css,
                 mo.hstack(
-                    [mo.vstack([metal, source, r_cm, t_um, slot_mm, f_marker], gap=0.4), plot],
-                    justify="start",
+                    [
+                        mo.vstack([picture, metal, source, r_cm, t_um, slot_mm, f_marker, phase], gap=0.3),
+                        _pic,
+                        mini,
+                    ],
+                    justify="space-between",
                     align="center",
                     gap=0.5,
-                    widths=[1.25, 2],
+                    widths=[1.15, 1.9, 0.75],
                 ),
-                mo.hstack([cards[0]] + cards[2:], justify="space-between"),
             ],
-            gap=0.3,
+            gap=0,
         )
     else:
         _view = mo.vstack(
             [
                 mo.hstack(
-                    [mo.vstack([metal, t_um, slot_mm, f_marker]), mo.vstack([source, r_cm])],
+                    [mo.vstack([metal, t_um, slot_mm, f_marker]), mo.vstack([source, r_cm, phase])],
                     justify="start",
                     gap=3,
                 ),
+                view3d,
+                legend3d,
                 plot,
                 mo.hstack(cards, justify="space-between", wrap=True),
             ]

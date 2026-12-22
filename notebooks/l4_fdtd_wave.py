@@ -26,8 +26,9 @@ def _():
     import matplotlib.pyplot as plt
 
     E_COL, H_COL, INK, GREY = "#C62828", "#1565C0", "#1A1A1A", "#9E9E9E"
-    N, K_SRC, K_SLAB, N_MAX = 400, 60, 230, 900
-    return E_COL, GREY, H_COL, INK, K_SLAB, K_SRC, N, N_MAX, mo, np, plt
+    N, K_SRC, K_SLAB, WIDTH = 400, 60, 230, 20
+    STEPS = list(range(130, 551, 15))  # time steps with a Blender frame (notebooks/blender/l4_fdtd.py)
+    return E_COL, GREY, H_COL, INK, K_SLAB, K_SRC, N, STEPS, WIDTH, mo, np, plt
 
 
 @app.cell
@@ -40,7 +41,19 @@ def _(mo):
         "padding-bottom:0!important}#App{overflow:hidden!important}.marimo-cell{margin:0!important}"
         "body,#App{background:transparent!important}</style>"
     )
-    return embed, embed_css
+
+    def mini_stats(items):
+        """Compact readouts for the slide view: (label, value, note) triples, stacked."""
+        rows = "".join(
+            f'<div style="margin:0 0 .55rem 0"><div style="font-size:11px;color:#666">{a}</div>'
+            f'<div style="font-size:19px;font-weight:700;color:#1a1a1a;line-height:1.15">{b}</div>'
+            + (f'<div style="font-size:10.5px;color:#777">{c}</div>' if c else "")
+            + "</div>"
+            for a, b, c in items
+        )
+        return mo.Html(f"<div>{rows}</div>")
+
+    return embed, embed_css, mini_stats
 
 
 @app.cell
@@ -67,36 +80,34 @@ def _(embed, mo):
 
 @app.cell
 def _(mo):
-    get_n, set_n = mo.state(300)
+    get_n, set_n = mo.state(340)
     return get_n, set_n
 
 
 @app.cell
-def _(N_MAX, get_n, mo, set_n):
-    n_slider = mo.ui.slider(0, N_MAX, step=10, value=get_n(), on_change=set_n, label="Time step $n$", show_value=True)
+def _(STEPS, get_n, mo, set_n):
+    n_slider = mo.ui.slider(steps=STEPS, value=get_n(), on_change=set_n, label="Step $n$", show_value=True)
     return (n_slider,)
 
 
 @app.cell
 def _(mo):
-    eps_r = mo.ui.slider(1, 9, step=0.5, value=4, label=r"Slab $\varepsilon_r$", show_value=True)
-    courant = mo.ui.slider(steps=[0.25, 0.5, 0.75, 0.9, 1.0, 1.02, 1.05], value=1.0,
-                           label=r"Courant $S$", show_value=True)
-    width = mo.ui.slider(4, 30, step=1, value=12, label="Pulse width", show_value=True)
-    play = mo.ui.refresh(options=["0.15s", "0.3s"], label="Step / play")
-    return courant, eps_r, play, width
+    eps_r = mo.ui.slider(steps=[2.0, 4.0, 6.25, 9.0], value=4.0, label=r"Slab $\varepsilon_r$", show_value=True)
+    courant = mo.ui.radio(["1 (stable)", "1.02 (unstable)"], value="1 (stable)", label=r"Courant number $S$")
+    play = mo.ui.refresh(options=["0.2s", "0.4s"], label="Step / play")
+    return courant, eps_r, play
 
 
 @app.cell
-def _(N_MAX, play, set_n):
-    # Every tick of the Play control advances the clock by 10 steps.
+def _(STEPS, play, set_n):
+    # Every tick of the Play control advances the clock to the next frame.
     if play.value:
-        set_n(lambda n: (n + 10) % (N_MAX + 10))
+        set_n(lambda n: STEPS[(STEPS.index(n) + 1) % len(STEPS)] if n in STEPS else STEPS[0])
     return
 
 
 @app.cell
-def _(K_SLAB, K_SRC, N, courant, eps_r, get_n, np, width):
+def _(K_SLAB, K_SRC, N, WIDTH, courant, eps_r, get_n, np):
     def run(n_steps, S, er, w):
         """Normalised 1D FDTD: E and (eta0 H) on a staggered grid with Mur boundaries."""
         eps = np.ones(N)
@@ -120,22 +131,24 @@ def _(K_SLAB, K_SRC, N, courant, eps_r, get_n, np, width):
         return E, H
 
     n_now = get_n()
-    E, H = run(n_now, courant.value, eps_r.value, width.value)
+    S = 1.02 if courant.value.startswith("1.02") else 1.0
+    er = 4.0 if S > 1 else eps_r.value  # the unstable run is shown for eps_r = 4
+    E, H = run(n_now, S, er, WIDTH)
     # Height of the launched pulse, from a free-space run, to normalise the plot to 1.
-    _Eref, _ = run(6 * width.value + 40, min(courant.value, 1.0), 1.0, width.value)
+    _Eref, _ = run(6 * WIDTH + 40, 1.0, 1.0, WIDTH)
     a0 = np.abs(_Eref[K_SRC + 10 :]).max()
-    return E, H, a0, n_now
+    return E, H, S, a0, er, n_now
 
 
 @app.cell
-def _(E, E_COL, GREY, H, H_COL, INK, K_SLAB, N, a0, courant, embed, eps_r, n_now, np, plt):
-    n_idx = np.sqrt(eps_r.value)
+def _(E, E_COL, GREY, H, H_COL, INK, K_SLAB, N, S, a0, embed, er, n_now, np, plt):
+    n_idx = np.sqrt(er)
     gam = (1 - n_idx) / (1 + n_idx)
     tau = 1 + gam
 
     fig, ax = plt.subplots(figsize=(5.9, 3.0) if embed else (8, 3.4))
     ax.axvspan(K_SLAB, N, color=GREY, alpha=0.15, lw=0)
-    ax.text(K_SLAB + 6, -1.0, rf"$\varepsilon_r = {eps_r.value:g}$", color=INK)
+    ax.text(K_SLAB + 6, -1.0, rf"$\varepsilon_r = {er:g}$", color=INK)
     k = np.arange(N)
     ax.plot(k, E / a0, color=E_COL, lw=2.2, label=r"$E_x$")
     ax.plot(k[:-1] + 0.5, -H / a0, color=H_COL, lw=2.2, label=r"$\eta_0 H_y$")
@@ -147,7 +160,7 @@ def _(E, E_COL, GREY, H, H_COL, INK, K_SLAB, N, a0, courant, embed, eps_r, n_now
     ax.axhline(0, color=INK, lw=0.6)
     ax.set_xlabel(r"position $z$ (cells)")
     ax.set_title(f"n = {n_now}", loc="right", fontsize=9, color=INK)
-    if courant.value > 1 and not (np.abs(E).max() < 10):
+    if S > 1 and not (np.abs(E).max() < 10):
         ax.text(N / 2, 0.6, "S > 1: unstable", ha="center", color=INK, fontsize=13,
                 bbox=dict(facecolor="white", edgecolor=INK))
     for s in ("top", "right"):
@@ -159,40 +172,68 @@ def _(E, E_COL, GREY, H, H_COL, INK, K_SLAB, N, a0, courant, embed, eps_r, n_now
 
 
 @app.cell
-def _(courant, gam, mo, n_idx, tau):
+def _(S, gam, mini_stats, mo, n_idx, tau):
+    mini = mini_stats([
+        ("speed in slab", f"c / {n_idx:.3g}", f"{3e8 / n_idx / 1e8:.2g} × 10⁸ m/s"),
+        ("η in slab", f"{376.7 / n_idx:.0f} Ω", ""),
+        ("Γ, reflected", f"{gam:.2f}", "inverted" if gam < 0 else ""),
+        ("τ = 1 + Γ, transmitted", f"{tau:.2f}", ""),
+    ])
     stats = [
         mo.stat(label="speed in slab", value=f"c / {n_idx:.2g}", caption=f"{3e8 / n_idx / 1e8:.2g} × 10⁸ m/s"),
         mo.stat(label="η in slab", value=f"{376.7 / n_idx:.0f} Ω"),
         mo.stat(label="Γ = (η₂ − η₁)/(η₂ + η₁)", value=f"{gam:.2f}"),
         mo.stat(label="τ = 1 + Γ", value=f"{tau:.2f}"),
-        mo.stat(label="Courant S", value=f"{courant.value:g}",
-                caption="stable" if courant.value <= 1 else "unstable"),
+        mo.stat(label="Courant S", value=f"{S:g}", caption="stable" if S <= 1 else "unstable"),
     ]
-    return (stats,)
+    return mini, stats
 
 
 @app.cell
-def _(courant, embed, embed_css, eps_r, mo, n_slider, play, plot, stats, width):
+def _(S, embed, er, mo, n_now):
+    # Blender frames (notebooks/blender/l4_fdtd.py): one per eps_r, Courant number and time step.
+    _i = [2.0, 4.0, 6.25, 9.0].index(er)
+    _s = "s102" if S > 1 else "s100"
+    view3d = mo.image(
+        src=str(mo.notebook_location() / "public" / "l4" / f"e{_i}_{_s}_n{n_now}.webp"),
+        height=315 if embed else None,
+        width=None if embed else "100%",
+        alt="E and H pulses in 3D: a reflected pulse travelling back and a shorter transmitted pulse in the slab",
+    )
+    legend3d = mo.md(
+        r"red: $E_x$ · blue: $\eta_0 H_y$ · tinted floor: slab"
+        + (r" · unstable run shown for $\varepsilon_r = 4$" if S > 1 else "")
+    ).style({"font-size": "0.72rem", "color": "#555", "text-align": "center"})
+    return legend3d, view3d
+
+
+@app.cell
+def _(courant, embed, embed_css, eps_r, legend3d, mini, mo, n_slider, play, plot, stats, view3d):
     if embed:
         _view = mo.vstack(
             [
                 embed_css,
                 mo.hstack(
-                    [mo.vstack([play, n_slider, eps_r, courant, width], gap=0.6), plot],
-                    justify="start",
+                    [
+                        mo.vstack([play, n_slider, eps_r, courant], gap=0.7),
+                        mo.vstack([view3d, legend3d], gap=0, align="center"),
+                        mini,
+                    ],
+                    justify="space-between",
                     align="center",
-                    gap=1,
-                    widths=[1, 2.1],
+                    gap=0.6,
+                    widths=[1.05, 1.9, 0.75],
                 ),
-                mo.hstack(stats, justify="space-between"),
             ],
-            gap=0.4,
+            gap=0,
         )
     else:
         _view = mo.vstack(
             [
                 mo.hstack([play, n_slider], justify="start", gap=2),
-                mo.hstack([eps_r, courant, width], justify="start", gap=2),
+                mo.hstack([eps_r, courant], justify="start", gap=2),
+                view3d,
+                legend3d,
                 plot,
                 mo.hstack(stats, justify="space-between", wrap=True),
             ]
@@ -210,7 +251,7 @@ def _(embed, mo):
     2. **Slab $\varepsilon_r = 4$.** The pulse in the slab is shorter and slower: $c/2$. The reflected pulse is
        inverted and its height matches $\Gamma = -1/3$; the transmitted one matches $\tau = 2/3$.
     3. Where is $\eta_0 H_y$ larger than $E_x$, and why? (Hint: $\eta = \eta_0/\sqrt{\varepsilon_r}$.)
-    4. **Courant $S = 1.02$.** Run to $n = 600$. Why does a 2% larger time step destroy the simulation?
+    4. **Courant $S = 1.02$.** Step to $n = 550$. Why does a 2% larger time step destroy the simulation?
     """) if not embed else None
     return
 
