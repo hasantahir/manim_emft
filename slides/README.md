@@ -20,6 +20,7 @@ Manim and Blender animations of this repository.
 | Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
 | Lecture 9: Antennas I, current to radiation | `lecture9.md` | 26 | 6 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 26 | 5 | `l10` |
+| Tutorial 4: USB 3.0 meets Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 
 ## Run
 
@@ -29,8 +30,8 @@ From the **repository root**, use the [`Makefile`](../Makefile) to build videos,
 make l1             # render Lecture 1 videos + build figures + compile slides
 make dev-l1         # present Lecture 1 live at http://localhost:3030 (o = overview, p = presenter view)
 make pdf-l1         # export tagged accessible PDF slides/lecture1.pdf
-make site           # build all 13 decks + landing page + handouts into slides/dist/
-make help           # full target list (l1..l10, t1, t2, QUALITY=l, BLENDER=1, etc.)
+make site           # build all 14 decks + landing page + handouts into slides/dist/
+make help           # full target list (l1..l10, t1..t4, QUALITY=l, BLENDER=1, etc.)
 ```
 
 Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).
@@ -63,7 +64,7 @@ be skipped live if discussion runs long.
 * `public/videos/external/` is git-ignored: third-party clips (for example the "EMI story
   550" cartoon used in Lecture 1) go there on the lecture machine only.
 * `site/index.html` and `.github/workflows/pages.yml`: student portal landing page and
-  GitHub Pages deployment workflow for all 13 decks and handouts.
+  GitHub Pages deployment workflow for all 14 decks and handouts.
 * `utils/asset.ts`: resolves `public/` paths against `import.meta.env.BASE_URL` so static
   builds with `--base ./` work cleanly on subpaths (GitHub Pages or Moodle).
 * `layouts/`, `components/`, `style.css`, `uno.config.ts`, `setup/`, `global-bottom.vue`,

@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import ast
 import html
+import importlib
 import re
+import sys
 from pathlib import Path
 
 SLIDES_DIR = Path(__file__).resolve().parent.parent
@@ -88,7 +90,19 @@ MANIFEST = [
     ("tutorial3", "T3-2-DifferentialPickup", "t3_package.py", "DifferentialPickup", "Two pads pick up the field difference"),
     ("tutorial3", "T3-3-CouplingMap", "t3_package.py", "CouplingMap", "Coupling map across the qubit array"),
     ("tutorial3", "T3-4-AvoidedCrossing", "t3_package.py", "AvoidedCrossing", "Avoided crossing: the gap is 2g"),
+    ("tutorial4", "T4-1-DataSpectrum-Blender", "t4_overlays.py", "DataSpectrumOverlay", "Spectrum of USB 3.0 data across the 2.4 GHz band"),
+    ("tutorial4", "T4-2-NoiseFloor-Blender", "t4_overlays.py", "NoiseFloorOverlay", "In-band noise cannot be filtered out"),
+    ("tutorial4", "T4-3-ConnectorLeak-Blender", "t4_overlays.py", "ConnectorLeakOverlay", "A poor connector bond drives the cable shield"),
+    ("tutorial4", "T4-4-RangeLoss-Blender", "t4_overlays.py", "RangeLossOverlay", "A higher noise floor shortens the range"),
 ]
+
+# Videos whose captions start at the times in a shared Blender timeline module: stem -> (module, class)
+TIMELINES = {
+    "T4-1-DataSpectrum-Blender": ("tl_t4", "Spectrum"),
+    "T4-2-NoiseFloor-Blender": ("tl_t4", "Noise"),
+    "T4-3-ConnectorLeak-Blender": ("tl_t4", "Leak"),
+    "T4-4-RangeLoss-Blender": ("tl_t4", "Range"),
+}
 
 TEX_MAP = [
     (r"\\nabla\s*\\cdot", "∇·"),
@@ -238,6 +252,20 @@ def write_vtt(out_path: Path, cues: list[tuple[float, str]]) -> None:
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def write_vtt_timed(out_path: Path, texts: list[str], stem: str) -> None:
+    """Exact cue times: each caption runs until the next one starts."""
+    sys.path.insert(0, str(ENG_DIR / "blender"))
+    module, cls = TIMELINES[stem]
+    tl = getattr(importlib.import_module(module), cls)
+    starts = [t + 0.5 for t in tl.CAPS]
+    assert len(starts) == len(texts), f"{stem}: {len(texts)} captions but {len(starts)} start times"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    lines = ["WEBVTT", ""]
+    for a, b, text in zip(starts, [t - 0.1 for t in starts[1:]] + [tl.FADE[0]], texts):
+        lines += [f"{fmt_ts(a)} --> {fmt_ts(b)}", text, ""]
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def main() -> None:
     sections: dict[str, list[tuple[str, str, list[str]]]] = {}
     written = 0
@@ -246,7 +274,10 @@ def main() -> None:
         if not cues:
             cues = [(5.0, title)]
         vtt_path = SLIDES_DIR / "public" / "videos" / folder / "captions" / f"{stem}.vtt"
-        write_vtt(vtt_path, cues)
+        if stem in TIMELINES:
+            write_vtt_timed(vtt_path, [c for _, c in cues], stem)
+        else:
+            write_vtt(vtt_path, cues)
         written += 1
         sections.setdefault(folder, []).append((stem, title, [c for _, c in cues]))
 
@@ -257,6 +288,8 @@ def main() -> None:
         "part4": "Part 4 · Boundary Value Problems",
         "part5": "Part 5 · Smith Chart and Matching",
         "part6": "Part 6 · Antennas and Radiation",
+        "tutorial3": "Tutorial 3 · EMC Inside a Quantum Processor",
+        "tutorial4": "Tutorial 4 · USB 3.0 Meets Wi-Fi",
     }
 
     body_parts = []
@@ -304,7 +337,7 @@ def main() -> None:
 <body>
 <header>
   <h1>ENG3023 Animation Captions &amp; Transcripts</h1>
-  <p>Text captions extracted directly from all 61 Manim and Blender lecture animations for accessible study and quick revision.</p>
+  <p>Text captions extracted directly from all Manim and Blender lecture animations for accessible study and quick revision.</p>
 </header>
 <main>
   <nav>{"".join(f'<a href="#{k}">{html.escape(v)}</a>' for k, v in part_titles.items())}</nav>

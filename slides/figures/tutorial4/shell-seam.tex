@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}[line join=round]
+  \foreach \yy/\ttl in {0/{bonded at the ends only}, -2.75/{contact every 3 mm}} {
+    \begin{scope}[shift={(0,\yy)}]
+      \fill[fog] (0,0.6) rectangle (6.4,1.05);
+      \fill[tealL!45] (0,-0.1) rectangle (6.4,0.35);
+      \draw (0,0.6) -- (6.4,0.6) (0,0.35) -- (6.4,0.35);
+      \fill[ink] (0.8,0.35) rectangle (5.6,0.6);
+      \fill[gold] (0.5,0.35) rectangle (0.8,0.6) (5.6,0.35) rectangle (5.9,0.6);
+      \node[lbl] at (3.2,0.83) {chassis};
+      \node[lbl] at (3.2,0.12) {connector shell};
+      \node[capt, anchor=west] at (0,1.32) {\ttl};
+    \end{scope}
+  }
+  \foreach \x in {2,3.2,4.4} \fill[gold] (\x-0.1,-2.4) rectangle (\x+0.1,-2.15);
+  \draw[<->, line width=1pt] (0.8,-0.35) -- node[below, lbl, inner sep=2pt] {12 mm seam} (5.6,-0.35);
+  \draw[<->, line width=1pt] (0.8,-3.1) -- node[below, lbl, inner sep=2pt] {3 mm} (2,-3.1);
+  \node[lbl, text=gold, anchor=west] at (6.45,0.47) {bond};
+\end{tikzpicture}
+\end{document}
