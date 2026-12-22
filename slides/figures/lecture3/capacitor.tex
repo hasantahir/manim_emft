@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % 100 nF ceramic capacitor with 2 nH of its own and connection inductance, 20 mOhm of resistance
+  \begin{loglogaxis}[width=11.6cm, height=7.8cm, xmin=1e5, xmax=1e9, ymin=0.01, ymax=30, clip=false,
+    axis lines=left, axis line style={ink, line width=1.1pt}, tick style={ink},
+    ticklabel style={font=\sffamily\normalsize, text=ink}, label style={font=\sffamily\normalsize, text=ink},
+    xtick={1e5,1e6,1e7,1e8,1e9}, xticklabels={100 kHz,1 MHz,10 MHz,100 MHz,1 GHz},
+    ytick={0.01,0.1,1,10}, yticklabels={0.01,0.1,1,10}, xlabel={frequency}, ylabel={impedance ($\Omega$)}]
+    \addplot[inksoft, dashed, line width=1.5pt, domain=1e5:1.55e8, samples=60] {1/(2*pi*x*1e-7)};
+    \addplot[ink, line width=2.6pt, domain=1e5:1e9, samples=300] {sqrt(0.02^2 + (2*pi*x*2e-9 - 1/(2*pi*x*1e-7))^2)};
+    \draw[gold, dashed, line width=1.3pt] (axis cs:3e7,0.01) -- (axis cs:3e7,8);
+    \node[text=gold, font=\sffamily\bfseries\normalsize, anchor=south] at (axis cs:3e7,8) {30 MHz};
+    \fill[gold] (axis cs:3e7,0.324) circle (3.4pt) (axis cs:3e7,0.0531) circle (3.4pt);
+    \node[lbl, anchor=west] at (axis cs:3.6e7,0.30) {0.32 $\Omega$};
+    \node[lbl, anchor=west] at (axis cs:3.6e7,0.060) {0.05 $\Omega$, ideal};
+    \node[lbl, anchor=south west] at (axis cs:2.4e5,8.5) {capacitor};
+    \node[lbl, anchor=south east] at (axis cs:9.5e8,13) {inductor};
+    \node[lbl, anchor=east] at (axis cs:7e6,0.021) {resonance, 11 MHz};
+  \end{loglogaxis}
+\end{tikzpicture}
+\end{document}

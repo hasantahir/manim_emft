@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.800
+A plane wave travels towards a metal wall: E and H are in phase.
+
+00:00:05.200 --> 00:00:10.900
+At the wall H drives a surface current J_s, which radiates the reflected wave.
+
+00:00:11.300 --> 00:00:17.600
+Incident and reflected waves add to a standing wave: E peaks where H is zero.
+
+00:00:18.000 --> 00:00:25.800
+The current flows at right angles to H, and its size in A/m equals H at the surface.

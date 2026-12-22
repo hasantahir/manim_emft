@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Field amplitude inside 1 mm of aluminium (sigma = 3.5e7 S/m), E = E0 exp(-z/delta).
+  % t/delta = 0.083 (50 Hz), 3.72 (100 kHz), 64.4 (30 MHz). al-wall-sketch.tex draws the empty axes.
+  \foreach \name/\r/\x/\out in {50 Hz/0.0831/0/{92\% remains},100 kHz/3.717/6.6/{2.4\% remains},30 MHz/64.4/13.2/{nothing measurable}} {
+    \begin{scope}[xshift=\x cm]
+      \fill[ink!14] (0,0) rectangle (4.4,4.2);
+      \draw[line width=1.3pt] (0,0) -- (0,4.2) (4.4,0) -- (4.4,4.2);
+      \draw[->] (-0.55,0) -- (5.2,0);
+      \draw[line width=1pt] (-0.12,3.3) -- (0.12,3.3);
+      \node[lbl, anchor=east] at (-0.15,3.3) {1};
+      \node[lbl, font=\sffamily\bfseries\large] at (2.2,4.65) {\name};
+      \draw[<->, line width=1pt] (0,-0.45) -- node[below=1pt, lbl] {1 mm} (4.4,-0.45);
+      \ifdefined\sketch
+        \fill[efield] (0,3.3) circle (0.1);
+      \else
+        \draw[efield, line width=2.6pt] plot[domain=0:1, samples=400, variable=\u] ({4.4*\u},{3.3*exp(-\r*\u)});
+        \node[lbl, text=efield, font=\sffamily\bfseries] at (2.2,-1.45) {\out};
+      \fi
+    \end{scope}
+  }
+  \node[lbl, rotate=90] at (-1.25,2.1) {field amplitude};
+  \node[lbl, text=inksoft] at (2.2,0.35) {aluminium};
+\end{tikzpicture}
+\end{document}

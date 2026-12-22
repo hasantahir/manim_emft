@@ -1,0 +1,69 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % === TOP: POOR PIGTAIL TERMINATION ===
+  \begin{scope}[yshift=3.8cm]
+    \node[lbl, font=\sffamily\bfseries\normalsize, text=efield, anchor=west] at (-0.2,1.65) {POOR: Pigtail shield termination};
+
+    % Enclosure bulkhead wall
+    \fill[ink!18] (6.1,-1.15) rectangle (6.65,1.15);
+    \draw[ink, line width=1.6pt] (6.1,-1.15) -- (6.1,1.15) (6.65,-1.15) -- (6.65,1.15);
+    \node[lbl, font=\sffamily\small, text=inksoft, rotate=90] at (7.0,0) {bulkhead};
+
+    % Outer cable shield (stopped well before wall)
+    \fill[fog] (0.0,-0.45) rectangle (3.5,0.45);
+    \draw[ink, line width=1.6pt] (0.0,0.45) -- (3.5,0.45) (0.0,-0.45) -- (3.5,-0.45);
+    \draw[ink, line width=1.2pt] (3.5,-0.45) -- (3.5,0.45);
+    \node[lbl, font=\sffamily\small, text=inksoft] at (1.75,0.78) {cable shield};
+
+    % Inner conductor passing into bulkhead
+    \draw[ink, line width=2pt] (0.0,0) -- (7.4,0);
+    \fill[white] (6.05,-0.14) rectangle (6.70,0.14);
+    \draw[ink, line width=2pt] (5.9,0) -- (7.4,0);
+
+    % Shield currents crowding into one thin pigtail wire
+    \draw[hfl, line width=1.5pt, -{Stealth[length=6pt]}] (0.5,0.34) -- (2.9,0.34);
+    \draw[hfl, line width=1.5pt, -{Stealth[length=6pt]}] (0.5,-0.34) -- (2.9,-0.34);
+    % Pigtail wire dropping down to bulkhead
+    \draw[efield, line width=2pt] (3.5,-0.45) .. controls (4.4,-0.92) and (5.3,-0.92) .. (6.1,-0.80);
+    \fill[efield] (6.1,-0.80) circle (0.09);
+    \node[lbl, font=\sffamily\bfseries\small, text=efield, anchor=north] at (4.05,-1.02) {pigtail ($L_p \approx 20\text{ nH}$)};
+
+    % Radiating/leaking loops around gap
+    \draw[efield!75, dashed, line width=1.2pt] (4.85,0.22) ellipse (0.72 and 0.42);
+    \node[lbl, font=\sffamily\small, text=efield, anchor=south] at (4.85,0.72) {field leaks!};
+  \end{scope}
+
+  % === BOTTOM: 360-DEGREE COAXIAL GLAND ===
+  \begin{scope}[yshift=-0.4cm]
+    \node[lbl, font=\sffamily\bfseries\normalsize, text=teal, anchor=west] at (-0.2,1.65) {OPTIMAL: $360^\circ$ circumferential bond (EMC gland / BNC)};
+
+    % Enclosure bulkhead wall
+    \fill[ink!18] (6.1,-1.15) rectangle (6.65,1.15);
+    \draw[ink, line width=1.6pt] (6.1,-1.15) -- (6.1,1.15) (6.65,-1.15) -- (6.65,1.15);
+    \node[lbl, font=\sffamily\small, text=inksoft, rotate=90] at (7.0,0) {bulkhead};
+
+    % Outer cable shield continuous right into 360-deg metal gland
+    \fill[fog] (0.0,-0.45) rectangle (5.65,0.45);
+    \draw[ink, line width=1.6pt] (0.0,0.45) -- (5.65,0.45) (0.0,-0.45) -- (5.65,-0.45);
+
+    % 360-deg metallic gland collar bonded seamlessly to wall
+    \fill[tealL!40] (5.5,-0.78) rectangle (6.1,0.78);
+    \draw[teal, line width=1.8pt] (5.5,-0.78) rectangle (6.1,0.78);
+
+    % Inner conductor fully enclosed inside shield + gland
+    \draw[ink, line width=2pt] (0.0,0) -- (7.4,0);
+    \fill[white] (6.05,-0.14) rectangle (6.70,0.14);
+    \draw[ink, line width=2pt] (5.9,0) -- (7.4,0);
+
+    % Uniform shield return currents flowing symmetrically to bulkhead
+    \draw[hfl, line width=1.5pt, -{Stealth[length=6pt]}] (0.5,0.34) -- (5.2,0.34);
+    \draw[hfl, line width=1.5pt, -{Stealth[length=6pt]}] (0.5,-0.34) -- (5.2,-0.34);
+    \draw[hfl, line width=1.5pt, -{Stealth[length=6pt]}] (6.1,0.52) -- (6.1,1.08);
+    \draw[hfl, line width=1.5pt, -{Stealth[length=6pt]}] (6.1,-0.52) -- (6.1,-1.08);
+
+    \node[lbl, font=\sffamily\bfseries\small, text=teal, anchor=north west] at (0.0,-1.28) {uniform $360^\circ$ current $\Rightarrow$ zero exposed loop};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

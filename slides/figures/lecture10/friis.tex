@@ -2,16 +2,15 @@
 \input{emc-style}
 \begin{document}
 \begin{tikzpicture}
-  % TX dipole
+  % Transmitting antenna, spherical wave, and the effective area of the receiver.
   \draw[ink, line width=3pt] (0,0.1) -- (0,1.0) (0,-0.1) -- (0,-1.0);
-  \node[lbl, anchor=east] at (-0.3,0) {$P_t,\ G_t$};
-  \foreach \rr in {1.6,2.6,3.6,4.6,5.6} \draw[ink!35, line width=1.1pt] ({\rr*cos(25)},{\rr*sin(25)}) arc[start angle=25, end angle=-25, radius=\rr];
-  % RX aperture
-  \fill[goldL!40, draw=gold, line width=1.4pt] (7.6,-0.8) rectangle (7.85,0.8);
-  \node[text=gold, font=\small, anchor=south] at (7.72,0.85) {$A_e = \dfrac{G_r\lambda^2}{4\pi}$};
-  \draw[ink, line width=3pt] (8.4,0.1) -- (8.4,0.8) (8.4,-0.1) -- (8.4,-0.8);
-  \node[lbl, anchor=west] at (8.7,0) {$P_r,\ G_r$};
-  \draw[<->, line width=0.9pt] (0,-1.6) -- node[below, lbl] {$r$ (far field)} (7.7,-1.6);
-  \node[lbl, text=ink!70, fill=white, inner sep=2pt] at (3.4,2.9) {$S = \dfrac{P_tG_t}{4\pi r^2}$};
+  \node[lbl, anchor=east, font=\sffamily\large] at (-0.2,0) {$P_t,\ G_t$};
+  \foreach \rr in {1.1,1.8,2.5,3.2,3.9,4.6} \draw[ink!45, line width=1.2pt] ({\rr*cos(15)},{\rr*sin(15)}) arc[start angle=15, end angle=-15, radius=\rr];
+  \fill[goldL!40, draw=gold, line width=1.4pt] (5.1,-0.8) rectangle (5.35,0.8);
+  \node[text=gold, font=\large, anchor=south] at (5.3,1.05) {$A_e$};
+  \draw[ink, line width=3pt] (5.8,0.1) -- (5.8,0.8) (5.8,-0.1) -- (5.8,-0.8);
+  \node[lbl, anchor=west, font=\sffamily\large] at (6.0,0) {$P_r,\ G_r$};
+  \draw[<->, line width=1.1pt] (0,-1.55) -- node[below, lbl, font=\sffamily\large] {$r$} (5.2,-1.55);
+  \node[lbl, text=ink, font=\sffamily\large, anchor=south] at (2.6,1.05) {power density $S$};
 \end{tikzpicture}
 \end{document}
