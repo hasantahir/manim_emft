@@ -5,7 +5,8 @@ Numbers follow the photothermal microscope this tutorial is built on: 1 um beads
 80 frames/s, a fluorescence change of 0.55 % and 500 averaged pairs. Assumed: 13 000 detected photons per pixel and
 frame at the bead, shot noise only, 0.4 um pixels, and a background of 25 % of the bead that has the same noise
 law. Frames are drawn on the scale of the bead's fluorescence, differences on the scale of its change (about
-90 times larger). The difference is on minus off with the sign chosen so that the bead is positive. Each averaged image is
+90 times larger). The difference is off minus on, so the bead, which
+dims when it is warm, comes out positive. Each averaged image is
 drawn from the running mean of the same random frames, so the noise shrinks as it does in a real measurement.
 Overlay: t7_overlays.py::HotColdPairOverlay."""
 
@@ -62,7 +63,7 @@ class HotColdPair(C.Studio):
         s = np.sqrt(self.mean / TL.PHOTONS)
         self.n_off, self.n_on = (rng.normal(size=(TL.PAIRS, N, N)) * s for _ in range(2))
         # difference of each pair in units of the bead's change, and its running sum
-        d = (TL.CONTRAST * bead + self.n_on - self.n_off) / TL.CONTRAST
+        d = (TL.CONTRAST * bead + self.n_off - self.n_on) / TL.CONTRAST
         self.cum = np.cumsum(d, 0)
         self.bead = bead
         print("SNR one pair %.2f, %d pairs %.1f" % (TL.snr(1), TL.PAIRS, TL.snr(TL.PAIRS)))

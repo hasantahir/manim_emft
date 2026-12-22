@@ -206,7 +206,7 @@ class HotColdPairOverlay(T7):
         self.until(c[0] + 0.2)
         names = [self.text(r"infrared pulses", "ir", AMBER_TEXT, 28, offset=(1.35, 0.0), back=True),
                  self.text(r"bead, 1~\textmu m", "bead", LABEL, 28, offset=(1.15, 0.0)), self.text(r"microscope objective", "obj", LABEL, 28, offset=(1.75, 0.0))]
-        self.say(r"Infrared pulses warm an absorbing bead, and its fluorescence changes by 0.55\%.", extra=[FadeIn(m) for m in names])
+        self.say(r"Infrared pulses warm an absorbing bead, and its fluorescence dims by 0.55\%.", extra=[FadeIn(m) for m in names])
         self.until(TL.PAN1[0] - 0.8)
         self.drop(*names)
         self.until(c[1])

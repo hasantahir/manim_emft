@@ -100,7 +100,7 @@ class ShieldFrequency(C.Studio):
                 tubes.append((Q, 0.034))
                 cones += C.heads(Q, 0.15, at=(0.27, 0.76))
                 if rho[N // 2] < A - 0.35:  # passes inside
-                    cones += C.heads(Q, 0.13, at=(0.42 if i % 2 else 0.58,))
+                    cones += C.heads(Q, 0.15, at=(0.455 if i % 2 else 0.565,))  # well clear of the wall
         self.lines.set(tubes)
         self.heads.set_parts(cones)
         # ---- currents in the wall: circles about the field direction, density proportional to sin(theta)
