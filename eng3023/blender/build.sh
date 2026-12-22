@@ -1,7 +1,8 @@
 #!/bin/bash
 # Build one Blender-layer video end to end.
 #   build.sh SCRIPT.py OVERLAY_FILE.py OVERLAY_SCENE FADE_START OUT.mp4
-# Env: BPY (python with bpy, default /tmp/bvenv/bin/python), WORK (scratch, default /tmp/bl), SAMPLES.
+# Env: BPY (python with bpy, default /tmp/bvenv/bin/python), WORK (scratch, default /tmp/bl), SAMPLES,
+#      RES (3D layer resolution in percent of 1080p, default 100), RESUME=1 (keep frames already rendered).
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../.." && pwd)
 BPY=${BPY:-/tmp/bvenv/bin/python}; WORK=${WORK:-/tmp/bl}

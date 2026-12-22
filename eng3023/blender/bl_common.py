@@ -21,6 +21,7 @@ import math
 import os
 import shutil
 import sys
+import time
 
 import bpy  # noqa: I001  (bpy must come before bmesh)
 import bmesh
@@ -270,10 +271,142 @@ class Dyn:
         self.set(*concat(parts))
 
 
+def hide(ob, flag=True):
+    """Hide an object (and its children) from the render."""
+    ob["hidden"] = bool(flag)
+    for c in ob.children:
+        hide(c, flag)
+
+
 def static(name, parts, mat, smooth=True):
     d = Dyn(name, mat, smooth)
     d.set_parts(parts)
     return d.ob
+
+
+class Sheet:
+    """Height surface on a fixed grid of quads: vertices (and optional colours) are replaced each frame
+    without rebuilding the mesh, which keeps large animated surfaces fast."""
+
+    def __init__(self, name, mat, nu, nv):
+        idx = np.arange(nu * nv).reshape(nu, nv)
+        q = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
+        self.me = bpy.data.meshes.new(name)
+        self.me.vertices.add(nu * nv)
+        self.me.loops.add(q.size)
+        self.me.polygons.add(len(q))
+        self.me.loops.foreach_set("vertex_index", q.ravel().astype(np.int32))
+        self.me.polygons.foreach_set("loop_start", np.arange(0, q.size, 4, dtype=np.int32))
+        self.me.polygons.foreach_set("use_smooth", np.ones(len(q), dtype=bool))
+        self.me.update(calc_edges=True)
+        self.me.materials.append(mat)
+        self.ob = bpy.data.objects.new(name, self.me)
+        bpy.context.scene.collection.objects.link(self.ob)
+
+    def set(self, X, colors=None):
+        """X: (nu, nv, 3) points; colors: (nu, nv, 3) linear RGB stored in the vertex attribute `col`."""
+        self.me.vertices.foreach_set("co", np.asarray(X, dtype=np.float32).ravel())
+        if colors is not None:
+            at = self.me.attributes.get("col") or self.me.attributes.new("col", "FLOAT_COLOR", "POINT")
+            c = np.ones((*colors.shape[:2], 4), dtype=np.float32)
+            c[..., :colors.shape[2]] = colors  # RGB, or RGBA for field_sheet materials
+            at.data.foreach_set("color", c.ravel())
+        self.me.update()
+
+
+class TubeSet:
+    """Many tubes with the same number of points: fixed mesh, vertices replaced each frame (fast).
+    Unused tubes collapse to a point."""
+
+    def __init__(self, name, mat, count, n, sides=8):
+        self.count, self.n, self.sides = count, n, sides
+        base = np.arange(count)[:, None, None] * n * sides
+        i, k = np.meshgrid(np.arange(n - 1), np.arange(sides), indexing="ij")
+        k2 = (k + 1) % sides
+        q = np.stack([i * sides + k, i * sides + k2, (i + 1) * sides + k2, (i + 1) * sides + k], -1).reshape(1, -1, 4)
+        q = (base + q).reshape(-1, 4)
+        self.me = bpy.data.meshes.new(name)
+        self.me.vertices.add(count * n * sides)
+        self.me.loops.add(q.size)
+        self.me.polygons.add(len(q))
+        self.me.loops.foreach_set("vertex_index", q.ravel().astype(np.int32))
+        self.me.polygons.foreach_set("loop_start", np.arange(0, q.size, 4, dtype=np.int32))
+        self.me.polygons.foreach_set("use_smooth", np.ones(len(q), dtype=bool))
+        self.me.update(calc_edges=True)
+        self.me.materials.append(mat)
+        self.ob = bpy.data.objects.new(name, self.me)
+        bpy.context.scene.collection.objects.link(self.ob)
+
+    def set(self, tubes):
+        """tubes: list of (points (n, 3), radius) for planar curves."""
+        X = np.zeros((self.count, self.n, self.sides, 3), dtype=np.float32)
+        a = np.linspace(0, 2 * np.pi, self.sides, endpoint=False)
+        for m, (Q, rad) in enumerate(tubes[:self.count]):
+            T = np.gradient(Q, axis=0)
+            T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-12
+            b = np.cross(T[0], T[-1])  # the plane of the curve
+            b = b / np.linalg.norm(b) if np.linalg.norm(b) > 1e-6 else np.cross(T[0], (0.3, 0.5, 0.8))
+            N = np.cross(T, b)
+            X[m] = Q[:, None] + rad * (np.cos(a)[None, :, None] * N[:, None] + np.sin(a)[None, :, None] * b)
+        self.me.vertices.foreach_set("co", X.ravel())
+        self.me.update()
+
+
+def unlit(ob):
+    """Field graphics are not material objects: no shadows, no bounce light, no reflections."""
+    ob.visible_shadow = ob.visible_diffuse = ob.visible_glossy = False
+    return ob
+
+
+def vertex_coloured(name, rough=0.4, emit=0.15, coat=0.0):
+    """Material whose colour comes from the vertex attribute `col` (see Sheet)."""
+    m = solid(name, "#FFFFFF", rough=rough, emit=emit, coat=coat)
+    nt = m.node_tree
+    at = nt.nodes.new("ShaderNodeAttribute")
+    at.attribute_name = "col"
+    p = nt.nodes["Principled BSDF"]
+    nt.links.new(at.outputs["Color"], p.inputs["Base Color"])
+    nt.links.new(at.outputs["Color"], p.inputs["Emission Color"])
+    return m
+
+
+def field_sheet(name, emit=0.55):
+    """Flat glowing sheet whose colour and opacity come from the RGBA vertex attribute `col`."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    nodes.clear()
+    out, at = nodes.new("ShaderNodeOutputMaterial"), nodes.new("ShaderNodeAttribute")
+    at.attribute_name = "col"
+    tr, em, df = nodes.new("ShaderNodeBsdfTransparent"), nodes.new("ShaderNodeEmission"), nodes.new("ShaderNodeBsdfDiffuse")
+    add, mix = nodes.new("ShaderNodeAddShader"), nodes.new("ShaderNodeMixShader")
+    em.inputs["Strength"].default_value = emit
+    links.new(at.outputs["Color"], em.inputs["Color"])
+    links.new(at.outputs["Color"], df.inputs["Color"])
+    links.new(em.outputs["Emission"], add.inputs[0])
+    links.new(df.outputs["BSDF"], add.inputs[1])
+    links.new(at.outputs["Alpha"], mix.inputs["Fac"])
+    links.new(tr.outputs["BSDF"], mix.inputs[1])
+    links.new(add.outputs["Shader"], mix.inputs[2])
+    links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
+def colour_ramp(v, stops):
+    """Linear-RGB colours for the array v from [(value, hex), ...] with increasing values."""
+    xs = [a for a, _ in stops]
+    cs = np.array([lin(c)[:3] for _, c in stops])
+    return np.stack([np.interp(v, xs, cs[:, k]) for k in range(3)], -1)
+
+
+def keyed(t, keys):
+    """Smoothly interpolate [(time, tuple of numbers), ...]."""
+    if t <= keys[0][0]:
+        return np.array(keys[0][1], float)
+    for (t0, a), (t1, b) in zip(keys, keys[1:]):
+        if t <= t1:
+            return np.array(a, float) + (np.array(b, float) - np.array(a, float)) * smooth((t - t0) / (t1 - t0))
+    return np.array(keys[-1][1], float)
 
 
 # ---------------------------------------------------------------- scene
@@ -287,6 +420,7 @@ class Video:
     WORLD = 0.5  # strength of the soft grey environment light
     KEY = 1700.0
     RIM = 800.0
+    DENOISE = False  # Open Image Denoise: lets opaque studio scenes render at 6 to 10 samples
 
     def __init__(self):
         self.setup()
@@ -356,6 +490,24 @@ class Video:
         tc.target = self.target
         return ob
 
+    def studio(self, z=0.0, size=400.0, sun=3.0, elevation=52.0, azimuth=-120.0, soft=14.0):
+        """White studio floor with soft contact shadows: the lit floor clips to the page white, so only the
+        shadows show. Replaces the key and rim area lights with one soft sun."""
+        self.key.data.energy = self.rim.data.energy = 0.0
+        ld = bpy.data.lights.new("sun", "SUN")
+        ld.energy, ld.angle = sun, math.radians(soft)
+        ob = bpy.data.objects.new("sun", ld)
+        self.sc.collection.objects.link(ob)
+        el, az = math.radians(elevation), math.radians(azimuth)
+        d = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
+        ob.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+        self.sun = ob
+        m = solid("floor", "#FFFFFF", rough=1.0, emit=0.28)
+        m.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0
+        h = size / 2
+        return static("floor", [(np.array([(-h, -h, z), (h, -h, z), (h, h, z), (-h, h, z)], float), [(0, 1, 2, 3)])],
+                      m, smooth=False)
+
     def camera(self, phi_deg, theta_deg, dist=None, target=(0, 0, 0), shift=(0.0, 0.0)):
         """Manim-style orientation: phi from +z, theta azimuth; lens shift moves the picture."""
         dist = dist or self.DIST
@@ -391,9 +543,13 @@ class Video:
     def configure(self, samples):
         sc = self.sc
         sc.cycles.samples = samples
+        sc.render.resolution_percentage = int(os.environ.get("RES", "100"))
         sc.cycles.use_adaptive_sampling = True
         sc.cycles.adaptive_threshold = float(os.environ.get("ADAPTIVE", "0.04"))
-        sc.cycles.use_denoising = False
+        sc.cycles.use_denoising = self.DENOISE
+        if self.DENOISE:
+            sc.cycles.denoiser = "OPENIMAGEDENOISE"
+            sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
         sc.cycles.max_bounces = 4
         sc.cycles.diffuse_bounces = 1
         sc.cycles.glossy_bounces = 1
@@ -403,15 +559,19 @@ class Video:
         sc.render.image_settings.file_format = "PNG"
 
     def render_frame(self, t, path):
+        clock = time.time()
         self.update(t)
+        built = time.time() - clock
         # hide objects whose materials are all faded out: many stacked transparent surfaces otherwise
         # exhaust Cycles' transparent bounces and render as a black speck
         for ob in self.sc.objects:
             mats = [s.material for s in getattr(ob, "material_slots", []) if s.material]
-            ob.hide_render = bool(mats) and all(m.get("alpha", 1.0) <= 0.0 for m in mats)
+            faded = bool(mats) and all(m.get("alpha", 1.0) <= 0.0 for m in mats)
+            ob.hide_render = faded or bool(ob.get("hidden", False))
         bpy.context.view_layer.update()
         self.sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
+        print(f"FRAME t={t:.2f} geometry {built:.2f} s, total {time.time() - clock:.2f} s", flush=True)
 
     def render(self, outdir, frames=None, samples=None):
         self.configure(samples or self.SAMPLES)

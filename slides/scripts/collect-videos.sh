@@ -100,10 +100,10 @@ MANIFEST=(
   "tutorial3|T3-2-DifferentialPickup|t3_package|DifferentialPickup|0"
   "tutorial3|T3-3-CouplingMap|t3_package|CouplingMap|0"
   "tutorial3|T3-4-AvoidedCrossing|t3_package|AvoidedCrossing|0"
-  "tutorial4|T4-1-DataSpectrum|t4_usb_wifi|DataSpectrum|0"
-  "tutorial4|T4-2-NoiseFloor|t4_usb_wifi|NoiseFloor|0"
-  "tutorial4|T4-3-ConnectorLeak|t4_usb_wifi|ConnectorLeak|0"
-  "tutorial4|T4-4-RangeLoss|t4_usb_wifi|RangeLoss|0"
+  "tutorial4|T4-1-DataSpectrum-Blender|t4_usb_wifi|DataSpectrum|1"
+  "tutorial4|T4-2-NoiseFloor-Blender|t4_usb_wifi|NoiseFloor|1"
+  "tutorial4|T4-3-ConnectorLeak-Blender|t4_usb_wifi|ConnectorLeak|1"
+  "tutorial4|T4-4-RangeLoss-Blender|t4_usb_wifi|RangeLoss|1"
 )
 
 copied=0

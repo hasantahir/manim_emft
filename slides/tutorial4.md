@@ -130,7 +130,7 @@ Fast data is<br><span text="[#E0A82E]">a wideband signal.</span>
 ---
 layout: video
 part: 1
-video: /videos/tutorial4/T4-1-DataSpectrum.mp4
+video: /videos/tutorial4/T4-1-DataSpectrum-Blender.mp4
 vtitle: Spectrum of USB 3.0 data across the 2.4 GHz band
 ---
 
@@ -142,14 +142,14 @@ vtitle: Spectrum of USB 3.0 data across the 2.4 GHz band
 
 <div class="label">Idea</div>
 
-USB 3.0 scrambles its data, so the bits look random and their power spreads smoothly up to the first null at $1/T_b = 5$ GHz. The 2.4 GHz band lies inside the main lobe, only 3.7 dB below the peak. At the USB 2.0 rate it does not.
+USB 3.0 scrambles its data, so the bits look random and their power spreads smoothly up to the first null at $1/T_b = 5$ GHz. The 2.4 GHz band lies inside the main lobe, only 3.7 dB below the peak. At the USB 2.0 rate it does not; at 10 Gbit/s the main lobe covers 5 GHz Wi-Fi as well.
 
 <div class="label">Learning outcome</div>
 
 Predict from the data rate which radio bands a digital link can disturb.
 
 <!--
-Clock 0:05 to 0:07 (2 min). Both spectra are drawn for the same voltage swing and square edges. Real USB 3.0 also uses 8b/10b coding, which removes the content near DC but leaves the 2.4 GHz region much as shown.
+Clock 0:05 to 0:07 (2 min). The surface shows the spectrum at every data rate from 480 Mbit/s (front) to 10 Gbit/s (back), all for the same voltage swing and square edges. Real USB 3.0 also uses 8b/10b coding, which removes the content near DC but leaves the 2.4 GHz region much as shown.
 -->
 
 ---
@@ -242,7 +242,7 @@ Clock 0:12 to 0:15. Vote first; if 30 to 70 percent are right, a minute with a n
 ---
 layout: video
 part: 2
-video: /videos/tutorial4/T4-2-NoiseFloor.mp4
+video: /videos/tutorial4/T4-2-NoiseFloor-Blender.mp4
 vtitle: In-band noise passes the channel filter with the signal
 ---
 
@@ -263,7 +263,7 @@ $$\text{SNR} = P_r - N\ \ (\text{in dB})$$
 Explain why in-band interference must be stopped at the source or on the path.
 
 <!--
-Clock 0:15 to 0:17. The signal strength shown on a laptop or phone does not fall, which is why this fault is hard to diagnose: full bars and a poor connection.
+Clock 0:15 to 0:17. The front face of the block is the spectrum now; older spectra move away from you. The signal strength shown on a laptop or phone does not fall, which is why this fault is hard to diagnose: full bars and a poor connection.
 -->
 
 ---
@@ -323,7 +323,7 @@ The metal is fine.<br><span text="[#E0A82E]">The joint leaks.</span>
 ---
 layout: video
 part: 3
-video: /videos/tutorial4/T4-3-ConnectorLeak.mp4
+video: /videos/tutorial4/T4-3-ConnectorLeak-Blender.mp4
 vtitle: A poor connector bond drives the cable shield as an antenna
 ---
 
@@ -344,7 +344,7 @@ $$V = j\omega L I$$
 Explain why the bonding of a shield matters more than its metal.
 
 <!--
-Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field shown is the exact 2D solution for a long straight cable meeting a flat wall. Four bonds give a quarter of the inductance only if they are well separated; close bonds share flux and help less. The 1/4 also assumes the noise current stays the same.
+Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field shown is the exact 3D field of a thin straight cable driven at a flat metal wall: the lines are arcs from the wall to the cable. The number of lines falls with the field, to a quarter. Four bonds give a quarter of the inductance only if they are well separated; close bonds share flux and help less. The 1/4 also assumes the noise current stays the same.
 -->
 
 ---
@@ -406,7 +406,7 @@ Decibels of noise<br><span text="[#E0A82E]">are metres of range.</span>
 ---
 layout: video
 part: 4
-video: /videos/tutorial4/T4-4-RangeLoss.mp4
+video: /videos/tutorial4/T4-4-RangeLoss-Blender.mp4
 vtitle: A higher noise floor shortens the range
 ---
 
@@ -427,7 +427,7 @@ $$\frac{d_2}{d_1} = 10^{-\Delta N/20}$$
 Convert a change in noise level into a change in range.
 
 <!--
-Clock 0:29 to 0:31. The example link has -60 dBm at 1 m, a floor of -95 dBm and needs 15 dB. The ratio does not depend on those numbers, only on free-space spreading; indoors the exponent differs.
+Clock 0:29 to 0:31. Height is received power, so the hill is the Friis equation around the laptop and the orange layer is the noise floor. The green part stands at least 15 dB above the noise. The example link has -60 dBm at 1 m, a floor of -95 dBm and needs 15 dB. The ratio does not depend on those numbers, only on free-space spreading; indoors the exponent differs.
 -->
 
 ---
@@ -566,22 +566,24 @@ clicks: 1
 <div class="grid grid-cols-2 gap-10 mt-5">
 <div>
 
-A common piece of advice is: **“Use 5 GHz Wi-Fi instead.”** Problem 1 shows why it works beside a 5 Gbit/s port.
+A common piece of advice is: **“Use 5 GHz Wi-Fi instead.”** Beside a 5 Gbit/s port, Problem 1 found 17 dB less noise at 5.5 GHz than at 2.45 GHz.
 
 <div class="try mt-4" text-base>
 
-Newer USB ports run at **10 Gbit/s**. Does the advice still hold at 5.5 GHz?
+Newer USB ports run at **10 Gbit/s**. How much of that 17 dB is left?
 
 </div>
 
 </div>
 <div v-click="1">
 
-Now $T_b = 0.1$ ns and $fT_b = 0.55$:
+Now $T_b = 0.1$ ns, so $fT_b = 0.245$ and $0.55$:
+
+$$20\log_{10}\frac{\sin 0.245\pi}{0.245\pi} = -0.9\ \text{dB}$$
 
 $$20\log_{10}\frac{\sin 0.55\pi}{0.55\pi} = -4.9\ \text{dB}$$
 
-The null has moved to 10 GHz, and both Wi-Fi bands lie inside the main lobe.
+**Only 4 dB is left.** The null has moved to 10 GHz, and both Wi-Fi bands lie inside the main lobe.
 
 <div class="say small">
 
@@ -592,7 +594,7 @@ Choosing a quieter frequency lasts only until the data rate changes. A well-bond
 </div>
 
 <!--
-Clock 0:44 to 0:47. For the same voltage swing the peak density at 10 Gbit/s is 3 dB lower, because the power spreads over twice the band; the level at 5.5 GHz is still about 13 dB higher than from a 5 Gbit/s lane.
+Clock 0:44 to 0:47. The first video showed the main lobe spreading over both bands; this puts a number on it. For the same voltage swing the peak density at 10 Gbit/s is 3 dB lower, because the power spreads over twice the band; the level at 5.5 GHz is still about 13 dB higher than from a 5 Gbit/s lane.
 -->
 
 ---
