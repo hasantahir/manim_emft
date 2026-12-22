@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Field at 3 m and 30 MHz for each route and for the cable after each step.
+  \def\s{0.155}
+  \foreach \v in {0,10,...,50} { \draw[ink!15, line width=0.7pt] (\v*\s,-0.35) -- (\v*\s,6.35); \node[lbl, font=\sffamily\small] at (\v*\s,-0.65) {\v}; }
+  \node[lbl] at (25*\s,-1.2) {field at 3 m and 30 MHz (dB$\mu$V/m)};
+  \foreach \y/\v/\t/\n in {5.8/11.9/40/{USB signal, 1 mA},4.7/19.5/40/{board, with return current},3.6/48/100/{cable, 40 $\mu$A},2.5/42/70/{ferrite, one pass},1.4/34/70/{ferrite, two turns}} {
+    \fill[efield!\t!paper] (0,\y-0.3) rectangle (\v*\s,\y+0.3);
+    \node[lbl, anchor=east] at (-0.15,\y) {\n};
+    \node[lbl, anchor=west, font=\sffamily\bfseries\normalsize, fill=paper, inner sep=1.5pt] at (\v*\s+0.08,\y) {\v};
+  }
+  \draw[ink, line width=2pt, dashed] (40*\s,-0.35) -- (40*\s,3.18) (40*\s,4.02) -- (40*\s,6.6);
+  \draw[ink, line width=2pt, dashed, opacity=0.8] (40*\s,3.18) -- (40*\s,4.02);
+  \node[lbl, anchor=south, font=\sffamily\bfseries] at (40*\s,6.6) {limit 40};
+\end{tikzpicture}
+\end{document}

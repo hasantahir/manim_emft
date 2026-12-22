@@ -45,6 +45,8 @@ be skipped live if discussion runs long.
 * `figures/emc-style.tex`: shared TikZ look (navy ink, field colours: electric RED `#C62828`,
   magnetic BLUE `#1565C0`; other accents teal and gold so they never read as fields).
   `figures/lectureN/*.tex` and `figures/tutorial1/*.tex` build to `public/figures/` with `figures/build.sh`.
+* `figures/covers.py`: draws the line figure on each lecture cover, `public/figures/lectureN/cover.svg`
+  (`python3 figures/covers.py`; needs numpy).
 * `figures/handouts/`: LaTeX sources for printable A4 student handouts compiled to `public/handouts/`:
   * `formula-sheet.pdf` — one-page ENG3023 equations and constants reference.
   * `smith-chart-blank.pdf` — compass-ready printable impedance/admittance Smith chart for Lecture 8 and Tutorial 2.

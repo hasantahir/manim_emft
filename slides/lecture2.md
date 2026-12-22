@@ -2,12 +2,12 @@
 theme: default
 title: "ENG3023 Electromagnetic Compatibility, Lecture 2: Maxwell's Equations in Integral Form"
 info: |
-  ENG3023 Electromagnetic Compatibility (EMC). Lecture 2: Maxwell's equations in integral form,
-  step-by-step field derivations for overhead lines and harness crosstalk, and displacement current.
+  ENG3023 Electromagnetic Compatibility (EMC). Lecture 2: Maxwell's equations in integral
+  form, used to calculate the voltage that a motor lead induces in a sensor lead next to it.
   Hasan T Abbas, University of Glasgow.
 block: 2
 lectureTag: 'ENG3023 · Lecture 2'
-parts: ["Gauss's Laws", 'Ampère & Faraday', 'Displacement Current']
+parts: ["Gauss's Laws", "Ampère & Faraday", "Displacement Current"]
 highlighter: shiki
 colorSchema: light
 transition: fade-out
@@ -21,6 +21,7 @@ fonts:
   provider: none
 exportFilename: ENG3023-Lecture-2-Maxwell-Integral-Form
 layout: cover
+figure: figures/lecture2/cover.svg
 chrome: false
 ---
 
@@ -28,18 +29,21 @@ chrome: false
 
 <h1 class="cv-title">Maxwell's Equations, <span>Part 1</span></h1>
 
-<div class="cv-sub">Lecture 2: the integral form, and deriving non-contact coupling from first principles</div>
+<div class="cv-sub">Lecture 2: How much voltage does a motor current induce in a sensor lead?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
 
 <!--
-Calm, deliberate pacing — 19 slides for 50 minutes (~2.6–3 min/slide).
+OUTLINE (50 minutes). The whole lecture answers one question: how much voltage does the motor lead induce in the sensor lead?
 
-THE ARC (50 minutes):
-- Opening (0:00–0:07): Brief recall + today's industrial problem (20 A motor-drive cable beside a 3.3 V sensor harness) + the four integral laws roadmap.
-- Part 1, Gauss's Laws (0:07–0:19): Electric flux, step-by-step derivation of the field beneath a 400 kV UK National Grid overhead line, and why magnetic flux lines always close.
-- Part 2, Ampère & Faraday (0:19–0:37): Step-by-step Ampère derivation, Faraday's law, Video 1 (loop area & flux), step-by-step integral derivation of mutual inductance M for our motor/sensor harness, and quantitative engineering levers.
-- Part 3, Displacement Current (0:37–0:50): Step-by-step resolution of the capacitor paradox, Video 2 (one ring, two surfaces), how time-varying coupling creates waves, and summary.
+- 0:00 to 0:06  The problem, a vote, and the four laws.
+- 0:06 to 0:15  Gauss's laws: field of a power line; what a grounded screen can and cannot do.
+- 0:15 to 0:30  Ampère, closed-path integrals and Faraday; video; experiment with a falling magnet.
+- 0:30 to 0:40  Mutual inductance of the two leads: 2.2 V; exercise on reducing it.
+- 0:40 to 0:48  Displacement current; video; how fields leave a circuit.
+- 0:48 to 0:50  Summary and link to Lecture 3.
+
+If time runs short, show only the result of the 400 kV derivation and leave the steps for reading.
 -->
 
 ---
@@ -47,64 +51,52 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue calm">Quiet start · 2 min reflection</span></div>
+<div class="cues"><span class="cue ">Vote by hand</span></div>
 
-<div class="eyebrow">Opening · Recall &amp; Industrial Anchor</div>
+<div class="eyebrow">Problem · Interference in a sensor lead</div>
 
-# Can a Power Cable Reset a Sensor Without Touching It?
+# Magnetic Coupling of Two Leads
 
-<div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-4 items-center">
+<div class="grid grid-cols-[1.3fr_1fr] gap-9 mt-5 items-center">
 <div>
-<img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 255px" alt="A motor-drive power cable carrying 20 A switching in 0.5 microseconds runs parallel for 1.5 m at distance 5 cm above a 3.3 V ECU sensor harness of loop width 1 cm. Blue crosses show magnetic flux into the loop and a shaded strip marks dS = l dr.">
-<div class="footnote text-center mt-1">
-
-An automotive / industrial wiring loom: power cable next to a $3.3\ \text{V}$ sensor harness
-
+<img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 290px" alt="The motor lead, carrying a current that changes by 20 A in 0.5 microseconds, runs parallel to the sensor lead for 1.5 m at a distance of 5 cm. The sensor lead and its return form a loop 1 cm wide. Blue crosses show the magnetic flux passing into the loop.">
 </div>
-</div>
-<div class="flex flex-col gap-4">
-<div class="try" text-base>
+<div text-lg>
 
-**Today's problem:** A motor cable switches $20\ \text{A}$ in $0.5\ \mu\text{s}$, running $1.5\ \text{m}$ parallel to a $1\ \text{cm}$-wide sensor loop $5\ \text{cm}$ away. **Is the induced spike microvolts, millivolts, or volts?**
+Each time the motor starts, the $3.3\ \text{V}$ sensor signal of our controller shows a voltage pulse. The two leads run side by side.
 
-</div>
-<div text-base>
-<div class="label">Quick check from Lecture 1</div>
+The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. **How large is the voltage induced in the sensor lead?**
 
-- Which coupling path links the two circuits?
-- How does slowing the switching edge change the high-frequency spectrum?
-
-<div v-click="1" class="ans">
-
-**Inductive (magnetic-field) coupling** via mutual inductance $M$; doubling rise time cuts harmonics above $1/(\pi\tau_r)$ by $6\ \text{dB}$. Today we derive $M$ from Maxwell's equations.
-
-</div>
+<div class="mt-4">
+<Predict :mono="false" :options="['Microvolts', 'Millivolts', 'Volts']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
 </div>
 
 <!--
 Clock 0:00 to 0:04 (4 min).
-Start quietly — no countdown timer. Invite students to guess the order of magnitude (microvolts, millivolts, or volts?) on paper before we begin. Most guess millivolts; the true answer is 2.2 V — enough to corrupt a 3.3 V logic input.
+Recall from Lecture 1: this is path 3, magnetic coupling, and it is an immunity problem inside our own product.
+Vote by hand, but do not click yet. Most people choose millivolts. Come back and click after the mutual inductance slide, or click now if you prefer a surprise first and an explanation later.
+The two leads run side by side because they leave the enclosure at the same place.
 -->
 
 ---
 glow: left
 ---
 
-<div class="eyebrow">Roadmap</div>
+<div class="eyebrow">Problem · Governing equations</div>
 
-# Four Integral Laws and the Fields They Link
+# Maxwell's Equations in Integral Form
 
 <div class="grid grid-cols-[1.5fr_1fr] gap-8 mt-4 items-start">
 <div class="compact">
 
-| Law | Integral form | EMC role |
+| Law | Integral form | Physical meaning |
 |---|---|---|
-| **Gauss (electric)** | $\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ | Charge sources <span class="efield">$\vec{E}$</span> (capacitive) |
-| **Gauss (magnetic)** | $\oint_S \vec{B}\cdot d\vec{S} = 0$ | <span class="hfield">$\vec{B}$</span> loops always close |
-| **Faraday** | $\oint_C \vec{E}\cdot d\vec{l} = -\dfrac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$ | Changing flux induces EMF |
-| **Maxwell–Ampère** | $\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J}+\dfrac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$ | Current &amp; $\partial\vec{D}/\partial t$ make <span class="hfield">$\vec{H}$</span> |
+| **Gauss (electric)** | $\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ | <span class="efield">$\vec{E}$</span> starts and ends on charge |
+| **Gauss (magnetic)** | $\oint_S \vec{B}\cdot d\vec{S} = 0$ | <span class="hfield">$\vec{B}$</span> lines always close |
+| **Faraday** | $\oint_C \vec{E}\cdot d\vec{l} = -\dfrac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$ | A changing flux induces a voltage |
+| **Maxwell–Ampère** | $\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J}+\dfrac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$ | Current &amp; $\partial\vec{D}/\partial t$ produce <span class="hfield">$\vec{H}$</span> |
 
 </div>
 <div>
@@ -114,59 +106,59 @@ $$\vec{D} = \varepsilon\vec{E}, \qquad \vec{B} = \mu\vec{H}, \qquad \vec{J} = \s
 
 <div class="muted" text-sm mt-3>
 
-- <span class="efield">$\vec{E}$ (V/m)</span>, <span class="efield">$\vec{D}$ (C/m²)</span> — always **red**
-- <span class="hfield">$\vec{H}$ (A/m)</span>, <span class="hfield">$\vec{B}$ (T = Wb/m²)</span> — always **blue**
+- <span class="efield">$\vec{E}$ (V/m)</span>, <span class="efield">$\vec{D}$ (C/m²)</span>  are always **red**
+- <span class="hfield">$\vec{H}$ (A/m)</span>, <span class="hfield">$\vec{B}$ (T = Wb/m²)</span>  are always **blue**
 - $\varepsilon_0 = 8.854\times 10^{-12}\ \text{F/m}$, $\mu_0 = 4\pi\times 10^{-7}\ \text{H/m}$
 
 </div>
 </div>
 </div>
 
-<p class="say small" mt-5>You met these four laws in Year-2 EMFT — today we turn them from ideal physics into <span class="mark">quantitative cable, harness, and EMC-probe tools</span>.</p>
+<p class="say small" mt-5>You met these laws in second year. Today we use <span class="mark">two of them</span>, Ampère and Faraday, to calculate the voltage in the sensor lead.</p>
 
 <!--
-Clock 0:04 to 0:07 (3 min).
-Present the full map once so students never lose sight of where we are. Remind them of the course colour convention: electric fields are always red, magnetic fields always blue.
+Clock 0:04 to 0:06 (2 min).
+Do not go through the table line by line. Point to the two laws that solve today's problem: the motor current makes a magnetic field (Ampère), and the changing flux makes a voltage (Faraday).
+Colours are the same in every lecture: electric field red, magnetic field blue.
 -->
-
----
-layout: section
-no: 1
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Gauss's Laws</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Flux, symmetry,<br><span text="[#E0A82E]">and electric clearance.</span>
-</h1>
 
 ---
 part: 1
 glow: right
 ---
 
-<div class="eyebrow">Gauss's Law · Electric Field</div>
+<div class="eyebrow">Gauss's Laws · Electric field</div>
 
-# Net Outward Flux Equals Enclosed Charge
+# Gauss's Law for the Electric Field
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4 items-center">
-<img :src="'figures/lecture2/gauss-sphere.svg'" class="fig" style="height: 300px" alt="A positive point charge Q at the centre of a spherical closed surface S with radial red electric flux density arrows D and outward normal area element dS.">
-<div text-base>
-<div class="say small mb-3">Count the normal flux crossing any closed surface — only the charge inside matters.</div>
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-4 items-center">
+<div>
+  <Loop3D src="videos3d/lecture2/gauss-law.mp4" :height="325" alt="A looping 3D view of a positive point charge inside a closed surface drawn as a grey cage. Red electric flux density lines point radially outward and each crosses the surface once, marked by a dot. The surface slowly bends from a sphere into a lumpy shape and back; teal arrows show the outward surface elements dS tilting with it. The flux through it stays Q." />
+</div>
+<div class="math" text-base>
 
-$$\Psi_E = \oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}} = \int_V \rho_v\,dV$$
+$$\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$$
 
-- Only the component of <span class="efield">$\vec{D}$</span> perpendicular to $d\vec{S}$ contributes ($\vec{D}\cdot\hat{n}\,dS$).
-- External charges send as many lines into $S$ as out of $S$: net flux $= 0$.
-- **Analytical power:** when symmetry makes $|\vec{D}|$ constant on $S$, the surface integral collapses to multiplication.
+<div class="label" mt-3>Physical meaning</div>
 
+$|\vec{D}|$ falls as $1/r^2$ and the area of a sphere grows as $r^2$. Their product, the flux, is the same for **every closed surface** round the charge. The integral measures the charge enclosed, not the shape.
+
+<div class="label" mt-3>Use</div>
+
+When symmetry makes $|\vec{D}|$ constant on $S$, it comes out of the integral and we can solve for the field.
+
+<div class="reading mt-5">
+
+**Reading:** Paul et al. (3rd ed.) App. B §B.2.1–B.2.3, pp. 701–718.
+
+</div>
 </div>
 </div>
 
 <!--
-Clock 0:07 to 0:11 (4 min).
-Emphasise the analytical strategy before doing the algebra: Gauss's law is ALWAYS true, but it is analytically useful for finding E only when symmetry lets us pull |D| outside the integral.
+Clock 0:06 to 0:09 (3 min).
+The clip loops, so talk over it. The law is always true, whatever the shape of the surface. It helps us to find E only when the charge has enough symmetry to make |D| constant on the surface we choose.
+Charges outside send as many lines in as out, so they add no net flux.
 -->
 
 ---
@@ -175,9 +167,9 @@ glow: left
 clicks: 5
 ---
 
-<div class="eyebrow">Analytical Tool 1 · 400 kV Overhead Power Line</div>
+<div class="eyebrow">Gauss's Laws · Worked example</div>
 
-# Deriving the Ground-Level Electric Field
+# Electric Field of a 400 kV Line
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -189,7 +181,11 @@ UK $400\ \text{kV}$ phase: $\rho_l \approx 1.8\ \mu\text{C/m}$, height $d = 10\ 
 </div>
 <div v-click="5" class="dcheck mt-2.5">
 
-**National Grid check ($r = 10\ \text{m}$):** $E = \dfrac{1.8\times 10^{-6}}{2\pi\varepsilon_0(10)} \approx \mathbf{3.2\ \text{kV/m}}$. With the conducting earth (image charge, Lecture 7) this doubles to $\sim 6.5\ \text{kV/m}$ — beside the **$5\ \text{kV/m}$** ICNIRP $50\ \text{Hz}$ public limit.
+**At $r = 10\ \text{m}$:**
+
+$$E = \frac{1.8\times 10^{-6}}{2\pi\varepsilon_0(10)} \approx 3.2\ \text{kV/m}$$
+
+The conducting ground doubles this (Lecture 7).
 
 </div>
 </div>
@@ -226,7 +222,7 @@ $$\varepsilon_0 E_r (2\pi r L) = Q_{\text{enc}} = \rho_l L$$
 </div>
 <div class="dwhy">
 
-**3. Pull $E_r$ out of integral:** $L$ cancels — independent of cylinder length
+**3. Take $E_r$ out of the integral:** $L$ cancels, so its value does not matter
 
 </div>
 </div>
@@ -246,10 +242,9 @@ $$\vec{E}(r) = \hat{r}\,\frac{\rho_l}{2\pi\varepsilon_0 r}$$
 </div>
 
 <!--
-Clock 0:11 to 0:16 (5 min).
-Walk calmly step by step. Highlight two habits of a skilled analyst:
-1. Notice how L cancels automatically — if an arbitrary construction parameter ever survives in a final answer, stop and check your algebra!
-2. Notice how we state our idealisation ("neglect the conducting ground first"), then explicitly flag where the more accurate model (image charge in Lecture 7) changes the answer by a factor of 2.
+Clock 0:09 to 0:13 (4 min).
+Two habits to point out. First, L was our own choice, so it must cancel; if it does not, check the algebra. Second, we ignored the ground, and we said so. Lecture 7 adds it with an image charge and the field doubles to about 6.4 kV/m.
+For comparison, the ICNIRP reference level for the public at 50 Hz is 5 kV/m. Real lines have three phases whose fields partly cancel, so the measured field is lower than this single-phase estimate.
 -->
 
 ---
@@ -257,39 +252,29 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Gauss's Law · Magnetism</div>
+<div class="eyebrow">Gauss's Laws · Consequences</div>
 
-# Why Magnetic Shielding Is Harder Than Electric Shielding
+# Shielding Electric and Magnetic Fields
 
 <div class="mt-5">
 
-| Property | <span class="efield">Gauss's law — electric</span> | <span class="hfield">Gauss's law — magnetic</span> |
+| | <span class="efield">Electric field</span> | <span class="hfield">Magnetic field</span> |
 |---|---|---|
-| **Law** | $\displaystyle\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ | $\displaystyle\oint_S \vec{B}\cdot d\vec{S} = 0$ |
-| **Field geometry** | Lines start on $+Q$ and terminate on $-Q$ | No magnetic monopoles: every line forms a closed loop |
-| **Coupling path** | Mutual capacitance $C_{12}$ between conductors | Mutual inductance $M$ linking current loops |
-| **Shielding reality** | A thin grounded foil terminates electric field lines easily | Magnetic flux cannot terminate — it must be diverted (high-$\mu_r$ steel / mu-metal) or cancelled by eddy currents |
+| **Gauss's law** | $\displaystyle\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ | $\displaystyle\oint_S \vec{B}\cdot d\vec{S} = 0$ |
+| **Field lines** | Start on positive charge, end on negative charge | Have no ends: every line closes on itself |
+| **Grounded foil** | Lines end on the foil, so little gets through | Lines cannot end there; at low frequency they pass through |
+| **What works** | Any grounded conductor | High-$\mu_r$ steel, or eddy currents at higher frequency |
 
 </div>
 
-<p class="say small" mt-6>That single zero on the right-hand side explains why <span class="mark">50 Hz transformer hum</span> passes straight through an aluminium box.</p>
+<p class="say small" mt-8>A grounded screen round our sensor lead stops capacitive coupling, but <span class="mark">not the magnetic coupling</span> from the motor lead.</p>
 
 <!--
-Clock 0:16 to 0:19 (3 min).
-Connect the abstract equation div B = 0 (closed flux = 0) straight to practical hardware: students who build audio or instrumentation amplifiers are often shocked when an aluminium enclosure blocks electric hum completely yet does nothing against a mains transformer's magnetic field. Gauss's law for B explains why.
+Clock 0:13 to 0:15 (2 min).
+The zero on the right-hand side is the whole reason: there is no magnetic charge for a line to end on.
+Example: an aluminium box blocks the electric field of a mains transformer, but its 50 Hz magnetic field passes straight through. Lecture 6 calculates this case.
+A screen does help with magnetic coupling when it is connected at both ends, because then a return current can flow in it (Ott, section 2.12).
 -->
-
----
-layout: section
-no: 2
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Ampère &amp; Faraday</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Currents make flux.<br><span text="[#E0A82E]">Changing flux makes voltage.</span>
-</h1>
 
 ---
 part: 2
@@ -297,16 +282,16 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Ampère's Law · Magnetic Field of a Cable</div>
+<div class="eyebrow">Ampère &amp; Faraday · Field of a current</div>
 
-# Deriving $\vec{H}$ Around the Motor Power Cable
+# Magnetic Field of the Motor Lead
 
-<div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
+<div class="grid grid-cols-[1fr_1.15fr] gap-8 mt-3 items-start">
 <div>
-<img :src="'figures/lecture2/ampere-wire.svg'" class="fig" style="height: 235px" alt="A straight conductor carrying current I surrounded by concentric blue magnetic field circles H and a dashed circular Amperian contour C.">
-<div v-click="4" class="dcheck mt-2.5">
+  <Loop3D src="videos3d/lecture2/ampere-law.mp4" :height="250" alt="A looping 3D view of a vertical copper wire carrying current I upward. Blue circles of magnetic field H surround it in two horizontal planes, anticlockwise seen from above, with arrowheads that move round more slowly further out. A dashed closed path C with teal elements dl wobbles and tilts around the wire while still linking it once." />
+<div v-click="4" class="dcheck mt-3">
 
-**Our motor cable ($I = 20\ \text{A}$, $r = 5\ \text{cm}$):** $B_\phi = \mathbf{80\ \mu\text{T}}$ (stronger than Earth's $50\ \mu\text{T}$), switching in $0.5\ \mu\text{s}$. &nbsp; **EMC instrument link:** a split-ferrite **clamp-on current probe** applies Ampère's law in reverse — measuring common-mode cable noise without cutting a single wire!
+**Motor lead, $I = 20\ \text{A}$, $r = 5\ \text{cm}$:** $B_\phi = 80\ \mu\text{T}$. The Earth's field is about $50\ \mu\text{T}$.
 
 </div>
 </div>
@@ -351,8 +336,9 @@ $$H_\phi(r) = \frac{I}{2\pi r}, \qquad B_\phi(r) = \frac{\mu_0 I}{2\pi r}$$
 </div>
 
 <!--
-Clock 0:19 to 0:23 (4 min).
-Mirror the exact symmetry logic of Gauss's law: pick a path where the unknown field is parallel and constant, pull it outside the integral, check units, and compute the physical number for our motor cable.
+Clock 0:15 to 0:18 (3 min).
+Same method as Gauss: choose a path on which the unknown field is parallel and constant, take it out of the integral, then check the units.
+The path in the clip changes its shape and its angle, and the circulation of H stays equal to I. The next slide explains why.
 -->
 
 ---
@@ -360,32 +346,46 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Faraday's Law · Electromagnetic Induction</div>
+<div class="eyebrow">Ampère &amp; Faraday · Mathematics</div>
 
-# Time-Varying Flux Induces a Circulating Electric Field
+# Closed-Path Integrals and Enclosed Current
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-3 items-center">
-<img :src="'figures/lecture2/faraday-loop.svg'" class="fig" style="height: 280px" alt="Increasing blue magnetic flux density B(t) threading surface S bounded by closed contour C, inducing a clockwise red circulating electric field E that opposes the flux change.">
+<div class="mt-1 text-center">
+<img :src="'figures/lecture2/closed-paths.svg'" class="fig" style="height: 195px" alt="View along a wire that carries current I towards the viewer, with blue circular lines of the magnetic field. Three dashed closed paths. A circle round the wire: the integral of H is I. An irregular path round the wire: the integral is also I. An irregular path beside the wire that does not enclose it: the integral is zero.">
+</div>
+
+<div class="math grid grid-cols-2 gap-10 mt-2">
 <div text-base>
 
-$$\oint_C \vec{E}\cdot d\vec{l} = -\frac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$$
+<div class="label">Why the path does not change the result</div>
 
-$$v_{\text{ind}} = -\frac{d\Phi_B}{dt}, \qquad \Phi_B = \int_S \vec{B}\cdot d\vec{S}$$
+A step $d\vec{l}$ at distance $r$ advances by $r\,d\phi$ along $\vec{H}$:
 
-- The minus sign is **Lenz's law**: induced current opposes the change in flux.
-- For sinusoidal flux $\Phi_B = B A \sin\omega t$, peak voltage is $\omega B A$ — coupling grows linearly with frequency.
+$$\vec{H}\cdot d\vec{l} = \frac{I}{2\pi r}\,r\,d\phi = \frac{I}{2\pi}\,d\phi$$
 
-<div class="lab mt-3">
-
-**Lab 1 connection:** inductive crosstalk between adjacent traces rises with return-loop area and frequency.
+The distance $r$ cancels. Only the **total angle** of the path round the wire remains.
 
 </div>
+<div text-base>
+
+<div class="label">Physical meaning</div>
+
+The field is weaker further out, but the path is longer in the same proportion. The integral measures the **current enclosed**, not the field at one point.
+
+<div class="label" mt-2>In EMC measurements</div>
+
+A **clamp-on current probe** measures the total current of a cable, wherever the cable lies inside the ring.
+
 </div>
 </div>
 
 <!--
-Clock 0:23 to 0:26 (3 min).
-Note the subtle distinction: in electrostatics, the closed line integral of E is zero (Kirchhoff's voltage law). Once B varies in time, that integral equals -dPhi/dt — a distributed EMF appears around the victim loop even with no physical battery in it.
+Clock 0:18 to 0:21 (3 min).
+Point to the three paths in turn. In the third one, the part of the path near the wire is short and in a strong field, the part further away is long and in a weak field, and the two contributions have opposite signs. A result of zero does not mean that H is zero on the path.
+Ask: what does the integral give round a pair of wires with currents I and minus I? Zero, although H is not zero between the wires. This is why a probe round a whole cable measures only the common-mode current (Lecture 10).
+Compare with Gauss's law two slides earlier: any closed surface round a charge gives Q. The next lecture shows an integral that does depend on the path: the voltage in a changing magnetic field.
+A real probe is a ferrite ring with a winding. The ferrite makes its reading almost independent of the position of the cable.
+Reading: Paul et al. (3rd ed.) App. B, section B.2.
 -->
 
 ---
@@ -395,46 +395,109 @@ video: /videos/part2/P2-12-FaradayLaw-Blender.mp4
 vtitle: Faraday's law and loop area
 ---
 
-<div class="eyebrow">Ampère &amp; Faraday · Video 1 of 2</div>
+<div class="eyebrow">Ampère &amp; Faraday · Induction</div>
 
-# Flux, EMF, and Loop Area
+# Faraday's Law and Loop Area
 
 ::right::
 
-<div class="label">What to watch</div>
+$$v_{\text{ind}} = -\frac{d\Phi_B}{dt}, \qquad \Phi_B = \int_S \vec{B}\cdot d\vec{S}$$
 
-With $\Phi_B(t) = B A\sin\omega t$, the induced voltage $v_{\text{ind}} = -d\Phi_B/dt$ peaks when the flux crosses zero — a **quarter-period phase shift**.
+The minus sign is **Lenz's law**: the induced current opposes the change in flux.
 
-<div class="label" mt-4>Design intuition</div>
+<div class="label" mt-4>What to watch</div>
 
-Watch the induced waveform shrink when the loop area halves: **tightening the signal-to-return spacing** is the first defence against magnetic pickup.
+When is the voltage largest: when the flux is largest, or when it **changes fastest**?
+
+Then see what happens when the loop is half as large.
+
+<div class="reading mt-4">
+
+**Reading:** Paul et al. App. B §B.2; Ott (2009) §2.1–2.4.
+
+</div>
 
 <!--
-Clock 0:26 to 0:28 (2 min).
-Play once quietly. Point out the quarter-period phase shift between flux and induced EMF, and how loop area directly scales the pickup.
+Clock 0:21 to 0:24 (3 min).
+Play once without talking, then ask the question again. The voltage peaks when the flux passes through zero, a quarter of a period later.
+For flux BA sin(wt) the peak voltage is wBA, so the coupling grows in proportion to frequency and to loop area.
+With no changing flux the integral of E round a loop is zero, which is Kirchhoff's voltage law. Lecture 3 starts from this point.
 -->
 
 ---
 part: 2
 glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue live">Live demo · vote</span></div>
+
+<div class="eyebrow">Ampère &amp; Faraday · Experiment</div>
+
+# Induced Voltage in a Coil
+
+<div class="say small" mt-5>
+
+A magnet falls through a coil connected to an oscilloscope. We drop it again from <span class="mark">twice the height</span>.
+
+</div>
+
+<div class="grid grid-cols-[1.1fr_1fr] gap-12 mt-7 items-start">
+<div>
+<div class="label">What happens to the voltage pulse?</div>
+<div class="mt-3">
+<Predict :mono="false" :options="['Same peak, same area', 'Larger peak, same area', 'Larger peak, larger area']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
+</div>
+<div text-lg>
+<div class="try">
+
+**Record two values for each drop**
+
+Peak: ______ mV, then ______ mV
+
+Area: ______ mV s, then ______ mV s
+
+</div>
+<div v-click="1" class="mt-5">
+
+A faster magnet changes the flux faster, so the peak rises. The area is $\int v\,dt = N\Delta\Phi$, which depends only on the magnet and the coil.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:24 to 0:30 (6 min).
+Vote first (1 min). If 30 to 70 percent are right, a minute with a neighbour and vote again. Then drop the magnet twice.
+Kit: coil of a few hundred turns on a clear tube, neodymium magnet, oscilloscope on single shot with its area measurement switched on. Magnets pinch: keep them away from phones and cards.
+Twice the height gives a speed about 1.4 times larger, so expect the peak to rise by roughly 40 percent.
+If there is time: hold a straight pair of wires near a sealed low-voltage transformer, then a twisted pair, and watch the 50 Hz pickup fall. It prepares the exercise that follows.
+-->
+
+---
+part: 2
+glow: right
 clicks: 5
 ---
 
-<div class="eyebrow">Analytical Tool 2 · Solving Today's Harness Problem</div>
+<div class="eyebrow">Ampère &amp; Faraday · Worked example</div>
 
-# Deriving Mutual Inductance $M$ by Integration
+# Mutual Inductance of the Two Leads
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-1 items-start">
 <div>
 <img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 205px" alt="Motor-drive cable carrying 20 A parallel to a sensor loop of length 1.5 m, width 1 cm, at distance 5 cm, showing integration strip dS = l dr at radial distance r.">
 <div class="muted" text-xs mt-1.5>
 
-**Why not $\Phi_B = BA$?** Because $B_\phi(r) \propto 1/r$ varies across the loop — integrate over strips $dS = \ell\,dr$.
+**Why not $\Phi_B = BA$?** The field falls as $1/r$ across the loop, so we integrate over strips $dS = \ell\,dr$.
 
 </div>
 <div v-click="5" class="dcheck mt-2">
 
-**Our harness ($\ell=1.5\ \text{m},\ d=5\ \text{cm},\ w=1\ \text{cm}$):** $M = (2\times 10^{-7})(1.5)\ln(6/5) = \mathbf{54.7\ \text{nH}}$. Switching $20\ \text{A}$ in $0.5\ \mu\text{s}$ induces $|v_{\text{ind}}| = \mathbf{2.2\ \text{V}}$ on a $3.3\ \text{V}$ sensor!
+**Our leads:** $M = (2\times 10^{-7})(1.5)\ln(6/5) = 54.7\ \text{nH}$, and $20\ \text{A}$ in $0.5\ \mu\text{s}$ gives
+
+$$|v_{\text{ind}}| = 54.7\ \text{nH}\times 40\ \text{A}/\mu\text{s} = \mathbf{2.2\ V}$$
 
 </div>
 </div>
@@ -471,7 +534,7 @@ $$v_{\text{ind}} = -\frac{d\Phi_B}{dt} = -M\,\frac{dI}{dt}$$
 </div>
 <div class="dwhy">
 
-**3. Faraday's law:** separates geometry ($M$) from edge speed ($dI/dt$)
+**3. Faraday's law:** $M$ holds the geometry, $dI/dt$ the speed of the edge
 
 </div>
 </div>
@@ -483,7 +546,7 @@ $$w \ll d:\;\ln\!\left(1+\frac{w}{d}\right) \approx \frac{w}{d} \;\Rightarrow\; 
 </div>
 <div class="dwhy">
 
-**4. Limiting-case check:** narrow distant loop recovers uniform $B(d)\,A$
+**4. Check:** for a narrow, distant loop we recover $B(d)\,A$
 
 </div>
 </div>
@@ -491,81 +554,92 @@ $$w \ll d:\;\ln\!\left(1+\frac{w}{d}\right) \approx \frac{w}{d} \;\Rightarrow\; 
 </div>
 
 <!--
-Clock 0:28 to 0:34 (6 min).
-This is the analytical centrepiece of Lecture 2. Do not rush a single click:
-1. Ask why uniform B*A is only an approximation — B varies as 1/r across the loop.
-2. Perform the logarithm integral explicitly so students see where circuit theory's "M" actually originates from Maxwell's equations.
-3. Always run the Taylor-expansion limit w << d: verifying that a new exact formula collapses to the intuitive B*A limit builds genuine analytical confidence.
-4. Reveal 2.2 V! Ask who guessed microvolts or millivolts at the start — a 2.2 V spike completely swamps a 3.3 V ECU input.
+Clock 0:30 to 0:36 (6 min).
+This is the main calculation of the lecture, so take it step by step.
+Ask why B times A is only an approximation before showing the integral.
+The logarithm is where the M of circuit theory comes from: it depends on geometry alone.
+Then go back to the vote. 2.2 V on a 3.3 V signal is large enough to be read as a wrong value.
+Current step: 20 A in 0.5 us is 40 A per microsecond.
 -->
 
 ---
 part: 2
-glow: right
+glow: left
+clicks: 1
 ---
 
-<div class="cues"><span class="cue calm">Pause · engineering judgement</span></div>
+<div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
 
-<div class="eyebrow">Real-World Design Decision · Mitigating the 2.2 V Spike</div>
+<div class="eyebrow">Ampère &amp; Faraday · Exercise</div>
 
-# Three Levers From One Equation
+# Reducing the Induced Voltage
 
-<div class="say small" mt-1>
+<div class="grid grid-cols-[1fr_1.35fr] gap-10 mt-5 items-start">
+<div class="try" text-lg>
 
-$$|v_{\text{ind}}| = \underbrace{\frac{\mu_0 \ell}{2\pi}\ln\!\left(1 + \frac{w}{d}\right)}_{M}\left|\frac{dI}{dt}\right| = \mathbf{2.2\ \text{V}}$$
+$$|v| = \frac{\mu_0\ell}{2\pi}\ln\!\left(1+\frac{w}{d}\right)\frac{dI}{dt}$$
+
+Find the new voltage when we
+
+**1.** move the leads from $5$ to $20\ \text{cm}$ apart
+
+**2.** slow the edge from $0.5$ to $2\ \mu\text{s}$
+
+**3.** twist the sensor wires together
+
+What does each change **cost**?
 
 </div>
+<div v-click="1" class="compact">
 
-<div class="compact mt-2">
+| Change | New voltage | Cost |
+|---|---|---|
+| **1. Spacing** | $2.2 \times \dfrac{\ln(21/20)}{\ln(6/5)} = 0.59\ \text{V}$ | Space for the cables |
+| **2. Slower edge** | $2.2 \times \dfrac{0.5}{2} = 0.55\ \text{V}$ | More heat in the driver |
+| **3. Twisting** | Below $0.2\ \text{V}$ | Almost nothing |
 
-| Design change | Analytical factor | New spike | Practical trade-off |
-|---|---|---|---|
-| **1. Twist the sensor pair** | Alternating half-twists cancel flux ($-20$ to $-40\ \text{dB}$) | **$< 0.2\ \text{V}$** | Near-zero cost; standard in CAN &amp; Ethernet *(Ott §2.12)* |
-| **2. Increase spacing** ($5 \to 20\ \text{cm}$) | $\ln(21/20)/\ln(6/5) = 0.27$ ($-11\ \text{dB}$) | **$0.59\ \text{V}$** | Needs physical room in vehicle loom / chassis |
-| **3. Slow gate drive** ($0.5 \to 2\ \mu\text{s}$) | $1/4$ ($-12\ \text{dB}$) | **$0.55\ \text{V}$** | Higher transistor switching loss &amp; heatsink heat |
+<div class="muted mt-4" text-base>
+
+In a twisted pair, neighbouring half-turns see the flux in opposite directions, so their voltages cancel by $20$ to $40\ \text{dB}$.
 
 </div>
+</div>
+</div>
 
-<p class="muted" text-sm mt-3><b>Practical insight (Ott §2.12):</b> a coax shield only blocks magnetic coupling when the return current actually flows on the shield; twisting cancels pickup directly in the wires — and works even at low frequencies where thin shields fail.</p>
+<div class="reading mt-5">
+
+**Reading:** Paul et al. (3rd ed.) Ch. 9 §9.6, pp. 529–549 (twisted wires); Ott (2009) §2.12.
+
+</div>
 
 <!--
-Clock 0:34 to 0:37 (3 min).
-This slide models real engineering thinking: equations do not just yield a number — they quantify trade-offs across mechanical layout (spacing), harness assembly (twisted pair), and thermal design (inverter switching loss).
+Clock 0:36 to 0:40 (4 min): 3 in pairs, 1 together.
+The formula gives two of the answers. The third needs the picture of the flux through each half-turn.
+Moving the leads four times further apart does not reduce the voltage four times, but 3.7 times, because of the logarithm.
+Ask which change they would make first. Twisting costs nothing and also works at low frequency, where thin screens do not.
 -->
 
 ---
-layout: section
-no: 3
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Displacement Current</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A changing electric field<br><span text="[#E0A82E]">completes Ampère's law.</span>
-</h1>
-
----
 part: 3
-glow: left
+glow: right
 clicks: 4
 ---
 
-<div class="eyebrow">Analytical Tool 3 · Maxwell's Consistency Argument</div>
+<div class="eyebrow">Displacement Current · Derivation</div>
 
-# Resolving the Charging-Capacitor Paradox
+# Displacement Current in a Capacitor
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
 <img :src="'figures/lecture2/displacement.svg'" class="fig" style="height: 215px" alt="A charging parallel-plate capacitor with a blue circular contour C around the wire. A flat surface S1 is pierced by wire current I; a bulging dashed surface S2 passes through the dielectric gap crossed only by changing electric flux density D.">
 <div class="footnote text-center mt-1.5">
 
-Two surfaces share ring $C$ — both must give the same $\oint_C \vec{H}\cdot d\vec{l}$
+Two surfaces share the ring $C$, so both must give the same circulation of $\vec{H}$
 
 </div>
 <div v-click="4" class="dcheck mt-2.5">
 
-**Units &amp; meaning:** $[\partial\vec{D}/\partial t] = (\text{C/m}^2)/\text{s} = \text{A/m}^2$. Even in empty air ($\vec{J} = 0$), a rapidly changing electric field generates a magnetic field.
+**Units &amp; meaning:** $[\partial\vec{D}/\partial t] = (\text{C/m}^2)/\text{s} = \text{A/m}^2$. Even in air, where $\vec{J} = 0$, a changing electric field makes a magnetic field.
 
 </div>
 </div>
@@ -602,7 +676,7 @@ $$\oint_C \vec{H}\cdot d\vec{l} = \int_S \left(\vec{J} + \frac{\partial\vec{D}}{
 </div>
 <div class="dwhy">
 
-**3. Maxwell–Ampère law:** adding $\vec{J}_d = \partial\vec{D}/\partial t$ makes $S_1$ and $S_2$ agree identically
+**3. Maxwell–Ampère law:** adding $\vec{J}_d = \partial\vec{D}/\partial t$ makes $S_1$ and $S_2$ agree
 
 </div>
 </div>
@@ -610,8 +684,9 @@ $$\oint_C \vec{H}\cdot d\vec{l} = \int_S \left(\vec{J} + \frac{\partial\vec{D}}{
 </div>
 
 <!--
-Clock 0:37 to 0:42 (5 min).
-Emphasise the beauty of Maxwell's analytical reasoning: he did not guess displacement current from a lab bench — he spotted a mathematical inconsistency between Ampère's law and charge conservation, used Gauss's law to fix it, and in doing so predicted radio waves.
+Clock 0:40 to 0:44 (4 min).
+Why it matters to us: a cable that ends in the air still carries current at high frequency, because the displacement current completes the circuit. That is how the USB cable radiates in Lecture 10.
+Maxwell found this term from an inconsistency in the mathematics, not from an experiment.
 -->
 
 ---
@@ -621,9 +696,9 @@ video: /videos/part2/P2-13-DisplacementCurrent-Blender.mp4
 vtitle: Displacement current
 ---
 
-<div class="eyebrow">Displacement Current · Video 2 of 2</div>
+<div class="eyebrow">Displacement Current · 3D view</div>
 
-# One Ring, Two Surfaces
+# Ampère–Maxwell Law: Surface Independence
 
 ::right::
 
@@ -631,11 +706,15 @@ $$\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J} + \frac{\partial\vec{D}}{\
 
 <div class="label" mt-3>What to watch</div>
 
-On the flat disc, conduction current $\vec{J}$ threads the ring. As the surface bulges into the gap, $\vec{J}$ vanishes and <span class="efield">$\partial\vec{D}/\partial t$</span> takes over seamlessly — leaving the circulation of <span class="hfield">$\vec{H}$</span> unchanged.
+On the flat disc, conduction current $\vec{J}$ crosses the surface. When the surface moves into the gap, $\vec{J}$ is zero and <span class="efield">$\partial\vec{D}/\partial t$</span> takes its place.
+
+<div class="label" mt-3>Physical meaning</div>
+
+The total current has no divergence, so every surface with the **same edge** carries the same total current. The circulation of <span class="hfield">$\vec{H}$</span> can have only one value.
 
 <!--
-Clock 0:42 to 0:44 (2 min).
-Play once in silence. Let the 3D geometry anchor the algebra students just saw.
+Clock 0:44 to 0:46 (2 min).
+Play once without talking. The ring stays still; only the surface moves.
 -->
 
 ---
@@ -643,9 +722,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">The Consequence · From Static Circuits to Radiation</div>
+<div class="eyebrow">Displacement Current · Consequence</div>
 
-# Time-Varying $\vec{E}$ and $\vec{H}$ Regenerate Each Other
+# Coupled Time-Varying Fields
 
 <div class="grid grid-cols-2 gap-10 mt-6">
 <div>
@@ -656,7 +735,7 @@ Static fields ($\partial/\partial t = 0$)
 </div>
 <div text-lg mt-2>
 
-Electric and magnetic fields are **decoupled**: charges create $\vec{E}$ (electrostatics), steady currents create $\vec{H}$ (magnetostatics). Energy stays local.
+Charges produce $\vec{E}$ and steady currents produce $\vec{H}$. The two fields are **independent**, and their energy stays near the source.
 
 </div>
 </div>
@@ -675,17 +754,12 @@ Time-varying fields ($\partial/\partial t \neq 0$)
 </div>
 </div>
 
-<p class="say" mt-8>Together they form a self-sustaining <span class="mark">electromagnetic wave</span> — allowing energy to leave a PCB and travel across a 3 m anechoic chamber.</p>
-
-<div class="muted" text-base mt-4>
-
-In Lecture 3 we shrink these integrals to a point (differential form); in Lecture 4 we combine them to derive the wave equation and the speed of light $c = 1/\sqrt{\mu_0\varepsilon_0}$.
-
-</div>
+<p class="say small" mt-9>Each changing field induces the other, so energy can propagate away from the circuit as an <span class="mark">electromagnetic wave</span>. This is what the test antenna receives at 3 m.</p>
 
 <!--
-Clock 0:44 to 0:47 (3 min).
-Give this conceptual bridge room to breathe. Without displacement current, there are no radio waves and no radiated emissions.
+Clock 0:46 to 0:48 (2 min).
+Without displacement current there would be no radio and no radiated emissions.
+Lecture 4 combines the two laws and finds the speed of the wave.
 -->
 
 ---
@@ -695,42 +769,34 @@ glow: left
 
 <div class="eyebrow">Summary</div>
 
-# Four Laws, Four Engineering Principles
+# Summary: Voltage Induced in the Sensor Lead
 
-<div class="sum-grid">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="compact mt-4">
 
-**Gauss (electric):** $\oint \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ — symmetry yields $E = \rho_l/(2\pi\varepsilon_0 r)$ and governs high-voltage clearance and capacitive coupling.
+| Law | What we used it for | Result |
+|---|---|---|
+| **Gauss** | Field of a line of charge | $E = \rho_l/(2\pi\varepsilon_0 r)$ |
+| **Gauss, magnetic** | Why a grounded foil does not stop $\vec{B}$ | Field lines have no ends |
+| **Ampère** | Field of the motor lead | $B = \mu_0 I/(2\pi r) = 80\ \mu\text{T}$ at $5\ \text{cm}$ |
+| **Faraday** | Voltage in the sensor lead | $M = 54.7\ \text{nH}$, so $2.2\ \text{V}$; below $0.2\ \text{V}$ if twisted |
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-**Gauss (magnetic):** $\oint \vec{B}\cdot d\vec{S} = 0$ — magnetic flux lines always close, making low-frequency magnetic shielding far harder than electric shielding.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-**Ampère + Faraday:** integrating $B_\phi = \mu_0 I/(2\pi r)$ across a harness derives $M = \frac{\mu_0 \ell}{2\pi}\ln(1+w/d)$ and quantifies twisting, spacing, and edge-rate control.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-**Displacement current** ($\partial\vec{D}/\partial t$) resolves the capacitor paradox and couples $\vec{E}$ and $\vec{H}$ into radiating waves.
-
-</div></div>
 </div>
 
-<p class="say small" mt-4>Next lecture: Maxwell's equations <span class="mark">at a point</span> — divergence, curl, and phasors.</p>
+<div class="say small mt-6 text-center">
 
-<div class="reading">
+No circuit diagram of this product shows $M$, yet it carries the interference.<br>Next: <span class="mark">when does a circuit diagram stop being valid?</span>
 
-**Further reading — Paul et al. (3rd ed.):** App. B (§B.2.1–B.2.3, pp. 701–718), Ch. 5 (§5.1.2, pp. 229–230), Ch. 9 (§9.6, pp. 529–549: twisted wires). &nbsp; **Companions:** **Ott (2009)** Ch. 2 (§2.1–2.4, §2.12), §18.3; **Sevgi (2017)** §3.2, §8.6.1.
+</div>
+
+<div class="reading mt-5">
+
+**Before Lecture 3:** the self-check on the next slide. **Reading:** Paul et al. (3rd ed.) App. B §B.2, pp. 701–718, Ch. 5 §5.1.2, pp. 229–230, Ch. 9 §9.6, pp. 529–549; Ott (2009) §2.1–2.4, §2.12; Sevgi (2017) §3.2.
 
 </div>
 
 <!--
-Clock 0:47 to 0:50 (3 min).
-Unhurried close. Point students to Paul's Appendix B and the exam-style review question on the next slide.
+Clock 0:48 to 0:50 (2 min).
+Go back to the vote at the start. The answer is volts, and one step of the calculation decides it: 40 amperes per microsecond is a very fast change.
 -->
 
 ---
@@ -741,9 +807,9 @@ clicks: 3
 
 <div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Ampère &amp; Faraday Harness Coupling</div>
+<div class="eyebrow">Self-Check · Mutual inductance</div>
 
-# Review Question: Actuator Cable Beside a Sensor Loop
+# Review Question: Inductance
 
 <div class="try mt-3" text-base>
 
@@ -772,19 +838,19 @@ $$|v_{\text{ind}}| = M\left|\frac{dI}{dt}\right| = (44.6\times 10^{-9})\frac{15}
 </div>
 <div class="dwhy">
 
-**(b) Faraday's law:** $dI/dt = 50\ \text{A}/\mu\text{s}$ induces over $2\ \text{V}$! *(3 marks)*
+**(b) Faraday's law:** $dI/dt = 50\ \text{A}/\mu\text{s}$ induces over $2\ \text{V}$ *(3 marks)*
 
 </div>
 </div>
 <div v-click="3" class="dcheck">
 
-**Uniform-field comparison:** $M_{\text{approx}} = \dfrac{\mu_0\ell w}{2\pi d} = 50.0\ \text{nH}$ — overestimates by **$+12\%$** because $B_\phi$ weakens across the loop *(2 marks)*. **Examiner's tip:** always write the integral limits $d$ and $d+w$ in matching units (both cm or both m).
+**Uniform-field comparison:** $M_{\text{approx}} = \dfrac{\mu_0\ell w}{2\pi d} = 50.0\ \text{nH}$, too large by **$+12\%$** because $B_\phi$ weakens across the loop *(2 marks)*. **Examiner's tip:** always write the integral limits $d$ and $d+w$ in matching units (both cm or both m).
 
 </div>
 </div>
 
 <!--
-Optional self-check / exam walkthrough slide.
+For students to do after the lecture. Part (a) repeats the main derivation with new numbers.
 -->
 
 ---
@@ -796,4 +862,4 @@ chrome: false
 
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
-<div class="cv-sub">Next: Maxwell's equations in differential form</div>
+<div class="cv-sub">Next: Maxwell's equations at a point, and the limits of circuit theory</div>

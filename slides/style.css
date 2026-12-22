@@ -612,6 +612,10 @@ body,
   margin: 0;
 }
 
+.try p + p {
+  margin-top: 0.4rem;
+}
+
 .ans {
   margin-top: 0.4rem;
   color: #19595B;
@@ -833,3 +837,8 @@ body,
 .reading p {
   margin: 0;
 }
+
+/* Slides on the mathematics and its physical meaning: labels close to their text */
+.math p { margin: 3px 0 7px; line-height: 1.5; }
+.math .label + p { margin-top: 3px; }
+.math .katex-display { margin: 5px 0; }

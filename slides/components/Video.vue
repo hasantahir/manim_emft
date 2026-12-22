@@ -16,8 +16,9 @@ const props = withDefaults(defineProps<{
   title: string
   placeholder?: boolean
   autoplay?: boolean
+  loop?: boolean
   width?: string
-}>(), { placeholder: false, autoplay: false, width: '100%' })
+}>(), { placeholder: false, autoplay: false, loop: false, width: '100%' })
 
 const { isPrintMode } = useNav()
 const isActive = useIsSlideActive()
@@ -32,12 +33,16 @@ watch(srcUrl, () => {
   failed.value = false
 })
 
-// Pause playback whenever the presenter leaves the slide.
+// Pause playback whenever the presenter leaves the slide. A short silent loop (loop: true,
+// such as the Blender 3D clips) starts by itself when its slide is shown.
 watch(isActive, (active) => {
   if (!active && videoEl.value && !videoEl.value.paused) {
     videoEl.value.pause()
   }
-})
+  if (active && props.loop && videoEl.value) {
+    videoEl.value.play().catch(() => {})
+  }
+}, { flush: 'post' })
 </script>
 
 <template>
@@ -53,7 +58,9 @@ watch(isActive, (active) => {
         controls
         preload="metadata"
         playsinline
-        :autoplay="autoplay"
+        :autoplay="autoplay || (loop && isActive)"
+        :loop="loop"
+        :muted="loop"
         :aria-label="`Video: ${title}`"
         @error="failed = true"
       >

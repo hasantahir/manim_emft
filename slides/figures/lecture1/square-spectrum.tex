@@ -2,31 +2,33 @@
 \input{emc-style}
 \begin{document}
 \begin{tikzpicture}
-  % Time domain: square wave, fundamental and a 15-harmonic partial sum
-  \begin{axis}[emc, width=8.4cm, height=5.8cm, xmin=0, xmax=21, ymin=-1.6, ymax=1.6,
+  % 10 MHz clock. Time domain: square wave, fundamental and a 15-harmonic partial sum
+  \begin{axis}[emc, axis x line=bottom, every axis x label/.style={at={(axis description cs:1.0,0.0)}, anchor=west, font=\sffamily\normalsize, text=ink}, width=8.4cm, height=5.8cm, xmin=0, xmax=210, ymin=-1.6, ymax=1.6,
      ticklabel style={font=\sffamily\small, text=ink},
      xlabel style={font=\sffamily\normalsize, text=ink},
      ylabel style={font=\sffamily\normalsize, text=ink},
-     xtick={5,10,15,20}, ytick={-1,1}, xlabel={$t$ (ms)}, ylabel={$v(t)$ (V)}, samples=600, domain=0:20]
-     \addplot[ink!35, line width=1.4pt, domain=0:20, samples=200] {sin(deg(2*pi*x/10))*4/pi};
-     \addplot[teal, line width=1.6pt] {4/pi*(sin(deg(2*pi*x/10)) + sin(deg(6*pi*x/10))/3 + sin(deg(10*pi*x/10))/5 + sin(deg(14*pi*x/10))/7 + sin(deg(18*pi*x/10))/9 + sin(deg(22*pi*x/10))/11 + sin(deg(26*pi*x/10))/13 + sin(deg(30*pi*x/10))/15)};
-     \addplot[ink, line width=1.8pt, const plot, samples=2] coordinates {(0,1) (5,-1) (10,1) (15,-1) (20,-1)};
+     xtick={50,100,150,200}, ytick={-1,1}, xlabel={$t$ (ns)}, ylabel={$v(t)$ (V)}, samples=600, domain=0:200]
+     \addplot[ink!35, line width=1.4pt, domain=0:200, samples=200] {sin(deg(2*pi*x/100))*4/pi};
+     \addplot[teal, line width=1.6pt] {4/pi*(sin(deg(2*pi*x/100)) + sin(deg(6*pi*x/100))/3 + sin(deg(10*pi*x/100))/5 + sin(deg(14*pi*x/100))/7 + sin(deg(18*pi*x/100))/9 + sin(deg(22*pi*x/100))/11 + sin(deg(26*pi*x/100))/13 + sin(deg(30*pi*x/100))/15)};
+     \addplot[ink, line width=1.8pt, const plot, samples=2] coordinates {(0,1) (50,-1) (100,1) (150,-1) (200,-1)};
   \end{axis}
   % Frequency domain: odd harmonics 4/(n pi)
-  \begin{axis}[emc, xshift=9.6cm, width=8.4cm, height=5.8cm, xmin=0, xmax=1650, ymin=0, ymax=1.48,
+  \begin{axis}[emc, xshift=9.6cm, width=8.4cm, height=5.8cm, xmin=0, xmax=165, ymin=0, ymax=1.48,
      ticklabel style={font=\sffamily\small, text=ink},
      xlabel style={font=\sffamily\normalsize, text=ink},
      ylabel style={font=\sffamily\normalsize, text=ink},
-     xtick={100,500,1000,1500}, ytick={0.4,0.8,1.2}, xlabel={$f$ (Hz)}, ylabel={$|c_n|$ (V)}]
+     xtick={10,30,50,70,90,110,130,150}, ytick={0.4,0.8,1.2}, xlabel={$f$ (MHz)}, ylabel={$|c_n|$ (V)}]
      \foreach \n in {1,3,...,15} {
-        \edef\tmp{\noexpand\addplot[ink, line width=3.2pt, ycomb, mark=*, mark size=1.8pt, mark options={fill=ink}] coordinates {(\n*100, {4/(\n*pi)})};}
+        \edef\tmp{\noexpand\addplot[ink, line width=3.2pt, ycomb, mark=*, mark size=1.8pt, mark options={fill=ink}] coordinates {(\n*10, {4/(\n*pi)})};}
         \tmp
      }
-     \addplot[gold, dashed, line width=1.4pt, domain=90:1650, samples=100] {400/(pi*x)};
-     \node[font=\sffamily\normalsize\bfseries, text=gold, anchor=south west] at (axis cs:480,0.62) {$\propto 1/f$};
+     \addplot[gold, line width=3.6pt, ycomb, mark=*, mark size=2.2pt, mark options={fill=gold, draw=gold}] coordinates {(30, {4/(3*pi)})};
+     \node[font=\sffamily\normalsize\bfseries, text=gold, anchor=south west] at (axis cs:28,0.5) {third harmonic, 30 MHz};
+     \addplot[gold, dashed, line width=1.4pt, domain=9:165, samples=100] {40/(pi*x)};
+     \node[font=\sffamily\normalsize\bfseries, text=gold, anchor=south west] at (axis cs:12,1.02) {$\propto 1/f$};
   \end{axis}
   \node[capt, font=\sffamily\normalsize\bfseries] at (3.5,5.35) {TIME DOMAIN};
-  \node[capt, font=\sffamily\normalsize\bfseries] at (13.1,5.35) {FREQUENCY DOMAIN (ODD HARMONICS)};
+  \node[capt, font=\sffamily\normalsize\bfseries] at (13.1,5.35) {FREQUENCY DOMAIN};
   \node[font=\sffamily\normalsize, text=teal, anchor=west] at (0.3,-1.05) {\textcolor{ink!45}{\rule[3pt]{18pt}{2pt}}\; fundamental \qquad \textcolor{teal}{\rule[3pt]{18pt}{2pt}}\; sum of harmonics 1 to 15};
 \end{tikzpicture}
 \end{document}

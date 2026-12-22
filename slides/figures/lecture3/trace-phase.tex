@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Voltage along a 15 cm board trace at one instant, V = cos(beta z), eps_eff = 3.2.
+  % beta*l in degrees: 360 * 0.15 * f * sqrt(3.2) / c = 3.2e-4 (10 kHz), 9.66 (30 MHz), 322.2 (1 GHz)
+  \foreach \name/\bl/\y/\note in {10 kHz/0.0/5.4/{same voltage\\everywhere},30 MHz/9.66/2.7/{almost\\the same},1 GHz/322.2/0/{changes sign\\twice}} {
+    \begin{scope}[yshift=\y cm]
+      \fill[fog] (0,-1.0) rectangle (6.4,1.0);
+      \draw[inksoft, line width=0.8pt] (0,0) -- (6.4,0);
+      \draw[ink, line width=2.4pt] plot[domain=0:6.4, samples=120] (\x,{0.78*cos(\bl*\x/6.4)});
+      \fill[gold] (0,0.78) circle (0.13) (6.4,{0.78*cos(\bl)}) circle (0.13);
+      \node[lbl, font=\sffamily\bfseries\large, anchor=east] at (-0.35,0) {\name};
+      \node[lbl, align=left, anchor=west] at (6.65,0) {\note};
+    \end{scope}
+  }
+  \draw[<->, line width=1pt] (0,-1.4) -- node[below=2pt, lbl] {15 cm trace} (6.4,-1.4);
+\end{tikzpicture}
+\end{document}

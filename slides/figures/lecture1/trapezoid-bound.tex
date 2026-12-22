@@ -28,33 +28,35 @@
   \end{scope}
 
   % ---- frequency domain: the bound of the spectrum
-  \begin{axis}[xshift=8.9cm, yshift=-1.6cm, width=10.6cm, height=6.8cm, xmode=log, xmin=1e5, xmax=1e9, ymin=-80, ymax=14,
+  \begin{axis}[xshift=8.9cm, yshift=-1.6cm, width=10.6cm, height=6.8cm, xmode=log, xmin=1e6, xmax=1e9, ymin=-80, ymax=14,
       axis lines=left, axis line style={ink, line width=1.2pt}, tick style={ink},
       ticklabel style={font=\sffamily\small, text=ink},
-      xtick={1e5,1e6,1e7,1e8,1e9}, xticklabels={100\,kHz,1\,MHz,10\,MHz,100\,MHz,1\,GHz},
+      xtick={1e6,1e7,1e8,1e9}, xticklabels={1\,MHz,10\,MHz,100\,MHz,1\,GHz},
       ytick={0,-20,-40,-60,-80}, ylabel={relative level (dB)}, ylabel style={font=\sffamily\normalsize, text=ink},
       xlabel={$f$}, xlabel style={font=\sffamily\normalsize, text=ink}, grid=major, grid style={ink!12}]
-    \def\fa{636620}
-    \addplot[ink, line width=2.2pt, samples=200, domain=1e5:1e9]
-       {x<\fa ? 0 : (x<3.18e7 ? -20*log10(x/\fa) : -20*log10(3.18e7/\fa)-40*log10(x/3.18e7))};
-    \addplot[teal, line width=2.2pt, dashed, samples=200, domain=1e5:1e9]
-       {x<\fa ? 0 : (x<6.37e6 ? -20*log10(x/\fa) : -20*log10(6.37e6/\fa)-40*log10(x/6.37e6))};
+    \def\fa{6.366e6}
+    \addplot[ink, line width=2.2pt, samples=200, domain=1e6:1e9]
+       {x<\fa ? 0 : (x<6.366e7 ? -20*log10(x/\fa) : -20*log10(6.366e7/\fa)-40*log10(x/6.366e7))};
+    \addplot[teal, line width=2.2pt, dashed, samples=200, domain=1e6:1e9]
+       {x<\fa ? 0 : (x<1.592e7 ? -20*log10(x/\fa) : -20*log10(1.592e7/\fa)-40*log10(x/1.592e7))};
     % Clean labels well separated from all lines and dashed markers
-    \node[lbl, anchor=south west, font=\sffamily\small\bfseries] at (axis cs:1.15e5,2) {$2A\tau/T$};
-    \node[lbl, rotate=-21, anchor=south, font=\sffamily\small\bfseries] at (axis cs:5.2e6,-15) {$-20$\,dB/dec};
-    \node[lbl, rotate=-39, anchor=south west, font=\sffamily\small\bfseries] at (axis cs:6.8e7,-43) {$-40$\,dB/dec};
+    \node[lbl, anchor=south west, font=\sffamily\small\bfseries] at (axis cs:1.15e6,2) {$2A\tau/T$};
+    \node[lbl, anchor=north west, font=\sffamily\small\bfseries] at (axis cs:6.7e6,-26) {$-20$\,dB/dec};
+    \node[lbl, rotate=-31, anchor=south west, font=\sffamily\small\bfseries] at (axis cs:1.6e8,-34) {$-40$\,dB/dec};
     % Corner 1 dashed marker + offset label cleanly to its LEFT
     \draw[gold, dashed, line width=1.2pt] (axis cs:\fa,-80) -- (axis cs:\fa,6);
-    \node[text=gold, font=\sffamily\small\bfseries, anchor=east, fill=paper, inner sep=2pt] at (axis cs:5.4e5,-62) {$f_1 = \dfrac{1}{\pi\tau}$};
+    \node[text=gold, font=\sffamily\small\bfseries, anchor=east, fill=paper, inner sep=2pt] at (axis cs:5.4e6,-62) {$f_1 = \dfrac{1}{\pi\tau}$};
     % Corner 2 dashed marker + offset label cleanly to its RIGHT
-    \draw[gold, dashed, line width=1.2pt] (axis cs:3.18e7,-80) -- (axis cs:3.18e7,-34);
-    \node[text=gold, font=\sffamily\small\bfseries, anchor=west, fill=paper, inner sep=2pt] at (axis cs:3.8e7,-68) {$f_2 = \dfrac{1}{\pi\tau_r}$};
+    \draw[gold, dashed, line width=1.2pt] (axis cs:6.366e7,-80) -- (axis cs:6.366e7,-20);
+    \node[text=gold, font=\sffamily\small\bfseries, anchor=west, fill=paper, inner sep=2pt] at (axis cs:7.4e7,-68) {$f_2 = \dfrac{1}{\pi\tau_r}$};
+    \draw[teal, dotted, line width=1.3pt] (axis cs:3e7,-80) -- (axis cs:3e7,2);
+    \node[text=teal, font=\sffamily\small\bfseries, anchor=south] at (axis cs:3e7,2) {30 MHz};
   \end{axis}
   \node[capt, font=\sffamily\normalsize\bfseries] at (13.8,4.65) {SPECTRAL ENVELOPE (FREQUENCY DOMAIN)};
 
   % Clear legend below time-domain plot
   \node[font=\sffamily\normalsize, anchor=north west, align=left] at (0,-2.35)
-    {\textcolor{ink}{\rule[3pt]{20pt}{2.2pt}}\; fast edge ($\tau_r = 10$\,ns)\\[3pt]
-     \textcolor{teal}{\rule[3pt]{8pt}{2.2pt}\,\rule[3pt]{8pt}{2.2pt}}\; slow edge ($\tau_r = 50$\,ns): drops high-$f$ emissions};
+    {\textcolor{ink}{\rule[3pt]{20pt}{2.2pt}}\; fast edge ($\tau_r = 5$\,ns)\\[3pt]
+     \textcolor{teal}{\rule[3pt]{8pt}{2.2pt}\,\rule[3pt]{8pt}{2.2pt}}\; slow edge ($\tau_r = 20$\,ns)};
 \end{tikzpicture}
 \end{document}
