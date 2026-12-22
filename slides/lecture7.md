@@ -175,7 +175,7 @@ clicks: 4
 
 <div class="muted" text-sm mt-1>
 
-In a charge-free dielectric ($\rho_v = 0$), $\vec{E} = -\nabla V$ turns Gauss's law $\nabla\cdot(\varepsilon\vec{E}) = \rho_v$ into **Laplace's equation** $\nabla^2 V = 0$.
+With $\vec{E} = -\nabla V$, Gauss's law becomes **Poisson's equation** $\nabla^2 V = -\rho_v/\varepsilon$. Without charge ($\rho_v = 0$) it is **Laplace's equation** $\nabla^2 V = 0$.
 
 </div>
 
@@ -225,6 +225,7 @@ $$E_r = -\frac{dV}{dr} = \frac{V_0}{r\ln(b/a)}, \qquad Q' = \varepsilon E_r(a)\c
 
 <!--
 Clock 0:13 to 0:18 (5 min).
+Poisson's equation in words: charge bends the potential. In a charge-free region the potential has no curvature of its own; its shape comes only from the boundaries. The dielectric of the cable holds no free charge, so Laplace's equation applies.
 The recipe is always the same: write the equation in suitable coordinates, integrate, use the boundary values, differentiate to get E, then find the charge.
 The cables of our product are of this kind. Lecture 10 uses the capacitance between a cable and its surroundings.
 -->
