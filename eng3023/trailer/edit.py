@@ -113,7 +113,7 @@ def compose(t):
 def main():
     if sys.argv[2].endswith(".mp4"):
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(T.FPS), "-i", "-",
-               "-i", os.path.join(SRC, "music.wav"), "-vf", "noise=alls=3:allf=t,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+               "-i", os.path.join(SRC, "music.wav"), "-vf", "noise=alls=3:allf=t,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "22",
                "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-t", str(T.END), sys.argv[2]]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

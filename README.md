@@ -173,7 +173,8 @@ manim_emft/
 ├── eng3023/              61 ENG3023 EMC course animations (see eng3023/README.md)
 │   ├── style.py          shared house style (colours, LaTeX template, helpers)
 │   ├── l<N>_<topic>.py   Manim scenes for course block N
-│   └── blender/          Cycles 3D layer + Manim overlay pipeline (14 scenes)
+│   ├── blender/          Cycles 3D layer + Manim overlay pipeline (14 scenes)
+│   └── trailer/          86-second course trailer: 3D shots, words, soundtrack, edit
 ├── slides/               Slidev decks for ENG3023 Lectures 1–10 & Tutorials 1–2 (see slides/README.md)
 │   ├── figures/          TikZ figures and A4 student handouts
 │   ├── public/           built SVGs, handouts, video posters and WebVTT captions

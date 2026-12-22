@@ -26,6 +26,13 @@ $PY music.py /tmp/tr/music.wav
 $PY edit.py /tmp/tr trailer.mp4
 ```
 
+The rendered shots are also kept as near-lossless videos in the project files (`videos/trailer/shots/`), so the hour of
+rendering can be skipped:
+
+```sh
+for f in shots/*.mkv; do s=$(basename "$f" .mkv); mkdir -p /tmp/tr/$s; ffmpeg -i "$f" -start_number 0 /tmp/tr/$s/%04d.png; done
+```
+
 After a change of wording only `titles.py` and `edit.py` have to run again (a few minutes).
 `python edit.py /tmp/tr stills 12.0 40.5` writes single frames for checking.
 

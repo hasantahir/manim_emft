@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 import shapely
-from shapely.geometry import MultiPolygon, Polygon
+from shapely.geometry import Polygon
 
 topo = json.load(open(sys.argv[1]))
 sc, tr = topo["transform"]["scale"], topo["transform"]["translate"]

@@ -250,10 +250,13 @@ class DipoleField:
         self.x, self.r = w * (0.5 * q + 0.5 * q ** 3), w * (0.5 * q[600:] + 0.5 * q[600:] ** 3) + 1e-3
         X, R = np.meshgrid(self.x, self.r)
         self.d = np.hypot(X, R) + 1e-6
-        G = 0
-        for x0, g in zip(*np.polynomial.legendre.leggauss(8 if w > 8 else 20)):
-            q = np.sqrt((X - 0.5 * self.L * x0) ** 2 + R ** 2)
-            G = G + 0.5 * g * R ** 2 / q ** 2 * (1 + 1 / (1j * self.k * q)) * np.exp(-1j * self.k * q)
+        # integral of R^2 (1 / q^2 + 1 / (j k q^3)) exp(-j k q) over the wire: the sharp part 1 / q^3 has a closed
+        # form, and the smooth remainder needs only a few points
+        h, jk = 0.5 * self.L, 1j * self.k
+        G = ((X + h) / np.hypot(X + h, R) - (X - h) / np.hypot(X - h, R)) / (self.L * jk)
+        for x0, g in zip(*np.polynomial.legendre.leggauss(8)):
+            q = np.sqrt((X - h * x0) ** 2 + R ** 2)
+            G = G + 0.5 * g * R ** 2 * ((1 / q ** 2 + 1 / (jk * q ** 3)) * np.exp(-jk * q) - 1 / (jk * q ** 3))
         u = cyc - self.d / self.lam
         on = np.clip(u / 0.5, 0, 1)
         on = on * on * (3 - 2 * on)
@@ -648,7 +651,6 @@ class Smith(Shot):
 
     def build(self):
         self.floor(z=-0.05, rough=0.18)
-        q = np.linspace(-1, 1, 400)
         parts, faint = [], []
         for r in (0, 0.2, 0.5, 1, 2, 5):
             c, a = r / (1 + r), 1 / (1 + r)
