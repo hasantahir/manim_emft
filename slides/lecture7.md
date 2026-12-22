@@ -2,13 +2,12 @@
 theme: default
 title: 'ENG3023 Electromagnetic Compatibility, Lecture 7: Boundary Value Problems'
 info: |
-  ENG3023 Electromagnetic Compatibility (EMC). Lecture 7: interface boundary conditions,
-  Poisson & Laplace equations, coaxial capacitance, method of images & PCB return current,
-  and Taylor-series finite differences.
+  ENG3023 Electromagnetic Compatibility (EMC). Lecture 7: boundary conditions, Laplace's equation,
+  the method of images and finite differences, used to find the return current below a trace.
   Hasan T Abbas, University of Glasgow.
 block: 4
 lectureTag: 'ENG3023 · Lecture 7'
-parts: ['Boundary Conditions', 'Laplace & Images', 'Numerical Solvers']
+parts: ['Boundary Conditions', 'Laplace & Images', 'Numerical Solution']
 highlighter: shiki
 colorSchema: light
 transition: fade-out
@@ -22,6 +21,7 @@ fonts:
   provider: none
 exportFilename: ENG3023-Lecture-7-Boundary-Value-Problems
 layout: cover
+figure: figures/lecture7/cover.svg
 chrome: false
 ---
 
@@ -29,100 +29,85 @@ chrome: false
 
 <h1 class="cv-title">Boundary Value <span>Problems</span></h1>
 
-<div class="cv-sub">Lecture 7: interface laws, images, PCB return currents, and finite differences</div>
+<div class="cv-sub">Lecture 7: Where does the return current of a trace flow?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
 
 <!--
-Calm, deliberate pacing — 18 slides for 50 minutes (~2.8 min/slide).
+OUTLINE (50 minutes). The whole lecture answers one question: where does the return current flow in the ground plane of our board, and what happens if the plane is cut?
 
-THE ARC (50 minutes):
-- Opening (0:00–0:05): Quiet recall + today's PCB anchor (where does return current flow beneath a high-speed trace over a ground plane, and why does a split plane ruin EMC?).
-- Part 1, Boundary Conditions (0:05–0:17): Deriving all four boundary conditions from pillbox & loop integrals (HFCS L1), dielectric refraction, and PEC shield boundary conditions (surface charge & current).
-- Part 2, Laplace & Images (0:17–0:35): Poisson & Laplace equations, step-by-step coaxial cable capacitance derivation, Uniqueness theorem, Method of Images + Video 1 (Method of Images), and deriving the PCB ground-plane return-current profile (closing Lecture 2's 400 kV ground-doubling note and Lab 1!).
-- Part 3, Numerical Solvers (0:35–0:50): Step-by-step Taylor-series finite-difference derivation (from HFCS L6!), Video 2 (Laplace grid relaxation), commercial EM solver landscape (FEM vs. FDTD, from HFCS L6), and summary.
+- 0:00 to 0:04  The problem: students sketch the return current at two frequencies.
+- 0:04 to 0:15  Four boundary conditions and two special cases.
+- 0:15 to 0:37  Laplace's equation, images, the return current, measured slots in a plane.
+- 0:37 to 0:48  Finite differences; experiment with a resistive sheet.
+- 0:48 to 0:50  Summary and link to Lecture 8.
+
+If time runs short, show only the result of the coaxial cable derivation; the steps are in the handout.
 -->
 
 ---
 glow: right
-clicks: 1
 ---
 
-<div class="cues"><span class="cue calm">Quiet start · 2 min reflection</span></div>
+<div class="cues"><span class="cue calm">On your own · 2 min</span></div>
 
-<div class="eyebrow">Opening · Recall &amp; PCB Layout Anchor</div>
+<div class="eyebrow">Problem · A two-layer board</div>
 
-# Where Does Return Current Flow in a Ground Plane?
+# Return Current in a Ground Plane
 
-<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-5 items-start">
-<div class="flex flex-col gap-4">
-<div class="try" text-base>
+<div class="mt-2 text-center">
+<img :src="'figures/lecture7/return-sketch.svg'" class="fig" style="height: 255px" alt="Two views of the same circuit board from above. A U-shaped trace leads from the clock to the load over a solid ground plane. Students draw the return current at 1 kHz and at 30 MHz.">
+</div>
 
-**Today's PCB question:** A high-speed clock trace runs at height $h = 0.2\ \text{mm}$ above a solid copper ground plane. Does its return current spread evenly across the whole board — or crowd into a narrow strip underneath the trace? **And how wide is that strip?**
+<div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-5 items-start">
+<div text-lg>
+
+A clock signal goes to the load along the trace. Below the trace is a solid copper plane. The current must return to the clock through this **ground plane**.
 
 </div>
-<div class="muted" text-base>
+<div class="try" text-lg>
 
-Building on your Year-2 electrostatics, we push deeper into **boundary conditions**, **Laplace's equation**, **images**, **measured PCB return-path discontinuities**, and **numerical finite differences**.
+**Sketch the return current** at $1\ \text{kHz}$ and at $30\ \text{MHz}$. Is it the same path?
 
-</div>
-</div>
-<div text-base>
-<div class="label">Quick recall from Block 3</div>
-
-- Why do real metal enclosures rarely achieve their solid-wall shielding?
-- How did we get $\Gamma$ at a boundary in Lecture 6?
-
-<div v-click="1" class="ans">
-
-Seams, slots, and unshielded cables dominate enclosure leakage; $\Gamma$ came from enforcing continuity of tangential $\vec{E}$ and $\vec{H}$ across the interface — today we derive all four boundary conditions rigorously.
-
-</div>
 </div>
 </div>
 
 <!--
-Clock 0:00 to 0:05 (5 min).
-Start quietly. Every PCB designer hears "never route a clock over a split ground plane" — today we derive the exact Lorentzian current distribution that proves why!
+Clock 0:00 to 0:04 (4 min): 1 to explain, 2 to sketch, 1 to compare with a neighbour.
+We look at the board from above. The trace is on the top side, the plane covers the whole bottom side.
+Every current returns to its source. The circuit diagram shows only a ground symbol and does not say where.
+Do not give the answer now. The answer needs two tools: a boundary condition at a metal surface, and the method of images.
 -->
-
----
-layout: section
-no: 1
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Boundary Conditions</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Four interface rules<br><span text="[#E0A82E]">from four integral laws.</span>
-</h1>
 
 ---
 part: 1
 glow: left
 ---
 
-<div class="eyebrow">Interface Laws · Pillbox &amp; Loop Limits</div>
+<div class="eyebrow">Boundary Conditions · Derivation</div>
 
-# Shrinking a Pillbox and Loop Across Any Boundary
+# Four Boundary Conditions
 
 <img :src="'figures/lecture7/pillbox.svg'" class="fig mt-1" style="height: 165px" alt="An interface between medium 1 and medium 2 with surface charge rho_s. A Gaussian pillbox and thin rectangular Amperian loop straddle the boundary as height delta h shrinks to zero.">
 
 <div class="compact mt-3">
 
-| Integral law | Geometry ($\Delta h \to 0$) | General boundary condition | Source-free dielectrics ($\sigma_1, \sigma_2 < \infty$) |
+| Integral law | Geometry ($\Delta h \to 0$) | General boundary condition | Between two dielectrics |
 |---|---|---|---|
 | **Faraday** | Thin loop | $\hat{n}\times(\vec{E}_1 - \vec{E}_2) = 0$ | $E_{1t} = E_{2t}$ (**tangential $\vec{E}$ continuous**) |
-| **Gauss (E)** | Thin pillbox | $\hat{n}\cdot(\vec{D}_1 - \vec{D}_2) = \rho_s$ | $D_{1n} = D_{2n}$ (when $\rho_s = 0$) |
-| **Ampère** | Thin loop | $\hat{n}\times(\vec{H}_1 - \vec{H}_2) = \vec{J}_s$ | $H_{1t} = H_{2t}$ (when $\vec{J}_s = 0$) |
+| **Gauss (E)** | Thin pillbox | $\hat{n}\cdot(\vec{D}_1 - \vec{D}_2) = \rho_s$ | $D_{1n} = D_{2n}$ if $\rho_s = 0$ |
+| **Ampère** | Thin loop | $\hat{n}\times(\vec{H}_1 - \vec{H}_2) = \vec{J}_s$ | $H_{1t} = H_{2t}$ if $\vec{J}_s = 0$ |
 | **Gauss (B)** | Thin pillbox | $\hat{n}\cdot(\vec{B}_1 - \vec{B}_2) = 0$ | $B_{1n} = B_{2n}$ (**normal $\vec{B}$ continuous**) |
 
 </div>
 
 <!--
-Clock 0:05 to 0:11 (6 min).
-Adapted with HFCS Lecture 1's clean progression: derivatives blow up right at a material discontinuity, which is why we go back to the INTEGRAL laws of Lecture 2 to derive boundary conditions! Notice that as height delta_h -> 0, volume charge and flux enclosed by the thin loop vanish, leaving only surface charge rho_s and surface current J_s.
+Clock 0:04 to 0:10 (6 min).
+Do one row in detail, for example Faraday, and let them do Ampère.
+At the surface of a material the fields jump, so derivatives do not exist there. This is why we go back to the integral laws of Lecture 2.
+When the height goes to zero, the loop encloses no more flux and the pillbox no more volume charge. Only a surface charge or a surface current can remain.
+Lecture 6 used the first and the third row to calculate reflection.
+Reading: Paul et al. App. B, section B.3, pp. 720 to 724.
 -->
 
 ---
@@ -130,9 +115,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Boundary Conditions · Two Special Cases</div>
+<div class="eyebrow">Boundary Conditions · Two special cases</div>
 
-# Dielectric Refraction and Perfect Conductors (Shields)
+# Dielectrics and Metals
 
 <div class="grid grid-cols-2 gap-8 mt-3 items-start">
 <div>
@@ -148,7 +133,7 @@ $E_{1t} = E_{2t}$ and $\varepsilon_1 E_{1n} = \varepsilon_2 E_{2n}$ give field-l
 
 $$\frac{\tan\theta_1}{\tan\theta_2} = \frac{\varepsilon_1}{\varepsilon_2}$$
 
-Higher-$\varepsilon_r$ substrates pull electric field lines closer to parallel with the surface.
+In the material with the higher $\varepsilon_r$, the field line is closer to the surface.
 
 </div>
 </div>
@@ -165,28 +150,18 @@ $$\hat{n}\times\vec{E}_1 = 0, \qquad \hat{n}\cdot\vec{D}_1 = \rho_s$$
 
 $$\hat{n}\times\vec{H}_1 = \vec{J}_s, \qquad \hat{n}\cdot\vec{B}_1 = 0$$
 
-$\vec{E}$ hits metal strictly **perpendicular**; $\vec{H}$ skims strictly **tangential**, inducing shield current $\vec{J}_s$.
+$\vec{E}$ is **perpendicular** to the metal, $\vec{H}$ is **parallel** to it, and a surface current $\vec{J}_s = \hat{n}\times\vec{H}$ flows.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:11 to 0:16 (5 min).
-Look at Case 2 on the right: this directly explains Lecture 6's slot antenna! Tangential H along a metal enclosure wall forces surface current J_s = n x H to flow across the metal; any seam perpendicular to J_s interrupts that current and radiates.
+Clock 0:10 to 0:15 (5 min).
+The right-hand case is the one we need today. If we know H at the surface of the ground plane, we know the current in it.
+It is also the wall current of Lecture 6: a slot radiates when it lies across this current.
+Our copper plane at 30 MHz is about three skin depths thick, so treating it as a perfect conductor is a good approximation.
 -->
-
----
-layout: section
-no: 2
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Laplace &amp; Images</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Solve the potential once,<br><span text="[#E0A82E]">know the fields everywhere.</span>
-</h1>
 
 ---
 part: 2
@@ -194,9 +169,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Analytical Tool 1 · Laplace's Equation in Cylindrical Coordinates</div>
+<div class="eyebrow">Laplace &amp; Images · Derivation</div>
 
-# Deriving the Capacitance of a Coaxial Cable
+# Capacitance of a Coaxial Cable
 
 <div class="muted" text-sm mt-1>
 
@@ -225,7 +200,7 @@ $$V(a) = V_0,\; V(b) = 0 \;\implies\; V(r) = V_0\,\frac{\ln(b/r)}{\ln(b/a)}$$
 </div>
 <div class="dwhy">
 
-**2. Apply boundary conditions:** fixes both integration constants $A$ and $B$ uniquely
+**2. Apply boundary conditions:** they fix both constants $A$ and $B$
 
 </div>
 </div>
@@ -243,14 +218,15 @@ $$E_r = -\frac{dV}{dr} = \frac{V_0}{r\ln(b/a)}, \qquad Q' = \varepsilon E_r(a)\c
 </div>
 <div v-click="4" class="dcheck">
 
-**Capacitance per unit length:** $C' = \dfrac{Q'}{V_0} = \dfrac{2\pi\varepsilon}{\ln(b/a)}$. **RG-58 coax check** ($b/a \approx 3.3$, polyethylene $\varepsilon_r = 2.25$): $C' = \dfrac{2\pi(2.25\varepsilon_0)}{\ln(3.3)} \approx \mathbf{105\ \text{pF/m}}$ (datasheet: $101\ \text{pF/m}$ — matches within $4\%$!).
+**Capacitance per unit length:** $C' = \dfrac{Q'}{V_0} = \dfrac{2\pi\varepsilon}{\ln(b/a)}$. **RG-58 cable** ($b/a \approx 3.3$, polyethylene $\varepsilon_r = 2.25$): $C' = \dfrac{2\pi(2.25\varepsilon_0)}{\ln(3.3)} \approx \mathbf{105\ \text{pF/m}}$ (datasheet: $101\ \text{pF/m}$).
 
 </div>
 </div>
 
 <!--
-Clock 0:16 to 0:23 (7 min).
-Walk calmly through this classic BVP recipe: (1) write PDE in matching coordinate system, (2) integrate, (3) enforce boundary conditions, (4) differentiate for E and compute engineering capacitance C'. Checking RG-58 against its real datasheet value (~101 pF/m) proves the formula works on real cables!
+Clock 0:15 to 0:21 (6 min).
+The recipe is always the same: write the equation in suitable coordinates, integrate, use the boundary values, differentiate to get E, then find the charge.
+The cables of our product are of this kind. Lecture 10 uses the capacitance between a cable and its surroundings.
 -->
 
 ---
@@ -258,32 +234,34 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Uniqueness &amp; Method of Images</div>
+<div class="eyebrow">Laplace &amp; Images · A charge above a plane</div>
 
-# Replace a Conducting Ground Plane by a Virtual Image
+# The Method of Images
 
 <img :src="'figures/lecture7/images.svg'" class="fig mt-2" style="height: 170px" alt="Left: charge +q at height h above a grounded plane. Right: plane replaced by an image charge -q at depth h producing identical field lines in the upper half-space.">
 
 <div class="grid grid-cols-2 gap-8 mt-4" text-base>
 <div>
 
-<div class="label">Why images are exact (Uniqueness Theorem)</div>
+<div class="label">Why this is allowed: uniqueness</div>
 
-Any potential $V$ that satisfies $\nabla^2 V = -\rho_v/\varepsilon$ inside a region **and** matches the boundary values is the **only** solution. Because $+q$ at $+h$ and $-q$ at $-h$ force $V = 0$ across the $z = 0$ mid-plane, the upper half-space solution is exact!
+Any potential $V$ that satisfies $\nabla^2 V = -\rho_v/\varepsilon$ inside a region **and** matches the boundary values is the **only** solution. The two charges make $V = 0$ on the plane $z = 0$, so above the plane the solution is exact.
 
 </div>
 <div>
 
-<div class="label">Closing Lecture 2's 400 kV Pylon Note</div>
+<div class="label">The 400 kV line of Lecture 2</div>
 
-Right beneath a line charge $+\rho_l$ at height $d = 10\ \text{m}$, the image $-\rho_l$ at $-d$ adds an **equal downward field** — doubling our Lecture 2 ground-level field from $3.2\ \text{kV/m}$ to **$6.4\ \text{kV/m}$**!
+Directly below a line charge $+\rho_l$ at height $d = 10\ \text{m}$, the image $-\rho_l$ at $-d$ adds an **equal field** in the same direction. The field at ground level is $6.4\ \text{kV/m}$, not $3.2\ \text{kV/m}$.
 
 </div>
 </div>
 
 <!--
-Clock 0:23 to 0:27 (4 min).
-Explicitly remind students that the image solution is ONLY valid in the real half-space (z >= 0) — below the ground plane (z < 0), the real field is zero inside the metal!
+Clock 0:21 to 0:24 (3 min).
+The image is a calculation tool, not a real charge. The solution is valid only above the plane. Inside the metal the field is zero.
+For a current parallel to the plane, the image current flows in the opposite direction.
+Reading: Paul et al. App. B, section B.7, pp. 741 to 744.
 -->
 
 ---
@@ -293,7 +271,7 @@ video: /videos/part4/P4-38-MethodOfImages.mp4
 vtitle: Building the image solution
 ---
 
-<div class="eyebrow">Method of Images · Video 1 of 2</div>
+<div class="eyebrow">Laplace &amp; Images · The field lines</div>
 
 # Building the Image Solution
 
@@ -301,26 +279,26 @@ vtitle: Building the image solution
 
 <div class="label">What to watch</div>
 
-Adding the opposite image at $-h$ bends every electric field line to strike the $z = 0$ plane at exactly **$90^\circ$** — satisfying $\hat{n}\times\vec{E} = 0$ automatically.
+Adding the opposite image at $-h$ bends every field line until it meets the plane at **$90^\circ$**, as the boundary condition requires.
 
 <div class="label" mt-4>For currents too</div>
 
-A horizontal current $+I$ above a ground plane creates an **opposite image $-I$** beneath it — modelling the return current flowing in the copper plane.
+A horizontal current $+I$ above a ground plane creates an **opposite image $-I$** below it. Together they give the field above the plane, and so the return current in it.
 
 <!--
-Clock 0:27 to 0:30 (3 min).
-Play once quietly.
+Clock 0:24 to 0:26 (2 min).
+Play once without talking.
 -->
 
 ---
 part: 2
-glow: left
+glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Answering Our Opening PCB Question · Return Current</div>
+<div class="eyebrow">Laplace &amp; Images · Derivation</div>
 
-# How Tightly Does Return Current Crowd Beneath a Trace?
+# The Return Current Below a Trace
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -349,20 +327,61 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 </div>
 <div v-click="3" class="dcheck">
 
-**4-layer PCB reality ($h = 0.2\ \text{mm}$):** $50\%$ of high-frequency return current flows within $|x| \le h$ ($0.4\ \text{mm}$ strip) and **$80\%$** within $|x| \le 3h$ (**$1.2\ \text{mm}$ strip**)! Cutting a split in the ground plane beneath that strip forces current around the slot, exploding loop area and radiated emissions.
+**Result:** $50\%$ of the return current flows within $|x| \le h$, and $80\%$ within $|x| \le 3h$. The height of the trace alone sets the width of the return path.
 
 </div>
 </div>
 
 <div class="lab mt-2" style="font-size: 0.88rem">
 
-**Lab 1 connection (Crosstalk):** for $x \gg h$, $J_s(x)/J_s(0) \approx (h/x)^2$ *(Ott §10.6.1)* — halving trace height $h$ cuts crosstalk by **$4\times$ ($-12\ \text{dB}$)** without widening board spacing!
+**Lab 1:** for $x \gg h$, $J_s(x)/J_s(0) \approx (h/x)^2$. Half the height gives a quarter of the crosstalk ($-12\ \text{dB}$) at the same distance *(Ott §10.6.1)*.
 
 </div>
 
 <!--
-Clock 0:30 to 0:33 (3 min).
-Every practising PCB layout engineer uses the "3h spacing rule" and "never cross a ground split". Here, students derive BOTH rules in two clean lines from Method of Images + boundary condition J_s = n x H!
+Clock 0:26 to 0:31 (5 min).
+Line 1 uses Ampère's law for the trace and for its image. Line 2 is the boundary condition of the metal surface.
+This holds at high frequency, when the current takes the path of least inductance. At low frequency it takes the path of least resistance and spreads out.
+Reading: Ott (2009) section 10.6, pp. 391 to 409.
+-->
+
+---
+part: 2
+glow: left
+---
+
+<div class="eyebrow">Laplace &amp; Images · Result</div>
+
+# The Return Current on Our Board
+
+<div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-3 items-center">
+<div>
+<img :src="'figures/lecture7/return-current.svg'" class="fig" style="height: 205px" alt="At 1 kHz the return current takes the short direct path from the load to the clock and spreads out. At 30 MHz it follows the trace, directly below it.">
+</div>
+<div>
+<img :src="'figures/lecture7/return-width.svg'" class="fig" style="height: 230px" alt="Return-current density in the plane against distance from a trace that is 1.6 mm above it. Half of the current flows within 1.6 mm on each side, 80 percent within 4.8 mm.">
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-10 mt-5" text-lg>
+<div>
+
+At $1\ \text{kHz}$ the current takes the path of least **resistance**. At $30\ \text{MHz}$ it takes the path of least **inductance**, below the trace.
+
+</div>
+<div>
+
+On a two-layer board, $h = 1.6\ \text{mm}$. Half of the current flows in a strip $3.2\ \text{mm}$ wide, and $80\%$ in $9.6\ \text{mm}$.
+
+</div>
+</div>
+
+<!--
+Clock 0:31 to 0:34 (3 min).
+Ask them to compare with their sketch. Many draw the short path at both frequencies.
+Between the two cases the path changes gradually, somewhere between a few kilohertz and some hundred kilohertz for a board like this.
+Current that returns directly below the trace encloses a very small area. Lecture 9 calculates how much less this pair radiates than the trace alone.
+On a four-layer board the plane is about 0.2 mm below the trace, and the strip is eight times narrower.
 -->
 
 ---
@@ -370,69 +389,64 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Hardware Proof · Measured PCB Ground-Plane Slots (Ott §16.3.1, Table 16-1)</div>
+<div class="eyebrow">Laplace &amp; Images · Measurement</div>
 
-# Measured Ground-Plane Slots (Ott Table 16-1)
+# A Slot in the Ground Plane
 
-<div class="grid grid-cols-[1.08fr_1fr] gap-8 mt-2 items-center">
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-2 items-center">
 <div>
-<img :src="'figures/lecture7/ground-slot.svg'" class="fig" style="height: 255px" alt="Three PCB ground plane cases: solid plane with tight return current underneath the trace, slotted plane forcing return current into a wide radiating detour, and a row of non-overlapping vias letting current weave between holes cleanly.">
+<img :src="'figures/lecture7/ground-slot.svg'" class="fig" style="height: 335px" alt="Return current of a trace over three planes. Over a solid plane it flows straight, 15 mV. A 1.5 inch slot forces it around the slot, 75 mV. A row of separate holes lets it pass between the holes, 15 mV.">
 </div>
 <div>
-<div class="label">Drop across 1 in of plane (10 MHz, 3 ns edge)</div>
+<div class="label">Voltage measured across 1 inch of plane</div>
 <div class="compact mt-2">
 
-| Ground-plane geometry | Measured $V_{\text{gnd}}$ | Penalty |
+| Plane | Voltage | |
 |---|---|---|
-| **Solid copper plane** | **$15\ \text{mV}$** | $0\ \text{dB}$ |
-| **$0.5\ \text{in}$ slot** | $26\ \text{mV}$ | $+4.8\ \text{dB}$ |
-| **$1.0\ \text{in}$ slot** | $49\ \text{mV}$ | $+10.3\ \text{dB}$ |
-| **$1.5\ \text{in}$ slot** | **$75\ \text{mV}$** | **$+14.0\ \text{dB}$ ($5\times$!)** |
-| **15 non-overlapping vias (1 in)** | **$15\ \text{mV}$** | **$0\ \text{dB}$!** |
+| Solid | $15\ \text{mV}$ | $0\ \text{dB}$ |
+| Slot $0.5\ \text{in}$ | $26\ \text{mV}$ | $+4.8\ \text{dB}$ |
+| Slot $1\ \text{in}$ | $49\ \text{mV}$ | $+10.3\ \text{dB}$ |
+| Slot $1.5\ \text{in}$ | $75\ \text{mV}$ | $+14.0\ \text{dB}$ |
+| 15 holes | $15\ \text{mV}$ | $0\ \text{dB}$ |
+
+</div>
+<div class="mt-4" text-lg>
+
+Never route a fast signal across a gap in its ground plane.
 
 </div>
 </div>
 </div>
 
-<div class="dcheck mt-3">
+<div class="reading mt-3">
 
-**PCB takeaway (Ott §16.3.1 · Sevgi §10.6):** never route fast clocks across a split plane — and leave copper webs between connector via antipads so high-frequency return current never detours!
+**Reading:** Ott (2009) §16.1–16.3 (Table 16-1); Sevgi (2017) §10.6.
 
 </div>
 
 <!--
-Clock 0:33 to 0:36 (3 min).
-Students love real lab data: Ott's Table 16-1 proves quantitatively why overlapping via antipads ("Swiss cheese" slots) blow up ground-plane impedance by +14 dB, while keeping tiny copper bridges between holes drops the penalty back to 0 dB!
+Clock 0:34 to 0:37 (3 min).
+Measured by Ott with a 10 MHz clock with 3 ns edges. One inch is 25.4 mm.
+A row of vias or connector pins whose clearances touch each other is a slot. Leave copper between the holes.
+Keep the number 75 mV in mind. A cable connected to this board sees the voltage as a source. Lecture 10 shows that a few millivolts at 30 MHz are enough to fail the test.
 -->
 
 ---
-layout: section
-no: 3
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Numerical Solvers</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-When geometry is arbitrary,<br><span text="[#E0A82E]">turn calculus into algebra.</span>
-</h1>
-
----
 part: 3
-glow: right
+glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Analytical Tool 2 · Finite-Difference Method</div>
+<div class="eyebrow">Numerical Solution · Derivation</div>
 
-# Deriving the 5-Point Laplace Stencil From Taylor Series
+# Finite Differences
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
 <div>
 <img :src="'figures/lecture7/stencil.svg'" class="fig" style="height: 210px" alt="Square finite-difference grid of spacing h showing node V_{i,j} connected to its four neighbours.">
 <div v-click="4" class="dcheck mt-2.5">
 
-**Physical meaning:** at every charge-free node, Laplace's equation says the potential equals the **exact average of its four neighbours** — accurate to $O(h^2)$!
+**Meaning:** without charge, the potential at each point is the **average of its four neighbours**. The error falls as $h^2$.
 
 </div>
 </div>
@@ -457,7 +471,7 @@ $$V''(x) = \frac{V(x+h) - 2V(x) + V(x-h)}{h^2} + O(h^2)$$
 </div>
 <div class="dwhy">
 
-**2. Add the two series:** odd derivatives ($V', V'''$) cancel automatically!
+**2. Add the two series:** odd derivatives ($V', V'''$) cancel
 
 </div>
 </div>
@@ -469,7 +483,7 @@ $$\frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} = 0 \;\i
 </div>
 <div class="dwhy">
 
-**3. Apply in $x$ and $y$:** PDE becomes a simple algebraic average iterated over the grid
+**3. Apply in $x$ and $y$:** the differential equation becomes an average, repeated over the grid
 
 </div>
 </div>
@@ -477,8 +491,10 @@ $$\frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} = 0 \;\i
 </div>
 
 <!--
-Clock 0:35 to 0:41 (6 min).
-Directly enriched from HFCS Lecture 6! Showing the Taylor expansion explains WHY central differencing achieves second-order accuracy O(h^2) instead of treating the 4-neighbour average as an unmotivated recipe.
+Clock 0:37 to 0:42 (5 min).
+Images work only for simple shapes. For a real board with slots and components we need a numerical method.
+Here h is the distance between grid points, not the height of the trace.
+Ask: what does the error do if we halve the grid spacing? It falls to a quarter, but the number of points in two dimensions is four times larger.
 -->
 
 ---
@@ -488,53 +504,79 @@ video: /videos/part4/P4-36-LaplaceRelaxation.mp4
 vtitle: Watching a finite-difference grid relax
 ---
 
-<div class="eyebrow">Numerical Solvers · Video 2 of 2</div>
+<div class="eyebrow">Numerical Solution · A shielded channel</div>
 
-# Watching the Grid Relax to the Unique Solution
+# Relaxation on a Grid
 
 ::right::
 
 <div class="label">What to watch</div>
 
-Starting from zero inside a rectangular shielded channel with a fixed top voltage, repeated averaging sweeps inward from the boundaries until every interior node stops changing.
+Starting from zero inside a rectangular shielded channel with a fixed top voltage, every point is replaced by the average of its neighbours, again and again, until nothing changes.
 
-<div class="label" mt-4>Why it always works</div>
+<div class="label" mt-4>Field solvers in industry</div>
 
-By the **Uniqueness Theorem**, whichever initial guess you start from, relaxation converges to the **exact same potential**.
+They solve Maxwell's equations in the same way, on a grid or mesh: **finite differences** (CST), **finite elements** (Ansys HFSS), or **currents on surfaces** (FEKO).
 
 <!--
-Clock 0:41 to 0:44 (3 min).
-Play once quietly.
+Clock 0:42 to 0:44 (2 min).
+Play once without talking. Any starting values lead to the same result, because the solution is unique.
+Always compare a field solver with a case that you can calculate, such as the coaxial cable or the return current of today.
+Reading: Paul et al. Ch. 7, section 7.8.
 -->
 
 ---
 part: 3
 glow: left
+clicks: 1
 ---
 
-<div class="eyebrow">Industrial Practice · Commercial EM Solvers</div>
+<div class="cues"><span class="cue live">Live demo · vote</span></div>
 
-# How Modern EMC &amp; RF Software Scales This Up
+<div class="eyebrow">Numerical Solution · Experiment</div>
 
-<div class="compact mt-4">
+# The 5 V Line on a Real Sheet
 
-| Method | Commercial tools | Core discretisation | Best EMC / RF use case |
-|---|---|---|---|
-| **FDTD** *(Time domain)* | CST Studio, OpenEMS | Central differences in space &amp; time (Yee lattice, Lecture 4) | Broadband transient EMI, full-chassis shielding &amp; slots (one run $\to$ FFT) |
-| **FEM** *(Frequency domain)* | Ansys HFSS, COMSOL | Tetrahedral finite elements solving $\nabla\times\nabla\times\vec{E} - k^2\vec{E} = 0$ | Curved connectors, vias, cavities, high-$Q$ filters at discrete frequencies |
-| **MoM** *(Surface integral)* | FEKO, NEC *(Paul 3e §7.8)* | Discretises *only* metal surfaces &amp; wires (no air-box mesh) | Wire harnesses, car-body antennas, open-area radiation |
+<div class="say small" mt-4>
+
+On a resistive sheet, a small dot is at $10\ \text{V}$ and a bar $10\ \text{cm}$ away is at $0\ \text{V}$. Where between them is the potential <span class="mark">5 V</span>?
 
 </div>
 
-<div class="dcheck mt-4">
+<div class="grid grid-cols-[1fr_1.2fr] gap-12 mt-6 items-start">
+<div>
+<div class="label">Distance from the dot</div>
+<div class="mt-3">
+<Predict :mono="false" :options="['About 2 cm', '5 cm', 'About 8 cm']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
+</div>
+<div text-lg>
+<div class="try">
 
-**Engineering discipline:** software never replaces physics — always verify a 3D solver against an **analytical bound** (coax $C'$, image return current, or $SE_{\text{slot}}$) before trusting a mesh!
+**Measured distance:** ______ cm
 
+</div>
+<div v-click="1" class="mt-4">
+
+| Method | Distance |
+|---|---|
+| **Images** (infinite sheet) | $1.8\ \text{cm}$ |
+| **Finite differences** (A4 sheet) | $2.3\ \text{cm}$ |
+
+The potential falls steeply near a small electrode. The image solution leaves out the edges.
+
+</div>
+</div>
 </div>
 
 <!--
-Clock 0:44 to 0:47 (3 min).
-Adapted from HFCS Lecture 6's EM Simulation Methods overview. Gives students clear vocabulary for industrial tools they will meet in placements and final-year projects.
+Clock 0:44 to 0:48 (4 min).
+Vote first, then measure with a multimeter under the visualiser and move the probe until it shows 5 V.
+Kit: Velostat sheet 280 x 210 mm with a copper-tape bar and a 4 mm silver dot, bench supply at 10 V, multimeter. Have a photographed sheet with the 2, 5 and 8 V lines as a fallback.
+Current in a thin sheet obeys Laplace's equation, so the sheet is an analogue computer for this problem.
+With images: V is proportional to ln(r2/r1), and 5 V needs r2/r1 = sqrt(2d/a), about 10 for a dot radius of 2 mm.
+The two calculated values differ because the image solution is for an infinite sheet; the finite-difference solution includes the edges.
+Expected on the real sheet: 8 V at 0.5 cm, 5 V at 2.3 cm, 2 V at 6.4 cm.
 -->
 
 ---
@@ -544,42 +586,34 @@ glow: right
 
 <div class="eyebrow">Summary</div>
 
-# Four Ideas to Carry Forward
+# Where Does the Return Current Flow?
 
-<div class="sum-grid">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="compact mt-4">
 
-**Boundary conditions** come from shrinking a pillbox and loop: tangential $\vec{E}$ and normal $\vec{B}$ are always continuous; on a PEC shield, $\hat{n}\cdot\vec{D} = \rho_s$ and $\hat{n}\times\vec{H} = \vec{J}_s$.
+| Our trace, $1.6\ \text{mm}$ above the plane | Return current | Voltage across 1 inch of plane |
+|---|---|---|
+| **At $1\ \text{kHz}$** | Spread over the short path | Very small |
+| **At $30\ \text{MHz}$, solid plane** | $80\%$ within $\pm 4.8\ \text{mm}$ of the trace | $15\ \text{mV}$ |
+| **At $30\ \text{MHz}$, slot in the plane** | Around the slot | up to $75\ \text{mV}$ |
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-**Laplace's equation ($\nabla^2 V = 0$)** yields exact cable parameters like coaxial $C' = 2\pi\varepsilon/\ln(b/a)$ ($\sim 105\ \text{pF/m}$ for RG-58).
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-**Method of images** proves $80\%$ of PCB high-frequency return current flows within $|x| \le 3h$ directly under the trace — explaining the $3h$ rule and why split ground planes radiate.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-**Taylor-series finite differences** turn $\nabla^2 V = 0$ into a 4-neighbour average ($O(h^2)$) — the foundation behind FDTD and FEM field solvers.
-
-</div></div>
 </div>
 
-<p class="say small" mt-4>Next block: <span class="mark">The Smith Chart and Impedance Matching</span> (Lecture 8 &amp; Tutorial 2).</p>
+<div class="say small mt-7 text-center">
 
-<div class="reading">
+A solid plane keeps signal and return together. A slot separates them.<br>Next: <span class="mark">the radio should radiate, but 38% of its power comes back. Why?</span>
 
-**Further reading — Paul et al. (3rd ed.):** App. B (§B.3, §B.7, pp. 720–724, 741–744), Ch. 7 (§7.6.1, §7.8), Ch. 11 (§11.2.4–11.2.5, pp. 621–629). &nbsp; **Companions:** **Ott (2009)** §10.6, §16.1–16.3; **Sevgi (2017)** §10.6; Ulaby Ch. 4.
+</div>
+
+<div class="reading mt-6">
+
+**Before Lecture 8:** the self-check on the next slide. **Reading:** Paul et al. (3rd ed.) App. B §B.3, §B.7, pp. 720–724, 741–744, Ch. 7 §7.6.1, §7.8, Ch. 11 §11.2.4–11.2.5; Ott (2009) §10.6, §16.1–16.3; Sevgi (2017) §10.6.
 
 </div>
 
 <!--
-Clock 0:47 to 0:50 (3 min).
-Calm close.
+Clock 0:48 to 0:50 (2 min).
+The voltages are the values that Ott measured with fast clock edges. They show the ratio; on our board the values depend on the current.
+Three results to remember: E is perpendicular to metal and the surface current is n cross H; 80 percent of the return current is within three heights; Laplace's equation makes each point the average of its neighbours.
 -->
 
 ---
@@ -590,9 +624,9 @@ clicks: 3
 
 <div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Refraction &amp; PCB Return-Current Width</div>
+<div class="eyebrow">Self-Check · Refraction and return current</div>
 
-# Review Question: Dielectric Interface &amp; Image Plane
+# Review Question: Two Boundaries
 
 <div class="try mt-3" text-base>
 
@@ -627,13 +661,13 @@ $$\frac{2}{\pi}\arctan\!\left(\frac{x_0}{h}\right) = 0.75 \;\implies\; \frac{x_0
 </div>
 <div v-click="3" class="dcheck">
 
-**Total strip width:** $x_0 = 2.414(0.25\ \text{mm}) = 0.604\ \text{mm} \;\Rightarrow\; 2x_0 = \mathbf{1.21\ \text{mm}}$ *(2 marks)*. **Examiner's tip:** read carefully whether the question asks for half-width $x_0$ or total strip width $2x_0$!
+**Total strip width:** $x_0 = 2.414(0.25\ \text{mm}) = 0.604\ \text{mm} \;\Rightarrow\; 2x_0 = \mathbf{1.21\ \text{mm}}$ *(2 marks)*. Check whether the question asks for $x_0$ or for the total width $2x_0$.
 
 </div>
 </div>
 
 <!--
-Optional self-check / exam walkthrough slide.
+For students to do after the lecture.
 -->
 
 ---
@@ -645,4 +679,4 @@ chrome: false
 
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
-<div class="cv-sub">Next: The Smith chart and matching networks</div>
+<div class="cv-sub">Next: The Smith chart and impedance matching</div>

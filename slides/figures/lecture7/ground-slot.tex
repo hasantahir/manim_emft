@@ -1,54 +1,26 @@
-\documentclass[tikz,border=8pt]{standalone}
+\documentclass[tikz,border=6pt]{standalone}
 \input{emc-style}
 \begin{document}
 \begin{tikzpicture}
-  % === PANEL 1: SOLID PLANE (15 mV) ===
-  \begin{scope}[yshift=4.3cm]
-    \fill[goldL!22] (0,-0.82) rectangle (9.4,0.82);
-    \draw[ink, line width=1.2pt] (0,-0.82) rectangle (9.4,0.82);
-    % Signal trace
-    \draw[efield, line width=2.4pt, -{Stealth[length=7pt]}] (0.35,0.08) -- (9.05,0.08);
-    % Tight return current directly beneath trace
-    \draw[hfl, line width=1.6pt, dashed, -{Stealth[length=6pt]}] (8.85,-0.18) -- (0.55,-0.18);
-    \node[lbl, font=\sffamily\bfseries\small, text=teal, anchor=west] at (0.0,1.15) {1. Solid ground plane};
-    \node[lbl, font=\sffamily\bfseries\small, text=teal, anchor=east] at (9.4,1.15) {$V_{\text{gnd}} = 15\text{ mV}$ ($0\text{ dB}$)};
-    \node[lbl, font=\sffamily\small, text=hfield] at (4.7,-0.55) {tight return path directly beneath trace};
-  \end{scope}
-
-  % === PANEL 2: SLOTTED PLANE (75 mV = +14 dB) ===
-  \begin{scope}[yshift=1.45cm]
-    \fill[goldL!22] (0,-1.02) rectangle (9.4,0.92);
-    \draw[ink, line width=1.2pt] (0,-1.02) rectangle (9.4,0.92);
-    % White insulating slot cutting perpendicular across plane
-    \fill[white] (4.48,-0.62) rectangle (4.92,0.72);
-    \draw[efield, line width=1.2pt] (4.48,-0.62) rectangle (4.92,0.72);
-    % Signal trace crossing over slot
-    \draw[efield, line width=2.4pt, -{Stealth[length=7pt]}] (0.35,0.14) -- (9.05,0.14);
-    % Return current forced into huge detour around slot
-    \draw[hfl, line width=1.7pt, dashed, -{Stealth[length=6pt]}]
-      (8.85,-0.10) -- (5.35,-0.10) .. controls (5.15,-0.10) and (5.25,-0.85) .. (4.70,-0.85)
-      .. controls (4.15,-0.85) and (4.25,-0.10) .. (4.05,-0.10) -- (0.55,-0.10);
-    \node[lbl, font=\sffamily\bfseries\small, text=efield, anchor=west] at (0.0,1.22) {2. 1.5-in slot across plane};
-    \node[lbl, font=\sffamily\bfseries\small, text=efield, anchor=east] at (9.4,1.22) {$V_{\text{gnd}} = 75\text{ mV}$ ($+14\text{ dB}$!)};
-    \node[lbl, font=\sffamily\small, text=hfield, anchor=east] at (4.1,-0.60) {wide detour loop!};
-  \end{scope}
-
-  % === PANEL 3: NON-OVERLAPPING VIA ROW (15 mV = 0 dB) ===
-  \begin{scope}[yshift=-1.45cm]
-    \fill[goldL!22] (0,-0.82) rectangle (9.4,0.82);
-    \draw[ink, line width=1.2pt] (0,-0.82) rectangle (9.4,0.82);
-    % Row of non-overlapping holes with copper webs between them
-    \foreach \y in {-0.56,-0.28,0.0,0.28,0.56} {
-      \fill[white] (4.7,\y) circle (0.09);
-      \draw[ink, line width=0.9pt] (4.7,\y) circle (0.09);
-    }
-    % Signal trace
-    \draw[efield, line width=2.4pt, -{Stealth[length=7pt]}] (0.35,0.14) -- (9.05,0.14);
-    % Return current weaving straight through copper webs between vias
-    \draw[hfl, line width=1.6pt, dashed, -{Stealth[length=6pt]}] (8.85,-0.14) -- (0.55,-0.14);
-    \node[lbl, font=\sffamily\bfseries\small, text=teal, anchor=west] at (0.0,1.15) {3. Row of non-overlapping vias};
-    \node[lbl, font=\sffamily\bfseries\small, text=teal, anchor=east] at (9.4,1.15) {$V_{\text{gnd}} = 15\text{ mV}$ ($0\text{ dB}$!)};
-    \node[lbl, font=\sffamily\small, text=inksoft, anchor=west] at (5.1,-0.55) {copper webs preserve return};
-  \end{scope}
+  % Return current of a trace over three ground planes (top view). Voltages measured
+  % across 1 inch of plane: Ott (2009), Table 16-1.
+  \foreach \y/\name/\v/\k in {6.2/{solid plane}/{15 mV}/0, 3.1/{slot, 1.5 inch long}/{75 mV}/1, 0/{row of separate holes}/{15 mV}/2} {
+    \begin{scope}[yshift=\y cm]
+      \fill[goldL!22] (0,0) rectangle (8.6,2.1);
+      \draw[line width=1.2pt] (0,0) rectangle (8.6,2.1);
+      \ifnum\k=0 \draw[gold, line width=2.6pt, -{Stealth[length=8pt]}] (8.2,0.98) -- (0.4,0.98); \fi
+      \ifnum\k=1
+        \fill[paper] (4.12,0.42) rectangle (4.48,1.78); \draw[line width=1.1pt] (4.12,0.42) rectangle (4.48,1.78);
+        \draw[gold, line width=2.6pt, -{Stealth[length=8pt]}] (8.2,0.98) -- (5.6,0.98) .. controls (4.9,0.98) and (5.0,0.2) .. (4.3,0.2) .. controls (3.6,0.2) and (3.7,0.98) .. (3.0,0.98) -- (0.4,0.98);
+      \fi
+      \ifnum\k=2
+        \foreach \h in {0.27,0.66,1.05,1.44,1.83} { \fill[paper] (4.3,\h) circle (0.11); \draw[line width=1pt] (4.3,\h) circle (0.11); }
+        \draw[gold, line width=2.6pt, -{Stealth[length=8pt]}] (8.2,0.98) -- (4.9,0.98) .. controls (4.6,0.98) and (4.5,0.855) .. (4.3,0.855) .. controls (4.1,0.855) and (4.0,0.98) .. (3.7,0.98) -- (0.4,0.98);
+      \fi
+      \draw[ink, line width=2.6pt] (0.4,1.22) -- (8.2,1.22);
+      \node[lbl, anchor=west] at (0,2.4) {\name};
+      \node[lbl, anchor=east, font=\sffamily\bfseries] at (8.6,2.4) {\v};
+    \end{scope}
+  }
 \end{tikzpicture}
 \end{document}
