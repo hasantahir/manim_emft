@@ -38,6 +38,8 @@ class DataLoss(B.Video):
         self.studio(sun=2.7, azimuth=-125.0, elevation=46)
         self.f, self.noise, self.strong, self.keep = TL.arrays()
         self.xs = x_of(self.f)
+        self.ff = TL.fine()
+        self.xf = x_of(self.ff)
         self.ys = np.linspace(YB, YA, TL.NT)
         self.sheet = B.Sheet("data", B.vertex_coloured("data", rough=0.55, emit=0.12), TL.NF + 2, TL.NT + 2)
         m_wall = B.solid("wall", "#DEDEDB", rough=0.9, emit=0.10)
@@ -90,11 +92,10 @@ class DataLoss(B.Video):
         a = TL.average(t)
         y = np.minimum(ZW + SW * a, 4.6)
         on = prog(t, (0.6, 1.6))
-        n = 1 if on <= 0 else len(self.xs)
-        pts = np.stack([self.xs, 0 * self.xs + YW, y], 1)
-        self.cur.set_parts([B.tube(pts, 0.045 * on, sides=8)] if n > 1 else [])
+        pts = np.stack([self.xf, 0 * self.xf + YW, y], 1)
+        self.cur.set_parts([B.tube(pts, 0.045 * on, sides=8)] if on > 0 else [])
         def piece(f0, k):
-            m = np.abs(self.f - f0) < 0.62
+            m = np.abs(self.ff - f0) < 0.62
             q = pts[m] - np.array([0, 0.03, 0])
             return [B.tube(q, 0.075 * k, sides=8)]
         s = prog(t, (4.6, 5.8)) * (1 - prog(t, (TL.PASS[0], TL.PASS[0] + 1.0))) + prog(t, (TL.CLEAR[1] - 0.6, TL.CLEAR[1] + 0.6))
@@ -103,7 +104,7 @@ class DataLoss(B.Video):
         self.bad.set_parts(piece(TL.RFI, b) if b > 0.02 else [])
 
     def labels(self, t):
-        pk = lambda f0: (float(x_of(f0)), YW, min(ZW + SW * float(np.interp(f0, self.f, TL.average(t))), 4.7) + 0.38)  # noqa: E731
+        pk = lambda f0: (float(x_of(f0)), YW, min(ZW + SW * float(np.interp(f0, TL.fine(), TL.average(t))), 4.7) + 0.38)  # noqa: E731
         out = {f"f{f}": (float(x_of(f)), YA - 1.0, 0.0) for f in (140, 145, 150, 155, 160)}
         out.update({"mhz": (XB + 1.15, YA - 0.5, 0.0), "time": (XA - 1.5, 0.5 * (YA + YB), 0.0), "avg": (XA + 1.5, YW, 4.5),
                     "sig": pk(TL.LINE), "rfi": pk(TL.RFI)})

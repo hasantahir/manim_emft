@@ -143,7 +143,9 @@ class Data:
     FADE = (29.8, 31.0)
     END = 31.0
 
-    _d = None
+    SMOOTH = 1.0  # width (standard deviation) of the smoothing of the averaged spectrum, in channels
+
+    _d = _k = None
 
     @classmethod
     def arrays(cls):
@@ -170,7 +172,7 @@ class Data:
 
     @classmethod
     def average(cls, t):
-        """Averaged spectrum at time t of the video (NF,), in noise units of one record."""
+        """Averaged spectrum at time t of the video on the grid fine(), in noise units of one record."""
         f, noise, strong, keep = cls.arrays()
         n = max(6, int(round(cls.NT * prog(t, cls.FILL)))) if t < cls.PASS[0] else cls.NT
         w = np.zeros(cls.NT)
@@ -179,5 +181,18 @@ class Data:
         s = noise + cls.LEVEL * cls.line(f, cls.LINE)[:, None] + strong * prog(t, cls.PASS)
         a = (s * w).sum(1) / w.sum()
         a = a + prog(t, cls.RESID) * (cls.WIDE + (cls.WEAK - cls.WIDE * 0.0) * cls.line(f, cls.RFI))
-        k = np.array([0.25, 0.5, 0.25])  # three-channel smoothing
-        return np.convolve(np.pad(a, 1, mode="edge"), k, "valid")
+        return cls.kernel() @ a
+
+    @classmethod
+    def fine(cls):
+        """Frequencies at which the averaged spectrum is drawn: eight points per channel."""
+        return np.linspace(cls.F0, cls.F1, 8 * (cls.NF - 1) + 1)
+
+    @classmethod
+    def kernel(cls):
+        """Gaussian smoothing over about two channels, from the NF channels to fine(): a smooth curve, not a polygon."""
+        if cls._k is None:
+            df = (cls.F1 - cls.F0) / (cls.NF - 1)
+            k = np.exp(-0.5 * ((cls.fine()[:, None] - cls.arrays()[0][None, :]) / (cls.SMOOTH * df)) ** 2)
+            cls._k = k / k.sum(1, keepdims=True)
+        return cls._k
