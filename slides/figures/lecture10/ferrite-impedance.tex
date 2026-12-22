@@ -5,44 +5,42 @@
   \begin{axis}[
     xmode=log, ymode=log,
     width=11.8cm, height=7.4cm,
-    xmin=1, xmax=1000, ymin=10, ymax=600,
+    xmin=1, xmax=1000, ymin=10, ymax=1000,
     xtick={1,10,100,1000},
     xticklabels={1 MHz, 10 MHz, 100 MHz, 1 GHz},
     ytick={10,30,100,300},
     yticklabels={10, 30, 100, 300},
-    xlabel={Frequency},
-    ylabel={Impedance ($\Omega$)},
+    xlabel={frequency},
+    ylabel={impedance ($\Omega$)},
     grid=major, grid style={ink!12, line width=0.5pt},
     axis lines=left,
     axis line style={ink, line width=1.2pt, -{Stealth[length=6pt]}},
-    ticklabel style={font=\sffamily\small, text=ink},
+    ticklabel style={font=\sffamily\normalsize, text=ink},
     label style={font=\sffamily\normalsize, text=ink},
-    legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=paper, fill opacity=0.92, text opacity=1, font=\sffamily\small, row sep=1pt, cells={anchor=west}},
+    legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=paper, fill opacity=0.92, text opacity=1, font=\sffamily\normalsize, row sep=1pt, cells={anchor=west}},
   ]
-    % Shaded resistive absorption band (20 MHz - 300 MHz)
-    \fill[goldL!20] (axis cs:20,10) rectangle (axis cs:300,600);
-    \node[font=\sffamily\bfseries\small, text=gold, align=center] at (axis cs:105,460) {resistive RF\\absorption band};
 
     % Total |Z(f)|
     \addplot[ink, line width=2.2pt, smooth] coordinates {
-      (1,16) (3,45) (10,120) (20,185) (50,275) (100,315) (200,305) (400,245) (1000,150)
+      (1,13) (3,37) (10,90) (20,130) (30,151) (50,183) (100,210) (200,203) (400,165) (1000,100)
     };
-    \addlegendentry{Total $|Z(f)|$}
+    \addlegendentry{impedance $|Z|$}
 
-    % Resistive part R(f) - dominates 20-300 MHz!
-    \addplot[efield, line width=2.0pt, smooth] coordinates {
-      (1,10.2) (3,13) (10,48) (20,130) (50,255) (100,308) (200,295) (400,210) (1000,105)
+    % Resistive part R(f) - larger than X above about 20 MHz
+    \addplot[gold, line width=2.0pt, smooth] coordinates {
+      (1.8,10) (3,12.5) (10,42) (20,94) (30,125) (50,167) (100,204) (200,197) (400,160) (1000,94)
     };
-    \addlegendentry{$R(f)$ (heat loss)}
+    \addlegendentry{resistance $R$}
 
-    % Inductive reactance X_L(f) - dominates < 15 MHz
-    \addplot[hfield, line width=1.8pt, dashed, smooth] coordinates {
-      (1,15) (3,43) (10,110) (20,132) (40,115) (80,78) (150,52) (300,35) (1000,18)
+    % Inductive reactance X(f) - larger below about 20 MHz
+    \addplot[tealL, line width=1.8pt, dashed, smooth] coordinates {
+      (1,13) (3,35) (10,80) (20,90) (30,85) (50,74) (80,60) (150,50) (300,43) (1000,35)
     };
-    \addlegendentry{$X_L(f)$ (inductive)}
+    \addlegendentry{reactance $X$}
 
-    % Crossover vertical guide near 20 MHz
-    \draw[teal, dotted, line width=1.2pt] (axis cs:20,10) -- (axis cs:20,132);
+    \draw[ink, dashed, line width=1.1pt] (axis cs:30,10) -- (axis cs:30,151);
+    \fill[ink] (axis cs:30,151) circle (3.4pt);
+    \node[lbl, font=\sffamily\bfseries\normalsize, anchor=west] at (axis cs:33,22) {30 MHz: 150 $\Omega$};
   \end{axis}
 \end{tikzpicture}
 \end{document}

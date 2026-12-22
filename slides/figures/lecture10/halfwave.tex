@@ -21,9 +21,9 @@
     \draw[ink!30, line width=0.6pt] (-2.6,0) -- (2.6,0) (0,-2.6) -- (0,2.6);
     \draw[ink!60, line width=1.6pt, dashed, domain=0:360, samples=180, smooth] plot ({2.4*sin(\x)^3}, {2.4*sin(\x)^2*cos(\x)});
     \draw[efield, line width=2.2pt, domain=1:359, samples=240, smooth] plot ({2.4*(cos(90*cos(\x))/sin(\x))^2*sin(\x)}, {2.4*(cos(90*cos(\x))/sin(\x))^2*cos(\x)});
-    \node[text=efield, font=\normalsize, anchor=west] at (1.55,2.35) {half-wave: HPBW $78^\circ$};
-    \node[text=ink!75, font=\normalsize, anchor=west] at (1.55,1.72) {short dipole: HPBW $90^\circ$};
-    \node[capt] at (0,-2.95) {E-plane power patterns, normalised};
+    \node[text=efield, font=\normalsize, anchor=west] at (1.55,2.35) {half-wave: $78^\circ$};
+    \node[text=ink!75, font=\normalsize, anchor=west] at (1.55,1.72) {short dipole: $90^\circ$};
+    \node[capt] at (0,-2.95) {power patterns and half-power beamwidths};
   \end{scope}
 \end{tikzpicture}
 \end{document}

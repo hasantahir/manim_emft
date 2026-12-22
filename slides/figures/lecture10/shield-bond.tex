@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Two ways to connect a cable shield: a wire to the board ground, or a clamp
+  % all round the shield where the cable passes the wall.
+  \foreach \yy/\ttl in {0/{shield joined to the board by a wire}, -4.75/{shield clamped to the wall all round}} {
+    \begin{scope}[shift={(0,\yy)}]
+      \node[capt, anchor=west] at (-0.1,2.35) {\ttl};
+      \fill[ink!30] (6.0,0.5) rectangle (6.35,1.5) (6.0,-0.5) rectangle (6.35,-1.5);
+      \fill[goldL!30] (7.9,-1.2) rectangle (8.2,1.2); \draw[line width=1pt] (7.9,-1.2) rectangle (8.2,1.2);
+      \draw[ink, line width=2pt] (0,0) -- (7.9,0);
+    \end{scope}
+  }
+  \node[lbl, anchor=south] at (6.17,1.5) {wall}; \node[lbl, anchor=south] at (8.05,1.5) {board};
+  % top
+  \fill[ink!10] (0,-0.42) rectangle (6.75,0.42);
+  \draw[line width=1.6pt] (0,0.42) -- (6.75,0.42) (0,-0.42) -- (6.75,-0.42) (6.75,-0.42) -- (6.75,0.42);
+  \draw[ink, line width=2pt] (0,0) -- (7.9,0);
+  \draw[ink, line width=1.8pt] (6.75,-0.42) .. controls (7.1,-0.95) .. (7.9,-0.9);
+  \foreach \s in {0.68,-0.68} \draw[gold, line width=2.2pt, -{Stealth[length=8pt]}] (4.6,\s) -- (1.6,\s);
+  \node[lbl, text=gold, anchor=north] at (3.1,-0.8) {current outside};
+  % bottom
+  \begin{scope}[shift={(0,-4.75)}]
+    \fill[ink!10] (0,-0.42) rectangle (6.75,0.42);
+    \draw[line width=1.6pt] (0,0.42) -- (6.75,0.42) (0,-0.42) -- (6.75,-0.42) (6.75,-0.42) -- (6.75,0.42);
+    \draw[ink, line width=2pt] (0,0) -- (7.9,0);
+    \draw[ink, line width=1.8pt] (6.75,-0.42) .. controls (7.1,-0.95) .. (7.9,-0.9);
+    \fill[tealL!75] (5.45,0.42) rectangle (6.35,0.78) (5.45,-0.42) rectangle (6.35,-0.78);
+    \draw[teal, line width=1.4pt] (5.45,0.42) rectangle (6.35,0.78) (5.45,-0.42) rectangle (6.35,-0.78);
+    \draw[gold, line width=2.2pt, -{Stealth[length=8pt]}] (7.6,-1.2) .. controls (7.1,-1.35) .. (6.45,-1.1);
+    \node[lbl, text=gold, anchor=north] at (6.9,-1.55) {current stays inside};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
