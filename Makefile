@@ -220,7 +220,7 @@ $(eval $(call MANIM_VIDEO,lecture10,part6,P6-61-FriisLink,l6_antennas,FriisLink)
 # --- Tutorial 4: case study, USB 3.0 noise in the Wi-Fi band (4 videos) ---
 $(eval $(call BLENDER_VIDEO,tutorial4,tutorial4,T4-1-DataSpectrum-Blender,t4_usb_wifi,DataSpectrum,data_spectrum.py,t4_overlays.py,DataSpectrumOverlay,34.6))
 $(eval $(call BLENDER_VIDEO,tutorial4,tutorial4,T4-2-NoiseFloor-Blender,t4_usb_wifi,NoiseFloor,noise_floor.py,t4_overlays.py,NoiseFloorOverlay,33.0))
-$(eval $(call BLENDER_VIDEO,tutorial4,tutorial4,T4-3-ConnectorLeak-Blender,t4_usb_wifi,ConnectorLeak,connector_leak.py,t4_overlays.py,ConnectorLeakOverlay,31.0))
+$(eval $(call BLENDER_VIDEO,tutorial4,tutorial4,T4-3-ConnectorLeak-Blender,t4_usb_wifi,ConnectorLeak,connector_leak.py,t4_overlays.py,ConnectorLeakOverlay,33.5))
 $(eval $(call BLENDER_VIDEO,tutorial4,tutorial4,T4-4-RangeLoss-Blender,t4_usb_wifi,RangeLoss,range_loss.py,t4_overlays.py,RangeLossOverlay,31.2))
 
 # ---------------------------------------------------------------------------

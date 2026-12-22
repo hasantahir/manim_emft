@@ -159,8 +159,7 @@ class ConnectorLeakOverlay(T4):
         self.drop(bond, e, cur, eq, sub)
         self.until(c[2])
         ant = self.text(r"2.4 GHz antenna", "ant", S.TOTAL, 30, back=True, offset=(1.9, 0.1))
-        cab = self.text(r"cable shield", "cable", size=30, back=True, offset=(0.0, 0.1))
-        self.say(r"That voltage drives the cable shield as an antenna: $\vec{E}$ spreads out at 2.45 GHz.")
+        self.say(r"That voltage drives the cable shield as an antenna: $\vec{E}$ and $\vec{H}$ spread out together at 2.45 GHz.")
         lab = self._labels
 
         def dim():
@@ -170,9 +169,13 @@ class ConnectorLeakOverlay(T4):
 
         d = always_redraw(dim)
         dl = self.text(r"12 cm", "dm", size=30, back=True, offset=(-0.65, 0.0))
-        self.show(ant, cab, d, dl)
+        eh = VGroup(S.bg(S.T(r"$\vec{E}$: panel to cable", 34, S.E_COLOR), 1.0),
+                    S.bg(S.T(r"$\vec{H}$: around the cable", 34, S.H_COLOR), 1.0))
+        eh.arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to([5.2, 3.1, 0])
+        self.show(eh)
+        self.show(ant, d, dl)
         self.until(TL.PUSH[0] - 0.9)
-        self.drop(ant, cab, d, dl)
+        self.drop(ant, d, dl, eh)
         self.until(c[3])
         self.say(r"Four bonds in parallel instead of one: a quarter of the inductance, a quarter of the voltage.")
         eq4 = S.bg(S.M(r"L \to \frac{L}{4}", size=46), 1.0).move_to([4.7, 3.0, 0])
@@ -185,8 +188,8 @@ class ConnectorLeakOverlay(T4):
         val = self.number(lambda: 20 * np.log10(TL.amp(self.now())), [4.95, 2.65, 0], size=64, color=S.REFLECTED, unit="dB")
         meter = self.panel(head, val)
         self.until(c[4])
-        self.say(r"The field falls by 12 dB everywhere. The metal was never the weak point: the joint was.",
-                 extra=[FadeIn(meter), FadeIn(ant), FadeIn(cab)])
+        self.say(r"Both fields fall by 12 dB everywhere. The metal was never the weak point: the joint was.",
+                 extra=[FadeIn(meter), FadeIn(ant)])
         self.until(TL.FADE[0] - 2.0)
         self.end()
 

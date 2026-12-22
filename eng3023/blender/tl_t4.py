@@ -60,16 +60,16 @@ class Noise:
 class Leak:
     """T4-3: connector bond, cable and radiated field."""
 
-    CAPS = (0.0, 5.0, 11.4, 18.0, 25.0)
+    CAPS = (0.0, 5.0, 11.4, 20.5, 27.5)
     CURRENT = (5.6, 6.8)
     PULL = (10.6, 13.2)  # camera pulls back
     FIELD = (11.6, 14.0)
-    PUSH = (17.4, 19.4)  # camera returns to the connector
-    BONDS = (20.0, 21.2)
-    PULL2 = (22.4, 24.8)
-    METER = (24.6, 25.8)
-    FADE = (31.0, 32.2)
-    END = 32.2
+    PUSH = (19.9, 21.9)  # camera returns to the connector
+    BONDS = (22.5, 23.7)
+    PULL2 = (24.9, 27.3)
+    METER = (27.1, 28.3)
+    FADE = (33.5, 34.7)
+    END = 34.7
     PERIOD = 1.5  # s of video per cycle of the 2.45 GHz field
 
     @classmethod

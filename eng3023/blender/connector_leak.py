@@ -5,7 +5,8 @@ antenna; three more bonds cut the voltage, and so the field, to a quarter (-12 d
 Field: an infinitely thin, long straight cable leaving a large flat conducting panel at a right angle, driven
 by the gap voltage, with an outward-travelling current. The exact solution is the spherical TEM wave
 E_theta ~ exp(-jkr) / (r sin(theta)), so every electric field line is a circular arc of radius r from the panel
-to the cable. The number of lines drawn is proportional to the field. One unit is 2 cm (the connector is drawn
+to the cable. H_phi = E_theta / 377 ohm is in phase with it, so every magnetic field line is a circle around the
+cable. The number of lines drawn is proportional to the field. One unit is 2 cm (the connector is drawn
 larger); the wavelength at 2.45 GHz is 12.2 cm and the antenna is 12 cm above the connector. The panel edges,
 the desk and the antenna do not disturb the field drawn. Overlay: t4_overlays.py::ConnectorLeakOverlay."""
 
@@ -26,6 +27,7 @@ FLOOR = -3.0
 SW, SH, GAP, TH = 1.05, 0.44, 0.13, 0.07  # shell width (y) and height (z), gap to the panel, panel thickness
 RMAX = 13.5
 YP, ZP = 5.6, 12.6  # half width and top of the panel
+RHO = (0.9, 1.5, 2.1)  # radii of the magnetic field lines on each crest
 N_AZ = 16  # azimuths carrying a field line at full amplitude
 
 
@@ -33,6 +35,12 @@ def arc(r, phi, n=40):
     """Field line of radius r in the half plane at azimuth phi about the cable, from the panel to the cable."""
     th = np.linspace(math.pi / 2, math.asin(min(0.13 / r, 1.0)), n)
     return np.stack([r * np.cos(th), r * np.sin(th) * math.cos(phi), r * np.sin(th) * math.sin(phi)], 1)
+
+
+def ring(r, rho, n=64):
+    """Magnetic field line: a circle of radius rho around the cable on the sphere of radius r."""
+    a = np.linspace(0, 2 * math.pi, n)
+    return np.stack([math.sqrt(r * r - rho * rho) + 0 * a, rho * np.cos(a), rho * np.sin(a)], 1)
 
 
 class ConnectorLeak(B.Video):
@@ -99,27 +107,23 @@ class ConnectorLeak(B.Video):
         self.m_e = B.solid("E", B.E_COLOR, rough=0.45, emit=0.25)
         self.cur, self.eg = B.Dyn("current", self.m_i), B.Dyn("gapE", self.m_e)
         # ---- radiated field
+        self.m_h = B.solid("H", B.H_COLOR, rough=0.45, emit=0.12)
+        self.rings, self.rheads = B.TubeSet("rings", self.m_h, 40, 64, 8), B.Dyn("ring_heads", self.m_h)
+        B.unlit(self.rings.ob)
+        B.unlit(self.rheads.ob)
         self.lines, self.heads = B.TubeSet("lines", self.m_e, 260, 40, 8), B.Dyn("heads", self.m_e)
         B.unlit(self.lines.ob)
         B.unlit(self.heads.ob)
-        self.m_sheet = B.field_sheet("sheet")
-        self.nr, self.nt = 320, 90
-        self.sheet = B.Sheet("sheet", self.m_sheet, self.nr, self.nt)
-        B.unlit(self.sheet.ob)
-        r = 0.35 + (RMAX - 0.35) * np.linspace(0, 1, self.nr)
-        th = np.concatenate([np.linspace(0.04, math.pi / 2, self.nt // 2), -np.linspace(math.pi / 2, 0.04, self.nt // 2)])
-        self.R, self.T = np.meshgrid(r, th, indexing="ij")
-        self.XS = np.stack([self.R * np.cos(self.T), 0 * self.R, self.R * np.sin(self.T)], -1)
 
     def view(self, t):
         close, near = (66, -44, 6.6, 0.45, 0.0, -0.02, 0, 0.0), (64, -54, 6.3, 0.45, 0.0, -0.02, 0, 0.0)
         return B.keyed(t, [(0.0, (70, -36, 7.4, 0.6, 0.0, 0.0, 0, 0.0)), (4.6, close), (TL.PULL[0], near),
-                           (TL.PULL[1], (74, -57, 27.0, 5.0, 0.0, 2.9, 0, -0.03)),
-                           (TL.PUSH[0], (72, -66, 27.0, 5.2, 0.0, 2.9, 0, -0.03)),
+                           (TL.PULL[1], (74, -57, 28.4, 5.2, 0.0, 2.8, 0, -0.035)),
+                           (TL.PUSH[0], (72, -66, 28.4, 5.4, 0.0, 2.8, 0, -0.035)),
                            (TL.PUSH[1], (64, -50, 6.5, 0.45, 0.0, -0.02, 0, 0.0)),
                            (TL.PULL2[0], (63, -44, 6.3, 0.45, 0.0, -0.02, 0, 0.0)),
-                           (TL.PULL2[1], (73, -58, 27.0, 5.0, 0.0, 2.9, 0, -0.03)),
-                           (TL.END + 0.5, (71, -70, 27.0, 5.2, 0.0, 2.9, 0, -0.03))])
+                           (TL.PULL2[1], (73, -58, 28.4, 5.2, 0.0, 2.8, 0, -0.035)),
+                           (TL.END + 0.5, (71, -70, 28.4, 5.4, 0.0, 2.8, 0, -0.035))])
 
     def finger(self, k, g):
         """Sprung contact k (top, right, bottom, left), g = 0..1 as it moves in; crosses from panel to shell."""
@@ -190,13 +194,25 @@ class ConnectorLeak(B.Video):
         f = prog(t, TL.FIELD) if t < TL.PUSH[1] else 1.0
         vis = 1.0 - prog(t, (TL.PUSH[0] - 0.4, TL.PUSH[0] + 0.8)) + prog(t, (TL.PULL2[0] + 0.6, TL.PULL2[1]))
         front = RMAX * min(1.0, 1.15 * f)
-        lines, heads = [], []
+        lines, heads, rings, rheads = [], [], [], []
         cyc = t / TL.PERIOD
         for m in range(int(2 * cyc) - 8, int(2 * cyc) + 1):
             r = (cyc - m / 2) * LAM  # crests of E: cos(wt - kr) = +1 (m even) or -1 (m odd)
             if f <= 0.02 or vis <= 0.02 or not (1.2 < r < front):
                 continue
             edge = min(1.0, (RMAX - r) / 2.0, (r - 1.2) / 0.6) * vis
+            for n, rho in enumerate(RHO):  # H circles the cable, in phase with E and at right angles to it
+                keep = 1.0 if n == 1 else 1 - g3
+                rr = 0.036 * keep * edge
+                if rho > 0.8 * r or rr < 0.01:
+                    continue
+                A = ring(r, rho)
+                rings.append((A, rr))
+                for j in ((30, 62), (32, 1), (34, 3))[n]:  # near and far side of the circle
+                    dr = (A[j + 1] - A[j]) * (-1 if m % 2 == 0 else 1)  # E x H points away from the port
+                    dr = dr / np.linalg.norm(dr)
+                    h = 0.16 * keep * edge
+                    rheads.append(B.arrow(A[j] - 1.4 * h * dr, A[j] + 1.4 * h * dr, r=rr, head_r=h * 0.8, head_len=2.2 * h, sides=10))
             for n in range(N_AZ):
                 phi = math.pi / 2 + 2 * math.pi * n / N_AZ
                 keep = 1.0 if n % 4 == 0 else 1 - g3  # a quarter of the lines remain at -12 dB
@@ -204,7 +220,7 @@ class ConnectorLeak(B.Video):
                 if keep < 0.03 or abs(y_) > YP or not (FLOOR + 0.25 < z_ < ZP):  # must end on the panel
                     continue
                 rr = 0.036 * keep * edge
-                if rr < 0.007:  # thinner than a pixel
+                if rr < 0.01:  # thinner than a pixel
                     continue
                 A = arc(r, phi)
                 lines.append((A, rr))
@@ -215,19 +231,15 @@ class ConnectorLeak(B.Video):
                 heads.append(B.arrow(A[j] - 1.4 * h * dr, A[j] + 1.4 * h * dr, r=rr, head_r=h * 0.8, head_len=2.2 * h, sides=10))
         self.lines.set(lines)
         self.heads.set_parts(heads)
+        self.rings.set(rings)
+        self.rheads.set_parts(rheads)
+        B.hide(self.rings.ob, not rings)
+        B.hide(self.rheads.ob, not rheads)
         B.hide(self.lines.ob, not lines)
         B.hide(self.heads.ob, not heads)
-        k = 2 * math.pi / LAM
-        E = np.cos(wt - k * self.R) / (self.R * np.maximum(np.abs(np.sin(self.T)), 0.06))
-        al = np.clip(1.5 * amp * vis * np.abs(E), 0, 0.62) * np.clip((RMAX - self.R) / 2.5, 0, 1) * np.clip((front - self.R) / 1.0, 0, 1)
-        C = np.empty((*E.shape, 4))
-        C[..., :3] = B.lin(B.E_COLOR)[:3]
-        C[..., 3] = al
-        self.sheet.set(self.XS, C)
-        B.hide(self.sheet.ob, f <= 0.02 or vis <= 0.02)
 
     def labels(self, t):
-        return {"panel": (0.0, -2.6, 7.4), "port": (0.0, -1.1, -0.9), "cable": (7.4, 0.0, 0.75), "ant": (1.9, 0.0, ZA + 0.55),
+        return {"panel": (0.0, -2.6, 7.4), "port": (0.0, -1.1, -0.9), "ant": (1.9, 0.0, ZA + 0.55),
                 "gap": (0.0, -SW / 2 - GAP / 2, SH / 2 + GAP / 2), "shell": (0.75, -SW / 2, -SH / 2), "bond": (0.05, 0.0, SH / 2 + GAP + 0.3),
                 "current": (0.05, 0.0, SH / 2 + GAP + 0.62),
                 "d0": (0.0, -0.9, SH / 2 + 0.35), "d1": (0.0, -0.9, ZA), "dm": (0.0, -0.9, 0.5 * ZA), "plate": (0.0, -1.2, 0.55), "E": (4.2, 0.0, 4.6)}

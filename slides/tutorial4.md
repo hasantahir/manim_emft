@@ -335,7 +335,7 @@ vtitle: A poor connector bond drives the cable shield as an antenna
 
 <div class="label">Idea</div>
 
-If the connector shell is joined to the chassis at one point, noise current through that bond's inductance leaves a voltage across the gap. It drives the cable shield as an antenna, and <span class="efield">$\vec{E}$</span> spreads to the receiver.
+If the connector shell is joined to the chassis at one point, noise current through that bond's inductance leaves a voltage across the gap. It drives the cable shield as an antenna: <span class="efield">$\vec{E}$</span> runs from the panel to the cable, <span class="hfield">$\vec{H}$</span> circles the cable, and both spread to the receiver.
 
 $$V = j\omega L I$$
 
@@ -344,7 +344,7 @@ $$V = j\omega L I$$
 Explain why the bonding of a shield matters more than its metal.
 
 <!--
-Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field shown is the exact 3D field of a thin straight cable driven at a flat metal wall: the lines are arcs from the wall to the cable. The number of lines falls with the field, to a quarter. Four bonds give a quarter of the inductance only if they are well separated; close bonds share flux and help less. The 1/4 also assumes the noise current stays the same.
+Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field shown is the exact 3D field of a thin straight cable driven at a flat metal wall: the electric field lines are arcs from the wall to the cable, the magnetic field lines are circles around the cable, and the two are in phase and at right angles. Ask students to curl the fingers of the right hand from E to H: the thumb points the way the wave travels, away from the port. The number of lines falls with the field, to a quarter. Four bonds give a quarter of the inductance only if they are well separated; close bonds share flux and help less. The 1/4 also assumes the noise current stays the same.
 -->
 
 ---

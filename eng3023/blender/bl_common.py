@@ -309,7 +309,7 @@ class Sheet:
         if colors is not None:
             at = self.me.attributes.get("col") or self.me.attributes.new("col", "FLOAT_COLOR", "POINT")
             c = np.ones((*colors.shape[:2], 4), dtype=np.float32)
-            c[..., :colors.shape[2]] = colors  # RGB, or RGBA for field_sheet materials
+            c[..., :colors.shape[2]] = colors  # RGB or RGBA
             at.data.foreach_set("color", c.ravel())
         self.me.update()
 
@@ -344,7 +344,7 @@ class TubeSet:
         for m, (Q, rad) in enumerate(tubes[:self.count]):
             T = np.gradient(Q, axis=0)
             T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-12
-            b = np.cross(T[0], T[-1])  # the plane of the curve
+            b = np.cross(T[0], T[self.n // 3])  # the plane of the curve
             b = b / np.linalg.norm(b) if np.linalg.norm(b) > 1e-6 else np.cross(T[0], (0.3, 0.5, 0.8))
             N = np.cross(T, b)
             X[m] = Q[:, None] + rad * (np.cos(a)[None, :, None] * N[:, None] + np.sin(a)[None, :, None] * b)
@@ -367,28 +367,6 @@ def vertex_coloured(name, rough=0.4, emit=0.15, coat=0.0):
     p = nt.nodes["Principled BSDF"]
     nt.links.new(at.outputs["Color"], p.inputs["Base Color"])
     nt.links.new(at.outputs["Color"], p.inputs["Emission Color"])
-    return m
-
-
-def field_sheet(name, emit=0.55):
-    """Flat glowing sheet whose colour and opacity come from the RGBA vertex attribute `col`."""
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nodes, links = m.node_tree.nodes, m.node_tree.links
-    nodes.clear()
-    out, at = nodes.new("ShaderNodeOutputMaterial"), nodes.new("ShaderNodeAttribute")
-    at.attribute_name = "col"
-    tr, em, df = nodes.new("ShaderNodeBsdfTransparent"), nodes.new("ShaderNodeEmission"), nodes.new("ShaderNodeBsdfDiffuse")
-    add, mix = nodes.new("ShaderNodeAddShader"), nodes.new("ShaderNodeMixShader")
-    em.inputs["Strength"].default_value = emit
-    links.new(at.outputs["Color"], em.inputs["Color"])
-    links.new(at.outputs["Color"], df.inputs["Color"])
-    links.new(em.outputs["Emission"], add.inputs[0])
-    links.new(df.outputs["BSDF"], add.inputs[1])
-    links.new(at.outputs["Alpha"], mix.inputs["Fac"])
-    links.new(tr.outputs["BSDF"], mix.inputs[1])
-    links.new(add.outputs["Shader"], mix.inputs[2])
-    links.new(mix.outputs["Shader"], out.inputs["Surface"])
     return m
 
 
