@@ -1,40 +1,36 @@
 <script setup lang="ts">
-// Closing slide: matching projector-proof light Li brocade borders with open pane.
+// Closing slide: plain paper, matching the cover.
 // Overrides the built-in end layout, which sets user-select: none and leaves the
 // heading out of the PDF structure tree.
-import { asset } from '../utils/asset'
 </script>
 
 <template>
-  <div class="slidev-layout lec-brocade end-layout">
-    <img :src="asset('/assets/brocade-break.png')" class="bro" alt="" role="presentation">
+  <div class="slidev-layout lec-plain end-layout">
     <div class="cover-body">
       <slot />
     </div>
+    <div class="cover-rule" />
   </div>
 </template>
 
 <style scoped>
 .end-layout { user-select: text; }
 
-.bro {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  user-select: none;
-}
-
 .cover-body {
   position: absolute;
   left: 6%;
-  top: 25%;
-  height: 50%;
+  top: 20%;
+  height: 60%;
   width: 84%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  user-select: text;
+}
+
+.cover-rule {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 6px;
+  background: var(--ink);
 }
 </style>
