@@ -21,12 +21,13 @@ class Timed(Base):
 
     FPS = 30
     CAPTION = "#3A3A3A"  # darker than style.MUTED for projection
+    CAPTION_BACK = 0.92  # opacity of the white box behind a caption
 
     def say(self, text, extra=(), hold=0.0):
         new = S.T(r"\mbox{" + text + "}", size=30, color=self.CAPTION)
         if new.width > 13.2:
             new.scale_to_fit_width(13.2)
-        new.add_background_rectangle(color=S.BG, opacity=0.92, buff=0.1)
+        new.add_background_rectangle(color=S.BG, opacity=self.CAPTION_BACK, buff=0.1)
         new.to_edge(DOWN, buff=0.35).set_z_index(10)
         if self.caption_mob is not None:
             self.play(FadeOut(self.caption_mob), run_time=0.8)
