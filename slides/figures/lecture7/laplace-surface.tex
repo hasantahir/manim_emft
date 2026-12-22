@@ -1,0 +1,15 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{emc-style}
+\usepackage{graphicx}
+\begin{document}
+% Potential between two electrodes and a frame, drawn as a height (finite differences).
+% Picture and label positions: eng3023/blender/concept_stills.py film.
+\begin{tikzpicture}[x=13cm, y=13cm]
+  \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=13cm]{lecture7/renders/laplace.png}};
+  \input{lecture7/renders/laplace-points}
+  \tikzset{tag/.style={lbl, font=\sffamily\large}}
+  \node[tag, anchor=west] at ($(high)+(0.07,0.01)$) {electrode, $V = V_1$};
+  \draw[ink, line width=1pt] ($(low)+(0.05,0.10)$) -- ++(0.10,0.17) node[tag, anchor=south] {electrode, $V = V_2$};
+  \node[tag, anchor=north] at ($(frame)+(0.085,-0.135)$) {frame, $V = 0$};
+\end{tikzpicture}
+\end{document}

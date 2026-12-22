@@ -1,0 +1,21 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{emc-style}
+\usepackage{graphicx}
+\begin{document}
+% Radiated emissions test in a semi-anechoic chamber, to scale.
+% Picture and label positions: eng3023/blender/emissions_chamber.py.
+\begin{tikzpicture}[x=16cm, y=16cm]
+  \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=16cm]{lecture1/renders/chamber.png}};
+  \input{lecture1/renders/chamber-points}
+  \tikzset{tag/.style={lbl, font=\sffamily\large, fill=paper, fill opacity=0.9, text opacity=1, rounded corners=3pt, inner sep=3.5pt, align=center}}
+  \draw[ink, line width=1.1pt] (product) -- ++(-0.045,0.13) node[tag, anchor=south] {product on a\\0.8 m table};
+  \node[tag, text=efield, font=\sffamily\bfseries\large] at (0.475,0.595) {radiated field $\vec{E}$};
+  \node[tag] at (0.650,0.535) {test antenna};
+  \node[tag, anchor=west] at ($(mastmid)+(0.006,0.01)$) {1 to 4 m};
+  \node[tag] at (0.590,0.185) {reflection from\\the metal floor};
+  \node[tag] at (0.215,0.120) {turntable, $360^\circ$};
+  \node[tag] at ($(foam)+(-0.02,0.025)$) {absorbers on walls and ceiling};
+  \draw[<->, ink, line width=1.6pt] (zero) -- node[tag, pos=0.52] {3 m} (three);
+  \node[tag, anchor=west] at ($(coax)+(0.028,-0.015)$) {cable to\\the receiver};
+\end{tikzpicture}
+\end{document}

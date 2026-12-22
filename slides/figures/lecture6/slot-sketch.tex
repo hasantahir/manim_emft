@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Left: an unbroken wall. Right: the same wall with a slot across the current.
+  \foreach \x in {0,7.4} {
+    \fill[fog] (\x,0) rectangle +(6,4.6); \draw[line width=1.4pt] (\x,0) rectangle +(6,4.6); }
+  \foreach \x in {0.6,1.4,2.2,3.0,3.8,4.6,5.4}
+    \draw[gold, line width=1.8pt, -{Stealth[length=8pt]}] (\x,0.3) -- (\x,4.3);
+  \node[lbl] at (3,-0.45) {unbroken wall};
+  \node[lbl] at (10.4,-0.45) {same wall, with a slot};
+  \begin{scope}[shift={(7.4,0)}]
+    \fill[paper] (1.15,2.08) rectangle (4.85,2.52); \draw[line width=1.4pt] (1.15,2.08) rectangle (4.85,2.52);
+    \foreach \x in {0.6,1.4,2.2,3.0,3.8,4.6,5.4}
+      \draw[gold, line width=1.8pt, -{Stealth[length=8pt]}] (\x,0.3) -- (\x,1.0);
+    \node[font=\Huge, text=ink] at (3,3.4) {?};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
