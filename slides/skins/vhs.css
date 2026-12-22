@@ -91,7 +91,8 @@ html.skin-vhs .vhs-osd.br { right: 28px; bottom: 12px; font-size: 26px; }
 
 /* ---------- cover and end ---------- */
 
-html.skin-vhs .lec-brocade {
+html.skin-vhs .lec-brocade,
+html.skin-vhs .lec-plain {
   background: #1A5F8F !important;
   color: #fff;
   font-family: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
@@ -99,6 +100,9 @@ html.skin-vhs .lec-brocade {
 
 html.skin-vhs .cover-motif,
 html.skin-vhs .cover-band,
+html.skin-vhs .cover-figure,
+html.skin-vhs .cover-rule,
+html.skin-vhs .sec-no,
 html.skin-vhs .sec-motif {
   display: none;
 }
@@ -118,7 +122,11 @@ html.skin-vhs .cover-logo {
   box-sizing: content-box;
 }
 
-html.skin-vhs .lec-brocade .cover-body {
+html.skin-vhs .lec-brocade .cover-body,
+html.skin-vhs .lec-plain .cover-body {
+  top: 0 !important;
+  bottom: 0 !important;
+  height: auto !important;
   z-index: 2;
   left: 5.5% !important;
   width: 52% !important;

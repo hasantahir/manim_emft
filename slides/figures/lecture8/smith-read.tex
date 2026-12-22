@@ -19,29 +19,29 @@
 \draw[ink!30, line width=0.6pt] (3.000,0.600) circle (0.600);
 \draw[ink!30, line width=0.6pt] (3.000,-0.600) circle (0.600);
 \end{scope}
-\draw[ink!30, line width=0.6pt] (-3.000,0) -- (3.000,0);\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (-2.000,0.02) {0.2};
-\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (-1.000,0.02) {0.5};
-\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (0.000,0.02) {1};
-\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (1.000,0.02) {2};
-\node[font=\scriptsize, text=ink!70, fill=white, inner sep=1pt, anchor=south west] at (2.000,0.02) {5};
-\node[font=\scriptsize, text=ink!70, anchor=south east] at (-2.880,1.200) {$+j0.2$};
-\node[font=\scriptsize, text=ink!70, anchor=north east] at (-2.880,-1.200) {$-j0.2$};
-\node[font=\scriptsize, text=ink!70, anchor=south east] at (-1.872,2.496) {$+j0.5$};
-\node[font=\scriptsize, text=ink!70, anchor=north east] at (-1.872,-2.496) {$-j0.5$};
-\node[font=\scriptsize, text=ink!70, anchor=south] at (0.000,3.120) {$+j1$};
-\node[font=\scriptsize, text=ink!70, anchor=north] at (0.000,-3.120) {$-j1$};
-\node[font=\scriptsize, text=ink!70, anchor=south west] at (1.872,2.496) {$+j2$};
-\node[font=\scriptsize, text=ink!70, anchor=north west] at (1.872,-2.496) {$-j2$};
-\node[font=\scriptsize, text=ink!70, anchor=south west] at (2.880,1.200) {$+j5$};
-\node[font=\scriptsize, text=ink!70, anchor=north west] at (2.880,-1.200) {$-j5$};
+\draw[ink!30, line width=0.6pt] (-3.000,0) -- (3.000,0);
+\node[font=\footnotesize, text=ink!70, fill=white, inner sep=1pt, anchor=south] at (-1.920,0.08) {0.2};
+\node[font=\footnotesize, text=ink!70, fill=white, inner sep=1pt, anchor=south] at (-1.120,0.08) {0.5};
+\node[font=\footnotesize, text=ink!70, fill=white, inner sep=1pt, anchor=south] at (1.150,0.08) {2};
+\node[font=\footnotesize, text=ink!70, fill=white, inner sep=1pt, anchor=south] at (2.050,0.08) {5};
+\node[font=\footnotesize, text=ink!80, anchor=south east] at (-2.900,1.220) {$+j0.2$};
+\node[font=\footnotesize, text=ink!80, anchor=north east] at (-2.900,-1.220) {$-j0.2$};
+\node[font=\footnotesize, text=ink!80, anchor=south east] at (-1.900,2.520) {$+j0.5$};
+\node[font=\footnotesize, text=ink!80, anchor=north east] at (-1.900,-2.520) {$-j0.5$};
+\node[font=\footnotesize, text=ink!80, anchor=south] at (0.000,3.140) {$+j1$};
+\node[font=\footnotesize, text=ink!80, anchor=north] at (0.000,-3.140) {$-j1$};
+\node[font=\footnotesize, text=ink!80, anchor=south west] at (1.900,2.520) {$+j2$};
+\node[font=\footnotesize, text=ink!80, anchor=north west] at (1.900,-2.520) {$-j2$};
+\node[font=\footnotesize, text=ink!80, anchor=south west] at (2.900,1.220) {$+j5$};
+\node[font=\footnotesize, text=ink!80, anchor=north west] at (2.900,-1.220) {$-j5$};
 \draw[gold, line width=1.6pt, dashed] (0,0) circle (0.832);
 \draw[gold, line width=1.4pt, ->] (0,0) -- (0.462,0.692);
 \fill[ink] (0.462,0.692) circle (0.1) coordinate (P);
 \fill[gold] (0.832,0) circle (0.08) coordinate (V);
-\draw[ink, line width=0.8pt] (P) -- (3.4,2.0) node[right, lbl] {$z = 1.2 + j0.6$};
-\node[text=gold, font=\small, anchor=west] at (3.4,1.0) {$|\Gamma| = 0.28\ \angle 56^\circ$};
-\draw[gold, line width=0.8pt] (V) -- (3.4,-1.0) node[right, font=\small] {VSWR $= 1.77$};
-\node[text=gold, font=\small, anchor=west] at (3.4,-1.6) {return loss $= 11.1$ dB};
+\draw[ink, line width=0.9pt] (P) -- (3.5,2.0) node[right, lbl] {$z = 1.2 + j0.6$};
+\node[text=gold, font=\normalsize, anchor=west] at (3.5,0.95) {$|\Gamma| = 0.28\ \angle 56^\circ$};
+\draw[gold, line width=0.9pt] (V) -- (3.5,-1.05) node[right, font=\normalsize] {VSWR $= 1.77$};
+\node[text=gold, font=\normalsize, anchor=west] at (3.5,-1.72) {return loss $= 11.1$ dB};
 
 \end{tikzpicture}
 \end{document}

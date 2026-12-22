@@ -1,31 +1,24 @@
 <script setup lang="ts">
-// Title slide, kept deliberately quiet (coherence principle: nothing on the
-// opening slide competes with the title). Plain course paper, one woven band
-// along the foot, and the block's woven EMC motif as the single picture.
-// The full Li brocade backgrounds stay in public/assets for the site and
-// break slides; see brocade/README.md.
-import { computed } from 'vue'
-import { configs } from '@slidev/client'
+// Title slide: plain paper, the University logo, and an optional line figure for the
+// lecture. In the cover slide's frontmatter:  figure: figures/lecture6/cover.svg
 import { asset } from '../utils/asset'
 import { isVhs } from '../utils/skin'
 import VhsBackdrop from '../components/VhsBackdrop.vue'
 import VhsGrain from '../components/VhsGrain.vue'
 import VhsClipArt from '../components/VhsClipArt.vue'
 
-const props = defineProps<{ block?: number | string }>()
-const blockNo = computed(() => props.block ?? (configs as any).block)
-const motif = computed(() => blockNo.value ? asset(`/assets/cover-motif-block${blockNo.value}.png`) : undefined)
+defineProps<{ figure?: string }>()
 </script>
 
 <template>
-  <div class="slidev-layout lec-brocade cover-layout">
+  <div class="slidev-layout lec-plain cover-layout">
     <VhsBackdrop v-if="isVhs" />
     <img :src="asset('/assets/UoG_keyline.svg')" class="cover-logo" alt="University of Glasgow">
-    <div class="cover-body">
+    <div class="cover-body" :class="{ narrow: figure }">
       <slot />
     </div>
-    <img v-if="motif" :src="motif" class="cover-motif" alt="" role="presentation">
-    <img :src="asset('/assets/cover-band.png')" class="cover-band" alt="" role="presentation">
+    <img v-if="figure" :src="asset(`/${figure}`)" class="cover-figure" alt="" role="presentation">
+    <div class="cover-rule" />
     <VhsClipArt v-if="isVhs" />
     <VhsGrain v-if="isVhs" />
   </div>
@@ -34,7 +27,7 @@ const motif = computed(() => blockNo.value ? asset(`/assets/cover-motif-block${b
 <style scoped>
 .cover-logo {
   position: absolute;
-  left: 7%;
+  left: 6%;
   top: 9%;
   height: 40px;
   width: auto;
@@ -42,37 +35,29 @@ const motif = computed(() => blockNo.value ? asset(`/assets/cover-motif-block${b
 
 .cover-body {
   position: absolute;
-  left: 7%;
-  top: 0;
-  bottom: 0;
-  width: 60%;
+  left: 6%;
+  top: 24%;
+  bottom: 14%;
+  width: 84%;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.cover-motif {
+.cover-body.narrow { width: 50%; }
+
+.cover-figure {
   position: absolute;
-  right: 8%;
+  right: 5%;
   top: 50%;
-  transform: translateY(-50%);
-  width: 19%;
-  height: auto;
-  image-rendering: pixelated;
-  user-select: none;
-  pointer-events: none;
+  width: 36%;
+  transform: translateY(-46%);
 }
 
-.cover-band {
+.cover-rule {
   position: absolute;
-  left: 7%;
-  right: 7%;
-  bottom: 7%;
-  width: 86%;
-  height: auto;
-  opacity: 0.9;
-  image-rendering: pixelated;
-  user-select: none;
-  pointer-events: none;
+  inset: auto 0 0 0;
+  height: 6px;
+  background: var(--ink);
 }
 </style>

@@ -1,26 +1,28 @@
 # ENG3023 Electromagnetic Compatibility: lecture slides (Slidev)
 
 The ENG3023 lectures as [Slidev](https://sli.dev) decks, in the theme of the UESTC(HN) 1005
-programming decks (Slidev 53, Quicksand, navy and cream, glow backgrounds, Li brocade
-covers, footer with a map of the lecture). Figures are TikZ, built to SVG; videos are the
+programming decks (Slidev 53, Quicksand, navy and cream, plain covers with one line drawing,
+footer with a map of the lecture). Figures are TikZ, built to SVG; videos are the
 Manim and Blender animations of this repository.
 
 | Deck | File | Slides | Videos | Script suffix |
 |---|---|---|---|---|
-| Lecture 1: Introduction to EMC | `lecture1.md` | 36 | 6 | `l1` |
-| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 29 | 7 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 29 | 6 | `l3` |
-| Lecture 4: Plane waves in lossless media | `lecture4.md` | 29 | 5 | `l4` |
-| Lecture 5: Lossy media and skin depth | `lecture5.md` | 27 | 3 | `l5` |
-| Lecture 6: Reflection and shielding | `lecture6.md` | 27 | 5 | `l6` |
+| Lecture 1: Introduction to EMC | `lecture1.md` | 21 | 2 | `l1` |
+| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 18 | 4 | `l2` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 18 | 1 | `l3` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 17 | 2 | `l4` |
+| Lecture 5: Lossy media and skin depth | `lecture5.md` | 15 | 1 | `l5` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 17 | 2 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 32 | 8 | `l7` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 17 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
-| Lecture 8: Smith chart and matching | `lecture8.md` | 28 | 9 | `l8` |
+| Lecture 8: Smith chart and matching | `lecture8.md` | 15 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 26 | 6 | `l9` |
-| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 26 | 5 | `l10` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 17 | 2 | `l9` |
+| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 18 | 2 | `l10` |
 | Tutorial 4: USB 3.0 meets Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
+| Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
+| Revision 2: mock exam | `revision2.md` | 12 | 0 | `r2` |
 
 ## Run
 
@@ -30,23 +32,23 @@ From the **repository root**, use the [`Makefile`](../Makefile) to build videos,
 make l1             # render Lecture 1 videos + build figures + compile slides
 make dev-l1         # present Lecture 1 live at http://localhost:3030 (o = overview, p = presenter view)
 make pdf-l1         # export tagged accessible PDF slides/lecture1.pdf
-make site           # build all 14 decks + landing page + handouts into slides/dist/
-make help           # full target list (l1..l10, t1..t4, QUALITY=l, BLENDER=1, etc.)
+make site           # build the 14 published decks + landing page + handouts into slides/dist/
+make help           # full target list (l1..l10, t1..t4, r1, r2, QUALITY=l, BLENDER=1, etc.)
 ```
 
 Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).
 
-Every slide's speaker notes begin with its clock window (50-minute lecture). In denser
-decks (Lectures 7 and 8), optional revision clips are badged `Self-study clip` so they can
-be skipped live if discussion runs long.
+Every slide's speaker notes begin with its clock window; the windows of a lecture add up to 50 minutes.
 
 ## Layout
 
-* `lecture1.md` ... `lecture10.md`, `tutorial1.md`, `tutorial2.md`: one file per deck.
+* `lecture1.md` ... `lecture10.md`, `tutorial1.md` ... `tutorial4.md`, `revision1.md`, `revision2.md`: one file per deck.
   The headmatter sets the footer: `lectureTag` and `parts` (the four-step map).
 * `figures/emc-style.tex`: shared TikZ look (navy ink, field colours: electric RED `#C62828`,
   magnetic BLUE `#1565C0`; other accents teal and gold so they never read as fields).
   `figures/lectureN/*.tex` and `figures/tutorial1/*.tex` build to `public/figures/` with `figures/build.sh`.
+* `figures/covers.py`: draws the line figure on each lecture cover, `public/figures/lectureN/cover.svg`
+  (`python3 figures/covers.py`; needs numpy).
 * `figures/handouts/`: LaTeX sources for printable A4 student handouts compiled to `public/handouts/`:
   * `formula-sheet.pdf` — one-page ENG3023 equations and constants reference.
   * `smith-chart-blank.pdf` — compass-ready printable impedance/admittance Smith chart for Lecture 8 and Tutorial 2.
@@ -64,7 +66,8 @@ be skipped live if discussion runs long.
 * `public/videos/external/` is git-ignored: third-party clips (for example the "EMI story
   550" cartoon used in Lecture 1) go there on the lecture machine only.
 * `site/index.html` and `.github/workflows/pages.yml`: student portal landing page and
-  GitHub Pages deployment workflow for all 14 decks and handouts.
+  GitHub Pages deployment workflow for the lectures, tutorials and handouts. The two revision decks are
+  not published: add them to `DECKS` in `scripts/build-site.sh` and to `site/index.html` when they are reviewed.
 * `utils/asset.ts`: resolves `public/` paths against `import.meta.env.BASE_URL` so static
   builds with `--base ./` work cleanly on subpaths (GitHub Pages or Moodle).
 * `layouts/`, `components/`, `style.css`, `uno.config.ts`, `setup/`, `global-bottom.vue`,
@@ -76,7 +79,7 @@ be skipped live if discussion runs long.
 The decks have two looks that share the same markdown. Nothing in `lecture*.md` or
 `tutorial*.md` changes when you switch.
 
-* **classic** (default): course paper, Li brocade covers, Quicksand.
+* **classic** (default): plain course paper covers, Quicksand.
 * **vhs**: public-access VHS. Covers, part dividers and end slides get a teal-to-magenta
   backdrop with a grid floor, scanlines, a tracking band, film grain and an on-screen display
   (PLAY, SP, channel, timecode). Content slides stay white with faint grain, Bungee titles,
@@ -102,28 +105,19 @@ scoped to `html.skin-vhs`, grain tiles in `skins/vhs/`) and `components/Vhs*.vue
 grain, cover clip art), which the layouts show only when the skin is on.
 
 ## Active learning in every lecture
+## How a lecture is built
 
-Each lecture deck follows the same routine (added by `scripts/add_active_learning.py`):
+All ten lectures follow one invented product, a motor controller in an aluminium enclosure
+that is 8 dB over the CISPR 32 Class B limit at 30 MHz. All its numbers are calculated.
 
-* **Warm-up** (slide 2, 3 min): two recall questions on the previous lecture, answered on paper
-  with no notes, and a "You asked" panel. Replace its two items each week with the top answers
-  to the previous lecture's Menti question "What is still unclear?".
-* **Today's Problem** (slide 3): a real application the lecture solves; **Back to the Problem**
-  sits before the summary (Lectures 9 and 10 solve theirs in the existing exercise).
-* **Live demo** slides (cue "Live demo · vote"), one per lecture (two in Lectures 1 and 10), in
-  front of the video that explains them: students vote a prediction on Menti, the demo runs,
-  a click reveals the answer and the explanation. The speaker notes carry the kit and the
-  procedure; the full run sheets, safety notes and kit list are in the "ENG3023 lecture demos:
-  run sheets" document.
-* **Skills you used today** on every summary slide, top right.
-* **Go further with AI** (before the summary, added by `scripts/add_genai.py`): one task that uses
-  GenAI as a tool to do more than students could by hand (a spectrum plotter, an FDTD sim, a
-  Laplace solver, a band-wide matching design...), an example prompt, and how to verify the
-  result against a hand check, a printed Smith chart or the live demo. AI use is expected, not policed;
-  students note the tool and prompt and add good prompts to a class library.
-
-The new slides add about 12 minutes; the clock windows in the older notes do not include them.
-Make room by setting the video after each demo as pre-lecture viewing.
+* **Cover**: one line drawing (`figure:`) and the question the lecture answers.
+* **Problem** (one to three slides): what is tested, the limit, and what the numbers mean.
+* **Content slides**: the label above each title reads "Topic · Kind" (Derivation,
+  Mathematics, Worked example, Exercise, Experiment). Mathematics slides state a result and explain what it means physically.
+* **Live demo** and one or two **votes** (cue in the top right corner). The speaker notes carry the
+  kit and the procedure.
+* **Summary**: the result for the product and the question of the next lecture, then an
+  **exam practice** question.
 
 ## Adding a lecture
 
