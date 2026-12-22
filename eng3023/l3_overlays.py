@@ -1,4 +1,4 @@
-"""LaTeX overlays for the Blender versions of the Part 3 videos (20, 23, 24, 25, 32).
+"""LaTeX overlays for the Blender versions of the Part 3 videos (20, 23, 24, 25, 28, 32).
 
     LABELS=/tmp/bl uv run manim -qh --transparent --frame_rate 30 eng3023/l3_overlays.py LeapfrogWaveOverlay
 """
@@ -7,7 +7,7 @@ import os
 import sys
 
 import numpy as np
-from manim import (DOWN, LEFT, PI, RIGHT, UL, UP, UR, Axes, Create, DashedLine, Dot, FadeIn, Line, VGroup, VMobject,
+from manim import (DOWN, LEFT, PI, RIGHT, UL, UP, UR, Axes, Create, DashedLine, Dot, FadeIn, FadeOut, Line, VGroup, VMobject,
                    always_redraw)
 
 import style as S
@@ -15,6 +15,7 @@ from common import live_number
 from overlay import GRID, LABEL, Timed
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender"))
+import tl_reflection as TR  # noqa: E402
 import tl_waves as TW  # noqa: E402
 import tl_slot as TS  # noqa: E402
 
@@ -158,6 +159,39 @@ class PropagationSpiralOverlay(Timed):
         self.until(c[4])
         self.say(r"$\alpha$ sets how fast the wave dies away, $\beta$ how fast its phase turns.")
         self.until(TL.FADE_OUT[0] - 2.0)
+        self.end()
+
+
+# ================================================================== 28
+class ReflectionWallOverlay(Timed):
+    """Captions, field labels, and the two boundary results (standing wave, surface current)."""
+
+    CURRENT = "#B35F00"
+
+    def construct(self):
+        self.load_labels(f"{LAB}/reflection_wall_labels.json")
+        c = TR.CAPS
+        el = self.label(r"\vec{E}", "E", color=S.E_COLOR, size=40)
+        hl = self.label(r"\vec{H}", "H", color=S.H_COLOR, size=40)
+        zl, ml = self.label("z", "z", size=34), self.label(r"\text{metal}", "metal", size=32)
+        self.say(r"A plane wave travels towards a metal wall: $\vec{E}$ and $\vec{H}$ are in phase.",
+                 extra=[FadeIn(VGroup(el, hl, zl, ml))])
+        self.until(c[1])
+        jl = S.M(r"\vec{J}_s \text{: surface current}", size=36, color=self.CURRENT).to_corner(UL, buff=0.5)
+        self.say(r"At the wall $\vec{H}$ drives a surface current $\vec{J}_s$, which radiates the reflected wave.",
+                 extra=[FadeIn(jl)])
+        self.until(c[2])
+        e0 = VGroup(S.M(r"E = 0 \ \text{at the wall}", size=36, color=S.E_COLOR),
+                    S.M(r"H = 2H_i \ \text{at the wall}", size=36, color=S.H_COLOR)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        e0.next_to(jl, DOWN, aligned_edge=LEFT, buff=0.25)
+        self.say(r"Incident and reflected waves add to a standing wave: $E$ peaks where $H$ is zero.",
+                 extra=[FadeIn(e0), FadeOut(VGroup(el, hl))])
+        self.until(c[3] - 0.9)
+        self.play(FadeOut(VGroup(zl, ml)), run_time=0.8)
+        js = S.M(r"\vec{J}_s = \hat{n}\times\vec{H}", size=42, color=self.CURRENT).move_to(jl, aligned_edge=LEFT)
+        self.say(r"The current flows at right angles to $\vec{H}$, and its size in A/m equals $H$ at the surface.",
+                 extra=[FadeOut(jl), FadeIn(js)])
+        self.until(TR.FADE[0] - 2.0)
         self.end()
 
 

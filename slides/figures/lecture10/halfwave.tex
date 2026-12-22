@@ -9,9 +9,9 @@
     \fill[gold!25, draw=gold, line width=1.6pt, domain=-2.4:2.4, samples=60, smooth] plot ({1.2*cos(90*\x/2.4)}, \x) -- (0,2.4) -- (0,-2.4) -- cycle;
     \fill[gold!25, draw=gold, line width=1.6pt, domain=-2.4:2.4, samples=60, smooth] plot ({-1.2*cos(90*\x/2.4)}, \x) -- (0,2.4) -- (0,-2.4) -- cycle;
     \draw[ink, line width=3pt] (0,0.12) -- (0,2.4) (0,-0.12) -- (0,-2.4);
-    \node[text=gold, font=\small, anchor=west] at (1.25,0) {$I_0$ at the feed};
-    \node[text=gold, font=\small, anchor=west] at (0.2,2.55) {$I = 0$ at the ends};
-    \node[text=gold, font=\small, anchor=west] at (0.85,1.5) {$I(z) = I_0\cos kz$};
+    \node[text=gold, font=\normalsize, anchor=west] at (1.35,0) {$I_0$ at the feed};
+    \node[text=gold, font=\normalsize, anchor=west] at (0.35,2.55) {$I = 0$ at the ends};
+    \node[text=gold, font=\normalsize, anchor=west] at (1.05,1.5) {$I(z) = I_0\cos kz$};
     \draw[<->, line width=0.9pt] (-1.6,0) -- node[left, lbl] {$\lambda/4$} (-1.6,2.4);
     \draw[<->, line width=0.9pt] (-1.6,0) -- node[left, lbl] {$\lambda/4$} (-1.6,-2.4);
   \end{scope}
@@ -21,9 +21,9 @@
     \draw[ink!30, line width=0.6pt] (-2.6,0) -- (2.6,0) (0,-2.6) -- (0,2.6);
     \draw[ink!60, line width=1.6pt, dashed, domain=0:360, samples=180, smooth] plot ({2.4*sin(\x)^3}, {2.4*sin(\x)^2*cos(\x)});
     \draw[efield, line width=2.2pt, domain=1:359, samples=240, smooth] plot ({2.4*(cos(90*cos(\x))/sin(\x))^2*sin(\x)}, {2.4*(cos(90*cos(\x))/sin(\x))^2*cos(\x)});
-    \node[text=efield, font=\small, anchor=west] at (1.6,2.3) {half-wave: HPBW $78^\circ$};
-    \node[text=ink!70, font=\small, anchor=west] at (1.6,1.8) {short dipole: HPBW $90^\circ$};
-    \node[capt] at (0,-2.95) {E-plane power patterns, normalised};
+    \node[text=efield, font=\normalsize, anchor=west] at (1.55,2.35) {half-wave: $78^\circ$};
+    \node[text=ink!75, font=\normalsize, anchor=west] at (1.55,1.72) {short dipole: $90^\circ$};
+    \node[capt] at (0,-2.95) {power patterns and half-power beamwidths};
   \end{scope}
 \end{tikzpicture}
 \end{document}

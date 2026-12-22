@@ -7,8 +7,8 @@
     \addplot[efield, line width=2pt, domain=0:10, samples=300] {exp(-0.25*x)*cos(deg(2*pi*x/2.5))};
     \addplot[gold, dashed, line width=1.3pt, domain=0:10, samples=60] {exp(-0.25*x)};
     \addplot[gold, dashed, line width=1.3pt, domain=0:10, samples=60] {-exp(-0.25*x)};
-    \node[text=gold, font=\small, anchor=south west] at (axis cs:5.2,0.32) {envelope $E_0e^{-\alpha z}$};
-    \node[text=ink!60, font=\small, anchor=south west] at (axis cs:7.6,1.02) {lossless: $\alpha = 0$};
+    \node[text=gold, font=\normalsize, fill=paper, fill opacity=0.9, text opacity=1, inner sep=2pt, rounded corners=2pt, anchor=south west] at (axis cs:4.5,0.42) {envelope $E_0e^{-\alpha z}$};
+    \node[text=ink!70, font=\normalsize, fill=paper, fill opacity=0.9, text opacity=1, inner sep=2pt, anchor=south west] at (axis cs:7.2,1.02) {lossless: $\alpha = 0$};
   \end{axis}
 \end{tikzpicture}
 \end{document}

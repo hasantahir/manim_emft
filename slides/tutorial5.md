@@ -92,7 +92,7 @@ The chips and the current are the same. **What is different?**
 
 <!--
 Clock 0:00 to 0:04. Ask how many have seen inside a phone or a laptop, and how many have designed a board. Expect very few of the second. Take two or three guesses and leave the question open.
-A clock is a signal that switches on and off at a steady rate and keeps the chips in step. Here it runs at 20 MHz, and we look at its fifth harmonic, 100 MHz. The results are calculated from the formula of Lecture 10, not measured.
+A clock is a signal that switches on and off at a steady rate and keeps the chips in step. Here it runs at 20 MHz, and we look at its fifth harmonic, 100 MHz. The results are calculated with the formula of Lecture 9, not measured.
 -->
 
 ---
@@ -111,7 +111,7 @@ glow: left
 </div>
 <div class="flex flex-col gap-3 text-base">
 
-<div><b>Track:</b> a flat copper wire.</div>
+<div><b>Track</b> (or trace): a flat copper wire.</div>
 <div><b>Chip:</b> many transistors in one package.</div>
 <div><b>Board:</b> a sheet of insulator, usually 1.6 mm of glass and epoxy.</div>
 <div><b>Ground plane:</b> a full sheet of copper, used as the 0 V connection of every chip.</div>
@@ -276,7 +276,7 @@ The circuit and its current did not change. **Only the way back moved closer.**
 <!--
 Clock 0:19 to 0:26. Two minutes on the table, one with a neighbour, then reveal. dB in one line: every 6 dB is a factor of 2 in the field, every 20 dB is a factor of 10.
 10/1.6 is 6.25, which is 15.9 dB; 1.6/0.2 is 8, which is 18.1 dB.
-Where 56 comes from, for a student who asks: Lecture 10, E = 1.32e-14 I f^2 L s / d with 10 mA, 100 MHz, 15 cm, 10 mm and 3 m gives 660 uV/m. It is the 100 MHz case of Lecture 9 with the return current added.
+Where 56 comes from, for a student who asks: the 100 MHz case of Lecture 9, a 15 cm trace with 10 mA, gives 90 dBuV/m alone. The return current multiplies the field by ks = 2 pi s / lambda, which is 0.021 for s = 10 mm, or 34 dB lower. The row for two layers is the 40 dBuV/m of the table in Lecture 9.
 This is the board alone. A cable plugged into it can radiate much more, which is the next topic.
 -->
 

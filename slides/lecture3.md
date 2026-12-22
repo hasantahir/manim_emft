@@ -2,12 +2,12 @@
 theme: default
 title: "ENG3023 Electromagnetic Compatibility, Lecture 3: Maxwell's Equations in Differential Form"
 info: |
-  ENG3023 Electromagnetic Compatibility (EMC). Lecture 3: divergence and curl, the differential
-  form of Maxwell's equations, materials, phasors, and the coupling map.
+  ENG3023 Electromagnetic Compatibility (EMC). Lecture 3: Maxwell's equations at a point,
+  used to find when a circuit diagram stops describing a real circuit board.
   Hasan T Abbas, University of Glasgow.
 block: 2
 lectureTag: 'ENG3023 · Lecture 3'
-parts: ['Divergence and Curl', 'Differential Form', 'Materials', 'Phasors']
+parts: ['Fields at a Point', 'Limits of Circuit Theory', 'Phasors & Materials']
 highlighter: shiki
 colorSchema: light
 transition: fade-out
@@ -21,25 +21,28 @@ fonts:
   provider: none
 exportFilename: ENG3023-Lecture-3-Maxwell-Differential-Form
 layout: cover
+figure: figures/lecture3/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Maxwell's Equations, <span>Part 2</span></h1>
 
-<div class="cv-sub">Lecture 3: the same four laws at a point</div>
+<div class="cv-sub">Lecture 3: When does a circuit diagram stop being valid?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
 
 <!--
-THE PLAN (50 minutes).
-Opening, 0:00 to 0:02.
-Part 1, divergence and curl, 0:02 to 0:16 (videos P2-14, P2-15, P2-16).
-Part 2, differential form, 0:16 to 0:26 (Exercises L3.1 to L3.3).
-Part 3, materials, 0:26 to 0:33.
-Part 4, phasors and the coupling map, 0:33 to 0:48 (videos P2-17, P2-18, P2-19; seawater example).
-Close, 0:48 to 0:50.
+OUTLINE (50 minutes). The whole lecture answers one question: is the circuit diagram of our controller still valid at 30 MHz?
+
+- 0:00 to 0:04  The problem: one trace at three frequencies.
+- 0:04 to 0:21  Divergence and curl; experiment with compasses; from integral form to point form.
+- 0:21 to 0:35  Kirchhoff's voltage law from Faraday's law; voltage and integration path; the trace and the capacitor at 30 MHz.
+- 0:35 to 0:47  Phasors; conduction and displacement current; which materials conduct at 30 MHz.
+- 0:47 to 0:50  Summary and link to Lecture 4.
+
+If time runs short, show the two integral theorems without the derivation that follows; the steps are in the handout.
 -->
 
 ---
@@ -47,215 +50,156 @@ glow: right
 clicks: 1
 ---
 
-<!-- active-learning -->
+<div class="cues"><span class="cue ">Vote by hand</span></div>
 
-<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+<div class="eyebrow">Problem · A board trace</div>
 
-<div class="eyebrow">Warm-up</div>
+# Electrical Length of a Trace
 
-# Two Questions from Last Time
+<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
+<div>
+<img :src="'figures/lecture3/trace-phase.svg'" class="fig" style="height: 330px" alt="Voltage along a 15 cm board trace at one instant. At 10 kHz it is the same everywhere. At 30 MHz it is almost the same. At 1 GHz it goes through most of a wavelength and changes sign twice.">
+</div>
+<div text-lg>
 
-<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
-<div class="flex flex-col gap-5">
-<div class="try">
+A trace on our board is $15\ \text{cm}$ long. The circuit diagram shows it as a line: one voltage, no impedance.
 
-**1.** Which of Maxwell's equations says magnetic field lines have no ends?
+**At which frequencies is that a good model?**
 
-<div v-click="1" class="ans">
-
-Gauss's law for magnetism, $\oint \vec{B}\cdot d\vec{S} = 0$.
-
+<div class="mt-4">
+<Predict :mono="false" :options="['10 kHz only', '10 kHz and 30 MHz', 'All three']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
-<div class="try">
+</div>
 
-**2.** Why did Maxwell add the displacement current?
+<!--
+Clock 0:00 to 0:04 (4 min).
+Vote by hand and keep the answer for later. Many people choose the first two, because the picture shows almost no change at 30 MHz.
+At 1 GHz the trace is about 0.9 wavelengths long on the board, so one voltage cannot describe it.
+At 30 MHz the voltage is nearly the same along the trace, but the trace has inductance, and that matters. We calculate it in the second part of the lecture.
+The wavelengths use an effective permittivity of 3.2 for a trace on FR-4.
+-->
 
-<div v-click="1" class="ans">
+---
+part: 1
+glow: left
+---
 
-Without it, Ampère's law gives two different answers for two surfaces on the same loop around a charging capacitor.
+<div class="eyebrow">Fields at a Point · Definitions</div>
+
+# Divergence and Curl
+
+<img :src="'figures/lecture3/div-curl.svg'" class="fig mt-2" style="height: 235px" alt="Left: divergence showing red electric field arrows spreading outward from a point source. Right: curl showing blue magnetic field arrows circulating around a point.">
+
+<div class="grid grid-cols-2 gap-10 mt-3" text-base>
+<div>
+
+<div class="label efield">
+
+Divergence · $\nabla\cdot\vec{F}$ (scalar)
 
 </div>
-</div>
+
+Net outward flux per unit volume as the closed surface shrinks to a point: $\nabla\cdot\vec{F} = \lim_{\Delta V\to 0}\dfrac{1}{\Delta V}\oint_S \vec{F}\cdot d\vec{S}$.
+
 </div>
 <div>
 
-<div class="label">Common questions</div>
+<div class="label hfield">
 
-- Is displacement current a real current? *No charge moves, but it makes $\vec{H}$ just like a conduction current.*
-- When do I use Gauss's law? *Only when symmetry makes $\vec{D}$ constant over the surface.*
+Curl · $\nabla\times\vec{F}$ (vector)
+
+</div>
+
+Maximum circulation per unit area as the closed loop shrinks to a point: $(\nabla\times\vec{F})\cdot\hat{n} = \lim_{\Delta S\to 0}\dfrac{1}{\Delta S}\oint_C \vec{F}\cdot d\vec{l}$.
 
 </div>
 </div>
 
 <!--
-Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
-"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+Clock 0:04 to 0:07 (3 min).
+Give the physical definition before the partial derivatives. Divergence asks whether flux starts or ends at this point. Curl asks whether a tiny paddle wheel placed at this point would turn.
+Lecture 2 used surfaces and loops of any size. Today we let them shrink to a point.
 -->
 
 ---
+part: 1
 glow: right
----
-
-<div class="eyebrow">Today · Motivating Problem</div>
-
-# From a Region to a Point
-
-<div class="try mt-3" text-base>
-
-**Today's problem:** A chemist classifies seawater as a conductor; a microwave engineer treats it as a lossy dielectric. **Which description is correct?** *(Settled today via the loss-tangent ratio $\sigma / \omega\varepsilon$.)*
-
-</div>
-
-<div class="grid grid-cols-2 gap-12 mt-6">
-<div>
-
-<div class="label">Integral form (Lecture 2)</div>
-
-Fields over a finite surface or around a closed path: $\oint_S$ and $\oint_C$.
-
-Global, averaged behaviour: total flux and total circulation.
-
-</div>
-<div>
-
-<div class="label">Differential form (today)</div>
-
-Fields at each point in space: $\nabla\cdot$ and $\nabla\times$.
-
-Local behaviour: source density and circulation density at a point.
-
-</div>
-</div>
-
-<p class="say small" mt-6>Not new physical laws: the <span class="mark">same four equations</span>, expressed locally.</p>
-
-<!--
-Clock 0:03 to 0:05 (2 min). Introduce the seawater question and motivate differential form.
--->
-
----
-layout: section
-no: 1
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Divergence and Curl</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Flux density and circulation<br><span text="[#E0A82E]">at a single point.</span>
-</h1>
-
----
-part: 1
-glow: left
----
-
-<div class="eyebrow">Divergence and Curl</div>
-
-# Divergence and Curl: Physical Meaning
-
-<img :src="'figures/lecture3/div-curl.svg'" class="fig mt-2" style="height: 250px" alt="Left: divergence, red arrows spreading out from a point source: net flux out of a point. Right: curl, blue arrows circulating around a point where a small paddle wheel turns: local rotation.">
-
-<div class="grid grid-cols-2 gap-10 mt-2">
-<div>
-
-$\nabla\cdot\vec{A} = \lim_{\Delta V\to0}\dfrac{\oint_S \vec{A}\cdot d\vec{S}}{\Delta V}$: outward flux per unit volume. Gauss's laws use it.
-
-</div>
-<div>
-
-$\nabla\times\vec{A}$: circulation per unit area, its direction the axis of rotation. Faraday and Maxwell–Ampère use it.
-
-</div>
-</div>
-
-<!--
-Clock 0:02 to 0:05 (3 min). Positive divergence is a local source, negative a sink, zero neither. Non-zero curl means a paddle wheel placed there would turn.
--->
-
----
-layout: video
-part: 1
-video: /videos/part2/P2-14-Divergence.mp4
-vtitle: Divergence as flux per volume
----
-
-<div class="eyebrow">Divergence and Curl</div>
-
-# Divergence: Shrink the Box
-
-::right::
-
-<div class="label">Idea</div>
-
-For $\vec{E} = (0.9\sin(x/1.5),\ 0.3)$ the outward flux of a small 2D box divided by its area (the 2D analogue of volume) converges to $\nabla\cdot\vec{E} = 0.6\cos(x/1.5)$ as the box shrinks.
-
-<div class="label">Learning outcome</div>
-
-Interpret $\nabla\cdot\vec{E}$ as the flux leaving a tiny volume, and its sign as source or sink.
-
-<!--
-Clock 0:05 to 0:07 (2 min).
--->
-
----
-part: 1
-glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+<div class="cues"><span class="cue live">Live demo · vote</span></div>
 
-<div class="eyebrow">Demo · Curl · Predict</div>
+<div class="eyebrow">Fields at a Point · Experiment</div>
 
-# Curl Outside a Wire
+# Curl of the Field of a Wire
 
-<div class="say small" mt-4 mr-32>
+<div class="say small" mt-5>
 
-A ring of compasses around a wire carrying a few amps: the needles form a circle. Outside the wire, the curl of $\vec{H}$ is:
+A ring of compasses surrounds a wire that carries a few amperes. The needles form a circle.
 
 </div>
 
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Positive', 'Zero', 'Negative', 'Depends on the distance']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
+<div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-7 items-start">
+<div>
+<div class="label">
 
-The lines circle the wire, but curl measures **local** rotation. Outside the wire $\vec{J} = 0$, so $\nabla\times\vec{H} = 0$; a tiny paddle wheel there would not turn. Only inside the wire is the curl non-zero.
+What is the curl of $\vec{H}$ outside the wire?
 
-Reverse the current: every needle flips.
+</div>
+<div class="mt-3">
+<Predict :mono="false" :options="['Not zero: the lines are circles', 'Zero', 'It depends on the distance']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
+</div>
+<div text-lg>
+<div class="try">
 
+**Sketch the needles**
+
+with the current flowing up: ______
+
+with the current reversed: ______
+
+</div>
+<div v-click="1" class="mt-5">
+
+Curl is **local** rotation. Outside the wire $\vec{J} = 0$, so $\nabla\times\vec{H} = 0$. The field is weaker further out, and this exactly balances the longer path.
+
+</div>
 </div>
 </div>
 
 <!--
-Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses, iron filings in a sealed case. Fallback: a phone magnetometer app.
-To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
+Clock 0:07 to 0:12 (5 min).
+Vote first (1 min), then run the demo, then vote again if opinions are divided.
+Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses. Fallback: a phone magnetometer app.
+Do not explain the balance in detail; the video on the next slide shows it with a test wheel.
 -->
 
 ---
 layout: video
 part: 1
 video: /videos/part2/P2-15-Curl.mp4
-vtitle: Curl as local rotation
+vtitle: Curl as local circulation
 ---
 
-<div class="eyebrow">Divergence and Curl</div>
+<div class="eyebrow">Fields at a Point · Curl</div>
 
 # Curl as Local Circulation
 
 ::right::
 
-<div class="label">Idea</div>
+<div class="label">What to watch</div>
 
-Inside a conductor carrying uniform $\vec{J}$, $H = Jr/2$ and $\nabla\times\vec{H} = \vec{J}$: the wheel turns. Outside, $H = Ja^2/2r$ still circles the wire, but $\nabla\times\vec{H} = 0$: the wheel does not turn.
+A small paddle wheel moves through the field of a wire. **Outside** the wire it does not rotate. The field on its inner side is stronger, but acts over a shorter path.
 
-<div class="label">Learning outcome</div>
+<div class="label" mt-4>Why it matters</div>
 
-Separate "the field circles round" from "the field has curl here".
+$\nabla\times\vec{H} = \vec{J}$ is not zero **only where current flows**. That is what it means to write a law at a point.
 
 <!--
-Clock 0:07 to 0:09 (2 min). The classic misconception: field lines that circle do not mean curl at that point.
+Clock 0:12 to 0:14 (2 min).
+Play once without talking. Curved field lines do not automatically mean a curl that is not zero.
 -->
 
 ---
@@ -263,160 +207,248 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Divergence and Curl</div>
+<div class="eyebrow">Fields at a Point · Divergence and Stokes</div>
 
-# Two Mathematical Bridges
+# The Divergence Theorem and Stokes' Theorem
 
-<img :src="'figures/lecture3/theorems.svg'" class="fig mt-4" style="height: 300px" alt="Left: divergence theorem. A closed surface S encloses volume V, with outward surface elements dS; the flux through S equals the volume integral of the divergence. Right: Stokes's theorem. An open surface S bounded by contour C, with normal dS by the right-hand rule; the circulation round C equals the surface integral of the curl.">
+<div class="mt-2 text-center">
+<img :src="'figures/lecture3/theorem-cells.svg'" class="fig" style="height: 205px" alt="Left: a volume divided into small cells. Grey arrows show the outward flux of each cell. On every shared wall two arrows are opposite and cancel, and only the outward arrows on the outer surface remain. Right: a surface divided into small loops. Grey arrows show the circulation of each loop. On every shared edge two arrows are opposite and cancel, and only the circulation along the outer edge remains.">
+</div>
 
-<div class="grid grid-cols-2 gap-10 mt-2 text-center">
-  <p text-lg>Converts the two <b>Gauss</b> laws.</p>
-  <p text-lg>Converts <b>Faraday</b> and <b>Maxwell–Ampère</b>.</p>
+<div class="math grid grid-cols-2 gap-10 mt-3" text-base>
+<div>
+
+$$\oint_S \vec{F}\cdot d\vec{S} = \int_V (\nabla\cdot\vec{F})\,dV$$
+
+**Divergence theorem.** What flows out of one cell flows into the next, so the flux through shared walls cancels. Only the flux through the **outer surface** remains.
+
+</div>
+<div>
+
+$$\oint_C \vec{F}\cdot d\vec{l} = \int_S (\nabla\times\vec{F})\cdot d\vec{S}$$
+
+**Stokes' theorem.** The circulations on shared edges cancel. Only the **outer edge** remains, so every surface with the same edge gives the same result.
+
+</div>
 </div>
 
 <!--
-Clock 0:09 to 0:12 (3 min).
+Clock 0:14 to 0:16 (2 min).
+Point to one shared wall and one shared edge. Everything there is counted once in each direction and cancels, so only the outer boundary remains.
+This is also why the capacitor of Lecture 2 allowed two surfaces with the same edge.
+Reading: Paul et al. App. A, pp. 683 to 692.
 -->
 
 ---
-layout: video
 part: 1
-video: /videos/part2/P2-16-IntegralTheorems.mp4
-vtitle: Stokes and divergence theorems by tiling
----
-
-<div class="eyebrow">Divergence and Curl</div>
-
-# Why the Theorems Work: Tiling
-
-::right::
-
-<div class="label">Idea</div>
-
-Tile a surface into small cells. Shared inner edges cancel, so the circulations of all cells add up to the circulation around the outer edge. The same cancellation over shared faces gives the divergence theorem.
-
-<div class="label">Learning outcome</div>
-
-Explain both theorems as "local pieces add up, inner boundaries cancel".
-
-<!--
-Clock 0:12 to 0:16 (4 min, with questions).
--->
-
----
-layout: section
-no: 2
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Differential Form</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Four equations<br><span text="[#E0A82E]">at every point.</span>
-</h1>
-
----
-part: 2
 glow: left
-clicks: 1
+clicks: 4
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="120" label="click to start" /></div>
+<div class="eyebrow">Fields at a Point · Derivation</div>
 
-<div class="eyebrow">Differential Form · Exercise L3.1</div>
+# Point Form of Maxwell's Equations: Derivation
 
-# From Gauss's Law to $\nabla\cdot\vec{D} = \rho_v$
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
 
-<div class="grid grid-cols-2 gap-12 mt-6">
-<div>
-
-Starting from
-
-$$\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}} = \int_V \rho_v\,dV$$
-
-show that $\nabla\cdot\vec{D} = \rho_v$.
-
-*Hint:* use the divergence theorem.
+$$\oint_S \vec{D}\cdot d\vec{S} = \int_V (\nabla\cdot\vec{D})\,dV = \int_V \rho_v\,dV$$
 
 </div>
-<div v-click="1">
+<div class="dwhy">
 
-$$\oint_S \vec{D}\cdot d\vec{S} = \int_V \nabla\cdot\vec{D}\,dV$$
-
-so
-
-$$\int_V \left(\nabla\cdot\vec{D} - \rho_v\right)dV = 0$$
-
-for **any** volume $V$. Hence $\nabla\cdot\vec{D} = \rho_v$ at every point.
+**1. Gauss + Divergence theorem:** rewrite surface flux as a volume integral over the same arbitrary volume $V$
 
 </div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\int_V \left(\nabla\cdot\vec{D} - \rho_v\right) dV = 0 \;\;\Longrightarrow\;\; \nabla\cdot\vec{D} = \rho_v$$
+
+</div>
+<div class="dwhy">
+
+**2. Arbitrary $V$:** an integral that vanishes for *every* volume must have a zero integrand at every point
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$\oint_C \vec{E}\cdot d\vec{l} = \int_S (\nabla\times\vec{E})\cdot d\vec{S} = -\int_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}$$
+
+</div>
+<div class="dwhy">
+
+**3. Faraday + Stokes's theorem:** both sides are now integrals over the same arbitrary open surface $S$
+
+</div>
+</div>
+<div v-click="4" class="dstep">
+<div class="dmath">
+
+$$\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$$
+
+</div>
+<div class="dwhy">
+
+**4. Arbitrary $S$:** the integrands are equal at every point. The same step turns Ampère into $\nabla\times\vec{H} = \vec{J} + \partial\vec{D}/\partial t$
+
+</div>
+</div>
+</div>
+
+<div class="dcheck mt-2">
+
+**When to use which:** the integral form for problems with symmetry, the point form for waves and field solvers.
+
 </div>
 
 <!--
-Clock 0:16 to 0:20 (4 min). Review Question 2 on the next slide does the same with Stokes and Faraday.
+Clock 0:16 to 0:19 (3 min).
+These are the same four laws, not new ones. The key step is that V and S are arbitrary, so the integrands must be equal at every point.
 -->
 
 ---
-part: 2
+part: 1
 glow: right
-clicks: 1
 ---
 
-<div class="eyebrow">Differential Form · Exercise L3.2</div>
+<div class="eyebrow">Fields at a Point · The four laws</div>
 
-# From Faraday's Law to $\nabla\times\vec{E}$
+# Maxwell's Equations in Point Form
 
-<div class="grid grid-cols-2 gap-12 mt-6">
-<div>
+<div class="mt-4">
 
-Starting from
-
-$$\oint_C \vec{E}\cdot d\vec{l} = -\frac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$$
-
-show that $\nabla\times\vec{E} = -\partial\vec{B}/\partial t$.
-
-*Hint:* use Stokes's theorem; keep $S$ fixed in time.
-
-</div>
-<div v-click="1">
-
-$$\int_S (\nabla\times\vec{E})\cdot d\vec{S} = -\int_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}$$
-
-$$\int_S \left(\nabla\times\vec{E} + \frac{\partial\vec{B}}{\partial t}\right)\cdot d\vec{S} = 0$$
-
-for **any** surface $S$, so $\nabla\times\vec{E} = -\partial\vec{B}/\partial t$.
-
-</div>
-</div>
-
-<!--
-Clock 0:20 to 0:23 (3 min).
--->
-
----
-part: 2
-glow: left
----
-
-<div class="eyebrow">Differential Form</div>
-
-# Maxwell's Equations: Differential Form
-
-<div class="mt-6">
-
-| Equation | Operator | Physical meaning |
+| Law | Point form | Meaning |
 |---|---|---|
-| $\nabla\cdot\vec{D} = \rho_v$ | divergence | <span class="efield">Charge is the local source of electric flux</span> (Gauss, electric) |
-| $\nabla\cdot\vec{B} = 0$ | divergence | <span class="hfield">No magnetic monopoles</span> (Gauss, magnetic) |
-| $\nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$ | curl | A changing $\vec{B}$ makes a circulating $\vec{E}$ (Faraday) |
-| $\nabla\times\vec{H} = \vec{J} + \dfrac{\partial\vec{D}}{\partial t}$ | curl | Current and a changing $\vec{D}$ make a circulating $\vec{H}$ (Maxwell–Ampère) |
+| **Gauss (electric)** | $\nabla\cdot\vec{D} = \rho_v$ | <span class="efield">$\vec{D}$</span> starts and ends on charge |
+| **Gauss (magnetic)** | $\nabla\cdot\vec{B} = 0$ | <span class="hfield">$\vec{B}$</span> never starts or ends |
+| **Faraday** | $\nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$ | A changing <span class="hfield">$\vec{B}$</span> produces a curl of <span class="efield">$\vec{E}$</span> |
+| **Maxwell–Ampère** | $\nabla\times\vec{H} = \vec{J} + \dfrac{\partial\vec{D}}{\partial t}$ | Both kinds of current produce a curl of <span class="hfield">$\vec{H}$</span> |
 
 </div>
 
-<p class="say small" mt-6>Gauss laws: <span class="mark">divergence</span>. Faraday and Maxwell–Ampère: <span class="mark">curl</span>.</p>
+<div class="say small" mt-6>
+
+In Cartesian coordinates: $\nabla\cdot\vec{F} = \dfrac{\partial F_x}{\partial x} + \dfrac{\partial F_y}{\partial y} + \dfrac{\partial F_z}{\partial z}$, and $\nabla\times\vec{F} = \begin{vmatrix}\hat{x} & \hat{y} & \hat{z} \\ \partial_x & \partial_y & \partial_z \\ F_x & F_y & F_z\end{vmatrix}$.
+
+</div>
 
 <!--
-Clock 0:23 to 0:26 (3 min). This is Review Question 4 of the old deck: ask the room for the operator and meaning before revealing (cover the right two columns).
+Clock 0:19 to 0:21 (2 min).
+Faraday and Maxwell-Ampère each contain both fields. If nothing changes with time, the link between them disappears and we are back to electrostatics and magnetostatics.
+Reading: Paul et al. App. B, sections B.1 to B.4, pp. 694 to 725.
+-->
+
+---
+part: 2
+glow: left
+clicks: 4
+---
+
+<div class="eyebrow">Limits of Circuit Theory · Derivation</div>
+
+# Kirchhoff's Voltage Law From Faraday's Law
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\oint_C \vec{E}\cdot d\vec{l} = -\frac{d}{dt}\int_S \vec{B}\cdot d\vec{S} = -\frac{d\Phi_m}{dt}$$
+
+</div>
+<div class="dwhy">
+
+**1. Start from Faraday:** integrate $\vec{E}$ around a closed PCB loop containing a source $V$, resistor $R$, inductor $L$, and capacitor $C$
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$-V + V_R + V_L + V_C = -L_s\,\frac{di}{dt}$$
+
+</div>
+<div class="dwhy">
+
+**2. Stray loop flux $\Phi_m = L_s i$:** every real loop encloses some flux, so it has an inductance $L_s$ that the diagram does not show
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$\ell \ll \lambda \ \text{ and }\ L_s\frac{di}{dt} \approx 0 \;\implies\; \sum v = 0$$
+
+</div>
+<div class="dwhy">
+
+**3. When KVL holds:** the loop must be much smaller than a wavelength, *and* $L_s\,di/dt$ must be small
+
+</div>
+</div>
+<div v-click="4" class="dcheck">
+
+**Two separate checks.** If $L_s\,di/dt$ is not small, add an inductor to the diagram. If $\ell$ is not much smaller than $\lambda$, no circuit diagram works and we need the field equations.
+
+</div>
+</div>
+
+<!--
+Clock 0:21 to 0:25 (4 min).
+Circuit theory is not wrong. It is what Maxwell's equations give for a small, slow circuit.
+A common working rule for the first check is a length below one tenth of a wavelength.
+-->
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Limits of Circuit Theory · Mathematics</div>
+
+# Voltage and the Integration Path
+
+<div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-3 items-center">
+<div>
+<img :src="'figures/lecture3/two-voltmeters.svg'" class="fig" style="height: 232px" alt="A circuit of a 100 ohm and a 900 ohm resistor surrounds a changing magnetic flux and carries 1 milliampere. Two voltmeters are connected to the same two points A and B. The one on the left reads minus 0.1 volts, the one on the right plus 0.9 volts.">
+<div text-base mt-3>
+
+$$V_{AB} = \int_A^B \vec{E}\cdot d\vec{l}, \qquad \oint_C \vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt}$$
+
+</div>
+<div class="reading mt-3">
+
+**Reading:** R. H. Romer, "What do 'voltmeters' measure?", *Am. J. Physics* 50 (12), 1089–1093, 1982.
+
+</div>
+</div>
+<div class="math" text-base>
+
+<div class="label">Static fields: the path does not matter</div>
+
+$\oint\vec{E}\cdot d\vec{l} = 0$, so every path from $A$ to $B$ gives the same integral. The field is **conservative**, and "the voltage between two points" has one value.
+
+<div class="label" mt-3>Changing flux: the path matters</div>
+
+The flux induces $1\ \text{V}$ in the loop, so $1\ \text{mA}$ flows through $1\ \text{k}\Omega$. Two meters on the **same two points** read $-0.1\ \text{V}$ and $+0.9\ \text{V}$. The difference is the $1\ \text{V}$ induced by the flux between their leads.
+
+<div class="label" mt-3>In EMC measurements</div>
+
+An oscilloscope reading includes the flux through the loop of the **probe and its ground lead**. Keep this loop small.
+
+</div>
+</div>
+
+<!--
+Clock 0:25 to 0:28 (3 min).
+In Lecture 2 the path round a current did not change the result. Here it does, because the paths on the left and on the right enclose a changing flux between them.
+Work through the numbers: the electromotive force is 1 V, the total resistance is 1000 ohm, so the current is 1 mA. It flows from B to A through the 100 ohm resistor and from A to B through the 900 ohm resistor.
+Both meters are correct. Each one measures the integral of E along its own leads.
+At the bench: move the ground lead of the probe and the ringing on the screen changes. If it does, part of the reading is magnetic pickup and not the signal.
 -->
 
 ---
@@ -425,109 +457,87 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="120" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
 
-<div class="eyebrow">Differential Form · Exercise L3.3</div>
+<div class="eyebrow">Limits of Circuit Theory · Exercise</div>
 
-# Divergence and Curl of a Field
+# Impedance of a 15 cm Trace
 
-<div class="grid grid-cols-2 gap-12 mt-6">
-<div>
+<div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
+<div class="try" text-lg>
 
-For $\vec{F} = F_m\sin x\,\sin t\;\hat{y}$, find
+A trace has about $8\ \text{nH}$ of inductance per centimetre. Ours is $15\ \text{cm}$ long.
 
-1. $\nabla\cdot\vec{F}$,
-2. $\nabla\times\vec{F}$,
+**1.** Find its reactance at $10\ \text{kHz}$ and at $30\ \text{MHz}$.
 
-and say what they tell you about sources and circulation.
+**2.** The trace is the **ground return** of a chip. It carries $10\ \text{mA}$ at $30\ \text{MHz}$. What is the voltage between its two ends?
 
-</div>
-<div v-click="1">
-
-$F_y$ does not depend on $y$, so $\nabla\cdot\vec{F} = \dfrac{\partial F_y}{\partial y} = 0$.
-
-$$\nabla\times\vec{F} = \hat{z}\,\frac{\partial F_y}{\partial x} = F_m\cos x\,\sin t\;\hat{z}$$
-
-No local source or sink, but local circulation wherever $\cos x \neq 0$.
+**3.** At $1\ \text{GHz}$, $\lambda = 17\ \text{cm}$ on this board. Does an inductor describe the trace?
 
 </div>
+<div v-click="1" text-lg>
+
+**1.** $L = 120\ \text{nH}$
+
+$$\omega L = 7.5\ \text{m}\Omega\ \text{ at }10\ \text{kHz},\qquad 23\ \Omega\ \text{ at }30\ \text{MHz}$$
+
+**2.** $V = 23 \times 0.010 = 0.23\ \text{V}$. Ground is **not** the same voltage everywhere.
+
+**3.** No. The trace is $0.9\,\lambda$ long, so voltage and current change along it.
+
+<div class="muted mt-4" text-base>
+
+In EMC, "ground" means a **low-impedance path** back to the source.
+
+</div>
+</div>
+</div>
+
+<div class="reading mt-4">
+
+**Reading:** Ott (2009) §3.1.7 (ground) and §5.1–5.5 (real components); Paul et al. (3rd ed.) Ch. 5 §5.3–5.6.
+
 </div>
 
 <!--
-Clock (spare, or set as homework).
+Clock 0:28 to 0:32 (4 min): 3 in pairs, 1 together.
+Go back to the vote. At 10 kHz a line is a good model. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it.
+The inductance per centimetre is a working value for a trace far from its return. With a ground plane close below it is several times smaller; Lecture 7 explains why.
+Common myths about ground (Ott, section 3.1.7): that the earth has zero impedance, that it is at one voltage, and that a circuit must be connected to it. Aircraft and satellites work without it.
+A voltage of 0.23 V between two ends of a ground is also what drives current onto cables. Lecture 10 uses this idea.
 -->
 
 ---
-layout: section
-no: 3
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Materials</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Constitutive response<br><span text="[#E0A82E]">of real media.</span>
-</h1>
-
----
-part: 3
+part: 2
 glow: left
 ---
 
-<div class="eyebrow">Materials</div>
+<div class="eyebrow">Limits of Circuit Theory · Real components</div>
 
-# Constitutive Relations for EMC
+# Self-Resonance of a 100 nF Capacitor
 
-<div class="grid grid-cols-3 gap-8 mt-6">
+<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
-
-<div class="label">
-
-Permittivity $\varepsilon$
-
+<img :src="'figures/lecture3/capacitor.svg'" class="fig" style="height: 330px" alt="Impedance of a 100 nF capacitor against frequency. An ideal capacitor falls steadily. The real one, with 2 nH of inductance, reaches a minimum at 11 MHz and then rises. At 30 MHz it is 0.32 ohm instead of 0.05 ohm.">
 </div>
+<div text-lg>
 
-$\vec{D} = \varepsilon\vec{E}$, $\ \varepsilon = \varepsilon_r\varepsilon_0$
+A $100\ \text{nF}$ capacitor sits next to a chip to supply its fast current. With its connections it has about $2\ \text{nH}$ of inductance.
 
-How a material stores electric energy. Sets capacitance and <span class="efield">electric-field coupling</span>.
+$$f_0 = \frac{1}{2\pi\sqrt{LC}} = 11\ \text{MHz}$$
 
-*Dielectrics:* FR4, plastics; $\varepsilon_r > 1$, $\sigma \approx 0$.
+Above $f_0$ it behaves as an **inductor**. At $30\ \text{MHz}$ its impedance is six times larger than the diagram suggests.
 
-</div>
-<div>
-
-<div class="label">
-
-Permeability $\mu$
-
-</div>
-
-$\vec{B} = \mu\vec{H}$, $\ \mu = \mu_r\mu_0$
-
-How a material supports magnetic flux. Sets inductance and <span class="hfield">magnetic coupling</span>.
-
-*Ferrites:* $\mu_r \gg 1$; beads and cores for EMI suppression.
-
-</div>
-<div>
-
-<div class="label">
-
-Conductivity $\sigma$
-
-</div>
-
-$\vec{J} = \sigma\vec{E}$
-
-How readily current flows. Sets losses, skin depth and shielding.
-
-*Conductors:* Cu, Al; very large $\sigma$; shields and grounds.
+A larger capacitor does not help here. **Shorter connections** do.
 
 </div>
 </div>
 
 <!--
-Clock 0:26 to 0:29 (3 min).
+Clock 0:32 to 0:35 (3 min).
+Ask before showing the last line: would 1 microfarad be better at 30 MHz? No: above resonance the curve depends only on L.
+2 nH is a good 0402 or 0603 ceramic part with its vias. A leaded capacitor has 8 to 15 nH, so it resonates below 6 MHz.
+Resistors and inductors have hidden parts as well; the reading on the previous slide covers them.
 -->
 
 ---
@@ -535,335 +545,226 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Materials</div>
+<div class="eyebrow">Phasors &amp; Materials · Time-harmonic fields</div>
 
-# Typical Values
+# Phasor Representation
 
-<div class="grid grid-cols-2 gap-10 mt-4 compact">
+<img :src="'figures/lecture3/phasor.svg'" class="fig mt-2" style="height: 225px" alt="Left: phasor F-tilde rotating anticlockwise in the complex plane at angular frequency omega with projection on the real axis. Right: corresponding cosine waveform F(t) = F_m cos(omega t + phi).">
+
+<div class="grid grid-cols-2 gap-10 mt-3" text-base>
 <div>
 
-| Conductor | $\sigma$ (S/m) |
-|---|---|
-| Silver | $6.1\times10^{7}$ |
-| Copper | $5.8\times10^{7}$ |
-| Aluminium | $3.5\times10^{7}$ |
-| Brass | $1.1\times10^{7}$ |
-| Iron | $1.0\times10^{7}$ |
-| Seawater | $4$ |
+$$F(\vec{r}, t) = \operatorname{Re}\!\left\{\tilde{F}(\vec{r})\,e^{j\omega t}\right\}, \qquad \tilde{F} = F_m e^{j\phi}$$
 
 </div>
 <div>
 
-| Dielectric | $\varepsilon_r$ |
-|---|---|
-| Air | 1.0006 |
-| Teflon | 2.1 |
-| FR4 glass-epoxy | about 4.5 |
-| Silicon | 11.9 |
-| Distilled water | 81 |
-| Barium titanate | about 1200 to 10 000 |
+$$\frac{\partial}{\partial t} \;\longrightarrow\; j\omega, \qquad \frac{\partial^2}{\partial t^2} \;\longrightarrow\; -\omega^2$$
 
 </div>
+</div>
+
+<div class="muted text-center" text-base mt-3>
+
+A clock is a sum of sinusoids (Lecture 1), so we can solve for one frequency at a time. For our product that frequency is $30\ \text{MHz}$.
+
 </div>
 
 <!--
-Clock 0:29 to 0:33 (4 min). Values from Ulaby's tables in last year's deck; copper is 5.7 to 5.8 × 10^7 S/m depending on the source.
+Clock 0:35 to 0:38 (3 min).
+This should be revision from circuit theory. The new point is that a field phasor also depends on position.
 -->
 
 ---
-layout: section
-no: 4
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Phasors</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-At one frequency,<br><span text="[#E0A82E]">d/dt becomes jω.</span>
-</h1>
-
----
-part: 4
+part: 3
 glow: left
+clicks: 4
 ---
 
-<div class="eyebrow">Phasors</div>
+<div class="eyebrow">Phasors &amp; Materials · Derivation</div>
 
-# Sinusoidal Fields and Phasors
+# Conduction and Displacement Current
 
-<img :src="'figures/lecture3/phasor.svg'" class="fig mt-2" style="height: 230px" alt="Left: the phasor F-tilde = F_m e^{j phi} drawn as an arrow in the complex plane at angle phi, rotating at omega; its projection on the real axis is F_m cos phi. Right: the corresponding time waveform F(t) = F_m cos(omega t + phi).">
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
 
-<div class="grid grid-cols-2 gap-10 mt-2">
-<div>
-
-$$F(t) = F_m\cos(\omega t + \phi) = \mathrm{Re}\left\{\tilde{F}e^{j\omega t}\right\}$$
+$$\nabla\times\tilde{\vec{E}} = -j\omega\mu\tilde{\vec{H}}, \qquad \nabla\times\tilde{\vec{H}} = \tilde{\vec{J}} + j\omega\varepsilon\tilde{\vec{E}}$$
 
 </div>
-<div>
+<div class="dwhy">
 
-$$\frac{\partial F}{\partial t} = \mathrm{Re}\left\{j\omega\tilde{F}e^{j\omega t}\right\}\ \Rightarrow\ \frac{\partial}{\partial t}\to j\omega$$
+**1. Replace $\partial/\partial t \to j\omega$:** time-harmonic curl equations (with $\nabla\cdot\tilde{\vec{D}} = \tilde{\rho}_v$, $\nabla\cdot\tilde{\vec{B}} = 0$)
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\nabla\times\tilde{\vec{H}} = \left(\sigma + j\omega\varepsilon\right)\tilde{\vec{E}} = j\omega\varepsilon\!\left(1 - j\frac{\sigma}{\omega\varepsilon}\right)\tilde{\vec{E}}$$
+
+</div>
+<div class="dwhy">
+
+**2. Substitute Ohm's law $\tilde{\vec{J}} = \sigma\tilde{\vec{E}}$:** two currents sit $90^\circ$ apart in phase
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$\frac{|\tilde{\vec{J}}_c|}{|\tilde{\vec{J}}_d|} = \frac{\sigma}{\omega\varepsilon}, \qquad f_x = \frac{\sigma}{2\pi\varepsilon}$$
+
+</div>
+<div class="dwhy">
+
+**3. Dimensionless ratio &amp; crossover frequency $f_x$:** below $f_x$ a material acts as a conductor, above it as a dielectric
+
+</div>
+</div>
+<div v-click="4" class="dcheck">
+
+**Example, seawater ($\sigma = 4\ \text{S/m}$, $\varepsilon_r = 81$):** $f_x = 890\ \text{MHz}$. It is a good conductor at $20\ \text{kHz}$ and closer to a dielectric at $10\ \text{GHz}$. The words "conductor" and "dielectric" depend on the frequency.
 
 </div>
 </div>
 
 <!--
-Clock 0:33 to 0:35 (2 min). Any periodic signal is a sum of sinusoids (Lecture 1), so solving at one frequency is enough.
+Clock 0:38 to 0:43 (5 min).
+Lectures 4 and 5 both start from line 2. Lecture 4 sets sigma to zero, Lecture 5 keeps it.
+Shortcut for the exam: sigma/(w eps) equals fx/f, so one calculation of fx is enough for every frequency.
 -->
 
 ---
-layout: video
-part: 4
-video: /videos/part2/P2-17-Phasors.mp4
-vtitle: Phasors
----
-
-<div class="eyebrow">Phasors</div>
-
-# The Rotating Arrow
-
-::right::
-
-<div class="label">Idea</div>
-
-A sinusoid is the shadow of a rotating arrow. Differentiating in time rotates the arrow by $90^\circ$ and scales it by $\omega$: multiplication by $j\omega$.
-
-<div class="label">Learning outcome</div>
-
-Replace $\partial/\partial t$ by $j\omega$ and work with complex amplitudes.
-
-<!--
-Clock 0:35 to 0:37 (2 min).
--->
-
----
-part: 4
+part: 3
 glow: right
----
-
-<div class="eyebrow">Phasors</div>
-
-# Maxwell's Equations in Phasor Form
-
-<div class="grid grid-cols-2 gap-10 mt-6 compact">
-<div>
-
-| Time domain | Phasor domain |
-|---|---|
-| $\nabla\cdot\vec{D} = \rho_v$ | $\nabla\cdot\tilde{\vec{D}} = \tilde{\rho}_v$ |
-| $\nabla\cdot\vec{B} = 0$ | $\nabla\cdot\tilde{\vec{B}} = 0$ |
-| $\nabla\times\vec{E} = -\partial\vec{B}/\partial t$ | $\nabla\times\tilde{\vec{E}} = -j\omega\mu\tilde{\vec{H}}$ |
-| $\nabla\times\vec{H} = \vec{J} + \partial\vec{D}/\partial t$ | $\nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\tilde{\vec{E}}$ |
-
-</div>
-<div>
-
-<div class="say small">
-
-In a conducting material the right side of Maxwell–Ampère has two parts:
-
-</div>
-
-$$\underbrace{\sigma\tilde{\vec{E}}}_{\text{conduction}} \quad + \quad \underbrace{j\omega\varepsilon\tilde{\vec{E}}}_{\text{displacement}}$$
-
-Which one wins decides whether the material behaves as a conductor or a dielectric.
-
-</div>
-</div>
-
-<!--
-Clock 0:37 to 0:40 (3 min). The ratio sigma/(omega epsilon) becomes the loss tangent in Lecture 5.
--->
-
----
-layout: video
-part: 4
-video: /videos/part2/P2-18-ConductionDisplacement.mp4
-vtitle: Conduction against displacement current
----
-
-<div class="eyebrow">Phasors</div>
-
-# Conduction or Displacement?
-
-::right::
-
-$$\frac{|\vec{J}_c|}{|\vec{J}_d|} = \frac{\sigma}{\omega\varepsilon}$$
-
-<div class="label">Idea</div>
-
-$|J_c|/|E| = \sigma$ is flat in frequency; $|J_d|/|E| = \omega\varepsilon$ rises. They cross at $f = \sigma/2\pi\varepsilon$: about 0.9 GHz for seawater, beyond $10^{17}$ Hz for copper.
-
-<div class="label">Learning outcome</div>
-
-Decide from $\sigma/\omega\varepsilon$ whether a material is a conductor or a dielectric at a given frequency.
-
-<!--
-Clock 0:40 to 0:42 (2 min). Seawater: 4 / (2 pi × 80 × 8.854e-12) = 0.9 GHz.
--->
-
----
-part: 4
-glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="120" label="click to start" /></div>
+<div class="cues"><span class="cue calm">On your own · 3 min</span></div>
 
-<div class="eyebrow">Phasors · Exercise L3.4</div>
+<div class="eyebrow">Phasors &amp; Materials · Exercise</div>
 
-# Seawater at 1 kHz
+# Material Classes at 30 MHz
 
-<div class="grid grid-cols-2 gap-12 mt-6">
-<div>
+<div class="mt-5">
 
-Seawater: $\sigma = 4$ S/m, $\varepsilon_r = 80$. At $f = 1$ kHz:
-
-1. derive $|J_c|/|J_d|$,
-2. calculate it,
-3. say which current dominates.
-
-</div>
-<div v-click="1">
-
-$$\frac{|J_c|}{|J_d|} = \frac{\sigma}{2\pi f\varepsilon_r\varepsilon_0} = \frac{4}{2\pi(10^3)(80)(8.854\times10^{-12})}$$
-
-$$\approx 9.0\times10^{5}$$
-
-Conduction current is about 900 000 times larger: seawater is a good conductor at 1 kHz.
+| Material | $\sigma\ (\text{S/m})$ | $\varepsilon_r$ | $\sigma/(\omega\varepsilon)$ at $30\ \text{MHz}$ | Behaviour |
+|---|---|---|---|---|
+| **Aluminium** (enclosure) | $3.5\times 10^7$ | $1$ | <span v-click="1">$2\times 10^{10}$</span> | <span v-click="1">Good conductor</span> |
+| **Seawater** | $4$ | $81$ | <span v-click="1">$30$</span> | <span v-click="1">Conductor, not a very good one</span> |
+| **FR-4** (circuit board) | $1.5\times 10^{-4}$ | $4.4$ | <span v-click="1">$0.02$</span> | <span v-click="1">Dielectric with a small loss</span> |
 
 </div>
+
+<div class="try mt-7" text-lg>
+
+Fill in the last two columns. Then find the frequency at which **aluminium** would stop being a good conductor.
+
 </div>
 
-<!--
-Clock 0:42 to 0:45 (3 min).
--->
+<div v-click="1" class="mt-5" text-lg>
 
----
-layout: video
-part: 4
-video: /videos/part2/P2-19-MaxwellCouplingMap.mp4
-vtitle: Maxwell's equations behind each coupling path
----
-
-<div class="eyebrow">Phasors</div>
-
-# The Coupling Map
-
-::right::
-
-<div class="label">Idea</div>
-
-Each coupling path of Lecture 1 is one term of Maxwell's equations: <span class="efield">capacitive</span> from $\nabla\cdot\vec{D} = \rho_v$, <span class="hfield">inductive</span> from Faraday, radiated from the two curl equations together.
-
-<div class="label">Learning outcome</div>
-
-Name the Maxwell term behind any coupling problem.
-
-<!--
-Clock 0:45 to 0:48 (3 min).
--->
-
----
-part: 4
-glow: right
----
-
-<div class="eyebrow">Back to the Problem</div>
-
-# Both, at Different Frequencies
-
-<div class="mt-6" text-lg>
-
-Seawater: $\sigma \approx 4$ S/m, $\varepsilon_r \approx 81$. Compare conduction with displacement current:
-
-$\dfrac{\sigma}{\omega\varepsilon} \approx 9\times10^{5}$ at 1 kHz: a **conductor**.
-
-$\dfrac{\sigma}{\omega\varepsilon} \approx 0.09$ at 10 GHz: a **lossy dielectric**.
-
-The material has not changed; the frequency decides which term in $\nabla\times\vec{H} = \sigma\vec{E} + j\omega\varepsilon\vec{E}$ wins.
+$f_x = \sigma/(2\pi\varepsilon_0) \approx 6\times 10^{17}\ \text{Hz}$, far above the radio spectrum. Our enclosure is a **good conductor** at every frequency in the test.
 
 </div>
 
 <!--
-2 minutes. 4 / (2 pi 1e3 x 81 x 8.854e-12) = 8.9e5; at 1e10 Hz, 0.089.
+Clock 0:43 to 0:47 (4 min): 3 on their own, 1 together.
+w eps0 at 30 MHz is 1.67 mS/m. Give this number if the class is slow.
+The FR-4 conductivity is an effective value at 30 MHz: it represents the loss tangent of 0.02, which comes from the molecules and not from free charge.
+The model of a constant sigma does not really hold at 6e17 Hz. The point is only that metals are good conductors through the whole radio range.
 -->
 
 ---
-part: 4
-glow: right
----
-
-<!-- genai -->
-
-<div class="eyebrow">Go further with AI</div>
-
-# AI as Your Vector-Calculus Tutor
-
-<div class="say small" mt-3>Use AI as a patient tutor, then check its algebra with SymPy.</div>
-
-<div grid grid-cols-2 gap-8 mt-6>
-<div class="prompt">
-
-**Start from a prompt like**
-
-“Act as a Socratic tutor. Don't give me the answer: ask me questions until I can explain why the field (−y, x, 0) has curl but no divergence. Then show SymPy code that checks it.”
-
-</div>
-<div class="verify">
-
-**Then verify it**
-
-- Run the SymPy code yourself
-- Check Stokes' theorem on a unit circle by hand
-- Explain it to a neighbour without notes
-
-</div>
-</div>
-
-<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
-
-<!--
-2 minutes in class; the task itself is after the lecture. The Socratic instruction matters: without it, AI simply hands over the answer.
--->
-
----
-part: 4
-glow: right
+part: 3
+glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# What to Remember
+# Summary: Validity of the Circuit Model
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="compact mt-4">
 
-$\nabla\cdot$ is flux out of a point (a source); $\nabla\times$ is circulation at a point (a paddle wheel turns).
+| Our $15\ \text{cm}$ trace | $10\ \text{kHz}$ | $30\ \text{MHz}$ | $1\ \text{GHz}$ |
+|---|---|---|---|
+| **Length on the board** | $10^{-5}\,\lambda$ | $0.03\,\lambda$ | $0.9\,\lambda$ |
+| **Reactance** | $7.5\ \text{m}\Omega$ | $23\ \Omega$ | Not one number |
+| **Good model** | Ideal conductor | An inductor | The field equations |
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-The divergence and Stokes theorems turn the integral laws into $\nabla\cdot\vec{D} = \rho_v$, $\nabla\cdot\vec{B} = 0$, $\nabla\times\vec{E} = -\partial\vec{B}/\partial t$, $\nabla\times\vec{H} = \vec{J} + \partial\vec{D}/\partial t$.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-Materials enter through $\varepsilon$, $\mu$ and $\sigma$.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-With phasors, $\partial/\partial t \to j\omega$; $\sigma/\omega\varepsilon$ decides conductor or dielectric.
-
-</div></div>
 </div>
 
-<p class="say small" mt-6>Next lecture: the two curl equations become a <span class="mark">wave</span>.</p>
+<div class="say small mt-7 text-center">
 
-<div class="skills"><b>Skills you used today:</b> moving between pictures and equations; checking units and limiting cases; choosing which approximation applies.</div>
+At $30\ \text{MHz}$ the diagram is valid only if we add the inductances it leaves out.<br>Next: <span class="mark">how strong is the field at the limit, 3 m from the product?</span>
+
+</div>
+
+<div class="reading mt-6">
+
+**Before Lecture 4:** the self-check on the next slide. **Reading:** Paul et al. (3rd ed.) App. A, pp. 683–692, App. B §B.1–B.4, pp. 694–725, Ch. 5 §5.3–5.6; Ott (2009) §3.1.7, §5.1–5.5; Sevgi (2017) §4.2, §4.5.
+
+</div>
 
 <!--
-Clock 0:48 to 0:50.
+Clock 0:47 to 0:50 (3 min).
+Point back to the opening vote: only at 10 kHz is a plain line good enough.
+The two curl equations now go to Lecture 4, where we combine them and find a wave.
+-->
+
+---
+part: 3
+glow: right
+clicks: 3
+---
+
+<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+
+<div class="eyebrow">Self-Check · Materials and circuit limits</div>
+
+# Review Question: Loss Tangent
+
+<div class="try mt-3" text-base>
+
+Wet ground has conductivity $\sigma = 0.02\ \text{S/m}$ and relative permittivity $\varepsilon_r = 15$. **(a)** Find the crossover frequency $f_x$ where $|\vec{J}_c| = |\vec{J}_d|$. *(3 marks)* **(b)** Classify the medium at $100\ \text{kHz}$ and $2.4\ \text{GHz}$. *(3 marks)* **(&#99;)** Can a $12\ \text{cm}$ air-routed harness be treated as a lumped circuit at $1\ \text{GHz}$? *(2 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$f_x = \frac{\sigma}{2\pi\varepsilon_r\varepsilon_0} = \frac{0.02}{2\pi(15)(8.854\times 10^{-12})} = \mathbf{24.0\ \text{MHz}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Crossover frequency:** $|\sigma\vec{E}| = |\omega\varepsilon\vec{E}|$ *(3 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$100\ \text{kHz}:\ \frac{\sigma}{\omega\varepsilon} = \frac{f_x}{f} = \mathbf{240}; \qquad 2.4\ \text{GHz}:\ \frac{f_x}{f} = \mathbf{0.01}$$
+
+</div>
+<div class="dwhy">
+
+**(b)** Conductor, then dielectric. $\sigma/(\omega\varepsilon) = f_x/f$ is quick to check in the exam *(3 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**(&#99;) Lumped validity:** at $1\ \text{GHz}$ in air, $\lambda = 30\ \text{cm}$, so $\ell/\lambda = 12/30 = 0.4$ (far above $\lambda/10$). **No:** the phase changes along the harness, so one voltage and one current do not describe it *(2 marks)*.
+
+</div>
+</div>
+
+<!--
+For students to do after the lecture.
 -->
 
 ---
@@ -875,6 +776,4 @@ chrome: false
 
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
-<div class="cv-sub">Next: plane waves in lossless media</div>
-
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-sub">Next: Plane waves in lossless media</div>

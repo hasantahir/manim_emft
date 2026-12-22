@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\begin{document}
+% View along the wire: three closed paths in the field of the same current.
+\begin{tikzpicture}
+  \foreach \xx/\ang/\res in {0/{total angle $2\pi$}/{$\oint_C \vec{H}\cdot d\vec{l} = I$},
+                             6.6/{total angle $2\pi$}/{$\oint_C \vec{H}\cdot d\vec{l} = I$},
+                             13.2/{total angle $+\alpha - \alpha = 0$}/{$\oint_C \vec{H}\cdot d\vec{l} = 0$}} {
+    \begin{scope}[xshift=\xx cm]
+      \foreach \r/\o in {0.55/80,1.0/60,1.5/42,2.0/28} \draw[hfield!\o, line width=1.2pt, postaction={decorate}, decoration={markings, mark=at position 0.62 with {\arrow{Stealth[length=6pt]}}}] (0,0) circle (\r);
+      \node[font=\sffamily\large, text=inksoft] at (0,-2.45) {\ang};
+      \node[font=\Large, text=ink] at (0,-3.15) {\res};
+    \end{scope}
+  }
+  \draw[ink, line width=2.4pt, dash pattern=on 6pt off 3pt] (0,0) circle (1.25);
+  \begin{scope}[xshift=6.6cm]
+    \draw[ink, line width=2.4pt, dash pattern=on 6pt off 3pt] plot[smooth cycle, tension=0.75] coordinates {(1.75,0.35) (0.75,0.85) (0.35,1.85) (-0.75,1.15) (-1.8,1.0) (-0.95,-0.15) (-1.35,-1.35) (0.05,-0.75) (1.25,-1.45)};
+  \end{scope}
+  \begin{scope}[xshift=13.2cm]
+    \draw[ink, line width=0.9pt] (0,0) -- (75:2.35) (0,0) -- (-44:2.35);
+    \draw[ink, line width=0.9pt, {Stealth[length=5pt]}-{Stealth[length=5pt]}] (-44:0.42) arc (-44:75:0.42);
+    \node[text=ink, font=\large, fill=paper, inner sep=1.5pt] at (12:0.68) {$\alpha$};
+    \draw[ink, line width=2.4pt, dash pattern=on 6pt off 3pt] plot[smooth cycle, tension=0.75] coordinates {(1.95,0.1) (1.6,1.05) (0.65,1.75) (0.42,1.05) (0.95,0.35) (0.98,-0.85)};
+  \end{scope}
+  \foreach \xx in {0,6.6,13.2} { \draw[ink, line width=1.4pt, fill=goldL!60] (\xx,0) circle (0.2); \fill[ink] (\xx,0) circle (0.06); }
+  \foreach \xx in {0,6.6} \node[text=gold, font=\large, fill=paper, inner sep=0.8pt] at (\xx-0.34,0.36) {$I$};
+\end{tikzpicture}
+\end{document}

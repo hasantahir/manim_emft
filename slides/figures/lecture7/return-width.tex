@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Return-current density in the plane under a trace at height h = 1.6 mm:
+  % J(x)/J(0) = h^2/(h^2+x^2). Half flows within |x| < h, 80 percent within |x| < 3h.
+  \begin{axis}[width=11.5cm, height=6.6cm, xmin=-10.5, xmax=10.5, ymin=0, ymax=1.5, axis lines=left,
+    axis line style={ink, line width=1.1pt}, tick style={ink}, ticklabel style={font=\sffamily\small, text=ink},
+    label style={font=\sffamily, text=ink}, xlabel={distance from the trace (mm)}, ylabel={return current density},
+    xtick={-9.6,-4.8,-1.6,1.6,4.8,9.6}, xticklabels={$-9.6$,$-4.8$,$-1.6$,1.6,4.8,9.6}, ytick=\empty, clip=false]
+    \addplot[draw=none, fill=goldL!28, domain=-4.8:4.8, samples=121] {2.56/(2.56+x^2)} \closedcycle;
+    \addplot[draw=none, fill=goldL!75, domain=-1.6:1.6, samples=61] {2.56/(2.56+x^2)} \closedcycle;
+    \addplot[gold, line width=2.4pt, domain=-10.5:10.5, samples=201] {2.56/(2.56+x^2)};
+    \fill[ink] (axis cs:-0.75,1.32) rectangle (axis cs:0.75,1.38);
+    \node[lbl, anchor=west] at (axis cs:1.0,1.35) {trace, 1.6 mm above the plane};
+    \node[lbl, font=\sffamily\bfseries] at (axis cs:0,0.3) {50\%};
+    \draw[<->, line width=1pt] (axis cs:-4.8,-0.34) -- node[below=1pt, lbl] {80\% within $\pm 3h$} (axis cs:4.8,-0.34);
+  \end{axis}
+\end{tikzpicture}
+\end{document}

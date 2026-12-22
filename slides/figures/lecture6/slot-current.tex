@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Left: an unbroken wall. Right: the same wall with a slot across the current.
+  \foreach \x in {0,7.4} {
+    \fill[fog] (\x,0) rectangle +(6,4.6); \draw[line width=1.4pt] (\x,0) rectangle +(6,4.6); }
+  \foreach \x in {0.6,1.4,2.2,3.0,3.8,4.6,5.4}
+    \draw[gold, line width=1.8pt, -{Stealth[length=8pt]}] (\x,0.3) -- (\x,4.3);
+  \node[lbl] at (3,-0.45) {unbroken wall};
+  \node[lbl] at (10.4,-0.45) {the current must go round};
+  \begin{scope}[shift={(7.4,0)}]
+    % outer paths, nearly straight
+    \foreach \a/\b in {0.35/0.25,5.65/5.75}
+      \draw[gold, line width=1.8pt, -{Stealth[length=8pt]}] (\a,0.3) .. controls (\a,1.4) and (\b,1.6) .. (\b,2.3) .. controls (\b,3.0) and (\a,3.2) .. (\a,4.3);
+    \foreach \a/\b in {1.1/0.55,4.9/5.45}
+      \draw[gold, line width=1.8pt, -{Stealth[length=8pt]}] (\a,0.3) .. controls (\a,1.4) and (\b,1.5) .. (\b,2.3) .. controls (\b,3.1) and (\a,3.2) .. (\a,4.3);
+    \foreach \a/\b in {1.95/0.85,4.05/5.15}
+      \draw[gold, line width=1.8pt, -{Stealth[length=8pt]}] (\a,0.3) .. controls (\a,1.5) and (\b,1.4) .. (\b,2.3) .. controls (\b,3.2) and (\a,3.1) .. (\a,4.3);
+    \fill[paper] (1.15,2.08) rectangle (4.85,2.52); \draw[line width=1.4pt] (1.15,2.08) rectangle (4.85,2.52);
+    \foreach \x in {1.9,2.45,3.0,3.55,4.1} \draw[efl, ->, line width=1.6pt] (\x,2.08) -- (\x,2.54);
+    \node[text=efield, font=\large] at (3,2.98) {$\vec{E}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
