@@ -457,7 +457,7 @@ clicks: 1
 
 <div class="say small" mt-5>
 
-A $2.4\ \text{GHz}$ transmitter goes inside a metal tin. A phone outside reads its signal strength. The lid has a cut $3\ \text{mm}$ wide, covered with copper tape. We peel the tape back in steps.
+A $2.4\ \text{GHz}$ transmitter goes inside a metal box. A phone outside reads its signal strength. The lid has a cut $3\ \text{mm}$ wide, covered with copper tape. We peel the tape back in steps.
 
 </div>
 
@@ -483,10 +483,10 @@ $6\ \text{cm}$ open: ______ dBm
 <!--
 Clock 0:23 to 0:29 (6 min).
 Vote first (1 min). If 30 to 70 percent are right, a minute with a neighbour and vote again. Then run the demo and have students write down the three readings.
-Kit: metal tin with a 6 cm x 3 mm slot in the lid under conductive copper tape; battery ESP32 advertising over BLE inside; phone with a BLE scanner app on the visualiser. File the cut edges.
-REHEARSE THIS FIRST. Readings wander by several dB, so average a few and keep the tin and the phone still. The simple estimate gives 16 dB of shielding at 1 cm and almost none at 6 cm, but the tape, the lid seam and reflections in the room all matter. If the taped tin still leaks, that is a finding, not a failure: ask where else it is open.
+Kit: Hammond 1590DE diecast aluminium box with a 6 cm x 3 mm slot milled in the lid, under conductive copper tape, and the lid seam taped all round; battery ESP32 advertising over BLE inside; phone with a BLE scanner app on the visualiser. File the cut edges.
+REHEARSE THIS FIRST. Readings wander by several dB, so average a few and keep the box and the phone still. The simple estimate gives 16 dB of shielding at 1 cm and almost none at 6 cm, but the tape, the lid seam and reflections in the room all matter. If the taped box still leaks, that is a finding, not a failure: ask where else it is open.
 If your readings disagree with the vote answer, trust the readings and discuss why.
-Do not explain the result yet. End with the question: the tin and the metal are the same in all three readings, so what sets the leakage?
+Do not explain the result yet. End with the question: the box and the metal are the same in all three readings, so what sets the leakage?
 -->
 
 ---
@@ -614,7 +614,7 @@ At $1\ \text{GHz}$ the same slot would be the weak point.
 <!--
 Clock 0:36 to 0:43 (7 min): 4 in pairs, 3 together.
 At 1 GHz the wall offers far more than 650 dB and the slot 3.5 dB, so the opening sets the shielding.
-Part 3 uses the shielding figure backwards, from the outside field to the source. For scale: a 15 cm trace carrying 10 mA with no return path nearby gives about 80 dBuV/m at 30 MHz and 3 m. With a return plane 1 mm below, it gives about 22. Lecture 9 derives the formula.
+Part 3 uses the shielding figure backwards, from the outside field to the source. For scale: a 15 cm trace carrying 10 mA with no return path nearby gives about 80 dBuV/m at 30 MHz and 3 m. With its return current 1.6 mm below, it gives about 20. Lecture 9 derives the formula.
 Be honest about the estimate. lambda/2l treats the slot alone in a plane wave. Close to a source inside a small box at 30 MHz it is only a rough guide, so say "unlikely", not "impossible".
 The ten holes let the same air through. Common slip: using the slot's width or area.
 -->
