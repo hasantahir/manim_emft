@@ -78,9 +78,10 @@ class DataSpectrum(B.Video):
             parts.append(B.tube([(-5.37, yz, float(z_of(db)) + 0.01), (-5.13, yz, float(z_of(db)) + 0.01)], 0.025, sides=8))
         self.scale = [B.static("axes", parts, m_ax)]
         m_gr = B.solid("grid", "#BDBDBD", rough=0.8, emit=0.1)
-        self.scale.append(B.static("grid", [B.tube([(v - 5, yf, 0.0), (v - 5, Y1 + 0.3, 0.0)], 0.014, sides=6) for v in (0, 2.5, 5, 7.5, 10)]
+        self.scale.append(B.static("grid", [B.tube([(v - 5, yf, 0.0), (v - 5, Y1 + 0.3, 0.0)], 0.014, sides=6) for v in (0, 2.45, 5, 7.5, 10)]
                  + [B.tube([(-5, float(y_of(r)), 0.0), (5.25, float(y_of(r)), 0.0)], 0.014, sides=6)
                     for r in (0.48, 5, 10)], m_gr))
+        self.m_scale = [m_ax, m_gr]
 
     def rates(self, t):
         """(lowest rate shown, highest rate shown, rate of the bold profile)."""
@@ -124,9 +125,9 @@ class DataSpectrum(B.Video):
         self.camera(ph, th, dist=d, target=(tx, ty, tz), shift=(sx, sy))
         if not geometry:
             return
-        B.hide(self.rib.ob, t > 7.5)
-        for ob in self.scale:
-            B.hide(ob, t < 5.2)
+        B.fade_material(self.m_rib, 1.0 - prog(t, (5.6, 6.9)))  # the ribbon gives way to the axes
+        for m in self.m_scale:
+            B.fade_material(m, prog(t, (5.0, 6.4)))
         if t <= 7.6:
             self.ribbon(t)
         # ---- surface: rows outside the revealed rates collapse onto its edge, columns onto the drawn front

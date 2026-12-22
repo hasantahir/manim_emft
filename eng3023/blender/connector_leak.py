@@ -170,6 +170,7 @@ class ConnectorLeak(B.Video):
                 base = SH / 2 if side[1] else SW / 2
                 rr = 0.045 * math.sqrt(q)
                 L = 0.62 * i
+                rr *= min(1.0, abs(L) / 0.36)  # small arrows keep their shape as the current passes zero
                 for c, ax in ((np.array([0.62, 0, 0]) + dv * (base + 0.09), np.array([-1.0, 0, 0])),
                               (np.array([0.12, 0, 0]) + dv * (base + GAP + 0.6), dv)):
                     a, b = c - 0.5 * L * ax, c + 0.5 * L * ax
