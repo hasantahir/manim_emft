@@ -7,7 +7,7 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 5
 lectureTag: 'ENG3023 · Lecture 8'
-parts: ['Building the Chart', 'Reading the Chart', 'Impedance Matching']
+parts: ['Chart Construction', 'Reading the Chart', 'Impedance Matching']
 highlighter: shiki
 colorSchema: light
 transition: fade-out
@@ -34,7 +34,7 @@ chrome: false
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
 
 <!--
-OUTLINE (50 minutes). The whole lecture answers one question: 38 percent of the power of the radio comes back from the antenna. How do we change that with two components?
+OUTLINE (50 minutes). The whole lecture answers one question: 38 percent of the power of the radio is reflected by the antenna. How do we change that with two components?
 
 - 0:00 to 0:04  The problem: a 2.4 GHz radio and an antenna that is not 50 ohm.
 - 0:04 to 0:17  Where the circles come from; the parts of the chart.
@@ -54,7 +54,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · Radio and antenna</div>
 
-# Power That Comes Back
+# Reflection at the Antenna
 
 <div class="mt-2 text-center">
 <img :src="'figures/lecture8/mismatch.svg'" class="fig" style="height: 190px" alt="A 2.4 GHz radio with 50 ohm output impedance feeds an antenna of 20 plus j40 ohm through a 50 ohm cable. Of the power that arrives, 38 percent is reflected and 62 percent is radiated.">
@@ -69,7 +69,7 @@ $$\Gamma = \frac{Z_L - Z_0}{Z_L + Z_0}, \qquad |\Gamma| = 0.62, \qquad |\Gamma|^
 
 </div>
 <div>
-<div class="label">What should we add at the antenna?</div>
+<div class="label">Which components remove the reflection?</div>
 <div class="mt-2">
 <Predict :mono="false" :options="['Resistor', 'Longer cable', 'LC network']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
@@ -90,9 +90,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Building the Chart · Derivation</div>
+<div class="eyebrow">Chart Construction · Derivation</div>
 
-# Circles in the Reflection Plane
+# Resistance and Reactance Circles
 
 <div class="muted" text-sm mt-1>
 
@@ -156,12 +156,12 @@ Reading: Paul et al. Ch. 4, sections 4.4 and 4.5.
 layout: video
 part: 1
 video: /videos/part5/P5-42-MobiusMap.mp4
-vtitle: Bending the z-plane into the Smith chart
+vtitle: Mapping of the z-plane to the Smith chart
 ---
 
-<div class="eyebrow">Building the Chart · The mapping</div>
+<div class="eyebrow">Chart Construction · The mapping</div>
 
-# From Impedance to Reflection
+# Mapping Impedance to Reflection Coefficient
 
 ::right::
 
@@ -169,7 +169,11 @@ vtitle: Bending the z-plane into the Smith chart
 
 The Möbius map $\Gamma = (z-1)/(z+1)$ brings every impedance with $r \ge 0$ inside the circle $|\Gamma| = 1$.
 
-<div class="label" mt-4>Three points to remember</div>
+<div class="label" mt-3>Physical meaning</div>
+
+The map is **conformal**: lines become circles and angles do not change. The lines of constant $r$ and $x$ cross at $90^\circ$, so the circles do too. A real part $r > 0$ absorbs power, which means $|\Gamma| < 1$.
+
+<div class="label" mt-3>Reference points</div>
 
 - **Left:** short circuit ($z = 0$)
 - **Centre:** matched ($z = 1$, i.e. $Z = Z_0$)
@@ -185,9 +189,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Building the Chart · Regions</div>
+<div class="eyebrow">Chart Construction · Regions</div>
 
-# The Parts of the Chart
+# Regions of the Smith Chart
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-8 mt-3 items-center">
 <div>
@@ -196,7 +200,7 @@ glow: left
 <div text-base>
 
 - **Real axis:** purely resistive loads ($x = 0$).
-- **Outer rim ($r = 0$, $|\Gamma| = 1$):** purely reactive loads, all power is reflected.
+- **Outer circle ($r = 0$, $|\Gamma| = 1$):** purely reactive loads, all power is reflected.
 - **Along a cable** toward the source, the point turns **clockwise** at a constant $|\Gamma|$. One full turn is $\lambda/2$.
 
 <div class="lab mt-4">
@@ -220,7 +224,7 @@ glow: right
 
 <div class="eyebrow">Reading the Chart · Worked example</div>
 
-# Reading One Point
+# Reading Impedance, VSWR and Return Loss
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-8 mt-2 items-center">
 <div>
@@ -259,7 +263,7 @@ clicks: 1
 
 <div class="eyebrow">Reading the Chart · Experiment</div>
 
-# A Capacitor Across 200 Ω
+# Shunt Capacitor on the Chart
 
 <div class="say small" mt-4>
 
@@ -309,7 +313,7 @@ glow: right
 
 <div class="eyebrow">Reading the Chart · Series and shunt components</div>
 
-# Four Moves on the Chart
+# Series and Shunt Components
 
 <div class="compact mt-4">
 
@@ -342,7 +346,7 @@ clicks: 5
 
 <div class="eyebrow">Impedance Matching · Design</div>
 
-# Matching the Antenna at 2.4 GHz
+# L-Section Matching at 2.4 GHz
 
 <div class="grid grid-cols-[0.98fr_1.32fr] gap-8 mt-2 items-start">
 <div>
@@ -422,7 +426,7 @@ vtitle: Designing an L-network on the Smith chart
 
 <div class="eyebrow">Impedance Matching · Both solutions</div>
 
-# Two Paths to the Centre
+# Matching Paths on the Smith Chart
 
 ::right::
 
@@ -446,7 +450,7 @@ glow: left
 
 <div class="eyebrow">Impedance Matching · Harmonics</div>
 
-# Which Network for Our Product?
+# Comparison of the Two Networks
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-9 mt-2 items-center">
 <div>
@@ -490,7 +494,7 @@ glow: right
 
 <div class="eyebrow">Impedance Matching · Printed traces</div>
 
-# Stubs and Bandwidth
+# Stub Matching and Bandwidth
 
 <div class="grid grid-cols-2 gap-10 mt-3 items-start">
 <div text-base>
@@ -533,7 +537,7 @@ glow: left
 
 <div class="eyebrow">Summary</div>
 
-# How Does the Power Reach the Antenna?
+# Summary: Antenna Matching Results
 
 <div class="compact mt-4">
 
@@ -572,7 +576,7 @@ clicks: 3
 
 <div class="eyebrow">Self-Check · VSWR and network design</div>
 
-# Review Question: 100 Ω Load
+# Review Question: Matching
 
 <div class="try mt-3" text-base>
 

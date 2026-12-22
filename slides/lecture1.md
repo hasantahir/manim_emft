@@ -56,7 +56,7 @@ clicks: 1
 
 <div class="eyebrow">Introduction · Three examples</div>
 
-# Where Compatibility Matters
+# Examples of Electromagnetic Interference
 
 <div class="grid grid-cols-3 gap-8 mt-9">
 <div>
@@ -102,28 +102,30 @@ Pacemakers: the British Heart Foundation advises 15 cm (6 inches).
 glow: left
 ---
 
-<div class="eyebrow">Problem · The test</div>
+<div class="eyebrow">Problem · Test method</div>
 
-# How Are Radiated Emissions Measured?
+# Radiated Emissions Measurement
 
-<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-6 items-center">
+<div class="grid grid-cols-[1.18fr_1fr] gap-6 mt-1 items-center">
 <div>
-<img :src="'figures/lecture6/test-setup.svg'" class="fig" style="height: 285px" alt="Side view of a semi-anechoic chamber. The product stands on a table. Its electric field reaches a receiving antenna on a mast 3 metres away, which is connected to a measuring receiver outside the chamber.">
+<img :src="'figures/lecture1/chamber.svg'" class="fig" style="height: 352px" alt="Cutaway 3D view of a semi-anechoic chamber. Grey absorber wedges cover the walls and the ceiling, and the floor is metal. The product stands on a wooden table, 0.8 metres high, on a turntable. Three metres away a test antenna on a mast can move between 1 and 4 metres. The radiated electric field reaches it directly and by reflection from the floor. A cable goes to the receiver.">
 </div>
-<div text-lg>
+<div class="math" text-base>
 
-Every product with electronics radiates. Before it can be sold, its field must be **below a legal limit**.
+Every electronic product radiates. Before it can be sold, its field must be **below a legal limit**.
 
-The receiver sweeps from $30\ \text{MHz}$ to $1\ \text{GHz}$ and records $E$ at each frequency, in decibels above $1\ \mu\text{V/m}$:
+The receiver sweeps from $30\ \text{MHz}$ to $1\ \text{GHz}$ and records $E$ at each frequency:
 
 $$E_{\text{dB}\mu\text{V/m}} = 20\log_{10}\frac{E}{1\ \mu\text{V/m}}$$
 
 $40\ \text{dB}\mu\text{V/m}$ is $100\ \mu\text{V/m}$.
 
+The product **rotates** and the antenna **moves in height**, because the direct wave and the wave reflected by the floor add with a phase that depends on position. The largest reading counts.
+
 </div>
 </div>
 
-<div class="reading mt-5">
+<div class="reading mt-3">
 
 **Reading:** Paul et al. (3rd ed.) Ch. 1 §1.3 and Ch. 2 §2.1.2–2.1.4, pp. 40–54; Ott (2009) Ch. 1.
 
@@ -140,9 +142,9 @@ Do the conversion on the board: 10 to the power 40/20 is 100.
 glow: right
 ---
 
-<div class="eyebrow">Problem · The product</div>
+<div class="eyebrow">Problem · Equipment under test</div>
 
-# The Example Product: A Motor Controller
+# Case Study: A Motor Controller
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-5 items-center">
 <div>
@@ -178,9 +180,9 @@ clicks: 1
 
 <div class="cues"><span class="cue ">Vote by hand</span></div>
 
-<div class="eyebrow">Problem · The result</div>
+<div class="eyebrow">Problem · Measurement</div>
 
-# The Result: 8 dB Over the Limit
+# Emissions Spectrum and Limit
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -194,7 +196,7 @@ Example scan. Limit: CISPR 32 Class B (residential) at $3\ \text{m}$.
 <div>
 <div text-lg>
 
-At $30\ \text{MHz}$ the limit is $40\ \text{dB}\mu\text{V/m}$ and the reading is $48\ \text{dB}\mu\text{V/m}$. **How many times too strong is the field?**
+At $30\ \text{MHz}$ the limit is $40\ \text{dB}\mu\text{V/m}$ and the reading is $48\ \text{dB}\mu\text{V/m}$. **By what factor does the field exceed the limit?**
 
 </div>
 <div class="mt-4">
@@ -222,7 +224,7 @@ glow: right
 
 <div class="eyebrow">The Course · Overview</div>
 
-# Ten Lectures, Ten Questions
+# Course Structure
 
 <div class="compact mt-2" style="font-size: 0.86rem; line-height: 1.22">
 
@@ -322,13 +324,13 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Emission &amp; Immunity · The model</div>
+<div class="eyebrow">Emission &amp; Immunity · Model</div>
 
-# Source, Path and Receptor
+# Source, Coupling Path and Receptor
 
 <img :src="'figures/lecture1/three-elements.svg'" class="fig mt-3" style="height: 325px" alt="Block diagram showing Source (emitter) connected by a broad Coupling path arrow (conduction or radiation) to Receptor (affected device), with real-world examples listed cleanly under each column.">
 
-<p class="say small text-center" mt-3>Interference needs <span class="mark">all three</span> at the same time. Weaken any one of them and it stops.</p>
+<p class="say small text-center" mt-3>Interference needs <span class="mark">all three</span> at the same time. Reducing any one of them reduces the interference.</p>
 
 <!--
 Clock 0:20 to 0:22 (2 min).
@@ -342,7 +344,7 @@ glow: right
 
 <div class="eyebrow">Emission &amp; Immunity · Case study</div>
 
-# 5G Masts and Aircraft Radio Altimeters
+# 5G Base Stations and Radio Altimeters
 
 <img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-3" style="height: 305px" alt="A 5G cellular tower (3.7 to 3.98 GHz) radiates red electric-field wavefronts across an airport approach corridor toward a landing commercial aircraft using its 4.2 to 4.4 GHz radio altimeter. Underneath: Source (emission), Path (air, radiation), Receptor (immunity).">
 
@@ -362,7 +364,7 @@ glow: left
 
 <div class="eyebrow">Emission &amp; Immunity · Regulation</div>
 
-# Emission, Immunity and the Regulations
+# Emission, Immunity and EMC Regulations
 
 <table class="compact mt-6">
   <thead><tr><th></th><th>Conducted, along cables</th><th>Radiated, through the air</th></tr></thead>
@@ -405,7 +407,7 @@ glow: right
 
 <div class="eyebrow">Coupling Paths · Overview</div>
 
-# Four Coupling Paths
+# Coupling Mechanisms
 
 <img :src="'figures/lecture1/coupling-mechanisms.svg'" class="fig mt-2" style="height: 335px" alt="Four labelled mechanisms: 1 Common impedance via shared return Z_c; 2 Electric field (capacitive) i = C12 dv/dt; 3 Magnetic field (inductive) v = M di/dt; 4 Radiated far field where E is perpendicular to H at distances much larger than lambda over 2 pi.">
 
@@ -453,7 +455,7 @@ Play once without talking. Then ask which two changes would reduce the current: 
 layout: video
 part: 3
 video: /videos3d/lecture1/magnetic-coupling.mp4
-vtitle: Magnetic-field coupling between two loops, in 3D
+vtitle: Magnetic-field (inductive) coupling, in 3D
 loop: true
 ---
 
@@ -493,7 +495,7 @@ clicks: 1
 
 <div class="eyebrow">Coupling Paths · Exercise</div>
 
-# A Shared Ground Track
+# Common-Impedance Coupling
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6 items-start">
 <div class="try" text-lg>
@@ -540,13 +542,19 @@ glow: right
 
 <div class="eyebrow">Clock Spectra · Harmonics</div>
 
-# Why 30 MHz? The Spectrum of a Clock
+# Harmonic Spectrum of a Clock Signal
 
-<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-2" style="height: 290px" alt="Left: two periods of a 10 MHz square wave with its fundamental and the sum of harmonics 1 to 15. Right: the amplitudes of the odd harmonics at 10, 30, 50 MHz and so on, falling as 1/f, with the third harmonic at 30 MHz marked.">
+<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-2" style="height: 250px" alt="Left: two periods of a 10 MHz square wave with its fundamental and the sum of harmonics 1 to 15. Right: the amplitudes of the odd harmonics at 10, 30, 50 MHz and so on, falling as 1/f, with the third harmonic at 30 MHz marked.">
 
 <div class="say small text-center mt-3">
 
-The $10\ \text{MHz}$ clock has a component at <span class="mark">$30\ \text{MHz}$</span>, one third as large as its fundamental. This is where the scan is over the limit.
+The $10\ \text{MHz}$ clock has a component at <span class="mark">$30\ \text{MHz}$</span>, one third as large as its fundamental. This is the frequency at which the scan exceeds the limit.
+
+</div>
+
+<div class="dcheck mt-3">
+
+**Physical meaning of the Fourier series:** the average product of two sinusoids of different frequency is **zero**, so a receiver tuned to one harmonic does not respond to the others. Each harmonic can be measured, calculated and reduced separately.
 
 </div>
 
@@ -615,7 +623,7 @@ glow: right
 
 <div class="eyebrow">Clock Spectra · Rise time</div>
 
-# The Envelope of a Trapezoidal Clock
+# Spectral Envelope of a Trapezoidal Waveform
 
 <img :src="'figures/lecture1/trapezoid-bound.svg'" class="fig mt-2" style="height: 290px" alt="Left: one period of a trapezoidal clock with a fast edge of 5 ns (solid) and a slow edge of 20 ns (dashed). Right: the envelope of its spectrum, flat up to f1 = 1/(pi tau), then falling at 20 dB per decade up to f2 = 1/(pi tau_r) and at 40 dB per decade above it. A dotted line marks 30 MHz, where the slow edge is about 5.5 dB lower.">
 
@@ -641,11 +649,11 @@ glow: left
 
 <div class="eyebrow">Summary</div>
 
-# What We Know, and What Comes Next
+# Summary: Source of the 30 MHz Emission
 
 <div class="compact mt-4">
 
-| | What we found today |
+| | Result |
 |---|---|
 | **The problem** | $48\ \text{dB}\mu\text{V/m}$ at $30\ \text{MHz}$, which is $2.5$ times the limit at $3\ \text{m}$ |
 | **The source** | Third harmonic of the $10\ \text{MHz}$ clock |

@@ -55,7 +55,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · The USB cable</div>
 
-# The Field of One Cable
+# Electric Field of a USB Cable
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -106,7 +106,7 @@ $$F(\theta) = \frac{\cos\!\left(\frac{\pi}{2}\cos\theta\right)}{\sin\theta}$$
 
 - **Input impedance:** $73 + j42.5\ \Omega$. A slightly shorter dipole, about $0.48\,\lambda$, has no reactance.
 - **Directivity:** $1.64$ ($2.15\ \text{dBi}$). A short dipole has $1.5$.
-- **A cable:** $1\ \text{m}$ is half a wavelength at $150\ \text{MHz}$. There it radiates very well.
+- **A cable:** $1\ \text{m}$ is half a wavelength at $150\ \text{MHz}$. There it radiates efficiently.
 
 </div>
 </div>
@@ -226,7 +226,7 @@ vtitle: Two-element antenna array
 
 <div class="eyebrow">Arrays &amp; Cable Currents · Phase</div>
 
-# Steering a Beam with Phase
+# Beam Steering by Phase Shift
 
 ::right::
 
@@ -234,11 +234,15 @@ vtitle: Two-element antenna array
 
 The spacing stays $d = \lambda/2$. Only the phase $\alpha$ of one current changes.
 
-The beam turns from **broadside** ($\alpha = 0$) to **end-fire** ($\alpha = \pm\pi$). Nothing moves.
+The main beam is steered from **broadside** ($\alpha = 0$) to **end-fire** ($\alpha = \pm\pi$) without mechanical movement.
 
-<div class="label" mt-4>Where it is used</div>
+<div class="label" mt-3>Physical meaning</div>
 
-5G base stations, automotive radar and satellite antennas steer their beams in this way.
+The two fields add as **phasors**: twice the field where they are in phase, zero where they are opposite. The total power is not increased, only redistributed.
+
+<div class="label" mt-3>Applications</div>
+
+5G base stations, automotive radar, satellites.
 
 <!--
 Clock 0:16 to 0:18 (2 min).
@@ -252,7 +256,7 @@ glow: left
 
 <div class="eyebrow">Arrays &amp; Cable Currents · Cable</div>
 
-# Two Kinds of Current on a Cable
+# Differential-Mode and Common-Mode Current
 
 <img :src="'figures/lecture10/cm-dm.svg'" class="fig" style="height: 212px" alt="Top: differential mode, two opposite currents on the two wires, whose fields almost cancel. Bottom: common mode, two currents in the same direction, whose fields add. The common-mode current returns through the capacitance to the surroundings.">
 
@@ -291,7 +295,7 @@ vtitle: Differential- and common-mode radiation
 
 <div class="eyebrow">Arrays &amp; Cable Currents · Patterns</div>
 
-# Radiation from the Two Modes
+# Radiation of Differential and Common Modes
 
 ::right::
 
@@ -299,7 +303,7 @@ vtitle: Differential- and common-mode radiation
 
 With **opposite** currents the pattern is small. With currents in the **same direction** it is large.
 
-<div class="label" mt-4>The numbers at the end</div>
+<div class="label" mt-4>Numerical comparison</div>
 
 At $30\ \text{MHz}$ and $3\ \text{m}$, the limit is reached with $20\ \text{mA}$ of signal current, or with only $8\ \mu\text{A}$ of common-mode current on each wire.
 
@@ -318,7 +322,7 @@ clicks: 1
 
 <div class="eyebrow">Arrays &amp; Cable Currents · Exercise</div>
 
-# Our USB Cable in Numbers
+# Common-Mode Cable Current
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-4 items-start">
 <div class="try" text-lg>
@@ -361,7 +365,7 @@ glow: right
 
 <div class="eyebrow">Arrays &amp; Cable Currents · The source</div>
 
-# Where the Current Comes From
+# Source of the Common-Mode Current
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -399,7 +403,7 @@ glow: left
 
 <div class="eyebrow">Arrays &amp; Cable Currents · Shield connection</div>
 
-# Remedy 1: Bond the Cable Shield
+# Mitigation 1: Bonding the Cable Shield
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-1 items-center">
 <div>
@@ -407,7 +411,7 @@ glow: left
 </div>
 <div text-lg>
 
-**Joined by a wire to the board:** the noise voltage of the board drives the shield, and the current flows outside.
+**Connected to the board by a wire (a pigtail):** the noise voltage of the board drives the shield, and the current flows outside.
 
 At $30\ \text{MHz}$ a wire of $20\ \text{nH}$ has a reactance of $3.8\ \Omega$, so it is not a good ground connection.
 
@@ -430,7 +434,7 @@ glow: right
 
 <div class="eyebrow">Arrays &amp; Cable Currents · Impedance</div>
 
-# Remedy 2: A Ferrite on the Cable
+# Mitigation 2: Ferrite on the Cable
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -455,7 +459,7 @@ Field in $\text{dB}\mu\text{V/m}$ at $3\ \text{m}$. The limit is $40$.
 
 - $N$ turns give $N^2$ times the impedance.
 - The two signal currents are opposite. Their magnetic fields cancel in the core, so the signal is not changed.
-- Above $20\ \text{MHz}$ the core is mainly a resistance. It turns the noise into heat.
+- Above $20\ \text{MHz}$ the core is mainly a resistance. It converts the noise into heat.
 
 </div>
 </div>
@@ -480,7 +484,7 @@ clicks: 1
 
 <div class="eyebrow">Arrays &amp; Cable Currents · Experiment</div>
 
-# A Converter and Its USB Cable
+# Measured Effect of a Ferrite
 
 <div class="say small" mt-4>
 
@@ -509,7 +513,7 @@ ferrite in the middle: ______ dBm
 </div>
 <div v-click="1" class="mt-4" text-base>
 
-One ferrite adds an impedance of the same size as that of the cable circuit. It reduces the current, but it does not stop it.
+One ferrite adds an impedance of the same size as that of the cable circuit. It reduces the current, but does not remove it.
 
 </div>
 </div>
@@ -531,7 +535,7 @@ glow: right
 
 <div class="eyebrow">Arrays &amp; Cable Currents · Result</div>
 
-# Does the Product Pass the Test?
+# Emission Level After Mitigation
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -541,7 +545,7 @@ glow: right
 
 With two turns through one ferrite we calculate $34\ \text{dB}\mu\text{V/m}$. This is $14\ \text{dB}$ less than before, and $6\ \text{dB}$ below the limit.
 
-**Yes**, with the margin we asked for in Lecture&nbsp;1.
+The product **passes the test**, with the margin we asked for in Lecture&nbsp;1.
 
 In the next prototype we bond the USB connector to the enclosure, and test again without the ferrite.
 
@@ -624,7 +628,7 @@ glow: right
 
 <div class="eyebrow">Summary of the course</div>
 
-# Ten Questions about One Product
+# Summary of the Course
 
 <div class="compact mt-1" style="font-size: 0.8rem; line-height: 1.22">
 
@@ -666,7 +670,7 @@ clicks: 3
 
 <div class="eyebrow">Self-Check · Friis equation</div>
 
-# Review Question: A Drone Link
+# Review Question: UAV Radio Link
 
 <div class="try mt-3" text-base>
 

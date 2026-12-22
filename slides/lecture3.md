@@ -37,8 +37,8 @@ chrome: false
 OUTLINE (50 minutes). The whole lecture answers one question: is the circuit diagram of our controller still valid at 30 MHz?
 
 - 0:00 to 0:04  The problem: one trace at three frequencies.
-- 0:04 to 0:23  Divergence and curl; experiment with compasses; from integral form to point form.
-- 0:23 to 0:35  Kirchhoff's voltage law from Faraday's law; the trace and the capacitor at 30 MHz.
+- 0:04 to 0:21  Divergence and curl; experiment with compasses; from integral form to point form.
+- 0:21 to 0:35  Kirchhoff's voltage law from Faraday's law; voltage and integration path; the trace and the capacitor at 30 MHz.
 - 0:35 to 0:47  Phasors; conduction and displacement current; which materials conduct at 30 MHz.
 - 0:47 to 0:50  Summary and link to Lecture 4.
 
@@ -54,7 +54,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · A board trace</div>
 
-# One Trace at Three Frequencies
+# Electrical Length of a Trace
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -132,7 +132,7 @@ clicks: 1
 
 <div class="eyebrow">Fields at a Point · Experiment</div>
 
-# Curl Outside a Wire
+# Curl of the Field of a Wire
 
 <div class="say small" mt-5>
 
@@ -185,13 +185,13 @@ vtitle: Curl as local circulation
 
 <div class="eyebrow">Fields at a Point · Curl</div>
 
-# Curl With a Test Wheel
+# Curl as Local Circulation
 
 ::right::
 
 <div class="label">What to watch</div>
 
-A small test wheel moves through the field of a wire. **Outside** the wire it does not turn. The field on its inner side is stronger, but acts over a shorter path.
+A small paddle wheel moves through the field of a wire. **Outside** the wire it does not rotate. The field on its inner side is stronger, but acts over a shorter path.
 
 <div class="label" mt-4>Why it matters</div>
 
@@ -209,26 +209,33 @@ glow: right
 
 <div class="eyebrow">Fields at a Point · Divergence and Stokes</div>
 
-# Two Integral Theorems
+# The Divergence Theorem and Stokes' Theorem
 
-<img :src="'figures/lecture3/theorems.svg'" class="fig mt-3" style="height: 262px" alt="Left: Divergence theorem relating surface flux over closed surface S to volume integral of divergence inside V. Right: Stokes theorem relating circulation around closed contour C to surface integral of curl over open surface S.">
+<div class="mt-2 text-center">
+<img :src="'figures/lecture3/theorem-cells.svg'" class="fig" style="height: 205px" alt="Left: a volume divided into small cells. Grey arrows show the outward flux of each cell. On every shared wall two arrows are opposite and cancel, and only the outward arrows on the outer surface remain. Right: a surface divided into small loops. Grey arrows show the circulation of each loop. On every shared edge two arrows are opposite and cancel, and only the circulation along the outer edge remains.">
+</div>
 
-<div class="grid grid-cols-2 gap-10 mt-4 text-center" text-lg>
+<div class="math grid grid-cols-2 gap-10 mt-3" text-base>
 <div>
 
 $$\oint_S \vec{F}\cdot d\vec{S} = \int_V (\nabla\cdot\vec{F})\,dV$$
+
+**Divergence theorem.** What flows out of one cell flows into the next, so the flux through shared walls cancels. Only the flux through the **outer surface** remains.
 
 </div>
 <div>
 
 $$\oint_C \vec{F}\cdot d\vec{l} = \int_S (\nabla\times\vec{F})\cdot d\vec{S}$$
 
+**Stokes' theorem.** The circulations on shared edges cancel. Only the **outer edge** remains, so every surface with the same edge gives the same result.
+
 </div>
 </div>
 
 <!--
-Clock 0:14 to 0:17 (3 min).
-Explain by tiling. Divide the volume into small cubes, or the surface into small loops. Everything that crosses a shared wall is counted once in each direction and cancels, so only the outer boundary remains.
+Clock 0:14 to 0:16 (2 min).
+Point to one shared wall and one shared edge. Everything there is counted once in each direction and cancels, so only the outer boundary remains.
+This is also why the capacitor of Lecture 2 allowed two surfaces with the same edge.
 Reading: Paul et al. App. A, pp. 683 to 692.
 -->
 
@@ -240,7 +247,7 @@ clicks: 4
 
 <div class="eyebrow">Fields at a Point · Derivation</div>
 
-# From Integral Form to Point Form
+# Point Form of Maxwell's Equations: Derivation
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -300,7 +307,7 @@ $$\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$$
 </div>
 
 <!--
-Clock 0:17 to 0:21 (4 min).
+Clock 0:16 to 0:19 (3 min).
 These are the same four laws, not new ones. The key step is that V and S are arbitrary, so the integrands must be equal at every point.
 -->
 
@@ -319,8 +326,8 @@ glow: right
 |---|---|---|
 | **Gauss (electric)** | $\nabla\cdot\vec{D} = \rho_v$ | <span class="efield">$\vec{D}$</span> starts and ends on charge |
 | **Gauss (magnetic)** | $\nabla\cdot\vec{B} = 0$ | <span class="hfield">$\vec{B}$</span> never starts or ends |
-| **Faraday** | $\nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$ | A changing <span class="hfield">$\vec{B}$</span> makes a curl of <span class="efield">$\vec{E}$</span> |
-| **Maxwell–Ampère** | $\nabla\times\vec{H} = \vec{J} + \dfrac{\partial\vec{D}}{\partial t}$ | Both kinds of current make a curl of <span class="hfield">$\vec{H}$</span> |
+| **Faraday** | $\nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$ | A changing <span class="hfield">$\vec{B}$</span> produces a curl of <span class="efield">$\vec{E}$</span> |
+| **Maxwell–Ampère** | $\nabla\times\vec{H} = \vec{J} + \dfrac{\partial\vec{D}}{\partial t}$ | Both kinds of current produce a curl of <span class="hfield">$\vec{H}$</span> |
 
 </div>
 
@@ -331,7 +338,7 @@ In Cartesian coordinates: $\nabla\cdot\vec{F} = \dfrac{\partial F_x}{\partial x}
 </div>
 
 <!--
-Clock 0:21 to 0:23 (2 min).
+Clock 0:19 to 0:21 (2 min).
 Faraday and Maxwell-Ampère each contain both fields. If nothing changes with time, the link between them disappears and we are back to electrostatics and magnetostatics.
 Reading: Paul et al. App. B, sections B.1 to B.4, pp. 694 to 725.
 -->
@@ -391,9 +398,57 @@ $$\ell \ll \lambda \ \text{ and }\ L_s\frac{di}{dt} \approx 0 \;\implies\; \sum 
 </div>
 
 <!--
-Clock 0:23 to 0:27 (4 min).
+Clock 0:21 to 0:25 (4 min).
 Circuit theory is not wrong. It is what Maxwell's equations give for a small, slow circuit.
 A common working rule for the first check is a length below one tenth of a wavelength.
+-->
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Limits of Circuit Theory · Mathematics</div>
+
+# Voltage and the Integration Path
+
+<div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-3 items-center">
+<div>
+<img :src="'figures/lecture3/two-voltmeters.svg'" class="fig" style="height: 232px" alt="A circuit of a 100 ohm and a 900 ohm resistor surrounds a changing magnetic flux and carries 1 milliampere. Two voltmeters are connected to the same two points A and B. The one on the left reads minus 0.1 volts, the one on the right plus 0.9 volts.">
+<div text-base mt-3>
+
+$$V_{AB} = \int_A^B \vec{E}\cdot d\vec{l}, \qquad \oint_C \vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt}$$
+
+</div>
+<div class="reading mt-3">
+
+**Reading:** R. H. Romer, "What do 'voltmeters' measure?", *Am. J. Physics* 50 (12), 1089–1093, 1982.
+
+</div>
+</div>
+<div class="math" text-base>
+
+<div class="label">Static fields: the path does not matter</div>
+
+$\oint\vec{E}\cdot d\vec{l} = 0$, so every path from $A$ to $B$ gives the same integral. The field is **conservative**, and "the voltage between two points" has one value.
+
+<div class="label" mt-3>Changing flux: the path matters</div>
+
+The flux induces $1\ \text{V}$ in the loop, so $1\ \text{mA}$ flows through $1\ \text{k}\Omega$. Two meters on the **same two points** read $-0.1\ \text{V}$ and $+0.9\ \text{V}$. The difference is the $1\ \text{V}$ induced by the flux between their leads.
+
+<div class="label" mt-3>In EMC measurements</div>
+
+An oscilloscope reading includes the flux through the loop of the **probe and its ground lead**. Keep this loop small.
+
+</div>
+</div>
+
+<!--
+Clock 0:25 to 0:28 (3 min).
+In Lecture 2 the path round a current did not change the result. Here it does, because the paths on the left and on the right enclose a changing flux between them.
+Work through the numbers: the electromotive force is 1 V, the total resistance is 1000 ohm, so the current is 1 mA. It flows from B to A through the 100 ohm resistor and from A to B through the 900 ohm resistor.
+Both meters are correct. Each one measures the integral of E along its own leads.
+At the bench: move the ground lead of the probe and the ringing on the screen changes. If it does, part of the reading is magnetic pickup and not the signal.
 -->
 
 ---
@@ -406,7 +461,7 @@ clicks: 1
 
 <div class="eyebrow">Limits of Circuit Theory · Exercise</div>
 
-# The 15 cm Trace in Numbers
+# Impedance of a 15 cm Trace
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -415,7 +470,7 @@ A trace has about $8\ \text{nH}$ of inductance per centimetre. Ours is $15\ \tex
 
 **1.** Find its reactance at $10\ \text{kHz}$ and at $30\ \text{MHz}$.
 
-**2.** The trace is the **ground return** of a chip. It carries $10\ \text{mA}$ at $30\ \text{MHz}$. How far apart are the voltages at its two ends?
+**2.** The trace is the **ground return** of a chip. It carries $10\ \text{mA}$ at $30\ \text{MHz}$. What is the voltage between its two ends?
 
 **3.** At $1\ \text{GHz}$, $\lambda = 17\ \text{cm}$ on this board. Does an inductor describe the trace?
 
@@ -445,7 +500,7 @@ In EMC, "ground" means a **low-impedance path** back to the source.
 </div>
 
 <!--
-Clock 0:27 to 0:32 (5 min): 3 in pairs, 2 together.
+Clock 0:28 to 0:32 (4 min): 3 in pairs, 1 together.
 Go back to the vote. At 10 kHz a line is a good model. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it.
 The inductance per centimetre is a working value for a trace far from its return. With a ground plane close below it is several times smaller; Lecture 7 explains why.
 Common myths about ground (Ott, section 3.1.7): that the earth has zero impedance, that it is at one voltage, and that a circuit must be connected to it. Aircraft and satellites work without it.
@@ -459,7 +514,7 @@ glow: left
 
 <div class="eyebrow">Limits of Circuit Theory · Real components</div>
 
-# A 100 nF Capacitor at 30 MHz
+# Self-Resonance of a 100 nF Capacitor
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -490,9 +545,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Phasors &amp; Materials · One frequency at a time</div>
+<div class="eyebrow">Phasors &amp; Materials · Time-harmonic fields</div>
 
-# Phasors
+# Phasor Representation
 
 <img :src="'figures/lecture3/phasor.svg'" class="fig mt-2" style="height: 225px" alt="Left: phasor F-tilde rotating anticlockwise in the complex plane at angular frequency omega with projection on the real axis. Right: corresponding cosine waveform F(t) = F_m cos(omega t + phi).">
 
@@ -590,7 +645,7 @@ clicks: 1
 
 <div class="eyebrow">Phasors &amp; Materials · Exercise</div>
 
-# Is It a Conductor at 30 MHz?
+# Material Classes at 30 MHz
 
 <div class="mt-5">
 
@@ -628,7 +683,7 @@ glow: left
 
 <div class="eyebrow">Summary</div>
 
-# Is the Circuit Diagram Valid at 30 MHz?
+# Summary: Validity of the Circuit Model
 
 <div class="compact mt-4">
 
@@ -636,7 +691,7 @@ glow: left
 |---|---|---|---|
 | **Length on the board** | $10^{-5}\,\lambda$ | $0.03\,\lambda$ | $0.9\,\lambda$ |
 | **Reactance** | $7.5\ \text{m}\Omega$ | $23\ \Omega$ | Not one number |
-| **Good model** | A line | An inductor | The field equations |
+| **Good model** | Ideal conductor | An inductor | The field equations |
 
 </div>
 
@@ -668,7 +723,7 @@ clicks: 3
 
 <div class="eyebrow">Self-Check · Materials and circuit limits</div>
 
-# Review Question: Wet Soil
+# Review Question: Loss Tangent
 
 <div class="try mt-3" text-base>
 

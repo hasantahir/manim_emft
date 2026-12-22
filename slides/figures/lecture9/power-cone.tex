@@ -1,0 +1,16 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{emc-style}
+\usepackage{graphicx}
+\begin{document}
+% The same power passes through patches of 1, 4 and 9 cells at r, 2r and 3r.
+% Picture and label positions: eng3023/blender/concept_stills.py cone.
+\begin{tikzpicture}[x=13cm, y=13cm]
+  \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=13cm]{lecture9/renders/cone.png}};
+  \input{lecture9/renders/cone-points}
+  \tikzset{tag/.style={lbl, font=\sffamily\large}}
+  \node[tag, anchor=south] at ($(srct)+(0.0,0.012)$) {antenna};
+  \node[tag, anchor=south] at ($(t1)+(0,0.035)$) {$r$\\[1pt] area $A$\\ density $S$};
+  \node[tag, anchor=south] at ($(t2)+(0,0.045)$) {$2r$\\[1pt] area $4A$\\ density $S/4$};
+  \node[tag, anchor=south] at ($(t3)+(0,0.05)$) {$3r$\\[1pt] area $9A$\\ density $S/9$};
+\end{tikzpicture}
+\end{document}

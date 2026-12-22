@@ -37,8 +37,8 @@ chrome: false
 OUTLINE (50 minutes). The whole lecture answers one question: how much voltage does the motor lead induce in the sensor lead?
 
 - 0:00 to 0:06  The problem, a vote, and the four laws.
-- 0:06 to 0:17  Gauss's laws: field of a power line; what a grounded screen can and cannot do.
-- 0:17 to 0:30  Ampère and Faraday; video; experiment with a falling magnet.
+- 0:06 to 0:15  Gauss's laws: field of a power line; what a grounded screen can and cannot do.
+- 0:15 to 0:30  Ampère, closed-path integrals and Faraday; video; experiment with a falling magnet.
 - 0:30 to 0:40  Mutual inductance of the two leads: 2.2 V; exercise on reducing it.
 - 0:40 to 0:48  Displacement current; video; how fields leave a circuit.
 - 0:48 to 0:50  Summary and link to Lecture 3.
@@ -53,9 +53,9 @@ clicks: 1
 
 <div class="cues"><span class="cue ">Vote by hand</span></div>
 
-<div class="eyebrow">Problem · A disturbed sensor reading</div>
+<div class="eyebrow">Problem · Interference in a sensor lead</div>
 
-# Two Leads That Do Not Touch
+# Magnetic Coupling of Two Leads
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-9 mt-5 items-center">
 <div>
@@ -63,7 +63,7 @@ clicks: 1
 </div>
 <div text-lg>
 
-Each time the motor starts, the $3.3\ \text{V}$ sensor signal of our controller jumps. The two leads run side by side.
+Each time the motor starts, the $3.3\ \text{V}$ sensor signal of our controller shows a voltage pulse. The two leads run side by side.
 
 The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. **How large is the voltage induced in the sensor lead?**
 
@@ -84,19 +84,19 @@ The two leads run side by side because they leave the enclosure at the same plac
 glow: left
 ---
 
-<div class="eyebrow">Problem · The laws we need</div>
+<div class="eyebrow">Problem · Governing equations</div>
 
 # Maxwell's Equations in Integral Form
 
 <div class="grid grid-cols-[1.5fr_1fr] gap-8 mt-4 items-start">
 <div class="compact">
 
-| Law | Integral form | What it tells us |
+| Law | Integral form | Physical meaning |
 |---|---|---|
 | **Gauss (electric)** | $\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ | <span class="efield">$\vec{E}$</span> starts and ends on charge |
 | **Gauss (magnetic)** | $\oint_S \vec{B}\cdot d\vec{S} = 0$ | <span class="hfield">$\vec{B}$</span> lines always close |
-| **Faraday** | $\oint_C \vec{E}\cdot d\vec{l} = -\dfrac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$ | Changing flux makes a voltage |
-| **Maxwell–Ampère** | $\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J}+\dfrac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$ | Current &amp; $\partial\vec{D}/\partial t$ make <span class="hfield">$\vec{H}$</span> |
+| **Faraday** | $\oint_C \vec{E}\cdot d\vec{l} = -\dfrac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$ | A changing flux induces a voltage |
+| **Maxwell–Ampère** | $\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J}+\dfrac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$ | Current &amp; $\partial\vec{D}/\partial t$ produce <span class="hfield">$\vec{H}$</span> |
 
 </div>
 <div>
@@ -129,19 +129,23 @@ glow: right
 
 <div class="eyebrow">Gauss's Laws · Electric field</div>
 
-# Flux Out Equals Charge Inside
+# Gauss's Law for the Electric Field
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-4 items-center">
 <div>
   <Loop3D src="videos3d/lecture2/gauss-law.mp4" :height="325" alt="A looping 3D view of a positive point charge inside a closed surface drawn as a grey cage. Red electric flux density lines point radially outward and each crosses the surface once, marked by a dot. The surface slowly bends from a sphere into a lumpy shape and back; teal arrows show the outward surface elements dS tilting with it. The flux through it stays Q." />
 </div>
-<div text-lg>
+<div class="math" text-base>
 
 $$\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$$
 
-The surface changes shape, but the same lines cross it. Only the **charge inside** matters.
+<div class="label" mt-3>Physical meaning</div>
 
-When symmetry makes $|\vec{D}|$ constant on $S$, it comes out of the integral, and we can solve for the field.
+$|\vec{D}|$ falls as $1/r^2$ and the area of a sphere grows as $r^2$. Their product, the flux, is the same for **every closed surface** round the charge. The integral measures the charge enclosed, not the shape.
+
+<div class="label" mt-3>Use</div>
+
+When symmetry makes $|\vec{D}|$ constant on $S$, it comes out of the integral and we can solve for the field.
 
 <div class="reading mt-5">
 
@@ -165,7 +169,7 @@ clicks: 5
 
 <div class="eyebrow">Gauss's Laws · Worked example</div>
 
-# Electric Field Under a 400 kV Line
+# Electric Field of a 400 kV Line
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -238,7 +242,7 @@ $$\vec{E}(r) = \hat{r}\,\frac{\rho_l}{2\pi\varepsilon_0 r}$$
 </div>
 
 <!--
-Clock 0:09 to 0:14 (5 min).
+Clock 0:09 to 0:13 (4 min).
 Two habits to point out. First, L was our own choice, so it must cancel; if it does not, check the algebra. Second, we ignored the ground, and we said so. Lecture 7 adds it with an image charge and the field doubles to about 6.4 kV/m.
 For comparison, the ICNIRP reference level for the public at 50 Hz is 5 kV/m. Real lines have three phases whose fields partly cancel, so the measured field is lower than this single-phase estimate.
 -->
@@ -266,7 +270,7 @@ glow: right
 <p class="say small" mt-8>A grounded screen round our sensor lead stops capacitive coupling, but <span class="mark">not the magnetic coupling</span> from the motor lead.</p>
 
 <!--
-Clock 0:14 to 0:17 (3 min).
+Clock 0:13 to 0:15 (2 min).
 The zero on the right-hand side is the whole reason: there is no magnetic charge for a line to end on.
 Example: an aluminium box blocks the electric field of a mains transformer, but its 50 Hz magnetic field passes straight through. Lecture 6 calculates this case.
 A screen does help with magnetic coupling when it is connected at both ends, because then a return current can flow in it (Ott, section 2.12).
@@ -332,10 +336,56 @@ $$H_\phi(r) = \frac{I}{2\pi r}, \qquad B_\phi(r) = \frac{\mu_0 I}{2\pi r}$$
 </div>
 
 <!--
-Clock 0:17 to 0:21 (4 min).
+Clock 0:15 to 0:18 (3 min).
 Same method as Gauss: choose a path on which the unknown field is parallel and constant, take it out of the integral, then check the units.
-The moving path in the clip shows that the circulation of H does not depend on the shape of the path, only on the current it encloses.
-The clamp-on current probe used in EMC work applies this law: a ferrite ring round a cable measures the total current in it. We use one in Lecture 10.
+The path in the clip changes its shape and its angle, and the circulation of H stays equal to I. The next slide explains why.
+-->
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Ampère &amp; Faraday · Mathematics</div>
+
+# Closed-Path Integrals and Enclosed Current
+
+<div class="mt-1 text-center">
+<img :src="'figures/lecture2/closed-paths.svg'" class="fig" style="height: 195px" alt="View along a wire that carries current I towards the viewer, with blue circular lines of the magnetic field. Three dashed closed paths. A circle round the wire: the integral of H is I. An irregular path round the wire: the integral is also I. An irregular path beside the wire that does not enclose it: the integral is zero.">
+</div>
+
+<div class="math grid grid-cols-2 gap-10 mt-2">
+<div text-base>
+
+<div class="label">Why the path does not change the result</div>
+
+A step $d\vec{l}$ at distance $r$ advances by $r\,d\phi$ along $\vec{H}$:
+
+$$\vec{H}\cdot d\vec{l} = \frac{I}{2\pi r}\,r\,d\phi = \frac{I}{2\pi}\,d\phi$$
+
+The distance $r$ cancels. Only the **total angle** of the path round the wire remains.
+
+</div>
+<div text-base>
+
+<div class="label">Physical meaning</div>
+
+The field is weaker further out, but the path is longer in the same proportion. The integral measures the **current enclosed**, not the field at one point.
+
+<div class="label" mt-2>In EMC measurements</div>
+
+A **clamp-on current probe** measures the total current of a cable, wherever the cable lies inside the ring.
+
+</div>
+</div>
+
+<!--
+Clock 0:18 to 0:21 (3 min).
+Point to the three paths in turn. In the third one, the part of the path near the wire is short and in a strong field, the part further away is long and in a weak field, and the two contributions have opposite signs. A result of zero does not mean that H is zero on the path.
+Ask: what does the integral give round a pair of wires with currents I and minus I? Zero, although H is not zero between the wires. This is why a probe round a whole cable measures only the common-mode current (Lecture 10).
+Compare with Gauss's law two slides earlier: any closed surface round a charge gives Q. The next lecture shows an integral that does depend on the path: the voltage in a changing magnetic field.
+A real probe is a ferrite ring with a winding. The ferrite makes its reading almost independent of the position of the cable.
+Reading: Paul et al. (3rd ed.) App. B, section B.2.
 -->
 
 ---
@@ -384,7 +434,7 @@ clicks: 1
 
 <div class="eyebrow">Ampère &amp; Faraday · Experiment</div>
 
-# Induced Voltage and Flux Change
+# Induced Voltage in a Coil
 
 <div class="say small" mt-5>
 
@@ -522,7 +572,7 @@ clicks: 1
 
 <div class="eyebrow">Ampère &amp; Faraday · Exercise</div>
 
-# Reducing the 2.2 V
+# Reducing the Induced Voltage
 
 <div class="grid grid-cols-[1fr_1.35fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -577,7 +627,7 @@ clicks: 4
 
 <div class="eyebrow">Displacement Current · Derivation</div>
 
-# Ampère's Law at a Capacitor
+# Displacement Current in a Capacitor
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -648,7 +698,7 @@ vtitle: Displacement current
 
 <div class="eyebrow">Displacement Current · 3D view</div>
 
-# One Ring, Two Surfaces
+# Ampère–Maxwell Law: Surface Independence
 
 ::right::
 
@@ -656,7 +706,11 @@ $$\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J} + \frac{\partial\vec{D}}{\
 
 <div class="label" mt-3>What to watch</div>
 
-On the flat disc, conduction current $\vec{J}$ threads the ring. When the surface moves into the gap, $\vec{J}$ is zero and <span class="efield">$\partial\vec{D}/\partial t$</span> takes its place. The circulation of <span class="hfield">$\vec{H}$</span> does not change.
+On the flat disc, conduction current $\vec{J}$ crosses the surface. When the surface moves into the gap, $\vec{J}$ is zero and <span class="efield">$\partial\vec{D}/\partial t$</span> takes its place.
+
+<div class="label" mt-3>Physical meaning</div>
+
+The total current has no divergence, so every surface with the **same edge** carries the same total current. The circulation of <span class="hfield">$\vec{H}$</span> can have only one value.
 
 <!--
 Clock 0:44 to 0:46 (2 min).
@@ -670,7 +724,7 @@ glow: right
 
 <div class="eyebrow">Displacement Current · Consequence</div>
 
-# From Induction to Waves
+# Coupled Time-Varying Fields
 
 <div class="grid grid-cols-2 gap-10 mt-6">
 <div>
@@ -681,7 +735,7 @@ Static fields ($\partial/\partial t = 0$)
 </div>
 <div text-lg mt-2>
 
-Charges make $\vec{E}$ and steady currents make $\vec{H}$. The two fields are **independent**, and their energy stays near the source.
+Charges produce $\vec{E}$ and steady currents produce $\vec{H}$. The two fields are **independent**, and their energy stays near the source.
 
 </div>
 </div>
@@ -700,7 +754,7 @@ Time-varying fields ($\partial/\partial t \neq 0$)
 </div>
 </div>
 
-<p class="say small" mt-9>Each field makes the other, so energy can leave the circuit as an <span class="mark">electromagnetic wave</span>. This is what the test antenna receives at 3 m.</p>
+<p class="say small" mt-9>Each changing field induces the other, so energy can propagate away from the circuit as an <span class="mark">electromagnetic wave</span>. This is what the test antenna receives at 3 m.</p>
 
 <!--
 Clock 0:46 to 0:48 (2 min).
@@ -715,7 +769,7 @@ glow: left
 
 <div class="eyebrow">Summary</div>
 
-# How Much Voltage Reaches the Sensor?
+# Summary: Voltage Induced in the Sensor Lead
 
 <div class="compact mt-4">
 
@@ -755,7 +809,7 @@ clicks: 3
 
 <div class="eyebrow">Self-Check · Mutual inductance</div>
 
-# Review Question: Actuator Cable
+# Review Question: Inductance
 
 <div class="try mt-3" text-base>
 

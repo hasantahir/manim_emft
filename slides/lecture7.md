@@ -37,8 +37,8 @@ chrome: false
 OUTLINE (50 minutes). The whole lecture answers one question: where does the return current flow in the ground plane of our board, and what happens if the plane is cut?
 
 - 0:00 to 0:04  The problem: students sketch the return current at two frequencies.
-- 0:04 to 0:15  Four boundary conditions and two special cases.
-- 0:15 to 0:37  Laplace's equation, images, the return current, measured slots in a plane.
+- 0:04 to 0:13  Four boundary conditions and two special cases.
+- 0:13 to 0:37  Laplace's equation and its properties, images, the return current, measured slots in a plane.
 - 0:37 to 0:48  Finite differences; experiment with a resistive sheet.
 - 0:48 to 0:50  Summary and link to Lecture 8.
 
@@ -53,7 +53,7 @@ glow: right
 
 <div class="eyebrow">Problem · A two-layer board</div>
 
-# Return Current in a Ground Plane
+# Return Current in a Plane
 
 <div class="mt-2 text-center">
 <img :src="'figures/lecture7/return-sketch.svg'" class="fig" style="height: 255px" alt="Two views of the same circuit board from above. A U-shaped trace leads from the clock to the load over a solid ground plane. Students draw the return current at 1 kHz and at 30 MHz.">
@@ -86,7 +86,7 @@ glow: left
 
 <div class="eyebrow">Boundary Conditions · Derivation</div>
 
-# Four Boundary Conditions
+# Electromagnetic Boundary Conditions
 
 <img :src="'figures/lecture7/pillbox.svg'" class="fig mt-1" style="height: 165px" alt="An interface between medium 1 and medium 2 with surface charge rho_s. A Gaussian pillbox and thin rectangular Amperian loop straddle the boundary as height delta h shrinks to zero.">
 
@@ -102,7 +102,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:04 to 0:10 (6 min).
+Clock 0:04 to 0:09 (5 min).
 Do one row in detail, for example Faraday, and let them do Ampère.
 At the surface of a material the fields jump, so derivatives do not exist there. This is why we go back to the integral laws of Lecture 2.
 When the height goes to zero, the loop encloses no more flux and the pillbox no more volume charge. Only a surface charge or a surface current can remain.
@@ -117,7 +117,7 @@ glow: right
 
 <div class="eyebrow">Boundary Conditions · Two special cases</div>
 
-# Dielectrics and Metals
+# Dielectric and Conductor Boundaries
 
 <div class="grid grid-cols-2 gap-8 mt-3 items-start">
 <div>
@@ -157,7 +157,7 @@ $\vec{E}$ is **perpendicular** to the metal, $\vec{H}$ is **parallel** to it, an
 </div>
 
 <!--
-Clock 0:10 to 0:15 (5 min).
+Clock 0:09 to 0:13 (4 min).
 The right-hand case is the one we need today. If we know H at the surface of the ground plane, we know the current in it.
 It is also the wall current of Lecture 6: a slot radiates when it lies across this current.
 Our copper plane at 30 MHz is about three skin depths thick, so treating it as a perfect conductor is a good approximation.
@@ -224,9 +224,53 @@ $$E_r = -\frac{dV}{dr} = \frac{V_0}{r\ln(b/a)}, \qquad Q' = \varepsilon E_r(a)\c
 </div>
 
 <!--
-Clock 0:15 to 0:21 (6 min).
+Clock 0:13 to 0:18 (5 min).
 The recipe is always the same: write the equation in suitable coordinates, integrate, use the boundary values, differentiate to get E, then find the charge.
 The cables of our product are of this kind. Lecture 10 uses the capacitance between a cable and its surroundings.
+-->
+
+---
+part: 2
+glow: left
+---
+
+<div class="eyebrow">Laplace &amp; Images · Mathematics</div>
+
+# Properties of Laplace's Equation
+
+<div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-3 items-center">
+<div>
+<img :src="'figures/lecture7/laplace-surface.svg'" class="fig" style="width: 465px" alt="The potential between two electrodes and a frame at zero volts, drawn as a height in 3D. It rises smoothly to the first electrode and falls smoothly to the second, without any other peak or valley. A ring marks points at equal distance from a dot; the average potential on the ring equals the potential at the dot.">
+<div class="math text-center" text-base mt-1>
+
+Height: the potential $V(x, y)$ between two electrodes
+
+</div>
+</div>
+<div class="math" text-base>
+
+<div class="label">Average value</div>
+
+Where $\nabla^2 V = 0$, the potential at a point is the **average** of the potential on any circle or sphere round it. Finite differences use this property.
+
+<div class="label" mt-3>No maximum between the conductors</div>
+
+An average is never above the largest value, so the highest $V$ and the **strongest field** occur **at a surface**. Electrical breakdown starts there.
+
+<div class="label" mt-3>Uniqueness</div>
+
+The charges and the boundary values determine **one** field. Image charges, numerical methods and measurements must therefore agree.
+
+</div>
+</div>
+
+<!--
+Clock 0:18 to 0:21 (3 min).
+Read the picture: the height is the potential. It behaves like a stretched membrane fixed at the frame and at the two electrodes.
+The ring and the dot show the average property. The average round the ring is equal to the value at the dot.
+Uniqueness in one line: the difference of two solutions satisfies Laplace's equation and is zero on the whole boundary, so its maximum and its minimum are both zero.
+Three methods in this lecture rely on it: images, finite differences and the resistive sheet.
+The field maximum: each component of E also satisfies Laplace's equation, so the magnitude of E has no maximum inside a charge-free region.
 -->
 
 ---
@@ -243,9 +287,9 @@ glow: right
 <div class="grid grid-cols-2 gap-8 mt-4" text-base>
 <div>
 
-<div class="label">Why this is allowed: uniqueness</div>
+<div class="label">Why the result is exact: uniqueness</div>
 
-Any potential $V$ that satisfies $\nabla^2 V = -\rho_v/\varepsilon$ inside a region **and** matches the boundary values is the **only** solution. The two charges make $V = 0$ on the plane $z = 0$, so above the plane the solution is exact.
+The charge and its image give $V = 0$ on the plane $z = 0$, and above the plane the charge is the same. Both conditions of the real problem are satisfied, so the solution above the plane is **the** solution.
 
 </div>
 <div>
@@ -268,18 +312,18 @@ Reading: Paul et al. App. B, section B.7, pp. 741 to 744.
 layout: video
 part: 2
 video: /videos/part4/P4-38-MethodOfImages.mp4
-vtitle: Building the image solution
+vtitle: Field of the image solution
 ---
 
-<div class="eyebrow">Laplace &amp; Images · The field lines</div>
+<div class="eyebrow">Laplace &amp; Images · Field lines</div>
 
-# Building the Image Solution
+# Field of the Image Solution
 
 ::right::
 
 <div class="label">What to watch</div>
 
-Adding the opposite image at $-h$ bends every field line until it meets the plane at **$90^\circ$**, as the boundary condition requires.
+With the opposite image charge at $-h$, $\vec{E}$ is **perpendicular** to the plane at every point of it, as the boundary condition requires.
 
 <div class="label" mt-4>For currents too</div>
 
@@ -298,7 +342,7 @@ clicks: 3
 
 <div class="eyebrow">Laplace &amp; Images · Derivation</div>
 
-# The Return Current Below a Trace
+# Return Current Density Below a Trace
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -352,7 +396,7 @@ glow: left
 
 <div class="eyebrow">Laplace &amp; Images · Result</div>
 
-# The Return Current on Our Board
+# Return Current at 1 kHz and 30 MHz
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-3 items-center">
 <div>
@@ -391,7 +435,7 @@ glow: right
 
 <div class="eyebrow">Laplace &amp; Images · Measurement</div>
 
-# A Slot in the Ground Plane
+# Effect of a Slot in the Ground Plane
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-2 items-center">
 <div>
@@ -439,7 +483,7 @@ clicks: 4
 
 <div class="eyebrow">Numerical Solution · Derivation</div>
 
-# Finite Differences
+# The Finite-Difference Method
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
 <div>
@@ -501,18 +545,18 @@ Ask: what does the error do if we halve the grid spacing? It falls to a quarter,
 layout: video
 part: 3
 video: /videos/part4/P4-36-LaplaceRelaxation.mp4
-vtitle: Watching a finite-difference grid relax
+vtitle: Iterative solution on a finite-difference grid
 ---
 
 <div class="eyebrow">Numerical Solution · A shielded channel</div>
 
-# Relaxation on a Grid
+# Iterative Solution of Laplace's Equation
 
 ::right::
 
 <div class="label">What to watch</div>
 
-Starting from zero inside a rectangular shielded channel with a fixed top voltage, every point is replaced by the average of its neighbours, again and again, until nothing changes.
+Starting from zero inside a rectangular shielded channel with a fixed top voltage, every point is replaced by the average of its neighbours. This is repeated until the values converge.
 
 <div class="label" mt-4>Field solvers in industry</div>
 
@@ -535,7 +579,7 @@ clicks: 1
 
 <div class="eyebrow">Numerical Solution · Experiment</div>
 
-# The 5 V Line on a Real Sheet
+# Equipotential Measurement
 
 <div class="say small" mt-4>
 
@@ -586,7 +630,7 @@ glow: right
 
 <div class="eyebrow">Summary</div>
 
-# Where Does the Return Current Flow?
+# Summary: Return Current Distribution
 
 <div class="compact mt-4">
 
@@ -600,7 +644,7 @@ glow: right
 
 <div class="say small mt-7 text-center">
 
-A solid plane keeps signal and return together. A slot separates them.<br>Next: <span class="mark">the radio should radiate, but 38% of its power comes back. Why?</span>
+A solid plane keeps signal and return together. A slot separates them.<br>Next: <span class="mark">the radio should radiate, but 38% of its power is reflected. Why?</span>
 
 </div>
 
@@ -626,7 +670,7 @@ clicks: 3
 
 <div class="eyebrow">Self-Check · Refraction and return current</div>
 
-# Review Question: Two Boundaries
+# Review Question: Boundaries
 
 <div class="try mt-3" text-base>
 

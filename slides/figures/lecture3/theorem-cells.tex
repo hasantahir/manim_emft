@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\begin{document}
+% Why only the boundary remains: contributions on shared walls and shared edges cancel in pairs.
+\begin{tikzpicture}[cell/.style={ink!35, line width=0.8pt},
+    inn/.style={ink!45, line width=1.1pt, -{Stealth[length=4.5pt]}},
+    oout/.style={teal, line width=2.6pt, -{Stealth[length=9pt]}}]
+  % divergence theorem: outward flux of each cell
+  \fill[fog!60] (0,0) rectangle (6,4.5);
+  \draw[cell] (0,0) grid[step=1.5] (6,4.5);
+  \foreach \x in {1.5,3,4.5} \foreach \y in {0.75,2.25,3.75} { \draw[inn] (\x-0.06,\y+0.14) -- ++(0.46,0); \draw[inn] (\x+0.06,\y-0.14) -- ++(-0.46,0); }
+  \foreach \y in {1.5,3} \foreach \x in {0.75,2.25,3.75,5.25} { \draw[inn] (\x+0.14,\y-0.06) -- ++(0,0.46); \draw[inn] (\x-0.14,\y+0.06) -- ++(0,-0.46); }
+  \draw[ink, line width=2pt] (0,0) rectangle (6,4.5);
+  \foreach \y in {0.75,2.25,3.75} { \draw[oout] (6,\y) -- ++(0.75,0); \draw[oout] (0,\y) -- ++(-0.75,0); }
+  \foreach \x in {0.75,2.25,3.75,5.25} { \draw[oout] (\x,4.5) -- ++(0,0.75); \draw[oout] (\x,0) -- ++(0,-0.75); }
+  % Stokes' theorem: circulation of each cell
+  \begin{scope}[xshift=10cm]
+    \fill[fog!60] (0,0) rectangle (6,4.5);
+    \draw[cell] (0,0) grid[step=1.5] (6,4.5);
+    \foreach \i in {0,...,3} \foreach \j in {0,...,2} {
+      \begin{scope}[shift={(1.5*\i,1.5*\j)}]
+        \draw[inn] (0.35,0.17) -- (1.15,0.17); \draw[inn] (1.33,0.35) -- (1.33,1.15);
+        \draw[inn] (1.15,1.33) -- (0.35,1.33); \draw[inn] (0.17,1.15) -- (0.17,0.35);
+      \end{scope} }
+    \draw[teal, line width=2.8pt, postaction={decorate}, decoration={markings, mark=between positions 0.09 and 0.97 step 0.1428 with {\arrow{Stealth[length=10pt]}}}] (0,0) -- (6,0) -- (6,4.5) -- (0,4.5) -- cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{document}

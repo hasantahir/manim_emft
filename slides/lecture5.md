@@ -39,7 +39,7 @@ OUTLINE (50 minutes). The whole lecture answers one question: does the field pas
 - 0:00 to 0:05  The problem: students sketch the field inside the wall at three frequencies.
 - 0:05 to 0:17  Complex propagation constant; attenuation in decibels.
 - 0:17 to 0:25  Loss tangent; how far a 2.4 GHz wave travels in the human body.
-- 0:25 to 0:48  Skin depth: experiment, derivation, the aluminium wall, real hardware, resistance at high frequency.
+- 0:25 to 0:48  Skin depth: experiment, derivation, the aluminium wall, common conductors, AC resistance.
 - 0:48 to 0:50  Summary and link to Lecture 6.
 
 If time runs short, skip the last two rows of the hardware table.
@@ -53,7 +53,7 @@ glow: right
 
 <div class="eyebrow">Problem · The enclosure wall</div>
 
-# One Millimetre of Aluminium
+# Attenuation in Aluminium
 
 <div class="mt-2 text-center">
 <img :src="'figures/lecture5/al-wall-sketch.svg'" class="fig" style="height: 235px" alt="Three empty graphs of field amplitude against depth in 1 mm of aluminium, at 50 Hz, 100 kHz and 30 MHz. The amplitude at the front surface is 1. Students draw the curves.">
@@ -67,7 +67,7 @@ The enclosure of our product is $1\ \text{mm}$ thick. Inside it there is a mains
 </div>
 <div class="try" text-lg>
 
-**Sketch the field amplitude** inside the wall at each frequency. How much is left after $1\ \text{mm}$?
+**Sketch the field amplitude** inside the wall at each frequency. What fraction remains after $1\ \text{mm}$?
 
 </div>
 </div>
@@ -160,17 +160,21 @@ vtitle: Complex propagation constant as a helix
 
 <div class="eyebrow">Complex Propagation · Two factors</div>
 
-# Decay and Rotation Together
+# Attenuation and Phase of a Lossy Wave
 
 ::right::
 
 <div class="label">What to watch</div>
 
-The factor $e^{-j\beta z}$ turns once per wavelength, $\lambda = 2\pi/\beta$. The factor $e^{-\alpha z}$ makes the radius smaller.
+The factor $e^{-j\beta z}$ rotates the phasor by $2\pi$ in each wavelength, $\lambda = 2\pi/\beta$. The factor $e^{-\alpha z}$ reduces its amplitude.
 
 <div class="label" mt-4>What we measure</div>
 
 $$E_x(z,t) = E_0\,e^{-\alpha z}\cos(\omega t - \beta z)$$
+
+<div class="label" mt-4>Physical meaning</div>
+
+One complex number $\gamma = \alpha + j\beta$ describes two effects: $\alpha$ is the attenuation, energy converted to heat, and $\beta$ is the phase delay.
 
 <!--
 Clock 0:12 to 0:14 (2 min).
@@ -223,7 +227,7 @@ glow: right
 
 <div class="muted" text-base mt-1>
 
-Energy is lost when free charges move, and when molecules turn with the field. The **loss tangent** $\tan\delta_\ell = \dfrac{\sigma}{\omega\varepsilon}$ combines both in one effective $\sigma$.
+Energy is lost when free charges move, and when molecules align with a changing field. The **loss tangent** $\tan\delta_\ell = \dfrac{\sigma}{\omega\varepsilon}$ combines both in one effective $\sigma$.
 
 </div>
 
@@ -256,7 +260,7 @@ clicks: 1
 
 <div class="eyebrow">Loss Tangent · Exercise</div>
 
-# A 2.4 GHz Wave in Body Tissue
+# Attenuation in Muscle Tissue
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -288,7 +292,7 @@ The exact formula gives the same depth to within $1\%$. The approximation is goo
 
 <div class="say small mt-6 text-center">
 
-The Wi-Fi signal goes <span class="mark">around a person</span>, not through.
+The signal reaches the receiver <span class="mark">round the body</span>, by reflection and diffraction.
 
 </div>
 
@@ -309,7 +313,7 @@ clicks: 1
 
 <div class="eyebrow">Skin Depth · Experiment</div>
 
-# A Magnet Falls Through Copper
+# Eddy Currents in a Copper Tube
 
 <div class="say small" mt-4>
 
@@ -338,7 +342,7 @@ copper: ______ s
 
 The moving magnet induces **eddy currents** in the copper, and their field opposes the change (Faraday and Lenz).
 
-A wave that enters metal meets the same currents. They cancel the field **deeper inside**, and only a thin layer at the surface carries field and current.
+A wave that enters metal induces the same kind of current. Its field opposes the incident field, so the total field decreases with depth and only a thin layer at the surface carries current.
 
 </div>
 </div>
@@ -394,7 +398,7 @@ $$\sqrt{j} = e^{j\pi/4} = \frac{1+j}{\sqrt{2}} \;\implies\; \gamma \approx (1+j)
 </div>
 <div class="dwhy">
 
-**2. Evaluate $\sqrt{j}$:** gives $\alpha = \beta = \sqrt{\pi f\mu\sigma}$ (decay and phase change at the same rate)
+**2. Evaluate $\sqrt{j} = (1+j)/\sqrt{2}$, a rotation by $45^\circ$:** $\alpha = \beta = \sqrt{\pi f\mu\sigma}$. In one wavelength the field falls to $e^{-2\pi} = 0.2\%$
 
 </div>
 </div>
@@ -470,7 +474,7 @@ glow: left
 
 <div class="eyebrow">Skin Depth · Numbers for design</div>
 
-# Skin Depth in Common Hardware
+# Skin Depth of Common Conductors
 
 <div class="compact mt-4">
 
@@ -516,53 +520,29 @@ glow: right
 
 <div class="eyebrow">Skin Depth · Current in a wire</div>
 
-# Resistance at High Frequency
+# AC Resistance of a Round Wire
 
 <div class="mt-1 text-center">
-<img :src="'figures3d/lecture5/skin-depth-wires.webp'" class="fig" style="height: 150px" alt="Four copper wires of 2 mm diameter, cut in half along the axis. The top surface shows the current density: flat at 1 kHz, slightly lower in the middle at 10 kHz, and a deep crater with thin walls at 100 kHz and 1 MHz, where the current flows only near the surface. A black ring marks the skin depth.">
+<img :src="'figures/lecture5/skin-wires.svg'" class="fig" style="height: 286px" alt="Four copper wires of 2 mm diameter with a quarter cut away. The colour of the cut faces is the current density relative to the surface. At 1 kHz the colour is uniform. At 10 kHz the centre carries 77 percent of the surface value. At 100 kHz the current is in an outer layer, with 5 percent at the centre. At 1 MHz it is in a very thin layer at the surface. Below each wire a graph shows the current density against radius, with the skin depth and the ratio of AC to DC resistance: 1.00, 1.10, 2.66 and 7.82.">
 </div>
 
-<div class="grid grid-cols-4 text-center text-sm" style="width: 680px; margin: 0 auto; color: var(--ink-muted); line-height: 1.3">
-<div>
+<div class="grid grid-cols-2 gap-10 mt-2">
+<div text-base>
 
-1 kHz<br>$\delta = 2.1$ mm
-
-</div>
-<div>
-
-10 kHz<br>$\delta = 0.66$ mm
+Colour and graphs: current density in a copper wire of $2\ \text{mm}$ diameter, $|J(r)/J(a)| = |J_0(kr)/J_0(ka)|$ with $k = (1-j)/\delta$.
 
 </div>
-<div>
+<div text-base>
 
-100 kHz<br>$\delta = 0.21$ mm
-
-</div>
-<div>
-
-1 MHz<br>$\delta = 0.066$ mm
-
-</div>
-</div>
-
-<div class="grid grid-cols-2 gap-10 mt-1">
-<div text-lg>
-
-The height shows the current density in a copper wire of $2\ \text{mm}$ diameter. For a radius $a \gg \delta$, $\;R_{\text{AC}}/R_{\text{DC}} \approx a/(2\delta)$.
-
-</div>
-<div text-lg>
-
-At $1\ \text{MHz}$ the resistance is about **8 times** the DC value.
-
-Power converters use **litz wire**, many thin insulated strands, each thinner than $\delta$.
+For $a \gg \delta$ the current flows in a layer about $\delta$ thick, so $R_{\text{AC}}/R_{\text{DC}} \approx a/(2\delta)$. **Litz wire** uses many insulated strands, each thinner than $\delta$.
 
 </div>
 </div>
 
 <!--
 Clock 0:45 to 0:48 (3 min).
-Read the picture: the top surface is a graph of current density across the wire. The black ring is one skin depth below the surface.
+Read the picture: the colour on the cut faces is the current density compared with the surface value, on one scale for all four wires. The graph below each wire shows the same numbers along a radius.
+J0 is the Bessel function of order zero, the solution of the skin effect equation in a round wire. Students do not need it for the examination. At 1 kHz the current is uniform, because the radius of 1 mm is half a skin depth.
 A thicker wire does not help much at high frequency, because the resistance falls only with the circumference and not with the area.
 At 1 MHz, a / 2 delta is 1000 / 132 = 7.6; with the correction for a round wire it is 7.8.
 Reading: Ott (2009) section 5.5.3.
@@ -575,7 +555,7 @@ glow: left
 
 <div class="eyebrow">Summary</div>
 
-# How Far Does the Field Enter?
+# Summary: Penetration Depth
 
 <div class="compact mt-4">
 
@@ -589,7 +569,7 @@ glow: left
 
 <div class="say small mt-7 text-center">
 
-At $30\ \text{MHz}$ our wall is 64 skin depths thick, so no field passes through the metal.<br>Next: <span class="mark">the product fails at 30 MHz, so how does the field get out?</span>
+At $30\ \text{MHz}$ our wall is 64 skin depths thick, so no field passes through the metal.<br>Next: <span class="mark">the product fails at 30 MHz, so by which path does the field leave the enclosure?</span>
 
 </div>
 
@@ -614,7 +594,7 @@ clicks: 3
 
 <div class="eyebrow">Self-Check · Skin depth and impedance</div>
 
-# Review Question: 4 MHz Wall
+# Review Question: Shielding Wall
 
 <div class="try mt-3" text-base>
 

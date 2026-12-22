@@ -54,7 +54,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · The emissions limit</div>
 
-# The Power Behind 100 µV/m
+# Field and Power at the Limit
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -83,12 +83,12 @@ To find it we need three things: that fields travel as waves, how E and H are re
 layout: video
 part: 1
 video: /videos/part3/P3-20-LeapfrogWave-Blender.mp4
-vtitle: E and H regenerate each other
+vtitle: Coupling of E and H in a wave
 ---
 
 <div class="eyebrow">The Wave Equation · Two curl equations</div>
 
-# E and H Regenerate Each Other
+# Coupling of E and H in a Wave
 
 ::right::
 
@@ -98,7 +98,7 @@ A solution of the two curl equations in small steps. Where <span class="hfield">
 
 <div class="label" mt-4>Why it matters</div>
 
-Neither field can travel alone. A clock edge on a board starts both, and they leave the board together.
+Neither field can propagate alone. A fast clock edge on a board produces both, and they propagate away from the board together.
 
 <!--
 Clock 0:03 to 0:05 (2 min).
@@ -193,7 +193,7 @@ glow: left
 
 <div class="eyebrow">Plane Waves · The model</div>
 
-# Far From a Source, a Wave Looks Flat
+# The Plane-Wave Approximation
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -201,7 +201,7 @@ glow: left
 </div>
 <div text-lg>
 
-A real source sends out **spherical** waves. Far away, a small patch of the sphere is almost flat.
+A real source radiates **spherical** waves. Far away, a small patch of the sphere is almost flat.
 
 A **uniform plane wave** is the model for this patch. Its fields depend only on $z$ and $t$:
 
@@ -226,7 +226,7 @@ clicks: 4
 
 <div class="eyebrow">Plane Waves · Derivation</div>
 
-# Plane Waves Are Transverse
+# Transverse Nature of Plane Waves
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -291,9 +291,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Plane Waves · Reading the picture</div>
+<div class="eyebrow">Plane Waves · Space and time</div>
 
-# Speed and Wavelength
+# Phase Velocity and Wavelength
 
 <div class="mt-1 text-center">
 <img :src="'figures3d/lecture4/plane-wave-3d.webp'" class="fig" style="height: 215px" alt="A 3D view of a uniform plane wave over two wavelengths. Red electric field arrows oscillate vertically and blue magnetic field arrows horizontally, in phase and at right angles to each other and to the direction of travel. Two grey outlines mark wavefronts one wavelength apart.">
@@ -302,7 +302,7 @@ glow: left
 <div class="grid grid-cols-2 gap-10 mt-3">
 <div text-base>
 
-Follow one crest, $\omega t - \beta z = \text{const}$:
+A point of constant phase, $\omega t - \beta z = \text{const}$, moves at the phase velocity:
 
 $$u_p = \frac{\omega}{\beta} = \frac{1}{\sqrt{\mu\varepsilon}} = \frac{c}{\sqrt{\mu_r\varepsilon_r}}, \qquad \lambda = \frac{2\pi}{\beta} = \frac{u_p}{f}$$
 
@@ -333,7 +333,7 @@ clicks: 1
 
 <div class="eyebrow">Plane Waves · Experiment</div>
 
-# A Polariser at 45°
+# Polarisation and a Wire Grid
 
 <div class="say small" mt-4>
 
@@ -447,7 +447,7 @@ clicks: 1
 
 <div class="eyebrow">Impedance &amp; Power · Direction of travel</div>
 
-# H in a Backward Wave
+# H Field of a Backward Wave
 
 <div class="say small" mt-4>
 
@@ -480,7 +480,7 @@ vtitle: The Poynting vector
 
 <div class="eyebrow">Impedance &amp; Power · The Poynting vector</div>
 
-# Power in a Wave
+# The Poynting Vector
 
 ::right::
 
@@ -488,15 +488,21 @@ $$\vec{S}(t) = \vec{E}(t)\times\vec{H}(t) \quad\left[\text{W/m}^2\right]$$
 
 <div class="label" mt-3>What to watch</div>
 
-$\vec{E}$ and $\vec{H}$ change sign together, so their product $\vec{E}\times\vec{H}$ always points **forward**.
+$\vec{E}$ and $\vec{H}$ change sign together, so $\vec{E}\times\vec{H}$ always points in the direction of propagation.
 
 <div class="label" mt-3>Time-average power density</div>
 
 $$\vec{S}_{\text{av}} = \frac{1}{2}\operatorname{Re}\!\left(\tilde{\vec{E}}\times\tilde{\vec{H}}^*\right) = \hat{z}\,\frac{|E_0|^2}{2\eta}$$
 
+<div class="label" mt-3>Fields add, powers do not</div>
+
+Maxwell's equations are **linear**, but power depends on $E^2$. Two equal fields in phase give twice the field and **four times** the power, $+6\ \text{dB}$.
+
 <!--
 Clock 0:36 to 0:38 (2 min).
-Play once without talking. Compare the last formula with the power in a resistor for a peak voltage V: V squared over 2R.
+Play once without talking. The 6 dB is a real case: in the emissions chamber the wave reflected by the floor can add in phase with the direct wave.
+Two readings in decibels cannot be added. Convert them to volts per metre, add the fields with their phases, and convert back.
+Compare the formula for the average with the power in a resistor for a peak voltage V: V squared over 2R.
 E0 is a peak value. With an rms value the factor 2 disappears: S = E squared over eta. Emissions limits are given in rms.
 -->
 
@@ -508,7 +514,7 @@ clicks: 4
 
 <div class="eyebrow">Impedance &amp; Power · Worked example</div>
 
-# The Field of a Wi-Fi Router at 3 m
+# Field Strength of a Wi-Fi Router at 3 m
 
 <div class="muted" text-sm mt-1>
 
@@ -628,7 +634,7 @@ glow: right
 
 <div class="eyebrow">Impedance &amp; Power · Near and far field</div>
 
-# Wave Impedance Near a Source
+# Wave Impedance in the Near Field
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -641,9 +647,9 @@ $E/H = 377\ \Omega$ holds only for $r > \lambda/2\pi$.
 At $30\ \text{MHz}$, $\lambda/2\pi = 1.6\ \text{m}$.
 
 - **The test antenna** at $3\ \text{m}$ is just in the far field.
-- **The enclosure wall**, $2\ \text{cm}$ from the board, is deep in the near field.
+- **The enclosure wall**, $2\ \text{cm}$ from the board, is well inside the near field.
 
-A current loop on the board makes mostly <span class="hfield">$\vec{H}$</span> there. A node with a high voltage makes mostly <span class="efield">$\vec{E}$</span>.
+A current loop on the board produces mainly <span class="hfield">$\vec{H}$</span> there. A node with a high voltage produces mainly <span class="efield">$\vec{E}$</span>.
 
 </div>
 </div>
@@ -668,7 +674,7 @@ glow: left
 
 <div class="eyebrow">Summary</div>
 
-# How Strong Is the Field at the Limit?
+# Summary: Field Strength and Radiated Power
 
 <div class="compact mt-4">
 
@@ -707,7 +713,7 @@ clicks: 3
 
 <div class="eyebrow">Self-Check · Backward plane wave</div>
 
-# Review Question: A Dielectric
+# Review Question: Plane Wave
 
 <div class="try mt-3" text-base>
 
