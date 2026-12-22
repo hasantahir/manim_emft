@@ -21,6 +21,7 @@ Manim and Blender animations of this repository.
 | Lecture 9: Antennas I, current to radiation | `lecture9.md` | 26 | 6 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 26 | 5 | `l10` |
 | Tutorial 4: USB 3.0 meets Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
+| Tutorial 5: one circuit, three boards (circuit boards and design tools) | `tutorial5.md` | 22 | 0 | `t5` |
 
 ## Run
 
@@ -31,7 +32,7 @@ make l1             # render Lecture 1 videos + build figures + compile slides
 make dev-l1         # present Lecture 1 live at http://localhost:3030 (o = overview, p = presenter view)
 make pdf-l1         # export tagged accessible PDF slides/lecture1.pdf
 make site           # build all 14 decks + landing page + handouts into slides/dist/
-make help           # full target list (l1..l10, t1..t4, QUALITY=l, BLENDER=1, etc.)
+make help           # full target list (l1..l10, t1..t5, QUALITY=l, BLENDER=1, etc.)
 ```
 
 Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).

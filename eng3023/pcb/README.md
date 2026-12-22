@@ -1,0 +1,20 @@
+# Tutorial 5: the clock circuit as KiCad boards
+
+One clock circuit laid out six times in KiCad 10, to show what a design rule check catches and what it misses.
+
+| Board (`boards/clock-*.kicad_pcb`) | Ground under the clock track | KiCad 10.0.9 design rule check | `return_path.py` |
+|---|---|---|---|
+| `1layer` | none, ground track 10 mm away | 0 errors | fails for all 150 mm |
+| `2layer-slot` | plane 1.6 mm below, cut by the motor supply | 0 errors | fails for 2 mm |
+| `2layer` | whole plane 1.6 mm below | 0 errors | passes |
+| `4layer` | whole plane on the next layer | 0 errors | passes |
+| `guarded` | as `2layer-slot`, with a rule area under the clock | 1 error: items not allowed | |
+| `faults` | as `2layer`, with three planted mistakes | short, edge clearance, missing connection | |
+
+- `boards.py OUT` writes the boards and `return_path.py BOARD` checks the ground under the clock track. Both need the
+  Python that ships with KiCad 10.
+- `return_current.py` calculates the return current and the loop inductance (needs numpy). The cut adds 7 nH.
+- `geometry.py` (KiCad's Python) and `figures.py` (numpy, contourpy) draw the figures of the tutorial as TikZ.
+
+Run KiCad's check from the command line with `kicad-cli pcb drc boards/clock-2layer-slot.kicad_pcb`.
+The students' copy is `slides/public/handouts/tutorial5-kicad-boards.zip`.

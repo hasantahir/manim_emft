@@ -60,6 +60,7 @@ labs, and design work.
 | **Lecture 9** | Antennas I: Current to Radiation | Accelerated charges, retarded potentials, Hertzian dipole | [Open deck](https://hasantahir.github.io/manim_emft/lecture9/) |
 | **Lecture 10** | Antennas II: Dipoles to Cables | Half-wave dipole, gain, arrays, DM/CM cable radiation, Friis | [Open deck](https://hasantahir.github.io/manim_emft/lecture10/) |
 | **Tutorial 4** | USB 3.0 Meets Wi-Fi | Case study: data spectrum, noise floor, connector bonding, range ([Intel 327216](https://www.usb.org/sites/default/files/327216.pdf)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial4/) |
+| **Tutorial 5** | One Circuit, Three Boards | Circuit boards and chips: return current, ground plane gaps, design rule checks, decoupling and shield cans, on real KiCad boards | [Open deck](https://hasantahir.github.io/manim_emft/tutorial5/) |
 
 ---
 
@@ -131,8 +132,8 @@ make site                  # build all 14 decks, landing page & handouts into sl
 make help                  # list every target and option
 ```
 
-Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial4`)
-or short alias (`l1`–`l10`, `t1`–`t4`). Run `make list` to see
+Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial5`)
+or short alias (`l1`–`l10`, `t1`–`t5`). Run `make list` to see
 all 14 decks with their video and figure counts.
 
 ```bash

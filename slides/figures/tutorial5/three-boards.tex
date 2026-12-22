@@ -1,0 +1,57 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\definecolor{copper}{HTML}{C98B5A}
+\definecolor{board}{HTML}{E4EBDD}
+\definecolor{supply}{HTML}{7B5EA7}
+\begin{document}
+\begin{tikzpicture}[line join=round, line cap=round]
+  \begin{scope}[shift={(0,0)}]
+  \fill[board] (-2.45,-0.48) rectangle (2.45,0);
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (-1.500,0.000) arc[start angle=115.0, end angle=65.0, radius=3.549];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (-1.500,0.000) arc[start angle=245.0, end angle=295.0, radius=3.549];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (-1.500,-0.000) arc[start angle=145.0, end angle=35.0, radius=1.831];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (-1.500,0.000) arc[start angle=215.0, end angle=325.0, radius=1.831];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (-1.500,0.000) arc[start angle=175.0, end angle=5.0, radius=1.506];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (-1.500,0.000) arc[start angle=185.0, end angle=355.0, radius=1.506];
+  \draw[hfield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=5pt]}}}] (-1.530,0.300) arc[start angle=90.0, end angle=-270.0, radius=0.300];
+  \draw[hfield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=5pt]}}}] (1.530,0.300) arc[start angle=90.0, end angle=450.0, radius=0.300];
+  \draw[hfield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=5pt]}}}] (-1.623,0.620) arc[start angle=90.0, end angle=-270.0, radius=0.620];
+  \draw[hfield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=5pt]}}}] (1.623,0.620) arc[start angle=90.0, end angle=450.0, radius=0.620];
+  \fill[ink] (-1.6400000000000001,-.02) rectangle (-1.3599999999999999,0.09);
+  \fill[copper!90!black] (1.26,-.02) rectangle (1.74,0.09);
+  \node[capt, font=\sffamily\bfseries] at (0,1.8) {one layer};
+  \node[lbl, font=\sffamily] at (0,-1.7) {$s = 10$ mm};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0)}]
+  \fill[board] (-1.9,-0.48) rectangle (1.9,0);
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (0.000,0.000) arc[start angle=30.0, end angle=0.0, radius=0.960];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (-0.000,0.000) arc[start angle=150.0, end angle=180.0, radius=0.960];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (0.000,0.000) arc[start angle=65.0, end angle=0.0, radius=0.530];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (0.000,0.000) arc[start angle=115.0, end angle=180.0, radius=0.530];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (0.000,0.000) arc[start angle=100.0, end angle=0.0, radius=0.487];
+  \draw[efield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}] (0.000,0.000) arc[start angle=80.0, end angle=180.0, radius=0.487];
+  \draw[hfield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.25 with {\arrow{Stealth[length=5pt]}}}] (0.000,0.268) arc[start angle=90.0, end angle=-270.0, radius=0.220];
+  \draw[hfield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.25 with {\arrow{Stealth[length=5pt]}}}] (0.000,0.713) arc[start angle=90.0, end angle=-270.0, radius=0.500];
+  \draw[copper!90!black, line width=2pt, line cap=butt] (-1.9,-0.5) -- (1.9,-0.5);
+  \fill[ink] (-.14,0) rectangle (.14,0.09);
+  \node[capt, font=\sffamily\bfseries] at (0,1.8) {two layers};
+  \node[lbl, font=\sffamily] at (0,-1.7) {$s = 1.6$ mm};
+  \end{scope}
+  \begin{scope}[shift={(9.3,0)}]
+  \fill[board] (-1.9,-0.48) rectangle (1.9,0);
+  \draw[efield, line width=1pt] (0.000,0.000) arc[start angle=30.0, end angle=0.0, radius=0.120];
+  \draw[efield, line width=1pt] (-0.000,0.000) arc[start angle=150.0, end angle=180.0, radius=0.120];
+  \draw[efield, line width=1pt] (0.000,0.000) arc[start angle=65.0, end angle=0.0, radius=0.066];
+  \draw[efield, line width=1pt] (0.000,0.000) arc[start angle=115.0, end angle=180.0, radius=0.066];
+  \draw[efield, line width=1pt] (0.000,0.000) arc[start angle=100.0, end angle=0.0, radius=0.061];
+  \draw[efield, line width=1pt] (0.000,0.000) arc[start angle=80.0, end angle=180.0, radius=0.061];
+  \draw[hfield, line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.25 with {\arrow{Stealth[length=5pt]}}}] (0.000,0.194) arc[start angle=90.0, end angle=-270.0, radius=0.120];
+  \draw[copper!90!black, line width=2pt, line cap=butt] (-1.9,-0.08) -- (1.9,-0.08);
+  \draw[copper!90!black, line width=2pt, line cap=butt] (-1.9,-0.44) -- (1.9,-0.44);
+  \draw[copper!90!black, line width=2pt, line cap=butt] (-1.9,-0.5) -- (1.9,-0.5);
+  \fill[ink] (-.14,0.015) rectangle (.14,0.105);
+  \node[capt, font=\sffamily\bfseries] at (0,1.8) {four layers};
+  \node[lbl, font=\sffamily] at (0,-1.7) {$s = 0.2$ mm};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
