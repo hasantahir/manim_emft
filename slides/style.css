@@ -485,7 +485,8 @@ pre,
   height: 1.4em;
 }
 
-/* ---- cover & end (projector-proof light Li brocade v3.4) ---- */
+/* ---- cover & end (plain) and the older brocade break and pattern slides ---- */
+.lec-plain,
 .lec-brocade {
   position: relative;
   background: var(--paper) !important;
@@ -499,7 +500,7 @@ pre,
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--bad-text);
+  color: var(--accent-text);
 }
 
 .cv-title {
