@@ -341,33 +341,28 @@ A $10\ \text{GHz}$ transmitter and receiver are crossed at 90°, and the meter r
 
 </div>
 
-<div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-6 items-start">
+<div class="grid grid-cols-[1fr_1.45fr] gap-4 mt-3 items-start">
 <div>
 <div class="label">What does the meter show?</div>
 <div class="mt-3">
 <Predict :mono="false" :options="['Still zero', 'A signal', 'More than without crossing']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
-<div text-lg>
-<div class="try">
-
-**Write down the meter reading**
-
-horns parallel: ______
-
-horns crossed: ______
-
-crossed, grid at 45°: ______
-
-</div>
-<div v-click="1" class="mt-4" text-base>
-
-The grid passes only the part of $\vec{E}$ perpendicular to its wires. That part, $E\cos 45°$, has a component along the receiver: $E\cos 45°\cos 45° = 0.5E$.
-
-**In an emissions test** the antenna measures both polarisations for the same reason.
-
+<div class="relative" style="height: 212px">
+<img :src="'figures/lecture4/wire-grid-question.svg'" v-show="!($nav.isPrintMode || $clicks >= 1)" class="fig" style="height: 212px" alt="A transmitting horn sends a wave with vertical electric field to a grid of wires at 45 degrees. The receiving horn behind the grid is turned by 90 degrees and receives only a horizontal electric field.">
+<img :src="'figures/lecture4/wire-grid-answer.svg'" v-show="$nav.isPrintMode || $clicks >= 1" class="fig" style="height: 212px" alt="The same horns and grid. Behind the grid the electric field is perpendicular to the wires, at 45 degrees, with the amplitude E cos 45 degrees. It has a component in the direction that the receiver accepts.">
 </div>
 </div>
+
+<div class="try mt-1" text-base>
+
+**Meter reading** &nbsp; horns parallel: ______ &nbsp;&nbsp; horns crossed: ______ &nbsp;&nbsp; crossed, grid at 45°: ______
+
+</div>
+<div v-click="1" class="mt-2" style="font-size: 0.95rem; line-height: 1.4">
+
+The grid passes only the part of $\vec{E}$ perpendicular to its wires. That part, $E\cos 45°$, has a component along the receiver: $E\cos 45°\cos 45° = 0.5E$. **In an emissions test** the antenna measures both polarisations for the same reason.
+
 </div>
 
 <!--

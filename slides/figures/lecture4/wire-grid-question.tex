@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{emc-style}
+\usepackage{graphicx}
+\begin{document}
+% Crossed 10 GHz horns with a wire grid at 45 degrees between them (question).
+% Picture and label positions: eng3023/blender/field_stills.py, scene grid-q.
+\begin{tikzpicture}[x=14.6cm, y=14.6cm]
+  \tikzset{tag/.style={lbl, font=\sffamily\Large}}
+  \path[use as bounding box] (-0.02,-0.005) rectangle (1.01,0.44);
+  \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=14.6cm]{lecture4/renders/grid-q.png}};
+  \input{lecture4/renders/grid-q-points}
+  \node[tag, anchor=north] at ($(tx)+(0,-0.05)$) {transmitter};
+  \node[tag, anchor=south west] at ($(ap)+(-0.03,0.015)$) {receiver};
+  \node[tag, anchor=north] at ($(gridb)+(-0.05,0.0)$) {wires at $45^\circ$};
+  \node[tag, text=efield, anchor=south] at ($(ei)+(0,0.01)$) {$\vec{E}$};
+  \node[tag, anchor=south west] at ($(et)+(-0.02,0.015)$) {\Large ?};
+  \node[tag, anchor=north east, align=right] at ($(acc)+(0.035,-0.005)$) {direction\\received};
+\end{tikzpicture}
+\end{document}

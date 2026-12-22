@@ -1,0 +1,35 @@
+% One layer (\layer = base, E or i) of the labels and graphs of clip_capacitive.py: 1280 x 720 pixels, origin at the upper left, y down.
+\documentclass[tikz]{standalone}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{093867}
+\definecolor{efield}{HTML}{C62828}
+\definecolor{teal}{HTML}{19595B}
+\definecolor{brown}{HTML}{7A4E00}
+\def\only#1#2{\edef\lya{#1}\edef\lyb{\layer}\ifx\lya\lyb#2\fi}
+\begin{document}
+\begin{tikzpicture}[x=0.75bp, y=-0.75bp, text=ink, every node/.style={inner sep=2pt},
+  big/.style={font=\sffamily\fontsize{25}{28}\selectfont}, ax/.style={draw=ink, line width=1.6bp, -{Stealth[length=9bp]}}]
+  \path[use as bounding box] (0,0) rectangle (1280,720);
+  \input{capacitive-points}
+  \only{E}{\node[big, text=efield, anchor=south] at (e) {$\vec{E}$};}
+  \only{i}{\node[big, text=brown, anchor=west] at ([xshift=9bp]i2) {$i_2$};}
+  \only{base}{
+  \node[big, anchor=south east] at ([xshift=45bp]s1) {source trace};
+  \node[big, anchor=west] at ([xshift=9bp]s2) {second trace};
+  \node[big, anchor=north west] at ([yshift=-6bp]gnd) {ground plane};
+  \begin{scope}[shift={(115,548)}]
+    \draw[ax] (0,140) -- (500,140) node[big, anchor=north east] {$t$};
+    \draw[ax] (0,140) -- (0,-28) node[big, anchor=east] {$v_1$};
+    \draw[teal, line width=3.4bp] plot file {capacitive-v.dat};
+  \end{scope}
+  \begin{scope}[shift={(760,548)}]
+    \draw[ax] (0,100) -- (500,100) node[big, anchor=north east] {$t$};
+    \draw[ax] (0,140) -- (0,-28) node[big, anchor=east] {$i_2$};
+    \draw[brown, line width=3.4bp] plot file {capacitive-i.dat};
+  \end{scope}
+  }
+\end{tikzpicture}
+\end{document}

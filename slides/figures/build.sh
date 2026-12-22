@@ -2,7 +2,8 @@
 # Builds every TikZ figure into an SVG for the slides.
 #   sh figures/build.sh            all lectures and tutorials
 #   sh figures/build.sh lecture1   one folder
-# Needs pdflatex (TeX Live: latex-extra, pictures, science) and pdf2svg.
+# Needs pdflatex (TeX Live: latex-extra, pictures, science) and pdf2svg. Figures with a rendered
+# picture also need python3 with Pillow (flatten_images.py keeps their background clear in the PDF export).
 # Each figures/<folder>/<name>.tex becomes public/figures/<folder>/<name>.svg.
 set -e
 cd "$(dirname "$0")"
@@ -23,6 +24,7 @@ for dir in $DIRS; do
     else
       pdftocairo -svg "$BUILD/$dir/$name.pdf" "$OUT/$dir/$name.svg"
     fi
+    grep -q "<mask" "$OUT/$dir/$name.svg" && python3 flatten_images.py "$OUT/$dir/$name.svg"
     echo "built $OUT/$dir/$name.svg"
   done
 done
