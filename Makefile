@@ -6,7 +6,7 @@
 #   make l2 BLENDER=1             # use Cycles 3D Blender renders for Lecture 2's 3D scenes
 #   make dev-l4                   # present Lecture 4 live in Slidev
 #   make pdf-l4                   # export tagged accessible Moodle PDF for Lecture 4
-#   make site                     # build full student portal (10 lectures, 4 tutorials + handouts)
+#   make site                     # build full student portal (10 lectures, 5 tutorials + handouts)
 #   make help                     # list all targets and options
 
 .DEFAULT_GOAL := help
@@ -344,7 +344,7 @@ handouts: $(HANDOUT_PDF) ## Build printable A4 student handouts (formula sheet, 
 captions: ## Regenerate WebVTT captions and video-transcripts.html
 	$(UV) run python slides/scripts/extract-captions.py
 
-site: figures handouts | $(NODE_LOCK) ## Build full student portal (10 lectures, 4 tutorials + landing page + handouts)
+site: figures handouts | $(NODE_LOCK) ## Build full student portal (10 lectures, 5 tutorials + landing page + handouts)
 	cd slides && $(NPM) run build:site
 
 pdfs: $(addprefix pdf-,$(DECKS)) ## Export tagged accessible Moodle PDFs for all 17 decks
@@ -388,7 +388,7 @@ help: ## Show this help
 	@echo "  make figures               Build all TikZ slide figures"
 	@echo "  make handouts              Compile printable A4 handouts (formula sheet, Smith chart)"
 	@echo "  make captions              Regenerate WebVTT captions and video-transcripts.html"
-	@echo "  make site                  Build full student portal (10 lectures, 4 tutorials + landing page)"
+	@echo "  make site                  Build full student portal (10 lectures, 5 tutorials + landing page)"
 	@echo "  make pdfs                  Export tagged accessible PDFs for all 17 decks"
 	@echo "  make check-contrast        Run WCAG 2.1 AA contrast audit across all 17 decks"
 	@echo "  make all                   Build all videos, figures, handouts, captions, and portal"

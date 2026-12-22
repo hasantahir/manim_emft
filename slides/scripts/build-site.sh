@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build the complete ENG3023 static course portal into slides/dist/:
-#   - all 10 lectures and 4 tutorials (each with --base ./); the revision decks are not published yet
+#   - all 10 lectures and 5 tutorials (each with --base ./); the revision decks are not published yet
 #   - the landing page (site/index.html)
 #   - printable handouts and animation transcripts (public/handouts/)
 set -e
