@@ -436,49 +436,22 @@ glow: left
 
 # Skin Depth in a Good Conductor
 
-<img :src="'figures3d/lecture5/skin-depth-wires.webp'" class="fig" style="height: 140px" alt="Four stubs of 2 mm diameter copper wire, cut in half along the axis. The top of each is a relief of the current density across the wire: flat at 1 kHz, slightly dished at 10 kHz, and a deep crater with thin walls at 100 kHz and 1 MHz, where the current flows only in a thin skin near the surface. A black ring marks the depth delta below the surface.">
+<img :src="'figures/lecture5/skin-wires.svg'" class="fig" style="height: 250px" alt="Four 2 mm diameter copper wires with a quarter cut away, at 1 kHz, 10 kHz, 100 kHz and 1 MHz. The cut faces are coloured by the current density relative to its value at the surface, on one colour scale from pale (0) to dark copper (1). At 1 kHz the whole cross-section is dark; at 10 kHz the centre is slightly paler; at 100 kHz and 1 MHz only a thin rim near the surface is coloured. Under each wire a graph of the current density across the diameter shows the same, with the skin depth (2.1, 0.66, 0.21 and 0.066 mm) and the ratio of AC to DC resistance (1.0, 1.1, 2.7 and 7.8).">
 
-<div class="grid grid-cols-4 text-center text-sm skin-labels" style="width: 560px; margin: -0.6rem auto 0; color: var(--ink-muted); line-height: 1.25">
+<div class="grid grid-cols-[1fr_1.35fr] gap-6 -mt-1 items-center">
 <div>
 
-1 kHz<br>$\delta = 2.1$ mm
-
-</div>
-<div>
-
-10 kHz<br>$\delta = 0.65$ mm
+The **skin depth** $\delta$ is the distance over which the amplitude falls to $1/e$ ($37\%$). In a good conductor $\alpha = \beta = 1/\delta$.
 
 </div>
 <div>
 
-100 kHz<br>$\delta = 0.21$ mm
-
-</div>
-<div>
-
-1 MHz<br>$\delta = 65\ \mu$m
+$$\delta = \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}},\qquad \eta = \frac{1 + j}{\sigma\delta},\qquad \lambda = 2\pi\delta$$
 
 </div>
 </div>
 
-<div class="grid grid-cols-2 gap-10 -mt-2 items-center">
-<div>
-
-The **skin depth** $\delta$ is the distance over which the amplitude falls to $1/e$ ($37\%$):
-
-$$\delta = \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
-
-</div>
-<div>
-
-In a good conductor $\alpha = \beta = 1/\delta$, so
-
-$$\eta = \frac{1 + j}{\sigma\delta},\qquad \lambda = 2\pi\delta$$
-
-</div>
-</div>
-
-<div class="say small mt-2">
+<div class="say small mt-1">
 
 Higher frequency, conductivity or permeability: thinner skin. Fields and currents in a conductor live within a few $\delta$ of its surface.
 
