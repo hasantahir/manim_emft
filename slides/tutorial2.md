@@ -238,6 +238,22 @@ Clock 0:15 to 0:27.
 -->
 
 ---
+part: 2
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# Check Both Solutions
+
+<Notebook name="l8_smith_match" params="R=60&X=30" poster="l8_smith_match-t2" title="Smith chart L-network for 60 + j30 ohm" />
+
+<!--
+Preset to Problem 3: 60 + j30 ohm. Students set the element types and values from their own answers and check that the point lands at the centre, then switch on the textbook solutions.
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l8_smith_match.py on the lecture PC.
+-->
+
+---
 layout: section
 no: 3
 chrome: false

@@ -839,6 +839,22 @@ Clock 0:45 to 0:48 (3 min).
 
 ---
 part: 4
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# Relax the Grid Yourself
+
+<Notebook name="l7_laplace_relaxation" title="Laplace relaxation against the series solution" />
+
+<!--
+3 to 5 minutes, right after the hand exercise. Step the sweeps from 0: the potential creeps in from the lid and the red E arrows appear. Read the centre value approaching 0.25 V0. Switch to SOR: the same answer in a few per cent of the sweeps. Ask why it must be the same answer (uniqueness).
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l7_laplace_relaxation.py on the lecture PC.
+-->
+
+---
+part: 4
 glow: right
 ---
 

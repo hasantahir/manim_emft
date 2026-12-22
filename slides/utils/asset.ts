@@ -18,7 +18,9 @@ export function videoAsset(path?: string): string | undefined {
   if (!path) return undefined
   if (/^(https?:)?\/\//.test(path) || path.startsWith('data:')) return path
   const remoteBase = (import.meta.env.VITE_VIDEO_BASE_URL || '').trim().replace(/\/+$/, '')
-  if (!remoteBase) return asset(path)
+  // Only the big lecture videos under videos/ are hosted remotely; short clips kept in git
+  // (videos3d/) always load locally.
+  if (!remoteBase || !/^\/?videos\//.test(path)) return asset(path)
 
   const rel = path.replace(/^\/?videos\//, '').replace(/^\/+/, '')
   const isFlat = import.meta.env.VITE_VIDEO_FLAT === '1'

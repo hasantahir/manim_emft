@@ -12,3 +12,6 @@ public/videos/external/
 # (unzip slides-videos.zip from the project files into public/videos/)
 !/public/videos/
 public/videos/**/*.mp4
+# marimo notebooks: built by notebooks/build.sh; only the still images are tracked
+public/notebooks/*
+!public/notebooks/posters/

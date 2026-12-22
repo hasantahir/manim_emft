@@ -96,6 +96,10 @@ MANIFEST=(
   "part6|P6-59-TwoElementArray-Blender|l6_antennas|TwoElementArray|1"
   "part6|P6-60-CommonModeRadiation-Blender|l6_antennas|CommonModeRadiation|1"
   "part6|P6-61-FriisLink|l6_antennas|FriisLink|0"
+  "tutorial3|T3-1-BoxMode|t3_package|BoxMode|0"
+  "tutorial3|T3-2-DifferentialPickup|t3_package|DifferentialPickup|0"
+  "tutorial3|T3-3-CouplingMap|t3_package|CouplingMap|0"
+  "tutorial3|T3-4-AvoidedCrossing|t3_package|AvoidedCrossing|0"
 )
 
 copied=0

@@ -219,7 +219,7 @@ glow: right
 
 # A Plane Wave in a Lossy Medium
 
-<img :src="'figures/lecture5/lossy-wave.svg'" class="fig mt-2" style="height: 230px" alt="A red cosine wave E_x of z whose amplitude decays between gold dashed envelopes plus and minus E_0 e to the minus alpha z. A pale grey lossless cosine of constant amplitude E_0 is drawn behind it for comparison.">
+<img :src="'figures3d/lecture5/lossy-wave-3d.webp'" class="fig mt-2" style="height: 230px" alt="A 3D view of a plane wave entering a lossy medium (loss tangent 0.3) through a framed entry face, over two wavelengths. Red electric field arrows and blue magnetic field arrows shrink with depth between grey envelope curves plus and minus E_0 e to the minus alpha z; the magnetic field lags the electric field slightly. A black marker on the pale floor shows the depth z = delta.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -436,13 +436,40 @@ glow: left
 
 # Skin Depth in a Good Conductor
 
-<div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-2 items-center">
-  <img :src="'figures/lecture5/skin-depth.svg'" class="fig" style="height: 270px" alt="Inside a shaded good conductor the field magnitude, red, decays as E_0 e to the minus z over delta. Dashed guides mark E_0 over e at z = delta; 2 delta and 3 delta are also marked. A note reads 37 percent at delta, 14 percent at 2 delta, 5 percent at 3 delta.">
-  <div>
+<img :src="'figures3d/lecture5/skin-depth-wires.webp'" class="fig" style="height: 140px" alt="Four stubs of 2 mm diameter copper wire, cut in half along the axis. The top of each is a relief of the current density across the wire: flat at 1 kHz, slightly dished at 10 kHz, and a deep crater with thin walls at 100 kHz and 1 MHz, where the current flows only in a thin skin near the surface. A black ring marks the depth delta below the surface.">
+
+<div class="grid grid-cols-4 text-center text-sm skin-labels" style="width: 560px; margin: -0.6rem auto 0; color: var(--ink-muted); line-height: 1.25">
+<div>
+
+1 kHz<br>$\delta = 2.1$ mm
+
+</div>
+<div>
+
+10 kHz<br>$\delta = 0.65$ mm
+
+</div>
+<div>
+
+100 kHz<br>$\delta = 0.21$ mm
+
+</div>
+<div>
+
+1 MHz<br>$\delta = 65\ \mu$m
+
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-10 -mt-2 items-center">
+<div>
 
 The **skin depth** $\delta$ is the distance over which the amplitude falls to $1/e$ ($37\%$):
 
 $$\delta = \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
+
+</div>
+<div>
 
 In a good conductor $\alpha = \beta = 1/\delta$, so
 
@@ -451,7 +478,7 @@ $$\eta = \frac{1 + j}{\sigma\delta},\qquad \lambda = 2\pi\delta$$
 </div>
 </div>
 
-<div class="say small mt-4">
+<div class="say small mt-2">
 
 Higher frequency, conductivity or permeability: thinner skin. Fields and currents in a conductor live within a few $\delta$ of its surface.
 
@@ -558,6 +585,22 @@ $u_p = \omega/\beta = 415$ m/s, $\lambda = 2\pi\delta = 0.42$ mm
 
 <!--
 Clock 0:33 to 0:37 (4 min). Point out how tiny eta is compared with 377 ohm: that mismatch is the reflection loss of next lecture.
+-->
+
+---
+part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# Explore a Lossy Medium
+
+<Notebook name="l5_lossy_wave" title="Plane wave in a lossy medium" />
+
+<!--
+3 to 5 minutes. Start on seawater at 100 MHz (quasi-conductor). Drag the frequency down to 1 kHz: the loss tangent rises past 100 and the angle of eta goes to 45 degrees. Switch to copper and read 66 um at 1 MHz, matching the previous slide. Drag omega t to show H lagging E. Ask: at what frequency does seawater stop being a conductor?
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l5_lossy_wave.py on the lecture PC.
 -->
 
 ---

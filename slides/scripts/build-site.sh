@@ -6,8 +6,15 @@
 set -e
 cd "$(dirname "$0")/.."
 
-DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 lecture8 tutorial2 lecture9 lecture10"
+DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10"
 mkdir -p dist
+
+# Live notebooks embedded in L4-L8, T1, T2 (public/notebooks/*.html, git-ignored).
+if command -v marimo > /dev/null; then
+  sh ../notebooks/build.sh
+else
+  echo "warning: marimo not installed; notebook slides will show their still images only" >&2
+fi
 
 for d in $DECKS; do
   echo "=== Building $d ==="

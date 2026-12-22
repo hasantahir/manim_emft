@@ -439,8 +439,9 @@ Clock 0:24 to 0:26 (2 min).
 ---
 layout: video
 part: 3
-video: /videos/part6/P6-54-DipoleFieldLines.mp4
-vtitle: Field lines detaching from a dipole
+video: /videos3d/lecture9/dipole-fields.mp4
+vtitle: Field lines detaching from a dipole, in 3D
+loop: true
 ---
 
 <div class="eyebrow">The Hertzian Dipole</div>
@@ -451,7 +452,7 @@ vtitle: Field lines detaching from a dipole
 
 <div class="label">Idea</div>
 
-Electric field lines of an oscillating dipole, drawn from the exact solution. Near the dipole they stretch and snap back as the charges swap ends; each half cycle a closed loop pinches off and travels outward at $c$. Far away the loops are half a wavelength apart and $\vec{E}$ is transverse.
+Electric field lines of an oscillating dipole, drawn from the exact solution. Near the dipole they stretch and snap back as the charges swap ends; each half cycle a closed loop pinches off and travels outward at $c$. Far away the loops are half a wavelength apart and $\vec{E}$ is transverse; the blue arcs show $\vec{H}$ circling the wire.
 
 <div class="label">Learning outcome</div>
 
