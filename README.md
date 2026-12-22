@@ -60,7 +60,7 @@ labs, and design work.
 | **Lecture 9** | Antennas I: Current to Radiation | Accelerated charges, retarded potentials, Hertzian dipole | [Open deck](https://hasantahir.github.io/manim_emft/lecture9/) |
 | **Lecture 10** | Antennas II: Dipoles to Cables | Half-wave dipole, gain, arrays, DM/CM cable radiation, Friis | [Open deck](https://hasantahir.github.io/manim_emft/lecture10/) |
 | **Tutorial 4** | USB 3.0 Meets Wi-Fi | Case study: data spectrum, noise floor, connector bonding, range ([Intel 327216](https://www.usb.org/sites/default/files/327216.pdf)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial4/) |
-| **Tutorial 5** | One Circuit, Three Boards | Circuit boards and chips: return current, ground plane gaps, design rule checks, decoupling and shield cans, on real KiCad boards | [Open deck](https://hasantahir.github.io/manim_emft/tutorial5/) |
+| **Tutorial 5** | One Circuit, Three Boards | An introduction to circuit boards: the return current, loop area, ground plane gaps and automatic design checks, on real KiCad boards | [Open deck](https://hasantahir.github.io/manim_emft/tutorial5/) |
 
 ---
 

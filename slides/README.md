@@ -21,7 +21,7 @@ Manim and Blender animations of this repository.
 | Lecture 9: Antennas I, current to radiation | `lecture9.md` | 26 | 6 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 26 | 5 | `l10` |
 | Tutorial 4: USB 3.0 meets Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
-| Tutorial 5: one circuit, three boards (circuit boards and design tools) | `tutorial5.md` | 22 | 0 | `t5` |
+| Tutorial 5: one circuit, three boards (circuit boards and design tools) | `tutorial5.md` | 18 | 0 | `t5` |
 
 ## Run
 

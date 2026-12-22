@@ -134,7 +134,7 @@ def solve(freq, slot=False):
     own = MU / (2 * math.pi) * length * 1e-3 * (math.log(2 * length / wt) + 0.5)
     cross = np.sum(ix * tx) + np.sum(iy * ty)
     plane = np.sum(ix.conj() * cx(ix)) + np.sum(iy.conj() * cy(iy))
-    return ix, iy, float((own + 2 * cross.real + plane.real)), it
+    return ix, iy, float(own + 2 * cross.real + plane.real), it
 
 
 if __name__ == "__main__":

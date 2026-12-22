@@ -170,10 +170,13 @@ def circuit(kind, path):
 
     if kind == "faults":
         d.track("+3V3", [(60, 9), (60, YC - 0.225), (64, YC - 0.225)], w=0.3)  # touches the clock track
-        d.track("GND", [(120, H - 0.05), (130, H - 0.05)], w=0.3)  # at the edge of the board
-        for t in list(d.b.GetTracks()):  # one connection forgotten
-            if t.GetNetname() == "+3V3" and t.GetStart() == mm(*c2["1"]):
+        d.track("GND", [(120, H - 0.05), (130, H - 0.05), (130, H - 1.8)], w=0.3)  # at the edge of the board
+        d.via("GND", 130, H - 1.8)
+        for t in list(d.b.GetTracks()):  # a piece of the supply track to the chip is missing
+            if t.GetNetname() == "+3V3" and t.GetEnd() == mm(c2["1"][0], 9):
                 d.b.Delete(t)
+        for x0, x1 in ((c1["1"][0], 134), (148, c2["1"][0])):
+            d.track("+3V3", [(x0, 9), (x1, 9)])
     d.save()
 
 

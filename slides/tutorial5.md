@@ -2,13 +2,13 @@
 theme: default
 title: 'ENG3023 Electromagnetic Compatibility, Tutorial 5: One Circuit, Three Boards'
 info: |
-  ENG3023 Electromagnetic Compatibility (EMC). Tutorial 5: circuit boards and chips. The same clock
-  circuit is laid out on one, two and four layers. The distance from each track to its return current
-  sets the emission, and the checks built into design tools guard only what an engineer has described.
-  The boards are real KiCad 10 files (eng3023/pcb). Hasan T Abbas, University of Glasgow.
+  ENG3023 Electromagnetic Compatibility (EMC). Tutorial 5: an introduction to circuit boards. The same
+  circuit is laid out on one, two and four layers. The current that returns to the source, and the loop it
+  makes with the track, explain the emission, the layout rules and what the automatic checks of a design tool
+  can and cannot find. The boards are real KiCad 10 files (eng3023/pcb).
+  Hasan T Abbas, University of Glasgow.
 block: 6
 lectureTag: 'ENG3023 · Tutorial 5'
-parts: ['The Layers', 'The Gap', 'The Checks', 'The Chip']
 highlighter: shiki
 colorSchema: light
 transition: fade-out
@@ -22,6 +22,7 @@ fonts:
   provider: none
 exportFilename: ENG3023-Tutorial-5-Circuit-Boards
 layout: cover
+figure: figures3d/tutorial5/parts.webp
 chrome: false
 ---
 
@@ -29,676 +30,614 @@ chrome: false
 
 <h1 class="cv-title">Tutorial 5:<br><span>One Circuit, Three Boards</span></h1>
 
-<div class="cv-sub">Circuit boards, chips and the checks in design tools</div>
+<div class="cv-sub">Where does the current return on a circuit board?</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
-THE PLAN (50 minutes). Students work in pairs; each problem has a timer, then the answer is revealed with a click.
-Today's problem and toolkit, 0:00 to 0:05.
-Part 1, the layers, 0:05 to 0:15 (return current, Problem 1).
-Part 2, the gap, 0:15 to 0:22 (the detour, Problem 2).
-Part 3, the checks, 0:22 to 0:35 (what a design tool guards, vote, Problem 3).
-Part 4, the chip, 0:35 to 0:47 (Problems 4 and 5, checks inside a chip).
-Close, 0:47 to 0:50.
-The boards were laid out in KiCad 10.0.9 and checked with its design rule checker. Files, scripts and the current calculation: eng3023/pcb in the course repository.
+OUTLINE (50 minutes). No experience of circuit boards is needed. One idea runs through the tutorial: every current returns to its source, and the loop it makes should be small.
+
+- 0:00 to 0:04  The problem: three boards, one fails.
+- 0:04 to 0:12  What a board is made of, and the return current.
+- 0:12 to 0:26  Loop area, the fields, and the emission of the three boards.
+- 0:26 to 0:35  A gap in the ground plane and how to repair the layout.
+- 0:35 to 0:45  The automatic checks of a design tool.
+- 0:45 to 0:50  Chips, shielding and summary.
+
+If time runs short, leave out the shielding slide. The calculations behind the pictures are in the notes, for questions only.
 -->
 
 ---
 glow: right
 ---
 
-<div class="eyebrow">Today · Motivating Problem</div>
-
-# A Board That Passes Every Check
-
-<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-5 items-start">
-<div>
-
-<img :src="'figures/tutorial5/board-slot.svg'" class="fig" style="height: 175px" alt="A circuit board seen from above. A 150 millimetre clock track on the top joins a clock to a chip. The bottom is a ground plane, cut from top to bottom by a motor supply track that passes under the clock track.">
-
-<p text-base mt-4>A 20 MHz clock drives a chip 150 mm away. The motor supply has to cross the board, so the designer ran it through the ground plane.</p>
-
-</div>
-<div>
-<div class="try" text-base>
-
-The layout tool ran its **design rule check** and found **0 errors**. The board can be made as drawn.
-
-**Will it pass an emissions test? What did the tool not look at?**
-
-</div>
-<p class="say small" mt-5>The core idea: <span class="mark">every current returns, and laying out a board means deciding where.</span></p>
-</div>
-</div>
-
-<!--
-Clock 0:00 to 0:03. This is a real KiCad layout and a real result: no errors and no warnings. Ask how many have laid out a board, and in which tool. Take one or two guesses and leave the question open.
--->
-
----
-glow: left
----
-
-<div class="eyebrow">Toolkit</div>
-
-# The Results You Need
-
-<div class="grid grid-cols-2 gap-10 mt-4">
-<div>
-
-**A track and its return, spacing $s$** (Lecture 10)
-
-$$|E_D| = 1.32\times10^{-14}\,\frac{|I_D|f^2Ls}{d}$$
-
-**A cable with common-mode current** (Lecture 10)
-
-$$|E_C| = 1.26\times10^{-6}\,\frac{|I_C|fL}{d}$$
-
-</div>
-<div>
-
-**Return current, track at height $h$** (Lecture 7)
-
-$$J_s(x) \propto \frac{h}{h^2+x^2}$$
-
-**Inductance, openings** (Lectures 2, 6)
-
-$$v = L\frac{di}{dt},\qquad SE \approx 20\log_{10}\frac{\lambda}{2l}\ \text{dB}$$
-
-</div>
-</div>
-
-<!--
-Clock 0:03 to 0:05. Everything today comes from these lectures; only the setting is new. Both emission formulas are peak values at a distance d in the far field, for a length L that is short compared with the wavelength.
--->
-
----
-layout: section
-no: 1
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · The Layers</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Every current<br><span text="[#E0A82E]">has to return.</span>
-</h1>
-
----
-part: 1
-glow: right
----
-
-<div class="eyebrow">The Layers</div>
-
-# The Return Current Finds the Track
-
-<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-2">
-<div>
-
-<img :src="'figures/tutorial5/return-current.svg'" class="fig" style="height: 335px" alt="Return current in the ground plane under a 150 millimetre track, seen from above. At 1 kilohertz the current lines spread over the whole plane. At 1 megahertz they are packed under the track.">
-
-</div>
-<div>
-
-<div class="label">Idea</div>
-
-Current returns by the path of least impedance. At 1 kHz that is the least **resistance**, so it spreads out. By 1 MHz it is the least **inductance**: the smallest loop, directly under the track.
-
-$$Z = R + j\omega L$$
-
-<div class="label">Learning outcome</div>
-
-Predict where the return current of a track flows at low and high frequency.
-
-</div>
-</div>
-
-<!--
-Clock 0:05 to 0:07. Calculated for this board: 35 um copper, 1.6 mm below the track, each line carrying one twelfth of the current. At 1 MHz 81 percent of the current flows within 3h of the track; the formula from Lecture 7 gives 80 percent. Displacement current is left out, which is fair at these frequencies.
-Nobody routes the return current. It chooses its own path, and the designer can only leave the copper in place.
--->
-
----
-part: 1
-glow: left
-clicks: 1
----
-
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
-
-<div class="eyebrow">The Layers · Problem 1</div>
+<div class="eyebrow">Problem · An emissions test</div>
 
 # One Circuit, Three Boards
 
-<img :src="'figures/tutorial5/three-boards.svg'" class="fig" style="height: 158px" alt="Cross-sections of three boards at the same scale, with electric field lines in red and magnetic field lines in blue. One layer: the ground track is 10 millimetres from the clock track and the field spreads widely. Two layers: the ground plane is 1.6 millimetres below. Four layers: the plane is 0.2 millimetres below and the field is confined to a tiny region.">
+<div class="mt-3">
+<img :src="'figures3d/tutorial5/boards.webp'" class="fig" style="width: 860px; margin: 0 auto" alt="Three circuit boards side by side. Each has two chips joined by a track. The first board has one copper layer, the second two and the third four. From above the second and third look the same.">
+</div>
 
-<div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-1">
+<div class="grid grid-cols-3 text-center text-lg mt-1">
 <div>
 
-In Lecture 9, a 15 cm wire with 10 mA at 100 MHz gave 90 dB$\mu$V/m at 3 m, 46 dB over the Class B limit of 43.5.
-
-Now put the return current nearby. Find $|E_D|$ for $s = 10$, 1.6 and 0.2 mm. Which boards pass?
+One layer: <b text="[#B23A24]">fails</b>
 
 </div>
-<div v-click="1">
+<div>
 
-| Board | $s$ | $\lvert E_D\rvert$ at 3 m | Against 43.5 |
-|---|---|---|---|
-| One layer | 10 mm | 56 dB$\mu$V/m | fails by 13 dB |
-| Two layers | 1.6 mm | 40 dB$\mu$V/m | passes by 3 dB |
-| Four layers | 0.2 mm | 22 dB$\mu$V/m | passes by 21 dB |
-
-<div class="say small">
-
-Same circuit, same current. Only the distance to the return changed.
+Two layers: <b text="[#0F6B6E]">passes</b>
 
 </div>
+<div>
+
+Four layers: <b text="[#0F6B6E]">passes</b>
+
+</div>
+</div>
+
+<div class="grid grid-cols-[1.3fr_1fr] gap-10 mt-5 items-center">
+<div>
+
+A clock circuit is built on three boards, and it works on all of them. In an **emissions test**, an antenna 3 m away measures the radio noise from each board, which must stay below a legal limit.
+
+</div>
+<div class="try" text-lg>
+
+The chips and the current are the same. **What is different?**
+
 </div>
 </div>
 
 <!--
-Clock 0:07 to 0:13. E_D = 1.32e-14 (0.01)(1e16)(0.15)(0.01)/3 = 660 uV/m = 56.4 dBuV/m; then 20 log(10/1.6) = 15.9 dB and 20 log(1.6/0.2) = 18.1 dB lower: 40.5 and 22.4. 100 MHz is the fifth harmonic of the 20 MHz clock; 10 mA is the value used in Lecture 9 and is on the high side for one clock track. The track is 1/20 of a wavelength long, so the formula applies.
-The figure shows all three cross-sections at the same scale. The field is that of two line conductors, or a track and its image (Lecture 7); the board material is ignored.
-A real board also has cables, which is Part 2.
+Clock 0:00 to 0:04. Ask how many have seen inside a phone or a laptop, and how many have designed a board. Expect very few of the second. Take two or three guesses and leave the question open.
+A clock is a signal that switches on and off at a steady rate and keeps the chips in step. Here it runs at 20 MHz, and we look at its fifth harmonic, 100 MHz. The results are calculated from the formula of Lecture 10, not measured.
 -->
 
 ---
-part: 1
-glow: right
----
-
-<div class="eyebrow">The Layers</div>
-
-# What the Extra Layers Buy
-
-<div class="grid grid-cols-3 gap-7 mt-7">
-<div class="card">
-<div class="label">One layer</div>
-
-Cheapest. Ground is just another track, so the return is wherever there was room.
-
-**Design rule:** run the ground track right beside the clock track.
-
-</div>
-<div class="card">
-<div class="label">Two layers</div>
-
-A ground plane under every track, until something else has to cross the board.
-
-**Design rule:** keep the plane whole and route around it.
-
-</div>
-<div class="card">
-<div class="label">Four layers</div>
-
-Power and crossings move to their own layer. The ground plane stays whole, and much closer to the tracks.
-
-**Design rule:** give every signal layer a plane next to it.
-
-</div>
-</div>
-
-<p class="say small" mt-8>The extra layers are bought mainly for the return current, <span class="mark">not for more room to route.</span></p>
-
-<!--
-Clock 0:13 to 0:15. On the single-layer board, bringing the ground track to 1 mm from the clock track costs nothing and gains 20 dB. On the four-layer board of today's files the motor supply runs in the power layer, so nothing cuts the ground plane.
--->
-
----
-layout: section
-no: 2
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · The Gap</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Cut the plane,<br><span text="[#E0A82E]">move the current.</span>
-</h1>
-
----
-part: 2
 glow: left
 ---
 
-<div class="eyebrow">The Gap</div>
+<div class="eyebrow">Circuit Boards · Definitions</div>
 
-# The Return Current Has to Detour
+# Parts of a Circuit Board
 
-<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-3">
-<div>
+<div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-2 items-center">
+<div class="pl-4 pr-14">
 
-<img :src="'figures/tutorial5/slot-detour.svg'" class="fig mt-6" style="height: 215px" alt="Return current at 100 megahertz in a ground plane cut by the motor supply track. The current runs under the clock track, reaches the cut, travels along it to either end of the board, and comes back to the track on the other side.">
+<Labelled src="figures3d/tutorial5/parts.webp" :width="470" alt="A two-layer circuit board with its layers lifted apart. At the top are two chips joined by copper tracks. Below is a green sheet of insulating board, and at the bottom a full sheet of copper, the ground plane. Two vertical copper posts, the vias, join the top to the ground plane." :labels="[{ text: 'Chip', at: [82, 19], to: [94, 8], side: 'right' }, { text: 'Track', at: [62, 11.5], to: [66, 0], side: 'right' }, { text: 'Board', at: [95, 50], to: [101, 58], side: 'right' }, { text: 'Ground plane', at: [78, 94], to: [84, 101], side: 'right' }, { text: 'Via', at: [30, 38], to: [13, 27], side: 'left' }]" />
 
 </div>
-<div>
+<div class="flex flex-col gap-3 text-base">
 
-<div class="label">Idea</div>
+<div><b>Track:</b> a flat copper wire.</div>
+<div><b>Chip:</b> many transistors in one package.</div>
+<div><b>Board:</b> a sheet of insulator, usually 1.6 mm of glass and epoxy.</div>
+<div><b>Ground plane:</b> a full sheet of copper, used as the 0 V connection of every chip.</div>
+<div><b>Via:</b> a copper-lined hole that joins two layers.</div>
 
-The clock track crosses the cut on the top layer. Its return current cannot, so it runs along the cut and around both ends. The loop grows, and the extra inductance leaves a voltage between the two halves of the plane.
-
-$$V = j\omega L I$$
-
-<div class="label">Learning outcome</div>
-
-Explain why a track must not cross a gap in its ground plane.
+<p class="say small" mt-2>The number of <span class="mark">layers</span> is the number of copper sheets. This board has two.</p>
 
 </div>
 </div>
 
 <!--
-Clock 0:15 to 0:17. Calculated for the cut board of the opening slide. The same V = jwLI appeared in Tutorial 4, where it was the bond of a connector shell. Here the two halves of the ground plane become the two arms of an antenna, and any cable joined to them makes the arms longer.
+Clock 0:04 to 0:08. Pass a real board round if you have one; hold it up to the light to see the tracks and vias. The layers are lifted apart in the picture; on a real board they are bonded together.
+A one-layer board has no ground plane: 0 V is just another track. A four-layer board has two more copper sheets inside it.
 -->
 
 ---
-part: 2
 glow: right
-clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">Circuit Boards · The complete circuit</div>
 
-<div class="eyebrow">The Gap · Problem 2</div>
+# The Return Current
 
-# A Few Nanohenries Are Enough
-
-<div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-4">
-<div>
-
-The cut adds **7 nH** to the return path. The clock current is again 10 mA at 100 MHz, and a 1 m cable is connected to one half of the board.
-
-1. Find the voltage across the cut.
-2. What common-mode current on the cable reaches the limit of 150 $\mu$V/m at 3 m?
-3. The cable looks like about 150 $\Omega$. How far over the limit could it be?
-
-</div>
-<div v-click="1" class="mt-8">
-
-$$V = 2\pi(10^8)(7\,\text{nH})(10\,\text{mA}) = 44\ \text{mV}$$
-
-$$I_C = \frac{(150\times10^{-6})(3)}{1.26\times10^{-6}(10^8)(1)} = 3.6\ \mu\text{A}$$
-
-$$\frac{44\ \text{mV}}{150\ \Omega} = 290\ \mu\text{A}:\quad 20\log_{10}\frac{290}{3.6} = 38\ \text{dB over}$$
-
-<div class="say small">
-
-This is an upper estimate. In [an experiment](https://cecas.clemson.edu/cvel/pdf/EMCS97-159.pdf) on a 20 cm track, a long gap raised the cable current by about 31 dB.
-
-</div>
-</div>
-</div>
-
-<!--
-Clock 0:17 to 0:22. The 7 nH is calculated for this board (6.1, 6.6 and 6.9 nH with cells of 1, 0.5 and 0.25 mm); a slot of this size in a very large plane gives 7.3 nH from the capacitance of the complementary strip. 150 ohms is the common-mode impedance assumed for cables in immunity testing (IEC 61000-4-6). At 100 MHz a 1 m cable is a third of a wavelength, so the short-cable formula is only an estimate. Not all of the voltage drives the cable in practice.
-Experiment: Britt, Hockanson, Sha, Drewniak, Hubing and Van Doren, "Effects of Gapped Groundplanes and Guard Traces on Radiated EMI", IEEE EMC Symposium 1997. Common-mode current on an attached cable, 5 to 50 MHz. The increase was only about 3 dB while the gap stopped at the edge of the track.
--->
-
----
-layout: section
-no: 3
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · The Checks</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A check is physics<br><span text="[#E0A82E]">written as a rule.</span>
-</h1>
-
----
-part: 3
-glow: left
----
-
-<div class="eyebrow">The Checks</div>
-
-# What the Tool Does for You
-
-<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-3">
-<div>
-
-<img :src="'figures/tutorial5/board-faults.svg'" class="fig" style="height: 215px" alt="The same board with three mistakes circled: a short circuit where a supply track touches the clock track, a missing connection beside the chip, and copper at the edge of the board.">
-
-<p text-base mt-3>KiCad found all three mistakes within seconds. Each one would have meant a scrapped board. Run the check after every change, not once at the end.</p>
-
-</div>
-<div>
-
-A **design rule check** compares every shape on the board with a list of rules:
-
-- **Can it be made?** Track widths, clearances, drill sizes, distance to the edge.
-- **Is it connected?** No shorts, nothing left out.
-- **Is it safe?** Clearance and creepage between high and low voltage.
-
-An **electrical rule check** does the same for the schematic, such as two outputs joined together.
-
-</div>
-</div>
-
-<!--
-Clock 0:22 to 0:24. The three mistakes were planted in a copy of today's board. KiCad 10 reported: items shorting two nets (+3V3 and CLK); board edge clearance violation, required 0.5 mm, actual 0; missing connection between items. It has about 60 types of check, and most are on from the start.
-Creepage is the shortest distance along the surface of the board. Clearance and creepage are electric field rules: they keep E below breakdown.
--->
-
----
-part: 3
-glow: right
-clicks: 1
----
-
-<div class="cues"><span class="cue">Vote</span><Countdown :seconds="60" label="predict" /></div>
-
-<div class="eyebrow">The Checks · Predict</div>
-
-# What Will It Miss?
-
-<div class="say small" mt-4 mr-32>
-
-A board has these three faults. The design rule check runs with its standard settings. Which fault does it report?
-
-</div>
-
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['A clock track 0.1 mm from its neighbour', 'A clock track across a cut in the ground plane', 'A decoupling capacitor 40 mm from its chip']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-**Only the clearance.** The other two can be manufactured and are connected correctly, so no standard rule is broken.
-
-The tool does not know which track carries the clock, or where its return current should flow. **You do.**
-
-</div>
-</div>
-
-<!--
-Clock 0:24 to 0:27. Vote first; if 30 to 70 percent are right, a minute with a neighbour and re-vote. The standard clearance in a new KiCad board is 0.2 mm. This answers the opening question: the check passed because nobody had told the tool about the return current.
--->
-
----
-part: 3
-glow: left
-clicks: 1
----
-
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
-
-<div class="eyebrow">The Checks · Problem 3</div>
-
-# Teach the Tool Your Rule
-
-<div class="grid grid-cols-[1.3fr_1fr] gap-9 mt-3">
-<div>
-
-<img :src="'figures/tutorial5/board-guarded.svg'" class="fig" style="height: 200px" alt="The cut board with a hatched rule area drawn along the clock track. Where the motor supply track crosses it, the tool reports: items not allowed.">
-
-A **rule area** on the bottom layer forbids other tracks under the clock. Now the check fails, as it should: *Items not allowed*.
-
-</div>
 <div class="mt-8">
 
-The track is $h = 1.6$ mm above the plane. The share of the return current within $\pm w$ of the track is
-
-$$\frac{2}{\pi}\arctan\frac{w}{h}$$
-
-How wide must the area be to protect 80% of the current? And 90%?
-
-<div v-click="1">
-
-$$w_{80} = h\tan 72^\circ = 3.1h = 4.9\ \text{mm}$$
-
-$$w_{90} = h\tan 81^\circ = 6.3h = 10\ \text{mm}$$
-
-<div class="say small">
-
-With the plane 0.2 mm away, 90% needs only 1.3 mm.
-
-</div>
-</div>
-</div>
-</div>
-
-<!--
-Clock 0:27 to 0:32. The share is the integral of h/(h^2 + x^2) from -w to w, divided by the total, pi. The rule area in the file is 4.8 mm wide on each side (3h). KiCad result with the rule area: one error, "Items not allowed". The same check passes on the other boards.
-This is how the tools are used in practice: a senior engineer writes the rules once, and the tool applies them to every track, every time, without getting tired.
--->
-
----
-part: 3
-glow: right
----
-
-<div class="eyebrow">The Checks</div>
-
-# Each Check Comes From a Lecture
-
-<div class="mt-2 text-base">
-
-| The tool reports | Because | From |
-|---|---|---|
-| **Net crossing a split** | the return current detours, $V = j\omega LI$ | Lecture&nbsp;7 |
-| **Net near its plane's edge** | the field spreads past the edge to nearby cables | Lecture&nbsp;7 |
-| **Net changing planes** | the return current must change planes too, by a nearby via or capacitor | Lecture&nbsp;2 |
-| **Capacitor far from its chip** | a larger loop has more inductance, $v = L\,di/dt$ | Lecture&nbsp;2 |
-| **Gaps in shielding** | openings leak, $SE \approx 20\log_{10}(\lambda/2l)$ | Lecture&nbsp;6 |
+<Labelled src="figures3d/tutorial5/loop.webp" :width="700" alt="A board cut open along a track. Current flows from the left chip to the right chip along the track, down a via, and back to the left through the ground plane directly below. The area between the two paths is shaded gold." :labels="[{ text: 'Out: along the track', at: [48.6, 14], to: [48.6, -4], side: 'above' }, { text: 'Back: through the ground plane', at: [30, 72], to: [30, 98], side: 'below' }, { text: 'The current loop', at: [48.6, 49] }]" />
 
 </div>
 
-<p text-base mt-3>EMC checkers include these rules: <a href="https://ansys.synopsys.com/en-gb/blog/pcb-design-rules">Ansys</a> has the first three, <a href="https://www.zuken.com/en/product/cr-8000/pcb-simulation-analyis/advanced-si-emc-pi-design-rule-checks/">Zuken</a> covers return paths, capacitors and shielding, and <a href="https://altium.com/documentation/altium-designer/pcb-high-speed-rule-return-path">Altium</a> has a return path rule.</p>
-
-<!--
-Clock 0:32 to 0:35. Read one row aloud and ask for the physics before showing the middle column with your hand. In the Ansys example, a clock net crossed two splits; adding two pairs of 0.1 uF capacitors across them lowered the emission by 5 to 10 dB between 30 MHz and 1 GHz. Altium's return path rule has to be added by the designer; it is not needed by default.
-The point for students: these checks save weeks, and each exists because an engineer understood the field first.
--->
-
----
-layout: section
-no: 4
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · The Chip</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A chip is small.<br><span text="[#E0A82E]">Its loops are not.</span>
-</h1>
-
----
-part: 4
-glow: right
-clicks: 1
----
-
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
-
-<div class="eyebrow">The Chip · Problem 4</div>
-
-# Where Should the Capacitor Go?
-
-<div class="grid grid-cols-[1.15fr_1fr] gap-9 mt-3">
+<div class="grid grid-cols-2 gap-10 mt-10">
 <div>
 
-<img :src="'figures/tutorial5/decoupling.svg'" class="fig" style="height: 205px" alt="Cross-sections of a chip and its decoupling capacitor above a ground plane. With the capacitor 3 millimetres away the current loop is small; at 40 millimetres it is large.">
-
-Each clock edge, the chip draws 50 mA more within 1 ns. The capacitor supplies it through a track of **0.7 nH/mm**. Find the dip in a 3.3 V supply for both positions.
+A lamp needs **two wires** from its battery: one for the current to flow out and one for it to come back. A circuit board is no different.
 
 </div>
-<div v-click="1" class="mt-8">
+<div>
 
-$$L = 0.7\times 3 = 2.1\ \text{nH}:\quad v = \frac{2.1\,\text{nH}\times50\,\text{mA}}{1\,\text{ns}} = 0.1\ \text{V}$$
+The drawing of a circuit shows the track. The way back is easily forgotten, because it is hidden in the ground plane. **Every current returns to its source.**
 
-$$L = 0.7\times 40 = 28\ \text{nH}:\quad v = 1.4\ \text{V}$$
-
-At 3 mm the supply hardly moves. At 40 mm the chip may reset, and the larger loop radiates.
-
-<div class="say small">
-
-A chip is too small to radiate much itself. It drives what it is connected to: the board, a heatsink and the cables.
-
-</div>
 </div>
 </div>
 
 <!--
-Clock 0:35 to 0:40. 0.7 nH/mm is a 0.4 mm track 1.6 mm above a plane: (mu0/2pi) ln(8h/w + w/4h). The leads inside the chip package and the capacitor add a few nanohenries more, so real boards use several capacitors. Over a plane 0.2 mm away the track has 0.3 nH/mm.
-Chips as sources: Clemson University, https://cecas.clemson.edu/cvel/emc/ic_emc/ic.html
+Clock 0:08 to 0:12. Trace the loop with a finger on the screen: out along the track, down, back through the plane, up. The height of the board is drawn about eight times too large so that the loop can be seen.
+At the frequencies of a fast signal the return current flows directly below the track (Lecture 7: 80 percent within three times the height of the track). At very low frequency it spreads over the whole plane. Mention this only if asked.
 -->
 
 ---
-part: 4
 glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+<div class="cues"><span class="cue calm">Vote by hand · 1 min</span></div>
 
-<div class="eyebrow">The Chip · Problem 5</div>
+<div class="eyebrow">Loop Area · Predict</div>
 
-# A Shield Can Needs a Floor
+# Loop Area and Radiation
 
-<div class="grid grid-cols-[1.15fr_1fr] gap-9 mt-3">
+<div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-3 items-center">
+<div class="pl-20">
+
+<Labelled src="figures3d/tutorial5/loops.webp" :width="440" alt="Three boards drawn to scale, with the current loop shaded gold. On one layer the return track is 10 millimetres away and the loop is wide. On two layers the ground plane is 1.6 millimetres below the track and the loop is a thin strip. On four layers it is 0.2 millimetres below and the loop can hardly be seen." :labels="[{ text: 'A: 10 mm', at: [8, 13], side: 'left' }, { text: 'B: 1.6 mm', at: [4, 46], side: 'left' }, { text: 'C: 0.2 mm', at: [0, 84], side: 'left' }]" />
+
+<p text-base mt-5>The distances are from the track to its return current. All three boards are drawn to the same scale.</p>
+
+</div>
 <div>
 
-<img :src="'figures/tutorial5/shield-can.svg'" class="fig" style="height: 220px" alt="Side views of a shield can on a board. Its wall is joined to the ground plane by vias, every 20 millimetres in the first view and every 5 millimetres in the second. The gaps between vias are openings under the wall.">
+**Which board radiates least?**
 
-A metal can covers a 2.45 GHz radio chip. The ground plane is the sixth side of the box, joined to the wall by vias. Between them, the board itself is an opening.
+<Predict :mono="false" :options="['One layer', 'Two layers', 'Four layers']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 
-</div>
-<div class="mt-8">
+<div v-click="1" text-base mt-4>
 
-In the board $\varepsilon_r = 4.7$. Find the shielding of one opening with a via every 20 mm, and every 5 mm.
+The two currents are equal and opposite, so their fields nearly cancel. **The closer they are, the better they cancel.**
 
-<div v-click="1">
-
-$$\lambda = \frac{122\ \text{mm}}{\sqrt{4.7}} = 56\ \text{mm}$$
-
-$$SE_{20} = 20\log_{10}\frac{56}{40} = 3\ \text{dB},\qquad SE_{5} = 20\log_{10}\frac{56}{10} = 15\ \text{dB}$$
-
-<div class="say small">
-
-The can is the same. The vias decide. On a single-layer board there is no floor to join it to.
-
-</div>
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:40 to 0:44. Same reasoning as the connector seam in Tutorial 4. Several equal openings leak more than one. The value 4.7 for glass-epoxy board is the one used in Tutorial 1. A can is also a cavity: an empty 30 mm by 30 mm can has its first resonance at 7.1 GHz, as in Tutorial 3.
-A shield can is the last resort. A chip with a good plane and close capacitors often does not need one.
+Clock 0:12 to 0:16. Vote first, then reveal. Most will choose C from the picture; ask one student to say why in a full sentence.
+The same argument works for reception: a small loop also picks up less from outside (Faraday's law, Lecture 2). One-layer boards are still used, because they are cheap; the ground track is then placed right beside the fast track.
 -->
 
 ---
-part: 4
 glow: right
 ---
 
-<div class="eyebrow">The Chip</div>
+<div class="eyebrow">Loop Area · Field lines</div>
 
-# The Same Checks Inside a Chip
+# Fields Around a Track
+
+<div class="mt-12">
+
+<Labelled src="figures3d/tutorial5/fields.webp" :width="780" alt="Electric field lines in red and magnetic field lines in blue, drawn across the front edge of two boards at the same scale. On the one-layer board the lines spread over several centimetres around the two tracks. On the two-layer board they stay in a small region between the track and the ground plane." :labels="[{ text: 'One layer', at: [28, -3], side: 'above' }, { text: 'Two layers', at: [72, -3], side: 'above' }]" />
+
+</div>
 
 <div class="grid grid-cols-2 gap-10 mt-5">
 <div>
 
-A chip cannot be repaired after it is made, so nothing is manufactured until its checks pass.
-
-- **Design rule check:** every shape can be manufactured.
-- **Layout against schematic:** the drawn circuit is the intended one.
-- **Supply voltage drop:** shared supply wires have resistance. This is common-impedance coupling from Lecture 1.
-- **Antenna check:** see the example.
+<b text="[#C9302C]">Red:</b> electric field lines, from one conductor to the other.<br>
+<b text="[#1F55B5]">Blue:</b> magnetic field lines, around each current.
 
 </div>
 <div>
-<div class="try" text-base>
 
-**The antenna check has nothing to do with radio.** During manufacture, a long metal wire collects charge. If it is joined only to a transistor gate, the charge appears across the gate oxide.
+With the return far away, the fields spread over the board and reach other circuits. With a ground plane, **they stay between the track and the plane.**
 
-$$E = \frac{V}{t}:\quad 10\ \text{MV/cm}\times 2\ \text{nm} = 2\ \text{V}$$
+</div>
+</div>
 
-Two volts can destroy it. The check limits the area of metal joined to each gate.
+<!--
+Clock 0:16 to 0:19. Ask: where would you put a sensitive sensor track on each board? On the left there is no quiet place near the clock track; on the right almost anywhere is quiet.
+Both boards are to the same scale. The lines are calculated for thin conductors, using the method of images for the plane (Lecture 7), and leave out the effect of the board material. This is the coupling between neighbouring tracks from Lecture 1.
+-->
+
+---
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue calm">In pairs · 5 min</span></div>
+
+<div class="eyebrow">Loop Area · Worked example</div>
+
+# Emission of the Three Boards
+
+<div class="grid grid-cols-[1fr_1.35fr] gap-10 mt-4 items-start">
+<div>
+
+The field is proportional to the distance between the track and its return.
+
+| Distance | Field in dB |
+|---|---|
+| 2 times smaller | 6 dB lower |
+| 6 times smaller | 16 dB lower |
+| 8 times smaller | 18 dB lower |
+
+At 100 MHz the limit is **43.5 dB$\mu$V/m**, which is a field of 150 $\mu$V/m measured 3 m away.
+
+</div>
+<div>
+
+The first row is done. **Complete the other two rows.**
+
+| Board | Distance | Field (dB$\mu$V/m) | Result |
+|---|---|---|---|
+| One layer | 10 mm | 56 | fails by 13 dB |
+| Two layers | 1.6 mm | <span v-click="1">56 − 16 = 40</span> | <span v-click="1">passes by 3 dB</span> |
+| Four layers | 0.2 mm | <span v-click="1">40 − 18 = 22</span> | <span v-click="1">passes by 21 dB</span> |
+
+<div v-click="1" class="say small" mt-4>
+
+The circuit and its current did not change. **Only the way back moved closer.**
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:44 to 0:46. A look ahead rather than a problem. Silicon dioxide breaks down at roughly 10 MV/cm. Open-source chip tools run these checks too: OpenROAD has an antenna checker, https://openroad.readthedocs.io/en/latest/main/src/ant/README.html, and KLayout and Magic do design rule checks. It is again a field, Lecture 2, turned into a rule.
+Clock 0:19 to 0:26. Two minutes on the table, one with a neighbour, then reveal. dB in one line: every 6 dB is a factor of 2 in the field, every 20 dB is a factor of 10.
+10/1.6 is 6.25, which is 15.9 dB; 1.6/0.2 is 8, which is 18.1 dB.
+Where 56 comes from, for a student who asks: Lecture 10, E = 1.32e-14 I f^2 L s / d with 10 mA, 100 MHz, 15 cm, 10 mm and 3 m gives 660 uV/m. It is the 100 MHz case of Lecture 9 with the return current added.
+This is the board alone. A cable plugged into it can radiate much more, which is the next topic.
 -->
 
 ---
-part: 4
+glow: right
+clicks: 1
+---
+
+<div class="eyebrow">The Ground Plane · A common layout fault</div>
+
+# A Gap in the Ground Plane
+
+<div class="relative mt-1" style="height: 285px">
+<div v-click.hide="1" class="absolute inset-0">
+
+<Labelled src="figures3d/tutorial5/whole.webp" :width="730" alt="A clock track above a whole ground plane. The return current flows in a narrow band directly below the track." :labels="[{ text: 'Clock track', at: [68.3, 41], to: [74, 14], side: 'right' }, { text: 'Return current', at: [26, 40], to: [20, 72], side: 'left' }]" />
+
+</div>
+<div v-click="1" class="absolute inset-0">
+
+<Labelled src="figures3d/tutorial5/cut.webp" :width="730" alt="The same board with a gap across the ground plane. The return current reaches the gap, turns, flows along it to both ends and comes back to the track on the other side." :labels="[{ text: 'Clock track', at: [68.3, 41], to: [74, 14], side: 'right' }, { text: 'Gap', at: [44.6, 70], to: [36, 92], side: 'left' }]" />
+
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-10 mt-1">
+<div>
+
+A motor supply has to cross the board, so a designer cuts a gap in the ground plane for it. **What does the return current do?**
+
+</div>
+<div v-click="1">
+
+It flows around the gap, like traffic around a closed road, and the loop becomes much larger. In [an experiment](https://cecas.clemson.edu/cvel/pdf/EMCS97-159.pdf), a gap made the current on an attached cable **35 times larger**.
+
+</div>
+</div>
+
+<!--
+Clock 0:26 to 0:30. Let students draw the path in the air or on paper before the click. The track crosses the gap on the top layer without any trouble; only the way back is broken.
+The pictures show the return current calculated for the KiCad boards of this tutorial at 100 MHz. Each line carries one tenth of the current; the board material is not drawn and the height of the track is exaggerated.
+Experiment: Britt, Hockanson, Sha, Drewniak, Hubing and Van Doren, IEEE EMC Symposium 1997: about 31 dB more common-mode current on a cable joined to the board, 5 to 50 MHz. The two halves of the plane act as the two arms of an antenna, and the cable makes one arm longer (Lecture 10).
+If asked for a number: the gap adds about 7 nH to the way back, so 10 mA at 100 MHz leaves 44 mV between the two halves.
+-->
+
+---
 glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue calm">In pairs · 4 min</span></div>
+
+<div class="eyebrow">The Ground Plane · Design exercise</div>
+
+# Repair of the Layout
+
+<div class="grid grid-cols-2 gap-10 mt-5 items-start">
+<div>
+
+<img :src="'figures/tutorial5/board-slot.svg'" class="fig" style="width: 420px" alt="The board from above. A clock track runs from left to right on the top layer. The motor supply crosses it on the bottom layer and cuts the ground plane in two.">
+
+<p mt-4>The motor still needs its supply. <b>Suggest two ways to bring it across without a gap below the clock track.</b> You may move parts, use the top layer or add layers.</p>
+
+</div>
+<div v-click="1">
+
+<img :src="'figures/tutorial5/board-rerouted.svg'" class="fig" style="width: 420px" alt="The repaired board. The motor supply runs on the top layer around the right-hand end of the clock track, and the ground plane is whole.">
+
+<div class="text-base mt-3">
+
+1. **Go round:** route the supply past the end of the clock track.
+2. **Use a wire link:** lift the supply over the clock track.
+3. **Add layers:** on four layers the supply has a sheet of its own.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:30 to 0:35. Collect ideas from two or three pairs before the click. Every answer that leaves the copper whole below the clock track is right. Ask what each one costs: a longer supply track, one more part to fit, or a more expensive board.
+Moving the clock and the chip closer together is also a very good answer: it makes the loop shorter.
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Automatic Checks · Design tools</div>
+
+# The Design Rule Check
+
+<div class="mt-5 text-lg">Boards are drawn in a design tool such as KiCad or Altium. The tool checks the drawing against a list of rules, much as a word processor checks spelling.</div>
+
+<div class="mt-5 text-lg">
+
+| The tool asks | It checks | It prevents |
+|---|---|---|
+| **Can it be made?** | widths, gaps and hole sizes | a board the factory cannot make |
+| **Is it connected?** | every connection in the circuit diagram | short circuits and missing tracks |
+| **Is it safe?** | distance between high and low voltage | sparks and electric shock |
+
+</div>
+
+<p class="say small" mt-7>The check takes seconds. A mistake found after manufacture costs <span class="mark">a new set of boards and weeks of waiting.</span></p>
+
+<!--
+Clock 0:35 to 0:37. The point is appreciation: these rules hold the experience of many engineers, and the tool applies all of them to every track, every time. KiCad has about 60 types of check, and most are switched on from the start.
+The third row is field theory: air breaks down at about 3 MV/m, so the distance keeps the electric field well below that.
+Optional live demonstration (2 min): open clock-faults.kicad_pcb in KiCad, choose Inspect, Design Rules Checker, Run DRC. The file is in the download on the AI slide.
+-->
+
+---
+glow: left
+clicks: 1
+---
+
+<div class="cues"><span class="cue calm">In pairs · 3 min</span></div>
+
+<div class="eyebrow">Automatic Checks · Find the faults</div>
+
+# Three Faults in a Layout
+
+<div class="relative mt-4" style="height: 280px">
+<div v-click.hide="1" class="absolute inset-0">
+<img :src="'figures/tutorial5/board-faults-open.svg'" class="fig" style="width: 800px; margin: 0 auto" alt="A circuit board from above with three faults to find.">
+</div>
+<div v-click="1" class="absolute inset-0">
+<img :src="'figures/tutorial5/board-faults.svg'" class="fig" style="width: 800px; margin: 0 auto" alt="The same board with the three faults circled: a short circuit where a supply track touches the clock track, a break in the supply track to the right-hand chip, and copper at the edge of the board.">
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-10 mt-3">
+<div>
+
+This drawing has **three faults**. Find them. Two would stop the circuit from working and one would be refused by the factory.
+
+</div>
+<div v-click="1">
+
+KiCad found all three **within seconds**. Real boards have thousands of tracks, far too many to check by eye.
+
+</div>
+</div>
+
+<!--
+Clock 0:37 to 0:41. Let pairs point at the screen. Hint if needed: look for two tracks that should not touch, a track with a piece missing, and copper that runs off the board.
+KiCad 10.0.9 reported: items shorting two nets; missing connection between items; board edge clearance violation. The faults were planted in a copy of the good board.
+-->
+
+---
+glow: right
+clicks: 1
+---
+
+<div class="cues"><span class="cue calm">Vote by hand · 1 min</span></div>
+
+<div class="eyebrow">Automatic Checks · Predict</div>
+
+# The Limits of the Check
+
+<div class="grid grid-cols-2 gap-10 mt-5 items-start">
+<div>
+
+<img :src="'figures/tutorial5/board-slot.svg'" class="fig" style="width: 420px" alt="The board with the gap in its ground plane, seen from above.">
+
+<p mt-4>This is the board with the gap in its ground plane. <b>What does the standard check report?</b></p>
+
+</div>
+<div>
+
+<Predict :mono="false" :options="['The gap below the clock track', 'A short circuit', 'No errors']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+
+<div v-click="1" mt-5>
+
+**No errors.** The board can be made and everything is connected. Nobody has told the tool about the return current.
+
+A spelling checker accepts a sentence that is spelled correctly but says the wrong thing. **Judging the meaning is the engineer's job.**
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:41 to 0:43. This is a real result: KiCad 10.0.9 gives no errors and no warnings on this board. Stress that the tool is not at fault. It checks what it has been told to check.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Automatic Checks · Adding a rule</div>
+
+# A Rule for the Return Path
+
+<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-5 items-start">
+<div>
+
+<img :src="'figures/tutorial5/board-guarded.svg'" class="fig" style="width: 490px" alt="The board with the gap, now with a hatched rule area drawn along the clock track. The tool marks the point where the motor supply crosses it and reports: items not allowed.">
+
+<p mt-4>An engineer draws a <b>rule area</b> below the clock track: no other track may enter. Now the tool reports the fault, on this board and on every later version of it.</p>
+
+</div>
+<div class="text-base">
+
+**Specialist EMC tools already include rules like these:**
+
+| Rule | Reason |
+|---|---|
+| No fast track across a gap | the loop grows (Lecture&nbsp;7) |
+| Capacitor close to its chip | the loop stays small (Lecture&nbsp;2) |
+| No long openings in a shield | openings leak (Lecture&nbsp;6) |
+
+<p class="say small" mt-4>Each rule began with an engineer who <span class="mark">understood the fields.</span></p>
+
+</div>
+</div>
+
+<!--
+Clock 0:43 to 0:45. KiCad's message with the rule area is "Items not allowed". The rule area reaches 4.8 mm to each side of the track, three times the height of the board material, which protects 80 percent of the return current.
+Tools with such rules: Ansys EMI Scanner (https://ansys.synopsys.com/en-gb/blog/pcb-design-rules), Zuken (https://www.zuken.com/en/product/cr-8000/pcb-simulation-analyis/advanced-si-emc-pi-design-rule-checks/) and the Return Path rule in Altium Designer (https://altium.com/documentation/altium-designer/pcb-high-speed-rule-return-path).
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Chips · Supply current</div>
+
+# Chips and Their Capacitors
+
+<div class="mt-3">
+
+<Labelled src="figures3d/tutorial5/capacitor.webp" :width="580" alt="Two boards cut open. On the first, a capacitor sits right beside the chip and the current loop between them is small. On the second the capacitor is far away and the loop is long." :labels="[{ text: 'Capacitor beside the chip: small loop', at: [41, 21], to: [50, 8], side: 'right' }, { text: 'Capacitor far away: large loop', at: [50, 77], to: [50, 100], side: 'below' }]" />
+
+</div>
+
+<div class="grid grid-cols-2 gap-10 mt-9">
+<div>
+
+Each time a chip switches, it needs a short burst of current. The power supply is too far away to react, so a **capacitor** next to the chip stores the charge it needs.
+
+</div>
+<div>
+
+This current also flows in a loop. With the capacitor far away, the loop is large: the supply voltage of the chip dips, and the loop radiates. **Place the capacitor beside the chip.**
+
+</div>
+</div>
+
+<!--
+Clock 0:45 to 0:47. The same idea a third time: keep the loop small. Ask students to look for the small brown blocks around every chip when they next see a board.
+For a student who wants numbers: a chip that draws 50 mA more within 1 ns sees a dip of about 0.1 V with the capacitor 3 mm away and 1.4 V at 40 mm, from v = L di/dt with 0.7 nH per mm of track (Lecture 2). On a 3.3 V supply, 1.4 V can reset the chip.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Chips · Shielding</div>
+
+# Shielding on a Board
+
+<div class="grid grid-cols-[1.25fr_1fr] gap-8 mt-1 items-center">
+<div class="pr-16">
+
+<Labelled src="figures3d/tutorial5/can.webp" :width="450" alt="A metal can lifted above a chip on a circuit board. A copper frame around the chip is joined to the ground plane below by a row of closely spaced vias." :labels="[{ text: 'Shield can', at: [73, 26], to: [88, 12], side: 'right' }, { text: 'Row of vias', at: [30, 66], to: [12, 96], side: 'below' }, { text: 'Ground plane', at: [84, 90], to: [92, 100], side: 'below' }]" />
+
+</div>
+<div class="flex flex-col gap-4">
+
+<div>A radio chip in a phone often sits below a metal can. It is the shielded box of Lecture 6, only smaller.</div>
+
+<div>The can has a lid and four walls. The <b>ground plane is its floor</b>, and the vias join the floor to the walls.</div>
+
+<div class="try">
+
+The space between two vias is an opening. **Should the vias be close together or far apart?**
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:47 to 0:48. Close together: an opening leaks more as its longest side approaches half a wavelength (Lecture 6). At 2.45 GHz, vias 5 mm apart shield about 12 dB better than vias 20 mm apart.
+Good layout comes first: a chip with a whole ground plane and close capacitors often needs no can.
+-->
+
+---
+glow: right
 ---
 
 <!-- genai -->
 
 <div class="eyebrow">Go further with AI</div>
 
-# Write the Missing Check
+# Explaining the Return Current
 
-<div class="say small" mt-3>KiCad is free: <a href="./handouts/tutorial5-kicad-boards.zip" download>download today's boards</a>. Have AI write a check that KiCad does not have, then test it on boards where you know the answer.</div>
+<div class="say small" mt-3>Explaining an idea in your own words is the best test of whether you understand it. Let AI ask the questions.</div>
 
 <div grid grid-cols-2 gap-8 mt-5>
 <div class="prompt">
 
 **Start from a prompt like**
 
-“Write a Python script for KiCad 10 (pcbnew). For every track of the net CLK, step along it and check that the GND copper on the next layer is unbroken under the track and for three times its height on each side. Report where it is missing.”
+“I am a third-year electronic engineering student. Ask me why a clock track should not cross a gap in the ground plane of a circuit board. After each of my answers, tell me what is missing and ask one more question.”
 
 </div>
 <div class="verify">
 
 **Then verify it**
 
-- `clock-2layer-slot`: fails for 2 mm, near x = 100 mm
-- `clock-2layer` and `clock-4layer`: pass
-- `clock-1layer`: fails along the whole 150 mm
+- Does it say that the return current flows below the track?
+- Does it explain the result with the size of the loop?
+- Does it agree with your table for the three boards?
 
 </div>
 </div>
+
+<p text-base mt-5><b>Try the real tool:</b> KiCad is free. <a href="./handouts/tutorial5-kicad-boards.zip" download>Download today's boards</a>, open <code>clock-faults</code> and run Inspect, Design Rules Checker.</p>
 
 <div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
-Clock 0:46 to 0:47. The task itself is after the tutorial. Our version is eng3023/pcb/return_path.py, about 40 lines. To run KiCad's own check: open a board, Inspect, Design Rules Checker, Run DRC.
+Clock 0:48 to 0:49. For after the tutorial. Students who already use KiCad can try a harder task: a script that finds gaps below the clock track. Ours is eng3023/pcb/return_path.py in the course repository, about 40 lines.
 -->
 
 ---
-part: 4
-glow: right
+glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# What to Remember
+# Questions for Any Board
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
 
-Every current returns. At high frequency it flows **directly under its track**, if the copper is there.
+**Where does each fast current return?** Keep the way back close to the track, so that the loop is small.
 
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
 
-Emission grows with the distance to the return: keep a whole ground plane close to every signal layer.
+**Is the ground plane whole** below the fast tracks? A gap forces the current to go round.
 
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
 
-Design tools check rules tirelessly. **You decide which rules matter**, because you know the fields.
+**Is there a capacitor beside each chip?** It supplies the switching current through a small loop.
 
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
 
-Put capacitors beside the chip, and join a shield can to the plane with closely spaced vias.
+**What did the tool check, and what did it not?** Use every automatic check, and know its limits.
 
 </div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> reading a board layout; estimating emissions from a drawing; interpreting a design rule check; turning physics into a rule.</div>
+<div class="skills"><b>Skills you used today:</b> reading a circuit board; tracing a current loop; comparing emissions in dB; interpreting a design rule check.</div>
 
 <!--
-Clock 0:47 to 0:50. Back to the problem: the check found no errors because the board can be made and is connected. It said nothing about the return current, because nobody had asked.
+Clock 0:49 to 0:50. Return to the opening question: the chips and the current were the same, and only the way back was different. Ask students to keep these four questions in mind whenever they see a board, in a lab, a project or a job.
 -->
 
 ---
@@ -710,6 +649,6 @@ chrome: false
 
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
-<div class="cv-sub">Reading: Britt et al., Effects of Gapped Groundplanes and Guard Traces on Radiated EMI, IEEE EMC Symposium 1997</div>
+<div class="cv-sub">Reading: H. W. Ott, Electromagnetic Compatibility Engineering (Wiley, 2009), Chapter 16, PCB Layout and Stackup</div>
 
 <div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
