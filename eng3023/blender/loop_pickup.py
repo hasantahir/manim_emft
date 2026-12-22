@@ -151,7 +151,7 @@ class LoopPickup(C.Studio):
             w = w * (1 - 0.45 * near)
             tubes.append((Q, w * k))
             if k > 0.2:
-                cones += C.heads(Q, 3.6 * w * k, sign=1.0 if b > 0 else -1.0, at=(0.5,) if z0 == 0 else (0.35, 0.7, 0.955 if near > 0.3 else 0.9))
+                cones += C.heads(Q, 6.0 * w * k, sign=1.0 if b > 0 else -1.0, at=(0.5,) if z0 == 0 else (0.35, 0.7, 0.955 if near > 0.3 else 0.9))
         self.lines.set(tubes)
         self.heads.set_parts(cones)
         P1, P2 = self.wires(t)
