@@ -37,11 +37,12 @@ chrome: false
 <!--
 THE PLAN (50 minutes). Students work in pairs; each problem has a timer, then the answer is revealed with a click.
 Today's problem, the receptor and the toolkit, 0:00 to 0:06.
-Part 1, the source, 0:06 to 0:13 (observed spectrum, Problem 1).
-Part 2, the distance, 0:13 to 0:23 (Problems 2 and 3).
-Part 3, the sum, 0:23 to 0:36 (vote, visible satellites, Problem 4, crossing the beam).
-Part 4, the rules, 0:36 to 0:47 (who is protected, Problem 5, remedies, visible light).
-Close, 0:47 to 0:50.
+Part 1, the source, 0:06 to 0:13 (observed spectrum, Problem 1, video).
+Part 2, the distance, 0:13 to 0:18 (Problem 2).
+Part 3, the sum, 0:18 to 0:33 (vote, videos, visible satellites, Problem 3, what is left of the data).
+Part 4, the rules, 0:33 to 0:45 (who is protected, remedies, visible light, AI).
+Close, 0:45 to 0:50.
+All calculations use decibels: subtract for distance, add for number. The unit used by astronomers, the jansky, appears only in these notes.
 Sources: Di Vruno et al. 2023, https://arxiv.org/abs/2307.02316; Bassa et al. 2024, https://arxiv.org/abs/2409.11767; Grigg et al. 2025, https://arxiv.org/abs/2506.02831; Indermuehle and Lourenco 2026, https://arxiv.org/abs/2608.12999. The numbers on the slides are reproduced by eng3023/satellites/constellation.py.
 -->
 
@@ -91,26 +92,25 @@ glow: left
 <div class="grid grid-cols-2 gap-10 mt-3">
 <div>
 
-Hydrogen emits at 1420 MHz. The expansion of the Universe has stretched the oldest of this radiation, so hydrogen from about 600 million years after the Big Bang now arrives near 150 MHz:
+Hydrogen gas emits radio waves at 1420 MHz. On their way to us through an expanding Universe the waves were stretched. Those from the time of the first galaxies now arrive near **150 MHz**.
 
-$$f = \frac{1420}{1+z} = 151\ \text{MHz}\quad\text{for } z = 8.4$$
+The part of the spectrum from 150.05 to 153 MHz is reserved for radio astronomy.
 
 </div>
 <div>
 
-The signals are so weak that they have their own unit, the **jansky**:
+These signals are extremely weak. To protect telescopes, the ITU recommends that interference in this band stays below about
 
-$$1\ \text{Jy} = 10^{-26}\ \text{W/m}^2\text{/Hz}$$
+$$0.8\ \text{nV/m} = -62\ \text{dB}\mu\text{V/m}$$
 
-The ITU's [interference threshold](https://www.itu.int/dms_pubrec/itu-r/rec/ra/R-REC-RA.769-2-200305-I!!PDF-E.pdf) for this band is
-
-$$-259\ \text{dB(W/m}^2\text{/Hz)} = 1.26\ \text{Jy}$$
+The limit for household electronics, 10 m away, is **+30 dB$\mu$V/m**.
 
 </div>
 </div>
 
 <!--
-Clock 0:02 to 0:04. The threshold is from Recommendation ITU-R RA.769-2, Table 1, for the 150.05 to 153 MHz band. It assumes interference arriving through a side lobe with a gain of 0 dBi, averaged over 2000 s, and allows it to add 10% to the noise. The early-Universe signal itself is far below the threshold and is found by averaging for hundreds of hours. The wave is drawn with the true stretch of 9.4 times.
+Clock 0:02 to 0:04. ITU stands for International Telecommunication Union. The recommendation is ITU-R RA.769-2, Table 1: -259 dB(W/m^2/Hz) for the 150.05 to 153 MHz band, for interference from the side of the telescope averaged over 2000 s. We state it as a field in the 120 kHz bandwidth used by the household limit, so that the two can be compared directly: E = sqrt(377 x 1.26e-26 x 120e3) = 0.75 nV/m, or -62.4 dB(uV/m). Astronomers use another unit, the jansky (1 Jy = 1e-26 W/m^2/Hz); the threshold is 1.26 Jy.
+The wave is drawn with the true stretch of 9.4 times (redshift 8.4, about 600 million years after the Big Bang).
 -->
 
 ---
@@ -119,37 +119,52 @@ glow: right
 
 <div class="eyebrow">Toolkit</div>
 
-# The Results You Need
+# Three Rules in Decibels
 
-<div class="grid grid-cols-2 gap-10 mt-4">
+<div class="grid grid-cols-3 gap-8 mt-6">
 <div>
 
-**Power density of a wave** (Lecture 4)
+**1. Distance**
 
-$$S = \frac{E_{\text{rms}}^2}{\eta_0},\qquad \eta_0 = 377\ \Omega$$
+Far from a source the field falls as $1/d$:
 
-**Spreading, far field** (Lectures 9, 10)
+$$20\log_{10}\frac{d_2}{d_1}\ \text{dB less}$$
 
-$$S \propto \frac{1}{d^2},\qquad E \propto \frac{1}{d}$$
+Ten times further away: 20 dB less.
 
 </div>
 <div>
 
-**Clock harmonics** (Lecture 1)
+**2. Many equal sources**
+
+Their powers add:
+
+$$10\log_{10} N\ \text{dB more}$$
+
+Ten sources instead of one: 10 dB more.
+
+</div>
+<div>
+
+**3. Clock harmonics**
+
+A clock at $f_0$ also radiates at
 
 $$f_n = nf_0$$
 
-**Many independent sources:** powers add
-
-$$S_{\text{total}} = \sum_i S_i$$
-
-**Limit for household electronics** (CISPR 32, Class B): 30 dB$\mu$V/m at 10 m, measured in a 120 kHz bandwidth
+A 10 MHz clock: 20, 30, 40 MHz and so on.
 
 </div>
+</div>
+
+<div class="try mt-6" text-base>
+
+**Reading a level:** dB$\mu$V/m compares a field with 1 $\mu$V/m. So 0 dB$\mu$V/m is 1 $\mu$V/m, 20 dB$\mu$V/m is 10 $\mu$V/m, and $-20$ dB$\mu$V/m is 0.1 $\mu$V/m.
+
 </div>
 
 <!--
-Clock 0:04 to 0:06. Emission limits are quoted as rms values, so there is no factor of one half here, unlike the peak phasors of Lecture 4. The limit applies from 30 to 230 MHz. Lecture 9 used the American limit, 43.5 dB(uV/m) at 3 m, which is 33 dB(uV/m) at 10 m. The satellites are not synchronised, so their fields have random phases and the powers add, not the fields.
+Clock 0:04 to 0:06. From Lectures 1, 4, 9 and 10. The second rule holds when the sources are not synchronised, as here: their powers add, not their fields. That is why it has a 10 and not a 20.
 -->
 
 ---
@@ -183,7 +198,7 @@ In 2023 the LOFAR telescope [observed 68 Starlink satellites](https://arxiv.org/
 </div>
 <div>
 
-This is **unintended radiation**: power supplies, clocks and data lines drive currents on cables and on the structure, which then act as antennas, as in Lecture 10.
+This is **unintended radiation**. Power supplies and clocks drive currents on cables, which then act as antennas, as in Lecture 10.
 
 </div>
 </div>
@@ -199,44 +214,38 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
 
 <div class="eyebrow">The Source · Problem 1</div>
 
 # Which Lines Share a Clock?
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-2 gap-10 mt-6">
 <div>
 
-Narrow lines were seen at 125, 135, 143.05, 150 and 175 MHz.
+Three of the narrow lines were seen at **125, 150 and 175 MHz**.
 
-1. Which of them could be harmonics of one clock, and at what frequency?
-2. What would you measure next to test this?
-3. The second generation of satellites is brightest near 61 MHz. How long is a half-wave conductor there?
+1. They could all be harmonics of one clock. What is its highest possible frequency?
+2. Which harmonic is the 150 MHz line?
+3. What would you measure next, to test your answer?
 
 </div>
-<div v-click="1" class="mt-4">
+<div v-click="1">
+
+The lines are 25 MHz apart:
 
 $$125 = 5\times 25,\quad 150 = 6\times 25,\quad 175 = 7\times 25$$
 
-A **25 MHz clock** fits three lines. The others need another cause: 143.05 MHz is a French radar, reflected by the satellites.
+A **25 MHz clock** fits, and 150 MHz is its **6th harmonic**.
 
-**Test:** look for 25, 50 and 75 MHz. In 2024 nothing was found at 50 or 75 MHz above 10 Jy, so the clock is still a hypothesis.
+**Test:** look for the other harmonics, such as 50, 75 and 100 MHz.
 
-$$\frac{\lambda}{2} = \frac{300/61}{2} = 2.5\ \text{m}$$
-
-<div class="say small">
-
-A satellite with solar panels has conductors of this size.
-
-</div>
 </div>
 </div>
 
 <!--
-Clock 0:08 to 0:13. The 2023 paper proposes the 25 MHz clock and leaves 135 MHz unexplained. The sixth harmonic is even, so the waveform would not be an exact square wave: a 50% duty cycle has odd harmonics only. The 2024 paper (Bassa et al.) could not test 25 MHz itself because of interference on the ground.
-Part 3 of this answer is a size estimate, not a published cause.
-The 150 MHz line sits just below the protected band. The Doppler shift of a satellite at 7.6 km/s is at most 4 kHz, too small to move it to 150.05 MHz. The broadband emission is what fills the protected band.
+Clock 0:08 to 0:11. The 2023 paper proposes the 25 MHz clock. It is still a hypothesis: in 2024 nothing was found at 50 or 75 MHz above 10 Jy, and 25 MHz itself could not be tested because of interference on the ground. The sixth harmonic is even, so the waveform would not be an exact square wave.
+If asked about the other two lines: 143.05 MHz is a French radar reflected by the satellites, and 135 MHz is unexplained.
 -->
 
 ---
@@ -261,7 +270,7 @@ Switching inside the satellite drives noise current on its cables. At 150 MHz a 
 Predict from its length the frequency at which a cable radiates best, and sketch $\vec{E}$ and $\vec{H}$ around it.
 
 <!--
-Clock 0:13 to 0:15. The field lines are the exact solution for a half-wave wire carrying a sinusoidal current; the satellite's own metal is left out of the calculation. The satellite is a simplified model, not a copy of a real one, and the 1 m cable is an example: the circuits responsible have not been published.
+Clock 0:11 to 0:13. The field lines are the exact solution for a half-wave wire carrying a sinusoidal current; the satellite's own metal is left out of the calculation. The satellite is a simplified model, not a copy of a real one, and the 1 m cable is an example: the circuits responsible have not been published.
 -->
 
 ---
@@ -293,73 +302,36 @@ clicks: 1
 
 <img :src="'figures/tutorial6/two-distances.svg'" class="fig" style="height: 165px" alt="Left: an emissions test, with an antenna 10 metres from a product and a limit of 30 decibel microvolts per metre in 120 kilohertz. Right: the same emission from a satellite 550 kilometres above a radio telescope, 55,000 times further away.">
 
-Suppose a satellite at 550 km just meets the limit for household electronics, spread evenly over the 120 kHz bandwidth.
+Suppose a satellite just meets the household limit: 30 dB$\mu$V/m at 10 m.
 
-1. Convert the limit at 10 m to W/m²/Hz.
-2. Find its level at the telescope, in Jy.
-3. Compare it with the 1.26 Jy threshold.
+1. It orbits 550 km up. By how many dB is its field weaker at the telescope than at 10 m?
+2. What is its field at the telescope, in dB$\mu$V/m?
+3. Is that below the telescope's $-62$ dB$\mu$V/m?
 
 </div>
 <div v-click="1" class="mt-6">
 
-$$E = 10^{30/20} = 31.6\ \mu\text{V/m}$$
+**1.** Rule 1, for 10 m to 550 000 m:
 
-$$S_{10} = \frac{E^2}{377\,(120\ \text{kHz})} = 2.2\times10^{-17}\ \text{W/m}^2\text{/Hz}$$
+$$20\log_{10}\frac{550\,000}{10} = 95\ \text{dB}$$
 
-$$S = S_{10}\left(\frac{10}{550\,000}\right)^2 = 0.73\ \text{Jy}$$
+**2.** Subtract:
+
+$$30 - 95 = -65\ \text{dB}\mu\text{V/m}$$
+
+**3.** Yes, by about 2 dB.
 
 <div class="say small">
 
-This is 2.4 dB below the threshold. One satellite that met the household limit would be acceptable.
+One satellite that meets the household limit does no harm.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:15 to 0:20. E squared over 377 is 2.65e-12 W/m^2 in the 120 kHz bandwidth. Assumptions: the satellite radiates equally in all directions and its emission is steady. This is the same conversion the 2023 paper makes: 30 dB(uV/m) at 10 m is -45.6 dBm/MHz. The CISPR limit uses a quasi-peak detector; the paper, like us, treats it as an average.
--->
-
----
-part: 2
-glow: right
-clicks: 1
----
-
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
-
-<div class="eyebrow">The Distance · Problem 3</div>
-
-# The Same Product on the Ground
-
-<div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-4">
-<div>
-
-A computer that just meets the household limit is placed 10 m from a telescope antenna.
-
-1. By how many dB does it exceed the 1.26 Jy threshold?
-2. In free space, how far away would it have to be?
-3. Why does a remote site solve this for the computer, but not for a satellite?
-
-</div>
-<div v-click="1" class="mt-4">
-
-$$10\log_{10}\frac{2.2\times10^{-17}}{1.26\times10^{-26}} = 92\ \text{dB}$$
-
-$$d = 10\times10^{92/20} \approx 400\ \text{km}$$
-
-On the ground, hills and the curve of the Earth block the path long before 400 km. A satellite always has a clear path from above.
-
-<div class="say small">
-
-This is why some equipment near the SKA-Low antennas must radiate [over 100 dB less](https://arxiv.org/abs/2409.11767) than commercial limits allow.
-
-</div>
-</div>
-</div>
-
-<!--
-Set this as self-study in a 50-minute class; it takes 4 to 5 minutes. With unrounded values the distance is 420 km. The 100 dB requirement is quoted by Bassa et al. 2024 for the power and signal distribution boxes close to the SKA-Low antennas; the computers are in a shielded building. Compare Lecture 6: 100 dB of shielding is possible only if every opening and cable is treated.
+Clock 0:13 to 0:18. Unrounded: 94.8 dB, -64.8 dB(uV/m), and 2.4 dB below the threshold of -62.4. Assumptions: the satellite radiates equally in all directions and its emission is steady. In the astronomers' unit it gives 0.73 Jy against 1.26 Jy.
+Extension for a fast pair: the same product 10 m from the telescope would be 30 + 62 = 92 dB too strong. In free space it would have to be about 400 km away. On the ground, hills and the curve of the Earth block the path long before that; a satellite always has a clear path from above. Near the SKA-Low antennas some equipment must radiate over 100 dB less than commercial limits allow (Bassa et al. 2024).
 -->
 
 ---
@@ -388,7 +360,7 @@ clicks: 1
 
 <div class="say small" mt-4 mr-32>
 
-A constellation has 4,408 satellites at 550 km. Each one, when overhead, is 2.4 dB **below** the threshold. Where is the total?
+A constellation has 4,408 satellites. Each one, when overhead, is about 2 dB **below** the telescope's limit. Where is the total?
 
 </div>
 
@@ -404,7 +376,7 @@ A test on one product cannot show this.
 </div>
 
 <!--
-Clock 0:20 to 0:22. The third option is 10 log10(4408) = 36 dB, less the 2.4 dB margin: it assumes every satellite is overhead at once. The next two slides find the answer. 4,408 is the size of the first phase of Starlink, the case simulated in the 2023 paper.
+Clock 0:18 to 0:20. The third option is 10 log10(4408) = 36 dB, less the 2.4 dB margin: it assumes every satellite is overhead at once. The next two slides find the answer. 4,408 is the size of the first phase of Starlink, the case simulated in the 2023 paper.
 -->
 
 ---
@@ -422,14 +394,14 @@ vtitle: The noise of 4,408 satellites adds up at a telescope
 
 <div class="label">Idea</div>
 
-One satellite overhead gives 0.73 Jy, below the 1.26 Jy threshold. Of 4,408 satellites about 175 are above the horizon at any time, and their powers add to about 17 Jy.
+One satellite stays below the telescope's limit. Of 4,408, about 175 are above the horizon at any time, and their powers add to about 14 times the limit.
 
 <div class="label">Learning outcome</div>
 
-Explain why a constellation can exceed a threshold that each of its satellites meets.
+Explain why a constellation can exceed a limit that each of its satellites meets.
 
 <!--
-Clock 0:22 to 0:24. The Earth, the orbits and the horizon are to scale; the satellites and the telescope are enlarged, and time runs 25 times faster. The total on the scale is the sum over exactly the satellites shown, so it moves a little as they move. Orbit planes are random, as in the calculation on the next slide.
+Clock 0:20 to 0:21. The Earth, the orbits and the horizon are to scale; the satellites and the telescope are enlarged, and time runs 25 times faster. The total on the scale is the sum over exactly the satellites shown, so it moves a little as they move. Orbit planes are random, as in the calculation on the next slide.
 -->
 
 ---
@@ -443,26 +415,22 @@ glow: right
 
 <img :src="'figures/tutorial6/visible-cap.svg'" class="fig mt-1" style="height: 175px" alt="Drawn to scale: the curved Earth with a telescope at the top and satellites in orbit 550 kilometres above it. The overhead satellite is 550 kilometres away and those on the horizon are 2,700 kilometres away. Others are below the horizon.">
 
-<div class="grid grid-cols-2 gap-10 mt-3">
+<div class="grid grid-cols-2 gap-10 mt-4">
 <div>
 
-For orbits at height $h$ spread evenly around the Earth, of radius $R = 6371$ km, the fraction above the horizon is
-
-$$\frac{h}{2(R+h)} = \frac{550}{2(6921)} = 4\%$$
+**Most are below the horizon.** Only about 4% are in view at any time: **175 of 4,408**.
 
 </div>
 <div>
 
-That is 175 of 4,408 satellites. Weighting each by $1/d^2$, they give the same total as
-
-$$24\ \text{satellites directly overhead.}$$
+**Most of those are far away.** Near the horizon a satellite is 2,700 km away, not 550 km. Together, the 175 give the same power as **24 directly overhead**.
 
 </div>
 </div>
 
 <!--
-Clock 0:24 to 0:26. The figure is to scale. The fraction is the area of a spherical cap divided by the area of the sphere. The weighted sum is N h^2 ln[((R+h)^2 - R^2)/h^2] / (4R(R+h)) = 24.1; it can be set as an exercise in integration.
-Real orbits are not spread evenly. An inclination of 53 degrees crowds the satellites near 53 degrees latitude, close to LOFAR and to Glasgow (56 N). For a telescope at 53 N the script gives 215 in view and an equivalent of 39 overhead, 2 dB more.
+Clock 0:21 to 0:23. The figure is to scale. For those who want the calculation: the fraction in view is the area of a spherical cap divided by the area of the sphere, h/(2(R+h)) = 4%. Weighting each satellite by 1/d^2 gives N h^2 ln[((R+h)^2 - R^2)/h^2] / (4R(R+h)) = 24.1.
+Real orbits are not spread evenly. An inclination of 53 degrees crowds the satellites near 53 degrees latitude, close to Glasgow (56 N); for a telescope there the total is 2 dB higher.
 -->
 
 ---
@@ -473,42 +441,46 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
 
-<div class="eyebrow">The Sum · Problem 4</div>
+<div class="eyebrow">The Sum · Problem 3</div>
 
 # What Must Each One Meet?
 
-<div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-3">
+<div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-3">
 <div>
 
-The constellation is equivalent to 24 satellites overhead, each giving 0.73 Jy if it meets the household limit.
+The constellation counts as 24 satellites overhead. Each gives $-65$ dB$\mu$V/m at the telescope.
 
-1. Find the total, and compare it with 1.26 Jy.
-2. What limit, in dB$\mu$V/m at 10 m, must each satellite meet?
+1. By how many dB do 24 equal sources raise the level?
+2. How far is the total above $-62$ dB$\mu$V/m?
+3. What limit at 10 m should each satellite meet instead of 30 dB$\mu$V/m?
 
-<img v-click="1" :src="'figures/tutorial6/level-ladder.svg'" class="fig mt-3" style="height: 165px" alt="A scale of the field of one satellite at 10 metres, in decibel microvolts per metre. Needed: 11.7. Household limit: 30. Measured: 21 to 39.">
+<img v-click="1" :src="'figures/tutorial6/level-ladder.svg'" class="fig mt-3" style="height: 150px" alt="A scale of the field of one satellite at 10 metres, in decibel microvolts per metre. Needed: 11.7. Household limit: 30. Measured: 21 to 39.">
 
 </div>
 <div v-click="1" class="mt-3">
 
-$$S_{\text{total}} = 24(0.73) = 17.5\ \text{Jy}$$
+**1.** Rule 2: $\;10\log_{10} 24 = 14$ dB
 
-$$10\log_{10}\frac{17.5}{1.26} = 11.4\ \text{dB over}$$
+**2.** Total: $\;-65 + 14 = -51$ dB$\mu$V/m, which is **11 dB too high**
 
-$$30 - 11.4 = 18.6\ \text{dB}\mu\text{V/m}$$
+**3.** Each must be 11 dB lower:
 
-The [published simulation](https://arxiv.org/abs/2307.02316) uses real orbits and antenna patterns, and requires **11.7 dB$\mu$V/m**.
+$$30 - 11 = 19\ \text{dB}\mu\text{V/m}$$
+
+A [detailed simulation](https://arxiv.org/abs/2307.02316) with real orbits asks for even less: **11.7 dB$\mu$V/m**.
 
 <div class="say small">
 
-First-generation satellites measured 21 to 39 dB$\mu$V/m: 9 to 27 dB above what is needed. The second generation is 7 to 15 dB stronger on average.
+Satellites in orbit were measured at 21 to 39 dB$\mu$V/m, so all of them are above what is needed.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:26 to 0:31. Our estimate is less strict than the simulation for two reasons: orbits crowd near 53 degrees latitude, and the ITU criterion must hold for 98% of the time and not only on average.
-Measured values and the 11.7 dB(uV/m) limit are restated in Bassa et al. 2024, Section 4. In the protected band, v2-Mini satellites are on average 15 dB brighter and the Direct to Cell version 7 dB brighter than the first generation, at the same distance. 15 dB is the factor of 32 quoted in the abstract.
+Clock 0:23 to 0:28. Unrounded: 13.8 dB, a total of -51.0 dB(uV/m), 11.4 dB over, and 18.6 dB(uV/m) for each satellite.
+The simulation is stricter for two reasons: orbits crowd near 53 degrees latitude, and the ITU criterion must hold for 98% of the time and not only on average. Measured values and the 11.7 dB(uV/m) limit are restated in Bassa et al. 2024, Section 4. In the protected band the newer satellites are 7 to 15 dB stronger on average than the first generation.
+If asked about a higher orbit: at 1100 km each satellite is 6 dB weaker, but 325 are in view instead of 175, so the total falls by only 1.3 dB.
 -->
 
 ---
@@ -526,54 +498,15 @@ vtitle: Satellites cross the main beam of a radio telescope
 
 <div class="label">Idea</div>
 
-A telescope receives a little from every direction, but 1000 times more in its main beam. A satellite raises the reading from 0.1 to 100 Jy as it crosses. Those readings are deleted.
+A telescope is a very directional antenna. It receives 1000 times more power (30 dB) from its main beam than from the side. Readings taken while a satellite is in the beam have to be deleted.
 
 <div class="label">Learning outcome</div>
 
 Read an antenna pattern, and say what it does to a source that moves across it.
 
 <!--
-Clock 0:31 to 0:33. The green surface is the gain in dBi of a tapered 25 m aperture at 151 MHz, with a floor of 0 dBi for the far side; its angles are true. Satellites are drawn at an arbitrary distance and move four times faster than in reality. Several arrive close together to show what a dense constellation does. A reading of 100 Jy assumes the brighter second-generation satellites.
--->
-
----
-part: 3
-glow: right
----
-
-<div class="eyebrow">The Sum</div>
-
-# When One Crosses the Beam
-
-<div class="grid grid-cols-2 gap-10 mt-4">
-<div>
-
-The threshold assumes interference arriving from the side, with a gain of 0 dBi. In its main beam a telescope has far more gain. For a 25 m dish at 151 MHz ($\lambda = 1.98$ m, 70% efficient):
-
-$$G = 0.7\left(\frac{\pi D}{\lambda}\right)^2 = 1100 = 30\ \text{dB}$$
-
-In the main beam, the acceptable level is therefore 1000 times lower, near **1 mJy**.
-
-</div>
-<div>
-
-A satellite overhead moves at about 0.8° per second, so it takes about **7 seconds** to cross this dish's 5.4° beam.
-
-A 100 Jy satellite, averaged over the standard 2000 s, still leaves
-
-$$100\times\frac{7}{2000} = 0.35\ \text{Jy} = 350\ \text{mJy}$$
-
-<div class="say small">
-
-That is over 300 times too much, so astronomers delete the affected data. With enough satellites, one is always in the way.
-
-</div>
-</div>
-</div>
-
-<!--
-Clock 0:33 to 0:35. The gain formula is Lecture 10's effective area turned round: G = 4 pi A / lambda^2. Angular speed overhead: 7.6 km/s over 550 km is 0.79 degrees per second. The beamwidth is roughly 1.2 lambda/D = 0.095 rad = 5.4 degrees. An array such as LOFAR forms much narrower beams, 0.4 degrees, which a satellite crosses in half a second, but it watches many of them at once.
-100 Jy is the top of the range measured from second-generation satellites near 120 and 161 MHz.
+Clock 0:28 to 0:30. The green surface is the gain of a 25 m dish at 151 MHz, in dBi; its angles are true. The gain follows from Lecture 10: G = 0.7 (pi D / lambda)^2 = 1100, or 30 dB. The beam is about 1.2 lambda/D = 5.4 degrees wide, and a satellite overhead moves 0.8 degrees per second, so it takes about 7 s to cross. Satellites are drawn at an arbitrary distance and four times faster than in reality. Several arrive close together to show what a dense constellation does.
+A bright satellite (100 Jy) that crosses once, averaged over the ITU's 2000 s, still leaves 350 mJy, over 300 times too much for a source in the main beam.
 -->
 
 ---
@@ -591,14 +524,14 @@ vtitle: What satellites leave in a telescope's data
 
 <div class="label">Idea</div>
 
-The signal appears only after averaging many records. Deleting the spoiled ones leaves fewer, so the average is noisier: the noise grows as $1/\sqrt{N}$. Interference weaker than the noise of one record is never found, and stays in the average.
+The signal is so weak that it appears only when many readings are averaged. Deleting the spoiled readings leaves fewer, so the average is noisier. Interference too weak to notice is not deleted, and it stays in the average.
 
 <div class="label">Learning outcome</div>
 
 Explain why deleting data does not remove all interference.
 
 <!--
-Clock 0:35 to 0:37. Simulated data, not a measurement. 61% of the records are deleted here, so the noise of the average rises by 1/sqrt(0.39) = 1.6, and 2.6 times the observing time would be needed to recover it. The number of passes was chosen to make the effect visible. The last step is the serious one for early-Universe experiments, which average for hundreds of hours. Colours: green is the astronomical signal, amber is interference.
+Clock 0:30 to 0:32. Simulated data, not a measurement. The noise of an average falls as 1/sqrt(N). 61% of the records are deleted here, so the noise of the average rises by 1/sqrt(0.39) = 1.6, and 2.6 times the observing time would be needed to recover it. The number of passes was chosen to make the effect visible. The last step is the serious one for early-Universe experiments, which average for hundreds of hours. Colours: green is the astronomical signal, amber is interference.
 -->
 
 ---
@@ -615,23 +548,24 @@ glow: right
 <div class="grid grid-cols-3 gap-8 mt-3">
 <div class="text-[15px] leading-snug">
 
-**Simulated:** one minute at 151 MHz with 60 antennas spread over 1.4 km. Each point is a radio galaxy.
+**A simulated radio image** of the sky, one minute long. Each point is a distant galaxy.
 
 </div>
 <div class="text-[15px] leading-snug">
 
-Three 100 Jy satellites cross the field. The stripes cover the whole image, not only the tracks.
+Three satellites pass. Their stripes cover the whole image, and the faint galaxies are lost.
 
 </div>
 <div class="text-[15px] leading-snug">
 
-A third of the minute is left, so the noise is $1/\sqrt{0.33} = 1.7$ times higher.
+The spoiled seconds are deleted. Only a third of the data is left, so the image is noisier.
 
 </div>
 </div>
 
 <!--
-Clock 0:37 to 0:38. Ask why the stripes reach places no satellite crossed: an array builds its image from the phase differences between pairs of antennas, and each pair responds to a moving source with a fringe pattern over the whole field. Computed in eng3023/satellites/after_effects.py from the exact distance between each satellite and each antenna. The sky is invented.
+Clock 0:32 to 0:33. The telescope is an array of 60 antennas spread over 1.4 km, at 151 MHz, and the satellites are bright ones (100 Jy). With a third of the data the noise is 1/sqrt(0.33) = 1.7 times higher.
+If asked why the stripes reach places no satellite crossed: an array builds its image from the phase differences between pairs of antennas, and each pair responds to a moving source with a fringe pattern over the whole field. Computed in eng3023/satellites/after_effects.py from the exact distance between each satellite and each antenna. The sky is invented.
 -->
 
 ---
@@ -657,19 +591,19 @@ glow: left
 
 <div class="compact mt-5">
 
-| Rule | Written to protect | Limits a satellite's electronics? |
+| Rule | Written to protect | Does it limit a satellite's electronics? |
 |---|---|---|
-| CISPR 32 and similar | Radio reception near equipment on the ground | No, it covers products on the ground |
-| Spacecraft EMC standards (ECSS, MIL-STD-461) | The satellite and its launcher from their own equipment | Yes, but by choice, and not for astronomy |
-| ITU Radio Regulations | Radio services from each other's transmitters | No specific limit |
-| ITU-R RA.769 | Radio telescopes | A threshold for the receptor, not a limit on the source |
+| Household limit (CISPR 32) | Radios and TVs near the product | No, only products on the ground |
+| Spacecraft EMC standards | The satellite from its own equipment | Yes, but not to protect astronomy |
+| ITU Radio Regulations | Radio users from each other's transmitters | No, only transmitters have specific limits |
+| ITU level for telescopes (RA.769) | Radio telescopes | No, it only says how much is too much |
 
 </div>
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-10 mt-5">
 <div class="say small">
 
-Each rule does its own job. None sets a limit for unintended radiation from thousands of satellites into a radio telescope.
+Each rule does its own job. None limits what the electronics of thousands of satellites send into a radio telescope.
 
 </div>
 <div class="say small">
@@ -680,50 +614,8 @@ Governments meet in 2027 to review how radio astronomy is protected from satelli
 </div>
 
 <!--
-Clock 0:38 to 0:40. Di Vruno et al. 2023, Section 2: no international agency or space law requires a spacecraft to meet a particular EMC standard. The Radio Regulations address radiation from equipment other than transmitters only in general terms (Article 15.12); see Indermuehle and Lourenco 2026, Section 2.
+Clock 0:33 to 0:36. Di Vruno et al. 2023, Section 2: no international agency or space law requires a spacecraft to meet a particular EMC standard. The Radio Regulations address radiation from equipment other than transmitters only in general terms (Article 15.12); see Indermuehle and Lourenco 2026, Section 2.
 The 2027 meeting is the World Radiocommunication Conference, WRC-27, agenda item 1.16, under Resolution 681 of WRC-23. It deals with emissions from the satellites' transmitters and with radio quiet zones; whether unintended radiation will be included is not settled.
--->
-
----
-part: 4
-glow: right
-clicks: 1
----
-
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
-
-<div class="eyebrow">The Rules · Problem 5</div>
-
-# Would a Higher Orbit Help?
-
-<div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-4">
-<div>
-
-Someone proposes moving all 4,408 satellites from 550 km to 1100 km, twice as far from the telescope.
-
-1. How does the level of one satellite overhead change?
-2. At 1100 km the constellation is equivalent to 71 satellites overhead, not 24. Find the new total.
-3. Is this a good solution?
-
-</div>
-<div v-click="1" class="mt-4">
-
-$$S_1 = \frac{0.73}{4} = 0.18\ \text{Jy}\quad(-6\ \text{dB})$$
-
-$$S_{\text{total}} = 71(0.18) = 13\ \text{Jy}$$
-
-$$10\log_{10}\frac{13}{17.5} = -1.3\ \text{dB}$$
-
-<div class="say small">
-
-Each satellite is weaker, but more of them are above the horizon: 325 instead of 175. Distance, the usual remedy, gains almost nothing here.
-
-</div>
-</div>
-</div>
-
-<!--
-Clock 0:40 to 0:43. Compare Tutorial 4, where moving one source away was the best fix. For a shell of sources the 1/d^2 loss is nearly cancelled by the number in view. In the limit of a very low shell the cancellation is only broken by the logarithm in the sum. Higher orbits also leave debris in space for much longer.
 -->
 
 ---
@@ -766,7 +658,7 @@ SpaceX now measures its satellites in a test chamber before launch. Some radiati
 </div>
 
 <!--
-Clock 0:43 to 0:46. Take answers before the click. Pointing the downlink away was demonstrated by SpaceX and the Green Bank Telescope: https://arxiv.org/abs/2407.21675.
+Clock 0:36 to 0:41. Take answers before the click. Pointing the downlink away was demonstrated by SpaceX and the Green Bank Telescope: https://arxiv.org/abs/2407.21675.
 Give a balanced account: these satellites bring internet access to remote places, and the 2026 paper calls SpaceX's cooperation with astronomers exemplary. The engineering point is that a limit agreed before the design costs little, while a repair after launch is impossible.
 -->
 
@@ -795,7 +687,7 @@ If about 560,000 planned satellites are launched, trails would cross **40%** of 
 </div>
 
 <!--
-Clock 0:46 to 0:47. Borlaff, Marcum and Howell, Nature 648, 51 to 57 (2025): 39.6% for Hubble, and 99.4%, 92% and 97.8% for SPHEREx, ARRAKIHS and Xuntian. The images are simulated (eng3023/satellites/after_effects.py): the sky and the brightness of the trails are invented, and the four trails are placed by hand. A satellite overhead crosses this 3.5 degree field in 4.4 s. The figure of 560,000 comes from plans filed by operators; not all will be launched.
+Clock 0:41 to 0:43. Borlaff, Marcum and Howell, Nature 648, 51 to 57 (2025): 39.6% for Hubble, and 99.4%, 92% and 97.8% for SPHEREx, ARRAKIHS and Xuntian. The images are simulated (eng3023/satellites/after_effects.py): the sky and the brightness of the trails are invented, and the four trails are placed by hand. A satellite overhead crosses this 3.5 degree field in 4.4 s. The figure of 560,000 comes from plans filed by operators; not all will be launched.
 -->
 
 ---
@@ -816,16 +708,16 @@ glow: left
 
 **Start from a prompt like**
 
-“Write a Python script that places N satellites at random on a sphere at height h above the Earth. For a telescope on the ground, count those above the horizon and add their flux densities, falling as 1/d². Each gives 30 dBµV/m at 10 m in 120 kHz. Report the total in jansky.”
+“Write a Python script that places 4,408 satellites at random on a sphere 550 km above the Earth. For a telescope on the ground, count those above the horizon. Each gives 30 dBµV/m at 10 m, and the field falls as 1/distance. Add the powers and report the total in dBµV/m.”
 
 </div>
 <div class="verify">
 
 **Then verify it**
 
-- One satellite at 550 km gives 0.73 Jy
-- 4,408 satellites at 550 km: about 175 in view and 17.6 Jy
-- At 1100 km: about 325 in view and 13 Jy
+- One satellite overhead gives $-65$ dBµV/m
+- About 175 satellites are in view
+- The total is about $-51$ dBµV/m, 11 dB above the telescope's limit
 
 </div>
 </div>
@@ -833,7 +725,7 @@ glow: left
 <div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
-Clock 0:47 to 0:48. The task itself is after the tutorial. Extension: incline the orbits at 53 degrees and move the telescope from the equator to Glasgow. Our version is eng3023/satellites/constellation.py.
+Clock 0:43 to 0:45. The task itself is after the tutorial. Extension: incline the orbits at 53 degrees and move the telescope from the equator to Glasgow. Our version is eng3023/satellites/constellation.py.
 -->
 
 ---
@@ -868,10 +760,10 @@ When the path is open, only the source is left, and it must be right before laun
 </div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> converting an emission limit to a flux density; reading a measured spectrum; adding many sources; judging whether a standard fits the problem.</div>
+<div class="skills"><b>Skills you used today:</b> working out a level at a distance in decibels; finding a clock from its harmonics; adding many sources; judging whether a standard fits the problem.</div>
 
 <!--
-Clock 0:48 to 0:50. Back to the problem: the satellites' electronics radiate at 150 MHz; the household limit would be enough for one satellite but about 11 dB too weak for the constellation, and it does not apply in orbit anyway.
+Clock 0:45 to 0:50. Back to the problem: the satellites' electronics radiate at 150 MHz; the household limit would be enough for one satellite but about 11 dB too weak for the constellation, and it does not apply in orbit anyway.
 -->
 
 ---

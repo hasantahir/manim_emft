@@ -63,7 +63,7 @@ class SatelliteCableOverlay(T6):
 
 # ================================================================== T6-2
 class ConstellationSumOverlay(T6):
-    X, Y0, Y1 = 4.75, -2.1, 2.6  # level scale: position and ends (0.1 to 100 Jy)
+    X, Y0, Y1 = 4.75, -2.1, 2.6  # level scale: position and ends (0.1 to 100 times the limit)
 
     def y(self, s):
         return self.Y0 + (math.log10(max(s, 0.1)) + 1) / 3 * (self.Y1 - self.Y0)
@@ -75,12 +75,12 @@ class ConstellationSumOverlay(T6):
         tab = {}
 
         def data():
-            """(number in view, total in Jy) at the present frame."""
+            """(number in view, total relative to the telescope's limit) at the present frame."""
             k = int(round(self.now() * self.FPS))
             if k not in tab:
                 _, up, s = TL.seen(k / self.FPS)
                 tab.clear()
-                tab[k] = (int(up.sum()), float(s.sum()))
+                tab[k] = (int(up.sum()), float(s.sum()) / TL.LIMIT)
             return tab[k]
 
         c = TL.CAPS
@@ -90,7 +90,7 @@ class ConstellationSumOverlay(T6):
         def bar():
             s = data()[1]
             h = max(self.y(s) - self.Y0, 0.01)
-            col = S.REFLECTED if s > TL.LIMIT else "#90A4AE"
+            col = S.REFLECTED if s > 1 else "#90A4AE"
             return Rectangle(width=0.62, height=h, stroke_width=0, fill_color=col, fill_opacity=1.0).move_to([X, self.Y0 + h / 2, 0])
 
         b = always_redraw(bar)
@@ -99,14 +99,14 @@ class ConstellationSumOverlay(T6):
             yv = self.y(v)
             ax.add(Line([X - 0.54, yv, 0], [X - 0.3, yv, 0], color=AXIS, stroke_width=3),
                    S.T(n, 28, LABEL).move_to([X - 0.65, yv, 0], aligned_edge=RIGHT))
-        yl = self.y(TL.LIMIT)
+        yl = self.y(1)
         lim = VGroup(DashedLine([X - 0.42, yl, 0], [X + 0.75, yl, 0], color=S.POYNTING, stroke_width=5, dash_length=0.12),
-                     S.lines(r"threshold", r"1.26 Jy", size=28, color=S.POYNTING, buff=0.08).move_to([X + 0.85, yl - 0.05, 0], aligned_edge=LEFT))
-        head = S.T(r"total at the telescope", 32).move_to([5.0, 3.6, 0])
-        num = self.number(lambda: data()[1], [5.05, 3.05, 0], places=1, size=50, unit="Jy")
+                     S.lines(r"telescope's", r"limit", size=28, color=S.POYNTING, buff=0.08).move_to([X + 0.85, yl, 0], aligned_edge=LEFT))
+        head = S.T(r"power at the telescope", 32).move_to([5.0, 3.6, 0])
+        num = self.number(lambda: data()[1], [4.55, 3.05, 0], places=1, size=50, unit=r"$\times$ limit")
         self.until(0.3)
         self.add(back)
-        self.say(r"One satellite that meets the household limit gives at most 0.73 Jy: below the threshold.",
+        self.say(r"One satellite that meets the household limit stays below the telescope's limit.",
                  extra=[FadeIn(m) for m in (b, ax, lim, head)])
         self.add(num)  # its digits change, so it cannot be faded in
         self.until(c[1])
@@ -124,7 +124,7 @@ class ConstellationSumOverlay(T6):
         self.show(hz)
         self.until(c[3])
         over = S.T(r"11 dB over", 34, S.REFLECTED).move_to([X + 0.62, self.y(9.5), 0], aligned_edge=LEFT)
-        self.say(r"The powers add to about 17 Jy. Every satellite passes; the constellation does not.", extra=[FadeIn(over)])
+        self.say(r"Together they reach about 14 times the limit, although each one alone is below it.", extra=[FadeIn(over)])
         self.until(TL.FADE[0] - 2.0)
         for g in (num, cnt, seen):
             g[0].clear_updaters()
@@ -133,11 +133,11 @@ class ConstellationSumOverlay(T6):
 
 # ================================================================== T6-3
 class BeamCrossingOverlay(T6):
-    # plot of the reading against time, 0.01 to 1000 Jy
+    # plot of the received power against time; 1 is the level from the side (0 dBi). Ends: 0.1 to 10,000
     X0, X1, Y0, Y1 = 0.75, 6.55, -1.95, 2.75
 
     def y(self, s):
-        return self.Y0 + (math.log10(max(s, 0.01)) + 2) / 5 * (self.Y1 - self.Y0)
+        return self.Y0 + (math.log10(max(s, 0.1)) + 1) / 5 * (self.Y1 - self.Y0)
 
     def construct(self):
         from tl_t6 import Beam as TL
@@ -147,13 +147,13 @@ class BeamCrossingOverlay(T6):
         ta, tb = TL.TRACE
         px = lambda t: self.X0 + (t - ta) / (tb - ta) * (self.X1 - self.X0)  # noqa: E731
         ts = np.arange(ta, tb, 1 / 30)
-        lv = np.array([TL.level(t) for t in ts])
+        lv = np.array([TL.level(t) for t in ts]) / (TL.S * 10 ** (-TL.G0 / 10))
         pts = np.array([[px(t), self.y(v), 0] for t, v in zip(ts, lv)])
 
         def cuts():
             g = VGroup()
             k = int(np.clip((self.now() - ta) * 30, 0, len(ts)))
-            bad = lv[:k] > TL.CUT
+            bad = lv[:k] > 10
             i = 0
             while i < k:
                 if bad[i]:
@@ -174,26 +174,26 @@ class BeamCrossingOverlay(T6):
             return VMobject(color=S.REFLECTED, stroke_width=6).set_points_as_corners(pts[:k])
 
         self.until(0.3)
-        self.say(r"A 25 m dish at 151 MHz. Its gain in the main beam is 30 dBi, and near 0 dBi from the side.")
-        pk = self.text(r"30 dBi, 5.4$^\circ$ wide", "peak", S.TOTAL, 32, offset=(1.75, -0.1))
+        self.say(r"A radio telescope is a very directional antenna: this is the gain of a 25 m dish at 150 MHz.")
+        pk = self.text(r"gain 30 dB, beam 5.4$^\circ$ wide", "peak", S.TOTAL, 32, offset=(2.6, -0.1))
         self.until(3.6)
         self.show(pk, t=0.8)
         self.until(c[1] - 0.9)
         self.drop(pk, t=0.7)
         ax = VGroup(Arrow([self.X0, self.Y0, 0], [self.X1 + 0.35, self.Y0, 0], buff=0, color=AXIS, stroke_width=4, max_tip_length_to_length_ratio=0.03),
                     Line([self.X0, self.Y0, 0], [self.X0, self.Y1, 0], color=AXIS, stroke_width=3))
-        for v, n in ((0.1, "0.1"), (1, "1"), (10, "10"), (100, "100")):
+        for v, n in ((1, "1"), (10, "10"), (100, "100"), (1000, "1000")):
             ax.add(Line([self.X0 - 0.1, self.y(v), 0], [self.X0 + 0.1, self.y(v), 0], color=AXIS, stroke_width=3),
                    S.T(n, 28, LABEL).move_to([self.X0 - 0.2, self.y(v), 0], aligned_edge=RIGHT))
         ax.add(S.T("time", 28, LABEL).move_to([self.X1 + 0.1, self.Y0 - 0.3, 0]))
-        head = S.T(r"reading of the telescope, Jy", 32).move_to([3.75, 3.35, 0])
+        head = S.T(r"received power (1 = from the side)", 32).move_to([3.75, 3.35, 0])
         self.until(c[1])
         back = Rectangle(width=7.1, height=6.2, stroke_width=0, fill_color=S.BG, fill_opacity=1.0).move_to([3.5, 0.75, 0])
-        self.say(r"A 100 Jy satellite moves 0.8$^\circ$ each second and takes 7 s to cross the beam (shown 4 times faster).",
+        self.say(r"A satellite passes. It needs about 7 seconds to cross the beam (shown 4 times faster).",
                  extra=[FadeIn(back), FadeIn(ax), FadeIn(head)])
         self.add(always_redraw(trace))
         self.until(c[2])
-        self.say(r"From the side it adds 0.1 Jy. In the beam it adds 100 Jy, a thousand times more.")
+        self.say(r"In the beam, the telescope receives 1000 times more power from it than from the side.")
         self.until(c[3])
         self.say(r"More satellites follow, and each crossing spoils the reading again.")
         self.until(c[4])
@@ -218,7 +218,7 @@ class DataLossOverlay(T6):
         ax += [self.text("MHz", "mhz", size=28), self.text("time", "time", size=28)]
         avg = self.text(r"average over time, enlarged", "avg", size=28)
         self.until(0.3)
-        self.say(r"One hour of simulated telescope data. In a single record, the signal is lost in the noise.",
+        self.say(r"One hour of simulated telescope data. At any one moment, the signal is lost in the noise.",
                  extra=[FadeIn(m) for m in ax + [avg]])
         sig = self.text(r"signal", "sig", S.TOTAL, 32)
         self.until(4.4)
@@ -230,13 +230,13 @@ class DataLossOverlay(T6):
         off = self.text(r"average: off the scale", "avg", S.REFLECTED, 28, offset=(0.0, -0.6))
         self.play(FadeOut(avg), FadeIn(off), run_time=0.8)
         self.until(c[2])
-        self.say(r"The spoiled records are deleted: here, 61\% of the hour.")
+        self.say(r"The spoiled data are deleted: here, 61\% of the hour.")
         self.until(TL.CLEAR[1] - 0.6)
         less = self.text(r"average of what is left: noisier", "avg", size=28)
         self.play(FadeOut(off), FadeIn(less), FadeIn(sig), run_time=0.8)
         self.until(c[3])
         rfi = self.text(r"interference", "rfi", S.REFLECTED, 32)
-        self.say(r"Interference weaker than the noise of one record cannot be found, so it is not deleted.")
+        self.say(r"Some interference is weaker than the noise. It goes unnoticed, so it is not deleted.")
         self.until(TL.RESID[1] - 0.6)
         self.show(rfi)
         self.until(c[4])

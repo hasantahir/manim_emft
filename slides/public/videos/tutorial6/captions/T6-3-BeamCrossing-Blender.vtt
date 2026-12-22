@@ -1,13 +1,13 @@
 WEBVTT
 
 00:00:00.500 --> 00:00:05.800
-A 25 m dish at 151 MHz. Its gain in the main beam is 30 dBi, and near 0 dBi from the side.
+A radio telescope is a very directional antenna: this is the gain of a 25 m dish at 150 MHz.
 
 00:00:05.900 --> 00:00:12.200
-A 100 Jy satellite moves 0.8° each second and takes 7 s to cross the beam (shown 4 times faster).
+A satellite passes. It needs about 7 seconds to cross the beam (shown 4 times faster).
 
 00:00:12.300 --> 00:00:16.400
-From the side it adds 0.1 Jy. In the beam it adds 100 Jy, a thousand times more.
+In the beam, the telescope receives 1000 times more power from it than from the side.
 
 00:00:16.500 --> 00:00:23.000
 More satellites follow, and each crossing spoils the reading again.

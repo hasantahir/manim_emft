@@ -90,7 +90,6 @@ class Beam:
               (27.9, 1.2, 60.0))
     CAPS = (0.0, 5.4, 11.8, 16.0, 22.6)
     TRACE = (4.6, 27.6)
-    CUT = 1.0  # Jy: data above this level are deleted
     FADE = (27.6, 28.8)
     END = 28.8
 
