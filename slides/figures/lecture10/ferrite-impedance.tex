@@ -1,0 +1,46 @@
+\documentclass[tikz,border=8pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    xmode=log, ymode=log,
+    width=11.8cm, height=7.4cm,
+    xmin=1, xmax=1000, ymin=10, ymax=1000,
+    xtick={1,10,100,1000},
+    xticklabels={1 MHz, 10 MHz, 100 MHz, 1 GHz},
+    ytick={10,30,100,300},
+    yticklabels={10, 30, 100, 300},
+    xlabel={frequency},
+    ylabel={impedance ($\Omega$)},
+    grid=major, grid style={ink!12, line width=0.5pt},
+    axis lines=left,
+    axis line style={ink, line width=1.2pt, -{Stealth[length=6pt]}},
+    ticklabel style={font=\sffamily\normalsize, text=ink},
+    label style={font=\sffamily\normalsize, text=ink},
+    legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=paper, fill opacity=0.92, text opacity=1, font=\sffamily\normalsize, row sep=1pt, cells={anchor=west}},
+  ]
+
+    % Total |Z(f)|
+    \addplot[ink, line width=2.2pt, smooth] coordinates {
+      (1,13) (3,37) (10,90) (20,130) (30,151) (50,183) (100,210) (200,203) (400,165) (1000,100)
+    };
+    \addlegendentry{impedance $|Z|$}
+
+    % Resistive part R(f) - larger than X above about 20 MHz
+    \addplot[gold, line width=2.0pt, smooth] coordinates {
+      (1.8,10) (3,12.5) (10,42) (20,94) (30,125) (50,167) (100,204) (200,197) (400,160) (1000,94)
+    };
+    \addlegendentry{resistance $R$}
+
+    % Inductive reactance X(f) - larger below about 20 MHz
+    \addplot[tealL, line width=1.8pt, dashed, smooth] coordinates {
+      (1,13) (3,35) (10,80) (20,90) (30,85) (50,74) (80,60) (150,50) (300,43) (1000,35)
+    };
+    \addlegendentry{reactance $X$}
+
+    \draw[ink, dashed, line width=1.1pt] (axis cs:30,10) -- (axis cs:30,151);
+    \fill[ink] (axis cs:30,151) circle (3.4pt);
+    \node[lbl, font=\sffamily\bfseries\normalsize, anchor=west] at (axis cs:33,22) {30 MHz: 150 $\Omega$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

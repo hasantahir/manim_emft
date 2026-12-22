@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Top view of a two-layer board: a U-shaped trace on top, a solid ground plane below.
+  % Left: return current at 1 kHz (least resistance). Right: 30 MHz (least inductance).
+  % return-sketch.tex draws the same board without the return current.
+  \foreach \x/\name in {0/{1 kHz},8.2/{30 MHz}} {
+    \begin{scope}[xshift=\x cm]
+      \fill[goldL!22] (0,0) rectangle (7.2,4.7);
+      \draw[line width=1.2pt] (0,0) rectangle (7.2,4.7);
+      \node[lbl, font=\sffamily\bfseries\large] at (3.6,5.15) {\name};
+      \ifdefined\sketch\else
+        \ifdim\x pt<1pt
+          \foreach \b in {-0.62,-0.3,0,0.35,0.8,1.4}
+            \draw[gold, line width=1.8pt, -{Stealth[length=7pt]}] (5.75,{0.95+0.12*\b}) .. controls (4.6,{0.95+\b}) and (2.6,{0.95+\b}) .. (1.45,{0.95+0.12*\b});
+        \else
+          \draw[gold, line width=3.4pt, -{Stealth[length=9pt]}, rounded corners=5pt] (5.78,1.05) -- (5.78,3.4) -- (1.42,3.4) -- (1.42,1.1);
+        \fi
+      \fi
+      \draw[ink, line width=3pt, rounded corners=5pt] (1.2,0.95) -- (1.2,3.65) -- (6.0,3.65) -- (6.0,0.95);
+      \draw[ink, line width=1.4pt, -{Stealth[length=9pt]}] (3.2,3.92) -- node[above=0pt, lbl] {signal} (4.3,3.92);
+      \node[draw=ink, fill=paper, line width=1.2pt, minimum width=0.95cm, minimum height=0.7cm, lbl, inner sep=1pt, font=\sffamily\small] at (1.2,0.95) {clock};
+      \node[draw=ink, fill=paper, line width=1.2pt, minimum width=0.95cm, minimum height=0.7cm, lbl, inner sep=1pt, font=\sffamily\small] at (6.0,0.95) {load};
+      \ifdefined\sketch \node[font=\Huge, text=gold] at (3.6,1.9) {?};
+      \else
+        \ifdim\x pt<1pt \node[lbl, text=gold!70!black] at (3.6,2.45) {return, short path};
+        \else \node[lbl, text=gold!70!black] at (3.6,2.95) {return, below the trace}; \fi
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{document}

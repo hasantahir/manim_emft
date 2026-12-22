@@ -1,5 +1,5 @@
-\documentclass[a4paper,10pt,twocolumn]{article}
-\usepackage[margin=10mm,columnsep=7mm]{geometry}
+\documentclass[a4paper,9pt,twocolumn]{extarticle}
+\usepackage[margin=9mm,columnsep=6.5mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -8,7 +8,7 @@
 \pagestyle{empty}
 \renewcommand{\familydefault}{\sfdefault}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{2pt}
+\setlength{\parskip}{1.8pt}
 
 \definecolor{ink}{HTML}{093867}
 \definecolor{teal}{HTML}{19595B}
@@ -17,29 +17,27 @@
 \definecolor{hfield}{HTML}{1565C0}
 
 \titleformat{\section}{\small\bfseries\color{ink}}{}{0pt}{}[\color{gold}\titlerule]
-\titlespacing{\section}{0pt}{5pt}{2pt}
+\titlespacing{\section}{0pt}{4.5pt}{2pt}
 
 \begin{document}
 \footnotesize
 \twocolumn[{
-  \noindent{\Large\bfseries\color{ink} ENG3023 Electromagnetic Compatibility \hfill Formula \& Constants Sheet}\\[2pt]
-  {\small\color{ink!75} University of Glasgow · Quick reference for Lectures 1--10, Tutorials 1--2, and Labs 1--3}
-  \vspace{3pt}\hrule height 1.2pt\vspace{5pt}
+  \noindent{\Large\bfseries\color{ink} ENG3023 Electromagnetic Compatibility \hfill Formula \& Constants Sheet}\\[1.5pt]
+  {\small\color{ink!75} University of Glasgow · Quick reference for Lectures 1--10, Tutorials 1--2, Labs 1--3 \& Revision (aligned with Paul, Scully \& Steffka 3rd ed., Ott \& Sevgi)}
+  \vspace{3pt}\hrule height 1.2pt\vspace{4pt}
 }]
 
 \section*{Constants \& Conversions}
-$\varepsilon_0 = 8.854\times 10^{-12}\ \text{F/m}$, \quad $\mu_0 = 4\pi\times 10^{-7}\ \text{H/m}$\\
-$c = 1/\sqrt{\mu_0\varepsilon_0} \approx 3\times 10^8\ \text{m/s}$, \quad $\eta_0 = \sqrt{\mu_0/\varepsilon_0} \approx 377\,\Omega$\\
-$1\ \text{Np} = 8.686\ \text{dB}$, \quad $\text{dB}\mu\text{V/m} = 20\log_{10}(E / 1\,\mu\text{V/m})$\\
-Copper: $\sigma = 5.8\times 10^7\ \text{S/m}$, $\mu_r = 1$. \quad Aluminium: $\sigma = 3.82\times 10^7\ \text{S/m}$.
+$\varepsilon_0 = 8.854\times 10^{-12}\ \text{F/m}$, \quad $\mu_0 = 4\pi\times 10^{-7}\ \text{H/m}$, \quad $c = 1/\sqrt{\mu_0\varepsilon_0} \approx 3\times 10^8\ \text{m/s}$, \quad $\eta_0 = \sqrt{\mu_0/\varepsilon_0} \approx 377\,\Omega$\\
+$1\ \text{Np} = 8.686\ \text{dB}$, \quad $\text{dB}\mu\text{V/m} = 20\log_{10}(E / 1\,\mu\text{V/m})$, \quad $\text{dB}\mu\text{V (RMS)} = \text{dBm} + 107$ (in $50\,\Omega$)\\
+Copper: $\sigma = 5.8\times 10^7\ \text{S/m}$, $\mu_r = 1$. \quad Aluminium: $\sigma = 3.5\times 10^7\ \text{S/m}$ (alloy; $3.82\times 10^7$ pure). \quad FR-4: $\varepsilon_r \approx 4.4$.
 
 \section*{1 · EMC Coupling \& Clock Spectra (L1)}
-Common impedance: $v_{\text{noise}} = I_S Z_c$. \quad Capacitive: $i_2 = C_m \dfrac{dv_1}{dt}$.\\
-Inductive: $v_2 = M \dfrac{di_1}{dt}$. \quad Far field: $r \gg \dfrac{\lambda}{2\pi}$, $\dfrac{|\vec{E}|}{|\vec{H}|} = \eta_0$.\\[2pt]
+Common impedance: $v_{\text{noise}} = I_S Z_c$. \quad Capacitive: $i_2 = C_{12}\dfrac{dv_1}{dt}$. \quad Inductive: $v_2 = M\dfrac{di_1}{dt}$.\\
 Trapezoidal pulse (amplitude $A$, width $\tau$, rise time $\tau_r$, period $T$):\\
 Flat at $2A\tau/T$ up to $f_1 = \dfrac{1}{\pi\tau}$, then $-20$ dB/dec to $f_2 = \dfrac{1}{\pi\tau_r}$, then $-40$ dB/dec.
 
-\section*{2 · Maxwell's Equations (L2--L3)}
+\section*{2 · Maxwell's Equations, Harness Coupling \& Passives (L2--L3)}
 Constitutive: $\vec{D} = \varepsilon\vec{E}$, $\vec{B} = \mu\vec{H}$, $\vec{J} = \sigma\vec{E}$. Phasors ($e^{j\omega t}$): $\dfrac{\partial}{\partial t} \to j\omega$.
 \begin{align*}
 \oint_S \vec{D}\cdot d\vec{S} &= Q_{\text{enc}} & \nabla\cdot\vec{D} &= \rho_v \\
@@ -47,49 +45,56 @@ Constitutive: $\vec{D} = \varepsilon\vec{E}$, $\vec{B} = \mu\vec{H}$, $\vec{J} =
 \oint_C \vec{E}\cdot d\vec{l} &= -\int_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S} & \nabla\times\vec{E} &= -\frac{\partial\vec{B}}{\partial t} \to -j\omega\mu\tilde{\vec{H}} \\
 \oint_C \vec{H}\cdot d\vec{l} &= \int_S \!\left(\vec{J}+\frac{\partial\vec{D}}{\partial t}\right)\!\cdot d\vec{S} & \nabla\times\vec{H} &= \vec{J} + \frac{\partial\vec{D}}{\partial t} \to (\sigma + j\omega\varepsilon)\tilde{\vec{E}}
 \end{align*}
+Line charge: $E_r = \dfrac{\rho_l}{2\pi\varepsilon_0 r}$. \quad Long wire: $H_\phi = \dfrac{I}{2\pi r}$, $B_\phi = \dfrac{\mu_0 I}{2\pi r}$.\\
+Wire parallel to loop ($\ell$, width $w$, spacing $d$): $M = \dfrac{\mu_0\ell}{2\pi}\ln\!\left(1 + \dfrac{w}{d}\right)$, \quad $v_{\text{ind}} = -M\dfrac{dI}{dt}$.\\
+Crossover ($|\vec{J}_c| = |\vec{J}_d|$): $f_x = \dfrac{\sigma}{2\pi\varepsilon}$. \quad Cap self-resonance: $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$ (wire $L \approx 8\text{--}10\ \text{nH/cm}$).
 
 \section*{3 · Plane Waves: Lossless \& Lossy (L4--L5)}
-\textbf{Lossless ($\sigma = 0$):}
-$\beta = \omega\sqrt{\mu\varepsilon}$, \quad $u_p = \dfrac{\omega}{\beta} = \dfrac{1}{\sqrt{\mu\varepsilon}}$, \quad $\lambda = \dfrac{2\pi}{\beta} = \dfrac{u_p}{f}$, \quad $\eta = \sqrt{\dfrac{\mu}{\varepsilon}}$.\\
+\textbf{Lossless ($\sigma = 0$):} $\beta = \omega\sqrt{\mu\varepsilon}$, $u_p = \dfrac{\omega}{\beta} = \dfrac{c}{\sqrt{\mu_r\varepsilon_r}}$, $\lambda = \dfrac{2\pi}{\beta} = \dfrac{u_p}{f}$, $\eta = \sqrt{\dfrac{\mu}{\varepsilon}}$.\\
 Forward ($+z$): $H_y^+ = +E_x^+/\eta$. \quad Backward ($-z$): $H_y^- = -E_x^-/\eta$.\\
-Poynting: $\vec{S} = \vec{E}\times\vec{H}$, \quad $\langle\vec{S}\rangle = \dfrac{1}{2}\mathrm{Re}\{\tilde{\vec{E}}\times\tilde{\vec{H}}^*\} = \hat{z}\dfrac{|E_0|^2}{2|\eta|}e^{-2\alpha z}\cos\theta_\eta$.\\[3pt]
-\textbf{Lossy ($\sigma > 0$):} $\gamma = \alpha + j\beta = \sqrt{j\omega\mu(\sigma + j\omega\varepsilon)}$, \quad $\eta = \sqrt{\dfrac{j\omega\mu}{\sigma + j\omega\varepsilon}} = |\eta|\angle\theta_\eta$.\\
-Loss tangent: $\tan\theta = \dfrac{\sigma}{\omega\varepsilon} = \tan(2\theta_\eta)$. Good dielectric: $< 0.01$; good conductor: $> 100$.\\
+Poynting: $\vec{S} = \vec{E}\times\vec{H}$, \quad $\vec{S}_{\text{av}} = \dfrac{1}{2}\mathrm{Re}\{\tilde{\vec{E}}\times\tilde{\vec{H}}^*\} = \hat{z}\dfrac{|E_0|^2}{2|\eta|}e^{-2\alpha z}\cos\theta_\eta$.\\[2pt]
+\textbf{Lossy ($\sigma > 0$):} $\gamma = \alpha + j\beta = \sqrt{j\omega\mu(\sigma + j\omega\varepsilon)}$, \quad $\eta_c = \sqrt{\dfrac{j\omega\mu}{\sigma + j\omega\varepsilon}} = |\eta_c|\angle\theta_\eta$.\\
+Ratio $\dfrac{\sigma}{\omega\varepsilon} = \dfrac{f_x}{f}$: good dielectric ($< 0.01$), general lossy, good conductor ($> 100$).\\
 \textbf{Good conductor ($\sigma \gg \omega\varepsilon$):}
-$$\delta = \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}},\qquad \alpha = \beta = \frac{1}{\delta},\qquad \eta = \frac{1+j}{\sigma\delta} = \sqrt{\frac{\omega\mu}{\sigma}}\angle 45^\circ$$
-Low-loss dielectric ($\sigma \ll \omega\varepsilon$): $\alpha \approx \dfrac{\sigma}{2}\sqrt{\dfrac{\mu}{\varepsilon}} = \dfrac{1}{2}\beta\tan\theta$, \quad $\beta \approx \omega\sqrt{\mu\varepsilon}$.
+$$\delta = \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}},\quad \alpha = \beta = \frac{1}{\delta},\quad \eta_c = \frac{1+j}{\sigma\delta} = \sqrt{\frac{\omega\mu}{\sigma}}\angle 45^\circ$$
+Round wire AC resistance ($a \gg \delta$): $\dfrac{R_{\text{AC}}}{R_{\text{DC}}} \approx \dfrac{a}{2\delta}$. \quad Low-loss dielectric: $\alpha \approx \dfrac{\sigma\eta}{2}$, $\beta \approx \omega\sqrt{\mu\varepsilon}$.
 
-\section*{4 · Reflection \& Shielding (L6)}
-Normal incidence ($1 \to 2$):
-$$\Gamma = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1},\qquad \tau = 1 + \Gamma = \frac{2\eta_2}{\eta_2 + \eta_1},\qquad \frac{P_r}{P_i} = |\Gamma|^2$$
-Solid metal shield of thickness $t$: $SE = R + A + B$ (dB),
+\section*{4 · Reflection, Shielding, Apertures \& Cavities (L6)}
+Normal incidence ($1 \to 2$): $\Gamma = \dfrac{\eta_2 - \eta_1}{\eta_2 + \eta_1}$, \quad $\tau = 1 + \Gamma = \dfrac{2\eta_2}{\eta_2 + \eta_1}$, \quad $\dfrac{P_r}{P_i} = |\Gamma|^2$.\\[2pt]
+Solid metal shield (thickness $t$): $SE = R + A + B$ (dB),
 $$R = 20\log_{10}\frac{|Z_w + \eta_s|^2}{4|Z_w|\,|\eta_s|} \approx 20\log_{10}\frac{|Z_w|}{4|\eta_s|},\qquad A = 8.686\,\frac{t}{\delta}$$
-$$B = 20\log_{10}\left|1 - q^2 e^{-2\gamma t}\right|,\qquad q = \frac{Z_w - \eta_s}{Z_w + \eta_s}\quad (\text{negligible if } A \gtrsim 10\text{ dB})$$
+$B = 20\log_{10}|1 - q^2 e^{-2\gamma t}| \le 0$ ($q = \frac{Z_w - \eta_s}{Z_w + \eta_s}$; negligible once $A \gtrsim 10\ \text{dB}$).\\
 Near-field wave impedance ($r < \lambda/2\pi$): $Z_w \approx \omega\mu_0 r$ (magnetic), $Z_w \approx 1/(\omega\varepsilon_0 r)$ (electric).\\
-Slot / seam of longest length $l < \lambda/2$: $SE_{\text{slot}} \approx 20\log_{10}\!\left(\dfrac{\lambda}{2l}\right)$ dB ($l \le \lambda/20 \Rightarrow 20$ dB).
+Single slot ($\ell_{\max} < \lambda/2$): $SE_{\text{slot}} \approx 20\log_{10}\!\left(\dfrac{\lambda}{2\ell_{\max}}\right)$. \quad $n$ holes: $SE_n \approx 20\log_{10}\!\left(\dfrac{\lambda}{2\ell}\right) - 10\log_{10}(n)$.\\
+Waveguide-below-cutoff vent (depth $d$): $A_{\text{rect}} \approx 27.3\,\dfrac{d}{w}\ \text{dB}$, \quad $A_{\text{circ}} \approx 32\,\dfrac{d}{D}\ \text{dB}$.\\
+Cable shield transfer impedance: $Z_T = \dfrac{V_{\text{inner}}}{\ell\,I_{\text{shield}}}$. \quad Box cavity ($l,h,w$ in m): $f_{kmn} = 150\sqrt{(k/l)^2+(m/h)^2+(n/w)^2}\ \text{MHz}$.
 
-\section*{5 · Boundary Value Problems (L7)}
+\newpage
+\section*{5 · Boundary Value Problems \& PCB Return Paths (L7)}
 Interface: $D_{1n} - D_{2n} = \rho_s$, \quad $B_{1n} = B_{2n}$, \quad $E_{1t} = E_{2t}$, \quad $\hat{n}\times(\vec{H}_1 - \vec{H}_2) = \vec{J}_s$.\\
-Dielectric refraction ($\rho_s = 0$): $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$. \quad PEC: $E_t = 0$, $B_n = 0$, $D_n = \rho_s$, $H_t = J_s$.\\
-Poisson / Laplace: $\nabla^2 V = -\rho_v/\varepsilon$, \quad $\vec{E} = -\nabla V$.\\
-Coax ($a, b$): $C' = \dfrac{2\pi\varepsilon}{\ln(b/a)}$. \quad Wire over ground ($a, h$): $C' = \dfrac{2\pi\varepsilon}{\cosh^{-1}(h/a)} \approx \dfrac{2\pi\varepsilon}{\ln(2h/a)}$.\\
-2D finite difference (Laplace): $V_{i,j} = \tfrac{1}{4}(V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1})$.
+Refraction ($\rho_s = 0$): $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$. \quad PEC: $E_t = 0$, $B_n = 0$, $D_n = \rho_s$, $H_t = J_s$.\\
+Laplace / Poisson: $\nabla^2 V = -\rho_v/\varepsilon$, $\vec{E} = -\nabla V$. \quad 2D FDM: $V_{i,j} = \tfrac{1}{4}(V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1})$.\\
+Coax ($a, b$): $C' = \dfrac{2\pi\varepsilon}{\ln(b/a)}$. \quad Wire over plane ($a, h$): $C' = \dfrac{2\pi\varepsilon}{\cosh^{-1}(h/a)} \approx \dfrac{2\pi\varepsilon}{\ln(2h/a)}$.\\
+PCB return current (height $h$): $J_s(x) = -\dfrac{I}{\pi}\dfrac{h}{h^2+x^2}$, \quad $f(|x|\le x_0) = \dfrac{2}{\pi}\arctan\!\left(\dfrac{x_0}{h}\right)$ ($80\%$ in $\pm 3h$).
 
-\section*{6 · Smith Chart \& Matching (L8, T2)}
-$z = Z_L / Z_0 = r + jx$, \quad $y = 1/z = g + jb$, \quad $\Gamma = \dfrac{z - 1}{z + 1} = \dfrac{Z_L - Z_0}{Z_L + Z_0}$.\\
-$\text{VSWR} = \dfrac{1 + |\Gamma|}{1 - |\Gamma|}$, \quad $RL = -20\log_{10}|\Gamma|$ dB, \quad $\Gamma(d) = \Gamma_L e^{-j2\beta d}$ (clockwise toward generator).\\
-Quarter-wave transformer (real $Z_L$): $Z_1 = \sqrt{Z_0 Z_L}$, $\ell = \lambda/4$.\\
-L-network regions: inside $r=1$ ($r_L > 1$) $\Rightarrow$ shunt first; inside $g=1$ ($g_L > 1$) $\Rightarrow$ series first; outside both ($r_L\le 1, g_L\le 1$) $\Rightarrow$ either works.\\
+\section*{6 · Smith Chart \& Matching Networks (L8, T2)}
+$z = Z_L / Z_0 = r + jx$, \quad $y = 1/z = g + jb$, \quad $\Gamma = \dfrac{z - 1}{z + 1} = \dfrac{Z_L - Z_0}{Z_L + Z_0}$, \quad $\Gamma(d) = \Gamma_L e^{-j2\beta d}$.\\
+$\text{VSWR} = \dfrac{1 + |\Gamma|}{1 - |\Gamma|}$, \quad $\text{RL} = -20\log_{10}|\Gamma|$ dB. \quad $\lambda/4$ transformer (real $Z_L$): $Z_1 = \sqrt{Z_0 Z_L}$.\\
+Universal TL parameters: $L' = \dfrac{Z_0\sqrt{\varepsilon_r}}{c}$, \quad $C' = \dfrac{\sqrt{\varepsilon_r}}{c Z_0}$.\\
+L-network: $r_L > 1$ ($g_L < 1$) $\Rightarrow$ shunt at load; $g_L > 1$ ($r_L < 1$) $\Rightarrow$ series at load.\\
 Values: $L_{\text{ser}} = \dfrac{x Z_0}{\omega}$, $C_{\text{ser}} = \dfrac{1}{\omega |x| Z_0}$, $C_{\text{sh}} = \dfrac{b}{\omega Z_0}$, $L_{\text{sh}} = \dfrac{Z_0}{\omega |b|}$.
 
-\section*{7 · Antennas \& Radiated Emissions (L9--L10)}
+\section*{7 · Antennas, Radiated Emissions \& Link Budgets (L9--L10)}
 Retarded potential: $\tilde{\vec{A}} = \dfrac{\mu}{4\pi}\int_v \dfrac{\tilde{\vec{J}} e^{-jkR}}{R}\,dv$, \quad $k = \dfrac{2\pi}{\lambda}$.\\
-Hertzian dipole far field ($kr \gg 1$):
-$$E_\theta = \frac{j\eta k I_0\,d\ell}{4\pi r}\sin\theta\,e^{-jkr},\qquad R_{\text{rad}} = 80\pi^2\left(\frac{d\ell}{\lambda}\right)^2,\qquad D = 1.5\ (1.76\text{ dBi})$$
-Half-wave dipole: $E_\theta = \dfrac{j60I_0}{r}\dfrac{\cos(\frac{\pi}{2}\cos\theta)}{\sin\theta}e^{-jkr}$, $Z_{\text{in}} \approx 73 + j42.5\,\Omega$, $D = 1.64$ ($2.15$ dBi), HPBW $= 78^\circ$.\\
-Antenna metrics: $D = \dfrac{4\pi U_{\max}}{P_{\text{rad}}}$, $G = e_{\text{rad}}D$, $e_{\text{rad}} = \dfrac{R_{\text{rad}}}{R_{\text{rad}} + R_{\text{loss}}}$, $A_e = \dfrac{G\lambda^2}{4\pi}$.\\
-Two-element array: $\psi = kd\cos\phi + \alpha$, \quad $|AF| = |2\cos(\psi/2)|$.\\
-Friis transmission equation: $\dfrac{P_r}{P_t} = G_t G_r \left(\dfrac{\lambda}{4\pi r}\right)^2$.\\
-Short two-wire cable emissions at distance $d$ (length $L$, spacing $s$):
-$$|E_D| = 1.32\times 10^{-14}\,\frac{|I_D| f^2 L s}{d},\qquad |E_C| = 1.26\times 10^{-6}\,\frac{|I_C| f L}{d}$$
+Hertzian dipole ($kr \gg 1$): $E_\theta = \dfrac{j\eta k I_0\Delta\ell}{4\pi r}\sin\theta\,e^{-jkr}$ ($|E_\theta| = \dfrac{60\pi I\Delta\ell}{\lambda r}\sin\theta$), $R_r = 80\pi^2\!\left(\dfrac{\Delta\ell}{\lambda}\right)^2$, $D = 1.5$.\\
+Half-wave dipole: $F(\theta) = \dfrac{\cos(\frac{\pi}{2}\cos\theta)}{\sin\theta}$, $Z_{\text{in}} \approx 73 + j42.5\,\Omega$, $D = 1.64$ ($2.15$ dBi), HPBW $= 78^\circ$.\\
+Metrics: $G = e_r D$, $e_r = \dfrac{R_r}{R_r + R_{\text{loss}}}$, $A_e = \dfrac{G\lambda^2}{4\pi}$. \quad Two-element array: $|AF| = \left|2\cos\!\left(\dfrac{kd\cos\theta+\alpha}{2}\right)\right|$.\\
+Antenna Factor ($50\,\Omega$): $E[\text{dB}\mu\text{V/m}] = V[\text{dB}\mu\text{V}] + AF[\text{dB/m}] + L_{\text{cable}}$, \quad $AF = 20\log_{10} f_{\text{MHz}} - G_{\text{dBi}} - 29.79$.\\
+Friis: $\dfrac{P_r}{P_t} = (1-|\Gamma_t|^2)(1-|\Gamma_r|^2)\,G_t G_r\!\left(\dfrac{\lambda}{4\pi r}\right)^2$, \quad $\text{FSPL} = 20\log_{10}\!\left(\dfrac{4\pi r}{\lambda}\right)$.\\
+Two-wire cable emissions (length $\ell$, spacing $s$, distance $r$, free space):
+\begin{align*}
+|E_{\text{DM}}| &= \frac{120\pi^2 I_{\text{DM}}\ell s}{\lambda^2 r} = 1.32\times 10^{-14}\,\frac{I_{\text{DM}} f^2 \ell s}{r} \\
+|E_{\text{CM}}| &= \frac{60\pi I_{\text{CM}}\ell}{\lambda r} = 0.63\times 10^{-6}\,\frac{I_{\text{CM}} f \ell}{r}
+\end{align*}
+{\scriptsize\color{ink!75}\emph{Note: over a reflective OATS ground plane (Paul Ch. 8), multiply $|E_{\text{DM}}|$ and $|E_{\text{CM}}|$ by up to $2\times$ ($|E_{\text{CM,OATS}}| = 1.26\times 10^{-6}\,I_{\text{CM}} f\ell/r$).}}
 \end{document}

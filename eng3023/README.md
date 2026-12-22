@@ -154,6 +154,7 @@ the same timeline module (`blender/tl_*.py`):
 | 23 | `intrinsic_impedance.py` | `l3_overlays.py::IntrinsicImpedanceOverlay` |
 | 24 | `poynting_vector.py` | `l3_overlays.py::PoyntingVectorOverlay` |
 | 25 | `propagation_spiral.py` | `l3_overlays.py::PropagationSpiralOverlay` |
+| 28 | `reflection_wall.py` | `l3_overlays.py::ReflectionWallOverlay` |
 | 32 | `slot_leakage.py` | `l3_overlays.py::SlotLeakageOverlay` |
 | 55 | `radiation_pattern.py` | `l6_overlays.py::RadiationPatternOverlay` |
 | 56 | `radiated_power.py` | `l6_overlays.py::RadiatedPowerOverlay` |

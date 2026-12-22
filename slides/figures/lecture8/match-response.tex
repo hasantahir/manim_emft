@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Power that reaches the antenna (20 ohm + 2.65 nH, so 20 + j40 ohm at 2.4 GHz) from a 50 ohm source.
+  % u = f/2.4 GHz. P = 1 - |Gamma|^2, with Zin of each network written out in real and imaginary parts.
+  \begin{axis}[width=12cm, height=7.4cm, xmin=1, xmax=8, ymin=-30, ymax=3, axis lines=left,
+    axis line style={ink, line width=1.1pt}, tick style={ink}, ticklabel style={font=\sffamily\small, text=ink},
+    label style={font=\sffamily, text=ink}, xlabel={frequency (GHz)}, ylabel={power at the antenna (dB)},
+    xtick={1,2.4,4.8,7.2}, xticklabels={1,2.4,4.8,7.2}, ytick={-30,-20,-10,0}, grid=major, grid style={ink!10}, clip=false,
+    declare function={
+      % load admittance (normalised): g + j b, r = 0.4, x = 0.8 u
+      gl(\u)=0.4/(0.16+0.64*\u*\u); bl(\u)=-0.8*\u/(0.16+0.64*\u*\u);
+      % after the shunt capacitor c*u: impedance rp + j xp
+      rp(\u,\c)=gl(\u)/(gl(\u)^2+(bl(\u)+\c*\u)^2); xp(\u,\c)=-(bl(\u)+\c*\u)/(gl(\u)^2+(bl(\u)+\c*\u)^2);
+      pw(\r,\x)=10*log10(4*\r/((1+\r)^2+\x^2)); }]
+    \addplot[inksoft, dashed, line width=1.6pt, domain=1:8, samples=120] {pw(0.4,0.8*x/2.4)};
+    \addplot[teal, line width=2.2pt, domain=1:8, samples=200] {pw(rp(x/2.4,0.5),xp(x/2.4,0.5)-2.4/x)};
+    \addplot[gold, line width=2.6pt, domain=1:8, samples=200] {pw(rp(x/2.4,1.5),xp(x/2.4,1.5)+x/2.4)};
+    \fill[gold] (axis cs:4.8,-15.5) circle (3pt) (axis cs:7.2,-27.3) circle (3pt);
+    \fill[teal] (axis cs:4.8,-5.2) circle (3pt) (axis cs:7.2,-10.7) circle (3pt);
+    \node[lbl, text=inksoft, anchor=south west] at (axis cs:6.1,-5.6) {no network};
+    \node[lbl, text=teal, anchor=north east] at (axis cs:7.0,-10.8) {solution 2};
+    \node[lbl, text=gold!75!black, anchor=north east] at (axis cs:4.75,-15.8) {solution 1};
+  \end{axis}
+\end{tikzpicture}
+\end{document}
