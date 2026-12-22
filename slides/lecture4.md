@@ -257,12 +257,14 @@ glow: right
 
 # Plane Waves and Spherical Waves
 
-<img :src="'figures/lecture4/plane-spherical.svg'" class="fig mt-6" style="height: 230px" alt="Red spherical wavefronts spread from a point source. Far away, a small teal box contains two nearly straight wavefronts: a patch of a spherical wave looks like a uniform plane wave.">
-
-<ul mt-6>
-  <li>A <b>uniform plane wave</b> is the simplest form of propagation.</li>
-  <li>Waves on transmission lines, in waveguides and far from antennas look like it locally.</li>
-</ul>
+<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-2 items-center">
+  <img :src="'figures3d/lecture4/plane-spherical-3d.webp'" class="fig" style="height: 330px" alt="A 3D view of spherical wavefronts spreading from a point source, drawn as grey caps one wavelength apart over the same cone of directions. Near the source they are strongly curved; far away they are almost flat. A teal box on the outer two wavefronts holds a red E arrow, a blue H arrow and a dark arrow for the direction of travel, all at right angles: a patch of a spherical wave looks like a uniform plane wave.">
+  <ul>
+    <li>A <b>uniform plane wave</b> is the simplest form of propagation.</li>
+    <li>Far from the source, a small patch of a spherical wavefront is almost flat.</li>
+    <li>Waves on transmission lines, in waveguides and far from antennas look like it locally.</li>
+  </ul>
+</div>
 
 <!--
 Clock 0:14 to 0:16 (2 min).
@@ -277,7 +279,7 @@ glow: left
 
 # Uniform Plane Waves in Lossless Media
 
-<img :src="'figures/lecture4/plane-wave.svg'" class="fig mt-2" style="height: 250px" alt="A uniform plane wave travelling along z. The electric field, red, oscillates along x; the magnetic field, blue, oscillates along y in phase with it. A gold arrow shows the Poynting vector S = E cross H along +z. The wavelength lambda is marked.">
+<img :src="'figures3d/lecture4/plane-wave-3d.webp'" class="fig mt-2" style="height: 250px" alt="A 3D view of a uniform plane wave over two wavelengths, travelling along the dark axis. Red electric field arrows oscillate vertically and blue magnetic field arrows horizontally, in phase and at right angles to each other and to the direction of travel. Two grey square outlines mark wavefronts, planes of constant phase, one wavelength apart.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>

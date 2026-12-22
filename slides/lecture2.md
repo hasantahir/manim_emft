@@ -284,7 +284,7 @@ glow: left
 # Gauss's Law for the Electric Field
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-4 items-center">
-  <img :src="'figures/lecture2/gauss-sphere.svg'" class="fig" style="height: 330px" alt="A positive point charge Q at the centre of a spherical closed surface S. Red electric flux density arrows point radially outward through the surface; a teal arrow shows the outward surface element dS.">
+  <Loop3D src="videos3d/lecture2/gauss-law.mp4" :height="330" alt="A looping 3D view of a positive point charge inside a closed surface drawn as a grey cage. Red electric flux density lines point radially outward and each crosses the surface once, marked by a dot. The surface slowly bends from a sphere into a lumpy shape and back; teal arrows show the outward surface elements dS tilting with it. The flux through it stays Q." />
   <div>
     <p class="say small">The electric flux through any closed surface equals the charge enclosed.</p>
 
@@ -470,7 +470,7 @@ glow: right
 # Ampère's Law: Magnetic Fields of Currents
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-4 items-center">
-  <img :src="'figures/lecture2/ampere-wire.svg'" class="fig" style="height: 320px" alt="A vertical wire carrying current I upward through a horizontal plane. Blue circles of magnetic field H surround the wire anticlockwise seen from above; a dashed closed contour C with element dl encloses it.">
+  <Loop3D src="videos3d/lecture2/ampere-law.mp4" :height="330" alt="A looping 3D view of a vertical copper wire carrying current I upward. Blue circles of magnetic field H surround it in two horizontal planes, anticlockwise seen from above, with arrowheads that move round more slowly further out. A dashed closed path C with teal elements dl wobbles and tilts around the wire while still linking it once." />
   <div>
     <p class="say small">
 

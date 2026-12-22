@@ -73,3 +73,23 @@ python crop_frames.py ../public/l5                # trim the white margin
 
 The scripts reuse `eng3023/blender/bl_common.py` (palette, materials, camera)
 through `blender/nb_common.py`. Red is only for E and blue only for H.
+
+## 3D pictures on the lecture slides
+
+The same Blender setup makes the 3D field pictures that replace flat figures and 2D
+videos on the slides (Tier 1 of the plan: L1, L2, L4, L5, L9).
+
+| Slide | Script | Output (under `slides/public/`) |
+|---|---|---|
+| L4 Uniform Plane Waves; L5 A Plane Wave in a Lossy Medium | `blender/slide_waves.py` | `figures3d/lecture4/plane-wave-3d.webp`, `figures3d/lecture5/lossy-wave-3d.webp` |
+| L4 Plane Waves and Spherical Waves | `blender/slide_spherical.py` | `figures3d/lecture4/plane-spherical-3d.webp` |
+| L5 Skin Depth in a Good Conductor | `blender/slide_skin.py` | `figures3d/lecture5/skin-depth-wires.webp` |
+| L2 Gauss's Law; L2 Ampère's Law | `blender/clip_gauss.py`, `blender/clip_ampere.py` | `videos3d/lecture2/*.mp4` (`<Loop3D>`) |
+| L1 Magnetic-Field Coupling | `blender/clip_coupling.py` | `videos3d/lecture1/magnetic-coupling.mp4` (video layout, `loop: true`) |
+| L9 Field Lines Pinch Off | `blender/clip_dipole.py` | `videos3d/lecture9/dipole-fields.mp4` (video layout, `loop: true`) |
+
+Stills: render with `--out ../../slides/public/figures3d --only <name>`, then
+`python crop_one.py <file>` (crops and makes the white background transparent).
+Clips: render 144 frames to a folder, `python crop_frames.py <folder>`, then
+`sh encode_clip.sh <folder> ../../slides/public/videos3d/<deck>/<name>.mp4`, which also
+writes the posters used in the PDF export. The 2D videos they replace are still in the repo.
