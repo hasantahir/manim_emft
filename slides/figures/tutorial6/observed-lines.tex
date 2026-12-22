@@ -1,0 +1,16 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}[x=0.17cm, y=1cm]
+  \fill[tealL!28] (110,0) rectangle (188,0.55);
+  \node[lbl, text=teal] at (164,0.27) {broadband emission};
+  \fill[goldL!60] (150.05,0) rectangle (153,2.75);
+  \node[lbl, text=gold, anchor=south] at (155,2.8) {protected for radio astronomy\\150.05 to 153 MHz};
+  \draw[->] (108,0) -- (191,0) node[lbl, right] {MHz};
+  \foreach \f in {110,120,130,140,150,160,170,180} {\draw (\f,0) -- (\f,-0.12) node[below, lbl] {\f};}
+  \foreach \f/\t in {125/125,135/135,143.05/143.05,175/175} {
+    \draw[line width=2.4pt] (\f,0) -- (\f,2) node[above, lbl] {\textbf{\t}};}
+  \draw[line width=2.4pt] (150,0) -- (150,2);
+  \node[lbl, anchor=south east] at (150.4,2) {\textbf{150}};
+\end{tikzpicture}
+\end{document}
