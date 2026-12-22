@@ -1,0 +1,13 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Cover: the standing wave in front of a good conductor. E(z,t) = 2 E0 sin(kz) sin(wt)
+  % at successive instants, with the node at the surface and almost no field inside.
+  \fill[ink!14] (0,-2.3) rectangle (1.2,2.3);
+  \draw[ink, line width=1.6pt] (0,-2.3) -- (0,2.3) (1.2,-2.3) -- (1.2,2.3);
+  \draw[ink!45, line width=0.9pt] (-6.4,0) -- (2.6,0);
+  \foreach \a/\o in {1.7/95,1.38/60,0.98/42,0.52/30,-0.52/30,-0.98/42,-1.38/60,-1.7/95}
+    \draw[efield!\o, line width=1.6pt] plot[domain=-6.4:0, samples=200] (\x,{\a*sin(\x*112.5)});
+\end{tikzpicture}
+\end{document}

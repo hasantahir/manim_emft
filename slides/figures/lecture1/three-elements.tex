@@ -1,20 +1,20 @@
-\documentclass[tikz,border=6pt]{standalone}
+\documentclass[tikz,border=8pt]{standalone}
 \input{emc-style}
 \begin{document}
 \begin{tikzpicture}
-  \node[box, minimum width=3.4cm, minimum height=1.4cm, fill=goldL!25] (S) at (0,0) {\large\bfseries Source\\[-1pt]\small (emitter)};
-  \node[box, minimum width=3.4cm, minimum height=1.4cm, fill=sky!35] (R) at (11,0) {\large\bfseries Receptor\\[-1pt]\small (susceptible device)};
-  % coupling path as a broad arrow
-  \fill[fog, draw=ink, line width=1.3pt, rounded corners=2pt]
-     (2.3,0.5) -- (7.9,0.5) -- (7.9,0.95) -- (9.05,0) -- (7.9,-0.95) -- (7.9,-0.5) -- (2.3,-0.5) -- cycle;
-  \node[font=\large\bfseries] at (5.3,0) {Coupling path};
-  \node[lbl, text=teal] at (5.3,1.35) {\bfseries conduction \quad or \quad radiation};
-  % example lists
-  \def\ylist{-1.55}
-  \node[lbl, anchor=north, align=left, font=\sffamily\small] at (0,\ylist) {Lightning\\ RF transmitter\\ High-speed data trace\\ Electric motor\\ Switch-mode supply\\ Arc welder};
-  \node[lbl, anchor=north, align=left, font=\sffamily\small] at (5.3,\ylist) {Cables and wires\\ Antennas\\ Shared ground return\\ Power lines\\ Parasitic capacitance\\ Mutual inductance};
-  \node[lbl, anchor=north, align=left, font=\sffamily\small] at (11,\ylist) {Integrated circuit\\ RF receiver\\ High-speed data trace\\ Mobile phone\\ Medical implant\\ Avionics};
-  \draw[ink!40, line width=0.8pt] (2.65,-1.5) -- (2.65,-4.6);
-  \draw[ink!40, line width=0.8pt] (8.05,-1.5) -- (8.05,-4.6);
+  \node[box, minimum width=3.7cm, minimum height=1.55cm, fill=goldL!25] (S) at (0,0) {\Large\bfseries Source\\[1pt]\normalsize (emitter)};
+  \node[box, minimum width=3.9cm, minimum height=1.55cm, fill=sky!35] (R) at (11.6,0) {\Large\bfseries Receptor\\[1pt]\normalsize (affected device)};
+  % Coupling path as a broad arrow
+  \fill[fog, draw=ink, line width=1.4pt, rounded corners=2pt]
+     (2.35,0.58) -- (8.15,0.58) -- (8.15,1.05) -- (9.35,0) -- (8.15,-1.05) -- (8.15,-0.58) -- (2.35,-0.58) -- cycle;
+  \node[font=\Large\bfseries] at (5.45,0) {Coupling path};
+  \node[lbl, text=teal, font=\sffamily\normalsize\bfseries] at (5.6,1.5) {conduction \quad or \quad radiation};
+  % Example lists (full normalsize, easy to read from the back row)
+  \def\ylist{-1.65}
+  \node[lbl, anchor=north, align=left, font=\sffamily\normalsize] at (0,\ylist) {Lightning\\ RF transmitter\\ High-speed clock trace\\ Electric motor\\ Switch-mode supply\\ Arc welder};
+  \node[lbl, anchor=north, align=left, font=\sffamily\normalsize] at (5.6,\ylist) {Cables and wires\\ Antennas\\ Shared ground return\\ Power lines\\ Parasitic capacitance\\ Mutual inductance};
+  \node[lbl, anchor=north, align=left, font=\sffamily\normalsize] at (11.6,\ylist) {Integrated circuit\\ RF receiver\\ Sensor \& ADC input\\ Mobile phone\\ Medical implant\\ Avionics};
+  \draw[ink!35, line width=0.9pt] (2.7,-1.6) -- (2.7,-5.1);
+  \draw[ink!35, line width=0.9pt] (8.55,-1.6) -- (8.55,-5.1);
 \end{tikzpicture}
 \end{document}

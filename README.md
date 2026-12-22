@@ -23,19 +23,18 @@ labs, and design work.
 - **Use the web slides directly in your browser.** Use the arrow keys to step
   through equations and reveal answers at your own pace, and press **`o`** on
   any deck to jump between slides in overview mode.
-- **Test your intuition first.** Each lecture opens with a 2-question
-  **Warm-up** (try answering on paper before clicking to reveal) and includes
-  **Predict** prompts before live demos. Guessing wrong and seeing *why* is one
-  of the fastest ways to make field intuition stick.
+- **Follow one product through the course.** All ten lectures use the same
+  invented example, a motor controller that is 8 dB over an emissions limit at
+  30 MHz. Each lecture answers one question about it. Try each **vote** and
+  **exam practice** question on paper before you click to reveal the answer.
 - **Print the handouts for tutorials and Labs 1–3.** Keep the
   [one-page Formula Sheet](https://hasantahir.github.io/manim_emft/handouts/formula-sheet.pdf)
   beside you while working through problems, and print a few copies of the
   [Blank Smith Chart](https://hasantahir.github.io/manim_emft/handouts/smith-chart-blank.pdf)
   with a compass and ruler for Lecture 8 and Tutorial 2.
-- **Revise efficiently with transcripts and AI prompts.** Every lecture ends
-  with a **Go further with AI** exercise (a prompt to build a small simulation
-  or plotter, plus how to sanity-check its answer by hand). If you want to
-  search across all 61 animations without replaying videos, open the
+- **Revise with the summaries and the transcripts.** Every lecture ends with a
+  summary table and an exam practice question. To search
+  across all 61 animations without replaying videos, open the
   [Animation Transcripts](https://hasantahir.github.io/manim_emft/handouts/video-transcripts.html).
 - **One colour rule everywhere:** **Red** is always the electric field
   (**E** / **D**); **blue** is always the magnetic field (**B** / **H**).
@@ -127,13 +126,13 @@ make setup                 # install Python (uv) and Slidev (npm) dependencies
 make lecture1              # render videos + build figures + compile Lecture 1 slides
 make dev-lecture1          # present Lecture 1 live at http://localhost:3030
 make pdf-lecture1          # export tagged accessible PDF for Moodle (slides/lecture1.pdf)
-make site                  # build all 14 decks, landing page & handouts into slides/dist/
+make site                  # build the 14 published decks, landing page & handouts into slides/dist/
 make help                  # list every target and option
 ```
 
-Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial4`)
-or short alias (`l1`–`l10`, `t1`–`t4`). Run `make list` to see
-all 14 decks with their video and figure counts.
+Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial4`, `revision1`, `revision2`)
+or short alias (`l1`–`l10`, `t1`–`t4`, `r1`, `r2`). Run `make list` to see
+all 16 decks with their video and figure counts.
 
 ```bash
 make l3 QUALITY=l          # fast 480p preview build (l=480p15, m=720p30, h=1080p60, k=4K60)

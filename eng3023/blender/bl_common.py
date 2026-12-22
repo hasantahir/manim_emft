@@ -370,6 +370,28 @@ def vertex_coloured(name, rough=0.4, emit=0.15, coat=0.0):
     return m
 
 
+def field_sheet(name, emit=0.55):
+    """Flat glowing sheet whose colour and opacity come from the RGBA vertex attribute `col`."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    nodes.clear()
+    out, at = nodes.new("ShaderNodeOutputMaterial"), nodes.new("ShaderNodeAttribute")
+    at.attribute_name = "col"
+    tr, em, df = nodes.new("ShaderNodeBsdfTransparent"), nodes.new("ShaderNodeEmission"), nodes.new("ShaderNodeBsdfDiffuse")
+    add, mix = nodes.new("ShaderNodeAddShader"), nodes.new("ShaderNodeMixShader")
+    em.inputs["Strength"].default_value = emit
+    links.new(at.outputs["Color"], em.inputs["Color"])
+    links.new(at.outputs["Color"], df.inputs["Color"])
+    links.new(em.outputs["Emission"], add.inputs[0])
+    links.new(df.outputs["BSDF"], add.inputs[1])
+    links.new(at.outputs["Alpha"], mix.inputs["Fac"])
+    links.new(tr.outputs["BSDF"], mix.inputs[1])
+    links.new(add.outputs["Shader"], mix.inputs[2])
+    links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
 def colour_ramp(v, stops):
     """Linear-RGB colours for the array v from [(value, hex), ...] with increasing values."""
     xs = [a for a, _ in stops]

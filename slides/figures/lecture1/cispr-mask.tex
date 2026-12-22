@@ -1,0 +1,56 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \begin{semilogxaxis}[
+    width=10.6cm, height=5.4cm,
+    xmin=30, xmax=1000,
+    ymin=15, ymax=62,
+    xlabel={Frequency (MHz)},
+    ylabel={Electric field at $3\text{ m}$ ($\text{dB}\mu\text{V/m}$)},
+    xtick={30,50,100,230,500,1000},
+    xticklabels={30,50,100,230,500,1000},
+    ytick={20,30,40,50,60},
+    grid=both,
+    major grid style={ink!14, line width=0.5pt},
+    minor grid style={ink!7, line width=0.4pt},
+    axis line style={ink, line width=1.1pt},
+    ticklabel style={font=\sffamily\footnotesize, text=ink},
+    label style={font=\sffamily\small, text=ink},
+    clip=false,
+  ]
+    % Background noise floor band
+    \addplot[fill=fog!75, draw=none] coordinates {
+      (30,15) (30,22) (60,21) (120,23) (230,22) (450,24) (750,23) (1000,24) (1000,15)
+    } \closedcycle;
+    \addplot[inksoft!65, line width=0.8pt] coordinates {
+      (30,22) (60,21) (120,23) (230,22) (450,24) (750,23) (1000,24)
+    };
+    \node[font=\sffamily\scriptsize, text=inksoft, anchor=west] at (axis cs:34,18.2) {chamber noise floor};
+
+    % CISPR 32 / EN 55032 Class B 3 m quasi-peak limit (40 dBuV/m 30-230 MHz, 47 dBuV/m 230-1000 MHz)
+    \addplot[efield, line width=1.9pt, dashed] coordinates {
+      (30,40) (230,40) (230,47) (1000,47)
+    };
+    \node[font=\sffamily\bfseries\scriptsize, text=efield, anchor=south west] at (axis cs:33,41.3) {CISPR 32 Class B ($3\text{ m}$)};
+
+    % Odd harmonics of a 50 MHz digital clock (tau_r = 2 ns): fails at 150 MHz and 250 MHz
+    \addplot[ycomb, ink, line width=2.2pt, mark=*, mark size=1.8pt, mark options={fill=ink}] coordinates {
+      (50,34) (350,43) (450,38) (550,33) (650,29) (750,26)
+    };
+    % Failing harmonics highlighted in efield red
+    \addplot[ycomb, efield, line width=2.5pt, mark=*, mark size=2.3pt, mark options={fill=efield}] coordinates {
+      (150,48) (250,53)
+    };
+
+    % Fail callout annotations — cleanly inside plot frame
+    \draw[efield, line width=0.9pt, -{Stealth[length=5pt]}] (axis cs:105,54.8) -- (axis cs:145,49.2);
+    \draw[efield, line width=0.9pt, -{Stealth[length=5pt]}] (axis cs:340,56.2) -- (axis cs:260,53.6);
+    \node[font=\sffamily\bfseries\scriptsize, text=efield, align=center] at (axis cs:92,56.8) {3rd ($+8\text{ dB}$)};
+    \node[font=\sffamily\bfseries\scriptsize, text=efield, anchor=west] at (axis cs:348,56.5) {5th ($+6\text{ dB}$) — FAIL};
+
+    % Clock fundamental label
+    \node[font=\sffamily\scriptsize, text=ink, anchor=south] at (axis cs:50,34.8) {$f_0$};
+  \end{semilogxaxis}
+\end{tikzpicture}
+\end{document}

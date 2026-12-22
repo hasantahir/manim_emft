@@ -64,14 +64,17 @@ empty_leaf = 0
 link_tags = 0
 
 def own_page(node):
-    """Page of a structure element: its own /Pg, or that of the first child that has one."""
+    """Page of the first piece of content inside a tag. A heading often has no /Pg of its own."""
+    if not isinstance(node, pikepdf.Dictionary):
+        return None
     pg = node.get('/Pg')
-    if pg is not None:
-        return page_index.get(pg.objgen)
+    if pg is not None and pg.objgen in page_index:
+        return page_index[pg.objgen]
     k = node.get('/K')
     for c in (list(k) if isinstance(k, pikepdf.Array) else [k]):
-        if isinstance(c, pikepdf.Dictionary) and own_page(c):
-            return own_page(c)
+        found = own_page(c)
+        if found:
+            return found
     return None
 
 def walk(node, depth, page_hint, out):

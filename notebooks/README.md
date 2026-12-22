@@ -6,13 +6,16 @@ and number that depends on it updates. Python runs in the browser
 conventions: one idea, a stated learning outcome, red E and blue H, and a
 "Try this" list that ends in a prediction students can check.
 
-| Notebook | Embedded in | Slide title | Slides it extends |
-|---|---|---|---|
-| `l4_fdtd_wave.py` | L4 | A Pulse Meets a Dielectric | Mutual Regeneration; A Wave in a Dielectric; Simulate a 1D FDTD Wave |
-| `l5_lossy_wave.py` | L5 | Explore a Lossy Medium | A Plane Wave in a Lossy Medium; Copper at 1 MHz |
-| `l6_shielding_budget.py` | L6, T1 | Build a Shielding Budget; Check It in the Notebook | SE = R + A + B; Apertures Limit Real Enclosures; T1 Problems 5 and 6 |
-| `l7_laplace_relaxation.py` | L7 | Relax the Grid Yourself | Building the Trough Term by Term; Watching the Grid Relax; Uniqueness |
-| `l8_smith_match.py` | L8, T2 | Design the Match Yourself; Check Both Solutions | 20 + j40 Ω to 50 Ω; Match Across a Band; T2 Problem 3 |
+| Notebook | Topic | Embedded in |
+|---|---|---|
+| `l4_fdtd_wave.py` | Lecture 4: a pulse enters a dielectric | not in a deck |
+| `l5_lossy_wave.py` | Lecture 5: a plane wave in a lossy medium | not in a deck |
+| `l6_shielding_budget.py` | Lecture 6: SE = R + A + B with a slot | T1, "Check It in the Notebook" |
+| `l7_laplace_relaxation.py` | Lecture 7: finite differences for Laplace's equation | not in a deck |
+| `l8_smith_match.py` | Lecture 8: L-network matching on the Smith chart | T2, "Check Both Solutions" |
+
+The reworked lectures (December 2026) do not embed the notebooks. To show one in a
+lecture, add a slide with the `<Notebook>` component described below.
 
 ## Run on your own machine
 
@@ -43,8 +46,8 @@ marimo edit notebooks/l5_lossy_wave.py     # open the code and change it
 The first load needs internet (Pyodide comes from cdn.jsdelivr.net). Offline
 fallback: `marimo run notebooks/<name>.py` on the lecture PC.
 
-The Explore slides are inserted by `slides/scripts/add_notebooks.py`
-(idempotent), which also holds each slide's speaker notes.
+`slides/scripts/add_notebooks.py` inserted the notebook slides into the earlier
+lecture decks and still holds their speaker notes.
 
 ## 3D pictures (Blender)
 
@@ -83,7 +86,7 @@ videos on the slides (Tier 1 of the plan: L1, L2, L4, L5, L9).
 |---|---|---|
 | L4 Uniform Plane Waves; L5 A Plane Wave in a Lossy Medium | `blender/slide_waves.py` | `figures3d/lecture4/plane-wave-3d.webp`, `figures3d/lecture5/lossy-wave-3d.webp` |
 | L4 Plane Waves and Spherical Waves | `blender/slide_spherical.py` | `figures3d/lecture4/plane-spherical-3d.webp` |
-| L5 Skin Depth in a Good Conductor | `blender/slide_skin.py` | `figures3d/lecture5/skin-depth-wires.webp` |
+| L5 Skin Depth in a Good Conductor | `eng3023/blender/skin_depth_wire.py` (renders) + `slides/figures/lecture5/skin-wires.tex` | `figures/lecture5/skin-wires.svg` (flat colour = exact current density, no lighting, with profiles and R/R_DC) |
 | L2 Gauss's Law; L2 Ampère's Law | `blender/clip_gauss.py`, `blender/clip_ampere.py` | `videos3d/lecture2/*.mp4` (`<Loop3D>`) |
 | L1 Magnetic-Field Coupling | `blender/clip_coupling.py` | `videos3d/lecture1/magnetic-coupling.mp4` (video layout, `loop: true`) |
 | L9 Field Lines Pinch Off | `blender/clip_dipole.py` | `videos3d/lecture9/dipole-fields.mp4` (video layout, `loop: true`) |
