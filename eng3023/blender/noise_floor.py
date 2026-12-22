@@ -164,7 +164,7 @@ class NoiseFloor(B.Video):
         B.hide(self.file.ob, g <= 0.0)
         # ---- drive
         g = prog(t, TL.USB_IN)
-        p0, p1 = np.array([10.5, -7.5, 0.0]), np.array([7.3, -1.8, 0.0])
+        p0, p1 = np.array([13.0, -11.0, 0.0]), np.array([7.3, -1.8, 0.0])  # starts outside the picture
         p = p0 + (p1 - p0) * g
         self.drv.location = tuple(p)
         self.drv.rotation_euler = (0, 0, np.radians(200 - 30 * g))
@@ -174,8 +174,10 @@ class NoiseFloor(B.Video):
         port = np.array([7.35, 0.45, 0.12])
         a0 = p + np.array([-0.35, 0.72, 0.1])
         u = np.linspace(0, 1, 30)[:, None]
-        q = port + (a0 - port) * np.clip((1 - g) * 1.0, 0, 1) * 0.55
+        q = port + (a0 - port) * (1 - g) * 0.8
         mid = 0.5 * (a0 + q) + np.array([0.55, 0.0, 0.0])
+        for ob in [self.cab.ob] + list(self.drv.children_recursive):
+            B.hide(ob, g <= 0.0)
         self.cab.set_parts([B.tube((1 - u) ** 2 * a0 + 2 * u * (1 - u) * mid + u ** 2 * q, 0.06, sides=12)])
 
     def labels(self, t):
