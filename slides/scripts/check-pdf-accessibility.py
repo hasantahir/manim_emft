@@ -63,6 +63,20 @@ heading_seq = []
 empty_leaf = 0
 link_tags = 0
 
+def own_page(node):
+    """Page of the first piece of content inside a tag. A heading often has no /Pg of its own."""
+    if not isinstance(node, pikepdf.Dictionary):
+        return None
+    pg = node.get('/Pg')
+    if pg is not None and pg.objgen in page_index:
+        return page_index[pg.objgen]
+    k = node.get('/K')
+    for c in (list(k) if isinstance(k, pikepdf.Array) else [k]):
+        found = own_page(c)
+        if found:
+            return found
+    return None
+
 def walk(node, depth, page_hint, out):
     global empty_leaf, link_tags
     if isinstance(node, pikepdf.Dictionary) or isinstance(node, pikepdf.Object):
@@ -80,6 +94,7 @@ def walk(node, depth, page_hint, out):
     if pg is not None and pg.objgen in page_index:
         page_hint = page_index[pg.objgen]
     if t in ('H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H'):
+        page_hint = own_page(node) or page_hint
         heading_seq.append((page_hint, t))
         page_heads.setdefault(page_hint, []).append(t)
     if t == 'Figure':
