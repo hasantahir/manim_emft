@@ -1,0 +1,48 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+\draw[ink, line width=1.4pt, fill=white] (0,0) circle (3.000);\draw[ink!30, line width=0.6pt] (0.500,0) circle (2.500);
+\draw[ink!30, line width=0.6pt] (1.000,0) circle (2.000);
+\draw[ink!30, line width=0.6pt] (1.500,0) circle (1.500);
+\draw[ink!30, line width=0.6pt] (2.000,0) circle (1.000);
+\draw[ink!30, line width=0.6pt] (2.500,0) circle (0.500);
+\begin{scope}\clip (0,0) circle (3.000);
+\draw[ink!30, line width=0.6pt] (3.000,15.000) circle (15.000);
+\draw[ink!30, line width=0.6pt] (3.000,-15.000) circle (15.000);
+\draw[ink!30, line width=0.6pt] (3.000,6.000) circle (6.000);
+\draw[ink!30, line width=0.6pt] (3.000,-6.000) circle (6.000);
+\draw[ink!30, line width=0.6pt] (3.000,3.000) circle (3.000);
+\draw[ink!30, line width=0.6pt] (3.000,-3.000) circle (3.000);
+\draw[ink!30, line width=0.6pt] (3.000,1.500) circle (1.500);
+\draw[ink!30, line width=0.6pt] (3.000,-1.500) circle (1.500);
+\draw[ink!30, line width=0.6pt] (3.000,0.600) circle (0.600);
+\draw[ink!30, line width=0.6pt] (3.000,-0.600) circle (0.600);
+\end{scope}
+\draw[ink!30, line width=0.6pt] (-3.000,0) -- (3.000,0);
+\node[font=\footnotesize, text=ink!70, fill=white, inner sep=1pt, anchor=south] at (-1.120,0.08) {0.5};
+\node[font=\footnotesize, text=ink!70, fill=white, inner sep=1pt, anchor=south] at (1.150,0.08) {2};
+\node[font=\footnotesize, text=ink!70, fill=white, inner sep=1pt, anchor=south] at (2.050,0.08) {5};
+\node[font=\footnotesize, text=ink!80, anchor=south east] at (-2.900,1.220) {$+j0.2$};
+\node[font=\footnotesize, text=ink!80, anchor=north east] at (-2.900,-1.220) {$-j0.2$};
+\node[font=\footnotesize, text=ink!80, anchor=south east] at (-1.900,2.520) {$+j0.5$};
+\node[font=\footnotesize, text=ink!80, anchor=north east] at (-1.900,-2.520) {$-j0.5$};
+\node[font=\footnotesize, text=ink!80, anchor=south] at (0.000,3.140) {$+j1$};
+\node[font=\footnotesize, text=ink!80, anchor=north] at (0.000,-3.140) {$-j1$};
+\node[font=\footnotesize, text=ink!80, anchor=south west] at (1.900,2.520) {$+j2$};
+\node[font=\footnotesize, text=ink!80, anchor=north west] at (1.900,-2.520) {$-j2$};
+\node[font=\footnotesize, text=ink!80, anchor=south west] at (2.900,1.220) {$+j5$};
+\node[font=\footnotesize, text=ink!80, anchor=north west] at (2.900,-1.220) {$-j5$};
+\draw[gold, line width=1.4pt, dashed] (0,0) circle (1.861);
+\draw[gold, line width=2.4pt, -{Stealth[length=9pt]}] (-0.231,1.846) arc (97.13:4:1.861);
+\draw[gold, line width=2.4pt, -{Stealth[length=9pt]}] (1.861,0) arc (0:-78.87:1.861);
+\fill[ink] (-0.231,1.846) circle (0.1) coordinate (A);
+\fill[ink] (1.861,0.000) circle (0.1) coordinate (B);
+\fill[ink] (0.231,-1.846) circle (0.1) coordinate (C);
+\fill[ink] (0,0) circle (0.05);
+\draw[ink, line width=0.9pt] (A) -- (3.7,2.75) node[right, lbl, align=left] {at the antenna: $20 + j40\ \Omega$};
+\draw[ink, line width=0.9pt] (B) -- (3.7,0.45) node[right, lbl, align=left] {9 mm of trace: $213\ \Omega$};
+\draw[ink, line width=0.9pt] (C) -- (3.7,-2.45) node[right, lbl, align=left] {17 mm $= \lambda/4$: $25 - j50\ \Omega$};
+\node[text=gold, font=\normalsize, anchor=west, align=left] at (3.7,-0.95) {clockwise: towards\\the transmitter};
+\end{tikzpicture}
+\end{document}

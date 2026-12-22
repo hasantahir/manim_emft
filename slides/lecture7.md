@@ -102,7 +102,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:04 to 0:09 (5 min).
+Clock 0:04 to 0:08 (4 min).
 Do one row in detail, for example Faraday, and let them do Ampère.
 At the surface of a material the fields jump, so derivatives do not exist there. This is why we go back to the integral laws of Lecture 2.
 When the height goes to zero, the loop encloses no more flux and the pillbox no more volume charge. Only a surface charge or a surface current can remain.
@@ -157,7 +157,7 @@ $\vec{E}$ is **perpendicular** to the metal, $\vec{H}$ is **parallel** to it, an
 </div>
 
 <!--
-Clock 0:09 to 0:13 (4 min).
+Clock 0:08 to 0:11 (3 min).
 The right-hand case is the one we need today. If we know H at the surface of the ground plane, we know the current in it.
 It is also the wall current of Lecture 6: a slot radiates when it lies across this current.
 Our copper plane at 30 MHz is about three skin depths thick, so treating it as a perfect conductor is a good approximation.
@@ -224,7 +224,7 @@ $$E_r = -\frac{dV}{dr} = \frac{V_0}{r\ln(b/a)}, \qquad Q' = \varepsilon E_r(a)\c
 </div>
 
 <!--
-Clock 0:13 to 0:18 (5 min).
+Clock 0:11 to 0:15 (4 min).
 Poisson's equation in words: charge bends the potential. In a charge-free region the potential has no curvature of its own; its shape comes only from the boundaries. The dielectric of the cable holds no free charge, so Laplace's equation applies.
 The recipe is always the same: write the equation in suitable coordinates, integrate, use the boundary values, differentiate to get E, then find the charge.
 The cables of our product are of this kind. Lecture 10 uses the capacitance between a cable and its surroundings.
@@ -266,7 +266,7 @@ The charges and the boundary values determine **one** field. Image charges, nume
 </div>
 
 <!--
-Clock 0:18 to 0:21 (3 min).
+Clock 0:15 to 0:18 (3 min).
 Read the picture: the height is the potential. It behaves like a stretched membrane fixed at the frame and at the two electrodes.
 The ring and the dot show the average property. The average round the ring is equal to the value at the dot.
 Uniqueness in one line: the difference of two solutions satisfies Laplace's equation and is zero on the whole boundary, so its maximum and its minimum are both zero.
@@ -303,7 +303,7 @@ Directly below a line charge $+\rho_l$ at height $d = 10\ \text{m}$, the image $
 </div>
 
 <!--
-Clock 0:21 to 0:24 (3 min).
+Clock 0:18 to 0:21 (3 min).
 The image is a calculation tool, not a real charge. The solution is valid only above the plane. Inside the metal the field is zero.
 For a current parallel to the plane, the image current flows in the opposite direction.
 Reading: Paul et al. App. B, section B.7, pp. 741 to 744.
@@ -331,7 +331,7 @@ With the opposite image charge at $-h$, $\vec{E}$ is **perpendicular** to the pl
 A horizontal current $+I$ above a ground plane creates an **opposite image $-I$** below it. Together they give the field above the plane, and so the return current in it.
 
 <!--
-Clock 0:24 to 0:26 (2 min).
+Clock 0:21 to 0:23 (2 min).
 Play once without talking.
 -->
 
@@ -384,7 +384,7 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 </div>
 
 <!--
-Clock 0:26 to 0:31 (5 min).
+Clock 0:23 to 0:28 (5 min).
 Line 1 uses Ampère's law for the trace and for its image. Line 2 is the boundary condition of the metal surface.
 This holds at high frequency, when the current takes the path of least inductance. At low frequency it takes the path of least resistance and spreads out.
 Reading: Ott (2009) section 10.6, pp. 391 to 409.
@@ -422,7 +422,7 @@ On a two-layer board, $h = 1.6\ \text{mm}$. Half of the current flows in a strip
 </div>
 
 <!--
-Clock 0:31 to 0:34 (3 min).
+Clock 0:28 to 0:31 (3 min).
 Ask them to compare with their sketch. Many draw the short path at both frequencies.
 Between the two cases the path changes gradually, somewhere between a few kilohertz and some hundred kilohertz for a board like this.
 Current that returns directly below the trace encloses a very small area. Lecture 9 calculates how much less this pair radiates than the trace alone.
@@ -470,10 +470,79 @@ Never route a fast signal across a gap in its ground plane.
 </div>
 
 <!--
-Clock 0:34 to 0:37 (3 min).
+Clock 0:31 to 0:34 (3 min).
 Measured by Ott with a 10 MHz clock with 3 ns edges. One inch is 25.4 mm.
 A row of vias or connector pins whose clearances touch each other is a slot. Leave copper between the holes.
 Keep the number 75 mV in mind. A cable connected to this board sees the voltage as a source. Lecture 10 shows that a few millivolts at 30 MHz are enough to fail the test.
+-->
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Laplace &amp; Images · A shielded channel</div>
+
+# Separation of Variables
+
+<div class="grid grid-cols-[1fr_1.3fr] gap-7 mt-2 items-start">
+<div>
+<img :src="'figures/lecture7/separation.svg'" class="fig" style="width: 372px" alt="Left: a square metal channel of width a with its lid at voltage V0 and the other three sides at zero. The equipotentials for 5 to 90 percent of V0 crowd at the two upper corners and spread out below. Right: the potential across the channel at four depths below the lid. At 0.02 a the profile is almost flat, at 0.1 a it is rounded, and at 0.3 a and 0.6 a it is a single half sine that becomes smaller.">
+<div v-click="4" class="dcheck mt-3">
+
+**Physical meaning:** fine detail disappears first. Deeper down only $n = 1$ is left, and it falls by $e^{\pi} = 23$, or $\mathbf{27\ \text{dB}}$, for each width $a$.
+
+</div>
+</div>
+<div class="deriv stack">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$V = X(x)\,Y(y) \;\implies\; \frac{X''}{X} = -\frac{Y''}{Y} = -k^2$$
+
+</div>
+<div class="dwhy">
+
+**1. Try a product:** one side depends on $x$ only, the other on $y$ only, so both are the **same constant**
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$X_n = \sin\frac{n\pi x}{a}, \qquad Y_n = \sinh\frac{n\pi y}{a}$$
+
+</div>
+<div class="dwhy">
+
+**2. Three sides at $V = 0$:** a whole number $n$ of half sines must fit into the width, so $k = n\pi/a$
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$V = \frac{4V_0}{\pi}\sum_{n\ \text{odd}}\frac{1}{n}\,\sin\frac{n\pi x}{a}\,\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}$$
+
+</div>
+<div class="dwhy">
+
+**3. Lid at $V_0$:** add the terms as a Fourier series, as for the clock signal in Lecture 1
+
+</div>
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:34 to 0:38 (4 min).
+A rectangular region has flat sides, so a product of one function of x and one function of y can satisfy the boundary conditions. The images of the last slides do not help here.
+Why a constant: change x only. The right side does not change, so the left side cannot change either.
+Why sinh and not exp: Y must be zero at the bottom, y = 0. Far below the lid the ratio of the two sinh terms behaves like exp(-n pi d / a), with d the depth below the lid.
+Uniqueness again: the sum satisfies Laplace's equation and all four boundary values, so it is the solution.
+Check: in the centre of a square channel the series gives V0/4. By symmetry this must be so, because four such problems, one for each side, add up to V0 everywhere.
+EMC use: a metal channel that is deeper than it is wide keeps fields out. Honeycomb ventilation panels use the same decay, 27 dB for each width of depth, as long as the cell is much smaller than the wavelength.
+The next two slides solve the same channel numerically.
 -->
 
 ---
@@ -536,7 +605,7 @@ $$\frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} = 0 \;\i
 </div>
 
 <!--
-Clock 0:37 to 0:42 (5 min).
+Clock 0:38 to 0:42 (4 min).
 Images work only for simple shapes. For a real board with slots and components we need a numerical method.
 Here h is the distance between grid points, not the height of the trace.
 Ask: what does the error do if we halve the grid spacing? It falls to a quarter, but the number of points in two dimensions is four times larger.
@@ -557,7 +626,7 @@ vtitle: Iterative solution on a finite-difference grid
 
 <div class="label">What to watch</div>
 
-Starting from zero inside a rectangular shielded channel with a fixed top voltage, every point is replaced by the average of its neighbours. This is repeated until the values converge.
+The shielded channel again, with a fixed voltage at the top. Starting from zero inside, every point is replaced by the average of its neighbours, until the values converge to the **series solution**.
 
 <div class="label" mt-4>Field solvers in industry</div>
 
@@ -725,3 +794,22 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: The Smith chart and impedance matching</div>
+
+---
+part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Backup · Live notebook</div>
+
+# Potential in a Shielded Channel
+
+<Notebook name="l7_laplace_relaxation" title="Laplace relaxation against the series solution" />
+
+<!--
+Not part of the 50 minutes.
+For questions, for a lecture that ends early, or for students at home.
+This is the channel of the slide Separation of Variables. Step the sweeps from 0: the potential enters from the lid. The centre value approaches V0/4. Change to SOR: the same answer with far fewer sweeps. It must be the same answer, because the solution is unique.
+Then compare with the series and count how many terms are needed near the lid and in the centre.
+Click into the notebook to use it. PageDown and PageUp still change slides, and Escape returns to the slides. Python starts one slide earlier. The first start needs the internet and takes 10 to 20 seconds. Without internet: marimo run notebooks/l7_laplace_relaxation.py on the lecture PC.
+-->

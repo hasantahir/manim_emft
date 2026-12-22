@@ -145,7 +145,7 @@ $$\begin{aligned}\left(\Gamma_r - \frac{r}{1+r}\right)^2 + \Gamma_i^2 &= \left(\
 </div>
 
 <!--
-Clock 0:04 to 0:11 (7 min).
+Clock 0:04 to 0:10 (6 min).
 The Smith chart is only a graph of the reflection coefficient, with the impedance written on it.
 Do line 3 for r on the board: collect the terms in Gamma_r and complete the square. The equation for x works in the same way.
 The circle r = 1 through the centre is the one that we use for matching.
@@ -180,7 +180,7 @@ The map is **conformal**: lines become circles and angles do not change. The lin
 - **Right:** open circuit ($z = \infty$)
 
 <!--
-Clock 0:11 to 0:13 (2 min).
+Clock 0:10 to 0:12 (2 min).
 Play once without talking. Angles between lines stay the same, so the two sets of circles still cross at right angles.
 -->
 
@@ -212,7 +212,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:13 to 0:17 (4 min).
+Clock 0:12 to 0:15 (3 min).
 Give the handout out now. Ask students to mark the short circuit, the open circuit, the match, and our antenna at 0.4 + j0.8.
 At radio frequencies we measure reflection and not voltage and current, because a true open or short circuit is hard to make: an open end radiates and a short has inductance.
 -->
@@ -247,7 +247,7 @@ Example load $Z_L = 60 + j30\ \Omega$ on $Z_0 = 50\ \Omega$ $\Rightarrow$ $z_L =
 </div>
 
 <!--
-Clock 0:17 to 0:21 (4 min).
+Clock 0:15 to 0:19 (4 min).
 Students plot the point on their own chart first, then we read the three values together.
 Then read our antenna, 0.4 + j0.8, in the same way: |Gamma| 0.62, VSWR 4.3, return loss 4.1 dB.
 Replacing Gamma by minus Gamma turns the fraction upside down. That is the whole proof for the admittance.
@@ -299,7 +299,7 @@ A parallel component changes the admittance $y = g + jb$. The conductance stays 
 </div>
 
 <!--
-Clock 0:21 to 0:27 (6 min).
+Clock 0:19 to 0:25 (6 min).
 Vote first (1 min). If 30 to 70 percent are right, a minute with a neighbour and vote again. Then connect the capacitor.
 Kit: NanoVNA with NanoVNA-Saver on the projector, sweep 1 to 30 MHz, calibrated at the end of the cable; board with 200 ohm, 150 pF, and 1.2 uH plus 100 nH in series.
 Expected at 10 MHz: 200 ohm; then 44 - j83 ohm with the capacitor; then 44 - j1 ohm with the inductor, a return loss of about 24 dB.
@@ -333,7 +333,7 @@ The first component moves the point onto the circle $r = 1$ or $g = 1$. The seco
 </div>
 
 <!--
-Clock 0:27 to 0:30 (3 min).
+Clock 0:25 to 0:28 (3 min).
 An inductor always moves the point up, a capacitor always moves it down. Series components follow circles of constant r, parallel components circles of constant g.
 "Shunt" means in parallel with the load.
 -->
@@ -410,7 +410,7 @@ $$\Delta b = +0.5 \;\Rightarrow\; C_p = \mathbf{0.66\ \text{pF}}, \quad \Delta x
 </div>
 
 <!--
-Clock 0:30 to 0:38 (8 min).
+Clock 0:28 to 0:35 (7 min).
 Students follow on their own chart. Do solution 1 completely, then let them do solution 2.
 omega at 2.4 GHz is 1.51e10 rad/s.
 The nearest standard values are 2.0 pF and 3.3 nH, both available as 0402 parts.
@@ -439,7 +439,7 @@ Step 1 follows the circle $g = 0.5$ until it meets $r = 1$. Step 2 follows $r = 
 The video is calculated for $1\ \text{GHz}$. The path is the same, because the chart uses $z = Z/Z_0$. The component values are $2.4$ times larger than ours.
 
 <!--
-Clock 0:38 to 0:40 (2 min).
+Clock 0:35 to 0:37 (2 min).
 Play once without talking. Then ask: why are the values in the video 2.4 times larger? Reactance depends on frequency times component value.
 -->
 
@@ -480,11 +480,57 @@ Solution 1 is a **low-pass filter**. The matching network also reduces unwanted 
 </div>
 
 <!--
-Clock 0:40 to 0:44 (4 min).
+Clock 0:37 to 0:41 (4 min).
 Ask before showing the graph: which of the two would you choose, and why? Then show it.
 Both networks have a return loss better than 10 dB over more than 800 MHz, much more than the 83.5 MHz of the Wi-Fi band. The bandwidth does not decide here.
 Solution 2 has one advantage: its series capacitor blocks a DC voltage.
 The calculation assumes that the antenna is 20 ohm in series with 2.65 nH at every frequency. A real antenna is more complicated, so this must be measured.
+-->
+
+---
+part: 3
+glow: right
+---
+
+<div class="eyebrow">Impedance Matching · Line length</div>
+
+# Impedance Along a Line
+
+<div class="grid grid-cols-[1.12fr_1fr] gap-7 mt-1 items-center">
+<div>
+<img :src="'figures/lecture8/line-rotation.svg'" class="fig" style="width: 478px" alt="A Smith chart with a dashed circle of constant reflection coefficient 0.62. The antenna, 20 plus j40 ohm, is at the top of the circle. Moving clockwise along the circle, towards the transmitter, the point reaches 213 ohm on the real axis after 9 mm of trace and 25 minus j50 ohm after 17 mm, a quarter wavelength.">
+</div>
+<div text-base>
+
+$$\Gamma(d) = \Gamma_L\,e^{-j2\beta d}, \qquad \beta = \frac{2\pi}{\lambda}$$
+
+<div class="label" mt-2>Physical meaning</div>
+
+The wave travels $d$ to the antenna and $d$ back, so its phase changes by $2\beta d$. A short trace absorbs almost no power, so $|\Gamma|$ and the VSWR **do not change**.
+
+<div class="label" mt-3>Two useful lengths</div>
+
+- $\lambda/2$: one full turn, the **same** impedance
+- $\lambda/4$: half a turn, $z \to 1/z$. A line of $Z_0 = \sqrt{Z_1 Z_2}$ then matches $Z_1$ to $Z_2$
+
+</div>
+</div>
+
+<div v-click class="dcheck mt-2">
+
+**Design use:** on FR-4 at $2.4\ \text{GHz}$, $9\ \text{mm}$ of trace turns $20 + j40\ \Omega$ into $213\ \Omega$. Place the matching network **at the antenna**, or calculate it for the impedance at its own position.
+
+</div>
+
+<!--
+Clock 0:41 to 0:45 (4 min).
+This answers the last option of the vote at the start: a longer cable changes the phase of the reflection, not its size.
+Follow the arrow with a finger. Clockwise is towards the transmitter. The full circle is half a wavelength, 34 mm of trace here.
+Numbers: the wavelength on the board is about 68 mm. The antenna is at 97 degrees on the chart. 97/720 of 68 mm is 9.2 mm, and there the point is on the real axis at 50 x 4.27 = 213 ohm.
+The same VSWR at every position is why a VSWR meter can sit anywhere on a good cable.
+Quarter-wave transformer: from 213 ohm to 50 ohm needs a line of 103 ohm.
+Measurement: a network analyser at the end of a cable sees the turned impedance. Calibrate at the connector of the antenna.
+The transmission-line equations behind this are not needed. The rotation of the point is.
 -->
 
 ---
@@ -525,7 +571,7 @@ At several gigahertz, small inductors no longer behave as inductors (Lecture 3).
 </div>
 
 <!--
-Clock 0:44 to 0:48 (4 min).
+Clock 0:45 to 0:48 (3 min).
 Keep this light. Show the two moves on the chart with a finger: around the centre, then along the circle g = 1.
 On FR-4 at 2.4 GHz a quarter wavelength is about 17 mm, so a stub fits on a board.
 -->
@@ -630,3 +676,22 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: Tutorial 2, then antennas and radiation</div>
+
+---
+part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Backup · Live notebook</div>
+
+# Matching at 2.4 GHz
+
+<Notebook name="l8_smith_match" params="R=20&X=40&f0=2.4" poster="l8_smith_match-l8" title="Smith chart matching of 20 + j40 ohm at 2.4 GHz" />
+
+<!--
+Not part of the 50 minutes.
+For questions, for a lecture that ends early, or for students at home.
+It opens with the antenna of this lecture, 20 + j40 ohm at 2.4 GHz, and the first network almost matched: 2 pF shunt and 3 nH series. Set the inductor to 3.3 nH to reach the centre.
+Then change the second element to a series capacitor and design the other network: 0.66 pF shunt and 1.33 pF series. Compare the bandwidth of the two on the right.
+Click into the notebook to use it. PageDown and PageUp still change slides, and Escape returns to the slides. Python starts one slide earlier. The first start needs the internet and takes 10 to 20 seconds. Without internet: marimo run notebooks/l8_smith_match.py on the lecture PC.
+-->

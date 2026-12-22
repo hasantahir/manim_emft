@@ -246,7 +246,7 @@ glow: right
 <p class="footnote" mt-2>Tutorial 1 follows Lecture 6 and Tutorial 2 follows Lecture 8. Two revision sessions close the course.</p>
 
 <!--
-Clock 0:13 to 0:16 (3 min).
+Clock 0:13 to 0:15 (2 min).
 Read two or three of the questions aloud, not all ten. The course builds on second-year electromagnetics: each lecture takes one part of the theory and uses it to calculate one thing about this product.
 -->
 
@@ -279,7 +279,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:16 to 0:18 (2 min).
+Clock 0:15 to 0:17 (2 min).
 Section A asks for all short questions; Section B asks for two of three longer ones. Point out that the last slide of each lecture is written in the style of one of these sections, with its marks.
 -->
 
@@ -314,7 +314,7 @@ glow: right
 </div>
 
 <!--
-Clock 0:18 to 0:20 (2 min).
+Clock 0:17 to 0:19 (2 min).
 The grey line at the foot of a slide gives the reading for that slide, with section numbers. The Reading and Lab Guide on the course page lists all of them by lecture.
 Paul (3rd ed.) App. D.2 has LTspice checks that match the labs.
 -->
@@ -333,7 +333,7 @@ glow: left
 <p class="say small text-center" mt-3>Interference needs <span class="mark">all three</span> at the same time. Reducing any one of them reduces the interference.</p>
 
 <!--
-Clock 0:20 to 0:22 (2 min).
+Clock 0:19 to 0:21 (2 min).
 Some devices belong in more than one column: a mobile phone is a source and a receptor. Ask where our motor controller sits. (All three: its clock is a source, its sensor input is a receptor, and its cables are paths.)
 -->
 
@@ -351,7 +351,7 @@ glow: right
 <p class="say small text-center" mt-3>The two systems use <span class="mark">neighbouring bands</span>. Since 2022 the USA has limited 5G power near airports, and in July 2026 it set new immunity rules for the altimeters.</p>
 
 <!--
-Clock 0:22 to 0:24 (2 min).
+Clock 0:21 to 0:23 (2 min).
 A radio altimeter measures height above ground during landing. The mast stays inside its own band, but the altimeter's receiver was not designed to reject a strong signal just below 4.2 GHz.
 Both ends changed: the operators accepted limits on power and emissions near airports, and the aircraft must have altimeters that tolerate the neighbouring band. The FAA rule signed on 24 July 2026 gives airlines until 30 December 2030.
 So EMC covers emission at the source and immunity at the receptor.
@@ -394,7 +394,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:24 to 0:27 (3 min).
+Clock 0:23 to 0:25 (2 min).
 Our result belongs in the top right box. The sensor lead that misreads when the motor starts (Lecture 2) belongs in the bottom row.
 Why 30 MHz? Below it the wavelength is over 10 m and most products are too small to radiate well, so the standards limit the noise on the cable instead.
 A change at the layout stage costs very little. The same change after a failed test means a new board and another booking of the chamber.
@@ -414,7 +414,7 @@ glow: right
 <p class="say small text-center" mt-2>Conducted: <span class="mark">1</span>. &nbsp; Near field: <span class="mark">2</span> and <span class="mark">3</span>. &nbsp; Far field: <span class="mark">4</span>.</p>
 
 <!--
-Clock 0:27 to 0:29 (2 min).
+Clock 0:25 to 0:27 (2 min).
 Path 1 needs a shared conductor. In paths 2 and 3 the circuits are close together and one field dominates: E when a voltage changes quickly, H when a current changes quickly. In path 4 the two fields travel together as a wave.
 The test at 3 m measures path 4. The other three decide which currents end up on which conductor.
 -->
@@ -447,7 +447,7 @@ A faster edge or a closer conductor gives more current.
 </div>
 
 <!--
-Clock 0:29 to 0:31 (2 min).
+Clock 0:27 to 0:29 (2 min).
 Play once without talking. Then ask which two changes would reduce the current: slow the edge, or move the conductors apart. A grounded screen between them also works, because it collects the field lines.
 -->
 
@@ -480,7 +480,7 @@ A smaller loop or a slower current gives less voltage.
 </div>
 
 <!--
-Clock 0:31 to 0:33 (2 min).
+Clock 0:29 to 0:31 (2 min).
 The clip loops, so talk over it. Blue lines are the magnetic field; the thicker ones pass through the second loop. The dark arrows show the source current and, a quarter of a period later, the induced current.
 A grounded screen does not stop this path at low frequency, because magnetic field lines close on themselves. Twisting the wires reduces the loop area.
 -->
@@ -528,7 +528,7 @@ At high frequency the track's inductance matters more than its resistance. Lectu
 </div>
 
 <!--
-Clock 0:33 to 0:36 (3 min).
+Clock 0:31 to 0:34 (3 min).
 Two minutes in pairs, then one minute together.
 Resistance check: 35 um copper has a sheet resistance of 0.49 milliohm per square; 100 squares give 49 milliohm.
 A good follow-up: the 200 mV is there even with a perfect sensor. The error comes from the layout.
@@ -559,7 +559,7 @@ The $10\ \text{MHz}$ clock has a component at <span class="mark">$30\ \text{MHz}
 </div>
 
 <!--
-Clock 0:36 to 0:38 (2 min).
+Clock 0:34 to 0:36 (2 min).
 From Fourier series: a square wave of amplitude 1 V has odd harmonics of amplitude 4/(n pi), so 1.27 V, 0.42 V, 0.25 V and so on.
 The harmonics continue far beyond the clock frequency, and higher harmonics radiate better from small objects. That is why a slow clock can fail at a high frequency.
 Test limits start at 30 MHz, so the fundamental at 10 MHz is not in the radiated test at all.
@@ -609,7 +609,7 @@ Well above $f_2 = 1/(\pi\tau_r)$ the amplitude is proportional to $1/\tau_r$, so
 </div>
 
 <!--
-Clock 0:38 to 0:44 (6 min).
+Clock 0:36 to 0:42 (6 min).
 Vote first (1 min). If 30 to 70 percent are right, a minute with a neighbour and vote again. Then run the demo and have students write down the levels.
 Kit: microcontroller or signal generator, oscilloscope with FFT or a tinySA, switchable RC low-pass (1 kOhm with 100 pF or 1 nF).
 REHEARSE THIS FIRST, and choose the filter so that the rise time really doubles.
@@ -634,12 +634,64 @@ Slowing the edge from $5$ to $20\ \text{ns}$ lowers the $30\ \text{MHz}$ harmoni
 </div>
 
 <!--
-Clock 0:44 to 0:46 (2 min).
+Clock 0:42 to 0:44 (2 min).
 The pulse width sets the first corner, 1/(pi x 50 ns) = 6.4 MHz. The rise time sets the second: 64 MHz for 5 ns, 16 MHz for 20 ns.
 At 30 MHz the two envelopes differ by 20 log(30/15.9) = 5.5 dB. At 300 MHz they differ by 12 dB.
 Design rule: do not use a faster edge than the circuit needs. A series resistor or a lower drive strength on the output pin is often enough.
 A 20 ns edge on a 50 ns half-period may already break the timing of the logic, so there is a limit to this method.
 Reading: Paul et al. Ch. 3, section 3.2, pp. 93 to 111.
+-->
+
+---
+part: 4
+glow: left
+---
+
+<div class="eyebrow">Clock Spectra · Limits on the rise time</div>
+
+# Signal Integrity
+
+<div class="text-center">
+<img :src="'figures/lecture1/signal-integrity.svg'" class="fig mt-1" style="height: 196px" alt="Left: a 5 ns edge and a 20 ns edge of a 3.3 V logic signal, drawn to scale. The 20 ns edge needs 7.3 ns to pass from the low logic level to the high logic level. Right: a fast edge on a mismatched trace overshoots its final value and rings before it settles.">
+</div>
+
+<div class="grid grid-cols-3 gap-7 mt-2" text-base>
+<div>
+
+<div class="label">Slow edge: timing</div>
+
+Between $V_{IL}$ and $V_{IH}$ the receiver may read $0$ or $1$. A $20\ \text{ns}$ edge stays there for $7.3\ \text{ns}$, a $5\ \text{ns}$ edge for $1.8\ \text{ns}$.
+
+</div>
+<div>
+
+<div class="label">Fast edge: reflections</div>
+
+On a trace with a mismatched end the edge is reflected. The signal overshoots and rings. **Lab 3** measures this step response.
+
+</div>
+<div>
+
+<div class="label">Fast edge: crosstalk</div>
+
+Coupling to the next trace grows with $dv/dt$ and $di/dt$. The product then disturbs **itself**.
+
+</div>
+</div>
+
+<div class="say small text-center mt-3">
+
+Choose the <span class="mark">slowest edge that still meets the timing</span>.
+
+</div>
+
+<!--
+Clock 0:44 to 0:46 (2 min).
+The slowest edge emits less, rings less and couples less.
+Signal integrity asks if the signal arrives with the correct shape and at the correct time. EMC asks what the same signal does to everything else. Both depend on the rise time.
+Numbers: 3.3 V logic with V_IL = 0.8 V and V_IH = 2.0 V. The share of the edge between them is 1.2/3.3 = 36 percent, so 7.3 ns of 20 ns. The clock has 50 ns in each half-period, so 20 ns is still possible here, but not at 50 MHz.
+A product must also be compatible with itself. This is the third part of the definition of EMC in the textbook: it does not disturb others, it is not disturbed by others, and it does not disturb itself.
+Lectures 6 and 8 calculate reflections. Lectures 1 and 2 calculate the coupling.
 -->
 
 ---

@@ -99,7 +99,7 @@ def _(mo):
     )
     _t_steps = [1, 2, 5, 10, 20, 35, 50, 100, 200, 500, 1000, 2000]
     _slot_steps = [0, 1, 2, 5, 10, 15, 20, 50, 100, 150]
-    _f_steps = [1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 2.4e9, 5e9, 1e10]
+    _f_steps = [1e4, 1e5, 1e6, 1e7, 3e7, 1e8, 1e9, 2.4e9, 5e9, 1e10]
     t_um = mo.ui.slider(steps=_t_steps, value=preset("t", 500, _t_steps),
                         label="$t$ (µm)", show_value=True)
     r_cm = mo.ui.slider(1, 100, step=1, value=10, label="$r$ (cm)", show_value=True)

@@ -26,8 +26,14 @@ const props = withDefaults(defineProps<{
 const { isPrintMode, currentPage, next, prev } = useNav()
 const { $page } = useSlideContext()
 
-const src = computed(() => asset(`notebooks/${props.name}.html?embed${props.params ? `&${props.params}` : ''}`))
-const fullSrc = computed(() => asset(`notebooks/${props.name}.html${props.params ? `?${props.params}` : ''}`))
+// The course site keeps one copy of the notebooks for all decks (scripts/build-site.sh sets
+// VITE_NOTEBOOK_BASE to ../notebooks/); a deck built or served on its own uses public/notebooks/.
+const page = (query: string) => {
+  const base = import.meta.env.VITE_NOTEBOOK_BASE || asset('notebooks/')
+  return `${base}${props.name}.html${query}`
+}
+const src = computed(() => page(`?embed${props.params ? `&${props.params}` : ''}`))
+const fullSrc = computed(() => page(props.params ? `?${props.params}` : ''))
 const poster = computed(() => asset(`notebooks/posters/${props.poster ?? props.name}.png`))
 
 const mounted = ref(false)
@@ -63,7 +69,7 @@ function onLoad() {
     try {
       const doc = win.document
       // Ready once the slide view (controls, plot and readouts) has rendered.
-      if (doc.querySelector('marimo-slider, marimo-dropdown') && doc.querySelector('marimo-mime-renderer, marimo-stat')) {
+      if (doc.querySelector('marimo-slider, marimo-dropdown') && doc.querySelector('marimo-mime-renderer, marimo-stat, img[src*="public/"]')) {
         clearInterval(timer)
         setTimeout(() => { ready.value = true }, 400)
       }

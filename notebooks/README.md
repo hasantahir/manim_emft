@@ -8,14 +8,14 @@ conventions: one idea, a stated learning outcome, red E and blue H, and a
 
 | Notebook | Topic | Embedded in |
 |---|---|---|
-| `l4_fdtd_wave.py` | Lecture 4: a pulse enters a dielectric | not in a deck |
-| `l5_lossy_wave.py` | Lecture 5: a plane wave in a lossy medium | not in a deck |
-| `l6_shielding_budget.py` | Lecture 6: SE = R + A + B with a slot | T1, "Check It in the Notebook" |
-| `l7_laplace_relaxation.py` | Lecture 7: finite differences for Laplace's equation | not in a deck |
-| `l8_smith_match.py` | Lecture 8: L-network matching on the Smith chart | T2, "Check Both Solutions" |
+| `l4_fdtd_wave.py` | Lecture 4: a pulse enters a dielectric | L4 |
+| `l5_lossy_wave.py` | Lecture 5: a plane wave in a lossy medium | L5 |
+| `l6_shielding_budget.py` | Lecture 6: SE = R + A + B with a slot | L6 (1 mm aluminium, 10 cm slot, 30 MHz); T1, "Check It in the Notebook" |
+| `l7_laplace_relaxation.py` | Lecture 7: finite differences for Laplace's equation | L7 |
+| `l8_smith_match.py` | Lecture 8: L-network matching on the Smith chart | L8 (20 + j40 Ω at 2.4 GHz); T2, "Check Both Solutions" |
 
-The reworked lectures (December 2026) do not embed the notebooks. To show one in a
-lecture, add a slide with the `<Notebook>` component described below.
+In Lectures 4 to 8 the notebook is a backup slide after the closing slide, outside the
+50 minutes. On the course site all decks share one copy in `dist/notebooks/`.
 
 ## Run on your own machine
 
