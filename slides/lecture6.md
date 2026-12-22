@@ -38,10 +38,10 @@ chrome: false
 OUTLINE (50 minutes). The whole lecture answers one design question: does this enclosure give enough shielding at 30 MHz?
 
 - 0:00 to 0:06  The test, the result, and the enclosure.
-- 0:06 to 0:13  Reflection and transmission at a boundary; glass exercise.
-- 0:13 to 0:21  Shielding effectiveness of a continuous sheet: 650 dB in theory.
-- 0:21 to 0:28  Experiment: slot length and leakage.
-- 0:28 to 0:36  Surface current around a slot; slot resonance.
+- 0:06 to 0:15  Reflection and transmission at a boundary; 3D video; glass exercise.
+- 0:15 to 0:23  Shielding effectiveness of a continuous sheet: 650 dB in theory.
+- 0:23 to 0:29  Experiment: slot length and leakage.
+- 0:29 to 0:36  Surface current around a slot; slot resonance.
 - 0:36 to 0:43  Exercise: the 10 cm ventilation slot.
 - 0:43 to 0:48  Low-frequency magnetic fields.
 - 0:48 to 0:50  Summary and link to Lecture 7.
@@ -239,6 +239,46 @@ The question before the algebra: nothing in the metal is pushing back, so why do
 -->
 
 ---
+layout: video
+part: 1
+video: /videos/part3/P3-28-ReflectionWall-Blender.mp4
+vtitle: Reflection at a metal wall
+clicks: 1
+---
+
+<div class="eyebrow">Reflection · Perfect conductor, Γ = −1</div>
+
+# Standing Wave and Surface Current
+
+::right::
+
+<div class="label">What to watch</div>
+
+What happens to $\vec{E}$ and $\vec{H}$ **at the wall**, and which way the current flows.
+
+<div v-click="1">
+
+<div class="label" mt-5>At the surface</div>
+
+$$E = E_i + E_r = 0, \qquad H = 2H_i$$
+
+The step in $\vec{H}$ needs a surface current:
+
+$$\vec{J}_s = \hat{n}\times\vec{H}, \qquad |J_s| = 2H_i$$
+
+This current radiates the **reflected wave**.
+
+</div>
+
+<!--
+Clock 0:11 to 0:13 (2 min).
+Before playing, ask: if E is zero at the wall, is H zero too? Then play once, and click for the results.
+The fields are drawn along one line only. In a plane wave they are the same at every point across the wall, which is why the current fills the whole surface.
+The current also radiates forwards, into the metal, where it cancels the incident wave. That is how a shield works, and it is why a slot that interrupts this current matters later.
+The amplitudes are exact for a perfect conductor. In aluminium at 30 MHz the current flows within a few skin depths, about 0.05 mm.
+-->
+
+---
 part: 1
 glow: right
 clicks: 1
@@ -273,7 +313,7 @@ $\Gamma$ compares **fields**. Power goes as $|\Gamma|^2 = 1/9$, about $11\%$.
 </div>
 
 <!--
-Clock 0:11 to 0:13 (2 min).
+Clock 0:13 to 0:15 (2 min).
 Most wrong answers are 1/3, which is the field ratio. Then ask: glass is a mismatch of two to one and reflects 11 percent. What mismatch does metal have?
 -->
 
@@ -343,7 +383,7 @@ $$SE = 20\log_{10}\!\left|\frac{E_i}{E_t}\right| = \underbrace{20\log_{10}\frac{
 </div>
 
 <!--
-Clock 0:13 to 0:18 (5 min).
+Clock 0:15 to 0:20 (5 min).
 Take your time here — students are always surprised by tau_2 ~ 2 (why does the electric field DOUBLE as it leaves metal into air? Because the exit face looks like an open circuit, Gamma_2 ~ +1, so 1 + Gamma_2 ~ 2!). That explains the factor of 4 in R = 20 log10(eta_0 / 4 |eta_s|). The full expression for B is in the Lecture 6 handout.
 -->
 
@@ -397,7 +437,7 @@ $SE \approx 650\ \text{dB}$: far more than any test facility could measure.<br>W
 </div>
 
 <!--
-Clock 0:18 to 0:21 (3 min).
+Clock 0:20 to 0:23 (3 min).
 650 dB is a field ratio of about 10 to the 32. Ask which assumptions went into it, and wait. Useful answers: an infinite flat sheet, no openings, a plane wave, a source far away.
 List the answers without ranking them. The experiment on the next slide tests one of them.
 If asked about the near field: the noise source is close to the wall, so the plane-wave R is not strictly right. For a magnetic source 10 cm away the wave impedance is about 24 ohm and R drops by 24 dB. The metal is still over 600 dB.
@@ -441,7 +481,7 @@ $6\ \text{cm}$ open: ______ dBm
 </div>
 
 <!--
-Clock 0:21 to 0:28 (7 min).
+Clock 0:23 to 0:29 (6 min).
 Vote first (1 min). If 30 to 70 percent are right, a minute with a neighbour and vote again. Then run the demo and have students write down the three readings.
 Kit: metal tin with a 6 cm x 3 mm slot in the lid under conductive copper tape; battery ESP32 advertising over BLE inside; phone with a BLE scanner app on the visualiser. File the cut edges.
 REHEARSE THIS FIRST. Readings wander by several dB, so average a few and keep the tin and the phone still. The simple estimate gives 16 dB of shielding at 1 cm and almost none at 6 cm, but the tape, the lid seam and reflections in the room all matter. If the taped tin still leaks, that is a finding, not a failure: ask where else it is open.
@@ -479,7 +519,7 @@ The detour puts a voltage across the gap, and a changing voltage across a gap <s
 </div>
 
 <!--
-Clock 0:28 to 0:33 (5 min).
+Clock 0:29 to 0:33 (4 min).
 Do not click until most people have drawn something. Walk round and look; pick two different sketches to show.
 Then click. Ask: what if the slot ran the other way, along the current? (Hardly any detour, so far less leakage. But the currents on a real box run in many directions, so we design for the worst case.)
 Ask: does it matter how wide the slot is? Much less than its length. That is why a 3 mm cut can leak.
