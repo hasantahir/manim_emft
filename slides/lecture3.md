@@ -482,7 +482,7 @@ A larger capacitor does not help here. **Shorter connections** do.
 Clock 0:32 to 0:35 (3 min).
 Ask before showing the last line: would 1 microfarad be better at 30 MHz? No: above resonance the curve depends only on L.
 2 nH is a good 0402 or 0603 ceramic part with its vias. A leaded capacitor has 8 to 15 nH, so it resonates below 6 MHz.
-Resistors and inductors have hidden parts as well; the handout has a table of them.
+Resistors and inductors have hidden parts as well; the reading on the previous slide covers them.
 -->
 
 ---
