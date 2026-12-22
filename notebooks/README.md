@@ -83,7 +83,7 @@ videos on the slides (Tier 1 of the plan: L1, L2, L4, L5, L9).
 |---|---|---|
 | L4 Uniform Plane Waves; L5 A Plane Wave in a Lossy Medium | `blender/slide_waves.py` | `figures3d/lecture4/plane-wave-3d.webp`, `figures3d/lecture5/lossy-wave-3d.webp` |
 | L4 Plane Waves and Spherical Waves | `blender/slide_spherical.py` | `figures3d/lecture4/plane-spherical-3d.webp` |
-| L5 Skin Depth in a Good Conductor | `blender/slide_skin.py` | `figures3d/lecture5/skin-depth-wires.webp` |
+| L5 Skin Depth in a Good Conductor | `eng3023/blender/skin_depth_wire.py` (renders) + `slides/figures/lecture5/skin-wires.tex` | `figures/lecture5/skin-wires.svg` (flat colour = exact current density, no lighting, with profiles and R/R_DC) |
 | L2 Gauss's Law; L2 Ampère's Law | `blender/clip_gauss.py`, `blender/clip_ampere.py` | `videos3d/lecture2/*.mp4` (`<Loop3D>`) |
 | L1 Magnetic-Field Coupling | `blender/clip_coupling.py` | `videos3d/lecture1/magnetic-coupling.mp4` (video layout, `loop: true`) |
 | L9 Field Lines Pinch Off | `blender/clip_dipole.py` | `videos3d/lecture9/dipole-fields.mp4` (video layout, `loop: true`) |
