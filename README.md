@@ -54,6 +54,7 @@ labs, and design work.
 | **Lecture 6** | Reflection & Shielding | Normal incidence, SE = R + A + B, near fields, slots | [Open deck](https://hasantahir.github.io/manim_emft/lecture6/) |
 | **Tutorial 1** | Plane Waves & Shielding | Worked exam-style problems & lab connections | [Open deck](https://hasantahir.github.io/manim_emft/tutorial1/) |
 | **Lecture 7** | Boundary Value Problems | Boundary conditions, Laplace/Poisson, images, relaxation | [Open deck](https://hasantahir.github.io/manim_emft/lecture7/) |
+| **Tutorial 3** | EMC Inside a Quantum Processor | Case study: package cavity mode, differential pickup, coupling map ([arXiv:2609.22442](https://arxiv.org/abs/2609.22442)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial3/) |
 | **Lecture 8** | The Smith Chart & Matching | Reflection coefficient, immittance grid, L-networks, stubs | [Open deck](https://hasantahir.github.io/manim_emft/lecture8/) |
 | **Tutorial 2** | Smith Chart Matching | Worked L-network and quarter-wave matching | [Open deck](https://hasantahir.github.io/manim_emft/tutorial2/) |
 | **Lecture 9** | Antennas I: Current to Radiation | Accelerated charges, retarded potentials, Hertzian dipole | [Open deck](https://hasantahir.github.io/manim_emft/lecture9/) |
@@ -125,13 +126,13 @@ make setup                 # install Python (uv) and Slidev (npm) dependencies
 make lecture1              # render videos + build figures + compile Lecture 1 slides
 make dev-lecture1          # present Lecture 1 live at http://localhost:3030
 make pdf-lecture1          # export tagged accessible PDF for Moodle (slides/lecture1.pdf)
-make site                  # build all 12 decks, landing page & handouts into slides/dist/
+make site                  # build all 13 decks, landing page & handouts into slides/dist/
 make help                  # list every target and option
 ```
 
 Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`,
 `tutorial2`) or short alias (`l1`–`l10`, `t1`, `t2`). Run `make list` to see
-all 12 decks with their video and figure counts.
+all 13 decks with their video and figure counts.
 
 ```bash
 make l3 QUALITY=l          # fast 480p preview build (l=480p15, m=720p30, h=1080p60, k=4K60)

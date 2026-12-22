@@ -84,6 +84,10 @@ MANIFEST = [
     ("part6", "P6-59-TwoElementArray-Blender", "l6_antennas.py", "TwoElementArray", "Two-element array"),
     ("part6", "P6-60-CommonModeRadiation-Blender", "l6_antennas.py", "CommonModeRadiation", "Differential- and common-mode cable radiation"),
     ("part6", "P6-61-FriisLink", "l6_antennas.py", "FriisLink", "Friis link budget"),
+    ("tutorial3", "T3-1-BoxMode", "t3_package.py", "BoxMode", "The package box as a resonant cavity"),
+    ("tutorial3", "T3-2-DifferentialPickup", "t3_package.py", "DifferentialPickup", "Two pads pick up the field difference"),
+    ("tutorial3", "T3-3-CouplingMap", "t3_package.py", "CouplingMap", "Coupling map across the qubit array"),
+    ("tutorial3", "T3-4-AvoidedCrossing", "t3_package.py", "AvoidedCrossing", "Avoided crossing: the gap is 2g"),
 ]
 
 TEX_MAP = [

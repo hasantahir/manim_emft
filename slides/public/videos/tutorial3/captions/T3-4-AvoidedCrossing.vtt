@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+Without coupling: a fixed box mode and a qubit we can tune. The lines would simply cross.
+
+00:00:03.900 --> 00:00:08.400
+With coupling g, tune the qubit through the box mode and track both resonances.
+
+00:00:08.800 --> 00:00:11.800
+Coupled resonators never cross: they repel and swap identities.
+
+00:00:12.200 --> 00:00:16.700
+The smallest gap between the branches is 2g: a direct measurement of the coupling.

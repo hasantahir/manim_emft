@@ -48,7 +48,7 @@ DIST_DIR     := slides/dist
 NODE_LOCK    := slides/node_modules/.package-lock.json
 
 DECKS := lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 \
-         lecture7 lecture8 tutorial2 lecture9 lecture10
+         lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10
 
 ALIAS_lecture1  := l1
 ALIAS_lecture2  := l2
@@ -60,6 +60,7 @@ ALIAS_tutorial1 := t1
 ALIAS_lecture7  := l7
 ALIAS_lecture8  := l8
 ALIAS_tutorial2 := t2
+ALIAS_tutorial3 := t3
 ALIAS_lecture9  := l9
 ALIAS_lecture10 := l10
 
@@ -180,6 +181,12 @@ $(eval $(call MANIM_VIDEO,lecture7,part4,P4-38-MethodOfImages,l4_boundary,Method
 $(eval $(call MANIM_VIDEO,lecture7,part4,P4-39-SeparationOfVariables,l4_boundary,SeparationOfVariables))
 $(eval $(call MANIM_VIDEO,lecture7,part4,P4-40-PoissonCurvature,l4_boundary,PoissonCurvature))
 
+# --- Tutorial 3: case study, EMC inside a quantum processor package (4 videos) ---
+$(eval $(call MANIM_VIDEO,tutorial3,tutorial3,T3-1-BoxMode,t3_package,BoxMode))
+$(eval $(call MANIM_VIDEO,tutorial3,tutorial3,T3-2-DifferentialPickup,t3_package,DifferentialPickup))
+$(eval $(call MANIM_VIDEO,tutorial3,tutorial3,T3-3-CouplingMap,t3_package,CouplingMap))
+$(eval $(call MANIM_VIDEO,tutorial3,tutorial3,T3-4-AvoidedCrossing,t3_package,AvoidedCrossing))
+
 # --- Lecture 8: Smith chart and matching (9 videos) ---
 $(eval $(call MANIM_VIDEO,lecture8,part5,P5-41-ReflectionOnLine,l5_smith,ReflectionOnLine))
 $(eval $(call MANIM_VIDEO,lecture8,part5,P5-42-MobiusMap,l5_smith,MobiusMap))
@@ -245,7 +252,7 @@ $(NODE_LOCK): slides/package.json slides/package-lock.json
 
 # ---------------------------------------------------------------------------
 # Per-deck targets: <deck>, videos-<deck>, figures-<deck>, slides-<deck>,
-#                   dev-<deck>, pdf-<deck>  (plus short aliases l1..l10, t1..t2)
+#                   dev-<deck>, pdf-<deck>  (plus short aliases l1..l10, t1..t3)
 # ---------------------------------------------------------------------------
 
 define DECK_RULES
@@ -352,7 +359,7 @@ list: ## Show every deck with its alias, video count, and figure count
 help: ## Show this help
 	@echo "ENG3023 build targets"
 	@echo ""
-	@echo "Per-lecture workflow (replace lecture1/l1 with lecture1..lecture10, tutorial1, tutorial2 or l1..l10, t1, t2):"
+	@echo "Per-lecture workflow (replace lecture1/l1 with lecture1..lecture10, tutorial1..tutorial3 or l1..l10, t1..t3):"
 	@echo "  make lecture1              Render videos + build figures + compile Lecture 1 slides"
 	@echo "  make l1 QUALITY=l          Fast 480p preview build of Lecture 1"
 	@echo "  make l2 BLENDER=1          Render 3D scenes with Cycles/Blender instead of Manim"
