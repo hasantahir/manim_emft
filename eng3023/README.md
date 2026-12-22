@@ -140,7 +140,7 @@ palette (darker, more saturated colours, thicker lines, less translucency). Each
 the same timeline module (`blender/tl_*.py`):
 
 - a Blender script (`blender/*.py`, shared code in `blender/bl_common.py`) that renders the 3D frames, and
-- a Manim overlay (`l2_overlays.py`, `l3_overlays.py`, `l6_overlays.py`, `t4_overlays.py`, base class in `overlay.py`) with
+- a Manim overlay (`l2_overlays.py`, `l3_overlays.py`, `l6_overlays.py`, `t4_overlays.py`, `t6_overlays.py`, base class in `overlay.py`) with
   the LaTeX captions, formulas and plots on a transparent background. Labels on 3D objects follow screen
   positions that the Blender script exports with `--project`.
 
@@ -164,6 +164,10 @@ the same timeline module (`blender/tl_*.py`):
 | T4-2 | `noise_floor.py` | `t4_overlays.py::NoiseFloorOverlay` |
 | T4-3 | `connector_leak.py` | `t4_overlays.py::ConnectorLeakOverlay` |
 | T4-4 | `range_loss.py` | `t4_overlays.py::RangeLossOverlay` |
+| T6-1 | `satellite_cable.py` | `t6_overlays.py::SatelliteCableOverlay` |
+| T6-2 | `constellation_sum.py` | `t6_overlays.py::ConstellationSumOverlay` |
+| T6-3 | `beam_crossing.py` | `t6_overlays.py::BeamCrossingOverlay` |
+| T6-4 | `data_loss.py` | `t6_overlays.py::DataLossOverlay` |
 
 ```bash
 uv venv /tmp/bvenv --python 3.13 && VIRTUAL_ENV=/tmp/bvenv uv pip install bpy   # Blender as a Python module
@@ -174,7 +178,9 @@ SAMPLES=16 eng3023/blender/build.sh faraday_law.py l2_overlays.py FaradayLawOver
 
 Only Cycles on the CPU works headless (EEVEE needs a GPU). Frames where nothing moves are copied rather than
 re-rendered; a video takes 30 to 90 minutes on a 4-core CPU. The Tutorial 4 scenes (props in `t4_models.py`) are
-denoised with Open Image Denoise, so `RES=75 SAMPLES=3` is enough for them. `composite.sh` un-premultiplies Manim's
+denoised with Open Image Denoise, so `RES=75 SAMPLES=3` is enough for them. The Tutorial 6 scenes (props in
+`t6_models.py`, physics in `tl_t6.py`) have no 2D fallback and were built with `RENDER_FPS=24 RES=67`; two simulated
+telescope images come from `satellites/after_effects.py`. `composite.sh` un-premultiplies Manim's
 transparent `.mov` before overlaying it, and fades the 3D layer to white at the end.
 
 ## Render

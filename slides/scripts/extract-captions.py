@@ -94,6 +94,10 @@ MANIFEST = [
     ("tutorial4", "T4-2-NoiseFloor-Blender", "t4_overlays.py", "NoiseFloorOverlay", "In-band noise cannot be filtered out"),
     ("tutorial4", "T4-3-ConnectorLeak-Blender", "t4_overlays.py", "ConnectorLeakOverlay", "A poor connector bond drives the cable shield"),
     ("tutorial4", "T4-4-RangeLoss-Blender", "t4_overlays.py", "RangeLossOverlay", "A higher noise floor shortens the range"),
+    ("tutorial6", "T6-1-SatelliteCable-Blender", "t6_overlays.py", "SatelliteCableOverlay", "A cable on a satellite radiates at 150 MHz"),
+    ("tutorial6", "T6-2-ConstellationSum-Blender", "t6_overlays.py", "ConstellationSumOverlay", "The noise of 4,408 satellites adds up at a telescope"),
+    ("tutorial6", "T6-3-BeamCrossing-Blender", "t6_overlays.py", "BeamCrossingOverlay", "Satellites cross the main beam of a radio telescope"),
+    ("tutorial6", "T6-4-DataLoss-Blender", "t6_overlays.py", "DataLossOverlay", "What satellites leave in a telescope's data"),
 ]
 
 # Videos whose captions start at the times in a shared Blender timeline module: stem -> (module, class)
@@ -102,6 +106,10 @@ TIMELINES = {
     "T4-2-NoiseFloor-Blender": ("tl_t4", "Noise"),
     "T4-3-ConnectorLeak-Blender": ("tl_t4", "Leak"),
     "T4-4-RangeLoss-Blender": ("tl_t4", "Range"),
+    "T6-1-SatelliteCable-Blender": ("tl_t6", "Cable"),
+    "T6-2-ConstellationSum-Blender": ("tl_t6", "Sky"),
+    "T6-3-BeamCrossing-Blender": ("tl_t6", "Beam"),
+    "T6-4-DataLoss-Blender": ("tl_t6", "Data"),
 }
 
 TEX_MAP = [
@@ -290,6 +298,7 @@ def main() -> None:
         "part6": "Part 6 · Antennas and Radiation",
         "tutorial3": "Tutorial 3 · EMC Inside a Quantum Processor",
         "tutorial4": "Tutorial 4 · USB 3.0 Meets Wi-Fi",
+        "tutorial6": "Tutorial 6 · Satellites and Radio Astronomy",
     }
 
     body_parts = []
