@@ -719,6 +719,22 @@ The weakest opening sets the shielding. Keep every opening below $\lambda/20 = 1
 
 ---
 part: 4
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# Build a Shielding Budget
+
+<Notebook name="l6_shielding_budget" title="Shielding effectiveness R + A + B with a slot" />
+
+<!--
+3 to 5 minutes. Aluminium 0.5 mm, plane wave: A overtakes R near 4 MHz. Switch to a magnetic source at 10 cm: R collapses at low frequency; switch to steel to show mu doing the work through A. Then add a 50 mm slot and move the readout to 1 GHz and 2.4 GHz: the slot sets the shielding.
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l6_shielding_budget.py on the lecture PC.
+-->
+
+---
+part: 4
 glow: right
 ---
 

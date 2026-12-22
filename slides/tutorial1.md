@@ -507,6 +507,22 @@ Clock 0:40 to 0:48.
 
 ---
 part: 4
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# Check It in the Notebook
+
+<Notebook name="l6_shielding_budget" params="t=1000&slot=100&f=1e9" poster="l6_shielding_budget-t1" title="Shielding budget for the aluminium enclosure" />
+
+<!--
+Preset to Problems 5 and 6: 1 mm aluminium, 10 cm slot, readout at 1 GHz. Students check their hand answers: about 213 dB for the solid wall at 1 MHz, about 3.5 dB with the slot at 1 GHz. Then find the slot length for 20 dB.
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l6_shielding_budget.py on the lecture PC.
+-->
+
+---
+part: 4
 glow: right
 ---
 
