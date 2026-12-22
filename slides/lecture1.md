@@ -535,8 +535,9 @@ The dashed box is the two wires above a ground plane. At low frequency, with hig
 ---
 layout: video
 part: 3
-video: /videos/lecture1/L1-3-MagneticFieldCoupling.mp4
-vtitle: Magnetic-field coupling
+video: /videos3d/lecture1/magnetic-coupling.mp4
+vtitle: Magnetic-field coupling between two loops, in 3D
+loop: true
 ---
 
 <div class="eyebrow">Coupling Paths · 3</div>
@@ -547,7 +548,7 @@ vtitle: Magnetic-field coupling
 
 <div class="label">Idea</div>
 
-The <span class="hfield">magnetic flux</span> of the source current links the loop formed by the receptor circuit: a mutual inductance $M$.
+The <span class="hfield">magnetic flux</span> of the source current links the loop formed by the receptor circuit (the thicker blue lines thread it): a mutual inductance $M$.
 
 <div class="label">Learning outcome</div>
 
@@ -558,7 +559,7 @@ $$v_2 = M\,\frac{di_1}{dt}$$
 <!--
 Clock 0:29 to 0:31 (2 min).
 
-Blue is always the magnetic field. The induced voltage is the rate of change of the flux through the receptor loop (Faraday's law, Lecture 2). Halve the loop area, halve the coupling: route signals close to their return.
+Blue is always the magnetic field. The clip loops: dark arrows show the source current and, a quarter period later, the induced current in the receptor loop, which opposes the change in flux. The induced voltage is the rate of change of the flux through the receptor loop (Faraday's law, Lecture 2). Halve the loop area, halve the coupling: route signals close to their return.
 -->
 
 ---

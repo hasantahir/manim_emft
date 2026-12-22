@@ -257,12 +257,14 @@ glow: right
 
 # Plane Waves and Spherical Waves
 
-<img :src="'figures/lecture4/plane-spherical.svg'" class="fig mt-6" style="height: 230px" alt="Red spherical wavefronts spread from a point source. Far away, a small teal box contains two nearly straight wavefronts: a patch of a spherical wave looks like a uniform plane wave.">
-
-<ul mt-6>
-  <li>A <b>uniform plane wave</b> is the simplest form of propagation.</li>
-  <li>Waves on transmission lines, in waveguides and far from antennas look like it locally.</li>
-</ul>
+<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-2 items-center">
+  <img :src="'figures3d/lecture4/plane-spherical-3d.webp'" class="fig" style="height: 330px" alt="A 3D view of spherical wavefronts spreading from a point source, drawn as grey caps one wavelength apart over the same cone of directions. Near the source they are strongly curved; far away they are almost flat. A teal box on the outer two wavefronts holds a red E arrow, a blue H arrow and a dark arrow for the direction of travel, all at right angles: a patch of a spherical wave looks like a uniform plane wave.">
+  <ul>
+    <li>A <b>uniform plane wave</b> is the simplest form of propagation.</li>
+    <li>Far from the source, a small patch of a spherical wavefront is almost flat.</li>
+    <li>Waves on transmission lines, in waveguides and far from antennas look like it locally.</li>
+  </ul>
+</div>
 
 <!--
 Clock 0:14 to 0:16 (2 min).
@@ -277,7 +279,7 @@ glow: left
 
 # Uniform Plane Waves in Lossless Media
 
-<img :src="'figures/lecture4/plane-wave.svg'" class="fig mt-2" style="height: 250px" alt="A uniform plane wave travelling along z. The electric field, red, oscillates along x; the magnetic field, blue, oscillates along y in phase with it. A gold arrow shows the Poynting vector S = E cross H along +z. The wavelength lambda is marked.">
+<img :src="'figures3d/lecture4/plane-wave-3d.webp'" class="fig mt-2" style="height: 250px" alt="A 3D view of a uniform plane wave over two wavelengths, travelling along the dark axis. Red electric field arrows oscillate vertically and blue magnetic field arrows horizontally, in phase and at right angles to each other and to the direction of travel. Two grey square outlines mark wavefronts, planes of constant phase, one wavelength apart.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -629,6 +631,22 @@ $\eta = \eta_0\sqrt{\dfrac{\mu_r}{\varepsilon_r}} = 377\sqrt{3/7} = 246.8\ \Omeg
 
 <!--
 Clock 0:38 to 0:40 (2 min), or homework.
+-->
+
+---
+part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Explore · Live notebook</div>
+
+# A Pulse Meets a Dielectric
+
+<Notebook name="l4_fdtd_wave" title="1D FDTD leapfrog wave entering a dielectric" />
+
+<!--
+3 to 5 minutes, after Exercise L4.1. Step the clock with the Step / play control until the pulse hits the slab. Ask first: will the reflected pulse be upright or inverted, and how tall? Then read Gamma = -1/3 and tau = 2/3 off the dotted lines. Point out that eta0 H is twice E inside the slab (eta = 188 ohm). Last: set the Courant number to 1.02 and run to n = 600 to show the instability. Students extend this notebook in the Go further with AI task.
+Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l4_fdtd_wave.py on the lecture PC.
 -->
 
 ---
