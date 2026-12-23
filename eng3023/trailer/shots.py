@@ -16,7 +16,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "blender")]
 import bl_common as B  # noqa: E402  (imports bpy first)
 import t4_models as P  # noqa: E402
+import art  # noqa: E402
 import bpy  # noqa: E402
+import geometry as G  # noqa: E402
+import materials as M_  # noqa: E402
 import timeline as T  # noqa: E402
 
 E, H, AMBER, GREEN, WHITE = "#FF3524", "#2487FF", "#FF9D0A", "#35D05A", "#F2F5F7"
@@ -61,8 +64,9 @@ def circle(c, r, u, v, n=72):
 
 
 def cylinder(a, b, r, mat, parent=None, sides=48):
-    ob = B.static("cyl", [B.tube([a, b], r, sides=sides)], mat)
-    ob.parent = parent
+    """The origin of the object is on its axis, so that turned metal has its rings round it."""
+    ob = B.static("cyl", [B.tube([(0, 0, 0), np.subtract(b, a)], r, sides=sides)], mat)
+    ob.location, ob.parent = a, parent
     return ob
 
 
@@ -101,24 +105,9 @@ class Shot(B.Video):
         ob.visible_camera = False
         return ob
 
-    def floor(self, z=0.0, rough=0.22, col="#0B0D10", fade=(8, 26)):
-        m = B.solid("floor", col, rough=rough, emit=0)
-        # the floor fades to black with distance, so that no horizon shows
-        nt = m.node_tree
-        N, L = nt.nodes, nt.links
-        geo, ln, mr, mix, blk = (N.new("ShaderNode" + k) for k in ("NewGeometry", "VectorMath", "MapRange", "MixShader", "Emission"))
-        ln.operation = "LENGTH"
-        mr.interpolation_type = "SMOOTHSTEP"
-        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = fade
-        blk.inputs["Color"].default_value = (0, 0, 0, 1)
-        out = next(n for n in N if n.type == "OUTPUT_MATERIAL")
-        L.new(geo.outputs["Position"], ln.inputs[0])
-        L.new(ln.outputs["Value"], mr.inputs["Value"])
-        L.new(mr.outputs["Result"], mix.inputs["Fac"])
-        L.new(N["Principled BSDF"].outputs[0], mix.inputs[1])
-        L.new(blk.outputs[0], mix.inputs[2])
-        L.new(mix.outputs[0], out.inputs["Surface"])
-        return B.static("floor", [(np.array([(-300, -300, z), (300, -300, z), (300, 300, z), (-300, 300, z)], float), [(0, 1, 2, 3)])], m, smooth=False)
+    def floor(self, z=0.0, rough=0.24, col="#101317", fade=(8, 26), size=1.0):
+        return B.static("floor", [(np.array([(-300, -300, z), (300, -300, z), (300, 300, z), (-300, 300, z)], float), [(0, 1, 2, 3)])],
+                        M_.stone("floor", col, rough, fade, size), smooth=False)
 
     def look(self, t, keys, fstop=None):
         """keys: (time, (phi, theta, distance, x, y, z)); constant drift between them."""
@@ -132,17 +121,18 @@ class Shot(B.Video):
 
 
 # ------------------------------------------------------------------------------------------------ the product
-def metals():
+def metals(k=1.0):
+    """k: scale of the object that carries them."""
     return {
-        "alu": B.solid("alu", "#AEB6BD", rough=0.3, metallic=1.0, emit=0),
-        "alu2": B.solid("alu2", "#8E979F", rough=0.38, metallic=1.0, emit=0),
-        "steel": B.solid("steel", "#C5CBD0", rough=0.2, metallic=1.0, emit=0),
-        "black": B.solid("black", "#15181B", rough=0.42, emit=0, coat=0.2),
-        "grey": B.solid("grey", "#4A5259", rough=0.45, emit=0, coat=0.2),
-        "copper": B.solid("copperm", "#D08048", rough=0.25, metallic=1.0, emit=0),
-        "gold": B.solid("goldm", "#E0B050", rough=0.25, metallic=1.0, emit=0),
-        "pcb": B.solid("pcbm", "#0E3B2C", rough=0.55, emit=0),
-        "chip": B.solid("chip", "#101214", rough=0.45, emit=0, coat=0.1),
+        "alu": M_.aluminium("alu", "#AEB6BD", 0.3, k, front=True),
+        "alu2": M_.aluminium("alu2", "#8E979F", 0.36, k, lines=(14, 0.12, 14)),
+        "steel": M_.aluminium("steel", "#C5CBD0", 0.24, k, lines=(9, 9, 9)),
+        "screw": M_.turned("screw", "#B9BFC4", 0.22, k, axis=1),
+        "gland": M_.turned("gland", "#C5CBD0", 0.24, k, axis=0, pitch=18),
+        "black": M_.plastic("black", "#1A1D20", 0.46, k),
+        "grey": M_.plastic("grey", "#4A5259", 0.46, k),
+        "jacket": M_.jacket("jacket", "#1C1F22", k),
+        "copper": M_.copper(),
         "led": glow("led", GREEN, 4.0),
     }
 
@@ -156,7 +146,7 @@ def cut(ob, size, loc, parent=None):
     return c
 
 
-def product(M, parent, slot_glow=None, cables=True):
+def product(M, parent, slot_glow=None, cables=True, engraved=True):
     """Motor controller: 16 x 10 x 5.4 cm aluminium enclosure with a 10 cm ventilation slot (1 unit = 2 cm)."""
     body = P.rbox((8, 5, 2.3), (0, 0, 1.15), M["alu"], 0.16, parent, seg=5)
     cut(body, (5, 2.4, 0.2), (0, -2.2, 1.35), parent)
@@ -166,18 +156,22 @@ def product(M, parent, slot_glow=None, cables=True):
         P.rbox((0.13, 4.5, 0.62), (-3.42 + 0.38 * i, 0, 2.55), M["alu2"], 0.03, parent, seg=2)
     for x in (-3.55, 3.55):
         for z in (0.42, 1.9):
-            cylinder((x, -2.6, z), (x, -2.47, z), 0.16, M["steel"], parent)
+            cylinder((x, -2.6, z), (x, -2.47, z), 0.16, M["screw"], parent)
             P.rbox((0.2, 0.05, 0.045), (x, -2.6, z), M["black"], 0, parent)
     for y, r in ((-1.2, 0.5), (0.7, 0.36)):  # cable glands: motor lead and sensor lead
-        cylinder((3.9, y, 1.1), (4.35, y, 1.1), r + 0.1, M["steel"], parent, 6)
-        cylinder((4.3, y, 1.1), (4.8, y, 1.1), r, M["black"], parent)
+        cylinder((3.9, y, 1.1), (4.35, y, 1.1), r + 0.1, M["gland"], parent, 6)
+        cylinder((4.3, y, 1.1), (4.8, y, 1.1), r, M["gland"], parent)
         if cables:
             s = np.linspace(0, 1, 40)[:, None]
             p = np.array([4.6, y, 1.1]) + s * np.array([14.0, 3.0 * (1 if y > 0 else -0.6), 0]) - np.array([0, 0, 1]) * (1.1 - 0.62 * r) * B.np.clip(s * 4, 0, 1) ** 2 * (3 - 2 * np.clip(s * 4, 0, 1))
-            B.static("lead", [B.tube(p, 0.62 * r, sides=24)], M["black"]).parent = parent
+            M_.tube("lead", p, 0.62 * r, M["jacket"], 48, parent)
     P.rbox((0.12, 1.3, 0.62), (-4.0, -0.9, 1.15), M["steel"], 0.03, parent)  # USB port
     P.rbox((0.06, 1.08, 0.42), (-4.05, -0.9, 1.15), M["black"], 0, parent)
     cylinder((3.0, -2.53, 1.9), (3.0, -2.49, 1.9), 0.07, M["led"], parent, 24)
+    flat = (math.pi / 2, 0, 0)  # engraved text on the front
+    if engraved:
+        M_.decal([("MOTOR CONTROLLER", 0.15, 0.13), ("20 A", 0.11, -0.13)], 2.4, 0.6, (-1.75, -2.503, 0.62), flat, parent, name="engraved")
+    M_.decal([("STATUS", 0.09, 0)], 0.7, 0.2, (2.5, -2.503, 1.9), flat, parent, name="status")
 
 
 class Product(Shot):
@@ -298,12 +292,12 @@ class Emission(Shot):
     LINES = ((90, 270), (-2.4, -1.4, -0.72, -0.3, 0.3, 0.72, 1.4, 2.4))
 
     def build(self):
-        M = metals()
+        M = metals(0.02)
         self.root = P.empty("product", loc=(-0.58, 0, -0.023))
         self.root.scale = (0.02,) * 3
         product(M, self.root, cables=False)
         B.static("cable", [B.tube([(-0.5, 0, 0), (0.5, 0, 0)], 0.006, sides=16)], M["black"])
-        self.softbox((-2, -1.5, 2.2), (-0.4, 0, 0), (0.6, 2.5), 60)
+        self.softbox((-2, -1.5, 2.2), (-0.4, 0, 0), (0.6, 2.5), 110)
         self.softbox((1, 2.5, 2.0), (0, 0, 0), (3, 0.6), 60, "#DCE8FF")
         self.core = B.static("core", [B.tube([(-0.5, 0, 0), (0.5, 0, 0)], 0.012, sides=12)], glow("I", AMBER, 1.0))
         self.f = DipoleField(10.0, 46.0, 1.2, 0.13, *self.LINES)
@@ -352,13 +346,13 @@ class Coupling(Shot):
     STEP = (1.0, 3.5)
 
     def build(self):
-        M = metals()
         self.floor(z=-3.6, rough=0.3)
-        B.static("motor", [B.tube([(x, 0, 0) for x in np.linspace(-60, 60, 30)], 0.42, sides=40)], M["black"])
+        M_.tube("motor", [(x, 0, 0) for x in np.linspace(-60, 60, 30)], 0.42, M_.jacket("motor", "#202428", printed=True, r=0.42, turn=0.55), 64)
         self.cur = B.static("I", [B.tube(circle((x, 0, 0), 0.44, (0, 1, 0), (0, 0, 1), 40), 0.05, sides=8, closed=True) for x in np.arange(-60, 60, 1.5)], glow("I", AMBER, 1.0))
         self.mI = self.cur.data.materials[0]
+        strands = M_.copper("strands", strands=14, r=0.12)
         for y in self.WIRES:
-            B.static("sensor", [B.tube([(x, y, 0) for x in np.linspace(-60, 60, 30)], 0.12, sides=20)], M["copper"])
+            M_.tube("sensor", [(x, y, 0) for x in np.linspace(-60, 60, 30)], 0.12, strands, 32)
         self.spark = B.Dyn("V", glow("V", E, 1.4))
         self.rings = B.TubeSet("H", glow("H", H, 1.2), 90, 73, 8)
         self.heads = B.Dyn("Hh", glow("Hh", H, 1.2))
@@ -394,33 +388,35 @@ class Coupling(Shot):
 
 
 # ------------------------------------------------------------------------------------------------ Lectures 3 and 7
-def board(M, s=1.0):
-    """15 cm board (1 unit = 1 cm): ground plane below, trace 1.6 mm above it, two chips."""
-    P.rbox((19, 9, 0.16), (0, 0, -0.08), M["pcb"], 0.03)
-    for x in (-7.9, 7.9):
-        P.rbox((1.5, 1.5, 0.22), (x, TRACE[0 if x < 0 else -1][1] , 0.13), M["chip"], 0.04)
-        for k in range(8):
-            for sy in (-1, 1):
-                P.rbox((0.08, 0.3, 0.05), (x + (k - 3.5) * 0.18, TRACE[0 if x < 0 else -1][1] + sy * 0.87, 0.04), M["steel"], 0.01)
+TRACE, resample = G.TRACE, G.resample
 
 
-def rounded(pts, r=0.45, n=8):
-    p = [np.array(q, float) for q in pts]
-    out = [p[0]]
-    for a, b, c in zip(p, p[1:], p[2:]):
-        u, v = (a - b) / np.linalg.norm(a - b), (c - b) / np.linalg.norm(c - b)
-        s = np.linspace(0, 1, n)[:, None]
-        out += list((1 - s) ** 2 * (b + r * u) + 2 * s * (1 - s) * b + s ** 2 * (b + r * v))
-    return np.array(out + [p[-1]])
-
-
-TRACE = rounded([(-7.1, 1.6), (-3.4, 1.6), (-3.4, -1.9), (2.6, -1.9), (2.6, 1.3), (7.1, 1.3)])
-
-
-def resample(p, n):
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
-    q = np.linspace(0, s[-1], n)
-    return np.stack([np.interp(q, s, p[:, k]) for k in range(p.shape[1])], 1), s[-1]
+def board(M):
+    """The 19 x 9 cm board of the motor controller (1 unit = 1 cm): drawn artwork and the parts of geometry.py."""
+    top, parts = art.motor_board()
+    P.rbox((19, 9, 0.16), (0, 0, -0.081), M_.laminate(), 0.02)
+    B.static("top", [(np.array([(-9.49, -4.49, 0), (9.49, -4.49, 0), (9.49, 4.49, 0), (-9.49, 4.49, 0)], float), [(0, 1, 2, 3)])], M_.board(top), smooth=False)
+    marks = {"U1": "CLOCK 10 MHz", "U2": "LOGIC", "U3": "PROCESSOR", "U4": "SENSOR", "U5": "MOTOR DRIVER", "U6": "2.4 GHz RADIO", "U7": "USB"}
+    tin = M["steel"]
+    ceramic, body = M_.plastic("ceramic", "#8C6A48", 0.5, grain=60, depth=0.002), M_.plastic("resistor", "#121416", 0.35, grain=60, depth=0.002)
+    for x, y, w, h, kind, name in parts:
+        if kind == "ic":
+            n = min(0.15, 1.5 * 0.86 * w / len(marks[name]))
+            chip = M_.epoxy(name, [(marks[name], n, 0.12), ("ENG3023", 0.6 * n, -0.14)], (w, h))
+            P.rbox((w, h, 0.2), (x, y, 0.13), chip, 0.03)
+            for i in range(pins := int(w / 0.18)):
+                for s in (-1, 1):
+                    px = x + (i - (pins - 1) / 2) * 0.18
+                    P.rbox((0.075, 0.2, 0.025), (px, y + s * (h / 2 + 0.17), 0.018), tin, 0.008, seg=2)
+                    P.rbox((0.075, 0.025, 0.11), (px, y + s * (h / 2 + 0.07), 0.07), tin, 0.008, seg=2)
+                    P.rbox((0.075, 0.09, 0.025), (px, y + s * (h / 2 + 0.03), 0.125), tin, 0.008, seg=2)
+        else:
+            t = 0.1 if kind == "r" else 0.17
+            P.rbox((w * 0.74, h, t), (x, y, 0.02 + t / 2), body if kind == "r" else ceramic, 0.012, seg=2)
+            for s in (-1, 1):
+                P.rbox((w * 0.17, h * 1.03, t * 1.04), (x + s * w * 0.44, y, 0.02 + t / 2), tin, 0.014, seg=2)
+            if kind == "r":
+                M_.decal([(str(100 + 7 * len(name) + int(name[1:])), 0.1, 0)], 0.26, 0.18, (x, y, 0.123), (0, 0, 0), col="#E8ECEE", ppu=400, name="value")
 
 
 class Trace(Shot):
@@ -431,13 +427,6 @@ class Trace(Shot):
         M = metals()
         self.floor(z=-0.9)
         board(M)
-        rng = np.random.default_rng(3)
-        for x, y, a, b in ((-0.6, 0.6, 1.2, 0.9), (-6.2, -2.4, 1.0, 1.0), (5.4, -2.3, 1.6, 1.0), (0.4, 3.1, 2.0, 0.8), (-5.4, 3.5, .8, .6)):
-            P.rbox((a, b, 0.16), (x, y, 0.1), M["chip"], 0.03)
-        for _ in range(46):
-            x, y = rng.uniform(-9, 9), rng.uniform(-4.1, 4.1)
-            if np.min(np.hypot(*(TRACE - (x, y)).T)) > 0.7 and np.min(np.abs(TRACE[:, 1] - y) + 9 * (np.abs(TRACE[:, 0] - x) > .8)) > .5:
-                P.rbox((0.3, 0.16, 0.1), (x, y, 0.05), M["grey"], 0.015)
         self.p, self.len = resample(np.c_[TRACE, 0 * TRACE[:, :1] + 0.02], 260)
         self.sh = B.Sheet("trace", glow_sheet("tr", 1.0), 260, 2)
         d = np.gradient(self.p, axis=0)
@@ -478,7 +467,7 @@ class Return(Shot):
     def build(self):
         M = metals()
         self.floor(z=-0.9)
-        P.rbox((19, 9, 0.12), (0, 0, -0.08), M["pcb"], 0.03)
+        P.rbox((19, 9, 0.12), (0, 0, -0.08), M_.laminate(), 0.02)
         nx, ny = 380, 180
         self.x, self.y = np.linspace(-9.3, 9.3, nx), np.linspace(-4.3, 4.3, ny)
         X, Y = np.meshgrid(self.x, self.y, indexing="ij")
@@ -501,7 +490,7 @@ class Return(Shot):
         jh = np.hypot(jx, jy)
         self.lo, self.hi = np.clip(jl / 0.16, 0, 1) ** 0.75, np.clip(jh / (1 / (math.pi * h)), 0, 1) ** 0.75
         self.pts = np.stack([X, Y, 0 * X], -1)
-        self.sheet = B.Sheet("J", glow_sheet("J", 1.0), nx, ny)
+        self.sheet = B.Sheet("J", M_.field_on_metal("J", "#54301C", M_.rolled_copper), nx, ny)
         self.wire = B.static("trace", [B.tube(np.c_[TRACE, 0 * TRACE[:, :1]], 0.055, sides=12)], M["copper"])
         for q in (a, b):  # vias
             cylinder((q[0], q[1], -0.95), (q[0], q[1], 0.03), 0.13, M["copper"]).parent = self.wire
@@ -514,8 +503,8 @@ class Return(Shot):
         k = ease(t, 1.75, 2.5)
         v = self.lo * (1 - k) + self.hi * k
         v = v * ease(t, 0.0, 0.6)
-        C = B.colour_ramp(v, [(0, "#1A0E05"), (0.25, "#6A2E05"), (0.6, "#F08A00"), (1, "#FFE9B0")])
-        self.sheet.set(self.pts, C)
+        C = B.colour_ramp(v, [(0, "#000000"), (0.25, "#6A2E05"), (0.6, "#F08A00"), (1, "#FFE9B0")])
+        self.sheet.set(self.pts, np.concatenate([C, 1 - np.clip(1.6 * v, 0, 1)[..., None]], -1))
 
 
 # ------------------------------------------------------------------------------------------------ Lecture 4
@@ -529,7 +518,9 @@ class Wave(Shot):
         xa = self.xa = np.arange(-14, 46, 0.5)
         self.es, self.hs = B.TubeSet("Es", glow("Es", E, 0.8), len(xa), 5, 8), B.TubeSet("Hs", glow("Hs", H, 0.8), len(xa), 5, 8)
         B.static("axis", [B.tube([(-14, 0, 0), (46, 0, 0)], 0.018, sides=8)], glow("ax", "#8A949C", 0.6))
-        self.floor(z=-4.2, rough=0.3, fade=(5, 18))
+        self.floor(z=-3.4, rough=0.2, fade=(9, 26))
+        self.softbox((8, 15, 6), (4, 0, -3.4), (30, 5), 700, "#DCE8FF")
+        self.softbox((-10, -8, 6), (0, 0, -3.4), (2, 10), 500)
 
     def update(self, t, geometry=True):
         self.look(t, [(0, (80, -152, 15, 3.0, 0, 0.2)), (4, (70, -118, 17, 4.6, 0, 0))])
@@ -560,9 +551,9 @@ class Skin(Shot):
     def build(self):
         M = metals()
         self.D = 64.5
-        P.rbox((self.D, 400, 60), (self.D / 2, 0, -30.05), M["alu2"], 0.0)
+        P.rbox((self.D, 400, 60), (self.D / 2, 0, -30.05), M["steel"], 0.0)
         self.z = np.r_[np.linspace(0, 8, 240), np.linspace(8.05, self.D, 60)]
-        self.sh = B.Sheet("E", glow_sheet("E", 1.0), len(self.z), 2)
+        self.sh = B.Sheet("E", M_.section("E", "#4C555D"), len(self.z), 2)
         self.xs, self.ys = np.arange(0.06, 6.2, 0.42), np.arange(-26, 26.1, 1.7)
         self.arr = B.TubeSet("Ez", glow("w", E, 1.25), len(self.xs) * len(self.ys), 5, 8)
         self.mark = B.Dyn("mark", glow("mk", WHITE, 1.0))
@@ -575,8 +566,7 @@ class Skin(Shot):
         self.key.data.energy = self.rim.data.energy = 0.0
         ph = TAU * 0.9 * t
         v = np.exp(-self.z) * (0.62 + 0.38 * np.cos(ph - self.z))
-        base = np.array(B.lin("#343B41")[:3])
-        C = base + (np.array(B.lin(E)[:3]) * 1.3 - base) * np.clip(v, 0, 1)[:, None]
+        C = np.c_[np.array(B.lin(E)[:3]) * 1.3 * np.clip(v, 0, 1)[:, None], 1 - np.clip(v, 0, 1)]
         X = np.zeros((len(self.z), 2, 3))
         X[:, :, 0] = self.z[:, None]
         X[:, 0, 1], X[:, 1, 1] = -190, 190
@@ -605,10 +595,11 @@ class Slot(Shot):
         M = metals()
         self.g = glow("inside", E, 1.0)
         root = P.empty("product")
-        product(M, root, slot_glow=self.g, cables=False)
+        product(M, root, slot_glow=self.g, cables=False, engraved=False)
         self.floor()
         self.softbox((2, 12, 10), (0, 0, 1.4), (16, 2.5), 900, "#DCE8FF")
         self.a = self.softbox((-12, -12, 7), (0, -2, 1), (2, 9), 420)
+        self.softbox((-3, -16, 3.2), (0, 0, 1.2), (16, 1.6), 150)
         self.el = B.TubeSet("E", glow("E", E, 1.25), 200, 61, 8)
 
     def update(self, t, geometry=True):
@@ -650,7 +641,11 @@ class Smith(Shot):
     R = 5.0
 
     def build(self):
-        self.floor(z=-0.05, rough=0.18)
+        self.floor(z=-0.5, rough=0.2)
+        plate = M_.turned("plate", "#3A4249", 0.26, axis=2, pitch=9, depth=0.006)
+        cylinder((0, 0, -0.42), (0, 0, -0.012), self.R + 0.45, plate, sides=160)
+        self.softbox((0, 12, 9), (0, 0, 0), (9, 3), 700, "#DCE8FF")
+        self.softbox((-13, -5, 7), (0, 0, 0), (2, 8), 420)
         parts, faint = [], []
         for r in (0, 0.2, 0.5, 1, 2, 5):
             c, a = r / (1 + r), 1 / (1 + r)
@@ -693,12 +688,12 @@ class Wifi(Shot):
 
     def build(self):
         M = metals()
-        M |= {"mid": M["alu"], "key": M["chip"], "pale": M["grey"], "dark": M["black"], "screen": glow("scr", "#DDE9F5", 0.9), "shell": M["steel"], "hole": M["chip"]}
+        M |= {"mid": M_.plastic("blasted", "#A9B1B8", 0.34, grain=130, depth=0.0008), "key": M["black"], "pale": M["grey"], "dark": M_.plastic("soft", "#22262A", 0.42, grain=130, depth=0.0008), "screen": M_.screen((1.94 * 0.55, 1.18 * 0.55)), "shell": M["steel"], "hole": M["black"]}
         self.floor(z=-0.02, rough=0.35, fade=(5, 13))
         self.r, a = np.linspace(0, 1, 90), np.linspace(0, TAU, 220)
         self.c, self.s = np.cos(a), np.sin(a)
         self.rr = np.linspace(0, 11, 240)
-        self.sh = B.Sheet("cover", glow_sheet("cov", 1.0), 240, 220)
+        self.sh = B.Sheet("cover", M_.field_on_metal("cov", "#20252A", M_.tiles, metal=False), 240, 220)
         self.edge = B.Dyn("edge", glow("edge", GREEN, 1.4))
         lap = P.empty("laptop", loc=(0, 0, 0.0))
         lap.rotation_euler = (0, 0, math.radians(-60))
@@ -727,10 +722,11 @@ class Wifi(Shot):
         n = np.exp(-self.rr / 6) * rise
         ripple = 0.75 + 0.25 * np.cos(TAU * (self.rr / 1.1 - 1.4 * t))
         g = np.clip((rng - d) / 0.08, 0, 1)
-        C = g[:, None] * np.array(B.lin("#0F6B2C")[:3]) * (0.22 + 0.9 * np.exp(-d / 3.5))[:, None] + (1 - g)[:, None] * (n * ripple)[:, None] * np.array(B.lin("#B45A00")[:3]) * 0.75
+        C = g[:, None] * np.array(B.lin("#0F6B2C")[:3]) * (0.22 + 0.9 * np.exp(-d / 3.5))[:, None] + (1 - g)[:, None] * (n * ripple)[:, None] * np.array(B.lin("#B45A00")[:3]) * 0.9
         fade = np.clip((11 - self.rr) / 5, 0, 1)[:, None]
         X = np.stack([self.rr[:, None] * self.c, self.rr[:, None] * self.s, 0 * self.rr[:, None] * self.c], -1)
-        self.sh.set(X, np.repeat((C * fade)[:, None], 220, 1))
+        show = 1 - 0.75 * np.clip((C * fade).max(1) / 0.15, 0, 1)[:, None]  # less of the floor where the map is bright
+        self.sh.set(X, np.repeat(np.concatenate([C * fade, show], 1)[:, None], 220, 1))
         self.edge.set_parts([B.tube(circle((0, 0, 0.02), rng * 0.6, (1, 0, 0), (0, 1, 0), 160), 0.035, sides=8, closed=True)])
         for dd, led in self.mice:
             level(led, 4 if dd / 0.6 < rng else 0.03)
@@ -746,15 +742,25 @@ class Quantum(Shot):
         self.floor(z=-0.35)
         a = 6.0
         self.a = a
+        M["gold"] = M_.gold()
         P.rbox((a + 1.2, a + 1.2, 0.3), (0, 0, -0.15), M["gold"], 0.08)
         for x, y, sx, sy in ((a / 2 + .3, 0, .6, a + 1.2), (-a / 2 - .3, 0, .6, a + 1.2), (0, a / 2 + .3, a, .6), (0, -a / 2 - .3, a, .6)):
             P.rbox((sx, sy, 0.75), (x, y, 0.37), M["gold"], 0.05)
         self.lid = P.rbox((a + 1.2, a + 1.2, 0.24), (0, 0, 0.9), M["gold"], 0.08)
-        P.rbox((3.9, 3.9, 0.1), (0, 0, 0.05), B.solid("si", "#39424E", rough=0.12, metallic=0.9, emit=0), 0.02)
-        for i in range(5):
-            for j in range(5):
-                for s in (-1, 1):
-                    P.rbox((0.17, 0.32, 0.02), ((i - 2) * 0.72 + s * 0.13, (j - 2) * 0.72, 0.11), M["steel"], 0.01)
+        P.rbox((3.9, 3.9, 0.1), (0, 0, 0.05), M_.quantum_chip(3.9), 0.01)
+        bonds, q = [], np.linspace(0, 1, 14)
+        for i in np.linspace(-1.75, 1.75, 23):  # bond wires from the edge of the chip to the package
+            for u, v in (((1, 0), (0, 1)), ((-1, 0), (0, 1)), ((0, 1), (1, 0)), ((0, -1), (1, 0))):
+                r = 1.86 + 0.52 * q
+                h = 0.1 - 0.1 * q + 0.26 * np.sin(np.pi * q) ** 0.8
+                bonds.append(B.tube(np.outer(r, (*u, 0)) + i * np.array((*v, 0)) + np.outer(h, (0, 0, 1)), 0.011, sides=6))
+        B.static("bonds", bonds, B.solid("bondm", "#D9DEE2", rough=0.25, metallic=1.0, emit=0))
+        for x in (-1, 1):  # screws of the lid
+            for y in (-1, 1):
+                p = np.array((x * (a / 2 + 0.3), y * (a / 2 + 0.3), 0))
+                cylinder(p + (0, 0, 0.7), p + (0, 0, 0.752), 0.17, M["black"])
+                cylinder((*p[:2], 0.1), (*p[:2], 0.2), 0.2, M_.turned("lidscrew", axis=2), self.lid)
+                cylinder((*p[:2], 0.2), (*p[:2], 0.205), 0.09, M["black"], self.lid, 6)
         n = self.n = 11
         self.q = (np.arange(n) + 0.5) / n
         self.arr = B.TubeSet("E", glow("E", E, 1.2), n * n, 5, 8)
@@ -801,22 +807,13 @@ class Sky(Shot):
 
     def build(self):
         rng = np.random.default_rng(12)
-        m = B.solid("sea", "#0A1420", rough=0.6, emit=0.0)
-        B.static("earth", [B.sphere((0, 0, -self.RE), self.RE, 128, 200)], m)
-        lat, lon = np.radians(np.load(os.path.join(HERE, "land.npy")).astype(float)).T
-        p = np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], 1)
         site = np.radians((53.0, 7.0))  # telescope: turn this point to +z with north towards +y
         z = np.array([math.cos(site[0]) * math.cos(site[1]), math.cos(site[0]) * math.sin(site[1]), math.sin(site[0])])
         x = np.cross((0, 0, 1), z)
         x /= np.linalg.norm(x)
         R = np.stack([x, np.cross(z, x), z])
-        p = p @ R.T
-        u = np.cross(p, (0.31, 0.2, 0.93))
-        u /= np.linalg.norm(u, axis=1, keepdims=True)
-        v = np.cross(p, u)
-        a = np.linspace(0, TAU, 7)[:-1]
-        V = ((self.RE + 0.012) * p[:, None] + 0.062 * (np.cos(a)[None, :, None] * u[:, None] + np.sin(a)[None, :, None] * v[:, None])).reshape(-1, 3) - (0, 0, self.RE)
-        B.static("land", [(V, [tuple(range(6 * i, 6 * i + 6)) for i in range(len(p))])], glow("land", "#5F8FB4", 0.5), smooth=False)
+        B.static("earth", [B.sphere((0, 0, -self.RE), self.RE, 160, 240)], M_.earth(R, (0, 0, -self.RE)))
+        B.unlit(B.static("air", [B.sphere((0, 0, -self.RE), self.RE + 0.17, 160, 240)], M_.air(1 - math.sqrt(1 - (self.RE / (self.RE + 0.17)) ** 2))))
         n = rng.normal(size=(self.N, 3))
         n /= np.linalg.norm(n, axis=1, keepdims=True)
         a = np.cross(n, rng.normal(size=(self.N, 3)))
@@ -838,13 +835,13 @@ class Sky(Shot):
         self.me.update(calc_edges=True)
         self.me.materials.append(glow_sheet("sat", 1.2))
         self.me.attributes.new("col", "FLOAT_COLOR", "POINT")
-        self.sc.collection.objects.link(bpy.data.objects.new("sats", self.me))
+        self.sc.collection.objects.link(B.unlit(bpy.data.objects.new("sats", self.me)))  # enlarged, so no shadows
         self.rays = B.TubeSet("rays", glow("ray", AMBER, 0.75), 260, 4, 6)
         self.site = B.static("site", [B.sphere((0, 0, 0), 1.0)], glow("site", WHITE, 1.5))
         ld = bpy.data.lights.new("sun", "SUN")
-        ld.energy, ld.angle = 1.0, 0.02
+        ld.energy, ld.angle = 2.0, 0.02
         s = bpy.data.objects.new("sun", ld)
-        s.rotation_euler = B.Vector((-0.8, 0.9, 0.35)).to_track_quat("Z", "Y").to_euler()
+        s.rotation_euler = B.Vector((-0.9, -0.25, 0.5)).to_track_quat("Z", "Y").to_euler()
         self.sc.collection.objects.link(s)
 
     def update(self, t, geometry=True):

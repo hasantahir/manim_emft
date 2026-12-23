@@ -91,7 +91,7 @@ NOTES = [
     (47.3, 50.8, "1 m cable, 30 MHz, common-mode current"),
     (54.3, 57.8, "Free space, noise raised by 20 dB in the 2.4 GHz band"),
     (58.3, 61.8, "30 mm package, lowest mode"),
-    (62.4, 68.8, "Calculated at 150 MHz, every satellite radiating at the household emission limit"),
+    (62.4, 68.8, "Calculated at 150 MHz, every satellite radiating at the household emission limit. Earth image: NASA"),
 ]
 CARD = (81.4, 86.0)  # closing card
 

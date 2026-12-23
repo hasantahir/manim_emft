@@ -7,11 +7,16 @@ question, three problems from the tutorials, and the course title. 1920 x 1080, 
 |---|---|
 | `timeline.py` | Shot order, words, lecture labels and small print. **Edit the wording and timing here.** |
 | `shots.py` | The 14 3D shots (Blender Cycles). Each class states the field model it uses. |
+| `materials.py` | Surface textures: brushed, turned, milled and rolled metal, plastic, cable jackets, stone, circuit board, etched aluminium section, Earth. All are calculated in the shader. |
+| `art.py` | Drawn textures: circuit board artwork (routed by a small program), quantum chip, printing on parts and cables, laptop screen. `python art.py /tmp/art` writes them as pictures. |
+| `geometry.py` | The 15 cm trace and the parts on the board, shared by the two files above and `shots.py`. |
 | `render.sh` | Renders the shots; finished frames are kept, so it can be stopped and restarted. |
 | `titles.py` | Typesets the words with XeLaTeX (Inter). |
 | `music.py` | Synthesises the soundtrack with numpy. It is original, so no licence is needed. |
 | `edit.py` | Puts frames, words and sound together. |
-| `land_points.py`, `land.npy` | Land areas of the Earth, from Natural Earth (public domain). |
+| `earth.jpg` | Surface of the Earth: NASA Blue Marble Next Generation (free to reuse, credit "NASA", which is in the small print of that shot), from the PyPI package `basemap-data`. |
+
+The shots also use `bl_common.py` and `t4_models.py` from `../blender/`.
 
 ## Build
 
@@ -20,13 +25,13 @@ uv venv /tmp/bvenv --python 3.13
 uv pip install --python /tmp/bvenv/bin/python bpy numpy scipy contourpy opencv-python-headless
 sudo apt-get install texlive-xetex texlive-latex-extra fonts-inter poppler-utils ffmpeg
 PY=/tmp/bvenv/bin/python
-sh render.sh                       # frames in /tmp/tr, more than an hour on 4 cores
+sh render.sh                       # frames in /tmp/tr, about 2.5 hours on 4 cores
 $PY titles.py /tmp/tr/titles
 $PY music.py /tmp/tr/music.wav
 $PY edit.py /tmp/tr trailer.mp4
 ```
 
-The rendered shots are also kept as near-lossless videos in the project files (`videos/trailer/shots/`), so the hour of
+The rendered shots are also kept as near-lossless videos in the project files (`videos/trailer/shots/`), so the
 rendering can be skipped:
 
 ```sh
@@ -35,6 +40,12 @@ for f in shots/*.mkv; do s=$(basename "$f" .mkv); mkdir -p /tmp/tr/$s; ffmpeg -i
 
 After a change of wording only `titles.py` and `edit.py` have to run again (a few minutes).
 `python edit.py /tmp/tr stills 12.0 40.5` writes single frames for checking.
+
+## Textures and data
+
+A texture must not look like a field. Where a calculated field is drawn on a surface (return current, skin depth, Wi-Fi
+range) the field colour itself has no texture and hides the surface where it is strong. The floor tiles in the Wi-Fi shot are to scale: 1 m wide. The aluminium grains in the skin depth shot are
+illustrative: drawn 50 µm thick and 140 µm long, next to a skin depth of 15.5 µm.
 
 ## Where the numbers come from
 
