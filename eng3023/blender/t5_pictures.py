@@ -5,7 +5,8 @@
 One unit is 10 mm. `whole` and `cut` show the return current calculated in eng3023/pcb/return_current.py for the
 KiCad boards of the tutorial; the height of their track is drawn larger than it is. `loops` and `fields` are to scale:
 the return is 10, 1.6 and 0.2 mm from the track. `fields` draws the exact lines of two line conductors, or of a track
-and its image, without the board material. Boards are cut open along the track, so that the loop lies on the cut face.
+and its image, without the board material. Boards are cut open along the track, so that the loop lies on the cut face. The parts beside the
+clock circuit (pcb_models.py) make it a real board; they have their real sizes and play no part in the physics.
 """
 
 import json
@@ -18,12 +19,13 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "pcb")]
 import bl_common as B  # imports bpy, which mathutils and bpy_extras need
+import pcb_models as C
 import t4_models as P
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 from PIL import Image
 
-TEAL, LOOP, BOARD, TRACK = "#0F6B6E", "#F2B21B", "#A9C6A0", "#B8743A"
+CURRENT, LOOP = "#F4FBFF", "#F6B91E"
 
 
 class Picture(B.Video):
@@ -35,13 +37,11 @@ class Picture(B.Video):
 
     # -- parts
     def build(self):
-        self.M = P.mats()
-        self.copper = B.solid("copper", "#C98B5A", rough=0.42, metallic=0.25, emit=0.12)
-        self.trk = B.solid("track", TRACK, rough=0.35, metallic=0.45, emit=0.1)
-        self.board = B.solid("board", BOARD, rough=0.6, emit=0.1)
-        self.cur = B.solid("current", TEAL, rough=0.5, emit=0.25)
-        self.loop = B.glass("loop", LOOP, face=0.6, edge=0.75, emit=0.45)
-        self.supply = B.solid("supply", B.PURPLE, rough=0.45, emit=0.15)
+        self.M = C.materials()
+        self.lib = C.Parts(self.M)
+        self.copper, self.trk, self.board = self.M["copper"], self.M["track"], self.M["glass"]
+        self.cur = B.solid("current", CURRENT, rough=0.4, emit=0.3)
+        self.loop = B.solid("loop", LOOP, rough=0.6, emit=0.4)
         self.e, self.h = B.solid("E", B.E_COLOR, rough=0.45, emit=0.3), B.solid("H", B.H_COLOR, rough=0.45, emit=0.2)
         getattr(self, "draw_" + self.name)()
 
@@ -60,17 +60,24 @@ class Picture(B.Video):
     def via(self, x, y, z0, z1, r=0.1):
         B.static("via", [B.tube([(x, y, z0), (x, y, z1)], r, sides=24)], self.trk)
 
-    def chip(self, x, y, z, w=1.5, d=1.5, h=0.42, legs=4):
-        P.rbox((w, d, h), (x, y, z + 0.1 + h / 2), self.M["dark"], 0.06)
-        for s in (-1, 1):
-            for k in range(legs):
-                P.rbox((0.34, 0.14, 0.06), (x + s * (w / 2 + 0.1), y + (k - (legs - 1) / 2) * d / legs, z + 0.05), self.M["shell"], 0.01)
+    def fill(self, x0, x1, y0, y1, z, seed, parts=(), keep=(), rows=8, buses=(), links=40, vias=True):
+        """Cover a piece of board with parts and tracks. parts: (kind, x, y, quarter turns, name, over the edge)."""
+        L = C.Layout(self.lib, x0, x1, y0, y1, z, seed)
+        for kind, x, y, *rest in parts:
+            rot, name, edge = (*rest, *(0, None, False)[len(rest):])
+            L.add(kind, x, y, rot, name, edge=edge)
+        for k in keep:
+            L.keep_out(*k)
+        L.rows(rows)
+        for b in buses:
+            L.bus(*b)
+        L.wire(links, 0.8 if vias else 0.0)
+        L.draw(vias)
+        return L
 
-    def capacitor(self, x, y, z, s=1.0, rot=0.0):
-        P.rbox((0.36 * s, 0.4 * s, 0.36 * s), (x, y, z + 0.2 * s), B.solid("cap", "#C7A06B", rough=0.5, emit=0.12), 0.03, rot=(0, 0, rot))
-        for k in (-1, 1):
-            P.rbox((0.16 * s, 0.42 * s, 0.38 * s), (x + k * 0.26 * s * math.cos(rot), y + k * 0.26 * s * math.sin(rot), z + 0.2 * s),
-                   self.M["shell"], 0.03, rot=(0, 0, rot))
+    def bare(self, pts, z, w=0.09):
+        """A track without solder mask, so that it stands out."""
+        B.static("bare", C.ribbons([pts], w, z, 0.02), self.trk, smooth=False)
 
     def flow(self, pts, r=0.05, every=1.8, mat=None, first=0.5, head=2.6):
         """Current along a path: a tube with arrow heads."""
@@ -89,97 +96,113 @@ class Picture(B.Video):
         B.static("sheet", [(np.array(corners, float), [(0, 1, 2, 3)])], self.loop, smooth=False)
 
     # -- pictures
+    CONTROLLER = (("qfp64", 2.3, 0.1, 0, "MCU"), ("soic8", -2.9, 0.1, 0, "CLOCK"), ("tssop20", -0.4, -1.7, 0, "RADIO"),
+                  ("soic16", 3.3, -1.75, 0, "DRIVER"), ("soic8", -3.1, -1.65, 0, "3V3"), ("tssop20", 0.1, 1.4, 0, "SENSOR"),
+                  ("crystal", -3.95, 0.1, 1), ("usb", -4.7, 1.3, 3, None, True), ("jst4", -1.4, 2.62, 2, None, True),
+                  ("terminal", 4.55, 0.9, 1, None, True), ("header6", 1.5, 2.6), ("elcap", 3.7, 2.1), ("elcap", -4.2, -1.8),
+                  ("choke", -2.0, -2.3), ("button", -3.2, 2.2))
+
     def draw_parts(self):
-        """The layers of a two-layer board, lifted apart."""
-        self.studio(z=-0.35, sun=2.6)
-        zt, zb, zp = 3.1, 1.5, 0.0
-        self.slab(-5, 5, -3, 3, zp - 0.05, zp + 0.05, self.copper)
-        self.slab(-5, 5, -3, 3, zb - 0.16, zb + 0.16, self.board, 0.05)
-        self.chip(-3.6, 0, zt)
-        self.chip(3.6, 0, zt)
-        self.track([(-2.7, 0.55), (2.7, 0.55)], zt)
-        for x in (-2.7, 2.7):
-            self.track([(x, -0.55), (x + (0.5 if x < 0 else -0.5), -0.55)], zt)
-            self.via(x + (0.5 if x < 0 else -0.5), -0.55, zp, zt + 0.03)
-        self.track([(-4.5, 2.4), (4.5, 2.4)], zt, w=0.24)
-        for x in (-3.6, 3.6):
-            self.track([(x, 2.4), (x, 0.9)], zt)
-        self.view = (62, -62, 24.0, (0.2, 0, 1.45))
-        self.marks = {"chip": (3.6, 0, zt + 0.55), "track": (0.0, 0.55, zt + 0.05), "board": (5.0, -3.0, zb), "plane": (5.0, -3.0, zp),
-                      "via": (-2.2, -0.55, 0.75)}
+        """A two-layer board with its ground plane pulled away below it."""
+        self.studio(z=-0.35, sun=2.8)
+        zt, zp = 1.75, 0.0
+        corners = [(sx * 4.7, sy * 2.7) for sx in (-1, 1) for sy in (-1, 1)]
+        C.board(self.M, -5, 5, -3, 3, zt - 0.16, zt, corners)
+        keep = [(-2.5, 1.7, -0.12, 0.45), *((x - 0.3, x + 0.3, y - 0.3, y + 0.3) for x, y in corners)]
+        L = self.fill(-5, 5, -3, 3, zt, 4, self.CONTROLLER, keep, 44, ((0, 2, 8), (0, 3, 7), (0, 5, 6)), 90)
+        self.bare([(-2.71, 0.38), (-2.4, 0.38), (-2.12, 0.1), (1.71, 0.1)], zt)
+        self.slab(-5, 5, -3, 3, zp - 0.03, zp + 0.03, self.copper, 0.0)
+        ground = L.vias[::3]
+        for x, y in ground:
+            B.static("via", [B.tube([(x, y, zp), (x, y, zt - 0.16)], 0.045, sides=12)], self.trk)
+        self.view = (56, -64, 22.5, (0.1, 0, 0.9))
+        front = min(ground, key=lambda v: v[1] - 0.3 * v[0])
+        self.marks = {"chip": (2.3, 0.1, zt + 0.2), "track": (0.4, 0.1, zt), "board": (5.0, -3.0, zt - 0.08), "plane": (5.0, -3.0, zp),
+                      "via": (*front, 0.8), "cap": (3.7, 2.1, zt + 0.6)}
+
+    def draw_boards(self):
+        """The same circuit on one, two and four layers: from above the boards look almost alike."""
+        self.studio(z=-0.2, sun=2.8)
+        t = 0.16
+        parts = (("qfp48", 1.9, 0.1, 0, "MCU"), ("soic8", -1.9, 0.1, 0, "CLOCK"), ("tssop20", 0.0, 1.35, 0, "RADIO"), ("soic16", 1.6, -1.6, 0, "DRIVER"),
+                 ("elcap", -2.5, 1.6), ("choke", -2.45, -1.5), ("usb", -0.95, 1.95, 2, None, True), ("jst4", 2.65, 1.4, 1, None, True),
+                 ("header6", -0.6, -1.85))
+        for n in range(3):
+            x = (n - 1) * 6.4
+            planes = [t * (1 - i / (n * 2 - 1)) - 0.02 for i in range(1, 2 * n)] if n else []
+            C.board(self.M, x - 3, x + 3, -2.2, 2.2, 0, t, planes=[max(z, 0.0) for z in planes])
+            keep = [(x - 1.6, x + 1.45, -0.05, 0.45)]
+            if n == 0:
+                keep.append((x - 1.6, x + 1.7, -0.98, -0.62))
+            self.fill(x - 3, x + 3, -2.2, 2.2, t, 7, [(k, u + x, *q) for k, u, *q in parts], keep, 26, ((0, 2, 5), (0, 3, 5)), 40, vias=n > 0)
+            self.bare([(x - 1.71, 0.38), (x - 1.5, 0.38), (x - 1.375, 0.255), (x + 1.46, 0.255)], t)
+            if n == 0:
+                self.bare([(x - 1.71, -0.19), (x - 1.71, -0.8), (x + 1.725, -0.8), (x + 1.725, -0.34)], t, 0.18)
+            self.marks[f"b{n}"] = (x, -2.2, 0)
+        self.view = (42, -90, 35.0, (0, 0, 0))
 
     def cut_board(self, x0, x1, yb, h, y=0.0, front=1.3, body=0.0):
         """A board cut open at y: the material fills only the far side, the ground plane reaches forward."""
         self.slab(x0, x1, y - front, yb, -0.05, 0.0, self.copper, 0.0)
-        self.slab(x0, x1, y, yb, 0.0, h, self.board, 0.0)
+        C.board(self.M, x0, x1, y, yb, 0.0, h, mask=min(0.02, 0.4 * h))
         if body:
             self.slab(x0, x1, y - front, yb, -0.05 - body, -0.05, self.board, 0.0)
 
     def gold(self, x0, x1, y, h):
         self.sheet([(x0, y - 0.012, 0.004), (x1, y - 0.012, 0.004), (x1, y - 0.012, h), (x0, y - 0.012, h)])
 
+    @staticmethod
+    def circuit(a, y):
+        """Clock and chip with their nearest pins at x = -a and a on the line y."""
+        return ("soic8", -a - 0.3, y + 0.19, 1, "CLOCK"), ("qfp64", a + 0.86, y + 0.62, 0, "MCU")
+
     def draw_loop(self):
         """One circuit: out along the track, back through the plane."""
-        self.studio(z=-0.3, sun=2.6)
+        self.studio(z=-0.3, sun=2.8)
         h, a = 1.25, 3.3
-        self.cut_board(-5.2, 5.2, 1.9, h)
-        self.chip(-a - 0.75, 0.62, h)
-        self.chip(a + 0.75, 0.62, h)
+        self.cut_board(-5.4, 5.4, 3.0, h)
+        self.fill(-5.4, 5.4, -0.2, 3.0, h, 3,
+                  (*self.circuit(a, 0.12), ("tssop20", -0.8, 1.5, 0, "RADIO"), ("soic16", 1.2, 2.1, 0, "DRIVER"), ("elcap", -4.6, 1.6),
+                   ("choke", -2.4, 1.5), ("jst4", -2.2, 2.62, 2, None, True), ("elcap", 2.4, 1.2), ("header6", 3.4, 2.65)),
+                  [(-a - 0.05, a, -0.2, 0.45), (-5.4, 5.4, -0.2, 0.0)], 26, ((1, 2, 5), (1, 3, 5)), 40)
         self.gold(-a, a, 0, h)
         self.track([(-a, 0.09), (a, 0.09)], h)
+        self.bare([(a, 0.1), (a + 0.24, 0.34)], h)
         for x in (-a, a):
             self.via(x, 0, 0, h, 0.07)
         self.flow([(-a, 0, h + 0.15), (a, 0, h + 0.15)], 0.06)
         self.flow([(a, -0.14, 0.08), (-a, -0.14, 0.08)], 0.06)
-        self.view = (72, -80, 21.0, (0, 0, 0.6))
+        self.view = (68, -80, 22.0, (0, 0.4, 0.6))
         self.marks = {"out": (0.0, 0, h + 0.25), "back": (0.0, -0.3, 0.05), "loop": (0.0, 0, 0.66), "plane": (4.2, -1.3, 0.0),
-                      "track": (-2.4, 0, h + 0.1), "chip": (a + 0.75, 0.62, h + 0.5)}
-
-    def draw_boards(self):
-        """The same circuit on one, two and four layers: from above the boards look almost alike."""
-        self.studio(z=-0.2, sun=2.6)
-        a, t = 1.75, 0.16
-        for n in range(3):
-            x, y = (n - 1) * 6.4, 0.0
-            if n == 0:
-                self.slab(x - 3, x + 3, -2.3, 2.3, 0, t, self.board)
-                self.track([(x - a, y - 0.75), (x + a, y - 0.75)], t, w=0.2, t=0.03, mat=self.copper)
-            else:
-                k = 2 if n == 1 else 4  # layers of copper, seen at the edge
-                for i in range(1, k):
-                    z = t * (1 - i / (k - 1))
-                    self.slab(x - 3, x + 3, -2.3, 2.3, z - 0.012, z + 0.004, self.copper, 0.0)
-                self.slab(x - 2.99, x + 2.99, -2.29, 2.29, 0.0, t, self.board, 0.0)
-            self.track([(x - a, y + 0.25), (x + a, y + 0.25)], t, w=0.12, t=0.03)
-            for s in (-1, 1):
-                self.chip(x + s * (a + 0.5), y, t, w=0.95, d=1.3, h=0.3)
-                self.capacitor(x + s * (a + 0.5), y + 1.15, t, 0.8)
-            self.marks[f"b{n}"] = (x, -2.3, 0)
-        self.view = (42, -90, 35.0, (0, 0, 0))
+                      "track": (-2.4, 0, h + 0.1)}
 
     def draw_loops(self):
         """The loop on one, two and four layers, to scale."""
-        self.studio(z=-0.25, sun=2.6)
+        self.studio(z=-0.25, sun=2.8)
         a = 3.4
-        for n, y in enumerate((3.9, 0.35, -3.0)):
+        for n, y in enumerate((3.9, 0.15, -3.3)):
             x0, x1, h = -5.2, 5.2, (0.16, 0.16, 0.02)[n]
+            far = (("tssop20", -0.9, y + 1.12, 0, "RADIO"), ("soic16", 1.2, y + 1.15, 0, "DRIVER"), ("elcap", -4.7, y + 1.2), ("choke", -2.4, y + 1.1))
             if n == 0:
-                self.slab(x0, x1, y - 1.1, y + 1.1, 0, h, self.board, 0.0)
+                C.board(self.M, x0, x1, y - 1.2, y + 1.65, 0, h)
+                self.fill(x0, x1, y - 1.2, y + 1.65, h, 5, (("soic8", -a - 0.3, y + 0.31, 1, "CLOCK"), ("big", a + 0.8, y, 0, "MCU"), *far),
+                          [(-a - 0.05, a, y - 0.7, y + 0.65)], 18, (), 30, vias=False)
                 self.track([(-a, y + 0.5), (a, y + 0.5)], h, w=0.12, t=0.03)
-                self.track([(-a, y - 0.5), (a, y - 0.5)], h, w=0.2, t=0.03, mat=self.copper)
+                self.track([(-a - 0.3, y - 0.5), (a, y - 0.5)], h, w=0.2, t=0.03)
                 self.sheet([(-a, y - 0.5, h + 0.012), (a, y - 0.5, h + 0.012), (a, y + 0.5, h + 0.012), (-a, y + 0.5, h + 0.012)])
                 self.flow([(-a, y + 0.5, h + 0.08), (a, y + 0.5, h + 0.08)], 0.045)
                 self.flow([(a, y - 0.5, h + 0.08), (-a, y - 0.5, h + 0.08)], 0.045)
             else:
-                self.cut_board(x0, x1, y + 1.35, h, y=y, front=0.75, body=0.12 if n == 2 else 0.0)
+                self.cut_board(x0, x1, y + 1.65, h, y=y, front=0.75, body=0.12 if n == 2 else 0.0)
+                self.fill(x0, x1, y - 0.2, y + 1.65, h, 5, (*self.circuit(a, y + 0.1), *far),
+                          [(-a - 0.05, a, y - 0.2, y + 0.35), (x0, x1, y - 0.2, y)], 16, (), 30)
                 self.track([(-a, y + 0.06), (a, y + 0.06)], h, w=0.12, t=0.03)
+                self.bare([(a, y + 0.07), (a + 0.24, y + 0.34)], h)
                 self.gold(-a, a, y, h)
                 self.flow([(-a, y + 0.03, h + 0.09), (a, y + 0.03, h + 0.09)], 0.045)
                 self.flow([(a, y - 0.12, 0.05), (-a, y - 0.12, 0.05)], 0.045)
-            for x in (-a - 0.7, a + 0.7):
-                self.chip(x, y + (0.0 if n == 0 else 0.62), h, w=1.2, d=1.2, h=0.3)
             self.marks[f"b{n}"] = (-5.2, y, h)
-        self.view = (62, -90, 30.0, (0, 0, 0))
+        self.view = (60, -90, 30.0, (0, 0.3, 0))
 
     def lines_pair(self, x, y, z, a, scale=1.0):
         """E and H lines of two opposite line conductors at y +- a, in the plane at x."""
@@ -232,14 +255,19 @@ class Picture(B.Video):
         self.studio(z=-0.52, sun=1.2)
         t, L = 0.16, 3.0
         E, H = [], []
-        for n, y in enumerate((-1.45, 1.45)):
-            self.slab(0, L, y - 1.3, y + 1.3, 0, t, self.board, 0.0)
+        for n, y in enumerate((-1.64, 1.64)):
+            C.board(self.M, 0, L, y - 1.5, y + 1.5, 0, t)
+            near = (("soic8", 1.3, y + 1.08, 1, "SENSOR"), ("crystal", 0.9, y - 1.05)) if n == 0 else (
+                ("tssop20", 1.5, y + 0.8, 1, "SENSOR"), ("soic8", 1.3, y - 0.75, 1, "AMP"))
+            half = 0.2 if n else 0.62
+            self.fill(0, L, y - 1.5, y + 1.5, t, 11, near, [(0, L, y - half, y + half), (L - 0.35, L, y - 1.5, y + 1.5)], 16 if n else 9, (), 24,
+                      vias=n > 0)
             if n == 0:
                 self.track([(0.1, y - 0.5), (L - 0.1, y - 0.5)], t, w=0.16, t=0.03)
                 self.track([(0.1, y + 0.5), (L - 0.1, y + 0.5)], t, w=0.16, t=0.03)
                 e, h = self.lines_pair(L + 0.03, y, t + 0.02, 0.5)
             else:
-                self.slab(0, L, y - 1.3, y + 1.3, -0.03, 0.0, self.copper, 0.0)
+                self.slab(0, L, y - 1.5, y + 1.5, -0.03, 0.0, self.copper, 0.0)
                 self.track([(0.1, y), (L - 0.1, y)], t, w=0.16, t=0.03)
                 e, h = self.lines_image(L + 0.03, y, t + 0.02, 0.18)
             E, H = E + e, H + h
@@ -261,6 +289,7 @@ class Picture(B.Video):
         self.studio(z=-0.4, sun=2.6)
         h, y = 0.75, 0.2
         if cut:
+            self.slab(-0.6, 0.6, -2.9, 2.9, -0.12, -0.085, self.M["mask"], 0.0)  # the bare board shows in the gap
             for x0, x1 in ((-9.95, -0.1), (0.1, 9.45)):
                 self.slab(x0, x1, -2.95, 2.95, -0.08, 0.0, self.copper, 0.0)
             for s in (-1, 1):
@@ -268,10 +297,15 @@ class Picture(B.Video):
         else:
             self.slab(-9.95, 9.45, -2.95, 2.95, -0.08, 0.0, self.copper, 0.0)
         self.return_lines(cut)
-        self.chip(-8.2, y, h, w=1.2, d=1.2, h=0.36)
-        self.chip(8.4, y, h, w=1.2, d=1.2, h=0.36)
-        self.track([(-7.6, y), (7.8, y)], h, w=0.16)
-        self.flow([(-7.4, y, h + 0.12), (7.6, y, h + 0.12)], 0.05, every=2.6)
+        ends = ((-9.95, -6.5, (("soic8", -7.98, y + 0.19, 1, "CLOCK"), ("usb", -9.65, 1.3, 3, None, True), ("elcap", -9.3, -1.9),
+                               ("tssop20", -7.5, -1.7, 0, "3V3"), ("choke", -7.4, 1.9), ("crystal", -8.9, y))),
+                (6.4, 9.45, (("big", 8.4, y, 0, "MCU"), ("jst4", 9.1, 1.9, 1, None, True), ("soic16", 7.6, -2.1, 0, "DRIVER"),
+                             ("elcap", 7.0, 1.9), ("elcap", 8.95, -1.6))))
+        for x0, x1, parts in ends:  # the board material is drawn only at the two ends
+            C.board(self.M, x0, x1, -2.95, 2.95, 0.02, h)
+            self.fill(x0, x1, -2.95, 2.95, h, 9, parts, [(x0 if x0 > 0 else -7.65, 7.55 if x0 > 0 else x1, y - 0.2, y + 0.25)], 18, (), 40)
+        self.track([(-7.65, y), (7.6, y)], h, w=0.16)
+        self.flow([(-6.4, y, h + 0.12), (6.6, y, h + 0.12)], 0.05, every=2.6)
         for x in (-7.9, 7.6):
             self.via(x, y - 0.35, 0, h, 0.06)
         self.view = (52, -72, 35.0, (-0.1, 0, 0.1))
@@ -287,27 +321,32 @@ class Picture(B.Video):
         """The current loop from a capacitor beside the chip and from one far away."""
         self.studio(z=-0.3, sun=2.6)
         h, x0 = 0.62, -3.6
-        for n, (y, L) in enumerate(((1.9, 0.8), (-1.9, 7.2))):
-            self.cut_board(-6.0, 5.4, y + 1.7, h, y=y, front=0.8)
-            self.chip(x0 - 0.9, y + 0.85, h, w=1.6, d=1.6)
+        for n, (y, L) in enumerate(((2.1, 0.8), (-1.9, 7.2))):
+            self.cut_board(-6.0, 5.4, y + 2.2, h, y=y, front=0.8)
+            self.fill(-6.0, 5.4, y - 0.2, y + 2.2, h, 6 + n,
+                      (("big", x0 - 0.8, y + 0.75, 0, "CHIP"), ("soic16", 2.6, y + 1.5, 0, "DRIVER"), ("tssop20", -1.2, y + 1.35, 0, "RADIO"),
+                       ("elcap", 4.6, y + 1.3), ("choke", 0.6, y + 1.4)),
+                      [(x0, 5.4, y - 0.2, y + 0.55), (-6.0, 5.4, y - 0.2, y)], 20, (), 40)
             self.track([(x0, y + 0.12), (x0 + L, y + 0.12)], h, w=0.22)
             self.gold(x0, x0 + L + 0.52, y, h)
-            self.capacitor(x0 + L + 0.26, y + 0.2, h)
+            self.lib.place("c_big", x0 + L + 0.26, y + 0.26, h, scale=2.3)
             self.via(x0 + L + 0.52, y, 0, h, 0.06)
             self.via(x0, y, 0, h, 0.06)
             self.flow([(x0 + L, y, h + 0.13), (x0 + 0.05, y, h + 0.13)], 0.05, every=min(1.8, 0.8 * L), first=0.3)
             self.flow([(x0, y - 0.13, 0.07), (x0 + L + 0.45, y - 0.13, 0.07)], 0.05, every=min(1.8, 0.8 * L), first=0.5)
             self.marks[f"cap{n}"] = (x0 + L + 0.3, y + 0.2, h + 0.4)
-            self.marks[f"chip{n}"] = (x0 - 0.9, y + 0.85, h + 0.5)
             self.marks[f"loop{n}"] = (x0 + L + 0.52, y, h / 2)
-        self.view = (62, -80, 26.0, (-0.3, 0, 0.2))
+        self.view = (60, -80, 26.0, (-0.3, 0.4, 0.2))
 
     def draw_can(self):
         """A shield can lifted off its chip; a row of vias joins its frame to the ground plane."""
         self.studio(z=-0.4, sun=2.6)
         h, w, d = 0.6, 2.3, 2.0
         self.cut_board(-4.6, 4.6, 3.2, h, y=-d, front=1.2)
-        self.chip(0, 0, h, w=2.0, d=2.0)
+        self.fill(-w + 0.2, w - 0.2, -d + 0.3, d - 0.2, h, 2, (("big", 0, 0, 0, "RADIO"), ("crystal", -1.5, 0.6, 1), ("tssop20", 1.55, -0.6, 1, "AMP")),
+                  (), 10, (), 40)
+        self.fill(w + 0.2, 4.6, -d, 3.2, h, 8, (("soic16", 3.6, 0.6, 1, "MCU"), ("elcap", 3.4, 2.5)), (), 11, (), 30)
+        self.fill(-4.6, -w - 0.2, -d, 3.2, h, 5, (("jst4", -4.3, 1.4, 3, None, True), ("choke", -3.2, -0.6), ("soic8", -3.3, 2.4, 0, "3V3")), (), 11, (), 30)
         for y in (-d + 0.13, d):
             self.track([(-w, y), (w, y)], h, w=0.26)
         for x in (-w, w):
@@ -315,7 +354,7 @@ class Picture(B.Video):
         for k in range(10):
             self.via(-w + 2 * w * k / 9, -d, 0, h, 0.06)
         z = 2.3
-        wall = B.solid("can", "#B7C3C9", rough=0.3, metallic=0.75, emit=0.08)
+        wall = self.M["can"]
         self.slab(-w - 0.06, w + 0.06, -d - 0.06, d + 0.06, z + 1.0, z + 1.08, wall, 0.03)
         for x in (-w, w):
             self.slab(x - 0.04, x + 0.04, -d, d, z, z + 1.02, wall, 0.0)

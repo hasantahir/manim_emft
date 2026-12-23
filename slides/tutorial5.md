@@ -56,7 +56,7 @@ glow: right
 # One Circuit, Three Boards
 
 <div class="mt-3">
-<img :src="'figures3d/tutorial5/boards.webp'" class="fig" style="width: 860px; margin: 0 auto" alt="Three circuit boards side by side. Each has two chips joined by a track. The first board has one copper layer, the second two and the third four. From above the second and third look the same.">
+<img :src="'figures3d/tutorial5/boards.webp'" class="fig" style="width: 860px; margin: 0 auto" alt="Three circuit boards side by side, each full of chips, small parts and connectors, with a bare copper clock track between two of the chips. The first board has one copper layer, the second two and the third four. From above the second and third look the same.">
 </div>
 
 <div class="grid grid-cols-3 text-center text-lg mt-1">
@@ -106,7 +106,7 @@ glow: left
 <div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-2 items-center">
 <div class="pl-4 pr-14">
 
-<Labelled src="figures3d/tutorial5/parts.webp" :width="470" alt="A two-layer circuit board with its layers lifted apart. At the top are two chips joined by copper tracks. Below is a green sheet of insulating board, and at the bottom a full sheet of copper, the ground plane. Two vertical copper posts, the vias, join the top to the ground plane." :labels="[{ text: 'Chip', at: [82, 19], to: [94, 8], side: 'right' }, { text: 'Track', at: [62, 11.5], to: [66, 0], side: 'right' }, { text: 'Board', at: [95, 50], to: [101, 58], side: 'right' }, { text: 'Ground plane', at: [78, 94], to: [84, 101], side: 'right' }, { text: 'Via', at: [30, 38], to: [13, 27], side: 'left' }]" />
+<Labelled src="figures3d/tutorial5/parts.webp" :width="500" alt="A two-layer circuit board covered with parts: a large chip, smaller chips, dozens of small capacitors and resistors, and connectors along the edges. A bare copper track joins the clock chip to the large chip. The ground plane, a full sheet of copper, is pulled away below the board, and copper posts, the vias, join the two." :labels="[{ text: 'Chip', at: [69, 33], to: [78, 3], side: 'right' }, { text: 'Track', at: [45, 31], to: [40, -3], side: 'above' }, { text: 'Capacitor', at: [12.5, 24], to: [5, 8], side: 'above' }, { text: 'Board', at: [80, 77.6], to: [92, 84], side: 'right' }, { text: 'Ground plane', at: [78, 97], to: [86, 101], side: 'right' }, { text: 'Via', at: [30, 58], to: [14, 84], side: 'below' }]" />
 
 </div>
 <div class="flex flex-col gap-3 text-base">
@@ -123,7 +123,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:04 to 0:08. Pass a real board round if you have one; hold it up to the light to see the tracks and vias. The layers are lifted apart in the picture; on a real board they are bonded together.
+Clock 0:04 to 0:08. Pass a real board round if you have one; hold it up to the light to see the tracks and vias. The ground plane is pulled away in the picture; on a real board it is bonded to the underside. Ask students to point to parts they know: the chips, the small capacitors and resistors, the connectors at the edges.
 A one-layer board has no ground plane: 0 V is just another track. A four-layer board has two more copper sheets inside it.
 -->
 
@@ -137,7 +137,7 @@ glow: right
 
 <div class="mt-8">
 
-<Labelled src="figures3d/tutorial5/loop.webp" :width="700" alt="A board cut open along a track. Current flows from the left chip to the right chip along the track, down a via, and back to the left through the ground plane directly below. The area between the two paths is shaded gold." :labels="[{ text: 'Out: along the track', at: [48.6, 14], to: [48.6, -4], side: 'above' }, { text: 'Back: through the ground plane', at: [30, 72], to: [30, 98], side: 'below' }, { text: 'The current loop', at: [48.6, 49] }]" />
+<Labelled src="figures3d/tutorial5/loop.webp" :width="650" alt="A board cut open along a track. Current flows from the left chip to the right chip along the track, down a via, and back to the left through the ground plane directly below. The area between the two paths is shaded gold." :labels="[{ text: 'Out: along the track', at: [48.6, 30], to: [48.6, -4], side: 'above' }, { text: 'Back: through the ground plane', at: [34, 70], to: [34, 100], side: 'below' }, { text: 'The current loop', at: [48.6, 53], side: 'mid' }]" />
 
 </div>
 
@@ -173,7 +173,7 @@ clicks: 1
 <div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-3 items-center">
 <div class="pl-20">
 
-<Labelled src="figures3d/tutorial5/loops.webp" :width="440" alt="Three boards drawn to scale, with the current loop shaded gold. On one layer the return track is 10 millimetres away and the loop is wide. On two layers the ground plane is 1.6 millimetres below the track and the loop is a thin strip. On four layers it is 0.2 millimetres below and the loop can hardly be seen." :labels="[{ text: 'A: 10 mm', at: [8, 13], side: 'left' }, { text: 'B: 1.6 mm', at: [4, 46], side: 'left' }, { text: 'C: 0.2 mm', at: [0, 84], side: 'left' }]" />
+<Labelled src="figures3d/tutorial5/loops.webp" :width="440" alt="Three boards drawn to scale, with the current loop shaded gold. On one layer the return track is 10 millimetres away and the loop is wide. On two layers the ground plane is 1.6 millimetres below the track and the loop is a thin strip. On four layers it is 0.2 millimetres below and the loop can hardly be seen." :labels="[{ text: 'A: 10 mm', at: [10, 24], side: 'left' }, { text: 'B: 1.6 mm', at: [6, 51], side: 'left' }, { text: 'C: 0.2 mm', at: [2, 87], side: 'left' }]" />
 
 <p text-base mt-5>The distances are from the track to its return current. All three boards are drawn to the same scale.</p>
 
@@ -292,12 +292,12 @@ clicks: 1
 <div class="relative mt-1" style="height: 285px">
 <div v-click.hide="1" class="absolute inset-0">
 
-<Labelled src="figures3d/tutorial5/whole.webp" :width="730" alt="A clock track above a whole ground plane. The return current flows in a narrow band directly below the track." :labels="[{ text: 'Clock track', at: [68.3, 41], to: [74, 14], side: 'right' }, { text: 'Return current', at: [26, 40], to: [20, 72], side: 'left' }]" />
+<Labelled src="figures3d/tutorial5/whole.webp" :width="690" alt="A clock track above a whole ground plane. The return current flows in a narrow band directly below the track." :labels="[{ text: 'Clock track', at: [67.7, 45], to: [72, 12], side: 'right' }, { text: 'Return current', at: [31, 41], to: [17, 80], side: 'below' }]" />
 
 </div>
 <div v-click="1" class="absolute inset-0">
 
-<Labelled src="figures3d/tutorial5/cut.webp" :width="730" alt="The same board with a gap across the ground plane. The return current reaches the gap, turns, flows along it to both ends and comes back to the track on the other side." :labels="[{ text: 'Clock track', at: [68.3, 41], to: [74, 14], side: 'right' }, { text: 'Gap', at: [44.6, 70], to: [36, 92], side: 'left' }]" />
+<Labelled src="figures3d/tutorial5/cut.webp" :width="690" alt="The same board with a gap across the ground plane. The return current reaches the gap, turns, flows along it to both ends and comes back to the track on the other side." :labels="[{ text: 'Clock track', at: [67.7, 45], to: [72, 12], side: 'right' }, { text: 'Gap', at: [47, 64], to: [38, 93], side: 'left' }]" />
 
 </div>
 </div>
@@ -317,7 +317,7 @@ It flows around the gap, like traffic around a closed road, and the loop becomes
 
 <!--
 Clock 0:26 to 0:30. Let students draw the path in the air or on paper before the click. The track crosses the gap on the top layer without any trouble; only the way back is broken.
-The pictures show the return current calculated for the KiCad boards of this tutorial at 100 MHz. Each line carries one tenth of the current; the board material is not drawn and the height of the track is exaggerated.
+The pictures show the return current calculated for the KiCad boards of this tutorial at 100 MHz. Each line carries one tenth of the current; the board is drawn only at its two ends, and its thickness is exaggerated.
 Experiment: Britt, Hockanson, Sha, Drewniak, Hubing and Van Doren, IEEE EMC Symposium 1997: about 31 dB more common-mode current on a cable joined to the board, 5 to 50 MHz. The two halves of the plane act as the two arms of an antenna, and the cable makes one arm longer (Lecture 10).
 If asked for a number: the gap adds about 7 nH to the way back, so 10 mA at 100 MHz leaves 44 mV between the two halves.
 -->
@@ -399,12 +399,12 @@ clicks: 1
 
 # Three Faults in a Layout
 
-<div class="relative mt-4" style="height: 280px">
+<div class="relative mt-1" style="height: 300px">
 <div v-click.hide="1" class="absolute inset-0">
-<img :src="'figures/tutorial5/board-faults-open.svg'" class="fig" style="width: 800px; margin: 0 auto" alt="A circuit board from above with three faults to find.">
+<img :src="'figures/tutorial5/board-faults-open.svg'" class="fig" style="width: 770px; margin: 0 auto" alt="A circuit board from above with three faults to find.">
 </div>
 <div v-click="1" class="absolute inset-0">
-<img :src="'figures/tutorial5/board-faults.svg'" class="fig" style="width: 800px; margin: 0 auto" alt="The same board with the three faults circled: a short circuit where a supply track touches the clock track, a break in the supply track to the right-hand chip, and copper at the edge of the board.">
+<img :src="'figures/tutorial5/board-faults.svg'" class="fig" style="width: 770px; margin: 0 auto" alt="The same board with the three faults circled: a short circuit where a supply track touches the clock track, a break in the supply track to the right-hand chip, and copper at the edge of the board.">
 </div>
 </div>
 
@@ -509,7 +509,7 @@ glow: right
 
 <div class="mt-3">
 
-<Labelled src="figures3d/tutorial5/capacitor.webp" :width="580" alt="Two boards cut open. On the first, a capacitor sits right beside the chip and the current loop between them is small. On the second the capacitor is far away and the loop is long." :labels="[{ text: 'Capacitor beside the chip: small loop', at: [41, 21], to: [50, 8], side: 'right' }, { text: 'Capacitor far away: large loop', at: [50, 77], to: [50, 100], side: 'below' }]" />
+<Labelled src="figures3d/tutorial5/capacitor.webp" :width="580" alt="Two boards cut open. On the first, a capacitor sits right beside the chip and the current loop between them is small. On the second the capacitor is far away and the loop is long." :labels="[{ text: 'Capacitor beside the chip: small loop', at: [40, 11], to: [60, -4], side: 'right' }, { text: 'Capacitor far away: large loop', at: [50, 74], to: [50, 101], side: 'below' }]" />
 
 </div>
 
@@ -542,7 +542,7 @@ glow: left
 <div class="grid grid-cols-[1.25fr_1fr] gap-8 mt-1 items-center">
 <div class="pr-16">
 
-<Labelled src="figures3d/tutorial5/can.webp" :width="450" alt="A metal can lifted above a chip on a circuit board. A copper frame around the chip is joined to the ground plane below by a row of closely spaced vias." :labels="[{ text: 'Shield can', at: [73, 26], to: [88, 12], side: 'right' }, { text: 'Row of vias', at: [30, 66], to: [12, 96], side: 'below' }, { text: 'Ground plane', at: [84, 90], to: [92, 100], side: 'below' }]" />
+<Labelled src="figures3d/tutorial5/can.webp" :width="450" alt="A metal can lifted above a chip on a circuit board. A copper frame around the chip is joined to the ground plane below by a row of closely spaced vias." :labels="[{ text: 'Shield can', at: [74, 26], to: [86, 12], side: 'right' }, { text: 'Row of vias', at: [33, 73], to: [16, 97], side: 'below' }, { text: 'Ground plane', at: [82, 90], to: [90, 101], side: 'below' }]" />
 
 </div>
 <div class="flex flex-col gap-4">

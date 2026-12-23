@@ -1,6 +1,7 @@
 # Tutorial 5: the clock circuit as KiCad boards
 
-One clock circuit laid out six times in KiCad 10, to show what a design rule check finds and what it does not.
+One clock circuit laid out six times in KiCad 10, to show what a design rule check finds and what it does not. About
+100 other parts (sensor chips, connectors, lamps, capacitors) fill the board, the same on all six.
 
 | Board (`boards/clock-*.kicad_pcb`) | Ground under the clock track | KiCad 10.0.9 design rule check | `return_path.py` |
 |---|---|---|---|
@@ -16,7 +17,8 @@ One clock circuit laid out six times in KiCad 10, to show what a design rule che
 - `return_current.py` calculates the return current and the loop inductance (needs numpy). The cut adds 7 nH.
 - `geometry.py` (KiCad's Python) and `figures.py` draw the boards from above as TikZ.
 - `current_lines.py` traces the return current (needs contourpy) for the 3D pictures, which
-  `eng3023/blender/t5_pictures.py` renders with Blender.
+  `eng3023/blender/t5_pictures.py` renders with Blender. `eng3023/blender/pcb_models.py` holds the parts, the board
+  materials and an automatic placer for those pictures, ready for use in other scenes.
 
 Run KiCad's check from the command line with `kicad-cli pcb drc boards/clock-2layer-slot.kicad_pcb`.
 The students' copy is `slides/public/handouts/tutorial5-kicad-boards.zip`.
