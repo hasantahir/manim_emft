@@ -15,6 +15,8 @@ import timeline as T
 
 W, H = 1920, 1080
 SRC = sys.argv[1]
+# ffmpeg would convert with the older BT.601 matrix, which turns the red of the electric field orange
+VIDEO = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,noise=c0s=3:c0f=t"
 
 
 def page(kind, i):
@@ -195,7 +197,7 @@ def compose(t):
 def main():
     if sys.argv[2].endswith(".mp4"):
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(T.FPS), "-i", "-",
-               "-i", os.path.join(SRC, "music.wav"), "-vf", "noise=alls=3:allf=t,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "22",
+               "-i", os.path.join(SRC, "music.wav"), "-vf", VIDEO, "-c:v", "libx264", "-preset", "medium", "-crf", "22",
                "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-t", str(T.END), sys.argv[2]]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
