@@ -33,6 +33,8 @@ END = 86.0
 # fast repeat of the shots, half a second each: (shot, seconds into that shot)
 RECAP = [("coupling", 2.6), ("wave", 2.2), ("skin", 0.4), ("slot", 2.4), ("ret", 2.8), ("smith", 1.0), ("cable", 2.5), ("sky", 6.2)]
 
+RECAP_AT = next((a, b) for s, a, b in CUTS if s == "recap")
+
 # (start, end, text, position); position: "low" (lower third) or "mid" (centre of a black screen)
 WORDS = [
     (2.0, 4.6, "This is a motor controller.", "low"),
@@ -94,6 +96,13 @@ NOTES = [
     (62.4, 68.8, "Calculated at 150 MHz, every satellite radiating at the household emission limit. Earth image: NASA"),
 ]
 CARD = (81.4, 86.0)  # closing card
+
+
+def cut_times():
+    """Every change of picture, in seconds; the quick transitions, their lens flares and the sound use it."""
+    t = [a for _, a, _ in CUTS[1:]]
+    a, b = RECAP_AT
+    return sorted(set(t) | {a + BEAT * i for i in range(int((b - a) / BEAT))})
 
 
 def length(shot):

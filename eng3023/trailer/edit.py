@@ -1,4 +1,5 @@
-"""Cut the trailer: 3D frames (shots.py) + words (titles.py) + soundtrack (music.py).
+"""Cut the trailer: 3D frames (shots.py) + words (titles.py) + soundtrack (music.py), with a quick
+transition and a lens flare at every cut.
 
     python edit.py /tmp/tr out.mp4                 the whole film
     python edit.py /tmp/tr stills 12.0 40.5 ...    single frames as PNG files in the folder `stills`"""
@@ -40,6 +41,91 @@ def smooth(x):
     return x * x * (3 - 2 * x)
 
 
+# quick transitions: the camera whips sideways or pushes in, fastest at the cut, where the picture changes
+CUT_AT = T.cut_times()
+BEFORE, AFTER = 0.17, 0.25  # seconds of movement on each side of a cut
+IN_RECAP = {t for t in CUT_AT if T.RECAP_AT[0] < t < T.RECAP_AT[1]}  # half a second apart: smaller and shorter
+
+
+def whip(img, shift, blur):
+    """Picture moved sideways by `shift` pixels, with a motion blur `blur` pixels wide; mirrored past its edge."""
+    big = cv2.copyMakeBorder(img, 0, 0, W - 1, W - 1, cv2.BORDER_REFLECT_101)
+    x = int(round(W - 1 - shift))
+    out = big[:, x:x + W]
+    return cv2.blur(cv2.blur(out, (blur | 1, 1)), (max(blur // 2, 1) | 1, 1)) if blur > 2 else out.copy()
+
+
+def push(img, scale, blur):
+    """Picture scaled about its centre, blurred along the radius over a range of scales 1 to 1 + `blur`."""
+    def zoom(im, s):
+        return cv2.warpAffine(im, np.float32([[s, 0, (1 - s) * W / 2], [0, s, (1 - s) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    out = zoom(img, scale)
+    for i in range(1, 5):  # each pass doubles the number of averaged pictures
+        if blur > 0.004:
+            out = cv2.addWeighted(out, 0.5, zoom(out, 1 + blur / 2 ** i), 0.5, 0)
+    return out
+
+
+def moved(img, t):
+    """The picture with the movement of the nearest cut."""
+    i = min(range(len(CUT_AT)), key=lambda j: abs(CUT_AT[j] - t))
+    u = t - CUT_AT[i]
+    size = 0.6 if CUT_AT[i] in IN_RECAP else 1.0
+    a, b = BEFORE * size, AFTER * size
+    if not -a < u < b:
+        return img
+    # p rises to 1 at the cut; `speed` is the change of p**3 during one frame
+    p, width = (1 + u / a, a) if u < 0 else (1 - u / b, b)
+    speed = min(3 * p * p / (width * T.FPS), 1)
+    if i % 3 == 2:  # push in: the old picture grows, the new one arrives from small to full size
+        return push(img, 1 + 0.55 * size * p ** 3 if u < 0 else 1 - 0.32 * size * p ** 3, 0.4 * size * speed)
+    way = 1 if i % 3 == 0 else -1
+    return whip(img, way * (1 if u < 0 else -1) * 0.8 * size * W * p ** 3, int(0.42 * size * W * speed))
+
+
+# lens flare, drawn at half size: a bright point that crosses the upper third during the cut
+FX, FY = np.meshgrid(np.arange(W // 2, dtype=np.float32), np.arange(H // 2, dtype=np.float32))
+ICE, WHITE, WARM = (1.0, 0.93, 0.84), (1.0, 1.0, 1.0), (0.80, 0.91, 1.0)  # blue, green, red
+# reflections inside the lens: (place on the line through the picture centre, radius, strength, tint)
+GHOSTS = [(0.45, 26, 0.10, WARM), (0.72, 12, 0.16, ICE), (1.25, 44, 0.07, ICE), (1.55, 18, 0.13, WARM), (1.95, 78, 0.06, WARM), (2.3, 34, 0.08, ICE)]
+
+
+def flare(t):
+    """8-bit light to add to the picture at time t, or None."""
+    best = (0.004, None)
+    for i, c in enumerate(CUT_AT):
+        u = t - c
+        size = 0.55 if c in IN_RECAP else 1.0
+        k = size * (np.exp(-(u / 0.075) ** 2) if u < 0 else np.exp(-(u / (0.17 if size < 1 else 0.24)) ** 1.6))
+        best = max(best, (k, i), key=lambda v: v[0])
+    k, i = float(best[0]), best[1]
+    if i is None:
+        return None
+    u = t - CUT_AT[i]
+    way = 1 if i % 2 == 0 else -1
+    x0 = float(W / 4 + way * W / 2 * (-0.06 + 0.62 * np.tanh(2.2 * u)))
+    y0 = H / 2 * (0.27 + 0.07 * ((i * 5) % 4 - 1.5) / 1.5)
+    dx, dy = FX - x0, FY - y0
+    r = cv2.magnitude(dx, dy)
+    out = np.zeros((H // 2, W // 2, 3), np.float32)
+    turn = cv2.phase(dx, dy)
+    rays = 0.5 + 0.5 * np.cos(6 * turn + 0.6 * i) ** 9
+    core = 1.5 * np.exp(-(r / (6 + 7 * k)) ** 2) + 0.75 * k * np.exp(-r / 26) + 0.36 * k * np.exp(-r / 75) * (0.6 + 0.7 * rays) + 0.16 * k * np.exp(-r / 260)
+    line = 0.95 * np.exp(-np.abs(dy) / 1.7 - (dx / (420 * (0.35 + 0.65 * k))) ** 2) + 0.16 * np.exp(-np.abs(dy) / 9 - (dx / 300) ** 2)
+    for tint, light in ((WHITE, core), (ICE, line)):
+        out += light[:, :, None] * np.float32(tint)
+    for channel, radius in enumerate((168, 175, 182)):  # a thin ring, its colours slightly apart as in glass
+        out[:, :, channel] += 0.06 * np.exp(-((r - radius) / 8) ** 2)
+    for place, radius, strength, tint in GHOSTS:
+        gx, gy = x0 + place * (W / 4 - x0), y0 + place * (H / 4 - y0)
+        d = np.hypot(FX - gx, FY - gy) / radius
+        disc = np.clip((1 - d) * radius / 2.5, 0, 1) * (0.55 + 0.45 * d ** 4)
+        out += (strength * disc)[:, :, None] * np.float32(tint)
+    grain = np.random.default_rng(int(t * T.FPS)).random((H // 2, W // 2, 1), np.float32)  # hides steps in the soft glow
+    out = np.clip(255 * k * out + grain * (out > 0.002) - 0.5, 0, 255).astype(np.uint8)
+    return cv2.resize(out, (W, H), interpolation=cv2.INTER_LINEAR)
+
+
 def frame_of(shot, s):
     n = int(round(T.length(shot) * T.FPS))
     img = cv2.imread(os.path.join(SRC, shot, f"{min(int(round(s * T.FPS)), n - 1):04d}.png"))
@@ -62,12 +148,6 @@ def picture(t):
         img = frame_of(shot, t - a)
         if shot == "product":
             gain = smooth(t / 1.5)
-        if shot == "hero":
-            gain = smooth((t - a) / 0.6) * smooth((b - t) / 0.5)
-        if shot == "emission":
-            gain = smooth((t - a) / 0.25) * smooth((b - t) / 0.35)
-        if shot in ("cable", "sky"):
-            gain = smooth((b - t) / 0.2) if shot == "cable" else smooth((t - a) / 0.3)
     # halo round the bright field lines, made at quarter size
     small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     bright = cv2.subtract(small, (70, 70, 70, 0))
@@ -79,8 +159,10 @@ def picture(t):
 
 def compose(t):
     img = picture(t)
-    if img is None:
-        img = np.zeros((H, W, 3), np.uint8)
+    img = np.zeros((H, W, 3), np.uint8) if img is None else moved(img, t)
+    light = flare(t)
+    if light is not None:
+        img = cv2.add(img, light)
     dark = max([smooth((t - a) / 0.3) * smooth((b - t) / 0.3) for a, b, _, p, _ in LAYERS if p in ("low", "note") and a <= t < b] or [0])
     if dark > 0:
         y0 = 700

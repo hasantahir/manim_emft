@@ -12,8 +12,8 @@ question, three problems from the tutorials, and the course title. 1920 x 1080, 
 | `geometry.py` | The 15 cm trace and the parts on the board, shared by the two files above and `shots.py`. |
 | `render.sh` | Renders the shots; finished frames are kept, so it can be stopped and restarted. |
 | `titles.py` | Typesets the words with XeLaTeX (Inter). |
-| `music.py` | Synthesises the soundtrack with numpy. It is original, so no licence is needed. |
-| `edit.py` | Puts frames, words and sound together. |
+| `music.py` | Synthesises the soundtrack with numpy: a theme for Highland bagpipes with drones, pipe-band drums and low strings. The tune is original and nothing is recorded, so no licence is needed. `--stems` also writes pipes, drums and strings separately. |
+| `edit.py` | Puts frames, words and sound together, with a quick transition and a lens flare at every cut. |
 | `earth.jpg` | Surface of the Earth: NASA Blue Marble Next Generation (free to reuse, credit "NASA", which is in the small print of that shot), from the PyPI package `basemap-data`. |
 
 The shots also use `bl_common.py` and `t4_models.py` from `../blender/`.
@@ -40,6 +40,14 @@ for f in shots/*.mkv; do s=$(basename "$f" .mkv); mkdir -p /tmp/tr/$s; ffmpeg -i
 
 After a change of wording only `titles.py` and `edit.py` have to run again (a few minutes).
 `python edit.py /tmp/tr stills 12.0 40.5` writes single frames for checking.
+
+## Transitions and lens flares
+
+`edit.py` adds them to the finished frames, so they need no new render. At each cut the picture whips sideways or
+pushes in for 0.17 s before and 0.25 s after the change (`BEFORE`, `AFTER`). The flare is white because red, blue and
+amber have a meaning in the shots; `GHOSTS` lists its lens reflections. In the fast repeat near the end the
+cuts are 0.5 s apart, so both are smaller there: keep below three flashes per second for viewers with photosensitive epilepsy.
+The sound accents in `music.py` use the same list of cuts (`cut_times` in `timeline.py`).
 
 ## Textures and data
 
