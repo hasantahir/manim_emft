@@ -3,8 +3,8 @@
 
 The tube is cut away. Each dynode multiplies by sqrt(10) = 3.16, so the gain is 1e5; at most NMAX electrons are
 drawn per stage and the overlay gives the true mean number. Flight times are stretched and shorten along the
-tube so that the last stages do not take too long. The two scans use 0.4 um pixels, a 1 um image of the bead and
-independent Gaussian noise with the signal-to-noise ratios of 1 nW of light at 560 nm with 0.55 % modulation in
+tube so that the last stages do not take too long. The two scans show the same 1 um bead with
+Gaussian noise smoothed to 0.6 um and the signal-to-noise ratios of 1 nW of light at 560 nm with 0.55 % modulation in
 a bandwidth of 100 Hz: 1.1 (thermal noise of the resistor) and 5.7 (shot noise). Both have the same height scale
 relative to the signal. Overlay: t7_overlays.py::PhotomultiplierGainOverlay."""
 
@@ -25,7 +25,6 @@ XK, XA = -4.6, 4.75  # photocathode, anode
 NMAX = 90
 NPT = 14
 XS = 21.0  # centre of the scans
-N = 36  # pixels per side
 
 
 def dynode(k):
@@ -91,17 +90,18 @@ class PhotomultiplierGain(C.Studio):
         self.balls = B.Dyn("balls", amber)
         self.photon = B.Dyn("photon", B.solid("photon", C.GREEN, rough=0.4, emit=0.4))
         # ---- scans
-        self.r1 = C.Relief(M, "scan_pd", (XS - 4.9, 0, 3.7), 7.6, N, 1.2)
-        self.r2 = C.Relief(M, "scan_pmt", (XS + 4.9, 0, 3.7), 7.6, N, 1.2)
-        bead = C.bead_image(N, 0.4, 1.15)
-        noise = np.random.default_rng(11).normal(size=(2, N, N))
+        self.r1 = C.Relief(M, "scan_pd", (XS - 4.9, 0, 3.7), 7.6, C.NS, 1.1)
+        self.r2 = C.Relief(M, "scan_pmt", (XS + 4.9, 0, 3.7), 7.6, C.NS, 1.1)
+        bead = C.bead_image()
+        noise = C.smooth_noise(np.random.default_rng(12), 2)
         self.v1, self.v2 = bead + noise[0] / TL.SNR_PD, bead + noise[1] / TL.SNR_PMT
 
     @staticmethod
     def scan(v, t, span):
-        """Pixels already measured, line by line along x."""
-        x = min(max((t - span[0]) / (span[1] - span[0]), 0.0), 1.0) * N
-        w = np.clip(x - np.arange(N), 0, 1)[None, :]
+        """Part already measured: the scan moves from front to back with a soft edge."""
+        x = min(max((t - span[0]) / (span[1] - span[0]), 0.0), 1.0) * (C.NS + 8)
+        w = np.clip((x - np.arange(C.NS)) / 8, 0, 1)[None, :]
+        w = w * w * (3 - 2 * w)
         return v * w
 
     def state(self, t):

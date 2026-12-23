@@ -2,12 +2,12 @@
 the pulses off and on; the difference of the two frames, averaged over many pairs, shows the bead.
 
 Numbers follow the photothermal microscope this tutorial is built on: 1 um beads, pulses at 40 Hz and a camera at
-80 frames/s, a fluorescence change of 0.55 % and 500 averaged pairs. Assumed: 13 000 detected photons per pixel and
-frame at the bead, shot noise only, 0.4 um pixels, and a background of 25 % of the bead that has the same noise
-law. Frames are drawn on the scale of the bead's fluorescence, differences on the scale of its change (about
-90 times larger). The difference is off minus on, so the bead, which
-dims when it is warm, comes out positive. Each averaged image is
-drawn from the running mean of the same random frames, so the noise shrinks as it does in a real measurement.
+80 frames/s, a fluorescence change of 0.55 % and 500 averaged pairs. Assumed: 13 000 detected photons per frame in one
+resolution width at the bead, shot noise only, images smoothed to 0.6 um, and a background of 25 % of the bead
+that has the same noise law. Frames are drawn on the scale of the bead's light, differences on the scale of its
+change (60 times larger). The difference is off minus on, so the bead, which dims when it is warm, comes out
+positive. Each averaged image is the running mean of the same random frames, so the noise shrinks as it does in a
+real measurement; between two counts the picture is interpolated.
 Overlay: t7_overlays.py::HotColdPairOverlay."""
 
 import math
@@ -22,7 +22,6 @@ import t4_models as P  # noqa: E402
 import t7_common as C  # noqa: E402
 from tl_t7 import Pair as TL, prog  # noqa: E402
 
-N = 36  # pixels per side
 X2, X3 = 25.0, 52.0  # centres of the frame pair and of the difference
 ZB, RB = 2.35, 0.8  # bead centre and radius
 BACK = 0.25  # background relative to the bead
@@ -54,17 +53,18 @@ class HotColdPair(C.Studio):
         B.static("obj", [B.tube([(0, 0, 5.4), (0, 0, 6.1)], 1.55, sides=60), B.tube([(0, 0, 6.1), (0, 0, 7.6)], 1.9, sides=60)], M["dark"])
         B.static("obj_ring", [B.tube([(0, 0, 6.35), (0, 0, 6.55)], 1.94, sides=60)], M["gold"])
         # ---- the two frames and the difference
-        self.r_off = C.Relief(M, "frame_off", (X2 - 4.9, 0, 2.2), 7.6, N, 2.6)
-        self.r_on = C.Relief(M, "frame_on", (X2 + 4.9, 0, 2.2), 7.6, N, 2.6)
-        self.r_diff = C.Relief(M, "difference", (X3, 0, 4.6), 9.6, N, 1.3)
-        bead = C.bead_image(N, 0.4, 1.15)
+        self.r_off = C.Relief(M, "frame_off", (X2 - 4.9, 0, 2.2), 7.6, C.NS, 2.73)
+        self.r_on = C.Relief(M, "frame_on", (X2 + 4.9, 0, 2.2), 7.6, C.NS, 2.73)
+        self.r_diff = C.Relief(M, "difference", (X3, 0, 4.6), 9.6, C.NS, 0.9)
+        bead = C.bead_image()
         self.mean = BACK + (1 - BACK) * bead
-        rng = np.random.default_rng(5)
+        rng = np.random.default_rng(11)
         s = np.sqrt(self.mean / TL.PHOTONS)
-        self.n_off, self.n_on = (rng.normal(size=(TL.PAIRS, N, N)) * s for _ in range(2))
+        self.n_off, self.n_on = C.smooth_noise(rng, 2) * s
         # difference of each pair in units of the bead's change, and its running sum
-        d = (TL.CONTRAST * bead + self.n_off - self.n_on) / TL.CONTRAST
-        self.cum = np.cumsum(d, 0)
+        d = C.smooth_noise(rng, TL.PAIRS) * (math.sqrt(2) * s / TL.CONTRAST).astype(np.float32)
+        d[0] = (self.n_off - self.n_on) / TL.CONTRAST
+        self.cum = np.cumsum(d + bead.astype(np.float32), 0)
         self.bead = bead
         print("SNR one pair %.2f, %d pairs %.1f" % (TL.snr(1), TL.PAIRS, TL.snr(TL.PAIRS)))
 
@@ -80,7 +80,7 @@ class HotColdPair(C.Studio):
         if TL.PAN2[1] < t < TL.SUB[0]:
             return "flat"
         if t > TL.SUB[1]:
-            return TL.pairs(t)
+            return round(TL.pairs_exact(t), 3)
         return None
 
     def update(self, t, geometry=True):
@@ -94,10 +94,12 @@ class HotColdPair(C.Studio):
             return
         g = self.on(t)
         B.fade_material(self.m_ir, g)
-        self.r_off.set(self.mean + self.n_off[0])
-        self.r_on.set(self.mean + self.n_on[0] - TL.CONTRAST * self.bead)
-        n = TL.pairs(t)
-        self.r_diff.set(self.cum[n - 1] / n * prog(t, TL.SUB))
+        self.r_off.set(self.mean + self.n_off)
+        self.r_on.set(self.mean + self.n_on - TL.CONTRAST * self.bead)
+        x = TL.pairs_exact(t)
+        n = min(int(x), TL.PAIRS - 1)
+        a, b = self.cum[n - 1] / n, self.cum[n] / (n + 1)
+        self.r_diff.set((a + (b - a) * (x - n)) * prog(t, TL.SUB))
 
     def labels(self, t):
         return {"ir": (1.55, -0.6, 0.55), "bead": (RB, 0.0, ZB), "obj": (1.9, 0.0, 6.4), "off": (X2 - 4.9, -3.9, 2.2), "on": (X2 + 4.9, -3.9, 2.2),

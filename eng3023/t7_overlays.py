@@ -220,7 +220,7 @@ class HotColdPairOverlay(T7):
         self.drop(a, b)
         self.until(c[2])
         self.say(r"Subtract one picture from the other: the small change is hidden by random noise.")
-        d = self.follow(S.bg(S.T(r"difference, vertical scale enlarged 90 times", 27), 0.9), "diff", (0.0, -0.5))
+        d = self.follow(S.bg(S.T(r"difference, vertical scale enlarged 60 times", 27), 0.9), "diff", (0.0, -0.5))
         x = -5.35
         pairs = self.readout(lambda: TL.pairs(now()), (-5.0, 2.72), units=[(1e9, 1, 0, r"")])
         snr = self.readout(lambda: TL.snr(TL.pairs(now())), (-4.85, 1.42), units=[(1, 1, 2, r""), (1e9, 1, 1, r"")])

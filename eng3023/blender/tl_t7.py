@@ -106,7 +106,7 @@ class Pair:
     """T7-1: photothermal bead, hot and cold frames, difference and averaging."""
 
     CONTRAST, PAIRS = 0.0055, 500
-    PHOTONS = 13000  # detected per pixel and frame at the bead: SNR 10 after 500 pairs
+    PHOTONS = 13000  # detected per resolution width and frame at the bead: SNR 10 after 500 pairs
     CAPS = (0.0, 6.4, 13.0, 19.4, 26.0)
     PAN1, PAN2 = (5.6, 7.8), (12.4, 14.4)
     SUB = (14.6, 16.6)  # the difference of one pair rises
@@ -116,10 +116,13 @@ class Pair:
     PULSE = 1.6  # s of video per on/off cycle of the 40 Hz infrared beam
 
     @classmethod
-    def pairs(cls, t):
+    def pairs_exact(cls, t):
         """Number of averaged pairs, growing evenly on a logarithmic scale."""
-        x = min(max((t - cls.AVG[0]) / (cls.AVG[1] - cls.AVG[0]), 0.0), 1.0)
-        return int(round(cls.PAIRS ** ease(x)))
+        return cls.PAIRS ** ease((t - cls.AVG[0]) / (cls.AVG[1] - cls.AVG[0]))
+
+    @classmethod
+    def pairs(cls, t):
+        return int(cls.pairs_exact(t) + 1e-6)
 
     @classmethod
     def snr(cls, n):

@@ -68,7 +68,7 @@ def pmt_module(M, parent, s=1.0, window=None):
 
 
 class Relief:
-    """Scan or camera image drawn as a height surface, one vertex per pixel, with a frame at zero level."""
+    """Scan or camera image drawn as a smooth height surface on n x n points, with a frame at zero level."""
 
     STOPS = [(-0.5, "#ECEFF1"), (0.15, "#CFD8DC"), (0.5, "#7CB67F"), (1.0, "#2E7D32"), (1.6, "#1B5E20")]
 
@@ -88,8 +88,22 @@ class Relief:
         self.sheet.set(X, B.colour_ramp(np.clip(v if colour is None else colour, -0.5, 1.6), self.STOPS))
 
 
-def bead_image(n, pitch, fwhm, at=(0.0, 0.0)):
-    """Unit-height Gaussian image of a bead on an n x n grid with pixels of size `pitch` (same units as fwhm)."""
-    g = (np.arange(n) - (n - 1) / 2) * pitch
+FOV = 7.0  # um, side of every image
+RES_UM = 0.6  # um, full width at half maximum of the smoothing applied to the noise
+NS = 200  # points per side: 17 per resolution width, so that the surfaces have no visible corners
+
+
+def bead_image(fwhm=1.15):
+    """Unit-height Gaussian image of the bead in the middle of the field of view."""
+    g = np.linspace(-FOV / 2, FOV / 2, NS)
     x, y = np.meshgrid(g, g, indexing="ij")
-    return np.exp(-4 * np.log(2) * ((x - at[0]) ** 2 + (y - at[1]) ** 2) / fwhm ** 2)
+    return np.exp(-4 * np.log(2) * (x ** 2 + y ** 2) / fwhm ** 2)
+
+
+def smooth_noise(rng, count):
+    """`count` images of Gaussian noise with unit standard deviation, smoothed to the resolution RES_UM."""
+    f = np.fft.rfft2(rng.standard_normal((count, NS, NS), dtype=np.float32))
+    k0, k1 = np.fft.fftfreq(NS, FOV / NS)[:, None], np.fft.rfftfreq(NS, FOV / NS)[None, :]
+    sigma = RES_UM / 2.3548
+    v = np.fft.irfft2(f * np.exp(-2 * (np.pi * sigma) ** 2 * (k0 ** 2 + k1 ** 2)), s=(NS, NS))
+    return (v / np.sqrt(np.mean(v ** 2))).astype(np.float32)

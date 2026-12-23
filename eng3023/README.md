@@ -146,7 +146,7 @@ signal-to-noise ratio. These videos exist only as Blender versions (table below)
 | T7-3 | Pickup of a wireless charger's field by a cable loop | 63 uV for 10 cm^2, 0.63 uV for a twisted pair |
 | T7-4 | A thin aluminium shield at 50 Hz and at 100 kHz | shielding 0.85 dB and 71 dB |
 
-The charger field (0.1 uT), loop area, light level (1 nW), bandwidth (100 Hz) and photon count per pixel are
+The charger field (0.1 uT), loop area, light level (1 nW), bandwidth (100 Hz) and photon count per frame are
 assumed values; each script states its assumptions in its docstring.
 
 ## Blender 3D layer
