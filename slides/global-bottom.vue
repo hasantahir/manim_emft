@@ -22,8 +22,6 @@ const parts = computed<string[]>(() => (configs as any).parts ?? [])
 if (typeof document !== 'undefined') {
   document.documentElement.dataset.block = String((configs as any).block ?? '')
 }
-// Cover and closing slide have the glow but no footer.
-const showGlow = computed(() => showChrome.value || ['cover', 'end'].includes(String(fm.value.layout ?? '')))
 const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 </script>
 
@@ -34,7 +32,7 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
     </filter>
   </svg>
   <Transition name="chrome">
-    <GlowLayer v-if="showGlow" />
+    <GlowLayer v-if="showChrome" />
   </Transition>
   <div class="lec-chrome" aria-hidden="true">
     <Transition name="chrome">

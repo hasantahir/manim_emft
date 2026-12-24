@@ -42,14 +42,14 @@ Every slide's speaker notes begin with its clock window; the windows of a lectur
 
 ## University theme
 
-The Slidev theme is the one of the UESTC(HN) 1005 decks: soft glow, blurred reveals, gradient bar, lecture map,
+The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, vivid glow, blurred reveals, gradient bar, lecture map,
 pills and markers. Only its colours, font, logo and wording follow the University.
 
-* **Colours**: four palette colours per deck, tinted where needed: University Blue for text, light yellow for the
-  page, the markers and half of the glow, and one dark and one light colour for the course block, chosen by
+* **Colours**: four palette colours per deck, tinted where needed: University Blue for text, the cover and the
+  closing slide, light yellow for the markers and half of the glow, and one dark and one light colour for the course block, chosen by
   `block:` in the headmatter (tokens at the top of `style.css`).
 * **Glow**: `glow: left | right | top | bottom | center` in a slide's frontmatter places it; `glowOpacity` sets its
-  strength (0.2 by default). It is also in the PDF export.
+  strength (0.36 by default). It is also in the PDF export.
 * **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
   `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
   recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
