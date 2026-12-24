@@ -188,31 +188,47 @@ glow: left
 
 <div class="eyebrow">Complex propagation · A lossy medium</div>
 
-# Attenuation in decibels
+# Attenuation in nepers and decibels
 
 <div class="mt-0 text-center">
-<img :src="'figures3d/lecture5/lossy-wave-3d.webp'" class="fig" style="height: 225px" alt="A 3D view of a plane wave entering a lossy medium through a framed entry face, over two wavelengths. Red electric field arrows and blue magnetic field arrows become shorter with depth between grey envelope curves. The magnetic field lags the electric field slightly. A black marker shows the depth where the amplitude has fallen to 1/e.">
+<img :src="'figures3d/lecture5/lossy-wave-3d.webp'" class="fig" style="height: 205px" alt="A 3D view of a plane wave entering a lossy medium through a framed entry face, over two wavelengths. Red electric field arrows and blue magnetic field arrows become shorter with depth between grey envelope curves. The magnetic field lags the electric field slightly. A black marker shows the depth where the amplitude has fallen to 1/e.">
 </div>
 
-<div class="grid grid-cols-2 gap-10 mt-1">
-<div text-base>
+<div class="grid grid-cols-[1fr_1.05fr_1.1fr] gap-7 mt-1" text-base>
+<div>
 
-$$20\log_{10}\frac{|E(0)|}{|E(z)|} = 20\log_{10}\!\left(e^{\alpha z}\right) = 8.69\,\alpha z\ \text{ dB}$$
+<div class="label">Nepers: natural logarithm</div>
+
+$$\ln\frac{|E(0)|}{|E(z)|} = \alpha z\ \text{ Np}$$
+
+$1\ \text{Np}$: the amplitude falls to $e^{-1} = 37\%$.
 
 </div>
-<div text-base>
+<div>
 
-After a depth of $1/\alpha$ the amplitude is $e^{-1} = 37\%$. That is always $8.69\ \text{dB}$.
+<div class="label">Decibels</div>
 
-<span class="hfield">$\vec{H}$</span> lags behind <span class="efield">$\vec{E}$</span> by the angle $\theta_\eta$.
+$$20\log_{10}\!\left(e^{\alpha z}\right) = 8.69\,\alpha z\ \text{ dB}$$
+
+So $1\ \text{Np} = 8.69\ \text{dB}$.
+
+</div>
+<div>
+
+<div class="label">Physical meaning</div>
+
+$\alpha$ is the number of nepers per metre. **Every** distance $1/\alpha$ costs the same $1\ \text{Np}$, however weak the wave already is. <span class="hfield">$\vec{H}$</span> lags behind <span class="efield">$\vec{E}$</span> by the angle $\theta_\eta$.
 
 </div>
 </div>
 
 <!--
 Clock 0:14 to 0:17 (3 min).
-Read the picture: the grey lines are the envelope, the black marker is at the depth 1 over alpha.
+Read the picture: the grey lines are the envelope, the black marker is at the depth 1 over alpha, so the loss up to the marker is 1 Np.
+The neper comes from the solution of the wave equation, because the solution is an exponential. The decibel comes from measurement, because receivers show it. Calculate in nepers, then multiply by 8.69.
 8.69 is 20 log10(e). It is worth deriving once, because the whole shielding calculation of Lecture 6 uses it.
+Losses in dB or in nepers add when a wave passes through several layers. The amplitude ratios multiply.
+Quick check: a field that falls by a factor of 10 000 has lost 80 dB, or 9.2 Np.
 The picture is drawn for a loss tangent of 0.3.
 -->
 
@@ -649,3 +665,22 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: Reflection and shielding</div>
+
+---
+part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Backup · Live notebook</div>
+
+# Plane wave in a lossy medium
+
+<Notebook name="l5_lossy_wave" title="Plane wave in a lossy medium" />
+
+<!--
+Not part of the 50 minutes.
+For questions, for a lecture that ends early, or for students at home.
+Start with seawater at 100 MHz. Lower the frequency to 1 kHz: the loss tangent rises above 100 and the angle of eta goes to 45 degrees. Change to copper at 1 MHz and read a skin depth of 66 um. Move omega t to show H lagging behind E.
+The notebook uses 3.82e7 S/m for aluminium. The lecture uses 3.5e7 S/m, so the skin depths differ by about 4 percent.
+Click into the notebook to use it. PageDown and PageUp still change slides, and Escape returns to the slides. Python starts one slide earlier. The first start needs the internet and takes 10 to 20 seconds. Without internet: marimo run notebooks/l5_lossy_wave.py on the lecture PC.
+-->

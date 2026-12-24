@@ -768,3 +768,22 @@ chrome: false
 <h1 class="cv-title">Thank you. <span>Questions?</span></h1>
 
 <div class="cv-sub">Next: Plane waves in lossy media</div>
+
+---
+part: 3
+glow: bottom
+---
+
+<div class="eyebrow">Backup · Live notebook</div>
+
+# Pulse at a dielectric boundary
+
+<Notebook name="l4_fdtd_wave" title="1D FDTD leapfrog wave entering a dielectric" />
+
+<!--
+Not part of the 50 minutes.
+For questions, for a lecture that ends early, or for students at home.
+Step the clock with the Step control until the pulse reaches the slab. Ask first: will the reflected pulse be upright or inverted, and how large? Then read the reflection coefficient, -1/3, and the transmission coefficient, 2/3, from the dotted lines. Lecture 6 derives both. eta0 H is twice E inside the slab, because the wave impedance there is 188 ohm.
+Then set the Courant number to 1.02 and run to n = 600. The calculation becomes unstable, because the wave would have to cross more than one cell in one time step.
+Click into the notebook to use it. PageDown and PageUp still change slides, and Escape returns to the slides. Python starts one slide earlier. The first start needs the internet and takes 10 to 20 seconds. Without internet: marimo run notebooks/l4_fdtd_wave.py on the lecture PC.
+-->

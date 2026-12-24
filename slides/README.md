@@ -7,16 +7,16 @@ Manim and Blender animations of this repository.
 
 | Deck | File | Slides | Videos | Script suffix |
 |---|---|---|---|---|
-| Lecture 1: Introduction to EMC | `lecture1.md` | 21 | 2 | `l1` |
+| Lecture 1: Introduction to EMC | `lecture1.md` | 22 | 2 | `l1` |
 | Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 18 | 4 | `l2` |
 | Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 18 | 1 | `l3` |
-| Lecture 4: Plane waves in lossless media | `lecture4.md` | 17 | 2 | `l4` |
-| Lecture 5: Lossy media and skin depth | `lecture5.md` | 15 | 1 | `l5` |
-| Lecture 6: Reflection and shielding | `lecture6.md` | 17 | 2 | `l6` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 18 | 2 | `l4` |
+| Lecture 5: Lossy media and skin depth | `lecture5.md` | 16 | 1 | `l5` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 18 | 2 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 17 | 2 | `l7` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 19 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
-| Lecture 8: Smith chart and matching | `lecture8.md` | 15 | 2 | `l8` |
+| Lecture 8: Smith chart and matching | `lecture8.md` | 17 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
 | Lecture 9: Antennas I, current to radiation | `lecture9.md` | 17 | 2 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 18 | 2 | `l10` |
@@ -100,6 +100,7 @@ that is 8 dB over the CISPR 32 Class B limit at 30 MHz. All its numbers are calc
   kit and the procedure.
 * **Summary**: the result for the product and the question of the next lecture, then an
   **exam practice** question.
+* **Backup** (Lectures 4 to 8, after the closing slide): the live notebook of the lecture.
 
 ## Adding a lecture
 
