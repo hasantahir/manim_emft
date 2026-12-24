@@ -29,16 +29,16 @@
   --light-pink: #E98BAF;  --light-blue: #4DBBC6;
   --gold: #F2D25C; --gold-rgb: 242 210 92;   /* light yellow */
 
-  /* Course block: accent text (dark), glow (light). Lecture blocks change these below. */
+  /* Course block: accent text (dark), glow (light), and the glow colour lightened for text in dark mode. */
   --accent-text: var(--dark-purple); --accent-rgb: 76 38 131;
-  --glow: var(--light-blue); --glow-2: var(--gold);
+  --glow: var(--light-blue); --glow-text: #7FCED6; --glow-2: var(--gold);
   --accent: var(--glow);
 
   --sand: var(--gold); --sky: var(--glow); --cyan: var(--glow);
   --good: #405D18; --good-text: #405D18;
   --bad: #A60367;  --bad-text: #A60367; --bad-rgb: 166 3 103;   /* dark pink: errors only */
   --pink: #A60367; --rose: #A60367;
-  --e-field: #C62828;        /* physics colours: course rule, not brand accents */
+  --e-field: #B01C1C;        /* physics colours: course rule, not brand accents */
   --h-field: #005398;
 
   --footer: linear-gradient(90deg, #011451 0%, var(--glow) 55%, var(--gold) 100%);
@@ -47,12 +47,12 @@
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
 }
 
-html[data-block="1"] { --glow: var(--light-pink); }
-html[data-block="2"] { --glow: var(--light-purple); }
+html[data-block="1"] { --glow: var(--light-pink); --glow-text: #EFACC5; }
+html[data-block="2"] { --glow: var(--light-purple); --glow-text: #BEBBDC; }
 html[data-block="3"] { --glow: var(--light-blue); }
-html[data-block="4"] { --glow: var(--light-green); --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
+html[data-block="4"] { --glow: var(--light-green); --glow-text: #A4D299; --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
 html[data-block="5"] { --glow: var(--light-blue); --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
-html[data-block="6"] { --glow: var(--light-pink); }
+html[data-block="6"] { --glow: var(--light-pink); --glow-text: #EFACC5; }
 
 /* Dark mode: the same glow on University Blue. Press D. */
 html.dark {
@@ -65,10 +65,10 @@ html.dark {
   --ink-muted: rgb(255 255 255 / 84%);
   --ink-faint: rgb(255 255 255 / 12%);
   --glow-2: var(--glow);      /* yellow over University Blue turns brown */
-  --accent-text: color-mix(in srgb, var(--glow) 72%, white); --accent-rgb: 255 255 255;
+  --accent-text: var(--glow-text); --accent-rgb: 255 255 255;
   --good: #81C071; --good-text: #81C071;
   --bad: #E98BAF; --bad-text: #E98BAF; --bad-rgb: 233 139 175; --pink: #E98BAF; --rose: #E98BAF;
-  --e-field: #FF9493; --h-field: #7FBBFF;
+  --e-field: #FF9493; --h-field: #A3CFFF;
   --footer: linear-gradient(90deg, #FFFFFF 0%, var(--glow) 45%, var(--gold) 100%);
 }
 html.dark, html.dark body, html.dark .slidev-slide-container, html.dark .print-slide-container,
@@ -364,7 +364,7 @@ html.dark .cue.live, html.dark .cue.exam { background: rgb(var(--gold-rgb) / 16%
 
 .footnote {
   font-size: 12px;
-  color: rgb(var(--ink-rgb) / 80%);
+  color: rgb(var(--ink-rgb) / 90%);
 }
 
 /* Tables: horizontal lines only */

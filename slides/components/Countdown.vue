@@ -116,7 +116,7 @@ const ariaLabel = computed(() => `Countdown timer ${text.value}, ${running.value
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: rgb(var(--ink-rgb) / 80%);
+  color: rgb(var(--ink-rgb) / 90%);
 }
 
 .cd.done .cd-face {
