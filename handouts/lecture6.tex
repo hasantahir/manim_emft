@@ -17,6 +17,30 @@
 \handouttoc
 
 %======================================================================
+\plainsection{The question of this lecture}
+
+Our product is \SI{8}{dB} over the limit at \SI{30}{MHz}. Lecture~5 showed that \SI{1}{mm} of aluminium is 64 skin depths thick at this frequency. \textbf{Does the \SI{30}{MHz} field leave through the enclosure?} There are four possible routes (Figure~\ref{fig:routes}): through the metal wall, through the \SI{10}{cm} ventilation slot, directly from the currents on the circuit board, and along the leads and the cable. This lecture calculates the first two. Write down which route you suspect before you read on.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[ink, line width=2.4pt] (1.9,3.2) -- (0,3.2) -- (0,0) -- (6,0) -- (6,0.9);
+  \draw[ink, line width=2.4pt] (6,1.2) -- (6,3.2) -- (3.5,3.2);
+  \draw[conductor] (1.0,0.95) rectangle (5.0,1.15);
+  \draw[ink, fill=white] (1.4,1.2) rectangle (2.5,1.7) node[midway, font=\footnotesize] {\SI{10}{MHz}};
+  \draw[ink, line width=1.3pt] (2.5,1.4) -- (4.4,1.4);
+  \draw[ink, line width=1.6pt] (5.0,1.05) .. controls (6.6,1.05) and (6.8,0.3) .. (8.6,0.5);
+  \draw[efl, ->] (0.9,2.2) -- (-0.9,2.2); \node[box, inner sep=2.5pt, font=\small] at (-1.2,2.2) {1};
+  \draw[efl, ->] (2.7,1.9) -- (2.7,4.0); \node[box, inner sep=2.5pt, font=\small] at (2.7,4.3) {2};
+  \draw[efl, decorate, decoration={snake, amplitude=1.5pt}, ->] (3.6,1.6) -- (4.4,2.6); \node[box, inner sep=2.5pt, font=\small] at (4.65,2.8) {3};
+  \draw[efl, decorate, decoration={snake, amplitude=1.5pt}, ->] (7.6,0.7) -- (7.6,2.0); \node[box, inner sep=2.5pt, font=\small] at (7.6,2.3) {4};
+  \node[lbl, anchor=west, align=left, text width=48mm] at (9.0,2.0) {1 through the metal wall\\ 2 through the \SI{10}{cm} slot\\ 3 from currents on the board\\ 4 from currents on the leads and the cable};
+\end{tikzpicture}
+\caption{Four possible routes of the \SI{30}{MHz} field out of the product.}
+\label{fig:routes}
+\end{figure}
+
+%======================================================================
 \section{Reflection at a planar boundary}
 
 \subsection{Normal incidence}
@@ -352,6 +376,47 @@ Two refinements are often used (Ott, Chapter~6). First, for $n$ identical small 
 A laptop case in \SI{1}{mm} aluminium should offer well over \SI{100}{dB} at \SI{1}{GHz}, yet the product fails radiated emissions. A \SI{10}{cm} ventilation slot or poorly bonded seam at \SI{1}{GHz} ($\lambda = \SI{30}{cm}$) gives $SE \approx 20\log_{10}(30/20) \approx \SI{3.5}{dB}$. The weakest opening sets the shielding. Every opening should be kept below $\lambda/20 = \SI{1.5}{cm}$ at the highest frequency of concern, and cables crossing the shield must be filtered or have their screens bonded all round where they enter: a cable through a hole carries current straight through the shield and defeats it entirely.
 \end{inpractice}
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The enclosure of our product}
+\label{sec:case6}
+
+\subsection{Route 1: through the wall}
+
+\par\textbf{Step 1: skin depth and impedance.} At \SI{30}{MHz}, $\delta = \SI{15.5}{\micro m}$ and
+\[
+|\eta_s| = \frac{\sqrt2}{\sigma\delta} = \frac{\sqrt2}{(3.5\times10^7)(15.5\times10^{-6})} = \SI{2.6}{m\ohm}.
+\]
+\par\textbf{Step 2: reflection and absorption.}
+\[
+R = 20\log_{10}\frac{377}{4(2.6\times10^{-3})} = \SI{91}{dB},\qquad
+A = 8.686\,\frac{1000}{15.5} = \SI{560}{dB}.
+\]
+\par\textbf{Step 3: re-reflection.} $A$ is far above \SI{10}{dB}, so $B = 0$. The total is \SI{650}{dB}, a field ratio of $10^{32}$. The wall is ruled out.
+
+\par\textbf{Step 4: is the plane wave a fair assumption?} No. The board is a few centimetres from the wall, well inside the near field. For a magnetic source at \SI{10}{cm} the wave impedance is $\omega\mu_0r = \SI{24}{\ohm}$, and $R$ falls by $20\log_{10}(377/24) = \SI{24}{dB}$. The wall still gives more than \SI{600}{dB}. The conclusion is safe, although the model is not exact. This is the kind of check that turns a calculation into an argument.
+
+\subsection{Route 2: through the slot}
+
+\par\textbf{Step 1: the slot alone.} At \SI{30}{MHz}, $\lambda = \SI{10}{m}$ and $SE = 20\log_{10}(10/0.2) = \SI{34}{dB}$. At \SI{1}{GHz} the same slot gives only $20\log_{10}(0.30/0.20) = \SI{3.5}{dB}$.
+
+\par\textbf{Step 2: use the result backwards.} Suppose that the \SI{48}{dB\micro V/m} came through the slot. Without the enclosure the board would then produce $48+34 = \SI{82}{dB\micro V/m}$, which is \SI{12.6}{mV/m}, or 126 times the limit. A small board with a proper ground plane is unlikely to radiate so much. The slot is \emph{probably not} the cause. We cannot say ``impossible'', because the rule of thumb treats the slot as if a plane wave arrived at it, and we have not yet calculated the field of the board. Lecture~9 completes the argument.
+
+\par\textbf{Step 3: a better opening.} Replace the slot by a row of ten round holes of \SI{1}{cm}. At \SI{1}{GHz} one hole gives $20\log_{10}(30/2) = \SI{23.5}{dB}$, and ten holes $23.5-10\log_{10}10 = \SI{13.5}{dB}$. That is \SI{10}{dB} better than the slot, at almost no cost.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Route & Result & Verdict & Where next \\
+\midrule
+1 Through the wall & \SI{650}{dB} & ruled out & \\
+2 Through the slot & \SI{34}{dB} & unlikely & Lecture~9 \\
+3 Currents on the board & not known yet & open & Lectures 7 and 9 \\
+4 Currents on leads and cable & not known yet & open & Lecture~10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 %======================================================================
 \section{Summary}
 
@@ -364,10 +429,62 @@ A laptop case in \SI{1}{mm} aluminium should offer well over \SI{100}{dB} at \SI
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{Did you change your mind between the first and the last page of this lecture?}{Perhaps you suspected the slot. It is the visible opening, and at \SI{1}{GHz} it would be the right answer. The same opening is harmless at \SI{30}{MHz} and serious at \SI{1}{GHz}. Always ask about the frequency before you judge an opening.}
+
+\reflect{Why does the electric field double at the second face of the shield?}{Inside the metal the wave arrives at a medium (air) of much higher impedance, similar to an open circuit at the end of a cable. The reflected wave has the same sign as the incident one, and the two add. Energy is conserved, because the magnetic field almost vanishes there.}
+
+\reflect{The rule for a slot contains only its length. Is its width really unimportant?}{The current in the wall must flow round the slot, and the detour depends on the length across the current. A gap of \SI{0.1}{mm} in a painted seam can leak almost as much as a slot \SI{3}{mm} wide. A lid that looks closed but has only a few screws is a set of long slots.}
+
+\reflect{What did we assume that we have not proved?}{The slot formula is a rule of thumb: no shielding at $\ell = \lambda/2$ and \SI{20}{dB} for each factor of ten below that length. It neglects resonances of the enclosure itself, which can make the result worse at frequencies where the box is half a wavelength long.}
+
+\plainsection{Exam practice with model answers}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{A radar window}
+A \SI{10}{GHz} plane wave in air arrives at normal incidence at a thick, lossless, non-magnetic ceramic with $\eps_r = 9$.
+\par\textbf{(a)} Find $\Gamma$, $\tau$, and the percentages of the power that are reflected and transmitted. \mks{6}
+\par\textbf{(b)} A layer with a thickness of a quarter wavelength and an impedance $\eta = \sqrt{\eta_1\eta_2}$ removes the reflection. Find the relative permittivity and the thickness of this layer. \mks{4}
+\modelanswer
+\par\textbf{(a)} $\eta_2 = 377/3 = \SI{125.7}{\ohm}$, so $\Gamma = (125.7-377)/(125.7+377) = -0.50$ \mks{2}
+$\tau = 1+\Gamma = 0.50$ \mks{1}
+Reflected: $|\Gamma|^2 = 25\%$. Transmitted: $1-|\Gamma|^2 = 75\%$. \mks{2}
+Check: $|\tau|^2\eta_1/\eta_2 = 0.25\times3 = 0.75$. \mks{1}
+\par\textbf{(b)} $\eta = \sqrt{377\times125.7} = \SI{218}{\ohm}$, so $\eps_r = (377/218)^2 = 3$ \mks{2}
+The wavelength in the layer is $\SI{30}{mm}/\sqrt3 = \SI{17.3}{mm}$, so the thickness is \SI{4.3}{mm}. \mks{2}
+\examiner{The transmitted power is not $|\tau|^2$. The two media have different impedances. Use $1-|\Gamma|^2$ and keep the other formula as a check.}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{The enclosure of a medical instrument}
+An instrument has an enclosure of \SI{0.8}{mm} aluminium ($\sigma = \SI{3.5e7}{S/m}$, $\mu_r = 1$).
+\par\textbf{(a)} Derive the reflection loss $R$ of a thin metal sheet for a plane wave from the two transmission coefficients, and find $R$, $A$ and $SE$ at \SI{1}{MHz}. \mks{10}
+\par\textbf{(b)} The lid has a cut-out for a display, \SI{8}{cm} long. Find its shielding effectiveness at \SI{900}{MHz}. It is replaced by a field of 40 round holes of \SI{5}{mm}. Find the new value. \mks{6}
+\par\textbf{(c)} How many holes of \SI{4}{mm} are allowed if the shielding must be \SI{20}{dB} at \SI{900}{MHz}? \mks{5}
+\par\textbf{(d)} The instrument contains a \SI{50}{Hz} transformer whose magnetic field disturbs a device nearby. Explain why this enclosure does not help, and propose a remedy. \mks{4}
+\modelanswer
+\par\textbf{(a)} At the first face $\tau_1 = 2\eta_s/(\eta_0+\eta_s)\approx2\eta_s/\eta_0$. At the second face $\tau_2 = 2\eta_0/(\eta_0+\eta_s)\approx2$. \mks{3}
+Without absorption the field behind the sheet is $\tau_1\tau_2E_i = (4\eta_s/\eta_0)E_i$, so $R = 20\log_{10}(\eta_0/4|\eta_s|)$. \mks{2}
+$\delta = \SI{85}{\micro m}$ and $|\eta_s| = \sqrt2/\sigma\delta = \SI{0.475}{m\ohm}$ \mks{2}
+$R = 20\log_{10}[377/(4\times0.475\times10^{-3})] = \SI{106}{dB}$ \mks{1}
+$A = 8.686\times0.8/0.0851 = \SI{82}{dB}$. This is well above \SI{10}{dB}, so $B\approx0$. \mks{1}
+$SE = \SI{188}{dB}$ \mks{1}
+\par\textbf{(b)} $\lambda = \SI{33.3}{cm}$. Cut-out: $20\log_{10}(33.3/16) = \SI{6.4}{dB}$ \mks{2}
+One hole: $20\log_{10}(33.3/1.0) = \SI{30.5}{dB}$. For 40 holes subtract $10\log_{10}40 = \SI{16}{dB}$: $SE = \SI{14.4}{dB}$. \mks{3}
+The holes are \SI{8}{dB} better, because the length of an opening decides the leakage. \mks{1}
+\par\textbf{(c)} One hole of \SI{4}{mm}: $20\log_{10}(33.3/0.8) = \SI{32.4}{dB}$ \mks{2}
+$32.4-10\log_{10}n\ge20$ gives $n\le10^{1.24} = 17.3$, so at most 17 holes. \mks{3}
+\par\textbf{(d)} At \SI{50}{Hz} the skin depth in aluminium is \SI{12}{mm}, so the absorption is below \SI{1}{dB}. \mks{1}
+Close to a magnetic source the wave impedance $\omega\mu_0r$ is far below \SI{377}{\ohm}, so the reflection loss is small as well. \mks{1}
+Remedies: steel or mu-metal, which has a smaller skin depth and guides the flux round the protected region; a toroidal transformer, which has less stray flux; more distance. \mks{2}
+\examiner{In (c) round down, not up. In (d) both loss mechanisms must be mentioned for full marks.}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Chapter~10 (shielding), the source of the $R + A + B$ formulation used here.
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}: Chapter~6 (shielding), especially apertures, seams and waveguides below cut-off.
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~7.6.2 (normal incidence), 9.5.4 and 10.1--10.5 (shielding), the source of the $R+A+B$ formulation used here.
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~2.15 and 6.10--6.17.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~7.3 and 10.3--10.4.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~8.1--8.2 (reflection at normal incidence).
 \end{itemize}
 
@@ -382,5 +499,35 @@ A laptop case in \SI{1}{mm} aluminium should offer well over \SI{100}{dB} at \SI
   \item A shielded enclosure must provide \SI{40}{dB} at \SI{1}{GHz}. What is the longest allowed slot? If ventilation is instead provided by 50 round holes of diameter $D$ in a \SI{1}{mm} sheet, what is the largest $D$ (ignore the waveguide effect)?
   \ans{$\ell \le \SI{1.5}{mm}$; with 50 holes, $20\log(\lambda/2D) - 17 \ge 40$, so $D \le \SI{0.21}{mm}$; using thicker material and the waveguide effect relaxes this greatly.}
 \end{problems}
+
+\plainsection{Full solutions to the problems}
+\solutionsintro
+
+\sol{1}{Paul et al.\ \S7.6.2}
+$\sigma/\omega\eps = 890$: a good conductor. $\eta_s = (1+\je)\sqrt{\pi f\mu_0/\sigma} = 0.99(1+\je)$\,\si{\ohm}. With $\eta_s\ll\eta_0$,
+\[
+\Gamma = \frac{\eta_s-\eta_0}{\eta_s+\eta_0}\approx-1+\frac{2\eta_s}{\eta_0} = -1+2(0.00264)(1+\je) = -0.995+0.005\je .
+\]
+The power that enters is $1-|\Gamma|^2\approx4\Re\{\eta_s\}/\eta_0 = 4(0.993)/377 = 1.05\%$, or \SI{-20}{dB}. A submarine loses \SI{20}{dB} at the surface, before any attenuation in the water.
+
+\sol{2}{Paul et al.\ \S7.6.2}
+Put the terms over a common denominator:
+\[
+|\Gamma|^2+|\tau|^2\frac{\eta_1}{\eta_2} = \frac{(\eta_2-\eta_1)^2+4\eta_2^2\,\eta_1/\eta_2}{(\eta_2+\eta_1)^2} = \frac{\eta_2^2-2\eta_1\eta_2+\eta_1^2+4\eta_1\eta_2}{(\eta_2+\eta_1)^2} = \frac{(\eta_2+\eta_1)^2}{(\eta_2+\eta_1)^2} = 1 .
+\]
+The result is conservation of energy: a lossless boundary stores and absorbs nothing on average.
+
+\sol{3}{Paul et al.\ \S10.1--10.4}
+At \SI{1}{GHz}: $\delta = \SI{2.69}{\micro m}$ and $|\eta_s| = \SI{15}{m\ohm}$. $R = 20\log_{10}[377/(4\times0.0150)] = \SI{76}{dB}$ and $A = 8.686\times1000/2.69 = \SI{3200}{dB}$. The sum has no practical meaning. The \SI{10}{cm} slot gives $20\log_{10}(30/20) = \SI{3.5}{dB}$, and this is the shielding of the enclosure.
+
+\sol{4}{Ott \S6.8}
+\par\emph{Steel.} $|\eta_s| = \sqrt{\omega\mu/\sigma} = \SI{8.9e-5}{\ohm}$ and $Z_w = \omega\mu_0r = \SI{7.9e-5}{\ohm}$. The two impedances are almost equal. The approximation $|\eta_s|\ll Z_w$ is not valid, so the formula for $R$ must not be used (it would give \SI{-13}{dB}). There is no useful reflection. $\delta = \SI{1.59}{mm}$ gives $A = \SI{5.5}{dB}$. An exact calculation with~\eqref{eq:B} and the exact coefficients gives $SE\approx\SI{4}{dB}$.
+\par\emph{Copper.} $|\eta_s| = \SI{2.6e-6}{\ohm}$, $R = \SI{17.6}{dB}$, $\delta = \SI{9.35}{mm}$ and $A = \SI{0.9}{dB}$. The sheet is thin, and re-reflection gives $B = \SI{-10.9}{dB}$, so $SE\approx\SI{8}{dB}$.
+Neither sheet is a good shield at \SI{50}{Hz} in this model. A closed steel box does better than the model says, because it offers the flux an easy path round its contents.
+
+\sol{5}{Paul et al.\ \S10.5; Ott \S6.10}
+\SI{40}{dB} requires $\lambda/2\ell = 100$, so $\ell = \SI{0.30}{m}/200 = \SI{1.5}{mm}$.
+With 50 holes, $20\log_{10}(\lambda/2D)-10\log_{10}50\ge40$, so $20\log_{10}(\lambda/2D)\ge57$ and $D\le0.30/(2\times708) = \SI{0.21}{mm}$. Such holes are not practical for ventilation. The better solution is a honeycomb panel: each cell is a waveguide below cut-off, and its depth gives the attenuation.
+
 
 \end{document}

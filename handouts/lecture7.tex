@@ -18,6 +18,13 @@
 \handouttoc
 
 %======================================================================
+\plainsection{The question of this lecture}
+
+Lecture~6 ruled out the wall of the enclosure and found the slot unlikely. The next suspect is the circuit board, and the first question about a board is not where the signal goes, because we can see the trace. It is \textbf{where the current comes back}. The trace of our board is \SI{1.6}{mm} above a solid ground plane. The current may use the whole plane to return. Sketch the path that you expect at \SI{1}{kHz} and at \SI{30}{MHz}, and compare it with Section~\ref{sec:case7}.
+
+The answer decides how much the board radiates. Two equal and opposite currents that are close together almost cancel each other at a distance (Lecture~9). If they are far apart, they do not. To find the return current we need three tools, which are the subject of this lecture: conditions at the surface of a conductor, a uniqueness theorem, and the method of images. When the plane is not solid, images no longer work, and a series or a numerical grid is needed.
+
+%======================================================================
 \section{Boundary conditions}
 
 \subsection{Deriving the four conditions}
@@ -391,6 +398,68 @@ The second gives $V_a = 3V_b$; the first, $3V_a = 100 + V_b$. Hence $V_a = \SI{3
 \caption{The $3\times3$ grid of the worked example.}
 \end{figure}
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The return current of our board}
+\label{sec:case7}
+
+\subsection{The return current from the magnetic field}
+
+Equation~\eqref{eq:lorentz} can be derived directly from the magnetic field, without the charge.
+
+\par\textbf{Step 1: the image current.} At high frequency the plane acts as a perfect conductor, so $B_n = 0$ at its surface. A trace with the current $I$ at height $h$ and an image with the current $-I$ at depth $h$ satisfy this condition. By uniqueness this is the field above the plane.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[fog!70] (-3.6,-0.45) rectangle (4.6,0);
+  \draw[ink, line width=1.2pt] (-3.6,0) -- (4.6,0);
+  \fill[ink] (0,1.6) circle (0.09) node[above left, font=\small] {trace, $+I$};
+  \draw[ink, dashed] (0,-1.6) circle (0.09) node[below left, font=\small] {image, $-I$};
+  \coordinate (P) at (2.6,0);
+  \draw[dashed, grey] (0,1.6) -- (P);
+  \draw[dashed, grey] (0,-1.6) -- (P) node[pos=0.36, sloped, below, font=\small, text=ink] {$R$};
+  \draw[<->, ink!70] (-0.35,0) -- node[left, font=\small] {$h$} (-0.35,1.6);
+  \draw[<->, ink!70] (0,-0.22) -- node[below, font=\small] {$x$} (2.6,-0.22);
+  \draw[hfl, ->] (P) -- ++(-0.62,-1.0) node[below, font=\small, text=hfield] {$H_+$};
+  \draw[hfl, ->] (P) -- ++(-0.62,1.0) node[right, xshift=2pt, font=\small, text=hfield] {$H_-$};
+  \draw[hfl, ->, line width=1.8pt] (P) -- ++(-1.24,0) node[pos=0.95, above, font=\small, text=hfield, fill=white, inner sep=1pt, yshift=1.5pt] {$H_x$};
+\end{tikzpicture}
+\caption{The fields of the trace ($H_+$) and of its image ($H_-$) at a point on the plane. The vertical parts cancel and the horizontal parts add.}
+\label{fig:hcomp}
+\end{figure}
+
+\par\textbf{Step 2: one field.} By Ampère's law each current produces the field $I/2\pi R$ with $R = \sqrt{h^2+x^2}$, at right angles to the line that joins the current and the point (Figure~\ref{fig:hcomp}). Its horizontal part is
+\[
+\frac{I}{2\pi R}\cdot\frac hR = \frac{I}{2\pi}\,\frac{h}{h^2+x^2}.
+\]
+\par\textbf{Step 3: two fields.} The vertical parts are opposite and cancel, as $B_n = 0$ requires. The horizontal parts are equal and add: $|H_x| = \dfrac I\pi\dfrac h{h^2+x^2}$.
+
+\par\textbf{Step 4: the surface current.} The field inside the metal is zero, so $J_s = |H_x|$, which is~\eqref{eq:lorentz}. Its direction is opposite to the trace current.
+
+\par\textbf{Step 5: the fraction within a strip.} For the strip $|x|\le x_0$,
+\begin{equation}
+f(x_0) = \frac1I\int_{-x_0}^{x_0}\frac I\pi\frac{h}{h^2+x^2}\,\dd x = \frac2\pi\arctan\frac{x_0}h .
+\label{eq:frac}
+\end{equation}
+For $x_0\to\infty$, $f\to1$: all the current returns in the plane. For $x_0 = 3h$, $f = 0.795$. On our board, with $h = \SI{1.6}{mm}$, 80\% of the current returns in a strip \SI{9.6}{mm} wide. On a four-layer board with $h = \SI{0.2}{mm}$ the strip is \SI{1.2}{mm} wide.
+
+\subsection{Why is it different at 1 kHz?}
+
+The current divides between all possible paths in the way that makes the total voltage drop equal. The impedance of a path has a resistance and an inductance. The resistance of the plane favours the \emph{shortest} path between the two ends, and a wide spread. The inductance favours the path with the \emph{smallest loop area}, directly below the trace.
+
+To estimate the frequency at which the two are equal, compare the sheet resistance of the plane, $R_\square = 1/\sigma t_c = \SI{0.49}{m\ohm}$ for \SI{35}{\micro m} of copper, with the reactance $2\pi f\mu_0h$ of one square of the space between the trace and the plane:
+\[
+f\approx\frac{R_\square}{2\pi\mu_0h} = \frac{0.49\times10^{-3}}{2\pi(4\pi\times10^{-7})(1.6\times10^{-3})}\approx\SI{39}{kHz}.
+\]
+At \SI{1}{kHz} the resistance decides and the current takes the direct path. At \SI{30}{MHz} the inductance decides, and the current follows every bend of the trace. This is an order-of-magnitude estimate. It is enough to say that all harmonics of a \SI{10}{MHz} clock return below the trace.
+
+\subsection{What a slot in the plane does}
+
+If the plane is cut below the trace, the current must flow round the end of the slot. The loop becomes larger, and with it the inductance and the voltage between the two sides of the plane. Ott (Section~16.3) measured the voltage on such a board with a fast pulse: about \SI{15}{mV} between two points on a solid plane, and about \SI{75}{mV} with a slot between them, a factor of five. A slot is also an antenna, driven by exactly this voltage.
+
+No image can be found for a plane with a slot. This is the point at which engineers use a series (for simple shapes) or a grid (for all others).
+
 %======================================================================
 \section{Summary}
 
@@ -403,12 +472,73 @@ The second gives $V_a = 3V_b$; the first, $3V_a = 100 + V_b$. Hence $V_a = \SI{3
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{Compare your sketch with the result. What did you assume?}{Perhaps you drew a straight line from the load to the source at both frequencies. This is the correct answer to the question ``what is the shortest path?'', but current does not look for the shortest path. It distributes itself according to impedance, and at high frequency impedance means loop area.}
+
+\reflect{The image is not real. Why is the answer real?}{The uniqueness theorem allows us to invent anything outside the region of interest, as long as the equation and the boundary values inside it are correct. A good question to ask after every use of images: in which region is the result valid? Below the plane, it is wrong.}
+
+\reflect{A colleague routes a clock trace across a gap in the ground plane ``because it is only 1 mm wide''. What do you answer?}{The width of the gap hardly matters. The \emph{length} of the gap decides how far the return current must travel. Compare this with the slot in the enclosure wall in Lecture~6: it is the same physics seen from the other side.}
+
+\reflect{When is a numerical solution enough, and when do you want a formula?}{A grid gives numbers for one geometry. A formula such as~\eqref{eq:frac} shows what matters: only the ratio $x_0/h$. Use a formula to choose a design and a solver to check it. Always test a solver on a case with a known answer first, such as the centre of the square trough.}
+
+\plainsection{Exam practice with model answers}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{Return current of a trace}
+\par\textbf{(a)} State the four boundary conditions at the surface of a perfect conductor. \mks{4}
+\par\textbf{(b)} A trace runs \SI{0.4}{mm} above a solid ground plane and carries \SI{15}{mA} at \SI{100}{MHz}. Find the maximum surface current density in the plane. \mks{2}
+\par\textbf{(c)} Find the width of the strip that carries 90\% of the return current. \mks{2}
+\par\textbf{(d)} A second trace runs parallel at a distance of \SI{2}{mm}. Find the current density below it, relative to the maximum, in decibels. \mks{2}
+\modelanswer
+\par\textbf{(a)} $E_t = 0$; $D_n = \rho_s$; $B_n = 0$; $H_t = J_s$ (as a vector, $\Jv_s = \uvec n\times\Hv$). \mks{1 each}
+\par\textbf{(b)} At $x = 0$: $J_s = I/\pi h = 0.015/(\pi\times0.4\times10^{-3}) = \SI{11.9}{A/m}$. \mks{2}
+\par\textbf{(c)} $\frac2\pi\arctan(x_0/h) = 0.9$ gives $x_0 = h\tan81^\circ = 6.31h = \SI{2.5}{mm}$. The strip is \SI{5.1}{mm} wide. \mks{2}
+\par\textbf{(d)} $1/[1+(x/h)^2] = 1/(1+25) = 1/26$, which is \SI{-28}{dB}. \mks{2}
+\examiner{In (c) the strip has two sides. The answer \SI{2.5}{mm} is only half of its width.}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{A shielded channel}
+A long metal channel has a square cross-section with $a = b = \SI{4}{cm}$. Its lid is insulated from the other walls and held at \SI{12}{V}. The other three walls are grounded.
+\par\textbf{(a)} State the equation for the potential inside the channel and the four boundary conditions. \mks{3}
+\par\textbf{(b)} Use separation of variables to derive the potential $V(x,y)$ as a series. \mks{11}
+\par\textbf{(c)} Use the first two non-zero terms to find the potential at the centre, and show from symmetry that the exact value is \SI{3}{V}. \mks{5}
+\par\textbf{(d)} Derive the finite-difference form of the equation on a square grid, and find the centre potential with a grid that has one interior node. \mks{4}
+\par\textbf{(e)} The channel is now made much deeper. How far below the lid is the potential on the centre line reduced by a further \SI{40}{dB}? \mks{2}
+\modelanswer
+\par\textbf{(a)} There is no charge inside, so $\partial^2V/\partial x^2+\partial^2V/\partial y^2 = 0$. \mks{1}
+$V(0,y) = V(a,y) = V(x,0) = 0$ and $V(x,b) = \SI{12}{V}$. \mks{2}
+\par\textbf{(b)} Let $V = X(x)Y(y)$ and divide by $XY$: $X''/X = -Y''/Y$. One side depends only on $x$, the other only on $y$, so both are equal to a constant, $-k^2$. \mks{2}
+The negative sign is chosen because $X$ must be zero at two places, which a sine can do and an exponential cannot. \mks{1}
+$X = \sin kx$ with $k = n\pi/a$; $Y = \sinh ky$, which is zero at $y = 0$. \mks{2}
+The equation is linear, so the sum $V = \sum_nc_n\sin(n\pi x/a)\sinh(n\pi y/a)$ is also a solution. \mks{1}
+At the lid, $\sum_nc_n\sinh(n\pi b/a)\sin(n\pi x/a) = V_0$. Multiply by $\sin(m\pi x/a)$ and integrate from 0 to $a$. Only the term $n = m$ is left: \mks{2}
+\[
+c_m\sinh\frac{m\pi b}a\cdot\frac a2 = \frac{V_0a}{m\pi}(1-\cos m\pi),
+\qquad c_m = \frac{4V_0}{m\pi\sinh(m\pi b/a)}\ (m\text{ odd}),\quad0\ (m\text{ even}).
+\tag*{\sffamily\small[2]}
+\]
+\[
+V(x,y) = \frac{4V_0}\pi\sum_{n\ \text{odd}}\frac1n\sin\frac{n\pi x}a\,\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}.
+\tag*{\sffamily\small[1]}
+\]
+\par\textbf{(c)} $n = 1$: $\dfrac{48}\pi\cdot\dfrac{\sinh(\pi/2)}{\sinh\pi} = 15.28\times0.1993 = \SI{3.045}{V}$ \mks{1}
+$n = 3$: $-\dfrac{48}{3\pi}\cdot\dfrac{\sinh(3\pi/2)}{\sinh3\pi} = \SI{-0.046}{V}$. The sum is \SI{2.999}{V}. \mks{2}
+Turn the problem by $90^\circ$ three times and add the four solutions. All walls are then at \SI{12}{V}, so by uniqueness the potential is \SI{12}{V} everywhere. The centre has the same value in each of the four problems, so it is $12/4 = \SI{3}{V}$. \mks{2}
+\par\textbf{(d)} $V(x\pm\Delta) = V\pm\Delta V_x+\frac{\Delta^2}2V_{xx}\pm\dots$; the sum gives $V_{xx}\approx[V(x+\Delta)-2V+V(x-\Delta)]/\Delta^2$, and the same in $y$. Laplace's equation becomes $V_{i,j} = \frac14(V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1})$. \mks{3}
+One interior node: $\frac14(12+0+0+0) = \SI{3}{V}$. \mks{1}
+\par\textbf{(e)} Away from the lid the first term dominates and falls as $\e^{-\pi s/a}$, with $s$ the distance from the lid. This is $8.686\pi = \SI{27.3}{dB}$ for each width $a$, so \SI{40}{dB} needs $s = 1.47a = \SI{5.9}{cm}$. \mks{2}
+\examiner{The exact result of the one-node grid in (d) is a coincidence of the symmetry, not a sign of accuracy. A comment on this shows understanding. Part (e) is the principle of the waveguide below cut-off that ventilates a shielded enclosure.}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~B.3 and B.7 (boundary conditions, images), 7.6.1 and 7.8, and 11.2.4--11.2.5 (return paths on boards).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~10.6 and 16.1--16.3.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~10.6.
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~3 (Laplace's equation, uniqueness, images, separation of variables) is the best single reference for this lecture.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~4.8--4.10 and 5.6 (boundary conditions, images).
   \item M.~N.~O.~Sadiku, \emph{Numerical Techniques in Electromagnetics}, CRC Press: Chapter~3 (finite differences) for the numerical side.
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Chapter~4 (per-unit-length parameters of wires above ground).
 \end{itemize}
 
 \begin{problems}
@@ -424,5 +554,56 @@ The second gives $V_a = 3V_b$; the first, $3V_a = 100 + V_b$. Hence $V_a = \SI{3
   \ans{First term $0.2537V_0$; first two $0.2499V_0$.}
   \item Write a short program (or ask an AI assistant for one, then check it) that relaxes a $50\times50$ grid for the trough problem. Compare its centre value with $V_0/4$ and plot the error against the number of sweeps for Jacobi and Gauss--Seidel iteration.
 \end{problems}
+
+\plainsection{Full solutions to the problems}
+\solutionsintro
+
+\sol{1}{Paul et al.\ App.~B, \S B.3}
+The normal is $\uvec z$. The tangential components do not change: $E_{2x} = 2$, $E_{2y} = -3$. Without surface charge $D_n$ does not change: $E_{2z} = (1/4)\times5 = 1.25$. So $\Ev_2 = 2\uvec x-3\uvec y+1.25\uvec z$\,\si{V/m} and $\Dv_2 = 4\eps_0\Ev_2 = \eps_0(8\uvec x-12\uvec y+5\uvec z)$.
+The tangential magnitude is $\sqrt{2^2+3^2} = 3.61$, so $\theta_1 = \arctan(3.61/5) = 35.8^\circ$ and $\theta_2 = \arctan(3.61/1.25) = 70.9^\circ$. Check: $\tan\theta_2/\tan\theta_1 = 4 = \eps_{r2}/\eps_{r1}$. Note that $D_n = 5\eps_0$ is the same on both sides.
+
+\sol{2}{Paul et al.\ App.~B, \S B.7}
+The field of the plane at the position of $q$ is the field of the image $-q$ at the distance $2h$. The force is $F = q^2/[4\pi\eps_0(2h)^2] = q^2/16\pi\eps_0h^2$, towards the plane. With $x = y = 0$ in the formula for the surface charge, $\rho_s = -qh/2\pi h^3 = -q/2\pi h^2$. For \SI{1}{cm} this is $-q/(\SI{6.28e-4}{m^2})$: the charge is spread over an area of a few square centimetres.
+
+\sol{3}{Paul et al.\ Ch.~4}
+Let the wires have the potentials $+V/2$ and $-V/2$. The plane half-way between them is at zero potential, so a metal plane can be placed there without changing the field. Each half is a wire at height $h = d/2$ above a plane, with $C'_\text{half} = 2\pi\eps/\cosh^{-1}(d/2a)$. The two halves are in series, so $C' = C'_\text{half}/2 = \pi\eps/\cosh^{-1}(d/2a)$. For $d/2a = 4$, $\cosh^{-1}4 = 2.063$ and $C' = \pi(8.854\times10^{-12})/2.063 = \SI{13.5}{pF/m}$.
+
+\sol{4}{Paul et al.\ App.~B, \S B.7; Ott \S10.6}
+Use~\eqref{eq:frac} with $x_0 = \SI{2}{mm}$. For $h = \SI{0.2}{mm}$, $\frac2\pi\arctan10 = 94\%$. For $h = \SI{1}{mm}$, $\frac2\pi\arctan2 = 70\%$. The lower trace keeps its return current away from its neighbours. This is why boards with thin dielectric layers have less crosstalk.
+
+\sol{5}{Paul et al.\ App.~B}
+At the centre $x = y = a/2$. For $n = 1$: $\frac4\pi\sin\frac\pi2\,\frac{\sinh(\pi/2)}{\sinh\pi} = 1.2732\times0.19927 = 0.2537$. For $n = 3$: $\frac4{3\pi}\sin\frac{3\pi}2\,\frac{\sinh(3\pi/2)}{\sinh3\pi} = -0.4244\times0.00898 = -0.0038$. The sum is $0.2499$. One term has an error of 1.5\%, two terms of 0.04\%.
+
+\sol{6}{Sevgi \S10.6}
+The program below solves the trough with a grid of $50\times50$ cells and stops when the centre is within $0.001\,V_0$ of $V_0/4$.
+\begin{small}
+\begin{verbatim}
+import numpy as np
+n = 51                                  # points per side, 50 x 50 cells
+def start():
+    V = np.zeros((n, n)); V[0, 1:-1] = 1; return V     # the lid is at 1 V
+
+def jacobi(V):
+    W = V.copy()
+    W[1:-1, 1:-1] = (V[2:, 1:-1] + V[:-2, 1:-1]
+                   + V[1:-1, 2:] + V[1:-1, :-2]) / 4
+    return W
+
+def gauss_seidel(V):
+    for i in range(1, n - 1):
+        for j in range(1, n - 1):
+            V[i, j] = (V[i+1, j] + V[i-1, j] + V[i, j+1] + V[i, j-1]) / 4
+    return V
+
+for step in (jacobi, gauss_seidel):
+    V = start()
+    for sweep in range(1, 20001):
+        V = step(V)
+        if abs(V[n//2, n//2] - 0.25) < 0.001:
+            print(step.__name__, sweep); break
+\end{verbatim}
+\end{small}
+It prints \texttt{jacobi 3040} and \texttt{gauss\_seidel 1509}. Gauss--Seidel needs half the number of sweeps, as the theory predicts. On a logarithmic scale the error is a straight line against the number of sweeps. Its slope depends on the grid: with twice as many cells per side, four times as many sweeps are needed. If you use an AI assistant to write the program, check these three facts before you trust it.
+
 
 \end{document}

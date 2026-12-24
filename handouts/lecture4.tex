@@ -18,6 +18,13 @@
 \handouttoc
 
 %======================================================================
+\plainsection{The question of this lecture}
+
+The limit at \SI{3}{m} and \SI{30}{MHz} is \SI{40}{dB\micro V/m}, a field of \SI{100}{\micro V/m}. \textbf{How much power does a product radiate when it is exactly at the limit?} A natural guess is milliwatts. The answer, derived in Section~\ref{sec:case4}, is \SI{3}{nW}. Our product, at \SI{48}{dB\micro V/m}, radiates \SI{19}{nW}. A Wi-Fi router radiates \SI{100}{mW}, more than thirty million times the power at the limit.
+
+To find this answer we need three results: fields travel as waves, the ratio of $E$ to $H$ in a wave is fixed, and a wave carries a power that depends on $E^2$. These are the three parts of the lecture.
+
+%======================================================================
 \section{The wave equation}
 
 \subsection{From Maxwell to the wave equation}
@@ -294,6 +301,73 @@ The energy flows radially outward from the access point, along $\Ev\times\Hv$. A
 Exposure guidelines and immunity standards are written in \si{V/m} (r.m.s.). A typical immunity test for domestic equipment (IEC~61000-4-3) applies \SI{3}{V/m}, for industrial equipment \SI{10}{V/m}. By the result above, \SI{3}{V/m} r.m.s.\ is the field of a \SI{1}{W} isotropic transmitter at about \SI{1.8}{m}, which is why handheld radios close to equipment are a common source of interference.
 \end{inpractice}
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The power at the emissions limit}
+\label{sec:case4}
+
+\subsection{From field to power, step by step}
+
+\par\textbf{Step 1: rms values.} Emissions limits are rms values. For an rms field the time-average power density is $S = E^2/\eta_0$, without the factor $\frac12$.
+
+\par\textbf{Step 2: the power through a sphere.} Assume that the product radiates equally in every direction. The power that crosses a sphere of radius $r$ is
+\begin{equation}
+P = 4\pi r^2\,\frac{E^2}{\eta_0} = \frac{4\pi}{120\pi}(rE)^2 = \frac{(rE)^2}{30}
+\qquad\Longleftrightarrow\qquad E = \frac{\sqrt{30P}}{r}\quad\text{(rms)}.
+\label{eq:P30}
+\end{equation}
+\par\textbf{Step 3: the numbers.}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+At \SI{3}{m} & $E$ (rms) & $P$ \\
+\midrule
+Emissions limit & \SI{100}{\micro V/m} & $(3\times10^{-4})^2/30 = \SI{3.0}{nW}$ \\
+Our product & \SI{251}{\micro V/m} & \SI{19}{nW} \\
+Wi-Fi router & \SI{0.58}{V/m} & \SI{100}{mW} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12cm, height=5.6cm, xmode=log, xmin=1, xmax=100, ymin=0, ymax=130,
+    xlabel={distance (m)}, ylabel={field (\si{dB\micro V/m})}, grid=major, grid style={fog}, ytick={0,20,...,120},
+    xtick={1,3,10,30,100}, xticklabels={1,3,10,30,100}, clip=false]
+  \addplot[efield, line width=1.5pt, domain=1:100, samples=2] {20*log10(sqrt(30*0.1)/x*1e6)};
+  \node[efield, font=\small, anchor=south, rotate=-11] at (axis cs:12,104) {router, \SI{100}{mW}};
+  \addplot[ink, line width=1.5pt, domain=1:100, samples=2] {20*log10(sqrt(30*18.9e-9)/x*1e6)};
+  \node[ink, font=\small, anchor=south, rotate=-11] at (axis cs:12,37) {our product, \SI{19}{nW}};
+  \fill[ink] (axis cs:3,48) circle (2.4pt);
+  \addplot[teal, line width=1.5pt, dashed, domain=1:100, samples=2] {20*log10(sqrt(30*3e-9)/x*1e6)};
+  \node[teal, font=\small, anchor=north, rotate=-11] at (axis cs:12,27) {exactly at the limit, \SI{3}{nW}};
+  \fill[teal] (axis cs:3,40) circle (2.4pt);
+\end{axis}
+\end{tikzpicture}
+\caption{The field of three sources that radiate equally in all directions, from~\eqref{eq:P30}. Each line falls by \SI{20}{dB} for ten times the distance.}
+\label{fig:EP}
+\end{figure}
+
+\par\textbf{Step 4: a check in decibels.} The product is \SI{8}{dB} above the limit. A field ratio in decibels ($20\log_{10}$) equals the power ratio in decibels ($10\log_{10}$), and $10^{8/10} = 6.3$. Indeed $6.3\times\SI{3.0}{nW} = \SI{19}{nW}$.
+
+\subsection{How far can we trust the number?}
+
+Three assumptions were used.
+\begin{itemize}
+  \item \emph{Equal radiation in all directions.} No real product does this. The largest reading decides the test, and a typical small radiator has a directivity of 1.5 to 3. The true power is then smaller by this factor.
+  \item \emph{Far field.} At \SI{30}{MHz}, $\lambda/2\pi = \SI{1.6}{m}$. The antenna at \SI{3}{m} is just outside this distance, and $E/H$ is close to \SI{377}{\ohm} but not exactly equal to it.
+  \item \emph{Free space.} A test site has a reflecting floor. When the direct wave and the reflected wave arrive in phase, the field is up to twice as large. Fields add, powers do not: twice the field is four times the power density, \SI{6}{dB}. The antenna moves in height to find this maximum.
+\end{itemize}
+Each effect changes the answer by a factor of a few. The conclusion does not change: a few nanowatts are enough to fail.
+
+\subsection{Why the wave has no component along its direction of travel}
+
+The argument used in class is short. For a wave that depends only on $z$ and $t$, the curl of any field $\vec F$ is $\curl\vec F = \uvec z\times\partial\vec F/\partial z$. This vector is at right angles to $\uvec z$, whatever $\vec F$ is. The $z$ component of the Maxwell--Ampère law is therefore
+\[
+0 = \eps\pdiff{E_z}t ,
+\]
+so $E_z$ cannot change with time. A wave that oscillates has $E_z = 0$. Faraday's law gives $H_z = 0$ in the same way. The transverse nature of the wave follows from the two curl equations alone.
+
 %======================================================================
 \section{Summary}
 
@@ -307,11 +381,64 @@ Exposure guidelines and immunity standards are written in \si{V/m} (r.m.s.). A t
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{377 ohms: what is resisting what?}{Nothing. The intrinsic impedance is the ratio of two field strengths in a wave. No heat is produced. The unit is the ohm because \si{V/m} divided by \si{A/m} is \si{V/A}. In a lossless circuit the ratio $\sqrt{L'/C'}$ of a cable has the same meaning.}
+
+\reflect{Why does an emissions test above 30 MHz measure only the electric field?}{In the far field $E/H$ is known, so one of the two is enough. Close to the product this is not true, and a measurement of $E$ alone says little about $H$. What would you measure if you searched for the source with a small probe a few millimetres above the board?}
+
+\reflect{Two products each radiate 40 dBµV/m at the same frequency. What does the antenna read with both present?}{It depends on the phase. In phase, the fields add to \SI{46}{dB\micro V/m}. In opposite phase they cancel. If the two are not synchronised, their powers add on average, and the reading is \SI{43}{dB\micro V/m}. You cannot add decibels, and you must say which case you assume.}
+
+\reflect{Which step of the derivation of the wave equation would fail inside a resistor?}{The step $\Jv = 0$. With $\Jv = \sigma\Ev$ a first derivative in time appears, and the wave loses energy. Lecture~5 follows this path.}
+
+\plainsection{Exam practice with model answers}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{A wave in a dielectric}
+A \SI{900}{MHz} plane wave travels in a lossless, non-magnetic dielectric with $\eps_r = 2.25$. Its electric field is $\Ev = \uvec y\,8\cos(\omega t-\beta z)$\,\si{V/m}.
+\par\textbf{(a)} Find the phase velocity, the wavelength and the intrinsic impedance. \mks{4}
+\par\textbf{(b)} Write the magnetic field $\Hv(z,t)$. \mks{3}
+\par\textbf{(c)} Find the time-average Poynting vector. \mks{3}
+\modelanswer
+\par\textbf{(a)} $\sqrt{\eps_r} = 1.5$, so $u_p = c/1.5 = \SI{2.0e8}{m/s}$, \mks{1}
+$\lambda = u_p/f = \SI{0.222}{m}$, \mks{1}
+$\eta = 377/1.5 = \SI{251}{\ohm}$. \mks{2}
+\par\textbf{(b)} The wave travels along $+\uvec z$, and $\Hv = \frac1\eta\,\uvec z\times\Ev$ with $\uvec z\times\uvec y = -\uvec x$. \mks{2}
+$\Hv = -\uvec x\,31.8\cos(\omega t-\beta z)$\,\si{mA/m}. \mks{1}
+\par\textbf{(c)} \SI{8}{V/m} is a peak value: $S_\text{av} = E_0^2/2\eta = 64/(2\times251) = \SI{0.127}{W/m^2}$, \mks{2}
+in the direction $\uvec y\times(-\uvec x) = +\uvec z$. \mks{1}
+\examiner{Write the cross product. The sign in (b) cannot be guessed, and the check $\Ev\times\Hv\parallel\uvec z$ takes five seconds.}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{From Maxwell's equations to an emissions test}
+\par\textbf{(a)} Starting from the two curl equations in a lossless region without sources, derive the wave equation for $\Ev$ and state the speed of propagation. State each assumption where you use it. \mks{8}
+\par\textbf{(b)} A product measures \SI{52}{dB\micro V/m} (rms) at \SI{3}{m} and \SI{30}{MHz}. Find the field, the power density and the total radiated power, assuming equal radiation in all directions. \mks{7}
+\par\textbf{(c)} Predict the reading at \SI{10}{m}. \mks{3}
+\par\textbf{(d)} Comment on the validity of the plane-wave model at \SI{3}{m} and \SI{30}{MHz}. \mks{3}
+\par\textbf{(e)} The reflecting floor of the test site can double the field. A student says: ``Twice the field means twice the power, so the product radiates \SI{3}{dB} more.'' Correct this statement. \mks{4}
+\modelanswer
+\par\textbf{(a)} In a region with constant $\mu$, $\eps$ and with $\sigma = 0$, $\Jv = 0$: $\curl\Ev = -\mu\,\partial\Hv/\partial t$ and $\curl\Hv = \eps\,\partial\Ev/\partial t$. \mks{2}
+Take the curl of the first and exchange curl and time derivative: $\curl\curl\Ev = -\mu\,\partial(\curl\Hv)/\partial t$. \mks{1}
+Substitute the second: $\curl\curl\Ev = -\mu\eps\,\partial^2\Ev/\partial t^2$. \mks{1}
+Use $\curl\curl\Ev = \nabla(\divg\Ev) - \nabla^2\Ev$. There is no charge, so $\divg\Ev = 0$. \mks{2}
+$\nabla^2\Ev = \mu\eps\,\partial^2\Ev/\partial t^2$. Comparison with the standard form gives $u = 1/\sqrt{\mu\eps}$. \mks{2}
+\par\textbf{(b)} $E = 10^{52/20} = \SI{398}{\micro V/m}$ \mks{2}
+$S = E^2/\eta_0 = (3.98\times10^{-4})^2/377 = \SI{4.2e-10}{W/m^2}$ (rms value, no factor $\frac12$) \mks{2}
+$P = 4\pi r^2S = 4\pi(9)(4.2\times10^{-10}) = \SI{48}{nW}$ \mks{3}
+\par\textbf{(c)} In the far field $E\propto1/r$. The change is $20\log_{10}(3/10) = \SI{-10.5}{dB}$, so the reading is \SI{41.5}{dB\micro V/m}. \mks{3}
+\par\textbf{(d)} $\lambda = \SI{10}{m}$ and $\lambda/2\pi = \SI{1.6}{m}$. At \SI{3}{m}, $\beta r = 1.9$: just in the far field. The ratio $E/H$ is close to \SI{377}{\ohm}, but terms that fall faster than $1/r$ are not completely negligible. \mks{3}
+\par\textbf{(e)} The power density is proportional to $E^2$, so twice the field means four times the power \emph{density at that point}, \SI{6}{dB}. \mks{2}
+The product does not radiate more. The floor redistributes the power: where the two waves are in phase the field is larger, elsewhere it is smaller, and the total power is unchanged. \mks{2}
+\examiner{Using $E^2/2\eta$ with an rms value in (b) loses a factor of two. Write ``rms'' or ``peak'' beside every field.}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~B.5, B.6.1 and B.6.3 (plane waves and power) and 2.2 (electrical dimensions).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~6.1--6.2.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~5.5.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~7 (plane-wave propagation), Sections~7.1--7.3 and 7.7.
   \item D.~K.~Cheng, \emph{Field and Wave Electromagnetics}: Sections~8.2 and 8.5 (plane waves, Poynting's theorem).
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Section~7.1 (uniform plane waves) as preparation for shielding.
 \end{itemize}
 
 \begin{problems}
@@ -326,5 +453,34 @@ Exposure guidelines and immunity standards are written in \si{V/m} (r.m.s.). A t
   \item A mobile phone transmits \SI{1}{W} at \SI{900}{MHz}. Treating it as isotropic, at what distance does the r.m.s.\ field fall to \SI{3}{V/m}? To the CISPR~32 Class~B limit of \SI{37}{dB\micro V/m}?
   \ans{\SI{1.83}{m}; $E = \SI{70.8}{\micro V/m}$, so \SI{77}{km} (in free space; in practice obstacles intervene long before).}
 \end{problems}
+
+\plainsection{Full solutions to the problems}
+\solutionsintro
+
+\sol{1}{Paul et al.\ App.~B, \S B.5}
+Let $\xi = t-z/u$ and $E = E_0\e^{-\xi^2/\tau^2}$. Write $E' = \dd E/\dd\xi$ and $E'' = \dd^2E/\dd\xi^2$. Since $\partial\xi/\partial t = 1$ and $\partial\xi/\partial z = -1/u$, $\partial^2E/\partial t^2 = E''$ and $\partial^2E/\partial z^2 = E''/u^2$. Therefore $\partial^2E/\partial z^2 - \frac1{u^2}\partial^2E/\partial t^2 = 0$. The Gaussian shape was never used: any function of $\xi$ satisfies the equation. At $t = 0$ the pulse is centred at $z = 0$, and at $t = 2\tau$ it has the same shape centred at $z = 2u\tau$.
+
+\sol{2}{Paul et al.\ App.~B, \S B.6.1}
+The phase $2\pi\times10^8t+\beta x$ is constant when $x$ decreases with time, so the wave travels along $-x$. $\beta = \omega/c = 2\pi(10^8)/(3\times10^8) = \SI{2.09}{rad/m}$ and $\lambda = 2\pi/\beta = \SI{3}{m}$.
+$\Hv = \frac1{\eta_0}(-\uvec x)\times\uvec y\,5\,\e^{\je\beta x} = -\uvec z\,\frac5{377}\,\e^{\je\beta x} = -\uvec z\,\SI{13.3}{mA/m}\,\e^{\je\beta x}$. Check: $\uvec y\times(-\uvec z) = -\uvec x$, the direction of travel.
+
+\sol{3}{Paul et al.\ App.~B, \S B.6.1}
+$\sqrt{3.5} = 1.871$. $u_p = c/1.871 = \SI{1.60e8}{m/s}$; $\lambda = u_p/f = \SI{66.8}{mm}$; $\eta = 377/1.871 = \SI{201}{\ohm}$; $\lambda/4 = \SI{16.7}{mm}$. A microstrip trace has part of its field in air, so its wavelength, and its quarter wavelength, are somewhat longer.
+
+\sol{4}{Paul et al.\ App.~B, \S B.6}
+(a) The two components are in opposite phase at all times, so the tip of $\Ev$ moves on a straight line at $-45^\circ$: linear.
+\par(b) $E_x = \cos\omega t$ and $E_y = \cos(\omega t-90^\circ) = \sin\omega t$ at $z = 0$. The amplitudes are equal and the tip moves on a circle from $+x$ to $+y$. With the thumb along $+z$, the fingers of the \emph{right} hand follow this direction: right-hand circular.
+\par(c) The amplitudes are different and the phase difference is $90^\circ$, so the figure is an ellipse. $E_y = \cos(\omega t+90^\circ) = -\sin\omega t$, so the tip moves from $+x$ to $-y$: left-hand.
+
+\sol{5}{Paul et al.\ App.~B, \S B.6.3}
+At the surface $E_z = I/\sigma\pi a^2$ along the current, and $H_\phi = I/2\pi a$. The vector $\Ev\times\Hv = \uvec z\times\uvec\phi\,E_zH_\phi = -\uvec r\,E_zH_\phi$ points into the wire. Multiplied by the surface $2\pi a$ per metre of length,
+\[
+P' = \frac{I}{\sigma\pi a^2}\cdot\frac{I}{2\pi a}\cdot2\pi a = \frac{I^2}{\sigma\pi a^2} = I^2R' .
+\]
+The energy that heats the wire does not travel inside the wire. It arrives through the surface from the field outside.
+
+\sol{6}{Paul et al.\ \S2.2}
+From~\eqref{eq:P30}, $r = \sqrt{30P}/E$. For \SI{3}{V/m}: $r = \sqrt{30}/3 = \SI{1.8}{m}$. The limit of \SI{37}{dB\micro V/m} is \SI{70.8}{\micro V/m}, so $r = \sqrt{30}/(70.8\times10^{-6}) = \SI{77}{km}$. The result assumes free space. On the ground the curvature of the earth, buildings and hills reduce the field long before this distance. The comparison shows how small emission limits are.
+
 
 \end{document}

@@ -3,8 +3,15 @@
 Standalone LaTeX handouts for the ENG3023 Electromagnetic Compatibility lectures and tutorials.
 Each handout follows its Slidev deck in `../slides/` but goes deeper: full derivations,
 TikZ/pgfplots figures, worked examples, "Going deeper" and "EMC in practice" boxes,
-pointers to the Manim/Blender animations (P1-01 ... P6-61), further reading and
-problems with answers.
+pointers to the Manim/Blender animations (P1-01 ... P6-61) and further reading.
+
+Every lecture handout has the same parts:
+
+1. **The question of this lecture**: the motor controller that fails at 30 MHz, and the part of the case that the lecture solves.
+2. **The theory** with full derivations and worked examples, then the case calculated step by step.
+3. **Reflection**: questions with a short comment to compare with.
+4. **Exam practice**: one Section A question (10 marks) and one Section B question (25 marks), each with a model answer, marks and a marking note. They are written for these handouts and not taken from past papers.
+5. **Problems and full solutions**, each with the section of the textbook that holds the theory. References are to Paul, Scully and Steffka, 3rd ed. (2023), with Ott (2009) and Sevgi (2017).
 
 | File | Topic |
 |---|---|
@@ -37,5 +44,7 @@ All handouts use `eng3023-handout.sty`. The text is grayscale and plain, with no
 boxes; colour appears only in figures, where red is reserved for electric fields and blue for
 magnetic fields. Vectors carry an arrow (`\vec`, `\Ev`, `\Hv`, ...). The package provides
 the plain headed blocks (`keyresult`, `example` + `\solution`, `deeper`, `inpractice`, `pitfall`,
-`\video`, `\selfcheck`), `outcomes`, `problems` + `\ans`, and a TikZ Smith chart
+`\video`, `\selfcheck`), `outcomes`, `problems` + `\ans`, the study parts (`\plainsection`,
+`\reflect{question}{comment}`, `examq` + `\modelanswer`, `\mks{n}`, `\examiner{note}`,
+`\sol{n}{textbook section}`), and a TikZ Smith chart
 (`\smithchart[radius]`, `\zpt{r}{x}`, `\ypt{g}{b}`).

@@ -2,7 +2,7 @@
 % Text is grayscale and plain (no boxes); colour appears only in figures.
 % In figures: electric field RED, magnetic field BLUE, always.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{eng3023-handout}[2026/12/15 ENG3023 handout style]
+\ProvidesPackage{eng3023-handout}[2026/12/24 ENG3023 handout style]
 
 \RequirePackage[a4paper,top=24mm,bottom=26mm,inner=24mm,outer=24mm,headsep=8mm]{geometry}
 \RequirePackage[T1]{fontenc}
@@ -48,7 +48,7 @@
 \definecolor{grey}{HTML}{555555}
 
 \hypersetup{hidelinks,
-  pdfauthor={Hasan T Abbas},pdfcreator={LaTeX}}
+  pdfauthor={Hasan T Abbas},pdfcreator={LaTeX},pdflang={en-GB},pdfdisplaydoctitle=true,pdflang={en-GB},pdfdisplaydoctitle=true,pdflang={en-GB},pdfdisplaydoctitle=true}
 
 % ---------------------------------------------------------------- maths
 \DeclareRobustCommand{\vec}[1]{\vv{#1}}
@@ -186,6 +186,23 @@
 \newenvironment{problems}{\section*{Problems}\addcontentsline{toc}{section}{Problems}%
   \begin{enumerate}[label=\textbf{P\arabic*.}, leftmargin=2.4em, itemsep=6pt]}{\end{enumerate}}
 \newcommand{\ans}[1]{\par{\small\color{grey}\textit{Answer:} #1}}
+
+% ---------------------------------------------------------------- study parts
+% Unnumbered section that still appears in the contents list
+\newcommand{\plainsection}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
+% Reflection: a question to think about, then a short comment to compare with
+\newcommand{\reflect}[2]{\par\addvspace{7pt}\needspace{3\baselineskip}\noindent{\sffamily\bfseries\small #1}\par\nobreak\noindent #2\par}
+% Exam practice:  \begin{examq}{Section A, 10 marks}{Title} question \modelanswer solution \examiner{...} \end{examq}
+\newcounter{examq}
+\newenvironment{examq}[2]{\refstepcounter{examq}\blockhead{Exam question \theexamq: #2 \enspace{\normalfont\sffamily\small(#1)}}}{\blockend}
+\newcommand{\modelanswer}{\par\addvspace{6pt}\noindent{\sffamily\bfseries\small Model answer.}\par\nobreak\noindent}
+\newcommand{\mks}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\mbox{\sffamily\small[#1]}\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\examiner}[1]{\par\addvspace{4pt}\noindent{\small\textbf{\textsf{Marking note.}}\enspace #1}\par}
+% Full solutions to the end problems:  \sol{1}{Paul et al.\ \S1.3}
+\newcommand{\sol}[2]{\par\addvspace{9pt}\needspace{3\baselineskip}\noindent{\sffamily\bfseries\small Solution to P#1.}\enspace{\small\color{grey}(Theory: #2)}\par\nobreak\noindent\ignorespaces}
+
+\newcommand{\examintro}{The examination lasts two hours. In Section~A (50 marks) you answer all five questions of 10 marks. In Section~B you answer two of three questions of 25 marks. The questions below have this form. They were written for this course and are not taken from past papers. Try them without the answer first, and allow about 12 minutes for 10 marks.\par}
+\newcommand{\solutionsintro}{Try each problem before you read its solution. The section in brackets is the place in the course textbook (Paul, Scully and Steffka, 3rd ed.) or in a companion text where you find the theory and more problems of the same type.\par}
 
 % ---------------------------------------------------------------- Smith chart
 % gre/gim map a normalised impedance r + jx to the reflection coefficient.

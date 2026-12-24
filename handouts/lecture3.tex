@@ -18,6 +18,30 @@
 \handouttoc
 
 %======================================================================
+\plainsection{The question of this lecture}
+
+Circuit theory assumes that a line on the diagram is a perfect connection: one voltage, no impedance. Lecture~2 showed one case in which this is wrong. The mutual inductance between the motor lead and the sensor lead is on no diagram, and it produced \SI{2.2}{V}. This lecture asks the general question: \textbf{when does a circuit diagram stop being valid?}
+
+We test it on a board trace, \SI{15}{cm} long, at three frequencies (Table~\ref{tab:trace3}). The table is the result of Section~\ref{sec:limits}. At \SI{10}{kHz} the trace is a line. At \SI{30}{MHz} it must be drawn as an inductor. At \SI{1}{GHz} no component describes it, and we need the field equations at each point. That is why the lecture introduces divergence and curl.
+
+\begin{table}[ht]
+\centering
+\caption{A \SI{15}{cm} trace with \SI{8}{nH} per centimetre on a board with effective permittivity 3.2.}
+\label{tab:trace3}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \SI{10}{kHz} & \SI{30}{MHz} & \SI{1}{GHz} \\
+\midrule
+Length on the board & $10^{-5}\lambda$ & $0.03\,\lambda$ & $0.9\,\lambda$ \\
+Reactance & \SI{7.5}{m\ohm} & \SI{23}{\ohm} & not one number \\
+Good model & a line & an inductor & the field equations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Order of study.} In class the limits of circuit theory come first. If you want to follow this order, read Section~\ref{sec:limits} before the sections on divergence and curl. It needs only the integral form of Faraday's law from Lecture~2.
+
+%======================================================================
 \section{Divergence}
 
 \subsection{Definition}
@@ -415,6 +439,99 @@ Each coupling path of Lecture~1 corresponds to a term of Maxwell's equations:
 
 \video{P2-19}{\emph{Maxwell coupling map} links each term of the equations to its coupling path.}
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The limits of circuit theory}
+\label{sec:limits}
+
+\subsection{Kirchhoff's voltage law from Faraday's law}
+
+Consider a loop with a source $V$, a resistor and a capacitor. \par\textbf{Step 1.} Faraday's law round the loop is
+\[
+\oint_C\Ev\cdot\dl = -\diff{\Phi_m}{t}.
+\]
+\par\textbf{Step 2.} Inside the ideal wires the electric field is zero, so the integral has contributions only from the components: $-V + V_R + V_C$ (the source counts negative, because its voltage rises in the direction of the path).
+\par\textbf{Step 3.} The loop carries a current $i$, and this current produces a flux through the loop itself. The flux is proportional to the current, $\Phi_m = L_si$, where $L_s$ is the \emph{stray inductance} of the loop. Therefore
+\begin{equation}
+-V + V_R + V_C = -L_s\diff it .
+\label{eq:kvlfar}
+\end{equation}
+\par\textbf{Step 4.} Kirchhoff's voltage law, $\sum v = 0$, is the special case in which the right-hand side can be neglected.
+
+Two conditions follow.
+\begin{enumerate}
+  \item \emph{The circuit is slow:} $L_s\,\dd i/\dd t$ is small compared with the other voltages. If it is not, the diagram can be repaired: move the term to the left side, where it is the voltage of an inductor $L_s$ in series.
+  \item \emph{The circuit is small:} $\ell\ll\lambda$. Step~3 assumed that the current is the same everywhere in the loop at the same time. If the loop is not much smaller than a wavelength (a common working rule is $\ell<\lambda/10$), the current differs from place to place and no single $i$ exists. The diagram cannot be repaired by adding one component.
+\end{enumerate}
+
+\subsection{How large is the inductance of a trace?}
+
+Take a trace at height $h$ above a ground plane and replace it by a round wire of radius $a$. A flat strip of width $w_t$ acts approximately like a round wire of radius $a = w_t/4$. Lecture~7 shows that the return current in the plane acts like an opposite current at depth $h$. The flux per metre between the wire and the plane is the sum of the two contributions:
+\[
+\Phi' = \int_a^h\frac{\mu_0I}{2\pi\rho}\,\dd\rho + \int_h^{2h}\frac{\mu_0I}{2\pi\rho}\,\dd\rho = \frac{\mu_0I}{2\pi}\ln\frac{2h}{a}
+\quad\Longrightarrow\quad
+L' = \frac{\mu_0}{2\pi}\ln\frac{2h}{a}.
+\]
+For a trace \SI{1}{mm} wide and \SI{1.6}{mm} above the plane, $a = \SI{0.25}{mm}$ and $L' = (2\times10^{-7})\ln12.8 = \SI{0.51}{\micro H/m}$, or \SI{5.1}{nH/cm}. For the same trace without a plane, the inductance depends on where the current returns; for \SI{15}{cm} the usual formula for an isolated strip gives about \SI{12}{nH/cm}. The value of \SI{8}{nH/cm} used in the lecture lies between the two and describes a trace whose return is not directly below it. The conclusion for the designer is simple: a plane close below the trace reduces the inductance.
+
+\begin{example}{Is this ground really at 0 V?}
+The \SI{15}{cm} trace is the ground return of a chip and carries \SI{10}{mA} at \SI{30}{MHz}. Find the voltage between its two ends.
+
+\solution $L = 15\times\SI{8}{nH} = \SI{120}{nH}$. The reactance is $\omega L = 2\pi(3\times10^7)(120\times10^{-9}) = \SI{22.6}{\ohm}$, and the voltage is $22.6\times0.010 = \SI{0.23}{V}$. At \SI{10}{kHz} the reactance is only \SI{7.5}{m\ohm} and the voltage \SI{75}{\micro V}. In EMC, ``ground'' means a path of low impedance for the return current. It does not mean a place at \SI{0}{V}.
+\end{example}
+
+\subsection{Voltage depends on the path}
+
+Two resistors, \SI{100}{\ohm} and \SI{900}{\ohm}, form a loop (Figure~\ref{fig:twometers}) round a changing flux that induces \SI{1}{V}. The current is $1/1000 = \SI{1}{mA}$. Two voltmeters are connected to the \emph{same} two points $A$ and $B$, one with its leads on the left side of the loop and one with its leads on the right.
+
+\begin{figure}[ht]
+\centering
+\begin{circuitikz}[scale=0.95, transform shape]
+  \draw (0,0) to[R, l={\SI{100}{\ohm}}] (0,3) -- (3.4,3) to[R, l={\SI{900}{\ohm}}] (3.4,0) -- (0,0);
+  \fill[hfield!12, draw=hfield, line width=0.8pt] (1.7,1.5) circle (0.62);
+  \node[font=\small, text=hfield, align=center] at (1.7,1.5) {flux\\[-2pt]changes};
+  \draw (1.7,3) node[circ]{} node[below, yshift=-1pt] {$A$} (1.7,0) node[circ]{} node[above, yshift=1pt] {$B$};
+  \draw (1.7,3) -- (1.7,3.7) -- (-2.2,3.7) to[rmeter, t=V, l_={\SI{-0.1}{V}}] (-2.2,-0.7) -- (1.7,-0.7) -- (1.7,0);
+  \draw (1.7,3.7) -- (5.6,3.7) to[rmeter, t=V, l={$+\SI{0.9}{V}$}] (5.6,-0.7) -- (1.7,-0.7);
+\end{circuitikz}
+\caption{Two ideal voltmeters connected to the same two points. The readings differ by the induced voltage of \SI{1}{V}.}
+\label{fig:twometers}
+\end{figure}
+
+
+Apply Faraday's law to the small loop formed by the left meter and the \SI{100}{\ohm} resistor. This loop contains no changing flux, so the meter reads the voltage of the resistor, \SI{0.1}{V}. In the same way, the right meter reads the voltage of the \SI{900}{\ohm} resistor, \SI{0.9}{V}. The current passes the two resistors in opposite directions between $A$ and $B$, so the readings are \SI{-0.1}{V} and $+\SI{0.9}{V}$. They differ by \SI{1}{V}, exactly the induced voltage, because the leads of the two meters together enclose the flux.
+
+Both meters are correct. When the flux changes, ``the voltage between $A$ and $B$'' has no meaning without the path. At the bench the same effect makes the reading of an oscilloscope depend on the position of its ground lead.
+
+\subsection{Real components}
+
+A capacitor of \SI{100}{nF} with its pads and vias has a series inductance of about \SI{2}{nH}. Its reactance is
+\[
+X(\omega) = \omega L - \frac1{\omega C},\qquad X = 0\ \text{at}\ f_0 = \frac{1}{2\pi\sqrt{LC}} = \SI{11}{MHz}.
+\]
+Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:realcap}). At \SI{30}{MHz}, $\omega L = \SI{0.377}{\ohm}$ and $1/\omega C = \SI{0.053}{\ohm}$, so $|X| = \SI{0.32}{\ohm}$, six times the value that the diagram suggests. A capacitor of \SI{1}{\micro F} in the same package has $|X| = \SI{0.37}{\ohm}$, which is not better. Above resonance only a smaller inductance helps: a smaller package, shorter connections, or several capacitors in parallel.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12cm, height=5.6cm, xmode=log, ymode=log, xmin=1e5, xmax=3e8, ymin=1e-2, ymax=3e1,
+    xlabel={frequency}, ylabel={$|X|$ (\si{\ohm})}, grid=major, grid style={fog},
+    xtick={1e5,1e6,1e7,1e8}, xticklabels={\SI{100}{kHz},\SI{1}{MHz},\SI{10}{MHz},\SI{100}{MHz}},
+    legend style={draw=none, fill=white, font=\small, at={(0.5,0.98)}, anchor=north}]
+  \addplot[ink, line width=1.5pt, domain=5:8.47, samples=300, restrict y to domain=-10:10] ({10^x},{abs(2*pi*10^x*2e-9-1/(2*pi*10^x*1e-7))});
+  \addlegendentry{\SI{100}{nF} with \SI{2}{nH}}
+  \addplot[teal, dashed, line width=1.4pt, domain=5:8.47, samples=300] ({10^x},{abs(2*pi*10^x*2e-9-1/(2*pi*10^x*1e-6))});
+  \addlegendentry{\SI{1}{\micro F} with \SI{2}{nH}}
+  \addplot[grey, dotted, line width=1.2pt, domain=5:8.47, samples=2] ({10^x},{1/(2*pi*10^x*1e-7)});
+  \addlegendentry{ideal \SI{100}{nF}}
+  \draw[gold, dashed] (axis cs:3e7,1e-2) -- (axis cs:3e7,3e1);
+  \node[gold, font=\small, anchor=west] at (axis cs:3.2e7,0.017) {\SI{30}{MHz}};
+\end{axis}
+\end{tikzpicture}
+\caption{The reactance of two real capacitors in the same package. Above resonance both are the same \SI{2}{nH} inductor.}
+\label{fig:realcap}
+\end{figure}
+
 %======================================================================
 \section{Summary}
 
@@ -428,8 +545,66 @@ Each coupling path of Lecture~1 corresponds to a term of Maxwell's equations:
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{Is circuit theory wrong?}{No. It is what Maxwell's equations give when a circuit is small and slow. Equation~\eqref{eq:kvlfar} shows exactly what is neglected. A theory with known limits is more useful than one that claims to be general.}
+
+\reflect{At 30 MHz the trace is only 0.03 wavelengths long. Why is a line not a good model?}{There are two conditions, and only one of them is about length. The voltage is nearly the same along the trace at \emph{no} current, but a current of \SI{10}{mA} produces \SI{0.23}{V} across its inductance. It is easy to check the length and to forget the inductance.}
+
+\reflect{The field lines round a wire are circles. Why is the curl zero outside the wire?}{Curl measures local rotation, not the shape of the lines. A small paddle wheel outside the wire feels a stronger field on the inner side over a shorter path and a weaker field on the outer side over a longer path, and the two effects are equal. The integral form (circulation equals enclosed current) and the point form (curl equals current density at this point) answer different questions.}
+
+\reflect{When do you prefer the integral form, and when the point form?}{Use the integral form when symmetry gives you a surface or path on which the field is constant. Use the point form to derive an equation for the unknown field, such as the wave equation, and to write a numerical solver. Neither contains more physics than the other.}
+
+\plainsection{Exam practice with model answers}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{A ground connection at high frequency}
+A ground connection on a circuit board is \SI{6}{cm} long and has an inductance of \SI{5.1}{nH} per centimetre. The effective permittivity is 3.2.
+\par\textbf{(a)} State the two conditions under which Kirchhoff's voltage law holds. \mks{2}
+\par\textbf{(b)} The current in the connection rises by \SI{20}{mA} in \SI{1}{ns}. Find the voltage between its ends. \mks{3}
+\par\textbf{(c)} Find the reactance of the connection at \SI{100}{MHz}. \mks{2}
+\par\textbf{(d)} State a suitable model for the connection at \SI{100}{MHz} and at \SI{2.5}{GHz}, with a reason. \mks{3}
+\modelanswer
+\par\textbf{(a)} The changing flux through the loop is negligible ($L_s\,\dd i/\dd t\approx0$); the circuit is much smaller than a wavelength. \mks{1 each}
+\par\textbf{(b)} $L = 6\times5.1 = \SI{30.6}{nH}$ \mks{1}
+$v = L\,\Delta i/\Delta t = 30.6\times10^{-9}\times0.020/10^{-9} = \SI{0.61}{V}$ \mks{2}
+\par\textbf{(c)} $\omega L = 2\pi(10^8)(30.6\times10^{-9}) = \SI{19}{\ohm}$ \mks{2}
+\par\textbf{(d)} $\lambda = c/(f\sqrt{3.2})$ is \SI{1.68}{m} at \SI{100}{MHz} and \SI{6.7}{cm} at \SI{2.5}{GHz}. \mks{1}
+At \SI{100}{MHz} the length is $0.036\,\lambda$: an inductor. \mks{1}
+At \SI{2.5}{GHz} it is $0.9\,\lambda$: no single component, a transmission line or a field calculation is needed. \mks{1}
+\examiner{The answer ``a wire'' for \SI{100}{MHz} earns no mark. Nineteen ohms is not negligible in a \SI{50}{\ohm} system.}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{Two kinds of current in wet concrete}
+Wet concrete has $\eps_r = 6$ and $\sigma = \SI{0.02}{S/m}$ and is not magnetic.
+\par\textbf{(a)} Starting from the integral forms, derive the point forms of Faraday's law and of the Maxwell--Ampère law, and write both for sinusoidal fields. \mks{8}
+\par\textbf{(b)} Derive the frequency at which the conduction and displacement currents are equal, and evaluate it for wet concrete. \mks{4}
+\par\textbf{(c)} Classify the material at \SI{1}{MHz} and at \SI{2.4}{GHz}. \mks{4}
+\par\textbf{(d)} The electric field at a point is \SI{10}{V/m} (peak) at \SI{100}{MHz}. Find the magnitudes of both current densities, and the magnitude and phase of their sum relative to $\Ev$. \mks{5}
+\par\textbf{(e)} Take the divergence of the Maxwell--Ampère law and show that it contains the conservation of charge. \mks{4}
+\modelanswer
+\par\textbf{(a)} Faraday: $\oint_C\Ev\cdot\dl = -\int_S\pdiff\Bv t\cdot\dS$. Stokes's theorem turns the left side into $\int_S(\curl\Ev)\cdot\dS$. \mks{2}
+Both sides are integrals over the same surface, and $S$ is arbitrary. The integrands must be equal at every point: $\curl\Ev = -\partial\Bv/\partial t$. \mks{2}
+In the same way $\oint_C\Hv\cdot\dl = \int_S(\Jv+\partial\Dv/\partial t)\cdot\dS$ gives $\curl\Hv = \Jv + \partial\Dv/\partial t$. \mks{2}
+For sinusoidal fields $\partial/\partial t\to\je\omega$, and with $\Jv = \sigma\Ev$: $\curl\Ev = -\je\omega\mu\Hv$ and $\curl\Hv = (\sigma+\je\omega\eps)\Ev$. \mks{2}
+\par\textbf{(b)} The current densities are $\sigma|E|$ and $\omega\eps|E|$. They are equal at $f_\times = \sigma/2\pi\eps$. \mks{2}
+$f_\times = 0.02/[2\pi(6)(8.854\times10^{-12})] = \SI{60}{MHz}$. \mks{2}
+\par\textbf{(c)} $\sigma/\omega\eps = f_\times/f$, which is 60 at \SI{1}{MHz} and 0.025 at \SI{2.4}{GHz}. \mks{2}
+At \SI{1}{MHz} conduction dominates, but the ratio is below 100, so the material is a lossy conductor and not a good conductor. At \SI{2.4}{GHz} it is a dielectric with small losses. \mks{2}
+\par\textbf{(d)} $J_c = 0.02\times10 = \SI{0.20}{A/m^2}$ \mks{1}
+$J_d = \omega\eps E = 2\pi(10^8)(6)(8.854\times10^{-12})(10) = \SI{0.33}{A/m^2}$ \mks{1}
+The displacement current leads by $90^\circ$, so the sum is $\sqrt{0.20^2+0.334^2} = \SI{0.39}{A/m^2}$, \mks{2}
+at an angle $\arctan(0.334/0.20) = 59^\circ$ ahead of $\Ev$. \mks{1}
+\par\textbf{(e)} The divergence of a curl is zero, so $0 = \divg\Jv + \partial(\divg\Dv)/\partial t$. \mks{2}
+With $\divg\Dv = \rho_v$: $\divg\Jv = -\partial\rho_v/\partial t$. A net current out of a point reduces the charge there. Without the displacement current this would not follow. \mks{2}
+\examiner{The key sentence in (a) is ``this holds for every surface''. Without it the step from equal integrals to equal integrands is not justified.}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Appendix~A (vector analysis), Sections~B.1--B.4 (Maxwell's equations) and 5.3--5.6 (non-ideal components).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~3.1.7 and 5.1--5.5.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~4.2 and 4.5.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~3 (vector analysis) and Sections~6.7--6.10 (continuity, charge relaxation, phasor form).
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~1 for an exceptionally clear treatment of vector calculus.
   \item D.~K.~Cheng, \emph{Field and Wave Electromagnetics}: Section~7.7 (time-harmonic fields).
@@ -449,5 +624,32 @@ Each coupling path of Lecture~1 corresponds to a term of Maxwell's equations:
   \item Find the crossover frequency $f_\times$ for (a) wet soil ($\sigma = \SI{e-2}{S/m}$, $\eps_r = 15$) and (b) dry soil ($\sigma = \SI{e-4}{S/m}$, $\eps_r = 3$). Is soil a conductor or a dielectric for an AM broadcast signal at \SI{1}{MHz}?
   \ans{(a) \SI{12}{MHz}, (b) \SI{600}{kHz}; at \SI{1}{MHz} wet soil is (moderately) conducting, dry soil is a lossy dielectric.}
 \end{problems}
+
+\plainsection{Full solutions to the problems}
+\solutionsintro
+
+\sol{1}{Paul et al.\ App.~A}
+(a) $\divg\vec A = \partial x/\partial x + \partial y/\partial y = 2$. The $z$ component of the curl is $\partial y/\partial x - \partial x/\partial y = 0$. The arrows point away from the origin and become longer: a source everywhere, no circulation.
+\par(b) $\divg\vec A = \partial(-y)/\partial x + \partial x/\partial y = 0$. The curl is $\partial x/\partial x - \partial(-y)/\partial y = 2$ along $z$. The arrows form circles, as for rigid rotation: circulation everywhere, no source.
+\par(c) $\divg\vec A = \partial y/\partial x = 0$. The curl is $0 - \partial y/\partial y = -1$ along $z$. All lines are straight and parallel to $x$, but the field is stronger at larger $y$, so a paddle wheel turns clockwise. Straight lines can have curl, just as curved lines can have none.
+
+\sol{2}{Paul et al.\ App.~A}
+\par\emph{Surface side.} $\vec A$ is radial, so only the curved wall contributes: $a^2\times2\pi ah = 2\pi a^3h$.
+\par\emph{Volume side.} $\divg\vec A = \frac1r\frac{\dd}{\dd r}(r\cdot r^2) = 3r$, and $\int_0^a3r\,(2\pi rh)\,\dd r = 6\pi h\,a^3/3 = 2\pi a^3h$. The two agree. Do not use $\partial A_r/\partial r = 2r$: the factor $r$ belongs inside the derivative.
+
+\sol{3}{Paul et al.\ App.~B, \S B.2}
+$\rho_v = \divg\Dv = \frac1r\frac{\dd}{\dd r}\big(r\cdot\frac{\rho_0r^2}{4}\big) = \frac1r\cdot\frac{3\rho_0r^2}{4} = \frac34\rho_0r$.
+The charge per metre follows from Gauss's law without another integration: $Q' = 2\pi a\,D_r(a) = 2\pi a\,\rho_0a^2/4 = \pi\rho_0a^3/2$. As a check, $\int_0^a\frac34\rho_0r\,2\pi r\,\dd r = \frac{3\pi\rho_0}{2}\cdot\frac{a^3}{3}$ gives the same.
+
+\sol{4}{Paul et al.\ App.~B, \S B.5}
+$E_x$ does not depend on $x$, so $\divg\Ev = 0$. The only non-zero part of the curl is $\uvec y\,\partial E_x/\partial z = \uvec y\,\beta E_0\sin(\omega t-\beta z)$. Faraday's law gives $\partial B_y/\partial t = -\beta E_0\sin(\omega t-\beta z)$, and integration over time gives $B_y = (\beta E_0/\omega)\cos(\omega t-\beta z)$. The ratio $E/B = \omega/\beta$ is a speed. Lecture~4 shows that it is the speed of light.
+
+\sol{5}{Paul et al.\ App.~A}
+$\cos\omega t$ has the phasor 1. $\sin\omega t = \cos(\omega t-90^\circ)$ has the phasor $\e^{-\je90^\circ} = -\je$. The sum is $\tilde v = 3 - 4\je$, with magnitude 5 and angle $-\arctan(4/3) = -53.1^\circ$, so $v(t) = 5\cos(\omega t-53.1^\circ)$.
+
+\sol{6}{Paul et al.\ App.~B, \S B.4}
+$f_\times = \sigma/2\pi\eps$. (a) $10^{-2}/[2\pi(15)(8.854\times10^{-12})] = \SI{12}{MHz}$. (b) $10^{-4}/[2\pi(3)(8.854\times10^{-12})] = \SI{600}{kHz}$.
+At \SI{1}{MHz} wet soil has $\sigma/\omega\eps = 12$: conduction dominates, although the soil is not a good conductor. Dry soil has $0.6$: the displacement current is larger, so it is a lossy dielectric. An AM signal therefore spreads differently after rain.
+
 
 \end{document}

@@ -18,6 +18,15 @@
 \handouttoc
 
 %======================================================================
+\plainsection{The question of this lecture}
+
+The enclosure of our product is \SI{1}{mm} of aluminium. Inside it there is a mains supply at \SI{50}{Hz}, a motor driver that switches at \SI{100}{kHz}, and a clock with a harmonic at \SI{30}{MHz}. \textbf{How far does the field enter the metal, and what is left after \SI{1}{mm}?}
+
+Before you read on, sketch the amplitude of the field inside the wall at each of the three frequencies. Section~\ref{sec:case5} gives the calculated curves. Keep the sketch and compare it with Figure~\ref{fig:case5}.
+
+There is only one new idea in this lecture. A conducting medium adds $\sigma$ to $\je\omega\eps$. Every result of Lecture~4 remains valid with this replacement.
+
+%======================================================================
 \section{Plane waves in a lossy medium}
 
 \subsection{The complex propagation constant}
@@ -351,6 +360,66 @@ Power density & constant & falls as $\e^{-2\alpha z}$ \\
 \end{tabular}
 \end{table}
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The enclosure wall at three frequencies}
+\label{sec:case5}
+
+\subsection{Calculation}
+
+\par\textbf{Step 1: which class?} For aluminium $\sigma/\omega\eps_0$ is larger than $10^{10}$ even at \SI{30}{MHz}. It is a good conductor at every frequency of an emissions test, so $\delta = 1/\sqrt{\pi f\mu_0\sigma}$ applies.
+
+\par\textbf{Step 2: a short form.} With $\sigma = \SI{3.5e7}{S/m}$,
+\[
+\delta = \frac{1}{\sqrt{\pi(4\pi\times10^{-7})(3.5\times10^7)}}\,\frac1{\sqrt f} = \frac{\SI{85}{mm}}{\sqrt{f/\si{Hz}}} .
+\]
+\par\textbf{Step 3: the numbers.} The attenuation is \SI{1}{Np}, or \SI{8.686}{dB}, for each skin depth of thickness.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \SI{50}{Hz} & \SI{100}{kHz} & \SI{30}{MHz} \\
+\midrule
+Skin depth $\delta$ & \SI{12}{mm} & \SI{0.27}{mm} & \SI{15.5}{\micro m} \\
+Thickness $t/\delta$ & 0.083 & 3.7 & 64 \\
+Amplitude left, $\e^{-t/\delta}$ & 92\% & 2.4\% & $10^{-28}$ \\
+Attenuation & \SI{0.7}{dB} & \SI{32}{dB} & \SI{560}{dB} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12cm, height=5.4cm, xmin=0, xmax=1.02, ymin=0, ymax=1.08, clip=false,
+    xlabel={depth in the wall (mm)}, ylabel={amplitude relative to the surface}, grid=major, grid style={fog}, ytick={0,0.25,0.5,0.75,1}]
+  \fill[fog!60] (axis cs:0,0) rectangle (axis cs:1,1.05);
+  \addplot[ink, line width=1.5pt, domain=0:1, samples=2] {exp(-x/12.02)};
+  \node[ink, font=\small, anchor=north] at (axis cs:0.6,0.93) {\SI{50}{Hz}};
+  \addplot[teal, line width=1.5pt, domain=0:1, samples=80] {exp(-x/0.2688)};
+  \node[teal, font=\small, anchor=west] at (axis cs:0.27,0.42) {\SI{100}{kHz}};
+  \addplot[efield, line width=1.5pt, domain=0:0.15, samples=120] {exp(-x/0.01552)};
+  \node[efield, font=\small, anchor=west] at (axis cs:0.045,0.10) {\SI{30}{MHz}};
+\end{axis}
+\end{tikzpicture}
+\caption{The amplitude of the wave inside \SI{1}{mm} of aluminium. Compare it with your sketch.}
+\label{fig:case5}
+\end{figure}
+
+\par\textbf{Step 4: what the numbers mean.} An attenuation of \SI{560}{dB} cannot be measured. It says only that nothing at \SI{30}{MHz} passes \emph{through the metal}. Our product still fails at \SI{30}{MHz}, so the field must leave in some other way. At \SI{50}{Hz} the wall is almost transparent. For such a thin wall the simple exponential also neglects the wave that is reflected at the inner face; Lecture~6 includes it.
+
+\subsection{A medium in between: muscle at 2.4 GHz}
+
+Muscle has $\eps_r = 53$ and $\sigma = \SI{1.7}{S/m}$ at \SI{2.4}{GHz}. The loss tangent is $1.7/7.1 = 0.24$, which belongs to neither limiting class. The approximation for a good dielectric gives
+\[
+\eta\approx\frac{377}{\sqrt{53}} = \SI{52}{\ohm},\qquad \alpha\approx\frac{\sigma\eta}2 = \SI{44}{Np/m},\qquad \frac1\alpha = \SI{2.3}{cm},
+\]
+and the exact expression differs by less than 1\%. The error of this approximation grows only as the square of the loss tangent, about $\frac18\tan^2\theta$. Ten centimetres of muscle attenuate the signal by $8.686\times44\times0.10 = \SI{38}{dB}$. A person between a router and a sensor is a serious obstacle.
+
+\begin{pitfall}
+Always calculate $\sigma/\omega\eps$ first. The formula $\delta = 1/\sqrt{\pi f\mu\sigma}$ applied to muscle at \SI{2.4}{GHz} gives \SI{7.9}{mm}, a third of the correct depth.
+\end{pitfall}
+
 %======================================================================
 \section{Summary}
 
@@ -364,10 +433,69 @@ Power density & constant & falls as $\e^{-2\alpha z}$ \\
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{Why does a better conductor have a smaller skin depth? Should the field not travel more easily in it?}{The field drives a current, and the field of this current opposes the change. The better the conductor, the larger the opposing current, and the sooner it cancels the incident field. In a perfect conductor the cancellation takes place at the surface.}
+
+\reflect{Is the attenuation in the metal the shielding of the enclosure?}{Only a part of it. Most of the incident wave is reflected before it enters, which this lecture has not yet counted, and openings are not counted either. Be careful with the words \emph{attenuation}, \emph{absorption} and \emph{shielding effectiveness}. They are three different quantities.}
+
+\reflect{The formula says 560 dB. What does an engineer do with such a number?}{Compare it with what can be measured, about \SI{100}{dB} to \SI{150}{dB}, and conclude that the metal is not the problem. A result far outside the measurable range is a reason to look at the assumptions: an infinite, continuous sheet. The weakest assumption decides the result.}
+
+\reflect{Which everyday observation in this lecture surprised you, and why?}{Three examples: a magnet falls slowly in a copper tube, although copper is not magnetic; at \SI{50}{Hz} a wave in copper moves at about \SI{3}{m/s}, the speed of a jogger; kitchen foil stops a phone signal but not the field of a transformer.}
+
+\plainsection{Exam practice with model answers}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{An aluminium cover in an aircraft}
+An aluminium cover ($\sigma = \SI{3.5e7}{S/m}$, $\mu_r = 1$) is \SI{2}{mm} thick. The electrical supply of the aircraft runs at \SI{400}{Hz}.
+\par\textbf{(a)} Define skin depth and state the condition for the formula $\delta = 1/\sqrt{\pi f\mu\sigma}$. \mks{2}
+\par\textbf{(b)} Find the skin depth and the attenuation in the cover at \SI{400}{Hz} and at \SI{1}{MHz}. \mks{5}
+\par\textbf{(c)} The cover must reduce the \SI{400}{Hz} magnetic field. Suggest a better material and support your answer with one calculation. Use $\sigma = \SI{e7}{S/m}$ and $\mu_r = 200$ for steel. \mks{3}
+\modelanswer
+\par\textbf{(a)} The depth at which the amplitude has fallen to $1/\e = 37\%$. It holds for a good conductor, $\sigma\gg\omega\eps$. \mks{2}
+\par\textbf{(b)} At \SI{400}{Hz}: $\delta = 1/\sqrt{\pi(400)(4\pi\times10^{-7})(3.5\times10^7)} = \SI{4.3}{mm}$ \mks{2}
+and the attenuation is $8.686\times2/4.25 = \SI{4.1}{dB}$. \mks{1}
+At \SI{1}{MHz}, $\delta$ is $\sqrt{2500} = 50$ times smaller, \SI{85}{\micro m}, and the attenuation is \SI{204}{dB}. \mks{2}
+\par\textbf{(c)} Steel: $\delta = 1/\sqrt{\pi(400)(200)(4\pi\times10^{-7})(10^7)} = \SI{0.56}{mm}$. \mks{1}
+The attenuation is $8.686\times2/0.563 = \SI{31}{dB}$, \SI{27}{dB} more than aluminium. \mks{1}
+The high permeability reduces the skin depth more than the lower conductivity increases it. \mks{1}
+\examiner{Using the square-root law in (b) instead of a second full calculation is good practice and saves time.}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{A radio signal from an implant}
+A medical implant transmits at \SI{402}{MHz} from inside muscle tissue ($\eps_r = 57$, $\sigma = \SI{0.80}{S/m}$, $\mu_r = 1$).
+\par\textbf{(a)} From $\gamma^2 = \je\omega\mu(\sigma+\je\omega\eps)$ derive the expressions for $\alpha$ and $\beta$. \mks{9}
+\par\textbf{(b)} Find the loss tangent, and evaluate $\alpha$ and $\beta$. \mks{6}
+\par\textbf{(c)} Find the wavelength and the phase velocity in the tissue. \mks{3}
+\par\textbf{(d)} Find the attenuation over a depth of \SI{6}{cm}. \mks{3}
+\par\textbf{(e)} Find the magnitude and angle of the intrinsic impedance and explain what the angle means. \mks{4}
+\modelanswer
+\par\textbf{(a)} Write $\gamma = \alpha+\je\beta$, so $\gamma^2 = \alpha^2-\beta^2+2\je\alpha\beta$. \mks{1}
+Compare real and imaginary parts with $\gamma^2 = -\omega^2\mu\eps+\je\omega\mu\sigma$: $\alpha^2-\beta^2 = -\omega^2\mu\eps$ and $2\alpha\beta = \omega\mu\sigma$. \mks{3}
+The magnitude gives a third equation: $\alpha^2+\beta^2 = |\gamma^2| = \omega^2\mu\eps\sqrt{1+(\sigma/\omega\eps)^2}$. \mks{2}
+Add and subtract the equations: \mks{2}
+\[
+\alpha = \omega\sqrt{\frac{\mu\eps}2}\left[\sqrt{1+\Big(\frac\sigma{\omega\eps}\Big)^2}-1\right]^{1/2},\qquad
+\beta = \omega\sqrt{\frac{\mu\eps}2}\left[\sqrt{1+\Big(\frac\sigma{\omega\eps}\Big)^2}+1\right]^{1/2}.
+\]
+The positive roots are used, because the wave must become smaller in the direction of travel. \mks{1}
+\par\textbf{(b)} $\sigma/\omega\eps = 0.80/[2\pi(4.02\times10^8)(57)(8.854\times10^{-12})] = 0.628$ \mks{2}
+$\omega\sqrt{\mu\eps/2} = \SI{45.0}{m^{-1}}$ and $\sqrt{1+0.628^2} = 1.181$ \mks{2}
+$\alpha = 45.0\sqrt{0.181} = \SI{19.1}{Np/m}$ and $\beta = 45.0\sqrt{2.181} = \SI{66.4}{rad/m}$ \mks{2}
+\par\textbf{(c)} $\lambda = 2\pi/\beta = \SI{9.5}{cm}$ \mks{1}
+$u_p = \omega/\beta = \SI{3.8e7}{m/s}$, about one eighth of the speed of light. \mks{2}
+\par\textbf{(d)} $\alpha z = 19.1\times0.06 = \SI{1.15}{Np}$, which is $1.15\times8.686 = \SI{10}{dB}$. \mks{3}
+\par\textbf{(e)} $|\eta| = \dfrac{377/\sqrt{57}}{(1+0.628^2)^{1/4}} = \dfrac{49.9}{1.087} = \SI{46}{\ohm}$ \mks{2}
+$\theta_\eta = \frac12\arctan0.628 = 16^\circ$. The magnetic field lags the electric field by $16^\circ$, because part of the current is a conduction current. \mks{2}
+\examiner{The loss tangent of 0.63 is a warning that neither approximation is allowed. A candidate who uses $\alpha = \sqrt{\pi f\mu\sigma}$ obtains \SI{36}{Np/m} and nearly doubles the attenuation in decibels.}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~B.6.2, B.6.4 and B.6.5 (lossy media), 5.1.1 and 5.2 (resistance of wires and traces).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~5.5, 6.4 and 6.8.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~3.3 and 4.2.1.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~7.4--7.6 (lossy media, skin depth, current flow in a good conductor).
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Section~10.1 (shielding: skin depth and absorption).
   \item D.~M.~Pozar, \emph{Microwave Engineering}: Section~1.7 (surface resistance and conductor loss).
 \end{itemize}
 
@@ -376,12 +504,37 @@ Power density & constant & falls as $\e^{-2\alpha z}$ \\
   \item Wet soil has $\sigma = \SI{e-2}{S/m}$, $\eps_r = 15$. At \SI{1}{MHz} and \SI{1}{GHz} classify the medium and find $\alpha$, $\beta$ and $\eta$.
   \ans{\SI{1}{MHz}: $\sigma/\omega\eps = 12$, quasi-conductor, $\alpha \approx \SI{0.19}{Np/m}$; \SI{1}{GHz}: 0.012, good dielectric, $\alpha \approx \SI{0.49}{Np/m}$, $\eta \approx \SI{97}{\ohm}$.}
   \item Find the thickness of (a) copper and (b) steel ($\sigma = \SI{e7}{S/m}$, $\mu_r = 200$) that gives \SI{40}{dB} of absorption at \SI{50}{Hz} and at \SI{1}{MHz}.
-  \ans{40 dB $=4.6\delta$. Copper: \SI{43}{mm}, \SI{0.30}{mm}; steel: \SI{7.3}{mm}, \SI{16}{\micro m}.}
+  \ans{40 dB $=4.6\delta$. Copper: \SI{43}{mm}, \SI{0.30}{mm}; steel: \SI{7.3}{mm}, \SI{52}{\micro m}.}
   \item A microstrip trace is \SI{0.2}{mm} wide and carries a \SI{1}{GHz} current. Treating the current as flowing in one skin depth on the underside of the copper only, estimate the resistance per centimetre.
   \ans{$R_s = \SI{8.2}{m\ohm}$, $R' \approx R_s/w = \SI{0.41}{\ohm/cm}$ (the top surface and edges reduce this in practice).}
   \item Show that in a good conductor the time-average power absorbed per unit area of surface is $\frac12|J_s|^2R_s$, using the Poynting vector just inside the surface.
   \item A \SI{2.4}{GHz} wave enters lean beef, approximated by $\eps_r = 50$, $\sigma = \SI{2}{S/m}$. Find the depth at which the power density has fallen to $1/\e^2$ of its surface value. (This is why microwave ovens cook from the outside in.)
   \ans{$\sigma/\omega\eps = 0.30$; $\alpha = \SI{52}{Np/m}$, depth $1/\alpha \approx \SI{1.9}{cm}$.}
 \end{problems}
+
+\plainsection{Full solutions to the problems}
+\solutionsintro
+
+\sol{1}{Paul et al.\ App.~B, \S B.6.2}
+Write $K = \omega^2\mu\eps/2$ and $Q = \sqrt{1+(\sigma/\omega\eps)^2}$. Then $\alpha^2 = K(Q-1)$ and $\beta^2 = K(Q+1)$. The difference is $\alpha^2-\beta^2 = -2K = -\omega^2\mu\eps$. The product is $\alpha^2\beta^2 = K^2(Q^2-1) = K^2(\sigma/\omega\eps)^2$, so $2\alpha\beta = 2K\sigma/\omega\eps = \omega\mu\sigma$.
+
+\sol{2}{Paul et al.\ App.~B, \S B.6.4--B.6.5}
+At \SI{1}{MHz}: $\sigma/\omega\eps = 10^{-2}/[2\pi(10^6)(15)(8.854\times10^{-12})] = 12$, between the classes, so use the exact expressions. $\alpha = \SI{0.19}{Np/m}$, $\beta = \SI{0.21}{rad/m}$ and $\eta = \SI{28}{\ohm}\angle43^\circ$. The angle is close to $45^\circ$, so the soil is already similar to a good conductor.
+At \SI{1}{GHz}: $\sigma/\omega\eps = 0.012$, a good dielectric. $\eta\approx377/\sqrt{15} = \SI{97}{\ohm}$, $\alpha\approx\sigma\eta/2 = \SI{0.49}{Np/m}$ and $\beta\approx\omega\sqrt{15}/c = \SI{81}{rad/m}$. The attenuation \emph{per metre} is higher at \SI{1}{GHz}, although the soil is a better dielectric there. The attenuation \emph{per wavelength} is much lower.
+
+\sol{3}{Paul et al.\ \S10.1--10.2}
+\SI{40}{dB} is $40/8.686 = \SI{4.6}{Np}$, so the thickness is $4.6\,\delta$.
+Copper: $\delta = \SI{9.35}{mm}$ at \SI{50}{Hz} and \SI{66}{\micro m} at \SI{1}{MHz}, so $t = \SI{43}{mm}$ and \SI{0.30}{mm}.
+Steel: $\delta = \SI{1.59}{mm}$ and \SI{11.3}{\micro m}, so $t = \SI{7.3}{mm}$ and \SI{52}{\micro m}. (At \SI{1}{MHz} the permeability of real steel is lower than 200, so this value is optimistic.)
+
+\sol{4}{Paul et al.\ \S5.1--5.2}
+At \SI{1}{GHz}, $\delta = \SI{2.09}{\micro m}$ in copper and $R_s = 1/\sigma\delta = \SI{8.25}{m\ohm}$ per square. One metre of a trace of width $w$ is $1/w$ squares in series, so $R' = R_s/w = 8.25\times10^{-3}/(0.2\times10^{-3}) = \SI{41}{\ohm/m} = \SI{0.41}{\ohm/cm}$. The direct-current resistance of the same trace, \SI{35}{\micro m} thick, is only \SI{0.025}{\ohm/cm}.
+
+\sol{5}{Paul et al.\ App.~B, \S B.6.3}
+Just inside the surface let $E_0$ be the tangential field. The power entering per unit area is $\frac12\Re\{E_0H_0^*\} = \frac12\Re\{|E_0|^2/\eta^*\}$. With $\eta = (1+\je)R_s$, $1/\eta^* = 1/[(1-\je)R_s] = (1+\je)/2R_s$, so the power is $|E_0|^2/4R_s$. The surface current is $J_s = E_0/Z_s = E_0/[(1+\je)R_s]$, hence $|J_s|^2 = |E_0|^2/2R_s^2$ and $\frac12|J_s|^2R_s = |E_0|^2/4R_s$. The two agree: all the power that enters the metal becomes heat in the surface resistance.
+
+\sol{6}{Paul et al.\ App.~B, \S B.6.2}
+$\sigma/\omega\eps = 2/[2\pi(2.4\times10^9)(50)(8.854\times10^{-12})] = 0.30$. The exact expression gives $\alpha = \SI{52.7}{Np/m}$; the approximation $\sigma\eta/2 = \SI{53.3}{Np/m}$ is good. The power density falls as $\e^{-2\alpha z}$ and reaches $1/\e^2$ at $z = 1/\alpha = \SI{1.9}{cm}$. The inside of a larger piece is heated by conduction of heat, which takes time. This is the reason for the standing time in microwave recipes.
+
 
 \end{document}
