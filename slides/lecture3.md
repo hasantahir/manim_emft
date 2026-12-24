@@ -89,7 +89,7 @@ glow: left
 
 # Divergence and curl
 
-<img :src="'figures/lecture3/div-curl.svg'" class="fig mt-2" style="height: 235px" alt="Left: divergence showing red electric field arrows spreading outward from a point source. Right: curl showing blue magnetic field arrows circulating around a point.">
+<img :src="'figures/lecture3/div-curl.svg'" class="fig mt-2" style="height: 250px" alt="Left: field lines leave a charge in all directions and cross a closed box around it, so the divergence is positive. Right: magnetic field arrows circulate inside a conductor and turn a paddle wheel on its axis, so the curl is not zero. It equals the current density.">
 
 <div class="grid grid-cols-2 gap-10 mt-3" text-base>
 <div>

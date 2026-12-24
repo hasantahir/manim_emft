@@ -258,7 +258,7 @@ glow: left
 
 # Differential-mode and common-mode current
 
-<img :src="'figures/lecture10/cm-dm.svg'" class="fig" style="height: 212px" alt="Top: differential mode, two opposite currents on the two wires, whose fields almost cancel. Bottom: common mode, two currents in the same direction, whose fields add. The common-mode current returns through the capacitance to the surroundings.">
+<img :src="'figures/lecture10/cm-dm.svg'" class="fig mt-3" style="height: 235px" alt="Left: opposite currents on the two wires. Magnetic field lines stay close to each wire and the fields almost cancel at a distance. Right: equal currents in the same direction. The field lines enclose both wires and the fields add. This current returns through the capacitance to the surroundings.">
 
 <div class="grid grid-cols-2 gap-10 mt-3" text-base>
 <div>

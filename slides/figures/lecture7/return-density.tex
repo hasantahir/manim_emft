@@ -1,0 +1,26 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{emc-style}
+\usepackage{graphicx}
+\begin{document}
+% Trace above a ground plane: exact H lines of the trace and its image; the colour of the plane is |J_s|.
+% Picture and label positions: eng3023/blender/field_stills.py, scene return.
+\begin{tikzpicture}[x=11.6cm, y=11.6cm]
+  \tikzset{tag/.style={lbl, font=\sffamily\Large}}
+  \path[use as bounding box] (-0.01,-0.17) rectangle (1.01,0.66);
+  \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=11.6cm]{lecture7/renders/return.png}};
+  \input{lecture7/renders/return-points}
+  \node[tag, anchor=north] at ($(m)+(0,-0.03)$) {$-h$};
+  \node[tag, anchor=north] at ($(p)+(0,-0.03)$) {$+h$};
+  \node[tag, anchor=north] at ($(o)+(0,-0.03)$) {$x = 0$};
+  \node[tag, text=hfield, anchor=south east] at ($(h)+(-0.06,0.0)$) {$\vec{H}$};
+  \node[tag, anchor=west] at ($(i)+(0.02,0.0)$) {$I$};
+  \node[tag, text=gold, anchor=west] at (0.80,0.17) {$\vec{J}_s$};
+  \begin{scope}[shift={(0.02,0.38)}]
+    \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=0.35cm, height=2.3cm]{lecture7/renders/bar-js.png}};
+    \draw[line width=0.6pt] (0,0) rectangle +(0.35cm,2.3cm);
+    \node[lbl, font=\sffamily\large, anchor=west] at (0.032,0.19) {$I/(\pi h)$};
+    \node[lbl, font=\sffamily\large, anchor=west] at (0.032,0.008) {$0$};
+    \node[tag, anchor=south west] at (-0.012,0.205) {$|\vec{J}_s|$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

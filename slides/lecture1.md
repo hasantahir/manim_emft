@@ -422,8 +422,9 @@ The test at 3 m measures path 4. The other three decide which currents end up on
 ---
 layout: video
 part: 3
-video: /videos/lecture1/L1-2-ElectricFieldCoupling.mp4
-vtitle: Electric-field (capacitive) coupling
+video: /videos3d/lecture1/capacitive-coupling.mp4
+vtitle: Electric field lines from a trace with a changing voltage v1. Some end on a second trace beside it. Two graphs show v1 and the current i2, which flows only while v1 changes and is three times larger during the fast rise than during the slow fall.
+loop: true
 ---
 
 <div class="eyebrow">Coupling paths · Electric field</div>

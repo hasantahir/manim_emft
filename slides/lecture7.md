@@ -283,7 +283,7 @@ glow: right
 
 # The method of images
 
-<img :src="'figures/lecture7/images.svg'" class="fig mt-2" style="height: 170px" alt="Left: charge +q at height h above a grounded plane. Right: plane replaced by an image charge -q at depth h producing identical field lines in the upper half-space.">
+<img :src="'figures/lecture7/images.svg'" class="fig mt-2" style="height: 225px" alt="Left: field lines from a charge +q end at right angles on a grounded plane, whose colour shows the induced charge, largest directly below q. Right: the plane is replaced by an image charge -q, and the field lines above the plane are identical.">
 
 <div class="grid grid-cols-2 gap-8 mt-4" text-base>
 <div>
@@ -345,7 +345,8 @@ clicks: 3
 
 # Return current density below a trace
 
-<div class="deriv">
+<div class="grid grid-cols-[1.1fr_1fr] gap-8 items-center">
+<div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
@@ -374,6 +375,10 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 
 **Result:** $50\%$ of the return current flows within $|x| \le h$, and $80\%$ within $|x| \le 3h$. The height of the trace alone sets the width of the return path.
 
+</div>
+</div>
+<div>
+<img :src="'figures/lecture7/return-density.svg'" class="fig" style="height: 325px" alt="A trace with current I above a ground plane. Magnetic field lines circle the trace and are squeezed against the plane. The plane is coloured by the return current density, which flows in the opposite direction and is largest directly below the trace.">
 </div>
 </div>
 
