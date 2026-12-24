@@ -41,6 +41,7 @@
   --pink: #A60367; --rose: #A60367;
   --e-field: #B01C1C;        /* physics colours: course rule, not brand accents */
   --h-field: #005398;
+  --current: #8A5A00;        /* currents, as in the TikZ figures */
 
   --footer: linear-gradient(90deg, #011451 0%, var(--glow) 55%, var(--gold) 100%);
 
@@ -51,7 +52,8 @@
 html[data-block="1"] { --glow: var(--light-pink); --glow-text: #F3BFD3; }
 html[data-block="2"] { --glow: var(--light-purple); --glow-text: #CECBE4; }
 html[data-block="3"] { --glow: var(--light-blue); }
-html[data-block="4"] { --glow: var(--light-green); --glow-text: #BADCB1; --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
+/* green and light yellow mix to olive, so this block pairs green with light blue and has green markers */
+html[data-block="4"] { --glow: var(--light-green); --glow-2: var(--light-blue); --gold: var(--light-green); --gold-rgb: 129 192 113; --glow-text: #BADCB1; --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
 html[data-block="5"] { --glow: var(--light-blue); --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
 html[data-block="6"] { --glow: var(--light-pink); --glow-text: #F3BFD3; }
 
@@ -70,7 +72,7 @@ html.dark {
   --accent-text: var(--glow-text); --accent-rgb: 255 255 255;
   --good: #81C071; --good-text: #81C071;
   --bad: #E98BAF; --bad-text: #E98BAF; --bad-rgb: 233 139 175; --pink: #E98BAF; --rose: #E98BAF;
-  --e-field: #FF9493; --h-field: #A3CFFF;
+  --e-field: #FF9493; --h-field: #A3CFFF; --current: #F2D25C;
   --footer: linear-gradient(90deg, #FFFFFF 0%, var(--glow) 45%, var(--gold) 100%);
 }
 html.dark, html.dark body, html.dark .slidev-slide-container, html.dark .print-slide-container,
@@ -275,6 +277,10 @@ body {
   font-size: 1.25rem;
 }
 
+/* Short facts beside a figure */
+.facts ul { list-style: none; margin: 0; padding: 0; }
+.facts li { padding: 0.42rem 0; border-bottom: 1px solid rgb(var(--ink-rgb) / 14%); margin: 0; font-size: 1.08rem; }
+
 /* A statement slide: a few large words on the glow, as the part openers of the original talk. */
 .statement {
   font-size: 3.6rem;
@@ -326,7 +332,7 @@ html.dark .mark { background: linear-gradient(transparent 86%, var(--gold) 86%);
 /* What the room is doing: plain words in the corner, with an optional timer */
 .slidev-layout:has(.cues) h1,
 .slidev-layout:has(.cues) .eyebrow {
-  padding-right: 14rem;
+  padding-right: 12rem;
 }
 
 /* The timer's caption hangs below the title line: keep the lead-in clear of it. */
@@ -350,6 +356,10 @@ html.dark .mark { background: linear-gradient(transparent 86%, var(--gold) 86%);
   letter-spacing: 0.02em;
   color: var(--accent-text);
   white-space: nowrap;
+  background: var(--card);
+  border: 1px solid rgb(var(--accent-rgb) / 24%);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
 }
 
 .cue.live {
@@ -877,3 +887,26 @@ html.dark .try { background: rgb(var(--gold-rgb) / 14%); border-color: rgb(var(-
 .math p { margin: 3px 0 7px; line-height: 1.5; }
 .math .label + p { margin-top: 3px; }
 .math .katex-display { margin: 5px 0; }
+
+/* ---- `text: large` in the headmatter: body text of 18 pt or more on a 13.33 inch slide.
+   Home-study slides (a `.cue.exam` label) keep the normal size. ---- */
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) { font-size: 1.2rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .eyebrow { font-size: 15.5px; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) :is(.text-base, [text-base]) { font-size: 1.18rem; line-height: 1.4; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) :is(.text-lg, [text-lg]) { font-size: 1.24rem; line-height: 1.4; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) :is(.text-sm, [text-sm]) { font-size: 1.12rem; line-height: 1.4; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .label { font-size: 1.12rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) table { font-size: 1.18rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .compact table { font-size: 1.15rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) th { font-size: 1.12rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .facts li { font-size: 1.2rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .dwhy { font-size: 1.15rem; line-height: 1.32; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .deriv.stack .dwhy { font-size: 1.12rem; line-height: 1.3; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .dmath { font-size: 0.98rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .deriv:not(.stack) .dstep { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .dcheck { font-size: 1.12rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .lab { font-size: 1.12rem !important; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .vl-right p { font-size: 1.18rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .footnote { font-size: 15px; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .reading { font-size: 0.98rem; }
+html[data-text="large"] .slidev-layout:not(:has(.cue.exam)) .cue { font-size: 15.5px; }

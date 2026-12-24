@@ -21,6 +21,7 @@ const parts = computed<string[]>(() => (configs as any).parts ?? [])
 // Course block, read by style.css: it sets the colour of the glow and of the accents.
 if (typeof document !== 'undefined') {
   document.documentElement.dataset.block = String((configs as any).block ?? '')
+  document.documentElement.dataset.text = String((configs as any).text ?? '')   // `text: large` for rebuilt decks
 }
 const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 </script>
