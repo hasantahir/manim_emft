@@ -63,7 +63,7 @@ html.dark {
   --paper: #011451;
   --plate: #011451;
   --surface: #0D2163;
-  --card: rgb(255 255 255 / 9%); --card-edge: rgb(255 255 255 / 18%);
+  --card: rgb(1 20 81 / 55%); --card-edge: rgb(255 255 255 / 20%);
   --ink: #FFFFFF;
   --ink-rgb: 255 255 255;
   --ink-muted: rgb(255 255 255 / 84%);
@@ -78,7 +78,7 @@ html.dark {
 html.dark, html.dark body, html.dark .slidev-slide-container, html.dark .print-slide-container,
 html.dark .bg-main, html.dark .slidev-slide-content, html.dark #slide-content { background: var(--paper) !important; }
 html.dark .slidev-page .slidev-layout { background: transparent; }
-html.dark .bg.transform-gpu { opacity: 0.75; }   /* a softer glow keeps small text above 4.5:1 */
+html.dark .bg.transform-gpu { opacity: 0.46; }   /* a softer glow keeps small text above 4.5:1 */
 html.dark img.fig, .cover-figure { color-scheme: dark; }
 
 /* Flat Manim clips and their stills: white becomes University Blue, ink becomes white,
@@ -655,7 +655,7 @@ body,
   box-shadow: 0 12px 32px rgb(1 20 81 / 9%);
   padding: 0.6rem 1rem;
 }
-html.dark .try { background: rgb(var(--gold-rgb) / 14%); border-color: rgb(var(--gold-rgb) / 40%); box-shadow: none; }
+html.dark .try { background: linear-gradient(rgb(var(--gold-rgb) / 9%), rgb(var(--gold-rgb) / 9%)), var(--card); border-color: rgb(var(--gold-rgb) / 45%); box-shadow: none; }
 
 .try p {
   margin: 0;
