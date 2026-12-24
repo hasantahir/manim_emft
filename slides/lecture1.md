@@ -644,7 +644,6 @@ Reading: Paul et al. Ch. 3, section 3.2, pp. 93 to 111.
 -->
 
 ---
-class: tone-panel
 part: 4
 glow: left
 ---

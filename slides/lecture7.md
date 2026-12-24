@@ -743,7 +743,6 @@ Reading: Paul et al. Ch. 7, section 7.8.
 -->
 
 ---
-class: tone-panel
 part: 3
 glow: right
 ---

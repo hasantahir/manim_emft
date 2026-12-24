@@ -663,7 +663,6 @@ This matters in Lecture 6: metal reflects an electric near field very well, and 
 -->
 
 ---
-class: tone-panel
 part: 3
 glow: left
 ---

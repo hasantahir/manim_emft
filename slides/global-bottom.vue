@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { configs, useNav } from '@slidev/client'
-import { asset } from './utils/asset'
+import GlowLayer from './components/GlowLayer.vue'
 
 // Footer for content slides: a thin gradient bar, the lecture tag, a four-step
 // map of the lecture that lights the current part, and the slide number.
-// Slides opt out with `chrome: false`. The filter below turns white-background clips
+// Slides opt out with `chrome: false` and choose a background glow with
+// `glow: left | center | right`. The filter below turns white-background clips
 // into University Blue ones in dark mode without changing which colours mean E and H.
 const { currentSlideRoute, currentPage, total } = useNav()
 
@@ -17,13 +18,12 @@ const part = computed<number>(() => Number(fm.value.part ?? 0))
 //   lectureTag: 'ENG3023 · Lecture 1'
 //   parts: [Course, What Is EMC, Coupling, Spectra]
 const parts = computed<string[]>(() => (configs as any).parts ?? [])
-// Course block (colours) and logo choice, read by style.css.
+// Course block, read by style.css: it sets the colour of the glow and of the accents.
 if (typeof document !== 'undefined') {
   document.documentElement.dataset.block = String((configs as any).block ?? '')
-  document.documentElement.dataset.logo = String((configs as any).logo ?? 'every')
 }
-const logo = computed(() => (configs as any).logo !== 'cover')
-const panel = computed(() => String(fm.value.class ?? '').includes('tone-panel'))
+// Cover and closing slide have the glow but no footer.
+const showGlow = computed(() => showChrome.value || ['cover', 'end'].includes(String(fm.value.layout ?? '')))
 const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 </script>
 
@@ -33,8 +33,10 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
       <feColorMatrix type="matrix" values="0.5717 -1.4244 -0.1434 0 1.0000  -0.3926 -0.3963 -0.1327 0 1.0000  -0.2907 -0.9758 0.5841 0 1.0000  0 0 0 1 0" />
     </filter>
   </svg>
-  <div class="lec-chrome" :class="{ 'tone-panel': panel }" aria-hidden="true">
-    <img v-if="showChrome && logo" :src="asset('/assets/UoG_logo_boxed.svg')" class="slide-logo" alt="">
+  <Transition name="chrome">
+    <GlowLayer v-if="showGlow" />
+  </Transition>
+  <div class="lec-chrome" aria-hidden="true">
     <Transition name="chrome">
       <div v-if="showChrome" class="lec-footer">
         <div class="lec-tag">{{ tag }}</div>

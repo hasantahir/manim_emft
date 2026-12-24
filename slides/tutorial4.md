@@ -636,7 +636,6 @@ The task itself is after the tutorial. Extension: add HDMI or PCI Express lanes 
 -->
 
 ---
-class: tone-panel
 part: 4
 glow: right
 ---

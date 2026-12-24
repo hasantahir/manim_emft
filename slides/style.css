@@ -5,80 +5,81 @@
 
 /*
  * ENG3023 Electromagnetic Compatibility: the theme of the UESTC(HN) 1005
- * programming decks (Lectures 7 to 9), reused unchanged except for the
- * figure and video helpers at the end of this file.
+ * programming decks (Lectures 7 to 9), after Neko Ayaka's GOSIM Shenzhen 2026 talk: plain text
+ * on a light glow, blurred reveals, motion only where it carries meaning.
  *
- * Light glow theme after Neko Ayaka's GOSIM Shenzhen 2026 talk: plain text on a light glow, blurred reveals, motion only where it carries meaning. The palette
- * is the course's own navy and cream.
+ * Colours and font follow the University of Glasgow Brand Toolkit (2026). Each deck uses four palette
+ * colours, tinted where needed: University Blue for text, light yellow for the page, the markers and half of
+ * the glow, and one dark and one light colour for its course block (headmatter `block:`).
+ * Red and blue inside a diagram always mean E and H, so dark blue and dark pink are not used for labels.
  */
 
 :root {
   color-scheme: light;
-  --paper: #FFFFFF;
-  --plate: #FFFFFF;
-  --surface: #FFFFFF;
+  --paper: #FEFBEF;          /* light yellow, 10% tint */
+  --plate: #FFFFFF;          /* behind videos and notebooks */
+  --surface: rgb(255 255 255 / 92%);
   --ink: #011451;            /* University Blue */
   --ink-rgb: 1 20 81;
   --ink-muted: rgb(1 20 81 / 82%);
   --ink-faint: rgb(1 20 81 / 9%);
-  --accent: var(--lab-l);
-  --accent-rgb: 1 20 81;
-  --accent-text: var(--lab-l);
-  --good: #405D18; --good-text: #405D18;   /* Dark green */
-  --bad: #A60367;  --bad-text: #A60367;    /* Dark pink */
-  --bad-rgb: 166 3 103;
-  --gold: var(--band); --sand: var(--band); --gold-rgb: var(--band-rgb);
-  --sky: #4DBBC6; --cyan: #4DBBC6;         /* Light blue */
+
+  --dark-purple: #4C2683; --light-purple: #A5A1CE;
+  --dark-green: #405D18;  --light-green: #81C071;
+  --light-pink: #E98BAF;  --light-blue: #4DBBC6;
+  --gold: #F2D25C; --gold-rgb: 242 210 92;   /* light yellow */
+
+  /* Course block: accent text (dark), glow (light). Lecture blocks change these below. */
+  --accent-text: var(--dark-purple); --accent-rgb: 76 38 131;
+  --glow: var(--light-blue); --glow-2: var(--gold);
+  --accent: var(--glow);
+
+  --sand: var(--gold); --sky: var(--glow); --cyan: var(--glow);
+  --good: #405D18; --good-text: #405D18;
+  --bad: #A60367;  --bad-text: #A60367; --bad-rgb: 166 3 103;   /* dark pink: errors only */
   --pink: #A60367; --rose: #A60367;
   --e-field: #C62828;        /* physics colours: course rule, not brand accents */
-  --h-field: #005398;        /* Dark blue */
-  --footer: var(--panel);
+  --h-field: #005398;
+
+  --footer: linear-gradient(90deg, #011451 0%, var(--glow) 55%, var(--gold) 100%);
 
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
 }
 
+html[data-block="1"] { --glow: var(--light-pink); }
+html[data-block="2"] { --glow: var(--light-purple); }
+html[data-block="3"] { --glow: var(--light-blue); }
+html[data-block="4"] { --glow: var(--light-green); --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
+html[data-block="5"] { --glow: var(--light-blue); --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
+html[data-block="6"] { --glow: var(--light-pink); }
 
+/* Dark mode: the same glow on University Blue. Press D. */
 html.dark {
   color-scheme: dark;
-  --paper: #011451;          /* University Blue is an approved background */
+  --paper: #011451;
   --plate: #011451;
   --surface: #0D2163;
   --ink: #FFFFFF;
   --ink-rgb: 255 255 255;
   --ink-muted: rgb(255 255 255 / 84%);
   --ink-faint: rgb(255 255 255 / 12%);
-  --accent: var(--lab-d); --accent-rgb: 255 255 255; --accent-text: var(--lab-d);
+  --glow-2: var(--glow);      /* yellow over University Blue turns brown */
+  --accent-text: color-mix(in srgb, var(--glow) 72%, white); --accent-rgb: 255 255 255;
   --good: #81C071; --good-text: #81C071;
-  --bad: #E98BAF; --bad-text: #E98BAF; --bad-rgb: 233 139 175;
-  --pink: #E98BAF; --rose: #E98BAF;
+  --bad: #E98BAF; --bad-text: #E98BAF; --bad-rgb: 233 139 175; --pink: #E98BAF; --rose: #E98BAF;
   --e-field: #FF9493; --h-field: #7FBBFF;
-  --footer: var(--band);
+  --footer: linear-gradient(90deg, #FFFFFF 0%, var(--glow) 45%, var(--gold) 100%);
 }
+html.dark, html.dark body, html.dark .slidev-slide-container, html.dark .print-slide-container,
+html.dark .bg-main, html.dark .slidev-slide-content, html.dark #slide-content { background: var(--paper) !important; }
+html.dark .slidev-page .slidev-layout { background: transparent; }
+html.dark img.fig, html.dark .cover-figure { color-scheme: dark; }
 
 /* Flat Manim clips and their stills: white becomes University Blue, ink becomes white,
    red stays red and blue stays blue (matrix in global-bottom.vue). */
-html.dark .vid-media:not(.keep), html.dark .nb-poster { filter: url(#uog-dark); box-shadow: none; }
-html.dark .loop3d { filter: url(#uog-dark); background: #fff !important; }
-html.dark .vid-media { background: #fff !important; }
-html.dark, html.dark body, html.dark .slidev-slide-container, html.dark .print-slide-container, html.dark .bg-main, html.dark .slidev-slide-content, html.dark #slide-content, html.dark .slidev-layout { background: var(--paper) !important; }
-html.dark .slidev-page .slidev-layout.default { background: transparent !important; }
-html.dark img.fig, html.dark .cover-figure { color-scheme: dark; }
-.vid-media, .loop3d { box-shadow: none !important; }
-
-
-/* Course blocks. Each deck uses University Blue plus one pair from the Brand Toolkit's list of
-   recommended combinations (headmatter `block:`). --panel (dark, white text): cover, dividers, summary.
-   --band (light, University Blue text): anything the students do. Labels take the block colour only
-   where it cannot be confused with a field colour: pink and blue stay on panels and bands, so red
-   and blue inside a diagram still mean E and H. */
-:root                 { --panel: #4C2683; --band: #A5A1CE; --band-rgb: 165 161 206; --lab-l: #011451; --lab-d: #FFFFFF; }
-html[data-block="1"]  { --panel: #A60367; --band: #E98BAF; --band-rgb: 233 139 175; }                                      /* dark pink, light pink */
-html[data-block="2"]  { --panel: #4C2683; --band: #A5A1CE; --band-rgb: 165 161 206; --lab-l: #4C2683; --lab-d: #A5A1CE; }  /* dark purple, light purple */
-html[data-block="3"]  { --panel: #005398; --band: #4DBBC6; --band-rgb: 77 187 198; }                                       /* dark blue, light blue */
-html[data-block="4"]  { --panel: #405D18; --band: #81C071; --band-rgb: 129 192 113; --lab-l: #405D18; --lab-d: #81C071; }  /* dark green, light green */
-html[data-block="5"]  { --panel: #005398; --band: #F2D25C; --band-rgb: 242 210 92; --lab-d: #F2D25C; }                     /* dark blue, light yellow */
-html[data-block="6"]  { --panel: #A60367; --band: #4DBBC6; --band-rgb: 77 187 198; }                                       /* dark pink, light blue */
+html.dark .vid-media:not(.keep), html.dark .nb-poster, html.dark .loop3d { filter: url(#uog-dark); box-shadow: none !important; }
+html.dark .vid-media, html.dark .loop3d { background: #fff !important; }
 
 /* Base ------------------------------------------------------------------ */
 
@@ -103,7 +104,7 @@ body {
 }
 
 .slidev-layout h1 {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -134,7 +135,7 @@ body {
   display: inline-block;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--accent-text);
   margin-bottom: 0.35rem;
 }
@@ -281,9 +282,10 @@ body {
 
 /* Highlight under a few words, like a marker pen. Not a box. */
 .mark {
-  background: linear-gradient(transparent 62%, rgb(var(--gold-rgb) / 45%) 62%);
+  background: linear-gradient(transparent 62%, rgb(var(--gold-rgb) / 75%) 62%);
   padding: 0 0.1em;
 }
+html.dark .mark { background: linear-gradient(transparent 86%, var(--gold) 86%); }
 
 .mark.pink {
   background: linear-gradient(transparent 62%, rgb(var(--bad-rgb) / 28%) 62%);
@@ -292,7 +294,7 @@ body {
 .label {
   font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--accent-text);
   margin-bottom: 0.35rem;
 }
@@ -311,7 +313,7 @@ body {
 /* What the room is doing: plain words in the corner, with an optional timer */
 .slidev-layout:has(.cues) h1,
 .slidev-layout:has(.cues) .eyebrow {
-  padding-right: 11rem;
+  padding-right: 14rem;
 }
 
 /* The timer's caption hangs below the title line: keep the lead-in clear of it. */
@@ -332,14 +334,19 @@ body {
 .cue {
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--accent-text);
   white-space: nowrap;
 }
 
 .cue.live {
-  color: var(--bad-text);
+  color: var(--ink);
+  background: rgb(var(--gold-rgb) / 55%);
+  border: 1px solid rgb(var(--gold-rgb) / 95%);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
 }
+html.dark .cue.live, html.dark .cue.exam { background: rgb(var(--gold-rgb) / 16%); }
 
 /* Big numbers in a row, separated by space only */
 .big-number {
@@ -371,7 +378,7 @@ body {
   text-align: left;
   font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--accent-text);
   padding: 0.35rem 0.9rem 0.35rem 0;
   border-bottom: 2px solid var(--ink);
@@ -441,6 +448,30 @@ body {
 
 /* Dark layouts (cover, section) -------------------------------------------- */
 
+.lec-dark {
+  position: relative;
+  color: #fff;
+  padding: 0 !important;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 80% at 85% 10%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 60%),
+    radial-gradient(60% 70% at 10% 100%, color-mix(in srgb, var(--glow) 28%, transparent), transparent 62%),
+    #011451;
+}
+
+.lec-dark h1,
+.lec-dark p {
+  color: #fff;
+}
+
+.lec-dark::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 8px;
+  background: var(--footer);
+}
+
 /* In a PDF every animation must already be at its final frame. */
 @media print {
   .fade-in,
@@ -484,7 +515,7 @@ pre,
 .lec-plain,
 .lec-brocade {
   position: relative;
-  background: var(--paper) !important;
+  background: transparent !important;
   color: var(--ink);
   padding: 0 !important;
   overflow: hidden;
@@ -493,7 +524,7 @@ pre,
 .cv-kicker {
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--accent-text);
 }
 
@@ -541,7 +572,7 @@ pre,
   font-size: 14px;
   line-height: 1.2;
   font-weight: 600;
-  color: #fffcee;
+  color: var(--paper);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -596,11 +627,12 @@ body,
 
 /* Active learning: warm-up prompts, answers, and the skills line on summary slides. */
 .try {
-  background: rgb(var(--gold-rgb) / 12%);
-  border: 1px solid rgb(176 125 16 / 26%);
+  background: rgb(var(--gold-rgb) / 24%);
+  border: 1px solid rgb(var(--gold-rgb) / 90%);
   border-radius: 10px;
   padding: 0.4rem 0.8rem;
 }
+html.dark .try { background: rgb(var(--gold-rgb) / 12%); border-color: rgb(var(--gold-rgb) / 45%); }
 
 .try p {
   margin: 0;
@@ -770,16 +802,15 @@ body,
   border: 1px solid rgb(var(--accent-rgb) / 22%);
   border-radius: 999px;
   padding: 0.28rem 0.8rem;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
 .cue.exam {
-  color: var(--bad-text);
-  background: rgb(var(--bad-rgb) / 8%);
-  border: 1px solid rgb(var(--bad-rgb) / 24%);
+  color: var(--ink);
+  background: rgb(var(--gold-rgb) / 30%);
+  border: 1px solid rgb(var(--gold-rgb) / 95%);
   border-radius: 999px;
   padding: 0.28rem 0.8rem;
-  letter-spacing: 0.01em;
 }
 
 /* Two-column widescreen Summary grid so the 4 takeaways + Next + Further reading breathe above the footer. */
@@ -836,48 +867,3 @@ body,
 .math p { margin: 3px 0 7px; line-height: 1.5; }
 .math .label + p { margin-top: 3px; }
 .math .katex-display { margin: 5px 0; }
-
-
-/* ==== University template: logo, panels and bands ==== */
-
-/* Text slides follow the template's "Text only" layout: logo top left, title beside it, body full width.
-   The artwork carries its own clear space; the blue box is 112 px wide, the digital minimum.
-   Headmatter `logo: cover` keeps the logo to covers, dividers and the closing slide. */
-.slide-logo { position: absolute; left: 40px; top: 17px; width: 135px; height: auto; z-index: 2; }
-html:not([data-logo="cover"]) .slidev-layout.default > h1,
-html:not([data-logo="cover"]) .slidev-layout.default > .eyebrow { margin-left: 124px; }
-.slidev-layout.default > .eyebrow { display: block; margin-bottom: 0.1rem; line-height: 1.3; }
-
-/* Dark panels: white text only. */
-.tone-panel {
-  --paper: var(--panel); --plate: var(--panel); --surface: rgb(255 255 255 / 10%);
-  --ink: #FFFFFF; --ink-rgb: 255 255 255; --ink-muted: rgb(255 255 255 / 92%);
-  --accent: #FFFFFF; --accent-rgb: 255 255 255; --accent-text: #FFFFFF;
-  --good: #FFFFFF; --good-text: #FFFFFF; --bad: #FFFFFF; --bad-text: #FFFFFF; --bad-rgb: 255 255 255;
-  --e-field: #FFFFFF; --h-field: #FFFFFF; --gold-rgb: 255 255 255; --band-rgb: 255 255 255;
-  --footer: var(--band);
-  color-scheme: dark;
-}
-.slidev-layout.tone-panel, html.dark .slidev-layout.tone-panel.default { background: var(--panel) !important; }
-.slidev-layout.tone-panel .mark { background: linear-gradient(transparent 88%, rgb(255 255 255 / 75%) 88%); }
-
-/* Bands: every slide on which the students vote, predict, calculate or measure. */
-.slidev-layout.default:has(> .cues) > h1 {
-  position: relative;
-  z-index: 0;
-  color: #011451;
-  border-image: conic-gradient(var(--band) 0 0) fill 0 / 0 / 200px 100vw 9px 100vw;
-  margin-bottom: 20px;
-}
-.slidev-layout.default:has(> .cues) > .eyebrow { position: relative; z-index: 1; color: #011451; }
-.slidev-layout.default > .cues { z-index: 1; }
-.slidev-layout.default > .cues .cue { color: #011451; background: none; border: 0; padding: 0; }
-/* The timer's caption hangs below the band, on the page. */
-.slidev-layout.default > .cues .cd-label { color: var(--ink); }
-
-/* Cover, dividers and closing slide */
-.panel-slide { position: relative; padding: 0 !important; overflow: hidden; background: var(--panel) !important; color: #fff; }
-.panel-slide .uog { position: absolute; left: 0; top: 0; width: 24.4%; height: auto; }
-.panel-slide h1, .panel-slide p, .panel-slide .cv-kicker, .panel-slide .cv-title, .panel-slide .cv-title span,
-.panel-slide .cv-sub, .panel-slide .cv-by, .panel-slide .cv-by b { color: #fff !important; }
-.panel-slide a { color: #fff; }
