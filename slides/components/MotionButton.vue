@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { useNav } from '@slidev/client'
+const { isPrintMode } = useNav()
 defineProps<{ playing: boolean }>()
 defineEmits<{ toggle: [MouseEvent] }>()
 </script>
 
 <template>
-  <button type="button" class="mo-btn" :aria-label="playing ? 'Pause animation' : 'Play animation'" @click.stop="$emit('toggle', $event)">
+  <button v-if="!isPrintMode" type="button" class="mo-btn" :aria-label="playing ? 'Pause animation' : 'Play animation'" @click.stop="$emit('toggle', $event)">
     {{ playing ? 'Pause' : 'Play' }}
   </button>
 </template>
@@ -15,5 +17,4 @@ defineEmits<{ toggle: [MouseEvent] }>()
   background: var(--card); color: var(--ink); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
 }
 .mo-btn:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
-@media print { .mo-btn { display: none; } }
 </style>

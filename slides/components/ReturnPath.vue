@@ -13,8 +13,8 @@ const label = computed(() => `Circuit board from above${props.title ? ` at ${pro
 </script>
 
 <template>
-  <figure class="rp">
-    <figcaption v-if="title">{{ title }}</figcaption>
+  <div class="rp">
+    <div v-if="title" class="cap">{{ title }}</div>
     <svg ref="svg" viewBox="0 0 400 220" role="img" :aria-label="label">
       <rect x="4" y="4" width="392" height="212" rx="12" fill="rgb(242 210 92 / 24%)" stroke="var(--ink)" stroke-width="2.5" />
       <Flow v-if="mode === 'high'" d="M322 150V66Q322 56 312 56H88Q78 56 78 66V150" color="var(--current)" :still="still" :dots="9" :dur="5" :r="5" :width="5" />
@@ -31,14 +31,14 @@ const label = computed(() => `Circuit board from above${props.title ? ` at ${pro
       <text v-else x="200" :y="mode === 'low' ? 100 : 78" text-anchor="middle" class="r">return current</text>
     </svg>
     <MotionButton v-if="button" :playing="wanted" @toggle="toggle" />
-  </figure>
+  </div>
 </template>
 
 <style scoped>
 .rp { position: relative; margin: 0; }
 .rp :deep(.mo-btn) { bottom: -28px; }
 .rp svg { display: block; width: 100%; height: auto; }
-figcaption { margin-bottom: 0.35rem; text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.cap { margin-bottom: 0.35rem; text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
 .b { font-size: 16px; font-weight: 600; fill: var(--ink); }
 .s { font-size: 15px; font-weight: 600; fill: var(--ink); }
 .r { font-size: 15px; font-weight: 700; fill: var(--current); }
