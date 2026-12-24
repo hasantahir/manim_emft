@@ -49,9 +49,8 @@ If time runs short, show only the result of the 400 kV derivation and leave the 
 ---
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Problem · Interference in a sensor lead</div>
 
@@ -428,9 +427,8 @@ With no changing flux the integral of E round a loop is zero, which is Kirchhoff
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Ampère and Faraday · Experiment</div>
 
@@ -566,11 +564,10 @@ Current step: 20 A in 0.5 us is 40 A per microsecond.
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
-
-<div class="eyebrow">Ampère and Faraday · Exercise</div>
+<div class="eyebrow">Ampère and Faraday · Exercise · In pairs, 3 minutes</div>
 
 # Reducing the induced voltage
 
@@ -803,11 +800,10 @@ Go back to the vote at the start. The answer is volts, and one step of the calcu
 part: 3
 glow: right
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam practice · Section B (10 marks)</span></div>
-
-<div class="eyebrow">Self-check · Mutual inductance</div>
+<div class="eyebrow">Self-check · Mutual inductance · Exam practice, Section B, 10 marks</div>
 
 # Review question: inductance
 

@@ -85,11 +85,10 @@ Plot it,<br><span>then read it.</span>
 part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Reading the chart · Problem 1</div>
+<div class="eyebrow">Reading the chart · Problem 1 · In pairs, about 4 minutes</div>
 
 # A capacitive load
 
@@ -124,11 +123,10 @@ Clock 0:02 to 0:06.
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Reading the chart · Problem 2</div>
+<div class="eyebrow">Reading the chart · Problem 2 · In pairs, about 4 minutes</div>
 
 # A dipole on a 50 Ω cable
 
@@ -198,11 +196,10 @@ Clock 0:12 to 0:15. Pause the video at each move and let students do it on paper
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~10 min</span></div>
-
-<div class="eyebrow">Shunt first · Problem 3</div>
+<div class="eyebrow">Shunt first · Problem 3 · In pairs, about 10 minutes</div>
 
 # Both solutions for $60 + j30\ \Omega$
 
@@ -269,11 +266,10 @@ Inside the g = 1 circle?<br><span>Start with a series element.</span>
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~10 min</span></div>
-
-<div class="eyebrow">Series first · Problem 4</div>
+<div class="eyebrow">Series first · Problem 4 · In pairs, about 10 minutes</div>
 
 # A small antenna at 2.4 GHz
 
@@ -324,11 +320,10 @@ A quarter wave<br><span>inverts.</span>
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
-
-<div class="eyebrow">Other matches · Problem 5</div>
+<div class="eyebrow">Other matches · Problem 5 · In pairs, about 5 minutes</div>
 
 # A quarter-wave transformer
 

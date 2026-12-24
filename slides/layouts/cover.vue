@@ -37,7 +37,8 @@ defineProps<{ figure?: string }>()
   justify-content: center;
 }
 
-.cover-body.narrow { width: 50%; }
+.cover-body.narrow { width: 51%; }
+.cover-body.narrow :deep(.cv-title) { font-size: 49px !important; }
 
 .cover-figure {
   position: absolute;

@@ -48,9 +48,8 @@ If time runs short, show the near-field slide without discussion; Lecture 6 uses
 ---
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Problem · The emissions limit</div>
 
@@ -327,9 +326,8 @@ Lab 2: they measure a wavelength on a cable and see the same slowing.
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Plane waves · Experiment</div>
 
@@ -436,9 +434,8 @@ Reading: Paul et al. App. B, section B.6.1; Ott (2009) section 6.1.
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Impedance and power · Direction of travel</div>
 
@@ -572,11 +569,10 @@ Aircraft electronics are tested at much higher levels, 100 V/m and more, because
 part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · 2 min</span></div>
-
-<div class="eyebrow">Impedance and power · Exercise</div>
+<div class="eyebrow">Impedance and power · Exercise · In pairs, 2 minutes</div>
 
 # Radiated power at the limit
 
@@ -702,11 +698,10 @@ Three results to remember: waves travel at 1 over the square root of mu epsilon;
 part: 3
 glow: right
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
-
-<div class="eyebrow">Self-check · Backward plane wave</div>
+<div class="eyebrow">Self-check · Backward plane wave · Exam practice, Section A, 8 marks</div>
 
 # Review question: plane wave
 

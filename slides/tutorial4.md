@@ -156,11 +156,10 @@ Clock 0:05 to 0:07 (2 min). The surface shows the spectrum at every data rate fr
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
-
-<div class="eyebrow">The source · Problem 1</div>
+<div class="eyebrow">The source · Problem 1 · In pairs, about 4 minutes</div>
 
 # How much lands in the band?
 
@@ -210,9 +209,8 @@ A radio hears a ratio,<br><span>not a signal.</span>
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue">Vote</span><Countdown :seconds="60" label="predict" /></div>
 
 <div class="eyebrow">The noise floor · Predict</div>
 
@@ -270,11 +268,10 @@ Clock 0:15 to 0:17. The front face of the block is the spectrum now; older spect
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
-
-<div class="eyebrow">The noise floor · Problem 2</div>
+<div class="eyebrow">The noise floor · Problem 2 · In pairs, about 5 minutes</div>
 
 # How small a leak is enough?
 
@@ -351,11 +348,10 @@ Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field s
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
-
-<div class="eyebrow">The path · Problem 3</div>
+<div class="eyebrow">The path · Problem 3 · In pairs, about 4 minutes</div>
 
 # Metal or seam?
 
@@ -434,11 +430,10 @@ Clock 0:29 to 0:31. Height is received power, so the hill is the Friis equation 
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
-
-<div class="eyebrow">The range · Problem 4</div>
+<div class="eyebrow">The range · Problem 4 · In pairs, about 3 minutes</div>
 
 # Full bars, slow Wi-Fi
 
@@ -476,11 +471,10 @@ Clock 0:31 to 0:34. Shannon's limit is for one spatial stream; real Wi-Fi rates 
 part: 4
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
-
-<div class="eyebrow">The range · Problem 5</div>
+<div class="eyebrow">The range · Problem 5 · In pairs, about 4 minutes</div>
 
 # Predicting Intel's measurement
 
@@ -522,9 +516,8 @@ Clock 0:34 to 0:39. Data: Intel 327216, Table 5-1; yes = normal response, lag = 
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span><Countdown :seconds="60" label="predict" /></div>
 
 <div class="eyebrow">Demo · Noise floor · Predict</div>
 

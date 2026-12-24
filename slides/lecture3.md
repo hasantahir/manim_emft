@@ -85,9 +85,8 @@ Then one point that students found unclear last time, if there is one.
 ---
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">The question · A board trace</div>
 
@@ -219,7 +218,7 @@ An oscilloscope also reads the flux through its **probe and ground lead**. Keep 
 </div>
 
 <!--
-Clock 0:09 to 0:12 (3 min).
+Clock 0:09 to 0:11 (2 min).
 Ask before you explain: which meter is wrong? Neither.
 Work through the numbers: the electromotive force is 1 V, the total resistance is 1000 ohm, so the current is 1 mA. It flows from B to A through the 100 ohm resistor and from A to B through the 900 ohm resistor.
 Each meter measures the integral of E along its own leads. The paths on the left and on the right enclose a changing flux between them.
@@ -232,11 +231,11 @@ Reading: R. H. Romer, "What do 'voltmeters' measure?", Am. J. Physics 50 (12), 1
 part: 1
 glow: right
 clicks: 1
+class: task
+transition: view-transition
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
-
-<div class="eyebrow">Limits of circuit theory · Exercise</div>
+<div class="eyebrow">Limits of circuit theory · Exercise · In pairs, 3 minutes</div>
 
 # Is this ground really at 0 V?
 
@@ -252,30 +251,40 @@ Our $15\ \text{cm}$ trace is the **ground return** of a chip. It has $8\ \text{n
 **3.** At $1\ \text{GHz}$, $\lambda = 17\ \text{cm}$ on this board. Does an inductor describe the trace?
 
 </div>
-<div v-click="1">
-<div class="big-number" style="font-size: 4.4rem; color: var(--e-field)"><CountUp :value="0.23" :digits="2" :on="$clicks >= 1" /> V</div>
-<div text-lg font-bold mt-1>between two ends of the same ground</div>
-
-<div class="mt-5" text-lg>
+<div v-click="1" class="answers" text-lg>
 
 **1.** $L = 120\ \text{nH}$, so $7.5\ \text{m}\Omega$ at $10\ \text{kHz}$ and $23\ \Omega$ at $30\ \text{MHz}$
 
-**2.** $23\ \Omega \times 10\ \text{mA} = 0.23\ \text{V}$
+**2.** $23\ \Omega \times 10\ \text{mA} =$ <span class="carry font-bold">0.23 V</span>
 
 **3.** No. The trace is $0.9\,\lambda$ long.
 
 </div>
 </div>
-</div>
 
 <!--
-Clock 0:12 to 0:16 (4 min): 3 in pairs, 1 together.
+Clock 0:11 to 0:15 (4 min): 3 in pairs, 1 together.
 Now go back to the vote. At 10 kHz a line is a good model. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it. Who changed their mind?
-In EMC, "ground" means a low-impedance path back to the source. It is not a place at 0 V.
-Keep the number 0.23 V in mind. A voltage between two ends of a ground returns later in the course. Do not say where.
 The inductance per centimetre is a working value for a trace far from its return. With a ground plane close below it is several times smaller; Lecture 7 explains why.
 Common myths about ground (Ott, section 3.1.7): that the earth has zero impedance, that it is at one voltage, and that a circuit must be connected to it. Aircraft and satellites work without it.
 Reading: Ott (2009) section 3.1.7 and sections 5.1 to 5.5; Paul et al. (3rd ed.) Ch. 5, sections 5.3 to 5.6.
+-->
+
+---
+layout: hero
+chrome: false
+clicks: 1
+---
+
+<h1 class="hero-title"><span class="hero-num carry">0.23<small>V</small></span> between two ends of the same ground</h1>
+
+<div v-click="1" class="hero-sub">Ground is a path for current, not a place at 0 V.</div>
+
+<!--
+Clock 0:15 to 0:16 (1 min).
+The number from the exercise grows to fill the slide. Wait a few seconds before you speak.
+In EMC, "ground" means a low-impedance path back to the source.
+Keep the number 0.23 V in mind. A voltage between two ends of a ground returns later in the course. Do not say where.
 -->
 
 ---
@@ -315,6 +324,24 @@ At 30 MHz the real impedance is 0.32 ohm. The diagram suggests 0.05 ohm, six tim
 2 nH is a good 0402 or 0603 ceramic part with its vias. A leaded capacitor has 8 to 15 nH, so it resonates below 6 MHz.
 Resistors and inductors have hidden parts as well; the reading for the previous slide covers them.
 This closes the first half: at 30 MHz our diagram is valid only if we add the inductances that it leaves out. The rest of the lecture is about the case where no diagram works.
+-->
+
+---
+layout: hero
+chrome: false
+---
+
+<HeroWave />
+
+<h1 class="hero-title">At 1 GHz, no circuit diagram works</h1>
+
+<div class="hero-sub">Voltage and current change from point to point. We need laws that hold at each point.</div>
+
+<!--
+Clock 0:19 to 0:20 (1 min).
+This opens the second half. The trace is about 0.9 wavelengths long on the board, as in the opening vote.
+Point to two of the dots: which of them is "the voltage of the trace"?
+Until now the laws were about whole loops and surfaces of any size. Now we let them shrink to a point.
 -->
 
 ---
@@ -358,9 +385,7 @@ $$(\nabla\times\vec{F})\cdot\hat{n} = \lim_{\Delta S\to 0}\frac{1}{\Delta S}\oin
 </div>
 
 <!--
-Clock 0:19 to 0:22 (3 min).
-The link: at 1 GHz voltage and current change along the trace. We need laws that hold at each point, not for a whole loop.
-Lecture 2 used surfaces and loops of any size. Today we let them shrink to a point.
+Clock 0:20 to 0:22 (2 min).
 Give the physical definition before the partial derivatives. Divergence asks whether flux starts or ends at this point. Curl asks whether a tiny paddle wheel placed at this point would turn.
 The Cartesian forms with partial derivatives are in the handout and on the formula sheet.
 -->
@@ -369,9 +394,8 @@ The Cartesian forms with partial derivatives are in the handout and on the formu
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Fields at a point · Experiment</div>
 
@@ -549,11 +573,10 @@ Ask the class to do the step for Ampère: the curl of H equals J plus the change
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Match in pairs · 2 min</span></div>
-
-<div class="eyebrow">Fields at a point · The four laws</div>
+<div class="eyebrow">Fields at a point · The four laws · In pairs, 2 minutes</div>
 
 # Which law explains which effect?
 
@@ -691,11 +714,10 @@ The words "conductor" and "dielectric" depend on the frequency. Submarines recei
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">On your own · 2 min</span></div>
-
-<div class="eyebrow">Phasors and materials · Exercise</div>
+<div class="eyebrow">Phasors and materials · Exercise · On your own, 2 minutes</div>
 
 # Is it a conductor at 30 MHz?
 
@@ -736,26 +758,25 @@ glow: left
 
 # At 30 MHz, draw the trace as an inductor
 
-<div class="compact mt-4">
-
-| Our $15\ \text{cm}$ trace | $10\ \text{kHz}$ | $30\ \text{MHz}$ | $1\ \text{GHz}$ |
-|---|---|---|---|
-| **Length on the board** | $10^{-5}\,\lambda$ | $0.03\,\lambda$ | $0.9\,\lambda$ |
-| **Reactance** | $7.5\ \text{m}\Omega$ | $23\ \Omega$ | Not one number |
-| **Good model** | A line | An inductor | The field equations |
-
+<div class="bento">
+<div class="tile">
+<svg class="pic" viewBox="0 0 92 46" aria-hidden="true"><path d="M4 23H88" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg>
+<div class="k">10 kHz</div><div class="n">7.5<small>mΩ</small></div><div class="d">Draw a line</div>
 </div>
-
-<div class="mt-5 text-center">
+<div class="tile night">
+<svg class="pic" viewBox="0 0 92 46" aria-hidden="true"><path d="M2 30H14c0-20 16-20 16 0c0-20 16-20 16 0c0-20 16-20 16 0c0-20 16-20 16 0H90" fill="none" stroke="var(--current)" stroke-width="4" stroke-linecap="round" /></svg>
+<div class="k">30 MHz</div><div class="n">23<small>Ω</small></div><div class="d">Draw an inductor</div>
+</div>
+<div class="tile">
+<svg class="pic" viewBox="0 0 92 46" aria-hidden="true"><path d="M4 23C12 0 18 0 26 23S40 46 48 23S62 0 70 23S82 44 88 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg>
+<div class="k">1 GHz</div><div class="n">0.9<small>λ</small></div><div class="d">Solve the field equations</div>
+</div>
+<div class="tile full text-center">
 
 $$\nabla\times\tilde{\vec{E}} = -j\omega\mu\tilde{\vec{H}}, \qquad \nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$$
 
+<div class="d mt-2">Each field produces the other. What happens in empty space?</div>
 </div>
-
-<div class="say small mt-4 text-center">
-
-Each field produces the other. What happens <span class="mark">in empty space</span>, with $\sigma = 0$?
-
 </div>
 
 <div class="mt-4 text-center" text-lg>
@@ -791,11 +812,10 @@ A hint if they want one: the limit is 40 decibel microvolts per metre at 3 m. As
 part: 3
 glow: right
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
-
-<div class="eyebrow">After the lecture · Self-check</div>
+<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
 
 # Review question: loss tangent
 

@@ -176,9 +176,8 @@ Ask, without answering: which of these parts could radiate?
 ---
 glow: left
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Problem · Measurement</div>
 
@@ -490,11 +489,10 @@ A grounded screen does not stop this path at low frequency, because magnetic fie
 part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · 2 min</span></div>
-
-<div class="eyebrow">Coupling paths · Exercise</div>
+<div class="eyebrow">Coupling paths · Exercise · In pairs, 2 minutes</div>
 
 # Common-impedance coupling
 
@@ -570,9 +568,8 @@ Test limits start at 30 MHz, so the fundamental at 10 MHz is not in the radiated
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Clock spectra · Experiment</div>
 

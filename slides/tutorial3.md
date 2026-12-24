@@ -154,11 +154,10 @@ Clock 0:05 to 0:07 (2 min).
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
-
-<div class="eyebrow">The box · Problem 1</div>
+<div class="eyebrow">The box · Problem 1 · In pairs, about 3 minutes</div>
 
 # Resonances of the empty box
 
@@ -196,11 +195,10 @@ Clock 0:07 to 0:11. The 3 mm height does not enter: with d much smaller than a a
 part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
-
-<div class="eyebrow">The box · Problem 2</div>
+<div class="eyebrow">The box · Problem 2 · In pairs, about 4 minutes</div>
 
 # Loading the box with a chip
 
@@ -250,9 +248,8 @@ A qubit feels<br><span>the slope, not the field.</span>
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue">Vote</span><Countdown :seconds="60" label="predict" /></div>
 
 <div class="eyebrow">The pickup · Predict</div>
 
@@ -310,11 +307,10 @@ Clock 0:19 to 0:21. Link to Lecture 1: a balanced pair rejects what is common to
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
-
-<div class="eyebrow">The pickup · Problem 3</div>
+<div class="eyebrow">The pickup · Problem 3 · In pairs, about 5 minutes</div>
 
 # From field to coupling
 
@@ -391,11 +387,10 @@ Clock 0:28 to 0:30. A = 15.6 MHz is the value fitted to the paper's simulations 
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
-
-<div class="eyebrow">The map · Problem 4</div>
+<div class="eyebrow">The map · Problem 4 · In pairs, about 5 minutes</div>
 
 # Predicting the simulation
 
@@ -472,11 +467,10 @@ Clock 0:38 to 0:40. In the paper the qubit is tuned by sweeping the junction ind
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
-
-<div class="eyebrow">The measurement · Problem 5</div>
+<div class="eyebrow">The measurement · Problem 5 · In pairs, about 3 minutes</div>
 
 # Closing the loop
 

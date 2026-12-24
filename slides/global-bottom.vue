@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { configs, useNav } from '@slidev/client'
 import GlowLayer from './components/GlowLayer.vue'
 
@@ -8,7 +8,7 @@ import GlowLayer from './components/GlowLayer.vue'
 // Slides opt out with `chrome: false` and choose a background glow with
 // `glow: left | center | right`. The filter below turns white-background clips
 // into University Blue ones in dark mode without changing which colours mean E and H.
-const { currentSlideRoute, currentPage, total } = useNav()
+const { currentSlideRoute, currentPage, total, isPrintMode } = useNav()
 
 const fm = computed<Record<string, any>>(() => currentSlideRoute.value?.meta?.slide?.frontmatter ?? {})
 const showChrome = computed(() => fm.value.chrome !== false)
@@ -23,6 +23,7 @@ if (typeof document !== 'undefined') {
   document.documentElement.dataset.block = String((configs as any).block ?? '')
   document.documentElement.dataset.text = String((configs as any).text ?? '')   // `text: large` for rebuilt decks
 }
+if (typeof document !== 'undefined') watchEffect(() => document.documentElement.toggleAttribute('data-still', isPrintMode.value))   // final states only
 const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 </script>
 
@@ -138,7 +139,7 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 .lec-bar {
   position: absolute;
   inset: auto 0 0 0;
-  height: 5px;
+  height: 4px;
   background: var(--footer);
 }
 </style>

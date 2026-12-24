@@ -57,7 +57,7 @@ const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).j
       return out
     })
     // hide text, screenshot background
-    await p.addStyleTag({ content: '.__nt *{color:transparent!important;fill:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;-webkit-text-stroke-color:transparent!important;caret-color:transparent!important}' })
+    await p.addStyleTag({ content: '.__nt text,.__nt tspan{fill:transparent!important}.__nt *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;-webkit-text-stroke-color:transparent!important;caret-color:transparent!important}' })
     const cont = p.locator('.slidev-slide-container').first()
     await cont.evaluate(el => el.classList.add('__nt'))
     const png = await cont.screenshot()

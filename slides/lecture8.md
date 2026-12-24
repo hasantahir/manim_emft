@@ -48,9 +48,8 @@ Bring blank Smith charts, or ask students to bring the printed handout. Tutorial
 ---
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Problem · Radio and antenna</div>
 
@@ -257,9 +256,8 @@ Replacing Gamma by minus Gamma turns the fraction upside down. That is the whole
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Reading the chart · Experiment</div>
 
@@ -616,11 +614,10 @@ Three results to remember: the chart is a map of the reflection coefficient; ind
 part: 3
 glow: right
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam practice · Section B (10 marks)</span></div>
-
-<div class="eyebrow">Self-check · VSWR and network design</div>
+<div class="eyebrow">Self-check · VSWR and network design · Exam practice, Section B, 10 marks</div>
 
 # Review question: matching
 

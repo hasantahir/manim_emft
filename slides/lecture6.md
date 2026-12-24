@@ -92,11 +92,10 @@ Then one point that students found unclear last time, if there is one.
 
 ---
 glow: right
+class: task
 ---
 
-<div class="cues"><span class="cue calm">On your own · 2 min</span></div>
-
-<div class="eyebrow">The question · The enclosure under test</div>
+<div class="eyebrow">The question · The enclosure under test · On your own, 2 minutes</div>
 
 # Which way does the field leave?
 
@@ -296,9 +295,8 @@ The amplitudes are exact for a perfect conductor. In aluminium at 30 MHz the cur
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Reflection · Exercise</div>
 
@@ -330,6 +328,7 @@ $\Gamma$ is a ratio of **fields**. The power ratio is $|\Gamma|^2 = 1/9$, about 
 
 <!--
 Clock 0:14 to 0:16 (2 min).
+Vote by hand.
 Most wrong answers are 1/3, which is the field ratio. Then ask: glass is a mismatch of two to one and reflects 11 percent. What mismatch does metal have?
 -->
 
@@ -341,7 +340,7 @@ clicks: 4
 
 <div class="eyebrow">Shielding · Reflection and absorption loss</div>
 
-# A metal sheet reflects the wave, then absorbs it
+# Metal reflects the wave, then absorbs it
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -404,6 +403,7 @@ The full expression for B is in the Lecture 6 handout.
 part: 2
 glow: right
 clicks: 3
+transition: view-transition
 ---
 
 <div class="eyebrow">Shielding · Worked example</div>
@@ -432,7 +432,7 @@ $$\delta = \frac{1}{\sqrt{\pi f\mu_0\sigma}} = 15.5\ \mu\text{m}, \qquad |\eta_s
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$R = 20\log_{10}\frac{377}{4(2.6\times 10^{-3})} = 91\ \text{dB}, \qquad A = 8.686\,\frac{1000}{15.5} \approx 560\ \text{dB}$$
+$$\begin{aligned} R &= 20\log_{10}\frac{377}{4(2.6\times 10^{-3})} = 91\ \text{dB}\\[4pt] A &= 8.686\,\frac{1000}{15.5} \approx 560\ \text{dB} \end{aligned}$$
 
 </div>
 <div class="dwhy">
@@ -443,29 +443,40 @@ $$R = 20\log_{10}\frac{377}{4(2.6\times 10^{-3})} = 91\ \text{dB}, \qquad A = 8.
 </div>
 </div>
 
-<div v-click="3" class="flex items-center gap-10 mt-6">
-<div class="big-number" style="font-size: 4.8rem; color: var(--accent-text)"><CountUp :value="650" :on="$clicks >= 3" /> dB</div>
-<div class="say small">
+<div v-click="3" class="dcheck mt-4">
 
-More than any test facility can measure.<br>Which <span class="mark">assumptions</span> does a real enclosure break?
+**Total:** $SE = R + A =$ <span class="carry font-bold">650 dB</span>
 
-</div>
 </div>
 
 <!--
-Clock 0:20 to 0:23 (3 min).
-650 dB is a field ratio of about 10 to the 32. Ask which assumptions went into it, and wait. Useful answers: an infinite flat sheet, no openings, a plane wave, a source far away.
-List the answers without ranking them. The experiment on the next slide tests one of them.
+Clock 0:20 to 0:22 (2 min).
 If asked about the near field: the noise source is close to the wall, so the plane-wave R is not strictly right. For a magnetic source 10 cm away the wave impedance is about 24 ohm and R drops by 24 dB. The metal is still over 600 dB.
+-->
+
+---
+layout: hero
+chrome: false
+clicks: 1
+---
+
+<h1 class="hero-title"><span class="hero-num carry">650<small>dB</small></span> is more than any test facility can measure</h1>
+
+<div v-click="1" class="hero-sub">Which assumptions does a real enclosure break?</div>
+
+<!--
+Clock 0:22 to 0:23 (1 min).
+650 dB is a field ratio of about 10 to the 32.
+Click, ask which assumptions went into it, and wait. Useful answers: an infinite flat sheet, no openings, a plane wave, a source far away.
+List the answers without ranking them. The experiment on the next slide tests one of them.
 -->
 
 ---
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Shielding · Experiment</div>
 
@@ -509,11 +520,10 @@ Do not explain the result yet. End with the question: the box and the metal are 
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Sketch it · 3 min</span></div>
-
-<div class="eyebrow">Apertures · Surface current</div>
+<div class="eyebrow">Apertures · Surface current · On your own, 3 minutes</div>
 
 # Where does the current go at a slot?
 
@@ -574,11 +584,10 @@ Return to the readings: at 2.4 GHz lambda/2 is 6.25 cm, which is why 6 cm was so
 part: 3
 glow: right
 clicks: 2
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · 4 min</span></div>
-
-<div class="eyebrow">Apertures · Exercise</div>
+<div class="eyebrow">Apertures · Exercise · In pairs, 4 minutes</div>
 
 # Is the 10 cm slot the cause?
 
@@ -631,11 +640,10 @@ The ten holes let the same air through. Common slip: using the slot's width or a
 part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Think · 1 min</span></div>
-
-<div class="eyebrow">Near fields · Magnetic sources</div>
+<div class="eyebrow">Near fields · Magnetic sources · On your own, 1 minute</div>
 
 # Why does copper fail at 100 Hz?
 
@@ -676,9 +684,8 @@ This is the field that reaches the sensor lead of Lecture 2, not the 30 MHz fail
 part: 3
 glow: right
 clicks: 5
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Summary · Routes out of the enclosure</div>
 
@@ -729,11 +736,10 @@ A hint if they want one: the circuit diagram shows only a ground symbol.
 part: 3
 glow: right
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam practice · Section B (10 marks)</span></div>
-
-<div class="eyebrow">After the lecture · Self-check</div>
+<div class="eyebrow">After the lecture · Self-check · Exam practice, Section B, 10 marks</div>
 
 # Review question: lid seam
 

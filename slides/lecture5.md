@@ -47,11 +47,10 @@ If time runs short, skip the last two rows of the hardware table.
 
 ---
 glow: right
+class: task
 ---
 
-<div class="cues"><span class="cue calm">On your own · 3 min</span></div>
-
-<div class="eyebrow">Problem · The enclosure wall</div>
+<div class="eyebrow">Problem · The enclosure wall · On your own, 3 minutes</div>
 
 # Attenuation in aluminium
 
@@ -270,11 +269,10 @@ Reading: Paul et al. App. B, sections B.6.4 and B.6.5.
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
-
-<div class="eyebrow">Loss tangent · Exercise</div>
+<div class="eyebrow">Loss tangent · Exercise · In pairs, 3 minutes</div>
 
 # Attenuation in muscle tissue
 
@@ -323,9 +321,8 @@ Tissue values: Gabriel database (IFAC, Florence): muscle at 2.45 GHz, relative p
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Skin depth · Experiment</div>
 
@@ -604,11 +601,10 @@ Three results to remember: check sigma over omega epsilon first; delta is 1 over
 part: 3
 glow: right
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
-
-<div class="eyebrow">Self-check · Skin depth and impedance</div>
+<div class="eyebrow">Self-check · Skin depth and impedance · Exam practice, Section A, 8 marks</div>
 
 # Review question: shielding wall
 

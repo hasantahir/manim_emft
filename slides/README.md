@@ -9,16 +9,16 @@ Manim and Blender animations of this repository.
 |---|---|---|---|---|
 | Lecture 1: Introduction to EMC | `lecture1.md` | 22 | 2 | `l1` |
 | Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 18 | 4 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 19 | 1 | `l3` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 21 | 1 | `l3` |
 | Lecture 4: Plane waves in lossless media | `lecture4.md` | 18 | 2 | `l4` |
 | Lecture 5: Lossy media and skin depth | `lecture5.md` | 16 | 1 | `l5` |
-| Lecture 6: Reflection and shielding | `lecture6.md` | 18 | 2 | `l6` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 19 | 2 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 21 | 2 | `l7` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 22 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
 | Lecture 8: Smith chart and matching | `lecture8.md` | 17 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 20 | 2 | `l9` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 23 | 2 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 18 | 2 | `l10` |
 | Tutorial 4: USB 3.0 meets Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
@@ -55,7 +55,7 @@ pills and markers. Only its colours, font, logo and wording follow the Universit
   recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
 * **Logo**: official boxed artwork on the cover.
 * **Text size**: `text: large` in the headmatter sets body text to about 18 pt on a 13.33 inch slide. Use it when a
-  deck is rebuilt; older decks need shorter text first. Slides for home study (`.cue.exam`) keep the normal size.
+  deck is rebuilt; older decks need shorter text first. Slides for home study (`class: exam`) keep the normal size.
 * **Gauge**: `node scripts/gauge.mjs dist/lecture6` runs axe-core (WCAG 2.2 A and AA) on every slide and counts titles,
   alt texts, words, text size, figures, motion, steps and student tasks. It counts; a person must still judge.
 * **Language**: `python3 scripts/house-style.py` applies the University language guide to titles and labels.
@@ -92,7 +92,7 @@ pills and markers. Only its colours, font, logo and wording follow the Universit
 * `utils/asset.ts`: resolves `public/` paths against `import.meta.env.BASE_URL` so static
   builds with `--base ./` work cleanly on subpaths (GitHub Pages or Moodle).
 * `layouts/`, `components/`, `style.css`, `uno.config.ts`, `setup/`, `global-bottom.vue`,
-  `brocade/`, `scripts/`: shared theme, keyboard-accessible `Countdown.vue`, auto-pausing
+  `brocade/`, `scripts/`: shared theme, auto-pausing
   `Video.vue`, and PDF/UA + WCAG AA verification scripts.
 
 ## How a lecture is built
@@ -104,11 +104,22 @@ that is 8 dB over the CISPR 32 Class B limit at 30 MHz. All its numbers are calc
 * **Problem** (one to three slides): what is tested, the limit, and what the numbers mean.
 * **Content slides**: the label above each title reads "Topic · Kind" (Derivation,
   Mathematics, Worked example, Exercise, Experiment). Mathematics slides state a result and explain what it means physically.
-* **Live demo** and one or two **votes** (cue in the top right corner). The speaker notes carry the
-  kit and the procedure.
+* **Live demo** and one or two **votes** for a show of hands. The speaker notes carry the
+  kit and the procedure. Slides have no tags: the time for a task or the marks of an exam question stand at the
+  end of the line above the title, and the front matter says `class: task` or `class: exam`.
 * **Summary**: the result for the product and the question of the next lecture, then an
   **exam practice** question.
 * **Backup** (Lectures 4 to 8, after the closing slide): the live notebook of the lecture.
+
+## Showcase slides
+
+Keynote conventions in University colours. Use them for the two or three results that a lecture is about.
+
+* **One number per slide**: `layout: hero` with `chrome: false`, an `h1` of class `hero-title` and the number in `hero-num`.
+* **Carry an element to the next slide**: `class="carry"` on both, and `transition: view-transition` on the first
+  slide. Chrome, Edge, Safari and recent Firefox animate it; other browsers show the normal transition.
+* **Results as tiles**: a `bento` grid of `tile`s, `half` or `full` for the width and `night` for the most important one.
+* All of these stand still in print and for people who asked their system for reduced motion.
 
 ## Adding a lecture
 

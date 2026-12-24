@@ -49,9 +49,8 @@ If time runs short, leave out the video about beam steering and the table of ant
 ---
 glow: right
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Problem · The USB cable</div>
 
@@ -317,11 +316,10 @@ Play once without talking. The wire spacing in the video is 1.27 mm. It counts t
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
-
-<div class="eyebrow">Arrays and cable currents · Exercise</div>
+<div class="eyebrow">Arrays and cable currents · Exercise · In pairs, 3 minutes</div>
 
 # Common-mode cable current
 
@@ -479,9 +477,8 @@ Reading: Paul et al. Ch. 5, sections 5.8 and 5.9; Ott section 5.7.
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Arrays and cable currents · Experiment</div>
 
@@ -665,11 +662,10 @@ Tell the students where the tutorials and past papers are.
 part: 3
 glow: left
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam practice · Section B (10 marks)</span></div>
-
-<div class="eyebrow">Self-check · Friis equation</div>
+<div class="eyebrow">Self-check · Friis equation · Exam practice, Section B, 10 marks</div>
 
 # Review question: UAV radio link
 

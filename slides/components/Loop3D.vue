@@ -48,19 +48,20 @@ watch(isActive, (active) => {
     preload="metadata"
     :aria-label="alt"
   />
-  <button type="button" class="loop3d-btn" :aria-label="wanted ? 'Pause animation' : 'Play animation'" @click.stop="toggle">{{ wanted ? 'Pause' : 'Play' }}</button>
+  <button type="button" class="loop3d-btn" :aria-label="wanted ? 'Pause animation' : 'Play animation'" @click.stop="toggle"><svg viewBox="0 0 16 16" aria-hidden="true"><path v-if="wanted" d="M5 3h2.2v10H5zM8.8 3H11v10H8.8z" /><path v-else d="M5 2.8 13 8l-8 5.2z" /></svg></button>
   </div>
 </template>
 
 <style scoped>
 .loop3d {
   display: block; max-width: 100%; margin: 0 auto; object-fit: contain; background: var(--plate);
-  border-radius: 6px; box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 16%), 0 8px 24px rgb(var(--ink-rgb) / 10%);
+  border-radius: 18px; box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 10%), 0 18px 44px rgb(1 20 81 / 13%);
 }
 .loop3d-box { position: relative; }
 .loop3d-btn {
-  position: absolute; right: 0; bottom: 0; padding: 4px 10px; border: 1px solid currentColor; border-radius: 4px;
-  background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 12%, var(--paper)); cursor: pointer;
 }
+.loop3d-btn svg { width: 14px; height: 14px; fill: var(--ink); }
 .loop3d-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 </style>

@@ -96,11 +96,10 @@ Impedance, speed<br><span>and wavelength.</span>
 part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Lossless media · Problem 1</div>
+<div class="eyebrow">Lossless media · Problem 1 · In pairs, about 4 minutes</div>
 
 # Board and chip materials at 1 GHz
 
@@ -136,11 +135,10 @@ Clock 0:02 to 0:06.
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~3 min</span></div>
-
-<div class="eyebrow">Lossless media · Problem 2</div>
+<div class="eyebrow">Lossless media · Problem 2 · In pairs, about 3 minutes</div>
 
 # Phasor and time-domain forms
 
@@ -174,11 +172,10 @@ Clock 0:06 to 0:09.
 part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Lossless media · Problem 3</div>
+<div class="eyebrow">Lossless media · Problem 3 · In pairs, about 4 minutes</div>
 
 # A backward wave in Teflon
 
@@ -226,11 +223,10 @@ Classify first,<br><span>then approximate.</span>
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
-
-<div class="eyebrow">Lossy media · Problem 4</div>
+<div class="eyebrow">Lossy media · Problem 4 · In pairs, about 5 minutes</div>
 
 # Copper and seawater at 1 MHz
 
@@ -271,11 +267,10 @@ Clock 0:14 to 0:19.
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Lossy media · Problem 5</div>
+<div class="eyebrow">Lossy media · Problem 5 · In pairs, about 4 minutes</div>
 
 # Is 1 mm of aluminium thick?
 
@@ -313,11 +308,10 @@ Clock 0:19 to 0:23.
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Lossy media · Problem 6</div>
+<div class="eyebrow">Lossy media · Problem 6 · In pairs, about 4 minutes</div>
 
 # Water at 3 GHz
 
@@ -369,11 +363,10 @@ Mismatch<br><span>is the shield.</span>
 part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Reflection · Problem 7</div>
+<div class="eyebrow">Reflection · Problem 7 · In pairs, about 4 minutes</div>
 
 # 1 MHz wave on seawater
 
@@ -422,11 +415,10 @@ Solid metal attenuates strongly;<br><span>apertures set the limit.</span>
 part: 4
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
-
-<div class="eyebrow">Shielding · Problem 8</div>
+<div class="eyebrow">Shielding · Problem 8 · In pairs, about 5 minutes</div>
 
 # An aluminium enclosure
 
@@ -467,11 +459,10 @@ Clock 0:35 to 0:40.
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Shielding · Problem 9</div>
+<div class="eyebrow">Shielding · Problem 9 · In pairs, about 4 minutes</div>
 
 # Now add the slot
 

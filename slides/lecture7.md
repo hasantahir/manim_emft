@@ -71,11 +71,10 @@ Then one point that students found unclear last time, if there is one.
 
 ---
 glow: right
+class: task
 ---
 
-<div class="cues"><span class="cue calm">On your own · 2 min</span></div>
-
-<div class="eyebrow">Question 1 · A two-layer board</div>
+<div class="eyebrow">Question 1 · A two-layer board · On your own, 2 minutes</div>
 
 # Which way does the current return?
 
@@ -282,9 +281,8 @@ part: 2
 video: /videos/part4/P4-38-MethodOfImages.mp4
 vtitle: Field of the image solution
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue ">Vote by hand</span></div>
 
 <div class="eyebrow">Laplace and images · Images of charges and currents</div>
 
@@ -319,6 +317,7 @@ The second check is the boundary condition: at the plane the vertical parts of H
 part: 2
 glow: right
 clicks: 3
+transition: view-transition
 ---
 
 <div class="eyebrow">Laplace and images · Return current density</div>
@@ -353,7 +352,7 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 </div>
 <div v-click="3" class="dcheck">
 
-**Result:** $50\%$ of the return current flows within $|x| \le h$, and $80\%$ within $|x| \le 3h$. The height of the trace alone sets the width of the return path.
+**Result:** $50\%$ of the return current flows within $|x| \le h$, and <span class="carry font-bold">80%</span> within $|x| \le 3h$.
 
 </div>
 </div>
@@ -369,7 +368,7 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 </div>
 
 <!--
-Clock 0:18 to 0:22 (4 min).
+Clock 0:18 to 0:21 (3 min).
 Line 1 uses Ampère's law for the trace and for its image. Line 2 is the boundary condition of the metal surface.
 This holds at high frequency, when the current takes the path of least inductance. At low frequency it takes the path of least resistance and spreads out.
 For Lab 1: far from the trace, J(x)/J(0) is close to (h/x) squared (Ott, section 10.6.1).
@@ -377,14 +376,28 @@ Reading: Ott (2009) section 10.6, pp. 391 to 409.
 -->
 
 ---
+layout: hero
+chrome: false
+---
+
+<h1 class="hero-title"><span class="hero-num carry">80<small>%</small></span> of the return current stays within three trace heights</h1>
+
+<div class="hero-sub">Only the height of the trace sets the width of its return path.</div>
+
+<!--
+Clock 0:21 to 0:22 (1 min).
+Ask before you go on: how wide is that on our board, with the trace 1.6 mm above the plane? The next slide gives the number.
+Three heights on each side of the trace, so six heights in total.
+-->
+
+---
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Compare and calculate · 3 min</span></div>
-
-<div class="eyebrow">Question 1 · The answer</div>
+<div class="eyebrow">Question 1 · The answer · On your own, 3 minutes</div>
 
 # At 30 MHz it follows the trace
 
@@ -470,9 +483,8 @@ Then the second question. Images need an infinite plane. Real boards have edges,
 part: 3
 glow: left
 clicks: 1
+class: task
 ---
-
-<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Finite regions · Experiment</div>
 
@@ -659,11 +671,10 @@ Ask: what does the error do if we halve the grid spacing? It falls to a quarter,
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">On your own · 1 min</span></div>
-
-<div class="eyebrow">Finite regions · Exercise</div>
+<div class="eyebrow">Finite regions · Exercise · On your own, 1 minute</div>
 
 # How good is a grid with one point?
 
@@ -735,28 +746,25 @@ glow: right
 
 # At 30 MHz, signal and return stay together
 
-<div class="compact mt-4">
-
-| Question | Answer |
-|---|---|
-| **1. Where does the current return?** | $1\ \text{kHz}$: on the short path. $30\ \text{MHz}$: below the trace, $80\%$ within $\pm 3h$ |
-| **2. What if the plane is cut?** | It flows round the slot: $15$ to $75\ \text{mV}$ on Ott's test board |
-| **How do we calculate the field?** | Infinite plane: images. Flat sides: a series. Any shape: a grid |
-
+<div class="bento">
+<div class="tile half night"><div class="k">Where does the current return at 30 MHz?</div><div class="n">80<small>%</small></div><div class="d">within three heights of the trace. At 1 kHz it takes the short path.</div></div>
+<div class="tile half"><div class="k">What if the plane is cut?</div><div class="n">5<small>×</small></div><div class="d">the voltage on Ott’s test board: the current flows round the slot.</div></div>
+<div class="tile"><div class="k">Infinite plane</div><div class="d">Use images</div></div>
+<div class="tile"><div class="k">Flat sides</div><div class="d">Use a series</div></div>
+<div class="tile"><div class="k">Any shape</div><div class="d">Use a grid</div></div>
 </div>
 
-<div class="say small mt-6 text-center">
+<div class="say small mt-4 text-center">
 
 On our board, signal and return stay <span class="mark">close together</span>. How much field is left?
 
 </div>
 
-<div class="mt-5 text-center" text-lg>
+<div class="mt-2 text-center" text-lg>
 
 **You can now** predict where a return current flows and choose a method to calculate a field.
 
 </div>
-
 
 <!--
 Clock 0:46 to 0:49 (3 min).
@@ -787,11 +795,10 @@ The board also carries a 2.4 GHz radio, and its antenna radiates only part of th
 part: 3
 glow: left
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
-
-<div class="eyebrow">After the lecture · Self-check</div>
+<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
 
 # Review question: boundaries
 
@@ -847,11 +854,10 @@ Not part of the 50 minutes. For students to do after the lecture.
 part: 3
 glow: left
 clicks: 4
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">At home · 10 minutes</span></div>
-
-<div class="eyebrow">After the lecture · Worked example</div>
+<div class="eyebrow">After the lecture · Worked example · 10 minutes at home</div>
 
 # Capacitance of a coaxial cable
 

@@ -78,11 +78,10 @@ Keep this one-page reference open while students attempt the problems on paper.
 part: 1
 glow: right
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
-
-<div class="eyebrow">Problem 1 · Block 1 (crosstalk and spectra)</div>
+<div class="eyebrow">Problem 1 · Block 1 (crosstalk and spectra) · In pairs, about 5 minutes</div>
 
 # Parallel PCB traces carrying a 40 MHz clock
 
@@ -128,11 +127,10 @@ $$\small \left|\frac{V_2}{V_1}\right|_{40\ \text{MHz}} \approx \omega R_{\text{e
 part: 1
 glow: left
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Problem 2 · Block 2 (Ampère's law and coaxial shielding)</div>
+<div class="eyebrow">Problem 2 · Block 2 (Ampère's law and coaxial shielding) · In pairs, about 4 minutes</div>
 
 # Magnetic field inside and outside a coaxial cable
 
@@ -178,11 +176,10 @@ $$B_\phi = \mu_0 H_\phi = (4\pi\times 10^{-7})(796) = \mathbf{1.00\ \text{mT}}$$
 part: 1
 glow: right
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
-
-<div class="eyebrow">Problem 3 · Block 2 (Faraday induction)</div>
+<div class="eyebrow">Problem 3 · Block 2 (Faraday induction) · In pairs, about 5 minutes</div>
 
 # Switching inverter bus next to a control loop
 
@@ -228,11 +225,10 @@ $$V_{\text{peak}} = \omega M I_{\text{peak}} = 2\pi(25\times 10^3)(35.7\times 10
 part: 2
 glow: left
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
-
-<div class="eyebrow">Problem 4 · Block 4 (Laplace's equation)</div>
+<div class="eyebrow">Problem 4 · Block 4 (Laplace's equation) · In pairs, about 5 minutes</div>
 
 # Capacitance and peak stress in a PTFE coaxial cable
 
@@ -278,11 +274,10 @@ $$E_r(r) = \frac{V_0}{r\ln(b/a)} \;\implies\; E_{\max} = E_r(a) = \frac{100}{(10
 part: 2
 glow: right
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Problem 5 · Block 4 (finite differences and images)</div>
+<div class="eyebrow">Problem 5 · Block 4 (finite differences and images) · In pairs, about 4 minutes</div>
 
 # Grid relaxation and PCB return-current width
 
@@ -328,11 +323,10 @@ $$\frac{x_0}{h} = \frac{0.9\ \text{mm}}{0.3\ \text{mm}} = 3 \;\implies\; f = \fr
 part: 3
 glow: left
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
-
-<div class="eyebrow">Problem 6 · Block 6 (common-mode cable radiation)</div>
+<div class="eyebrow">Problem 6 · Block 6 (common-mode cable radiation) · In pairs, about 5 minutes</div>
 
 # Sizing a clamp-on ferrite for a 150 MHz cable
 
@@ -378,11 +372,10 @@ $$\small 15\ \text{dB} \iff 10^{15/20} = 5.62\times \;\implies\; \frac{50 + Z_{\
 part: 3
 glow: right
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
-
-<div class="eyebrow">Problem 7 · Block 6 (two-element array)</div>
+<div class="eyebrow">Problem 7 · Block 6 (two-element array) · In pairs, about 5 minutes</div>
 
 # Steering a half-wavelength two-element array
 

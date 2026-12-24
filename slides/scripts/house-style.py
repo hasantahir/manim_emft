@@ -36,7 +36,7 @@ def sentence(t):
         plain=re.sub(r'<[^>]*>','',''.join(out)).strip()
         # a new sentence, or a numbered label such as "Tutorial 3:", keeps its capital; "Section A" keeps A
         first=bool(re.search(r'[.?!]$|\d:$',plain))
-        if out[-1].lower()=='a' and len(out)>2 and out[-3] in ('Section','Class'): out[-1]=k
+        if out[-1].strip('.,:;').lower()=='a' and len(out)>2 and out[-3] in ('Section','Class'): out[-1]=k
     return ''.join(out)
 
 def label(t):  return ' · '.join((lambda s:s[:1].upper()+s[1:])(sentence(p)) for p in t.split(' · '))

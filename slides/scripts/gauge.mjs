@@ -44,7 +44,7 @@ for (const deck of decks) {
       const figs = [...lay.querySelectorAll('img, svg[role="img"], video, .vid-media')].filter(e => e.getBoundingClientRect().width > 120 * k && !/logo/i.test(e.className?.baseVal ?? e.className ?? ''))
       const alt = figs.filter(e => e.tagName === 'IMG' && !e.getAttribute('role')).map(e => (e.getAttribute('alt') ?? '').trim().split(/\s+/).filter(Boolean).length)
       return { title: root.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim() ?? '', words, sizes, figure: figs.length > 0, noAlt: alt.filter(x => !x).length,
-        motion: !!lay.querySelector('animateMotion, .mo-btn, .tl, video, .vid-media, .loop3d'), step: !!lay.querySelector('.slidev-vclick-target'), task: !!lay.querySelector('.cues'), end: lay.classList.contains('end-layout') }
+        motion: !!lay.querySelector('animateMotion, .mo-btn, .tl, video, .vid-media, .loop3d'), step: !!lay.querySelector('.slidev-vclick-target'), task: lay.matches('.task, .exam'), end: lay.classList.contains('end-layout') }
     }, n)
     if (!s) continue
     await page.evaluate(axeSource)

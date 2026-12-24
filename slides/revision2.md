@@ -75,11 +75,10 @@ glow: right
 part: 2
 glow: left
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Section A · Q1 (10 marks)</span></div>
-
-<div class="eyebrow">Section A · Block 1 (coupling and clock spectra)</div>
+<div class="eyebrow">Section A · Block 1 (coupling and clock spectra) · 10 marks</div>
 
 # Q1: Shared ground track and rise-time reduction
 
@@ -125,11 +124,10 @@ $$\tau = 25\ \text{ns} \;\Rightarrow\; f_1 = \frac{1}{\pi\tau} = \mathbf{12.7\ \
 part: 2
 glow: right
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Section A · Q2 (10 marks)</span></div>
-
-<div class="eyebrow">Section A · Blocks 2–3 (Maxwell, phasors and skin depth)</div>
+<div class="eyebrow">Section A · Blocks 2–3 (Maxwell, phasors and skin depth) · 10 marks</div>
 
 # Q2: Phasor curl laws and submarine VLF penetration
 
@@ -175,11 +173,10 @@ $$\frac{\sigma}{\omega\varepsilon} = \frac{4}{2\pi(10^4)(81)(8.854\times 10^{-12
 part: 2
 glow: left
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Section A · Q3 (10 marks)</span></div>
-
-<div class="eyebrow">Section A · Block 3 (normal-incidence reflection)</div>
+<div class="eyebrow">Section A · Block 3 (normal-incidence reflection) · 10 marks</div>
 
 # Q3: Plane wave striking a dielectric radome
 
@@ -225,11 +222,10 @@ $$\tau = 1 + \Gamma = \frac{2\eta_2}{\eta_1 + \eta_2} = \mathbf{+\frac{2}{3}}$$
 part: 2
 glow: right
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Section A · Q4 (10 marks)</span></div>
-
-<div class="eyebrow">Section A · Block 4 (boundary conditions and images)</div>
+<div class="eyebrow">Section A · Block 4 (boundary conditions and images) · 10 marks</div>
 
 # Q4: Perfect conductor rules and image planes
 
@@ -275,11 +271,10 @@ $$\text{Slot }\perp \vec{J}_s \;\implies\; \text{current detours} \;\implies\; V
 part: 2
 glow: left
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Section A · Q5 (10 marks)</span></div>
-
-<div class="eyebrow">Section A · Blocks 5–6 (Smith chart and dipoles)</div>
+<div class="eyebrow">Section A · Blocks 5–6 (Smith chart and dipoles) · 10 marks</div>
 
 # Q5: Mismatch metrics and dipole radiation resistance
 
@@ -325,11 +320,10 @@ $$\text{VSWR} = \frac{1 + 0.447}{1 - 0.447} = \mathbf{2.62}, \qquad \text{RL} = 
 part: 3
 glow: right
 clicks: 4
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Section B · Choice 1 (25 marks)</span></div>
-
-<div class="eyebrow">Section B · Aerospace and shielding design</div>
+<div class="eyebrow">Section B · Aerospace and shielding design · 25 marks</div>
 
 # Choice 1: Avionics and CFRP shield
 
@@ -387,11 +381,10 @@ $$\small SE_{15\text{cm}} = 20\log_{10}\!\left(\frac{1.5}{0.30}\right) = \mathbf
 part: 3
 glow: left
 clicks: 4
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Section B · Choice 2 (25 marks)</span></div>
-
-<div class="eyebrow">Section B · Smith chart and matching design</div>
+<div class="eyebrow">Section B · Smith chart and matching design · 25 marks</div>
 
 # Choice 2: 2.4 GHz matching
 
@@ -449,11 +442,10 @@ $$L_s = \frac{0.5\,Z_0}{\omega} = \mathbf{1.66\ \text{nH}}, \qquad C_p = \frac{1
 part: 3
 glow: right
 clicks: 4
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Section B · Choice 3 (25 marks)</span></div>
-
-<div class="eyebrow">Section B · Robotics cable emissions and wireless link</div>
+<div class="eyebrow">Section B · Robotics cable emissions and wireless link · 25 marks</div>
 
 # Choice 3: Tether and 5 GHz link
 

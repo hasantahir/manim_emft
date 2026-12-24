@@ -16,6 +16,7 @@ const label = computed(() => `Circuit board from above${props.title ? ` at ${pro
   <div class="rp">
     <div v-if="title" class="cap">{{ title }}</div>
     <svg ref="svg" viewBox="0 0 400 220" role="img" :aria-label="label">
+      <rect x="4" y="4" width="392" height="212" rx="12" fill="var(--paper)" />
       <rect x="4" y="4" width="392" height="212" rx="12" fill="rgb(242 210 92 / 24%)" stroke="var(--ink)" stroke-width="2.5" />
       <Flow v-if="mode === 'high'" d="M322 150V66Q322 56 312 56H88Q78 56 78 66V150" color="var(--current)" :still="still" :dots="9" :dur="5" :r="5" :width="5" />
       <template v-if="mode === 'low'">
