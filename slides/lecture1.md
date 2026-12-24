@@ -8,9 +8,9 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 1
 lectureTag: 'ENG3023 · Lecture 1'
-parts: ['The Course', 'Emission & Immunity', 'Coupling Paths', 'Clock Spectra']
+parts: ['The course', 'Emission and immunity', 'Coupling paths', 'Clock spectra']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -26,13 +26,13 @@ figure: figures/lecture1/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
 <h1 class="cv-title">Introduction to <span>EMC</span></h1>
 
 <div class="cv-sub">Lecture 1: Where does interference come from, and how do we measure it?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). One example product is introduced today and used in every lecture.
@@ -56,7 +56,7 @@ clicks: 1
 
 <div class="eyebrow">Introduction · Three examples</div>
 
-# Examples of Electromagnetic Interference
+# Examples of electromagnetic interference
 
 <div class="grid grid-cols-3 gap-8 mt-9">
 <div>
@@ -104,7 +104,7 @@ glow: left
 
 <div class="eyebrow">Problem · Test method</div>
 
-# Radiated Emissions Measurement
+# Radiated emissions measurement
 
 <div class="grid grid-cols-[1.18fr_1fr] gap-6 mt-1 items-center">
 <div>
@@ -144,7 +144,7 @@ glow: right
 
 <div class="eyebrow">Problem · Equipment under test</div>
 
-# Case Study: A Motor Controller
+# Case study: a motor controller
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-5 items-center">
 <div>
@@ -182,7 +182,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · Measurement</div>
 
-# Emissions Spectrum and Limit
+# Emissions spectrum and limit
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -222,9 +222,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">The Course · Overview</div>
+<div class="eyebrow">The course · Overview</div>
 
-# Course Structure
+# Course structure
 
 <div class="compact mt-2" style="font-size: 0.86rem; line-height: 1.22">
 
@@ -255,7 +255,7 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">The Course · Assessment</div>
+<div class="eyebrow">The course · Assessment</div>
 
 # Assessment
 
@@ -264,15 +264,15 @@ glow: left
   <div class="label">Assessment</div>
   <div class="flex gap-10 items-end mt-3">
     <div><div class="big-number text-gradient" text-6xl>85%</div><div text-lg mt-2>examination</div></div>
-    <div><div class="big-number text-gradient" text-6xl>15%</div><div text-lg mt-2>lab reports &amp; attendance</div></div>
+    <div><div class="big-number text-gradient" text-6xl>15%</div><div text-lg mt-2>lab reports and attendance</div></div>
   </div>
   <p class="mt-6" text-base>Every lecture ends with an exam-style question. Two tutorials and two revision sessions work through longer problems.</p>
 </div>
 <div>
   <div class="label">The Examination (100 marks)</div>
   <ul class="mt-3 space-y-2" text-lg>
-    <li><b>Section A (50 marks):</b> attempt all short analytical &amp; conceptual questions.</li>
-    <li><b>Section B (50 marks):</b> choose two of three structured design &amp; calculation questions (25 marks each).</li>
+    <li><b>Section A (50 marks):</b> attempt all short analytical and conceptual questions.</li>
+    <li><b>Section B (50 marks):</b> choose two of three structured design and calculation questions (25 marks each).</li>
   </ul>
   <p class="footnote" mt-6>Full specification: Course Catalogue, <a href="https://www.gla.ac.uk/coursecatalogue/course/?code=ENG3023">gla.ac.uk/coursecatalogue/course/?code=ENG3023</a>.</p>
 </div>
@@ -288,9 +288,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">The Course · Labs and books</div>
+<div class="eyebrow">The course · Labs and books</div>
 
-# Laboratories and Reading
+# Laboratories and reading
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-12 mt-6 items-start">
 <div>
@@ -305,7 +305,7 @@ glow: right
 <div>
   <div class="label">Books</div>
   <ul class="mt-3 space-y-2.5" text-base>
-    <li><b>Paul, Scully &amp; Steffka</b>, <i>Introduction to Electromagnetic Compatibility</i>, 3rd ed., Wiley, 2023. <b>The course textbook.</b></li>
+    <li><b>Paul, Scully and Steffka</b>, <i>Introduction to Electromagnetic Compatibility</i>, 3rd ed., Wiley, 2023. <b>The course textbook.</b></li>
     <li><b>Ott</b>, <i>Electromagnetic Compatibility Engineering</i>, Wiley, 2009. Grounding, shielding and board layout.</li>
     <li><b>Sevgi</b>, <i>A Practical Guide to EMC Engineering</i>, Artech House, 2017. Testing and antennas.</li>
     <li><b>Ulaby</b> for fields, <b>Pozar</b> for the Smith chart, and <a href="https://learnemc.com/">learnemc.com</a>.</li>
@@ -324,9 +324,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Emission &amp; Immunity · Model</div>
+<div class="eyebrow">Emission and immunity · Model</div>
 
-# Source, Coupling Path and Receptor
+# Source, coupling path and receptor
 
 <img :src="'figures/lecture1/three-elements.svg'" class="fig mt-3" style="height: 325px" alt="Block diagram showing Source (emitter) connected by a broad Coupling path arrow (conduction or radiation) to Receptor (affected device), with real-world examples listed cleanly under each column.">
 
@@ -342,9 +342,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Emission &amp; Immunity · Case study</div>
+<div class="eyebrow">Emission and immunity · Case study</div>
 
-# 5G Base Stations and Radio Altimeters
+# 5G base stations and radio altimeters
 
 <img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-3" style="height: 305px" alt="A 5G cellular tower (3.7 to 3.98 GHz) radiates red electric-field wavefronts across an airport approach corridor toward a landing commercial aircraft using its 4.2 to 4.4 GHz radio altimeter. Underneath: Source (emission), Path (air, radiation), Receptor (immunity).">
 
@@ -362,9 +362,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Emission &amp; Immunity · Regulation</div>
+<div class="eyebrow">Emission and immunity · Regulation</div>
 
-# Emission, Immunity and EMC Regulations
+# Emission, immunity and EMC regulations
 
 <table class="compact mt-6">
   <thead><tr><th></th><th>Conducted, along cables</th><th>Radiated, through the air</th></tr></thead>
@@ -387,7 +387,7 @@ glow: left
 </div>
 </div>
 
-<div class="reading mt-6">
+<div class="reading mt-3">
 
 **Reading:** Paul et al. (3rd ed.) Ch. 2 §2.1.2–2.1.4, pp. 40–54; Sevgi (2017) Ch. 1.
 
@@ -405,9 +405,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Coupling Paths · Overview</div>
+<div class="eyebrow">Coupling paths · Overview</div>
 
-# Coupling Mechanisms
+# Coupling mechanisms
 
 <img :src="'figures/lecture1/coupling-mechanisms.svg'" class="fig mt-2" style="height: 335px" alt="Four labelled mechanisms: 1 Common impedance via shared return Z_c; 2 Electric field (capacitive) i = C12 dv/dt; 3 Magnetic field (inductive) v = M di/dt; 4 Radiated far field where E is perpendicular to H at distances much larger than lambda over 2 pi.">
 
@@ -426,9 +426,9 @@ video: /videos/lecture1/L1-2-ElectricFieldCoupling.mp4
 vtitle: Electric-field (capacitive) coupling
 ---
 
-<div class="eyebrow">Coupling Paths · Electric field</div>
+<div class="eyebrow">Coupling paths · Electric field</div>
 
-# Capacitive Coupling
+# Capacitive coupling
 
 ::right::
 
@@ -459,9 +459,9 @@ vtitle: Magnetic-field (inductive) coupling, in 3D
 loop: true
 ---
 
-<div class="eyebrow">Coupling Paths · Magnetic field</div>
+<div class="eyebrow">Coupling paths · Magnetic field</div>
 
-# Inductive Coupling
+# Inductive coupling
 
 ::right::
 
@@ -493,9 +493,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · 2 min</span></div>
 
-<div class="eyebrow">Coupling Paths · Exercise</div>
+<div class="eyebrow">Coupling paths · Exercise</div>
 
-# Common-Impedance Coupling
+# Common-impedance coupling
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6 items-start">
 <div class="try" text-lg>
@@ -540,9 +540,9 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Clock Spectra · Harmonics</div>
+<div class="eyebrow">Clock spectra · Harmonics</div>
 
-# Harmonic Spectrum of a Clock Signal
+# Harmonic spectrum of a clock signal
 
 <img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-2" style="height: 250px" alt="Left: two periods of a 10 MHz square wave with its fundamental and the sum of harmonics 1 to 15. Right: the amplitudes of the odd harmonics at 10, 30, 50 MHz and so on, falling as 1/f, with the third harmonic at 30 MHz marked.">
 
@@ -571,11 +571,11 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Clock Spectra · Experiment</div>
+<div class="eyebrow">Clock spectra · Experiment</div>
 
-# Rise Time and Harmonics
+# Rise time and harmonics
 
 <div class="say small" mt-5>
 
@@ -621,9 +621,9 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Clock Spectra · Rise time</div>
+<div class="eyebrow">Clock spectra · Rise time</div>
 
-# Spectral Envelope of a Trapezoidal Waveform
+# Spectral envelope of a trapezoidal waveform
 
 <img :src="'figures/lecture1/trapezoid-bound.svg'" class="fig mt-2" style="height: 290px" alt="Left: one period of a trapezoidal clock with a fast edge of 5 ns (solid) and a slow edge of 20 ns (dashed). Right: the envelope of its spectrum, flat up to f1 = 1/(pi tau), then falling at 20 dB per decade up to f2 = 1/(pi tau_r) and at 40 dB per decade above it. A dotted line marks 30 MHz, where the slow edge is about 5.5 dB lower.">
 
@@ -643,13 +643,14 @@ Reading: Paul et al. Ch. 3, section 3.2, pp. 93 to 111.
 -->
 
 ---
+class: tone-panel
 part: 4
 glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Source of the 30 MHz Emission
+# Summary: source of the 30 MHz emission
 
 <div class="compact mt-4">
 
@@ -686,9 +687,9 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Self-Check · Source, path and receptor</div>
+<div class="eyebrow">Self-check · Source, path and receptor</div>
 
-# Review Question: Drone Compass
+# Review question: drone compass
 
 <div class="try mt-3" text-base>
 

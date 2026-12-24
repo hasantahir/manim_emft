@@ -1,15 +1,15 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 2: Matching on the Smith Chart'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 2: Matching on the Smith chart'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 2: reading loads on the Smith chart and
   designing L-network and quarter-wave matches.
   Hasan T Abbas, University of Glasgow.
 block: 5
 lectureTag: 'ENG3023 · Tutorial 2'
-parts: ['Reading the Chart', 'Shunt First', 'Series First', 'Other Matches']
+parts: ['Reading the chart', 'Shunt first', 'Series first', 'Other matches']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -24,9 +24,9 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 2: <span>Smith Chart</span></h1>
+<h1 class="cv-title">Tutorial 2: <span>Smith chart</span></h1>
 
 <div class="cv-sub">Matching networks, worked on the chart</div>
 
@@ -47,7 +47,7 @@ glow: right
 
 <div class="eyebrow">Toolkit</div>
 
-# The Rules on One Page
+# The rules on one page
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2 items-center">
   <img :src="'figures/lecture8/smith-chart.svg'" class="fig" style="height: 270px" alt="A Smith chart with the short circuit at the left, the open circuit at the right and the match at the centre; the upper half is inductive and the lower half capacitive.">
@@ -75,10 +75,10 @@ no: 1
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Reading the Chart</div>
+<div text-sm font-semibold>Part 1 · Reading the chart</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Plot it,<br><span text="[#E0A82E]">then read it.</span>
+Plot it,<br><span>then read it.</span>
 </h1>
 
 ---
@@ -89,9 +89,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
-<div class="eyebrow">Reading the Chart · Problem 1</div>
+<div class="eyebrow">Reading the chart · Problem 1</div>
 
-# A Capacitive Load
+# A capacitive load
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -128,9 +128,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
-<div class="eyebrow">Reading the Chart · Problem 2</div>
+<div class="eyebrow">Reading the chart · Problem 2</div>
 
-# A Dipole on a 50 Ω Cable
+# A dipole on a 50 Ω cable
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -163,10 +163,10 @@ no: 2
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Shunt First</div>
+<div text-sm font-semibold>Part 2 · Shunt first</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the r = 1 circle?<br><span text="[#E0A82E]">Start with a shunt element.</span>
+Inside the r = 1 circle?<br><span>Start with a shunt element.</span>
 </h1>
 
 ---
@@ -176,7 +176,7 @@ video: /videos/part5/P5-50-TutorialMatch.mp4
 vtitle: Tutorial example worked on the chart
 ---
 
-<div class="eyebrow">Shunt First</div>
+<div class="eyebrow">Shunt first</div>
 
 # Matching $60 + j30\ \Omega$ at 1 GHz
 
@@ -202,9 +202,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~10 min</span></div>
 
-<div class="eyebrow">Shunt First · Problem 3</div>
+<div class="eyebrow">Shunt first · Problem 3</div>
 
-# Both Solutions for $60 + j30\ \Omega$
+# Both solutions for $60 + j30\ \Omega$
 
 <div class="grid grid-cols-[0.75fr_1.5fr] gap-8 mt-4">
 <div>
@@ -244,7 +244,7 @@ glow: bottom
 
 <div class="eyebrow">Explore · Live notebook</div>
 
-# Check Both Solutions
+# Check both solutions
 
 <Notebook name="l8_smith_match" params="R=60&X=30" poster="l8_smith_match-t2" title="Smith chart L-network for 60 + j30 ohm" />
 
@@ -259,10 +259,10 @@ no: 3
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Series First</div>
+<div text-sm font-semibold>Part 3 · Series first</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the g = 1 circle?<br><span text="[#E0A82E]">Start with a series element.</span>
+Inside the g = 1 circle?<br><span>Start with a series element.</span>
 </h1>
 
 ---
@@ -273,9 +273,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~10 min</span></div>
 
-<div class="eyebrow">Series First · Problem 4</div>
+<div class="eyebrow">Series first · Problem 4</div>
 
-# A Small Antenna at 2.4 GHz
+# A small antenna at 2.4 GHz
 
 <div class="grid grid-cols-[0.75fr_1.5fr] gap-8 mt-4">
 <div>
@@ -314,10 +314,10 @@ no: 4
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Other Matches</div>
+<div text-sm font-semibold>Part 4 · Other matches</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A quarter wave<br><span text="[#E0A82E]">inverts.</span>
+A quarter wave<br><span>inverts.</span>
 </h1>
 
 ---
@@ -328,9 +328,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
-<div class="eyebrow">Other Matches · Problem 5</div>
+<div class="eyebrow">Other matches · Problem 5</div>
 
-# A Quarter-Wave Transformer
+# A quarter-wave transformer
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -360,13 +360,14 @@ Clock 0:40 to 0:48.
 -->
 
 ---
+class: tone-panel
 part: 4
 glow: right
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Problem-Solving Checklist
+# Problem-solving checklist
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
@@ -408,4 +409,4 @@ chrome: false
 
 <div class="cv-sub">Next: antennas, from current to radiation</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>

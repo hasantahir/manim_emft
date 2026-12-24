@@ -1,15 +1,15 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 10: Antennas II, Arrays and Cables'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 10: Antennas II, arrays and cables'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 10: half-wave dipole, two-element array, the field of a
   cable, common-mode current and how to reduce it, and the Friis equation.
   Hasan T Abbas, University of Glasgow.
 block: 6
 lectureTag: 'ENG3023 · Lecture 10'
-parts: ['Dipoles & Gain', 'Arrays & Cable Currents', 'Radio Link & Summary']
+parts: ['Dipoles and gain', 'Arrays and cable currents', 'Radio link and summary']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ figure: figures/lecture10/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Antennas II: <span>Arrays &amp; Cables</span></h1>
+<h1 class="cv-title">Antennas II: <span>arrays and cables</span></h1>
 
 <div class="cv-sub">Lecture 10: How much field does a cable radiate, and how do we reduce it?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: does the current on the USB cable explain the measurement, and how do we bring the product 6 dB below the limit?
@@ -55,7 +55,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · The USB cable</div>
 
-# Electric Field of a USB Cable
+# Electric field of a USB cable
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -88,9 +88,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Dipoles &amp; Gain · Resonant wire antenna</div>
+<div class="eyebrow">Dipoles and gain · Resonant wire antenna</div>
 
-# The Half-Wave Dipole
+# The half-wave dipole
 
 <img :src="'figures/lecture10/halfwave.svg'" class="fig" style="height: 215px" alt="Left: a half-wave dipole, fed at the centre. The current is largest at the feed and zero at the ends. Right: its power pattern has a half-power beamwidth of 78 degrees, compared with 90 degrees for a short dipole.">
 
@@ -123,9 +123,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Dipoles &amp; Gain · Definitions</div>
+<div class="eyebrow">Dipoles and gain · Definitions</div>
 
-# Gain and Effective Area
+# Gain and effective area
 
 <div class="compact mt-4">
 
@@ -156,9 +156,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Derivation</div>
+<div class="eyebrow">Arrays and cable currents · Derivation</div>
 
-# Two-Element Array
+# Two-element array
 
 <div class="muted" text-base mt-1>
 
@@ -224,9 +224,9 @@ video: /videos/part6/P6-59-TwoElementArray-Blender.mp4
 vtitle: Two-element antenna array
 ---
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Phase</div>
+<div class="eyebrow">Arrays and cable currents · Phase</div>
 
-# Beam Steering by Phase Shift
+# Beam steering by phase shift
 
 ::right::
 
@@ -236,11 +236,11 @@ The spacing stays $d = \lambda/2$. Only the phase $\alpha$ of one current change
 
 The main beam is steered from **broadside** ($\alpha = 0$) to **end-fire** ($\alpha = \pm\pi$) without mechanical movement.
 
-<div class="label" mt-3>Physical meaning</div>
+<div class="label" mt-1>Physical meaning</div>
 
 The two fields add as **phasors**: twice the field where they are in phase, zero where they are opposite. The total power is not increased, only redistributed.
 
-<div class="label" mt-3>Applications</div>
+<div class="label" mt-1>Applications</div>
 
 5G base stations, automotive radar, satellites.
 
@@ -254,9 +254,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Cable</div>
+<div class="eyebrow">Arrays and cable currents · Cable</div>
 
-# Differential-Mode and Common-Mode Current
+# Differential-mode and common-mode current
 
 <img :src="'figures/lecture10/cm-dm.svg'" class="fig" style="height: 212px" alt="Top: differential mode, two opposite currents on the two wires, whose fields almost cancel. Bottom: common mode, two currents in the same direction, whose fields add. The common-mode current returns through the capacitance to the surroundings.">
 
@@ -293,9 +293,9 @@ video: /videos/part6/P6-60-CommonModeRadiation-Blender.mp4
 vtitle: Differential- and common-mode radiation
 ---
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Patterns</div>
+<div class="eyebrow">Arrays and cable currents · Patterns</div>
 
-# Radiation of Differential and Common Modes
+# Radiation of differential and common modes
 
 ::right::
 
@@ -320,9 +320,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Exercise</div>
+<div class="eyebrow">Arrays and cable currents · Exercise</div>
 
-# Common-Mode Cable Current
+# Common-mode cable current
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-4 items-start">
 <div class="try" text-lg>
@@ -363,9 +363,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Arrays &amp; Cable Currents · The source</div>
+<div class="eyebrow">Arrays and cable currents · The source</div>
 
-# Source of the Common-Mode Current
+# Source of the common-mode current
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -401,9 +401,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Shield connection</div>
+<div class="eyebrow">Arrays and cable currents · Shield connection</div>
 
-# Mitigation 1: Bonding the Cable Shield
+# Mitigation 1: Bonding the cable shield
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-1 items-center">
 <div>
@@ -432,9 +432,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Impedance</div>
+<div class="eyebrow">Arrays and cable currents · Impedance</div>
 
-# Mitigation 2: Ferrite on the Cable
+# Mitigation 2: Ferrite on the cable
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -480,11 +480,11 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Experiment</div>
+<div class="eyebrow">Arrays and cable currents · Experiment</div>
 
-# Measured Effect of a Ferrite
+# Measured effect of a ferrite
 
 <div class="say small" mt-4>
 
@@ -533,9 +533,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Arrays &amp; Cable Currents · Result</div>
+<div class="eyebrow">Arrays and cable currents · Result</div>
 
-# Emission Level After Mitigation
+# Emission level after mitigation
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -571,9 +571,9 @@ glow: left
 clicks: 3
 ---
 
-<div class="eyebrow">Radio Link &amp; Summary · Derivation</div>
+<div class="eyebrow">Radio link and summary · Derivation</div>
 
-# The Friis Equation
+# The Friis equation
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-9 mt-4 items-start">
 <div>
@@ -622,13 +622,14 @@ Try it: read the signal strength on a phone at 1, 2, 4 and 8 m from an access po
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: right
 ---
 
 <div class="eyebrow">Summary of the course</div>
 
-# Summary of the Course
+# Summary of the course
 
 <div class="compact mt-1" style="font-size: 0.8rem; line-height: 1.22">
 
@@ -666,11 +667,11 @@ glow: left
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section B (10 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Friis equation</div>
+<div class="eyebrow">Self-check · Friis equation</div>
 
-# Review Question: UAV Radio Link
+# Review question: UAV radio link
 
 <div class="try mt-3" text-base>
 

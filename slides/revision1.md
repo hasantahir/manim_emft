@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Revision 1: EMC, Maxwell, BVPs & Antennas'
+title: 'ENG3023 Electromagnetic Compatibility, Revision 1: EMC, Maxwell, BVPs and antennas'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Revision 1: worked exam-style tutorial
   problems covering Blocks 1, 2, 4, and 6 (clock spectra, crosstalk, Maxwell integral laws,
@@ -8,9 +8,9 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 2
 lectureTag: 'ENG3023 · Revision 1'
-parts: ['Spectra & Maxwell', 'BVPs & Images', 'Antennas & Cables']
+parts: ['Spectra and Maxwell', 'BVPs and images', 'Antennas and cables']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Revision 1: <span>Worked Problems</span></h1>
+<h1 class="cv-title">Revision 1: <span>Worked problems</span></h1>
 
-<div class="cv-sub">Exam-style practice across Blocks 1, 2, 4, and 6 (EMC, Maxwell, BVPs &amp; Antennas)</div>
+<div class="cv-sub">Exam-style practice across Blocks 1, 2, 4, and 6 (EMC, Maxwell, BVPs and Antennas)</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> | hasan.abbas@glasgow.ac.uk · James Watt School of Engineering</div>
 
 <!--
 Revision Session 1 (50 minutes). Fills every course block not covered by Tutorial 1 (Block 3) and Tutorial 2 (Block 5).
@@ -44,12 +44,12 @@ glow: left
 
 <div class="eyebrow">Reference</div>
 
-# Core Relations for Today's Problems
+# Core relations for today's problems
 
 <div class="grid grid-cols-2 gap-8 mt-4" text-sm>
 <div>
 
-<div class="label">Blocks 1 &amp; 2 · Spectra, Crosstalk &amp; Maxwell</div>
+<div class="label">Blocks 1 and 2 · Spectra, Crosstalk and Maxwell</div>
 
 - **Trapezoidal corners:** $f_1 = \dfrac{1}{\pi\tau}$ ($-20\ \text{dB/dec}$), $f_2 = \dfrac{1}{\pi\tau_r}$ ($-40\ \text{dB/dec}$)
 - **Capacitive crosstalk:** $\dfrac{V_2}{V_1} = \dfrac{j\omega R_{\text{eq}} C_{12}}{1 + j\omega R_{\text{eq}}(C_{12}+C_2)}$
@@ -59,7 +59,7 @@ glow: left
 </div>
 <div>
 
-<div class="label">Blocks 4 &amp; 6 · BVPs, Images &amp; Antennas</div>
+<div class="label">Blocks 4 and 6 · BVPs, Images and Antennas</div>
 
 - **Coaxial capacitance:** $C' = \dfrac{2\pi\varepsilon}{\ln(b/a)}$, $\;E_{\max} = \dfrac{V_0}{a\ln(b/a)}$
 - **PCB return current:** $f(|x|\le x_0) = \dfrac{2}{\pi}\arctan\!\left(\dfrac{x_0}{h}\right)$
@@ -82,9 +82,9 @@ clicks: 3
 
 <div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
-<div class="eyebrow">Problem 1 · Block 1 (Crosstalk &amp; Spectra)</div>
+<div class="eyebrow">Problem 1 · Block 1 (crosstalk and spectra)</div>
 
-# Parallel PCB Traces Carrying a 40 MHz Clock
+# Parallel PCB traces carrying a 40 MHz clock
 
 <div class="try mt-3" text-base>
 
@@ -132,9 +132,9 @@ clicks: 3
 
 <div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
-<div class="eyebrow">Problem 2 · Block 2 (Ampère's Law &amp; Coaxial Shielding)</div>
+<div class="eyebrow">Problem 2 · Block 2 (Ampère's law and coaxial shielding)</div>
 
-# Magnetic Field Inside and Outside a Coaxial Cable
+# Magnetic field inside and outside a coaxial cable
 
 <div class="try mt-3" text-base>
 
@@ -182,9 +182,9 @@ clicks: 3
 
 <div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
-<div class="eyebrow">Problem 3 · Block 2 (Faraday Induction)</div>
+<div class="eyebrow">Problem 3 · Block 2 (Faraday induction)</div>
 
-# Switching Inverter Bus Next to a Control Loop
+# Switching inverter bus next to a control loop
 
 <div class="try mt-3" text-base>
 
@@ -232,9 +232,9 @@ clicks: 3
 
 <div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
-<div class="eyebrow">Problem 4 · Block 4 (Laplace's Equation)</div>
+<div class="eyebrow">Problem 4 · Block 4 (Laplace's equation)</div>
 
-# Capacitance and Peak Stress in a PTFE Coaxial Cable
+# Capacitance and peak stress in a PTFE coaxial cable
 
 <div class="try mt-3" text-base>
 
@@ -282,9 +282,9 @@ clicks: 3
 
 <div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
-<div class="eyebrow">Problem 5 · Block 4 (Finite Differences &amp; Images)</div>
+<div class="eyebrow">Problem 5 · Block 4 (finite differences and images)</div>
 
-# Grid Relaxation and PCB Return-Current Width
+# Grid relaxation and PCB return-current width
 
 <div class="try mt-3" text-base>
 
@@ -332,9 +332,9 @@ clicks: 3
 
 <div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
-<div class="eyebrow">Problem 6 · Block 6 (Common-Mode Cable Radiation)</div>
+<div class="eyebrow">Problem 6 · Block 6 (common-mode cable radiation)</div>
 
-# Sizing a Clamp-On Ferrite for a 150 MHz Cable
+# Sizing a clamp-on ferrite for a 150 MHz cable
 
 <div class="try mt-3" text-base>
 
@@ -382,9 +382,9 @@ clicks: 3
 
 <div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
-<div class="eyebrow">Problem 7 · Block 6 (Two-Element Array)</div>
+<div class="eyebrow">Problem 7 · Block 6 (two-element array)</div>
 
-# Steering a Half-Wavelength Two-Element Array
+# Steering a half-wavelength two-element array
 
 <div class="try mt-3" text-base>
 
@@ -429,9 +429,9 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Exam Discipline</div>
+<div class="eyebrow">Exam discipline</div>
 
-# Five Habits That Save Marks in Every Problem
+# Five habits that save marks in every problem
 
 <div class="flex flex-col gap-2.5 mt-4">
 <div class="numrow"><span class="big-number text-gradient" text-3xl>1</span><div text-base>
@@ -451,7 +451,7 @@ glow: left
 </div></div>
 <div class="numrow"><span class="big-number text-gradient" text-3xl>4</span><div text-base>
 
-**Check signs &amp; directions physically:** $\vec{E}\times\vec{H}$ always points along the wave; $r_L > 1$ starts with a shunt element.
+**Check signs and directions physically:** $\vec{E}\times\vec{H}$ always points along the wave; $r_L > 1$ starts with a shunt element.
 
 </div></div>
 <div class="numrow"><span class="big-number text-gradient" text-3xl>5</span><div text-base>
@@ -474,4 +474,4 @@ chrome: false
 
 <h1 class="cv-title">Well done. <span>Questions?</span></h1>
 
-<div class="cv-sub">Next: Revision 2 — Full Mock Exam Walkthrough (Section A &amp; Section B)</div>
+<div class="cv-sub">Next: Revision 2 — Full Mock Exam Walkthrough (Section A and Section B)</div>

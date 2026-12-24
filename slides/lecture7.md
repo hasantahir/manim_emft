@@ -1,15 +1,15 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 7: Boundary Value Problems'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 7: Boundary value problems'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 7: boundary conditions, Laplace's equation,
   the method of images and finite differences, used to find the return current below a trace.
   Hasan T Abbas, University of Glasgow.
 block: 4
 lectureTag: 'ENG3023 · Lecture 7'
-parts: ['Boundary Conditions', 'Laplace & Images', 'Numerical Solution']
+parts: ['Boundary conditions', 'Laplace and images', 'Numerical solution']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ figure: figures/lecture7/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Boundary Value <span>Problems</span></h1>
+<h1 class="cv-title">Boundary value <span>problems</span></h1>
 
 <div class="cv-sub">Lecture 7: Where does the return current of a trace flow?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: where does the return current flow in the ground plane of our board, and what happens if the plane is cut?
@@ -53,7 +53,7 @@ glow: right
 
 <div class="eyebrow">Problem · A two-layer board</div>
 
-# Return Current in a Plane
+# Return current in a plane
 
 <div class="mt-2 text-center">
 <img :src="'figures/lecture7/return-sketch.svg'" class="fig" style="height: 255px" alt="Two views of the same circuit board from above. A U-shaped trace leads from the clock to the load over a solid ground plane. Students draw the return current at 1 kHz and at 30 MHz.">
@@ -84,9 +84,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Boundary Conditions · Derivation</div>
+<div class="eyebrow">Boundary conditions · Derivation</div>
 
-# Electromagnetic Boundary Conditions
+# Electromagnetic boundary conditions
 
 <img :src="'figures/lecture7/pillbox.svg'" class="fig mt-1" style="height: 165px" alt="An interface between medium 1 and medium 2 with surface charge rho_s. A Gaussian pillbox and thin rectangular Amperian loop straddle the boundary as height delta h shrinks to zero.">
 
@@ -115,9 +115,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Boundary Conditions · Two special cases</div>
+<div class="eyebrow">Boundary conditions · Two special cases</div>
 
-# Dielectric and Conductor Boundaries
+# Dielectric and conductor boundaries
 
 <div class="grid grid-cols-2 gap-8 mt-3 items-start">
 <div>
@@ -169,9 +169,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Laplace &amp; Images · Derivation</div>
+<div class="eyebrow">Laplace and images · Derivation</div>
 
-# Capacitance of a Coaxial Cable
+# Capacitance of a coaxial cable
 
 <div class="muted" text-sm mt-1>
 
@@ -235,9 +235,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Laplace &amp; Images · Mathematics</div>
+<div class="eyebrow">Laplace and images · Mathematics</div>
 
-# Properties of Laplace's Equation
+# Properties of Laplace's equation
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-3 items-center">
 <div>
@@ -279,9 +279,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Laplace &amp; Images · A charge above a plane</div>
+<div class="eyebrow">Laplace and images · A charge above a plane</div>
 
-# The Method of Images
+# The method of images
 
 <img :src="'figures/lecture7/images.svg'" class="fig mt-2" style="height: 170px" alt="Left: charge +q at height h above a grounded plane. Right: plane replaced by an image charge -q at depth h producing identical field lines in the upper half-space.">
 
@@ -316,9 +316,9 @@ video: /videos/part4/P4-38-MethodOfImages.mp4
 vtitle: Field of the image solution
 ---
 
-<div class="eyebrow">Laplace &amp; Images · Field lines</div>
+<div class="eyebrow">Laplace and images · Field lines</div>
 
-# Field of the Image Solution
+# Field of the image solution
 
 ::right::
 
@@ -341,9 +341,9 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Laplace &amp; Images · Derivation</div>
+<div class="eyebrow">Laplace and images · Derivation</div>
 
-# Return Current Density Below a Trace
+# Return current density below a trace
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -395,9 +395,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Laplace &amp; Images · Result</div>
+<div class="eyebrow">Laplace and images · Result</div>
 
-# Return Current at 1 kHz and 30 MHz
+# Return current at 1 kHz and 30 MHz
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-3 items-center">
 <div>
@@ -434,9 +434,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Laplace &amp; Images · Measurement</div>
+<div class="eyebrow">Laplace and images · Measurement</div>
 
-# Effect of a Slot in the Ground Plane
+# Effect of a slot in the ground plane
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-2 items-center">
 <div>
@@ -482,9 +482,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Numerical Solution · Derivation</div>
+<div class="eyebrow">Numerical solution · Derivation</div>
 
-# The Finite-Difference Method
+# The finite-difference method
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
 <div>
@@ -549,9 +549,9 @@ video: /videos/part4/P4-36-LaplaceRelaxation.mp4
 vtitle: Iterative solution on a finite-difference grid
 ---
 
-<div class="eyebrow">Numerical Solution · A shielded channel</div>
+<div class="eyebrow">Numerical solution · A shielded channel</div>
 
-# Iterative Solution of Laplace's Equation
+# Iterative solution of Laplace's equation
 
 ::right::
 
@@ -576,11 +576,11 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Numerical Solution · Experiment</div>
+<div class="eyebrow">Numerical solution · Experiment</div>
 
-# Equipotential Measurement
+# Equipotential measurement
 
 <div class="say small" mt-4>
 
@@ -625,13 +625,14 @@ Expected on the real sheet: 8 V at 0.5 cm, 5 V at 2.3 cm, 2 V at 6.4 cm.
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: right
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Return Current Distribution
+# Summary: return current distribution
 
 <div class="compact mt-4">
 
@@ -667,11 +668,11 @@ glow: left
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Refraction and return current</div>
+<div class="eyebrow">Self-check · Refraction and return current</div>
 
-# Review Question: Boundaries
+# Review question: boundaries
 
 <div class="try mt-3" text-base>
 

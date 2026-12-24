@@ -1,15 +1,15 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 4: Plane Waves in Lossless Media'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 4: Plane waves in lossless media'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 4: the wave equation, plane waves,
   intrinsic impedance and power density, used to find the power behind the emissions limit.
   Hasan T Abbas, University of Glasgow.
 block: 3
 lectureTag: 'ENG3023 · Lecture 4'
-parts: ['The Wave Equation', 'Plane Waves', 'Impedance & Power']
+parts: ['The wave equation', 'Plane waves', 'Impedance and power']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ figure: figures/lecture4/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Plane Waves in <span>Lossless Media</span></h1>
+<h1 class="cv-title">Plane waves in <span>lossless media</span></h1>
 
 <div class="cv-sub">Lecture 4: How strong is the field at the emissions limit?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: how much power does a product radiate when its field is exactly at the limit?
@@ -54,7 +54,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · The emissions limit</div>
 
-# Field and Power at the Limit
+# Field and power at the limit
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -86,9 +86,9 @@ video: /videos/part3/P3-20-LeapfrogWave-Blender.mp4
 vtitle: Coupling of E and H in a wave
 ---
 
-<div class="eyebrow">The Wave Equation · Two curl equations</div>
+<div class="eyebrow">The wave equation · Two curl equations</div>
 
-# Coupling of E and H in a Wave
+# Coupling of E and H in a wave
 
 ::right::
 
@@ -112,9 +112,9 @@ glow: right
 clicks: 5
 ---
 
-<div class="eyebrow">The Wave Equation · Derivation</div>
+<div class="eyebrow">The wave equation · Derivation</div>
 
-# Deriving the Wave Equation
+# Deriving the wave equation
 
 <div class="muted" text-sm mt-1>
 
@@ -191,9 +191,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Plane Waves · The model</div>
+<div class="eyebrow">Plane waves · The model</div>
 
-# The Plane-Wave Approximation
+# The plane-wave approximation
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -224,9 +224,9 @@ glow: right
 clicks: 4
 ---
 
-<div class="eyebrow">Plane Waves · Derivation</div>
+<div class="eyebrow">Plane waves · Derivation</div>
 
-# Transverse Nature of Plane Waves
+# Transverse nature of plane waves
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -291,9 +291,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Plane Waves · Space and time</div>
+<div class="eyebrow">Plane waves · Space and time</div>
 
-# Phase Velocity and Wavelength
+# Phase velocity and wavelength
 
 <div class="mt-1 text-center">
 <img :src="'figures3d/lecture4/plane-wave-3d.webp'" class="fig" style="height: 215px" alt="A 3D view of a uniform plane wave over two wavelengths. Red electric field arrows oscillate vertically and blue magnetic field arrows horizontally, in phase and at right angles to each other and to the direction of travel. Two grey outlines mark wavefronts one wavelength apart.">
@@ -329,11 +329,11 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Plane Waves · Experiment</div>
+<div class="eyebrow">Plane waves · Experiment</div>
 
-# Polarisation and a Wire Grid
+# Polarisation and a wire grid
 
 <div class="say small" mt-4>
 
@@ -382,9 +382,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Impedance &amp; Power · Derivation</div>
+<div class="eyebrow">Impedance and power · Derivation</div>
 
-# Intrinsic Impedance
+# Intrinsic impedance
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -445,9 +445,9 @@ clicks: 1
 
 <div class="cues"><span class="cue ">Vote by hand</span></div>
 
-<div class="eyebrow">Impedance &amp; Power · Direction of travel</div>
+<div class="eyebrow">Impedance and power · Direction of travel</div>
 
-# H Field of a Backward Wave
+# H field of a backward wave
 
 <div class="say small" mt-4>
 
@@ -478,9 +478,9 @@ video: /videos/part3/P3-24-PoyntingVector-Blender.mp4
 vtitle: The Poynting vector
 ---
 
-<div class="eyebrow">Impedance &amp; Power · The Poynting vector</div>
+<div class="eyebrow">Impedance and power · The Poynting vector</div>
 
-# The Poynting Vector
+# The Poynting vector
 
 ::right::
 
@@ -512,9 +512,9 @@ glow: right
 clicks: 4
 ---
 
-<div class="eyebrow">Impedance &amp; Power · Worked example</div>
+<div class="eyebrow">Impedance and power · Worked example</div>
 
-# Field Strength of a Wi-Fi Router at 3 m
+# Field strength of a Wi-Fi router at 3 m
 
 <div class="muted" text-sm mt-1>
 
@@ -581,9 +581,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · 2 min</span></div>
 
-<div class="eyebrow">Impedance &amp; Power · Exercise</div>
+<div class="eyebrow">Impedance and power · Exercise</div>
 
-# Radiated Power at the Limit
+# Radiated power at the limit
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -632,9 +632,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Impedance &amp; Power · Near and far field</div>
+<div class="eyebrow">Impedance and power · Near and far field</div>
 
-# Wave Impedance in the Near Field
+# Wave impedance in the near field
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -668,13 +668,14 @@ This matters in Lecture 6: metal reflects an electric near field very well, and 
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Field Strength and Radiated Power
+# Summary: field strength and radiated power
 
 <div class="compact mt-4">
 
@@ -709,11 +710,11 @@ glow: right
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Backward plane wave</div>
+<div class="eyebrow">Self-check · Backward plane wave</div>
 
-# Review Question: Plane Wave
+# Review question: plane wave
 
 <div class="try mt-3" text-base>
 

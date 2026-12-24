@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 6: Reflection and Shielding'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 6: Reflection and shielding'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 6: normal-incidence reflection and
   transmission, shielding effectiveness SE = R + A + B, slot leakage and low-frequency magnetic
@@ -8,9 +8,9 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 3
 lectureTag: 'ENG3023 · Lecture 6'
-parts: ['Reflection', 'Shielding Effectiveness', 'Apertures & Near Fields']
+parts: ['Reflection', 'Shielding effectiveness', 'Apertures and near fields']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -26,13 +26,13 @@ figure: figures/lecture6/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Reflection &amp; <span>Shielding</span></h1>
+<h1 class="cv-title">Reflection and <span>shielding</span></h1>
 
 <div class="cv-sub">Lecture 6: How well does a metal enclosure contain an electromagnetic field?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one design question: does this enclosure give enough shielding at 30 MHz?
@@ -56,7 +56,7 @@ glow: right
 
 <div class="eyebrow">Problem · Test method</div>
 
-# Radiated Emissions Measurement
+# Radiated emissions measurement
 
 <div class="grid grid-cols-[1.18fr_1fr] gap-6 mt-1 items-center">
 <div>
@@ -97,7 +97,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · Measurement</div>
 
-# Emissions Spectrum of the Motor Controller
+# Emissions spectrum of the motor controller
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -141,7 +141,7 @@ glow: right
 
 <div class="eyebrow">Problem · The enclosure</div>
 
-# The Enclosure Under Test
+# The enclosure under test
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-5 items-center">
 <div>
@@ -181,7 +181,7 @@ clicks: 4
 
 <div class="eyebrow">Reflection · Boundary conditions</div>
 
-# Reflection and Transmission at a Boundary
+# Reflection and transmission at a boundary
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -250,7 +250,7 @@ clicks: 1
 
 <div class="eyebrow">Reflection · Perfect conductor, Γ = −1</div>
 
-# Standing Wave and Surface Current
+# Standing wave and surface current
 
 ::right::
 
@@ -290,7 +290,7 @@ clicks: 1
 
 <div class="eyebrow">Reflection · Exercise</div>
 
-# Power Reflected by Glass
+# Power reflected by glass
 
 <div class="say small" mt-5>
 
@@ -310,7 +310,7 @@ $\Gamma$ is a ratio of **fields**. The power ratio is $|\Gamma|^2 = 1/9$, about 
 
 <div class="lab mt-5">
 
-**Labs 2 &amp; 3:** a transmission line obeys the same algebra, with $Z_0$ and $Z_L$ in place of $\eta_1$ and $\eta_2$.
+**Labs 2 and 3:** a transmission line obeys the same algebra, with $Z_0$ and $Z_L$ in place of $\eta_1$ and $\eta_2$.
 
 </div>
 </div>
@@ -329,7 +329,7 @@ clicks: 4
 
 <div class="eyebrow">Shielding · A continuous metal sheet</div>
 
-# Shielding Effectiveness of a Metal Sheet
+# Shielding effectiveness of a metal sheet
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -399,7 +399,7 @@ clicks: 3
 
 <div class="eyebrow">Shielding · Worked example</div>
 
-# Shielding Effectiveness of 1 mm Aluminium
+# Shielding effectiveness of 1 mm aluminium
 
 <div class="muted" text-base mt-1>
 
@@ -453,11 +453,11 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
 <div class="eyebrow">Shielding · Experiment</div>
 
-# Slot Length and Leakage
+# Slot length and leakage
 
 <div class="say small" mt-5>
 
@@ -503,7 +503,7 @@ clicks: 1
 
 <div class="eyebrow">Apertures · Surface current</div>
 
-# Surface Current Around a Slot
+# Surface current around a slot
 
 <div class="say small" mt-3>
 
@@ -538,7 +538,7 @@ vtitle: Slot radiation at resonance
 
 <div class="eyebrow">Apertures · Slot resonance</div>
 
-# Slot Radiation and Resonance
+# Slot radiation and resonance
 
 ::right::
 
@@ -568,7 +568,7 @@ clicks: 2
 
 <div class="eyebrow">Apertures · Exercise</div>
 
-# Shielding of the 10 cm Slot
+# Shielding of the 10 cm slot
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-6 items-start">
 <div class="try" text-lg>
@@ -633,7 +633,7 @@ clicks: 1
 
 <div class="eyebrow">Near fields · Magnetic sources</div>
 
-# Magnetic Shielding at 100 Hz
+# Magnetic shielding at 100 Hz
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-4 items-center">
 <div>
@@ -674,6 +674,7 @@ This is the field that reaches the sensor lead of Lecture 2, not the 30 MHz fail
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: right
 clicks: 1
@@ -681,7 +682,7 @@ clicks: 1
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Shielding of the Enclosure
+# Summary: shielding of the enclosure
 
 <div class="compact mt-4">
 
@@ -718,11 +719,11 @@ glow: right
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section B (10 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Solid Shield vs. Lid Seam</div>
+<div class="eyebrow">Self-check · Solid shield vs lid seam</div>
 
-# Review Question: Lid Seam
+# Review question: lid seam
 
 <div class="try mt-3" text-base>
 

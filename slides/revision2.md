@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Revision 2: Mock Exam Walkthrough'
+title: 'ENG3023 Electromagnetic Compatibility, Revision 2: Mock exam walkthrough'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Revision 2: complete mock examination
   walkthrough matching the ENG3023 structure (Section A: 5 short questions, 50 marks;
@@ -8,9 +8,9 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 6
 lectureTag: 'ENG3023 · Revision 2'
-parts: ['Exam Strategy', 'Section A (50m)', 'Section B (50m)']
+parts: ['Exam strategy', 'Section A (50m)', 'Section B (50m)']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Revision 2: <span>Mock Exam</span></h1>
+<h1 class="cv-title">Revision 2: <span>Mock exam</span></h1>
 
-<div class="cv-sub">Full Section A &amp; Section B walkthrough with mark-scheme guidance</div>
+<div class="cv-sub">Full Section A and Section B walkthrough with mark-scheme guidance</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> | hasan.abbas@glasgow.ac.uk · James Watt School of Engineering</div>
 
 <!--
 Revision Session 2 (50 minutes): walks calmly through a complete representative ENG3023 exam paper — five 10-mark Section A questions plus all three 25-mark Section B design questions (students pick 2 of 3 in the real exam).
@@ -42,9 +42,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Exam Format &amp; Strategy</div>
+<div class="eyebrow">Exam format and strategy</div>
 
-# How the ENG3023 Examination Is Structured
+# How the ENG3023 examination is structured
 
 <div class="grid grid-cols-2 gap-10 mt-5 items-start">
 <div>
@@ -59,7 +59,7 @@ glow: right
 <div class="label">How method marks are earned</div>
 
 - State the governing equation and physical assumption **before** plugging in numbers.
-- Show intermediate steps (e.g. $\delta$, $|\eta_s|$, $z_L$, $\text{FSPL}$) so an arithmetic slip loses at most 1 mark.
+- Show intermediate steps (eg $\delta$, $|\eta_s|$, $z_L$, $\text{FSPL}$) so an arithmetic slip loses at most 1 mark.
 - In Section B, spend 2 minutes reading all three questions before choosing your strongest two.
 
 </div>
@@ -79,9 +79,9 @@ clicks: 3
 
 <div class="cues"><span class="cue exam">Section A · Q1 (10 marks)</span></div>
 
-<div class="eyebrow">Section A · Block 1 (Coupling &amp; Clock Spectra)</div>
+<div class="eyebrow">Section A · Block 1 (coupling and clock spectra)</div>
 
-# Q1: Shared Ground Track &amp; Rise-Time Reduction
+# Q1: Shared ground track and rise-time reduction
 
 <div class="try mt-3" text-base>
 
@@ -98,7 +98,7 @@ $$\text{Common-impedance coupling: }\; v_{\text{noise}} = I_{\text{motor}} Z_g$$
 </div>
 <div class="dwhy">
 
-**(a) Fix:** separate power &amp; analogue returns (star ground or solid ground plane) *(4 marks)*
+**(a) Fix:** separate power and analogue returns (star ground or solid ground plane) *(4 marks)*
 
 </div>
 </div>
@@ -129,9 +129,9 @@ clicks: 3
 
 <div class="cues"><span class="cue exam">Section A · Q2 (10 marks)</span></div>
 
-<div class="eyebrow">Section A · Blocks 2–3 (Maxwell, Phasors &amp; Skin Depth)</div>
+<div class="eyebrow">Section A · Blocks 2–3 (Maxwell, phasors and skin depth)</div>
 
-# Q2: Phasor Curl Laws &amp; Submarine VLF Penetration
+# Q2: Phasor curl laws and submarine VLF penetration
 
 <div class="try mt-3" text-base>
 
@@ -179,9 +179,9 @@ clicks: 3
 
 <div class="cues"><span class="cue exam">Section A · Q3 (10 marks)</span></div>
 
-<div class="eyebrow">Section A · Block 3 (Normal-Incidence Reflection)</div>
+<div class="eyebrow">Section A · Block 3 (normal-incidence reflection)</div>
 
-# Q3: Plane Wave Striking a Dielectric Radome
+# Q3: Plane wave striking a dielectric radome
 
 <div class="try mt-3" text-base>
 
@@ -198,7 +198,7 @@ $$\eta_2 = \frac{377}{\sqrt{4}} = \mathbf{188.5\ \Omega}, \qquad \Gamma = \frac{
 </div>
 <div class="dwhy">
 
-**(a) Impedance &amp; reflection:** negative sign means $180^\circ$ phase reversal on reflected $\vec{E}$ *(4 marks)*
+**(a) Impedance and reflection:** negative sign means $180^\circ$ phase reversal on reflected $\vec{E}$ *(4 marks)*
 
 </div>
 </div>
@@ -229,9 +229,9 @@ clicks: 3
 
 <div class="cues"><span class="cue exam">Section A · Q4 (10 marks)</span></div>
 
-<div class="eyebrow">Section A · Block 4 (Boundary Conditions &amp; Images)</div>
+<div class="eyebrow">Section A · Block 4 (boundary conditions and images)</div>
 
-# Q4: Perfect Conductor Rules &amp; Image Planes
+# Q4: Perfect conductor rules and image planes
 
 <div class="try mt-3" text-base>
 
@@ -279,9 +279,9 @@ clicks: 3
 
 <div class="cues"><span class="cue exam">Section A · Q5 (10 marks)</span></div>
 
-<div class="eyebrow">Section A · Blocks 5–6 (Smith Chart &amp; Dipoles)</div>
+<div class="eyebrow">Section A · Blocks 5–6 (Smith chart and dipoles)</div>
 
-# Q5: Mismatch Metrics &amp; Dipole Radiation Resistance
+# Q5: Mismatch metrics and dipole radiation resistance
 
 <div class="try mt-3" text-base>
 
@@ -298,7 +298,7 @@ $$z_L = 0.5 + j0.5, \qquad |\Gamma_L| = \left|\frac{-0.5 + j0.5}{1.5 + j0.5}\rig
 </div>
 <div class="dwhy">
 
-**(a) Normalise &amp; find $|\Gamma_L| = 1/\sqrt{5}$** ($20\%$ power reflected) *(3 marks)*
+**(a) Normalise and find $|\Gamma_L| = 1/\sqrt{5}$** ($20\%$ power reflected) *(3 marks)*
 
 </div>
 </div>
@@ -310,7 +310,7 @@ $$\text{VSWR} = \frac{1 + 0.447}{1 - 0.447} = \mathbf{2.62}, \qquad \text{RL} = 
 </div>
 <div class="dwhy">
 
-**(a) VSWR &amp; Return Loss** *(3 marks)*
+**(a) VSWR and Return Loss** *(3 marks)*
 
 </div>
 </div>
@@ -329,9 +329,9 @@ clicks: 4
 
 <div class="cues"><span class="cue exam">Section B · Choice 1 (25 marks)</span></div>
 
-<div class="eyebrow">Section B · Aerospace &amp; Shielding Design</div>
+<div class="eyebrow">Section B · Aerospace and shielding design</div>
 
-# Choice 1: Avionics &amp; CFRP Shield
+# Choice 1: Avionics and CFRP shield
 
 <div class="try mt-1.5" style="font-size: 0.84rem; line-height: 1.35">
 
@@ -348,7 +348,7 @@ $$\delta = \frac{1}{\sqrt{\pi(10^7)\mu_0(3.5\times 10^7)}} = \mathbf{26.9\ \mu\t
 </div>
 <div class="dwhy">
 
-**(a) Skin depth &amp; impedance at $10\ \text{MHz}$** ($t/\delta = 37.2$) *(5 marks)*
+**(a) Skin depth and impedance at $10\ \text{MHz}$** ($t/\delta = 37.2$) *(5 marks)*
 
 </div>
 </div>
@@ -372,7 +372,7 @@ $$\small SE_{15\text{cm}} = 20\log_{10}\!\left(\frac{1.5}{0.30}\right) = \mathbf
 </div>
 <div class="dwhy">
 
-**(b) Seam &amp; fasteners:** $20\log_{10}(1.5/0.05) - 10\log_{10}(6) = 21.7\ \text{dB}$ *(8 marks)*
+**(b) Seam and fasteners:** $20\log_{10}(1.5/0.05) - 10\log_{10}(6) = 21.7\ \text{dB}$ *(8 marks)*
 
 </div>
 </div>
@@ -391,9 +391,9 @@ clicks: 4
 
 <div class="cues"><span class="cue exam">Section B · Choice 2 (25 marks)</span></div>
 
-<div class="eyebrow">Section B · Smith Chart &amp; Matching Design</div>
+<div class="eyebrow">Section B · Smith chart and matching design</div>
 
-# Choice 2: 2.4 GHz Matching
+# Choice 2: 2.4 GHz matching
 
 <div class="try mt-1.5" style="font-size: 0.85rem; line-height: 1.35">
 
@@ -453,9 +453,9 @@ clicks: 4
 
 <div class="cues"><span class="cue exam">Section B · Choice 3 (25 marks)</span></div>
 
-<div class="eyebrow">Section B · Robotics Cable Emissions &amp; Wireless Link</div>
+<div class="eyebrow">Section B · Robotics cable emissions and wireless link</div>
 
-# Choice 3: Tether &amp; 5 GHz Link
+# Choice 3: Tether and 5 GHz link
 
 <div class="try mt-1.5" style="font-size: 0.84rem; line-height: 1.35">
 
@@ -512,15 +512,15 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Final Preparation</div>
+<div class="eyebrow">Final preparation</div>
 
-# Exam-Day Checklist
+# Exam-day checklist
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span text-lg><b>Read all three Section B choices first:</b> pick the two where you can execute every analytical step cleanly.</span></div>
 <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
 
-**Show the regime &amp; assumption check:** $\sigma/(\omega\varepsilon)$, $kr = 1$, $A > 10\ \text{dB}$, or $r_L \gtrless 1$ earns immediate method marks.
+**Show the regime and assumption check:** $\sigma/(\omega\varepsilon)$, $kr = 1$, $A > 10\ \text{dB}$, or $r_L \gtrless 1$ earns immediate method marks.
 
 </div></div>
   <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span text-lg><b>Bring a ruler, compass, and spare pen</b> for Smith chart constructions (blank charts are provided).</span></div>
@@ -538,4 +538,4 @@ chrome: false
 
 <h1 class="cv-title">Good luck in the <span>exam!</span></h1>
 
-<div class="cv-sub">Office hours &amp; Moodle forum remain open throughout the revision period</div>
+<div class="cv-sub">Office hours and Moodle forum remain open throughout the revision period</div>

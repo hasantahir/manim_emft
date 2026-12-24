@@ -1,15 +1,15 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 9: Antennas I, Radiation'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 9: Antennas I, radiation'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 9: from a current to its field, near and
   far fields, radiated power, used to find how much field a circuit board radiates.
   Hasan T Abbas, University of Glasgow.
 block: 6
 lectureTag: 'ENG3023 · Lecture 9'
-parts: ['Vector Potential', 'Near & Far Fields', 'Radiated Power & Limits']
+parts: ['Vector potential', 'Near and far fields', 'Radiated power and limits']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ figure: figures/lecture9/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Antennas I: <span>Radiation</span></h1>
+<h1 class="cv-title">Antennas I: <span>radiation</span></h1>
 
 <div class="cv-sub">Lecture 9: How much field does a circuit board radiate?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: does the current on one trace of our board explain the field at the test antenna?
@@ -54,7 +54,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · A trace on the board</div>
 
-# Electric Field of a Trace
+# Electric field of a trace
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -84,9 +84,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Vector Potential · The mechanism</div>
+<div class="eyebrow">Vector potential · The mechanism</div>
 
-# Radiation from Time-Varying Currents
+# Radiation from time-varying currents
 
 <div class="grid grid-cols-2 gap-10 mt-5 items-start" text-base>
 <div>
@@ -126,9 +126,9 @@ glow: right
 clicks: 5
 ---
 
-<div class="eyebrow">Vector Potential · Derivation</div>
+<div class="eyebrow">Vector potential · Derivation</div>
 
-# The Retarded Vector Potential
+# The retarded vector potential
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -199,9 +199,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Near &amp; Far Fields · Derivation</div>
+<div class="eyebrow">Near and far fields · Derivation</div>
 
-# Fields of a Hertzian Dipole
+# Fields of a Hertzian dipole
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
 <div>
@@ -266,9 +266,9 @@ vtitle: Field lines of an oscillating dipole, in 3D
 loop: true
 ---
 
-<div class="eyebrow">Near &amp; Far Fields · Field lines</div>
+<div class="eyebrow">Near and far fields · Field lines</div>
 
-# Time-Varying Field of a Hertzian Dipole
+# Time-varying field of a Hertzian dipole
 
 ::right::
 
@@ -293,9 +293,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Near &amp; Far Fields · Three terms</div>
+<div class="eyebrow">Near and far fields · Three terms</div>
 
-# Near-Field and Far-Field Regions
+# Near-field and far-field regions
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-3 items-center">
 <div>
@@ -303,7 +303,7 @@ glow: left
 </div>
 <div text-base>
 
-All three terms are equal at **$kr = 1$**, i.e. $r = \dfrac{\lambda}{2\pi}$:
+All three terms are equal at **$kr = 1$**, ie $r = \dfrac{\lambda}{2\pi}$:
 
 - **Near field ($r \ll \lambda/2\pi$):** $1/r^3$ and $1/r^2$ are largest. Energy is stored and returns to the circuit. This is the capacitive and magnetic coupling of Lecture 1.
 - **Far field ($r \gg \lambda/2\pi$):** only **$1/r$** remains. Energy is radiated.
@@ -327,9 +327,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Near &amp; Far Fields · Mathematics</div>
+<div class="eyebrow">Near and far fields · Mathematics</div>
 
-# Radiated Power Through a Closed Surface
+# Radiated power through a closed surface
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-3 items-center">
 <div>
@@ -372,9 +372,9 @@ video: /videos/part6/P6-55-RadiationPattern-Blender.mp4
 vtitle: 3D toroidal radiation pattern of a dipole
 ---
 
-<div class="eyebrow">Radiated Power &amp; Limits · Angular dependence</div>
+<div class="eyebrow">Radiated power and limits · Angular dependence</div>
 
-# Radiation Pattern of a Short Dipole
+# Radiation pattern of a short dipole
 
 ::right::
 
@@ -397,11 +397,11 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Radiated Power &amp; Limits · Experiment</div>
+<div class="eyebrow">Radiated power and limits · Experiment</div>
 
-# Dipole Pattern Measurement
+# Dipole pattern measurement
 
 <div class="say small" mt-4>
 
@@ -450,9 +450,9 @@ glow: right
 clicks: 4
 ---
 
-<div class="eyebrow">Radiated Power &amp; Limits · Derivation</div>
+<div class="eyebrow">Radiated power and limits · Derivation</div>
 
-# Radiated Power and Radiation Resistance
+# Radiated power and radiation resistance
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
 <div>
@@ -496,7 +496,7 @@ $$R_r \equiv \frac{2 P_{\text{rad}}}{I^2} = 80\pi^2\!\left(\frac{\Delta\ell}{\la
 </div>
 <div class="dwhy">
 
-**3. Radiation resistance &amp; directivity:** $R_r$ grows as $f^2$
+**3. Radiation resistance and directivity:** $R_r$ grows as $f^2$
 
 </div>
 </div>
@@ -518,9 +518,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
 
-<div class="eyebrow">Radiated Power &amp; Limits · Exercise</div>
+<div class="eyebrow">Radiated power and limits · Exercise</div>
 
-# Emission from a Single Trace
+# Emission from a single trace
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -570,9 +570,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Radiated Power &amp; Limits · Result</div>
+<div class="eyebrow">Radiated power and limits · Result</div>
 
-# Field Reduction by the Return Current
+# Field reduction by the return current
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-9 mt-2 items-center">
 <div>
@@ -615,9 +615,9 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Radiated Power &amp; Limits · The test receiver</div>
+<div class="eyebrow">Radiated power and limits · The test receiver</div>
 
-# Antenna Factor
+# Antenna factor
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-10 mt-5 items-start">
 <div text-lg>
@@ -662,13 +662,14 @@ An antenna for communication needs gain in one band. A test antenna needs a smoo
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: right
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Emission from the Circuit Board
+# Summary: emission from the circuit board
 
 <div class="compact mt-4">
 
@@ -705,11 +706,11 @@ glow: left
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Field and radiation resistance</div>
+<div class="eyebrow">Self-check · Field and radiation resistance</div>
 
-# Review Question: Hertzian Dipole
+# Review question: Hertzian dipole
 
 <div class="try mt-3" text-base>
 

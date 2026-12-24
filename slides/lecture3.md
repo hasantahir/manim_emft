@@ -1,15 +1,15 @@
 ---
 theme: default
-title: "ENG3023 Electromagnetic Compatibility, Lecture 3: Maxwell's Equations in Differential Form"
+title: "ENG3023 Electromagnetic Compatibility, Lecture 3: Maxwell's equations in differential form"
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 3: Maxwell's equations at a point,
   used to find when a circuit diagram stops describing a real circuit board.
   Hasan T Abbas, University of Glasgow.
 block: 2
 lectureTag: 'ENG3023 · Lecture 3'
-parts: ['Fields at a Point', 'Limits of Circuit Theory', 'Phasors & Materials']
+parts: ['Fields at a point', 'Limits of circuit theory', 'Phasors and materials']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ figure: figures/lecture3/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Maxwell's Equations, <span>Part 2</span></h1>
+<h1 class="cv-title">Maxwell's equations, <span>Part 2</span></h1>
 
 <div class="cv-sub">Lecture 3: When does a circuit diagram stop being valid?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: is the circuit diagram of our controller still valid at 30 MHz?
@@ -54,7 +54,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · A board trace</div>
 
-# Electrical Length of a Trace
+# Electrical length of a trace
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -85,9 +85,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Fields at a Point · Definitions</div>
+<div class="eyebrow">Fields at a point · Definitions</div>
 
-# Divergence and Curl
+# Divergence and curl
 
 <img :src="'figures/lecture3/div-curl.svg'" class="fig mt-2" style="height: 235px" alt="Left: divergence showing red electric field arrows spreading outward from a point source. Right: curl showing blue magnetic field arrows circulating around a point.">
 
@@ -128,11 +128,11 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Fields at a Point · Experiment</div>
+<div class="eyebrow">Fields at a point · Experiment</div>
 
-# Curl of the Field of a Wire
+# Curl of the field of a wire
 
 <div class="say small" mt-5>
 
@@ -183,9 +183,9 @@ video: /videos/part2/P2-15-Curl.mp4
 vtitle: Curl as local circulation
 ---
 
-<div class="eyebrow">Fields at a Point · Curl</div>
+<div class="eyebrow">Fields at a point · Curl</div>
 
-# Curl as Local Circulation
+# Curl as local circulation
 
 ::right::
 
@@ -207,9 +207,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Fields at a Point · Divergence and Stokes</div>
+<div class="eyebrow">Fields at a point · Divergence and Stokes</div>
 
-# The Divergence Theorem and Stokes' Theorem
+# The divergence theorem and Stokes' theorem
 
 <div class="mt-2 text-center">
 <img :src="'figures/lecture3/theorem-cells.svg'" class="fig" style="height: 205px" alt="Left: a volume divided into small cells. Grey arrows show the outward flux of each cell. On every shared wall two arrows are opposite and cancel, and only the outward arrows on the outer surface remain. Right: a surface divided into small loops. Grey arrows show the circulation of each loop. On every shared edge two arrows are opposite and cancel, and only the circulation along the outer edge remains.">
@@ -245,9 +245,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Fields at a Point · Derivation</div>
+<div class="eyebrow">Fields at a point · Derivation</div>
 
-# Point Form of Maxwell's Equations: Derivation
+# Point form of Maxwell's equations: derivation
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -316,9 +316,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Fields at a Point · The four laws</div>
+<div class="eyebrow">Fields at a point · The four laws</div>
 
-# Maxwell's Equations in Point Form
+# Maxwell's equations in point form
 
 <div class="mt-4">
 
@@ -349,9 +349,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Limits of Circuit Theory · Derivation</div>
+<div class="eyebrow">Limits of circuit theory · Derivation</div>
 
-# Kirchhoff's Voltage Law From Faraday's Law
+# Kirchhoff's voltage law from Faraday's law
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -408,9 +408,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Limits of Circuit Theory · Mathematics</div>
+<div class="eyebrow">Limits of circuit theory · Mathematics</div>
 
-# Voltage and the Integration Path
+# Voltage and the integration path
 
 <div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -459,9 +459,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
 
-<div class="eyebrow">Limits of Circuit Theory · Exercise</div>
+<div class="eyebrow">Limits of circuit theory · Exercise</div>
 
-# Impedance of a 15 cm Trace
+# Impedance of a 15 cm trace
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -512,9 +512,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Limits of Circuit Theory · Real components</div>
+<div class="eyebrow">Limits of circuit theory · Real components</div>
 
-# Self-Resonance of a 100 nF Capacitor
+# Self-resonance of a 100 nF capacitor
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -545,9 +545,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Phasors &amp; Materials · Time-harmonic fields</div>
+<div class="eyebrow">Phasors and materials · Time-harmonic fields</div>
 
-# Phasor Representation
+# Phasor representation
 
 <img :src="'figures/lecture3/phasor.svg'" class="fig mt-2" style="height: 225px" alt="Left: phasor F-tilde rotating anticlockwise in the complex plane at angular frequency omega with projection on the real axis. Right: corresponding cosine waveform F(t) = F_m cos(omega t + phi).">
 
@@ -581,9 +581,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Phasors &amp; Materials · Derivation</div>
+<div class="eyebrow">Phasors and materials · Derivation</div>
 
-# Conduction and Displacement Current
+# Conduction and displacement current
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -618,7 +618,7 @@ $$\frac{|\tilde{\vec{J}}_c|}{|\tilde{\vec{J}}_d|} = \frac{\sigma}{\omega\varepsi
 </div>
 <div class="dwhy">
 
-**3. Dimensionless ratio &amp; crossover frequency $f_x$:** below $f_x$ a material acts as a conductor, above it as a dielectric
+**3. Dimensionless ratio and crossover frequency $f_x$:** below $f_x$ a material acts as a conductor, above it as a dielectric
 
 </div>
 </div>
@@ -643,9 +643,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">On your own · 3 min</span></div>
 
-<div class="eyebrow">Phasors &amp; Materials · Exercise</div>
+<div class="eyebrow">Phasors and materials · Exercise</div>
 
-# Material Classes at 30 MHz
+# Material classes at 30 MHz
 
 <div class="mt-5">
 
@@ -677,13 +677,14 @@ The model of a constant sigma does not really hold at 6e17 Hz. The point is only
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Validity of the Circuit Model
+# Summary: validity of the circuit model
 
 <div class="compact mt-4">
 
@@ -719,11 +720,11 @@ glow: right
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Materials and circuit limits</div>
+<div class="eyebrow">Self-check · Materials and circuit limits</div>
 
-# Review Question: Loss Tangent
+# Review question: loss tangent
 
 <div class="try mt-3" text-base>
 

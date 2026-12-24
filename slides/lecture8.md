@@ -1,15 +1,15 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 8: The Smith Chart and Matching Networks'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 8: The Smith chart and matching networks'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 8: the Smith chart and impedance matching,
   used to match a 2.4 GHz radio to its antenna.
   Hasan T Abbas, University of Glasgow.
 block: 5
 lectureTag: 'ENG3023 · Lecture 8'
-parts: ['Chart Construction', 'Reading the Chart', 'Impedance Matching']
+parts: ['Chart construction', 'Reading the chart', 'Impedance matching']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ figure: figures/lecture8/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">The Smith Chart and <span>Matching</span></h1>
+<h1 class="cv-title">The Smith chart and <span>matching</span></h1>
 
 <div class="cv-sub">Lecture 8: How does the radio deliver its power to the antenna?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: 38 percent of the power of the radio is reflected by the antenna. How do we change that with two components?
@@ -54,7 +54,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · Radio and antenna</div>
 
-# Reflection at the Antenna
+# Reflection at the antenna
 
 <div class="mt-2 text-center">
 <img :src="'figures/lecture8/mismatch.svg'" class="fig" style="height: 190px" alt="A 2.4 GHz radio with 50 ohm output impedance feeds an antenna of 20 plus j40 ohm through a 50 ohm cable. Of the power that arrives, 38 percent is reflected and 62 percent is radiated.">
@@ -90,9 +90,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Chart Construction · Derivation</div>
+<div class="eyebrow">Chart construction · Derivation</div>
 
-# Resistance and Reactance Circles
+# Resistance and reactance circles
 
 <div class="muted" text-sm mt-1>
 
@@ -121,7 +121,7 @@ $$r = \frac{1 - \Gamma_r^2 - \Gamma_i^2}{(1-\Gamma_r)^2 + \Gamma_i^2}, \qquad x 
 </div>
 <div class="dwhy">
 
-**2. Separate real &amp; imaginary parts:** passive loads ($r \ge 0$) give $\Gamma_r^2 + \Gamma_i^2 \le 1$
+**2. Separate real and imaginary parts:** passive loads ($r \ge 0$) give $\Gamma_r^2 + \Gamma_i^2 \le 1$
 
 </div>
 </div>
@@ -159,9 +159,9 @@ video: /videos/part5/P5-42-MobiusMap.mp4
 vtitle: Mapping of the z-plane to the Smith chart
 ---
 
-<div class="eyebrow">Chart Construction · The mapping</div>
+<div class="eyebrow">Chart construction · The mapping</div>
 
-# Mapping Impedance to Reflection Coefficient
+# Mapping impedance to reflection coefficient
 
 ::right::
 
@@ -176,7 +176,7 @@ The map is **conformal**: lines become circles and angles do not change. The lin
 <div class="label" mt-3>Reference points</div>
 
 - **Left:** short circuit ($z = 0$)
-- **Centre:** matched ($z = 1$, i.e. $Z = Z_0$)
+- **Centre:** matched ($z = 1$, ie $Z = Z_0$)
 - **Right:** open circuit ($z = \infty$)
 
 <!--
@@ -189,9 +189,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Chart Construction · Regions</div>
+<div class="eyebrow">Chart construction · Regions</div>
 
-# Regions of the Smith Chart
+# Regions of the Smith chart
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-8 mt-3 items-center">
 <div>
@@ -222,9 +222,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Reading the Chart · Worked example</div>
+<div class="eyebrow">Reading the chart · Worked example</div>
 
-# Reading Impedance, VSWR and Return Loss
+# Reading impedance, VSWR and return loss
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-8 mt-2 items-center">
 <div>
@@ -259,11 +259,11 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Reading the Chart · Experiment</div>
+<div class="eyebrow">Reading the chart · Experiment</div>
 
-# Shunt Capacitor on the Chart
+# Shunt capacitor on the chart
 
 <div class="say small" mt-4>
 
@@ -311,9 +311,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Reading the Chart · Series and shunt components</div>
+<div class="eyebrow">Reading the chart · Series and shunt components</div>
 
-# Series and Shunt Components
+# Series and shunt components
 
 <div class="compact mt-4">
 
@@ -344,9 +344,9 @@ glow: left
 clicks: 5
 ---
 
-<div class="eyebrow">Impedance Matching · Design</div>
+<div class="eyebrow">Impedance matching · Design</div>
 
-# L-Section Matching at 2.4 GHz
+# L-section matching at 2.4 GHz
 
 <div class="grid grid-cols-[0.98fr_1.32fr] gap-8 mt-2 items-start">
 <div>
@@ -366,7 +366,7 @@ $$z_L = \frac{20+j40}{50} = 0.4 + j0.8 \;\implies\; y_L = \frac{1}{z_L} = 0.5 - 
 </div>
 <div class="dwhy">
 
-**1. Normalise &amp; invert:** $g_L = 0.5 < 1$, so the **shunt** component is next to the load
+**1. Normalise and invert:** $g_L = 0.5 < 1$, so the **shunt** component is next to the load
 
 </div>
 </div>
@@ -424,9 +424,9 @@ video: /videos/part5/P5-47-LNetworkMatch.mp4
 vtitle: Designing an L-network on the Smith chart
 ---
 
-<div class="eyebrow">Impedance Matching · Both solutions</div>
+<div class="eyebrow">Impedance matching · Both solutions</div>
 
-# Matching Paths on the Smith Chart
+# Matching paths on the Smith chart
 
 ::right::
 
@@ -448,9 +448,9 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Impedance Matching · Harmonics</div>
+<div class="eyebrow">Impedance matching · Harmonics</div>
 
-# Comparison of the Two Networks
+# Comparison of the two networks
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-9 mt-2 items-center">
 <div>
@@ -492,9 +492,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Impedance Matching · Printed traces</div>
+<div class="eyebrow">Impedance matching · Printed traces</div>
 
-# Stub Matching and Bandwidth
+# Stub matching and bandwidth
 
 <div class="grid grid-cols-2 gap-10 mt-3 items-start">
 <div text-base>
@@ -531,13 +531,14 @@ On FR-4 at 2.4 GHz a quarter wavelength is about 17 mm, so a stub fits on a boar
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Antenna Matching Results
+# Summary: antenna matching results
 
 <div class="compact mt-4">
 
@@ -572,11 +573,11 @@ glow: right
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section B (10 marks)</span></div>
 
-<div class="eyebrow">Self-Check · VSWR and network design</div>
+<div class="eyebrow">Self-check · VSWR and network design</div>
 
-# Review Question: Matching
+# Review question: matching
 
 <div class="try mt-3" text-base>
 

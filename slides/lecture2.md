@@ -1,15 +1,15 @@
 ---
 theme: default
-title: "ENG3023 Electromagnetic Compatibility, Lecture 2: Maxwell's Equations in Integral Form"
+title: "ENG3023 Electromagnetic Compatibility, Lecture 2: Maxwell's equations in integral form"
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 2: Maxwell's equations in integral
   form, used to calculate the voltage that a motor lead induces in a sensor lead next to it.
   Hasan T Abbas, University of Glasgow.
 block: 2
 lectureTag: 'ENG3023 · Lecture 2'
-parts: ["Gauss's Laws", "Ampère & Faraday", "Displacement Current"]
+parts: ["Gauss's laws", "Ampère and Faraday", "Displacement current"]
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ figure: figures/lecture2/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Maxwell's Equations, <span>Part 1</span></h1>
+<h1 class="cv-title">Maxwell's equations, <span>Part 1</span></h1>
 
 <div class="cv-sub">Lecture 2: How much voltage does a motor current induce in a sensor lead?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: how much voltage does the motor lead induce in the sensor lead?
@@ -55,7 +55,7 @@ clicks: 1
 
 <div class="eyebrow">Problem · Interference in a sensor lead</div>
 
-# Magnetic Coupling of Two Leads
+# Magnetic coupling of two leads
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-9 mt-5 items-center">
 <div>
@@ -86,7 +86,7 @@ glow: left
 
 <div class="eyebrow">Problem · Governing equations</div>
 
-# Maxwell's Equations in Integral Form
+# Maxwell's equations in integral form
 
 <div class="grid grid-cols-[1.5fr_1fr] gap-8 mt-4 items-start">
 <div class="compact">
@@ -96,7 +96,7 @@ glow: left
 | **Gauss (electric)** | $\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ | <span class="efield">$\vec{E}$</span> starts and ends on charge |
 | **Gauss (magnetic)** | $\oint_S \vec{B}\cdot d\vec{S} = 0$ | <span class="hfield">$\vec{B}$</span> lines always close |
 | **Faraday** | $\oint_C \vec{E}\cdot d\vec{l} = -\dfrac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$ | A changing flux induces a voltage |
-| **Maxwell–Ampère** | $\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J}+\dfrac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$ | Current &amp; $\partial\vec{D}/\partial t$ produce <span class="hfield">$\vec{H}$</span> |
+| **Maxwell–Ampère** | $\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J}+\dfrac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$ | Current and $\partial\vec{D}/\partial t$ produce <span class="hfield">$\vec{H}$</span> |
 
 </div>
 <div>
@@ -127,9 +127,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Gauss's Laws · Electric field</div>
+<div class="eyebrow">Gauss's laws · Electric field</div>
 
-# Gauss's Law for the Electric Field
+# Gauss's law for the electric field
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-4 items-center">
 <div>
@@ -167,9 +167,9 @@ glow: left
 clicks: 5
 ---
 
-<div class="eyebrow">Gauss's Laws · Worked example</div>
+<div class="eyebrow">Gauss's laws · Worked example</div>
 
-# Electric Field of a 400 kV Line
+# Electric field of a 400 kV line
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -198,7 +198,7 @@ $$\vec{E} = \hat{r}\,E_r(r)$$
 </div>
 <div class="dwhy">
 
-**1. Model &amp; symmetry:** long uniform line $\Rightarrow$ purely radial field depending only on $r$
+**1. Model and symmetry:** long uniform line $\Rightarrow$ purely radial field depending only on $r$
 
 </div>
 </div>
@@ -252,9 +252,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Gauss's Laws · Consequences</div>
+<div class="eyebrow">Gauss's laws · Consequences</div>
 
-# Shielding Electric and Magnetic Fields
+# Shielding electric and magnetic fields
 
 <div class="mt-5">
 
@@ -282,9 +282,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Ampère &amp; Faraday · Field of a current</div>
+<div class="eyebrow">Ampère and Faraday · Field of a current</div>
 
-# Magnetic Field of the Motor Lead
+# Magnetic field of the motor lead
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-8 mt-3 items-start">
 <div>
@@ -304,7 +304,7 @@ $$\vec{H} = \hat{\phi}\,H_\phi(r)$$
 </div>
 <div class="dwhy">
 
-**1. Symmetry &amp; right-hand rule:** long straight cable $\Rightarrow$ concentric circles around the wire
+**1. Symmetry and right-hand rule:** long straight cable $\Rightarrow$ concentric circles around the wire
 
 </div>
 </div>
@@ -346,9 +346,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Ampère &amp; Faraday · Mathematics</div>
+<div class="eyebrow">Ampère and Faraday · Mathematics</div>
 
-# Closed-Path Integrals and Enclosed Current
+# Closed-path integrals and enclosed current
 
 <div class="mt-1 text-center">
 <img :src="'figures/lecture2/closed-paths.svg'" class="fig" style="height: 195px" alt="View along a wire that carries current I towards the viewer, with blue circular lines of the magnetic field. Three dashed closed paths. A circle round the wire: the integral of H is I. An irregular path round the wire: the integral is also I. An irregular path beside the wire that does not enclose it: the integral is zero.">
@@ -395,9 +395,9 @@ video: /videos/part2/P2-12-FaradayLaw-Blender.mp4
 vtitle: Faraday's law and loop area
 ---
 
-<div class="eyebrow">Ampère &amp; Faraday · Induction</div>
+<div class="eyebrow">Ampère and Faraday · Induction</div>
 
-# Faraday's Law and Loop Area
+# Faraday's law and loop area
 
 ::right::
 
@@ -430,11 +430,11 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Ampère &amp; Faraday · Experiment</div>
+<div class="eyebrow">Ampère and Faraday · Experiment</div>
 
-# Induced Voltage in a Coil
+# Induced voltage in a coil
 
 <div class="say small" mt-5>
 
@@ -481,9 +481,9 @@ glow: right
 clicks: 5
 ---
 
-<div class="eyebrow">Ampère &amp; Faraday · Worked example</div>
+<div class="eyebrow">Ampère and Faraday · Worked example</div>
 
-# Mutual Inductance of the Two Leads
+# Mutual inductance of the two leads
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-1 items-start">
 <div>
@@ -570,9 +570,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
 
-<div class="eyebrow">Ampère &amp; Faraday · Exercise</div>
+<div class="eyebrow">Ampère and Faraday · Exercise</div>
 
-# Reducing the Induced Voltage
+# Reducing the induced voltage
 
 <div class="grid grid-cols-[1fr_1.35fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -625,9 +625,9 @@ glow: right
 clicks: 4
 ---
 
-<div class="eyebrow">Displacement Current · Derivation</div>
+<div class="eyebrow">Displacement current · Derivation</div>
 
-# Displacement Current in a Capacitor
+# Displacement current in a capacitor
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -639,7 +639,7 @@ Two surfaces share the ring $C$, so both must give the same circulation of $\vec
 </div>
 <div v-click="4" class="dcheck mt-2.5">
 
-**Units &amp; meaning:** $[\partial\vec{D}/\partial t] = (\text{C/m}^2)/\text{s} = \text{A/m}^2$. Even in air, where $\vec{J} = 0$, a changing electric field makes a magnetic field.
+**Units and meaning:** $[\partial\vec{D}/\partial t] = (\text{C/m}^2)/\text{s} = \text{A/m}^2$. Even in air, where $\vec{J} = 0$, a changing electric field makes a magnetic field.
 
 </div>
 </div>
@@ -696,9 +696,9 @@ video: /videos/part2/P2-13-DisplacementCurrent-Blender.mp4
 vtitle: Displacement current
 ---
 
-<div class="eyebrow">Displacement Current · 3D view</div>
+<div class="eyebrow">Displacement current · 3D view</div>
 
-# Ampère–Maxwell Law: Surface Independence
+# Ampère–Maxwell law: surface independence
 
 ::right::
 
@@ -722,9 +722,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Displacement Current · Consequence</div>
+<div class="eyebrow">Displacement current · Consequence</div>
 
-# Coupled Time-Varying Fields
+# Coupled time-varying fields
 
 <div class="grid grid-cols-2 gap-10 mt-6">
 <div>
@@ -763,13 +763,14 @@ Lecture 4 combines the two laws and finds the speed of the wave.
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Voltage Induced in the Sensor Lead
+# Summary: voltage induced in the sensor lead
 
 <div class="compact mt-4">
 
@@ -805,11 +806,11 @@ glow: right
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section B (10 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section B (10 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Mutual inductance</div>
+<div class="eyebrow">Self-check · Mutual inductance</div>
 
-# Review Question: Inductance
+# Review question: inductance
 
 <div class="try mt-3" text-base>
 

@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 3: EMC Inside a Quantum Processor'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 3: EMC inside a quantum processor'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 3: a research case study. The metal
   package around a superconducting quantum chip is a resonant cavity; each qubit picks up the
@@ -8,9 +8,9 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 4
 lectureTag: 'ENG3023 · Tutorial 3'
-parts: ['The Box', 'The Pickup', 'The Map', 'The Measurement']
+parts: ['The box', 'The pickup', 'The map', 'The measurement']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,9 +25,9 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 3: <span>A Box of Qubits</span></h1>
+<h1 class="cv-title">Tutorial 3: <span>A box of qubits</span></h1>
 
 <div class="cv-sub">A research case study for Lectures 1, 6 and 7</div>
 
@@ -48,9 +48,9 @@ Source: R. Molavi et al., "Extracting Electromagnetic Bare Mode Couplings in Lar
 glow: right
 ---
 
-<div class="eyebrow">Today · Motivating Problem</div>
+<div class="eyebrow">Today · Motivating problem</div>
 
-# One Metal Box, One Hundred Circuits
+# One metal box, one hundred circuits
 
 <div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
@@ -80,7 +80,7 @@ glow: left
 
 <div class="eyebrow">Toolkit</div>
 
-# The Results You Need
+# The results you need
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -119,10 +119,10 @@ no: 1
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · The Box</div>
+<div text-sm font-semibold>Part 1 · The box</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Every shield<br><span text="[#E0A82E]">is also a cavity.</span>
+Every shield<br><span>is also a cavity.</span>
 </h1>
 
 ---
@@ -132,9 +132,9 @@ video: /videos/tutorial3/T3-1-BoxMode.mp4
 vtitle: The lowest resonance of the package
 ---
 
-<div class="eyebrow">The Box</div>
+<div class="eyebrow">The box</div>
 
-# The Box Rings at 6.5 GHz
+# The box rings at 6.5 GHz
 
 ::right::
 
@@ -158,9 +158,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
 
-<div class="eyebrow">The Box · Problem 1</div>
+<div class="eyebrow">The box · Problem 1</div>
 
-# Resonances of the Empty Box
+# Resonances of the empty box
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -200,9 +200,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
 
-<div class="eyebrow">The Box · Problem 2</div>
+<div class="eyebrow">The box · Problem 2</div>
 
-# Loading the Box with a Chip
+# Loading the box with a chip
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -240,10 +240,10 @@ no: 2
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · The Pickup</div>
+<div text-sm font-semibold>Part 2 · The pickup</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A qubit feels<br><span text="[#E0A82E]">the slope, not the field.</span>
+A qubit feels<br><span>the slope, not the field.</span>
 </h1>
 
 ---
@@ -254,9 +254,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Vote</span><Countdown :seconds="60" label="predict" /></div>
 
-<div class="eyebrow">The Pickup · Predict</div>
+<div class="eyebrow">The pickup · Predict</div>
 
-# Where Is a Qubit Safest?
+# Where is a qubit safest?
 
 <div class="say small" mt-4 mr-32>
 
@@ -286,9 +286,9 @@ video: /videos/tutorial3/T3-2-DifferentialPickup.mp4
 vtitle: Two pads pick up the difference of the mode field
 ---
 
-<div class="eyebrow">The Pickup · Core Concept</div>
+<div class="eyebrow">The pickup · Core concept</div>
 
-# Differential Pickup
+# Differential pickup
 
 ::right::
 
@@ -314,9 +314,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
 
-<div class="eyebrow">The Pickup · Problem 3</div>
+<div class="eyebrow">The pickup · Problem 3</div>
 
-# From Field to Coupling
+# From field to coupling
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -354,10 +354,10 @@ no: 3
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · The Map</div>
+<div text-sm font-semibold>Part 3 · The map</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-The mode shape<br><span text="[#E0A82E]">maps the crosstalk.</span>
+The mode shape<br><span>maps the crosstalk.</span>
 </h1>
 
 ---
@@ -367,9 +367,9 @@ video: /videos/tutorial3/T3-3-CouplingMap.mp4
 vtitle: Coupling map across the 10 by 10 qubit array
 ---
 
-<div class="eyebrow">The Map</div>
+<div class="eyebrow">The map</div>
 
-# Coupling Across the Array
+# Coupling across the array
 
 ::right::
 
@@ -395,9 +395,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
 
-<div class="eyebrow">The Map · Problem 4</div>
+<div class="eyebrow">The map · Problem 4</div>
 
-# Predicting the Simulation
+# Predicting the simulation
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -437,10 +437,10 @@ no: 4
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · The Measurement</div>
+<div text-sm font-semibold>Part 4 · The measurement</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Coupled resonators<br><span text="[#E0A82E]">never cross.</span>
+Coupled resonators<br><span>never cross.</span>
 </h1>
 
 ---
@@ -450,9 +450,9 @@ video: /videos/tutorial3/T3-4-AvoidedCrossing.mp4
 vtitle: Avoided crossing of the qubit and the box mode
 ---
 
-<div class="eyebrow">The Measurement</div>
+<div class="eyebrow">The measurement</div>
 
-# The Gap Is 2g
+# The gap is 2g
 
 ::right::
 
@@ -476,9 +476,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
 
-<div class="eyebrow">The Measurement · Problem 5</div>
+<div class="eyebrow">The measurement · Problem 5</div>
 
-# Closing the Loop
+# Closing the loop
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -515,9 +515,9 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Reading the Paper Critically</div>
+<div class="eyebrow">Reading the paper critically</div>
 
-# What Did the Authors Leave Out?
+# What did the authors leave out?
 
 <div class="grid grid-cols-2 gap-10 mt-5">
 <div>
@@ -564,7 +564,7 @@ glow: left
 
 <div class="eyebrow">Go further with AI</div>
 
-# Map the Coupling Yourself
+# Map the coupling yourself
 
 <div class="say small" mt-3>Have AI write a short script that computes and plots the coupling of every qubit in the array.</div>
 
@@ -587,20 +587,21 @@ glow: left
 </div>
 </div>
 
-<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
+<div class="ai-foot">Copilot is available with your University account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 1 minute in class; the task itself is after the tutorial. Extension: ask which orientation each qubit should have to minimise the total coupling.
 -->
 
 ---
+class: tone-panel
 part: 4
 glow: right
 ---
 
 <div class="eyebrow">Summary</div>
 
-# What to Remember
+# What to remember
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
@@ -642,4 +643,4 @@ chrome: false
 
 <div class="cv-sub">Reading: Molavi et al., arXiv:2609.22442, Sections I and IV</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>

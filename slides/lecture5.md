@@ -1,15 +1,15 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 5: Lossy Media and Skin Depth'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 5: Lossy media and skin depth'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 5: plane waves in lossy media, the loss
   tangent and skin depth, used to find how far a field enters the wall of an enclosure.
   Hasan T Abbas, University of Glasgow.
 block: 3
 lectureTag: 'ENG3023 · Lecture 5'
-parts: ['Complex Propagation', 'Loss Tangent', 'Skin Depth']
+parts: ['Complex propagation', 'Loss tangent', 'Skin depth']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,13 +25,13 @@ figure: figures/lecture5/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Lossy Media and <span>Skin Depth</span></h1>
+<h1 class="cv-title">Lossy media and <span>skin depth</span></h1>
 
 <div class="cv-sub">Lecture 5: How far does a field penetrate 1 mm of aluminium?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: does the field pass through the wall of our enclosure?
@@ -53,7 +53,7 @@ glow: right
 
 <div class="eyebrow">Problem · The enclosure wall</div>
 
-# Attenuation in Aluminium
+# Attenuation in aluminium
 
 <div class="mt-2 text-center">
 <img :src="'figures/lecture5/al-wall-sketch.svg'" class="fig" style="height: 235px" alt="Three empty graphs of field amplitude against depth in 1 mm of aluminium, at 50 Hz, 100 kHz and 30 MHz. The amplitude at the front surface is 1. Students draw the curves.">
@@ -84,9 +84,9 @@ glow: left
 clicks: 5
 ---
 
-<div class="eyebrow">Complex Propagation · Derivation</div>
+<div class="eyebrow">Complex propagation · Derivation</div>
 
-# The Complex Propagation Constant
+# The complex propagation constant
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -158,9 +158,9 @@ video: /videos/part3/P3-25-PropagationSpiral-Blender.mp4
 vtitle: Complex propagation constant as a helix
 ---
 
-<div class="eyebrow">Complex Propagation · Two factors</div>
+<div class="eyebrow">Complex propagation · Two factors</div>
 
-# Attenuation and Phase of a Lossy Wave
+# Attenuation and phase of a lossy wave
 
 ::right::
 
@@ -186,9 +186,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Complex Propagation · A lossy medium</div>
+<div class="eyebrow">Complex propagation · A lossy medium</div>
 
-# Attenuation in Decibels
+# Attenuation in decibels
 
 <div class="mt-0 text-center">
 <img :src="'figures3d/lecture5/lossy-wave-3d.webp'" class="fig" style="height: 225px" alt="A 3D view of a plane wave entering a lossy medium through a framed entry face, over two wavelengths. Red electric field arrows and blue magnetic field arrows become shorter with depth between grey envelope curves. The magnetic field lags the electric field slightly. A black marker shows the depth where the amplitude has fallen to 1/e.">
@@ -221,9 +221,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Loss Tangent · Three classes</div>
+<div class="eyebrow">Loss tangent · Three classes</div>
 
-# Loss Tangent and Media Classes
+# Loss tangent and media classes
 
 <div class="muted" text-base mt-1>
 
@@ -258,9 +258,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
 
-<div class="eyebrow">Loss Tangent · Exercise</div>
+<div class="eyebrow">Loss tangent · Exercise</div>
 
-# Attenuation in Muscle Tissue
+# Attenuation in muscle tissue
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -309,11 +309,11 @@ glow: right
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Skin Depth · Experiment</div>
+<div class="eyebrow">Skin depth · Experiment</div>
 
-# Eddy Currents in a Copper Tube
+# Eddy currents in a copper tube
 
 <div class="say small" mt-4>
 
@@ -362,9 +362,9 @@ glow: left
 clicks: 5
 ---
 
-<div class="eyebrow">Skin Depth · Derivation</div>
+<div class="eyebrow">Skin depth · Derivation</div>
 
-# Skin Depth
+# Skin depth
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
 <div>
@@ -441,9 +441,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Skin Depth · Worked example</div>
+<div class="eyebrow">Skin depth · Worked example</div>
 
-# The Field in the Enclosure Wall
+# The field in the enclosure wall
 
 <div class="mt-1 text-center">
 <img :src="'figures/lecture5/al-wall.svg'" class="fig" style="height: 250px" alt="Calculated field amplitude in 1 mm of aluminium. At 50 Hz 92 percent remains after 1 mm, at 100 kHz 2.4 percent, and at 30 MHz the field falls to nothing in the first few hundredths of a millimetre.">
@@ -472,9 +472,9 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Skin Depth · Numbers for design</div>
+<div class="eyebrow">Skin depth · Numbers for design</div>
 
-# Skin Depth of Common Conductors
+# Skin depth of common conductors
 
 <div class="compact mt-4">
 
@@ -518,9 +518,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Skin Depth · Current in a wire</div>
+<div class="eyebrow">Skin depth · Current in a wire</div>
 
-# AC Resistance of a Round Wire
+# AC resistance of a round wire
 
 <div class="mt-1 text-center">
 <img :src="'figures/lecture5/skin-wires.svg'" class="fig" style="height: 286px" alt="Four copper wires of 2 mm diameter with a quarter cut away. The colour of the cut faces is the current density relative to the surface. At 1 kHz the colour is uniform. At 10 kHz the centre carries 77 percent of the surface value. At 100 kHz the current is in an outer layer, with 5 percent at the centre. At 1 MHz it is in a very thin layer at the surface. Below each wire a graph shows the current density against radius, with the skin depth and the ratio of AC to DC resistance: 1.00, 1.10, 2.66 and 7.82.">
@@ -549,13 +549,14 @@ Reading: Ott (2009) section 5.5.3.
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Summary: Penetration Depth
+# Summary: penetration depth
 
 <div class="compact mt-4">
 
@@ -590,11 +591,11 @@ glow: right
 clicks: 3
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+<div class="cues"><span class="cue exam">Exam practice · Section A (8 marks)</span></div>
 
-<div class="eyebrow">Self-Check · Skin depth and impedance</div>
+<div class="eyebrow">Self-check · Skin depth and impedance</div>
 
-# Review Question: Shielding Wall
+# Review question: shielding wall
 
 <div class="try mt-3" text-base>
 

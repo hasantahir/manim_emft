@@ -1,15 +1,15 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 1: Plane Waves, Losses and Shielding'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 1: Plane waves, losses and shielding'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 1: worked problems on plane waves in
   lossless and lossy media, skin depth, reflection and shielding effectiveness.
   Hasan T Abbas, University of Glasgow.
 block: 3
 lectureTag: 'ENG3023 · Tutorial 1'
-parts: ['Lossless Media', 'Lossy Media', 'Reflection', 'Shielding']
+parts: ['Lossless media', 'Lossy media', 'Reflection', 'Shielding']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -24,9 +24,9 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 1: <span>Waves and Shields</span></h1>
+<h1 class="cv-title">Tutorial 1: <span>Waves and shields</span></h1>
 
 <div class="cv-sub">Worked problems for Lectures 4 to 6</div>
 
@@ -47,7 +47,7 @@ glow: right
 
 <div class="eyebrow">Toolkit</div>
 
-# The Results You Need
+# The results you need
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -86,10 +86,10 @@ no: 1
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Lossless Media</div>
+<div text-sm font-semibold>Part 1 · Lossless media</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Impedance, speed<br><span text="[#E0A82E]">and wavelength.</span>
+Impedance, speed<br><span>and wavelength.</span>
 </h1>
 
 ---
@@ -100,9 +100,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
-<div class="eyebrow">Lossless Media · Problem 1</div>
+<div class="eyebrow">Lossless media · Problem 1</div>
 
-# Board and Chip Materials at 1 GHz
+# Board and chip materials at 1 GHz
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -140,9 +140,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~3 min</span></div>
 
-<div class="eyebrow">Lossless Media · Problem 2</div>
+<div class="eyebrow">Lossless media · Problem 2</div>
 
-# Phasor and Time-Domain Forms
+# Phasor and time-domain forms
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -178,9 +178,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
-<div class="eyebrow">Lossless Media · Problem 3</div>
+<div class="eyebrow">Lossless media · Problem 3</div>
 
-# A Backward Wave in Teflon
+# A backward wave in Teflon
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -216,10 +216,10 @@ no: 2
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Lossy Media</div>
+<div text-sm font-semibold>Part 2 · Lossy media</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Classify first,<br><span text="[#E0A82E]">then approximate.</span>
+Classify first,<br><span>then approximate.</span>
 </h1>
 
 ---
@@ -230,9 +230,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
 
-<div class="eyebrow">Lossy Media · Problem 4</div>
+<div class="eyebrow">Lossy media · Problem 4</div>
 
-# Copper and Seawater at 1 MHz
+# Copper and seawater at 1 MHz
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -275,9 +275,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
-<div class="eyebrow">Lossy Media · Problem 5</div>
+<div class="eyebrow">Lossy media · Problem 5</div>
 
-# Is 1 mm of Aluminium Thick?
+# Is 1 mm of aluminium thick?
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -317,7 +317,7 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
 
-<div class="eyebrow">Lossy Media · Problem 6</div>
+<div class="eyebrow">Lossy media · Problem 6</div>
 
 # Water at 3 GHz
 
@@ -359,10 +359,10 @@ no: 3
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Reflection</div>
+<div text-sm font-semibold>Part 3 · Reflection</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Mismatch<br><span text="[#E0A82E]">is the shield.</span>
+Mismatch<br><span>is the shield.</span>
 </h1>
 
 ---
@@ -375,7 +375,7 @@ clicks: 1
 
 <div class="eyebrow">Reflection · Problem 7</div>
 
-# 1 MHz Wave on Seawater
+# 1 MHz wave on seawater
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -396,7 +396,7 @@ Power entering: $1 - |\Gamma|^2 \approx 1\%$
 
 <div class="lab">
 
-<b>Labs 2 &amp; 3 connection:</b> the exact same algebra $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$ governs a near short circuit on a transmission line: total reflection with a $180^\circ$ phase reversal.
+<b>Labs 2 and 3 connection:</b> the exact same algebra $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$ governs a near short circuit on a transmission line: total reflection with a $180^\circ$ phase reversal.
 
 </div>
 </div>
@@ -412,10 +412,10 @@ no: 4
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Shielding</div>
+<div text-sm font-semibold>Part 4 · Shielding</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Solid metal attenuates strongly;<br><span text="[#E0A82E]">apertures set the limit.</span>
+Solid metal attenuates strongly;<br><span>apertures set the limit.</span>
 </h1>
 
 ---
@@ -428,7 +428,7 @@ clicks: 1
 
 <div class="eyebrow">Shielding · Problem 8</div>
 
-# An Aluminium Enclosure
+# An aluminium enclosure
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2">
 <div>
@@ -473,7 +473,7 @@ clicks: 1
 
 <div class="eyebrow">Shielding · Problem 9</div>
 
-# Now Add the Slot
+# Now add the slot
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -512,7 +512,7 @@ glow: bottom
 
 <div class="eyebrow">Explore · Live notebook</div>
 
-# Check It in the Notebook
+# Check it in the notebook
 
 <Notebook name="l6_shielding_budget" params="t=1000&slot=100&f=1e9" poster="l6_shielding_budget-t1" title="Shielding budget for the aluminium enclosure" />
 
@@ -522,13 +522,14 @@ Click into the notebook to use it; PageDown/PageUp still change slides, Escape r
 -->
 
 ---
+class: tone-panel
 part: 4
 glow: right
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Problem-Solving Checklist
+# Problem-solving checklist
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
@@ -570,4 +571,4 @@ chrome: false
 
 <div class="cv-sub">Next: boundary value problems</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>

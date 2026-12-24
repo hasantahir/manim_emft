@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 4: USB 3.0 Meets Wi-Fi'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 4: USB 3.0 meets Wi-Fi'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 4: a case study. The data on a USB 3.0
   lane fills DC to 5 GHz, across the 2.4 GHz radio band. Noise inside the receiver's own band
@@ -9,9 +9,9 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 6
 lectureTag: 'ENG3023 · Tutorial 4'
-parts: ['The Source', 'The Noise Floor', 'The Path', 'The Range']
+parts: ['The source', 'The noise floor', 'The path', 'The range']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -26,9 +26,9 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 4:<br><span>USB 3.0 Meets Wi-Fi</span></h1>
+<h1 class="cv-title">Tutorial 4:<br><span>USB 3.0 meets Wi-Fi</span></h1>
 
 <div class="cv-sub">A case study for Lectures 1, 6 and 10</div>
 
@@ -49,9 +49,9 @@ Source: Intel, "USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless 
 glow: right
 ---
 
-<div class="eyebrow">Today · Motivating Problem</div>
+<div class="eyebrow">Today · Motivating problem</div>
 
-# A Disk Drive That Stops a Mouse
+# A disk drive that stops a mouse
 
 <div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
@@ -84,7 +84,7 @@ glow: left
 
 <div class="eyebrow">Toolkit</div>
 
-# The Results You Need
+# The results you need
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -121,10 +121,10 @@ no: 1
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · The Source</div>
+<div text-sm font-semibold>Part 1 · The source</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Fast data is<br><span text="[#E0A82E]">a wideband signal.</span>
+Fast data is<br><span>a wideband signal.</span>
 </h1>
 
 ---
@@ -134,9 +134,9 @@ video: /videos/tutorial4/T4-1-DataSpectrum-Blender.mp4
 vtitle: Spectrum of USB 3.0 data across the 2.4 GHz band
 ---
 
-<div class="eyebrow">The Source</div>
+<div class="eyebrow">The source</div>
 
-# Data From DC to 5 GHz
+# Data from DC to 5 GHz
 
 ::right::
 
@@ -160,9 +160,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
 
-<div class="eyebrow">The Source · Problem 1</div>
+<div class="eyebrow">The source · Problem 1</div>
 
-# How Much Lands in the Band?
+# How much lands in the band?
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -200,10 +200,10 @@ no: 2
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · The Noise Floor</div>
+<div text-sm font-semibold>Part 2 · The noise floor</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A radio hears a ratio,<br><span text="[#E0A82E]">not a signal.</span>
+A radio hears a ratio,<br><span>not a signal.</span>
 </h1>
 
 ---
@@ -214,9 +214,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Vote</span><Countdown :seconds="60" label="predict" /></div>
 
-<div class="eyebrow">The Noise Floor · Predict</div>
+<div class="eyebrow">The noise floor · Predict</div>
 
-# Which Fix Works?
+# Which fix works?
 
 <div class="say small" mt-4 mr-32>
 
@@ -246,9 +246,9 @@ video: /videos/tutorial4/T4-2-NoiseFloor-Blender.mp4
 vtitle: In-band noise passes the channel filter with the signal
 ---
 
-<div class="eyebrow">The Noise Floor · Core Concept</div>
+<div class="eyebrow">The noise floor · Core concept</div>
 
-# In-Band Noise Cannot Be Filtered
+# In-band noise cannot be filtered
 
 ::right::
 
@@ -274,9 +274,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
 
-<div class="eyebrow">The Noise Floor · Problem 2</div>
+<div class="eyebrow">The noise floor · Problem 2</div>
 
-# How Small a Leak Is Enough?
+# How small a leak is enough?
 
 <img :src="'figures/tutorial4/noise-chain.svg'" class="fig mt-1" style="height: 135px" alt="Three boxes in a chain. Source: a USB 3.0 lane, 2.5 milliwatts in total at 5 gigabits per second. Path: connector and cable, coupling unknown. Receptor: Wi-Fi antenna, whose noise floor of minus 95 dBm is lifted by 20 dB.">
 
@@ -314,10 +314,10 @@ no: 3
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · The Path</div>
+<div text-sm font-semibold>Part 3 · The path</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-The metal is fine.<br><span text="[#E0A82E]">The joint leaks.</span>
+The metal is fine.<br><span>The joint leaks.</span>
 </h1>
 
 ---
@@ -327,9 +327,9 @@ video: /videos/tutorial4/T4-3-ConnectorLeak-Blender.mp4
 vtitle: A poor connector bond drives the cable shield as an antenna
 ---
 
-<div class="eyebrow">The Path</div>
+<div class="eyebrow">The path</div>
 
-# The Connector Drives the Cable
+# The connector drives the cable
 
 ::right::
 
@@ -355,9 +355,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
 
-<div class="eyebrow">The Path · Problem 3</div>
+<div class="eyebrow">The path · Problem 3</div>
 
-# Metal or Seam?
+# Metal or seam?
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-3">
 <div>
@@ -397,10 +397,10 @@ no: 4
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · The Range</div>
+<div text-sm font-semibold>Part 4 · The range</div>
 
 <h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Decibels of noise<br><span text="[#E0A82E]">are metres of range.</span>
+Decibels of noise<br><span>are metres of range.</span>
 </h1>
 
 ---
@@ -410,9 +410,9 @@ video: /videos/tutorial4/T4-4-RangeLoss-Blender.mp4
 vtitle: A higher noise floor shortens the range
 ---
 
-<div class="eyebrow">The Range</div>
+<div class="eyebrow">The range</div>
 
-# 20 dB Costs a Factor of Ten
+# 20 dB costs a factor of ten
 
 ::right::
 
@@ -438,9 +438,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
 
-<div class="eyebrow">The Range · Problem 4</div>
+<div class="eyebrow">The range · Problem 4</div>
 
-# Full Bars, Slow Wi-Fi
+# Full bars, slow Wi-Fi
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -480,9 +480,9 @@ clicks: 1
 
 <div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
 
-<div class="eyebrow">The Range · Problem 5</div>
+<div class="eyebrow">The range · Problem 5</div>
 
-# Predicting Intel's Measurement
+# Predicting Intel's measurement
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -524,11 +524,11 @@ glow: left
 clicks: 1
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+<div class="cues"><span class="cue live">Live demo · Vote</span><Countdown :seconds="60" label="predict" /></div>
 
-<div class="eyebrow">Demo · Noise Floor · Predict</div>
+<div class="eyebrow">Demo · Noise floor · Predict</div>
 
-# Copy a File, Watch Wi-Fi
+# Copy a file, watch Wi-Fi
 
 <div class="say small" mt-4 mr-32>
 
@@ -559,9 +559,9 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Think, Pair, Share</div>
+<div class="eyebrow">Think, pair, share</div>
 
-# Will the Fix Last?
+# Will the fix last?
 
 <div class="grid grid-cols-2 gap-10 mt-5">
 <div>
@@ -606,7 +606,7 @@ glow: left
 
 <div class="eyebrow">Go further with AI</div>
 
-# Check Any Link Against Any Radio
+# Check any link against any radio
 
 <div class="say small" mt-3>Have AI write a short script that shows which radio bands a digital link can disturb.</div>
 
@@ -629,20 +629,21 @@ glow: left
 </div>
 </div>
 
-<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
+<div class="ai-foot">Copilot is available with your University account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 The task itself is after the tutorial. Extension: add HDMI or PCI Express lanes and GPS at 1.575 GHz.
 -->
 
 ---
+class: tone-panel
 part: 4
 glow: right
 ---
 
 <div class="eyebrow">Summary</div>
 
-# What to Remember
+# What to remember
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
@@ -684,4 +685,4 @@ chrome: false
 
 <div class="cv-sub">Reading: Intel document 327216, USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless Devices</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>
