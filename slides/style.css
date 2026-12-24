@@ -31,7 +31,7 @@
 
   /* Course block: accent text (dark), glow (light), and the glow colour lightened for text in dark mode. */
   --accent-text: var(--dark-purple); --accent-rgb: 76 38 131;
-  --glow: var(--light-blue); --glow-text: #7FCED6; --glow-2: var(--gold);
+  --glow: var(--light-blue); --glow-text: #9DDAE0; --glow-2: var(--gold);
   --accent: var(--glow);
 
   --sand: var(--gold); --sky: var(--glow); --cyan: var(--glow);
@@ -47,12 +47,12 @@
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
 }
 
-html[data-block="1"] { --glow: var(--light-pink); --glow-text: #EFACC5; }
-html[data-block="2"] { --glow: var(--light-purple); --glow-text: #BEBBDC; }
+html[data-block="1"] { --glow: var(--light-pink); --glow-text: #F3BFD3; }
+html[data-block="2"] { --glow: var(--light-purple); --glow-text: #CECBE4; }
 html[data-block="3"] { --glow: var(--light-blue); }
-html[data-block="4"] { --glow: var(--light-green); --glow-text: #A4D299; --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
+html[data-block="4"] { --glow: var(--light-green); --glow-text: #BADCB1; --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
 html[data-block="5"] { --glow: var(--light-blue); --accent-text: var(--dark-green); --accent-rgb: 64 93 24; }
-html[data-block="6"] { --glow: var(--light-pink); --glow-text: #EFACC5; }
+html[data-block="6"] { --glow: var(--light-pink); --glow-text: #F3BFD3; }
 
 /* Dark mode: the same glow on University Blue. Press D. */
 html.dark {
@@ -74,6 +74,7 @@ html.dark {
 html.dark, html.dark body, html.dark .slidev-slide-container, html.dark .print-slide-container,
 html.dark .bg-main, html.dark .slidev-slide-content, html.dark #slide-content { background: var(--paper) !important; }
 html.dark .slidev-page .slidev-layout { background: transparent; }
+html.dark .bg.transform-gpu { opacity: 0.75; }   /* a softer glow keeps small text above 4.5:1 */
 html.dark img.fig, html.dark .cover-figure { color-scheme: dark; }
 
 /* Flat Manim clips and their stills: white becomes University Blue, ink becomes white,
