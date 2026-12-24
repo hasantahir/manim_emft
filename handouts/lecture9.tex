@@ -192,6 +192,13 @@ E_\theta = \frac{\je\eta kI_0\,\dd\ell}{4\pi r}\sin\theta\,\e^{-\je kr},\qquad H
 \label{eq:far}
 \end{equation}
 \end{keyresult}
+In air $\eta = 120\pi\,\si{\ohm}$ and $k = 2\pi/\lambda$ (the $\beta$ of Lecture~4). At right angles to the wire the magnitude is therefore
+\begin{equation}
+|E| = \frac{120\pi}{4\pi}\cdot\frac{2\pi}{\lambda}\cdot\frac{I\,\dd\ell}{r} = \frac{60\pi I\,\dd\ell}{\lambda r},
+\label{eq:shortwire}
+\end{equation}
+which is the estimate used at the start of the lecture. A peak current gives a peak field, and an rms current an rms field.
+
 Three features carry over to every antenna: the field falls as $1/r$; it is proportional to frequency through $k$ (for a given current); and its dependence on direction separates into a \emph{pattern} factor, here $\sin\theta$. The radiation intensity (power per unit solid angle) is $U = r^2\langle S\rangle\propto\sin^2\theta$: nothing along the axis, maximum broadside. Rotated about the axis, the pattern is a torus (a doughnut). The half-power points are where $\sin^2\theta = 1/2$, at $\theta = 45^\circ$ and $135^\circ$, so the half-power beamwidth is $90^\circ$.
 
 \begin{figure}[ht]
@@ -262,13 +269,19 @@ with $\theta$ measured from the loop's axis. Two things matter for EMC. First, t
 \end{deeper}
 
 \begin{example}{A short wire at \SI{100}{MHz}}
-A \SI{15}{cm} conductor carries a uniform \SI{10}{mA} (peak) at \SI{100}{MHz}. Treating it as a Hertzian dipole, find $R_\text{rad}$, $P_\text{rad}$ and the peak broadside field at \SI{3}{m}. Compare with a Class~B limit of \SI{43.5}{dB\micro V/m} at \SI{3}{m}.
+A \SI{15}{cm} conductor carries a uniform \SI{10}{mA} (peak) at \SI{100}{MHz}. Treating it as a Hertzian dipole, find $R_\text{rad}$, $P_\text{rad}$ and the peak broadside field at \SI{3}{m}. Compare with the CISPR~32 Class~B limit of \SI{40}{dB\micro V/m} at \SI{3}{m}.
 
 \solution $\lambda = \SI{3}{m}$, so $\dd\ell/\lambda = 0.05$ and $R_\text{rad} = 80\pi^2(0.05)^2 = \SI{1.97}{\ohm}$. Then $P_\text{rad} = \frac12(0.01)^2(1.97) = \SI{99}{\micro W}$. At \SI{3}{m}, $kr = 6.3$: far field. From~\eqref{eq:far},
 \[
 |E| = \frac{\eta kI_0\,\dd\ell}{4\pi r} = \frac{377\times2.09\times0.01\times0.15}{4\pi\times3} = \SI{31}{mV/m} = \SI{90}{dB\micro V/m}.
 \]
-That is about \SI{46}{dB} over the limit from a tenth of a milliwatt. Real emissions are smaller because the return current usually runs close by and its field nearly cancels (Lecture~10), but the scale is the lesson: very small currents on unintended antennas break emission limits.
+That is about \SI{50}{dB} over the limit from a tenth of a milliwatt. Real emissions are smaller because the return current usually runs close by and its field nearly cancels, but the scale is the lesson: very small currents on unintended antennas break emission limits.
+\end{example}
+
+\begin{example}{The same wire with its return current}
+The return current flows in the opposite direction at a distance $s = \SI{1.6}{mm}$. How much field is left at \SI{30}{MHz} and \SI{3}{m}, for \SI{10}{mA} (rms)?
+
+\solution The two fields are opposite and differ only by the phase $ks$ of the extra distance, so in the plane of the pair $|E_\text{pair}| = |1 - \e^{-\je ks}|\,|E| \approx ks\,|E|$. The trace alone gives, from~\eqref{eq:shortwire}, $|E| = \SI{9.4}{mV/m} = \SI{79.5}{dB\micro V/m}$. With $ks = 2\pi(0.0016)/10 = 0.0010$ the pair gives \SI{60}{dB} less, \SI{19.5}{dB\micro V/m}, which is \SI{20}{dB} below the limit. Both $|E|$ and $ks$ grow with frequency, so the field of the pair grows as $f^2$.
 \end{example}
 
 %======================================================================

@@ -2,7 +2,7 @@
 // They run only on the active slide, stand still for people who asked their system for reduced
 // motion, and can be paused (WCAG 2.2.2). In print the figures show arrows instead of moving dots.
 import { useIsSlideActive, useNav } from '@slidev/client'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 
 export function useMotion(svg: Ref<SVGSVGElement | null>) {
@@ -22,4 +22,27 @@ export function useMotion(svg: Ref<SVGSVGElement | null>) {
     wanted.value = !wanted.value
   }
   return { wanted, still, toggle, isPrintMode }
+}
+
+// A clock in seconds for figures that are drawn from a formula. It runs only on the active slide and
+// stands at `at` in print, for reduced motion and before the figure is started.
+export function useClock(at = 0) {
+  const active = useIsSlideActive()
+  const { isPrintMode } = useNav()
+  const wanted = ref(true)
+  const t = ref(at)
+  let raf = 0
+  const still = computed(() => isPrintMode.value || !wanted.value)
+  const run = () => {
+    cancelAnimationFrame(raf)
+    if (!active.value || still.value) return
+    let last = performance.now()
+    const step = (now: number) => { t.value += Math.min(0.1, (now - last) / 1000); last = now; raf = requestAnimationFrame(step) }
+    raf = requestAnimationFrame(step)
+  }
+  onMounted(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) wanted.value = false; run() })
+  onUnmounted(() => cancelAnimationFrame(raf))
+  watch([active, still], run, { flush: 'post' })
+  function toggle(e: MouseEvent) { if (e.detail > 0) (e.currentTarget as HTMLElement).blur(); wanted.value = !wanted.value }
+  return { t, wanted, still, toggle, isPrintMode }
 }

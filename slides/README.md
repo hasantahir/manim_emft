@@ -9,7 +9,7 @@ Manim and Blender animations of this repository.
 |---|---|---|---|---|
 | Lecture 1: Introduction to EMC | `lecture1.md` | 22 | 2 | `l1` |
 | Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 18 | 4 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 18 | 1 | `l3` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 19 | 1 | `l3` |
 | Lecture 4: Plane waves in lossless media | `lecture4.md` | 18 | 2 | `l4` |
 | Lecture 5: Lossy media and skin depth | `lecture5.md` | 16 | 1 | `l5` |
 | Lecture 6: Reflection and shielding | `lecture6.md` | 18 | 2 | `l6` |
@@ -18,7 +18,7 @@ Manim and Blender animations of this repository.
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
 | Lecture 8: Smith chart and matching | `lecture8.md` | 17 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 17 | 2 | `l9` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 20 | 2 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 18 | 2 | `l10` |
 | Tutorial 4: USB 3.0 meets Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
