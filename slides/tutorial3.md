@@ -594,7 +594,6 @@ glow: left
 -->
 
 ---
-class: tone-panel
 part: 4
 glow: right
 ---

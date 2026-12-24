@@ -522,7 +522,6 @@ Click into the notebook to use it; PageDown/PageUp still change slides, Escape r
 -->
 
 ---
-class: tone-panel
 part: 4
 glow: right
 ---

@@ -696,7 +696,6 @@ Lectures 6 and 8 calculate reflections. Lectures 1 and 2 calculate the coupling.
 -->
 
 ---
-class: tone-panel
 part: 4
 glow: left
 ---
