@@ -37,7 +37,7 @@ export function useClock(at = 0) {
     cancelAnimationFrame(raf)
     if (!active.value || still.value) return
     let last = performance.now()
-    const step = (now: number) => { t.value += Math.min(0.1, (now - last) / 1000); last = now; raf = requestAnimationFrame(step) }
+    const step = (now: number) => { t.value += Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; raf = requestAnimationFrame(step) }
     raf = requestAnimationFrame(step)
   }
   onMounted(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) wanted.value = false; run() })
@@ -57,7 +57,7 @@ export function useTween(target: () => number, ms = 1100) {
     if (isPrintMode.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.value = to; return }
     const from = v.value, t0 = performance.now()
     const step = (now: number) => {
-      const p = Math.min(1, (now - t0) / ms)
+      const p = Math.max(0, Math.min(1, (now - t0) / ms)) // the first frame can carry a time before t0
       v.value = from + (to - from) * (1 - (1 - p) ** 3)
       if (p < 1) raf = requestAnimationFrame(step)
     }
