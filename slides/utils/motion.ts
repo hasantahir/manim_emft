@@ -46,3 +46,23 @@ export function useClock(at = 0) {
   function toggle(e: MouseEvent) { if (e.detail > 0) (e.currentTarget as HTMLElement).blur(); wanted.value = !wanted.value }
   return { t, wanted, still, toggle, isPrintMode }
 }
+
+// A number that glides to its target whenever the target changes. It jumps in print and for reduced motion.
+export function useTween(target: () => number, ms = 1100) {
+  const { isPrintMode } = useNav()
+  const v = ref(target())
+  let raf = 0
+  watch(target, (to) => {
+    cancelAnimationFrame(raf)
+    if (isPrintMode.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.value = to; return }
+    const from = v.value, t0 = performance.now()
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / ms)
+      v.value = from + (to - from) * (1 - (1 - p) ** 3)
+      if (p < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+  })
+  onUnmounted(() => cancelAnimationFrame(raf))
+  return v
+}

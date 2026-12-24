@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Power of the 2.4 GHz radio at the antenna: Z_L = 20 + j40 ohm on a 50 ohm cable,
+  % The two shares are question marks: students calculate them.
+  \node[box, minimum width=2.1cm, minimum height=1.7cm, font=\sffamily\bfseries\large] (r) at (0,0) {radio};
+  \node[lbl] at (0,-1.3) {2.4 GHz, 50 $\Omega$};
+  \draw[line width=1.4pt] (1.05,0.16) -- (6.2,0.16) (1.05,-0.16) -- (6.2,-0.16);
+  \node[lbl] at (3.6,-0.55) {50 $\Omega$ cable};
+  \draw[line width=1.6pt] (6.2,-0.16) -- (6.55,-0.16) -- (6.55,-0.75) (6.33,-0.75) -- (6.77,-0.75) (6.42,-0.88) -- (6.68,-0.88);
+  \draw[line width=2.4pt] (6.2,0.16) -- (6.55,0.16) -- (6.55,1.75);
+  \node[lbl, anchor=west] at (6.95,-0.5) {antenna\\$20 + j40\ \Omega$};
+  \draw[gold, line width=5pt, -{Stealth[length=13pt,width=13pt]}] (1.6,1.9) -- node[above=3pt, lbl, font=\sffamily\bfseries\large] {100\%} (5.7,1.9);
+  \draw[gold, line width=2.4pt, -{Stealth[length=9pt]}] (5.7,1.05) -- node[above=0pt, lbl, font=\sffamily\bfseries\large] {?} (1.6,1.05);
+  \foreach \a in {25,5,-15} \draw[gold, line width=2pt, -{Stealth[length=8pt]}] ($(6.75,1.35)+(\a:0.3)$) -- ($(6.75,1.35)+(\a:1.7)$);
+  \node[lbl, font=\sffamily\bfseries\large, anchor=west] at (8.6,1.5) {?};
+  \node[lbl, anchor=west] at (8.6,1.0) {radiated};
+\end{tikzpicture}
+\end{document}

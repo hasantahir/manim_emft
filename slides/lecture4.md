@@ -6,6 +6,7 @@ info: |
   intrinsic impedance and power density, used to find the power behind the emissions limit.
   Hasan T Abbas, University of Glasgow.
 block: 3
+text: large
 lectureTag: 'ENG3023 · Lecture 4'
 parts: ['The wave equation', 'Plane waves', 'Impedance and power']
 highlighter: shiki
@@ -29,20 +30,20 @@ chrome: false
 
 <h1 class="cv-title">Plane waves in <span>lossless media</span></h1>
 
-<div class="cv-sub">Lecture 4: How strong is the field at the emissions limit?</div>
+<div class="cv-sub">Lecture 4: How much power is behind the emissions limit?</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: how much power does a product radiate when its field is exactly at the limit?
 
-- 0:00 to 0:03  The problem: the power behind 100 microvolts per metre.
-- 0:03 to 0:12  From two curl equations to one wave equation.
-- 0:12 to 0:29  Plane waves: why they are a good model, TEM, wavelength, experiment with polarisation.
-- 0:29 to 0:48  Impedance, Poynting vector, a Wi-Fi router and our product, the near field.
-- 0:48 to 0:50  Summary and link to Lecture 5.
+- 0:00 to 0:03  The question: the power behind 100 microvolts per metre.
+- 0:03 to 0:12  From two curl equations to one wave equation, and the speed of light.
+- 0:12 to 0:26  Plane waves: why they are a good model, TEM, wavelength on a board, experiment with polarisation.
+- 0:26 to 0:46  Impedance, Poynting vector, a Wi-Fi router, 3 nW at the limit, the near field.
+- 0:46 to 0:50  Results and the question for Lecture 5.
 
-If time runs short, show the near-field slide without discussion; Lecture 6 uses the result again.
+If time runs short, show the near-field slide without discussion; Lecture 6 uses the result again. All derivations are in the handout.
 -->
 
 ---
@@ -51,19 +52,19 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Problem · The emissions limit</div>
+<div class="eyebrow">The question · A product exactly at the limit</div>
 
-# Field and power at the limit
+# How much power does it radiate?
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
-<img :src="'figures/lecture4/limit-sphere.svg'" class="fig" style="height: 345px" alt="A small product at the centre of a sphere of radius 3 m radiates power P equally in every direction. On the sphere the electric field is 100 microvolts per metre, which is the emissions limit of 40 dB microvolts per metre.">
+<img :src="'figures/lecture4/limit-sphere.svg'" class="fig" style="height: 340px" alt="A small product at the centre of a sphere of radius 3 m radiates power P equally in every direction. On the sphere the electric field is 100 microvolts per metre, which is the emissions limit of 40 dB microvolts per metre.">
 </div>
-<div text-lg>
+<div>
 
-At $3\ \text{m}$ and $30\ \text{MHz}$ the limit is $40\ \text{dB}\mu\text{V/m}$, which is $100\ \mu\text{V/m}$. Our product is above it.
+At $3\ \text{m}$ and $30\ \text{MHz}$ the limit is $100\ \mu\text{V/m}$.
 
-**How much power does a product radiate when it is exactly at the limit?**
+**The total radiated power is**
 
 <div class="mt-4">
 <Predict :mono="false" :options="['3 milliwatts', '3 microwatts', '3 nanowatts']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
@@ -73,7 +74,7 @@ At $3\ \text{m}$ and $30\ \text{MHz}$ the limit is $40\ \text{dB}\mu\text{V/m}$,
 
 <!--
 Clock 0:00 to 0:03 (3 min).
-Vote by hand, then leave the answer open until the end of the lecture if you prefer; the reveal is one click.
+Vote by hand and write the numbers on the board. Do not click; the class will calculate the answer.
 Assume that the product radiates equally in every direction. A real product does not, but the answer keeps the right order of magnitude.
 To find it we need three things: that fields travel as waves, how E and H are related in a wave, and how much power a wave carries. These are the three parts of the lecture.
 -->
@@ -87,21 +88,21 @@ vtitle: Coupling of E and H in a wave
 
 <div class="eyebrow">The wave equation · Two curl equations</div>
 
-# Coupling of E and H in a wave
+# Each field drives the other forward
 
 ::right::
 
 <div class="label">What to watch</div>
 
-A solution of the two curl equations in small steps. Where <span class="hfield">$\vec{H}$</span> changes along $z$, <span class="efield">$\vec{E}$</span> changes in time. Where <span class="efield">$\vec{E}$</span> changes along $z$, <span class="hfield">$\vec{H}$</span> changes in time.
+Where <span class="hfield">$\vec{H}$</span> changes along $z$, <span class="efield">$\vec{E}$</span> changes in time. Where <span class="efield">$\vec{E}$</span> changes along $z$, <span class="hfield">$\vec{H}$</span> changes in time.
 
 <div class="label" mt-4>Why it matters</div>
 
-Neither field can propagate alone. A fast clock edge on a board produces both, and they propagate away from the board together.
+A fast clock edge produces both fields, and they leave the board **together**.
 
 <!--
 Clock 0:03 to 0:05 (2 min).
-Play once without talking. These are the two curl equations at the end of Lecture 3, with sigma set to zero.
+Play once without talking. These are the two curl equations at the end of Lecture 3, with sigma set to zero, solved in small steps.
 The step-by-step update is the Yee scheme (finite-difference time domain, FDTD) used in commercial field solvers such as CST Studio Suite.
 -->
 
@@ -111,38 +112,32 @@ glow: right
 clicks: 5
 ---
 
-<div class="eyebrow">The wave equation · Derivation</div>
+<div class="eyebrow">The wave equation · Derivation without sources or losses</div>
 
-# Deriving the wave equation
-
-<div class="muted" text-sm mt-1>
-
-Assume a homogeneous, linear, isotropic, lossless medium without sources ($\rho_v = 0$, $\vec{J} = 0$, $\sigma = 0$, constant $\mu, \varepsilon$).
-
-</div>
+# Two curl equations give one wave
 
 <div class="deriv">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$\nabla\times(\nabla\times\vec{E}) = -\mu\frac{\partial}{\partial t}(\nabla\times\vec{H})$$
+$$\nabla\times\nabla\times\vec{E} = -\mu\frac{\partial}{\partial t}(\nabla\times\vec{H})$$
 
 </div>
 <div class="dwhy">
 
-**1. Take the curl of Faraday's law** to prepare to eliminate $\vec{H}$
+**1. Take the curl of Faraday's law**, to remove $\vec{H}$
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$\nabla\times(\nabla\times\vec{E}) = -\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}$$
+$$\nabla\times\nabla\times\vec{E} = -\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}$$
 
 </div>
 <div class="dwhy">
 
-**2. Substitute Maxwell–Ampère** ($\nabla\times\vec{H} = \varepsilon\,\partial\vec{E}/\partial t$)
+**2. Substitute** $\nabla\times\vec{H} = \varepsilon\,\partial\vec{E}/\partial t$
 
 </div>
 </div>
@@ -154,35 +149,92 @@ $$\nabla(\underbrace{\nabla\cdot\vec{E}}_{=\,0}) - \nabla^2\vec{E} = -\mu\vareps
 </div>
 <div class="dwhy">
 
-**3. Vector identity** $\nabla\times\nabla\times\vec{E} \equiv \nabla(\nabla\cdot\vec{E}) - \nabla^2\vec{E}$, with $\nabla\cdot\vec{E} = 0$
+**3. Vector identity:** there is no charge, so $\nabla\cdot\vec{E} = 0$
 
 </div>
 </div>
 <div v-click="4" class="dstep">
 <div class="dmath">
 
-$$\nabla^2\vec{E} - \mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2} = 0 \qquad\left(\text{phasor: }\nabla^2\tilde{\vec{E}} + \beta^2\tilde{\vec{E}} = 0\right)$$
+$$\nabla^2\vec{E} = \mu\varepsilon\,\frac{\partial^2\vec{E}}{\partial t^2}$$
 
 </div>
 <div class="dwhy">
 
-**4. Uncoupled 2nd-order wave equation** (and Helmholtz equation with $\beta = \omega\sqrt{\mu\varepsilon}$); $\vec{H}$ obeys the same law
+**4. The wave equation:** the same equation holds for $\vec{H}$
 
 </div>
 </div>
-<div v-click="5" class="dcheck">
+</div>
 
-**Speed check:** comparing with $\nabla^2 F - \frac{1}{u^2}\frac{\partial^2 F}{\partial t^2} = 0$ gives $u = \dfrac{1}{\sqrt{\mu\varepsilon}}$. In free space, $c = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}} = \mathbf{2.998\times 10^8\ \text{m/s}}$. Two constants measured on a laboratory bench give the speed of light.
+<div v-click="5" class="dcheck mt-2">
+
+**Compare** with the standard wave equation, $\nabla^2 F = \dfrac{1}{u^2}\dfrac{\partial^2 F}{\partial t^2}$: the speed is $u = 1/\sqrt{\mu\varepsilon}$.
+
+</div>
+
+<!--
+Clock 0:05 to 0:10 (5 min).
+Go slowly. Ask at line 1 why we take the curl: we want an equation with E alone.
+At line 3, point out where the assumption of no charge is used.
+The price for separating E and H is a second derivative.
+In phasor form: the Laplacian of E plus beta squared E is zero, with beta = omega times the square root of mu epsilon.
+Reading: Paul et al. App. B, sections B.5 and B.6.1.
+-->
+
+---
+part: 1
+glow: left
+clicks: 1
+class: task
+transition: view-transition
+---
+
+<div class="eyebrow">The wave equation · On your own, 1 minute</div>
+
+# How fast is this wave in free space?
+
+<div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-7 items-start">
+<div class="try">
+
+$\mu_0 = 4\pi\times 10^{-7}\ \text{H/m}$
+
+$\varepsilon_0 = 8.85\times 10^{-12}\ \text{F/m}$
+
+**Calculate** $u = 1/\sqrt{\mu_0\varepsilon_0}$.
+
+</div>
+<div v-click="1" class="answers">
+
+$u = 3.00\times 10^8\ \text{m/s}$
+
+That is <span class="carry font-bold">300 000 km/s</span>
 
 </div>
 </div>
 
 <!--
-Clock 0:05 to 0:12 (7 min).
-Go slowly. Ask at line 1 why we take the curl: we want an equation with E alone.
-At line 3, point out where the assumption of no charge is used: div E = 0.
-The price for separating E and H is a second derivative.
-Reading: Paul et al. App. B, sections B.5 and B.6.1.
+Clock 0:10 to 0:11 (1 min).
+Most students know the number. Wait until somebody says what it is.
+-->
+
+---
+layout: hero
+chrome: false
+---
+
+<h1 class="hero-title"><span class="hero-num carry" style="font-size: 9.4rem">300 000<small>km/s</small></span> from two constants on a laboratory bench</h1>
+
+<div class="hero-sub">
+
+$1/\sqrt{\mu_0\varepsilon_0}$ is the speed of light.
+
+</div>
+
+<!--
+Clock 0:11 to 0:12 (1 min).
+The exact value is 299 792 km/s. One constant comes from forces between currents, the other from forces between charges. Nobody measured light to find it.
+Maxwell concluded that light is an electromagnetic wave.
 -->
 
 ---
@@ -192,27 +244,28 @@ glow: left
 
 <div class="eyebrow">Plane waves · The model</div>
 
-# The plane-wave approximation
+# Far away, a wave looks flat
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-9 mt-3 items-center">
 <div>
 <img :src="'figures3d/lecture4/plane-spherical-3d.webp'" class="fig" style="height: 340px" alt="A 3D view of spherical wavefronts spreading from a point source, drawn as grey caps one wavelength apart. Near the source they are strongly curved; far away they are almost flat. On the outer wavefronts a red E arrow, a blue H arrow and a dark arrow for the direction of travel are at right angles.">
 </div>
-<div text-lg>
+<div>
 
-A real source radiates **spherical** waves. Far away, a small patch of the sphere is almost flat.
+A real source radiates **spherical** waves. A small patch of a large sphere is almost flat.
 
-A **uniform plane wave** is the model for this patch. Its fields depend only on $z$ and $t$:
+The **uniform plane wave** is the model for this patch. It depends only on $z$ and $t$.
 
-$$\frac{\partial}{\partial x} = \frac{\partial}{\partial y} = 0$$
+<div class="dcheck mt-5">
 
-At $3\ \text{m}$ from a $2.4\ \text{GHz}$ router we are $24$ wavelengths away, so the model is very good.
+$3\ \text{m}$ from a $2.4\ \text{GHz}$ router is $24$ wavelengths away.
 
+</div>
 </div>
 </div>
 
 <!--
-Clock 0:12 to 0:15 (3 min).
+Clock 0:12 to 0:14 (2 min).
 No real source makes an infinite plane wave. The model describes what a receiver sees locally.
 At 30 MHz and 3 m we are only 0.3 wavelengths away. The model is then rougher; we return to this in the near-field slide.
 -->
@@ -225,62 +278,62 @@ clicks: 4
 
 <div class="eyebrow">Plane waves · Derivation</div>
 
-# Transverse nature of plane waves
+# No field along the direction of travel
 
 <div class="deriv">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$\nabla\times\vec{F} \;\longrightarrow\; \hat{z}\times\frac{\partial\vec{F}}{\partial z} \qquad\left(\frac{\partial}{\partial x} = \frac{\partial}{\partial y} = 0\right)$$
+$$\nabla\times\vec{H} \;\longrightarrow\; \hat{z}\times\frac{\partial\vec{H}}{\partial z}$$
 
 </div>
 <div class="dwhy">
 
-**1. 1D simplification:** with no $x,y$ variation, $\nabla \to \hat{z}\,\partial/\partial z$
+**1. Only $z$ counts:** nothing changes along $x$ and $y$
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$\hat{z}\cdot\!\left(\hat{z}\times\frac{\partial\vec{H}}{\partial z}\right) = 0 = \varepsilon\frac{\partial E_z}{\partial t} \;\implies\; E_z = 0,\; H_z = 0$$
+$$0 = \varepsilon\,\frac{\partial E_z}{\partial t} \;\implies\; E_z = 0, \quad H_z = 0$$
 
 </div>
 <div class="dwhy">
 
-**2. Dot with $\hat{z}$:** a changing field along $z$ is not possible, so the wave is transverse (**TEM**)
+**2. The $z$ component:** $\hat{z}\times$ anything is at right angles to $\hat{z}$
 
 </div>
 </div>
 <div v-click="3" class="dstep">
 <div class="dmath">
 
-$$\frac{d\tilde{E}_x}{dz} = -j\omega\mu\tilde{H}_y, \qquad \frac{d\tilde{H}_y}{dz} = -j\omega\varepsilon\tilde{E}_x \;\implies\; \frac{d^2\tilde{E}_x}{dz^2} + \beta^2\tilde{E}_x = 0$$
+$$\frac{d^2\tilde{E}_x}{dz^2} + \beta^2\tilde{E}_x = 0, \qquad \beta = \omega\sqrt{\mu\varepsilon}$$
 
 </div>
 <div class="dwhy">
 
-**3. Choose $\vec{E} = \hat{x}E_x(z)$:** coupled 1D phasor equations reduce to the 1D Helmholtz ODE ($\beta = \omega\sqrt{\mu\varepsilon}$)
+**3. Choose $\vec{E}$ along $\hat{x}$:** one simple equation is left
 
 </div>
 </div>
 <div v-click="4" class="dstep">
 <div class="dmath">
 
-$$\tilde{E}_x(z) = \underbrace{E_0^+ e^{-j\beta z}}_{\text{forward } (+z)} + \underbrace{E_0^- e^{+j\beta z}}_{\text{backward } (-z)}$$
+$$\tilde{E}_x = \underbrace{E_0^+ e^{-j\beta z}}_{\text{forward}} + \underbrace{E_0^- e^{+j\beta z}}_{\text{backward}}$$
 
 </div>
 <div class="dwhy">
 
-**4. General solution:** two independent travelling waves (in time: $E_0^+\cos(\omega t - \beta z)$ moves in $+z$)
+**4. Two waves:** in time, $\cos(\omega t - \beta z)$ moves forward
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:15 to 0:21 (6 min).
-Line 2 is the proof: z-hat cross anything is perpendicular to z, so its dot product with z-hat is zero.
+Clock 0:14 to 0:18 (4 min).
+Line 2 is the proof that the wave is transverse (TEM). A field that oscillates cannot have a part that never changes, so that part is zero.
 Line 3 is an ordinary differential equation that they solved in second year.
 Reading: Paul et al. App. B, section B.6.1.
 -->
@@ -290,35 +343,31 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Plane waves · Space and time</div>
+<div class="eyebrow">Plane waves · Speed and wavelength</div>
 
-# Phase velocity and wavelength
+# On a board the wave is half as long
 
-<div class="mt-1 text-center">
-<img :src="'figures3d/lecture4/plane-wave-3d.webp'" class="fig" style="height: 215px" alt="A 3D view of a uniform plane wave over two wavelengths. Red electric field arrows oscillate vertically and blue magnetic field arrows horizontally, in phase and at right angles to each other and to the direction of travel. Two grey outlines mark wavefronts one wavelength apart.">
+<div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
+<WaveRun />
+<div>
+
+$$u = \frac{c}{\sqrt{\varepsilon_r}}, \qquad \lambda = \frac{u}{f}$$
+
+At $2.4\ \text{GHz}$ in FR-4 ($\varepsilon_r = 4.4$) the wave needs twice the time.
+
+<div class="dcheck mt-5">
+
+A $3\ \text{cm}$ trace is already $\lambda/2$ long. At $30\ \text{MHz}$ in air, $\lambda = 10\ \text{m}$.
+
 </div>
-
-<div class="grid grid-cols-2 gap-10 mt-3">
-<div text-base>
-
-A point of constant phase, $\omega t - \beta z = \text{const}$, moves at the phase velocity:
-
-$$u_p = \frac{\omega}{\beta} = \frac{1}{\sqrt{\mu\varepsilon}} = \frac{c}{\sqrt{\mu_r\varepsilon_r}}, \qquad \lambda = \frac{2\pi}{\beta} = \frac{u_p}{f}$$
-
-</div>
-<div text-base>
-
-**In FR-4** ($\varepsilon_r = 4.4$) at $2.4\ \text{GHz}$, $\lambda$ falls from $12.5\ \text{cm}$ in air to $6.0\ \text{cm}$. A $3\ \text{cm}$ trace is already $\lambda/2$ long.
-
-**In air** at $30\ \text{MHz}$, $\lambda = 10\ \text{m}$.
-
 </div>
 </div>
 
 <!--
-Clock 0:21 to 0:25 (4 min).
-Read the picture first: E is red and vertical, H is blue and horizontal, and they peak at the same places. The two grey frames are one wavelength apart.
-Then the numbers. A trace on a board has air on one side, so its effective permittivity is lower, about 3.2; Lecture 3 used that value.
+Clock 0:18 to 0:21 (3 min).
+Follow the two dots: each sits on a crest. Both waves have the same frequency, so both dots make one wavelength in the same time.
+A point of constant phase, omega t minus beta z, moves at omega over beta.
+A trace on a board has air on one side, so its effective permittivity is lower, about 3.2; Lecture 3 used that value.
 Lab 2: they measure a wavelength on a cable and see the same slowing.
 -->
 
@@ -329,21 +378,21 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Plane waves · Experiment</div>
+<div class="eyebrow">Plane waves · Experiment with polarisation</div>
 
-# Polarisation and a wire grid
+# Can a wire grid bring the signal back?
 
-<div class="say small" mt-4>
+<div class="mt-2">
 
-A $10\ \text{GHz}$ transmitter and receiver are crossed at 90°, and the meter reads zero. We insert a wire grid between them, with its wires at <span class="mark">45°</span>.
+The two horns are crossed, and the meter reads zero. We add a wire grid at <span class="mark">45°</span>.
 
 </div>
 
-<div class="grid grid-cols-[1fr_1.45fr] gap-4 mt-3 items-start">
+<div class="grid grid-cols-[1fr_1.45fr] gap-6 mt-3 items-center">
 <div>
-<div class="label">What does the meter show?</div>
-<div class="mt-3">
-<Predict :mono="false" :options="['Still zero', 'A signal', 'More than without crossing']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<div class="label">The meter shows</div>
+<div class="mt-2">
+<Predict :mono="false" :options="['still zero', 'a signal', 'the full signal']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
 <div class="relative" style="height: 212px">
@@ -352,20 +401,24 @@ A $10\ \text{GHz}$ transmitter and receiver are crossed at 90°, and the meter r
 </div>
 </div>
 
-<div class="try mt-1" text-base>
+<div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-3 items-start">
+<div class="try" text-base>
 
-**Meter reading** &nbsp; horns parallel: ______ &nbsp;&nbsp; horns crossed: ______ &nbsp;&nbsp; crossed, grid at 45°: ______
+**Meter:** parallel ____ crossed ____ grid ____
 
 </div>
-<div v-click="1" class="mt-2" style="font-size: 0.95rem; line-height: 1.4">
+<div v-click="1" text-base>
 
-The grid passes only the part of $\vec{E}$ perpendicular to its wires. That part, $E\cos 45°$, has a component along the receiver: $E\cos 45°\cos 45° = 0.5E$. **In an emissions test** the antenna measures both polarisations for the same reason.
+The grid passes $E\cos 45°$, and the receiver takes $\cos 45°$ of it: **half the field**.
 
+</div>
 </div>
 
 <!--
-Clock 0:25 to 0:29 (4 min).
+Clock 0:21 to 0:26 (5 min).
 Vote first, then run the demo. Then turn the wires vertical and horizontal: both give zero.
+The grid passes only the part of E perpendicular to its wires.
+In an emissions test the antenna measures both polarisations for the same reason.
 Kit: 10.5 GHz microwave set from Physics (warm it up for 10 minutes), horns 50 to 60 cm apart, wire grid half way. A square-law meter shows about one quarter of the parallel reading (half the field, 6 dB less power). Keep metal 50 cm away from the beam, and do not look into the horn at close range.
 -->
 
@@ -375,58 +428,60 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Impedance and power · Derivation</div>
+<div class="eyebrow">Impedance and power · Intrinsic impedance</div>
 
-# Intrinsic impedance
+# In a wave, E divided by H is 377 Ω
 
 <div class="deriv">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$\tilde{E}_x^+(z) = E_0^+ e^{-j\beta z} \;\implies\; \frac{d\tilde{E}_x^+}{dz} = -j\beta E_0^+ e^{-j\beta z}$$
+$$\frac{d\tilde{E}_x}{dz} = -j\beta\,\tilde{E}_x = -j\omega\mu\,\tilde{H}_y$$
 
 </div>
 <div class="dwhy">
 
-**1. Differentiate forward wave** and substitute into 1D Faraday's law $d\tilde{E}_x/dz = -j\omega\mu\tilde{H}_y$
+**1. Faraday's law** for the forward wave $e^{-j\beta z}$
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$\tilde{H}_y^+(z) = \frac{\beta}{\omega\mu}\tilde{E}_x^+(z) = \frac{\tilde{E}_x^+(z)}{\eta}, \qquad \eta \equiv \sqrt{\frac{\mu}{\varepsilon}}$$
+$$\frac{\tilde{E}_x}{\tilde{H}_y} = \frac{\omega\mu}{\beta} = \sqrt{\frac{\mu}{\varepsilon}} \equiv \eta$$
 
 </div>
 <div class="dwhy">
 
-**2. Solve for $\tilde{H}_y^+$:** $\vec{E}$ and $\vec{H}$ are **in phase**, with a fixed ratio $\eta$ in $\Omega$
+**2. A fixed ratio**, and both fields are in phase
 
 </div>
 </div>
 <div v-click="3" class="dstep">
 <div class="dmath">
 
-$$\tilde{E}_x^-(z) = E_0^- e^{+j\beta z} \;\implies\; \tilde{H}_y^-(z) = -\frac{\tilde{E}_x^-(z)}{\eta}$$
+$$\tilde{H}_y^- = -\frac{\tilde{E}_x^-}{\eta}$$
 
 </div>
 <div class="dwhy">
 
-**3. Backward wave:** the derivative gives $+j\beta$, so $\vec{H}$ changes sign
+**3. Backward wave:** $+j\beta$ changes the sign of $\vec{H}$
 
 </div>
 </div>
-<div v-click="4" class="dcheck">
-
-**Numbers to remember:** free space $\eta_0 = \sqrt{\mu_0/\varepsilon_0} = \mathbf{376.7 \approx 377\ \Omega}$ (or $120\pi\ \Omega$). In FR-4 ($\varepsilon_r = 4.4$), $\eta = 377/\sqrt{4.4} = \mathbf{180\ \Omega}$. Lecture 6 uses the minus sign of the backward wave to calculate reflection.
-
 </div>
+
+<div v-click="4" class="dcheck mt-4">
+
+**Two values:** $\eta_0 = \sqrt{\mu_0/\varepsilon_0} = 377\ \Omega$ in air, and $377/\sqrt{4.4} = 180\ \Omega$ in FR-4.
+
 </div>
 
 <!--
-Clock 0:29 to 0:34 (5 min).
-377 ohms is not a resistance: nothing heats up. It is the ratio of E to H in a wave, in the same way that voltage and current have a ratio in a circuit.
+Clock 0:26 to 0:30 (4 min).
+377 ohms is not a resistance: nothing heats up. It is the ratio of E to H in a wave, in the same way that voltage and current have a ratio in a circuit. 120 pi is a good approximation.
 If we measure E in the far field, we also know H. This is why an emissions test measures only one of them.
+Lecture 6 uses the minus sign of the backward wave to calculate reflection.
 Reading: Paul et al. App. B, section B.6.1; Ott (2009) section 6.1.
 -->
 
@@ -439,28 +494,36 @@ class: task
 
 <div class="eyebrow">Impedance and power · Direction of travel</div>
 
-# H field of a backward wave
+# Which way does H point?
 
-<div class="say small" mt-4>
+<div class="say small mt-4">
 
-A uniform plane wave in air travels in the **$-\hat{z}$** direction. At one instant, its electric field points along **$+\hat{x}$**. Which way does its magnetic field $\vec{H}$ point?
+A wave travels along $-\hat{z}$. At this moment $\vec{E}$ points along $+\hat{x}$.
 
 </div>
 
-<div class="grid grid-cols-[1fr_1.1fr] gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['+y', '-y', '+z', '-z']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
+<div class="grid grid-cols-[1fr_1.2fr] gap-12 mt-7 items-start">
+<div>
+<div class="label">The magnetic field points along</div>
+<div class="mt-3">
+<Predict :mono="false" :options="['+y', '−y', '+z', '−z']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
+</div>
+<div v-click="1" class="dcheck">
 
-Power flows in the direction of $\vec{E}\times\vec{H}$.
+$\vec{E}\times\vec{H}$ gives the direction of travel:
 
-$\hat{x}\times(-\hat{y}) = -\hat{z}$, so $\vec{H}$ points along $-\hat{y}$. If the direction of travel is reversed and $\vec{E}$ stays the same, $\vec{H}$ must reverse.
+$$\hat{x}\times(-\hat{y}) = -\hat{z}$$
+
+A wave in the other direction has the other $\vec{H}$.
 
 </div>
 </div>
 
 <!--
-Clock 0:34 to 0:36 (2 min).
-Give everyone time to use the right hand. E cross H always gives the direction of travel.
+Clock 0:30 to 0:32 (2 min).
+Give everyone time to use the right hand.
+C and D cannot be right: the previous part showed that there is no field along the direction of travel.
 -->
 
 ---
@@ -472,97 +535,75 @@ vtitle: The Poynting vector
 
 <div class="eyebrow">Impedance and power · The Poynting vector</div>
 
-# The Poynting vector
+# Power always flows forward
 
 ::right::
 
-$$\vec{S}(t) = \vec{E}(t)\times\vec{H}(t) \quad\left[\text{W/m}^2\right]$$
+$$\vec{S} = \vec{E}\times\vec{H} \quad\left[\text{W/m}^2\right]$$
 
-<div class="label" mt-3>What to watch</div>
+<div class="label" mt-4>What to watch</div>
 
-$\vec{E}$ and $\vec{H}$ change sign together, so $\vec{E}\times\vec{H}$ always points in the direction of propagation.
+$\vec{E}$ and $\vec{H}$ change sign together, so $\vec{S}$ does **not** change its direction.
 
-<div class="label" mt-3>Time-average power density</div>
+<div class="label" mt-4>For rms values</div>
 
-$$\vec{S}_{\text{av}} = \frac{1}{2}\operatorname{Re}\!\left(\tilde{\vec{E}}\times\tilde{\vec{H}}^*\right) = \hat{z}\,\frac{|E_0|^2}{2\eta}$$
-
-<div class="label" mt-3>Fields add, powers do not</div>
-
-Maxwell's equations are **linear**, but power depends on $E^2$. Two equal fields in phase give twice the field and **four times** the power, $+6\ \text{dB}$.
+$$S = \frac{E^2}{\eta}$$
 
 <!--
-Clock 0:36 to 0:38 (2 min).
-Play once without talking. The 6 dB is a real case: in the emissions chamber the wave reflected by the floor can add in phase with the direct wave.
-Two readings in decibels cannot be added. Convert them to volts per metre, add the fields with their phases, and convert back.
-Compare the formula for the average with the power in a resistor for a peak voltage V: V squared over 2R.
-E0 is a peak value. With an rms value the factor 2 disappears: S = E squared over eta. Emissions limits are given in rms.
+Clock 0:32 to 0:34 (2 min).
+Play once without talking.
+With a peak value E0 there is a factor 2: E0 squared over 2 eta. Compare with the power in a resistor. Emissions limits are given in rms.
+Fields add, powers do not: two equal fields in phase give twice the field and four times the power density, 6 dB. In the emissions chamber the wave reflected by the floor can do this.
 -->
 
 ---
 part: 3
 glow: right
-clicks: 4
+clicks: 3
 ---
 
-<div class="eyebrow">Impedance and power · Worked example</div>
+<div class="eyebrow">Impedance and power · Worked example, 100 mW at 2.4 GHz</div>
 
-# Field strength of a Wi-Fi router at 3 m
-
-<div class="muted" text-sm mt-1>
-
-A router radiates $P = 100\ \text{mW}$ at $2.4\ \text{GHz}$, equally in every direction. We are $3\ \text{m}$ away in air.
-
-</div>
+# A router gives 0.58 V/m at 3 m
 
 <div class="deriv">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$S_{\text{av}} = \frac{P_t}{4\pi r^2} = \frac{0.10\ \text{W}}{4\pi(3\ \text{m})^2} = 8.84\times 10^{-4}\ \text{W/m}^2$$
+$$S = \frac{P}{4\pi r^2} = \frac{0.10\ \text{W}}{4\pi(3\ \text{m})^2} = 0.88\ \text{mW/m}^2$$
 
 </div>
 <div class="dwhy">
 
-**1. Power spread over sphere of area $4\pi r^2$** (at $3\ \text{m} = 24\lambda$, locally a plane wave)
+**1. Spread the power** over a sphere
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$|E_0| = \sqrt{2\eta_0 S_{\text{av}}} = \sqrt{2(377)(8.84\times 10^{-4})} = \mathbf{0.82\ \text{V/m}}$$
+$$E = \sqrt{\eta_0 S} = \sqrt{377 \times 8.84\times 10^{-4}} = 0.58\ \text{V/m}$$
 
 </div>
 <div class="dwhy">
 
-**2. Invert $S_{\text{av}} = |E_0|^2/(2\eta_0)$:** peak field $0.82\ \text{V/m}$ ($\approx 0.58\ \text{V/m}$ rms)
+**2. Solve $S = E^2/\eta_0$** for the rms field
 
 </div>
 </div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$|H_0| = \frac{|E_0|}{\eta_0} = \frac{0.82\ \text{V/m}}{377\ \Omega} = \mathbf{2.17\ \text{mA/m}}$$
-
 </div>
-<div class="dwhy">
 
-**3. Magnetic field from $\eta_0$:** peak $B_0 = \mu_0 H_0 \approx 2.7\ \text{nT}$
-
-</div>
-</div>
-<div v-click="4" class="dcheck">
-
-**Compared with two limits:** $0.58\ \text{V/m}$ is below the $3\ \text{V/m}$ that products in the home must tolerate (IEC 61000-4-3). It is **5800 times above** the $100\ \mu\text{V/m}$ that our product may radiate at $30\ \text{MHz}$.
-
-</div>
+<div v-click="3" class="bento mt-6">
+<div class="tile half"><div class="k">Products in the home must tolerate</div><div class="n">3<small>V/m</small></div></div>
+<div class="tile half night"><div class="k">Our product may radiate</div><div class="n">0.0001<small>V/m</small></div></div>
 </div>
 
 <!--
-Clock 0:38 to 0:42 (4 min).
-The router may do this because it transmits in a band that is reserved for it. The 100 microvolts per metre apply to energy that a product radiates without intention, which would disturb the services in other bands.
-E falls as 1/r: at 30 cm the router gives 5.8 V/m, above the immunity test level.
-Aircraft electronics are tested at much higher levels, 100 V/m and more, because an aircraft can fly near a radar.
+Clock 0:34 to 0:38 (4 min).
+Equal radiation in all directions; at 3 m, 24 wavelengths away, the wave is locally plane.
+The magnetic field is 0.58/377 = 1.5 mA/m rms.
+The router may do this because it transmits in a band that is reserved for it. The 100 microvolts per metre apply to energy that a product radiates without intention, which would disturb the services in other bands. The router is 5800 times above that limit.
+3 V/m is the immunity level of IEC 61000-4-3 for residential products. E falls as 1/r: at 30 cm the router gives 5.8 V/m.
 -->
 
 ---
@@ -570,52 +611,57 @@ part: 3
 glow: left
 clicks: 1
 class: task
+transition: view-transition
 ---
 
-<div class="eyebrow">Impedance and power · Exercise · In pairs, 2 minutes</div>
+<div class="eyebrow">Impedance and power · In pairs, 3 minutes</div>
 
-# Radiated power at the limit
+# Now calculate the power at the limit
 
-<div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
+<div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
 
-The field at $3\ \text{m}$ is exactly $100\ \mu\text{V/m}$ (rms).
+The field at $3\ \text{m}$ is $100\ \mu\text{V/m}$ (rms).
 
-**1.** Find the power density. For rms values, $S = E^2/\eta_0$.
+**1.** Use $S = E^2/\eta_0$ to find the power density.
 
 **2.** Find the total power through a sphere of radius $3\ \text{m}$.
 
-**3.** Our product measured $48\ \text{dB}\mu\text{V/m}$. How much power is that?
+**3.** Our product is $8\ \text{dB}$ higher. How much power is that?
 
 </div>
-<div v-click="1" text-lg>
+<div v-click="1" class="answers" text-lg>
 
 **1.** $S = \dfrac{(10^{-4})^2}{377} = 2.7\times 10^{-11}\ \text{W/m}^2$
 
-**2.** $P = S\cdot 4\pi r^2 = \mathbf{3.0\ \text{nW}}$
+**2.** $P = 4\pi r^2 S =$ <span class="carry font-bold">3 nW</span>
 
-**3.** $8\ \text{dB}$ more is $6.3$ times the power, $19\ \text{nW}$.
-
-<div class="muted mt-4" text-base>
-
-The router radiates $33$ million times the power at the limit.
+**3.** $10^{8/10} = 6.3$, so $19\ \text{nW}$
 
 </div>
-</div>
-</div>
-
-<div class="say small mt-6 text-center">
-
-<span class="mark">One millionth</span> of the power in the clock circuit is enough to reach the limit.
-
 </div>
 
 <!--
-Clock 0:42 to 0:45 (3 min): 2 in pairs, 1 together.
-Go back to the vote: 3 nanowatts.
+Clock 0:38 to 0:42 (4 min): 3 in pairs, 1 together.
+Decibels of field and of power are the same number: 8 dB is 2.5 times the field and 6.3 times the power.
+The calculation uses 377 ohms at 30 MHz and 3 m, where the far field is only just reached. A later slide says how good that is.
+-->
+
+---
+layout: hero
+chrome: false
+clicks: 1
+---
+
+<h1 class="hero-title"><span class="hero-num carry">3<small>nW</small></span> is enough to reach the limit</h1>
+
+<div v-click="1" class="hero-sub">A Wi-Fi router may radiate 33 million times more.</div>
+
+<!--
+Clock 0:42 to 0:43 (1 min).
+Go back to the vote: nanowatts.
 This is why emissions problems are difficult. No current that we would notice on an ordinary circuit diagram is involved.
-The calculation uses 377 ohms at 30 MHz and 3 m, where the far field is only just reached. The next slide says how good that is.
-The clock circuit: a 3.3 V clock driving 10 mA delivers about 30 mW, so 3 nW is one part in ten million of the total. The part at 30 MHz is a few milliwatts, about one in a million.
+A 3.3 V clock that drives 10 mA delivers about 30 mW, and its part at 30 MHz is a few milliwatts. One millionth of that is enough.
 -->
 
 ---
@@ -623,39 +669,31 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Impedance and power · Near and far field</div>
+<div class="eyebrow">Impedance and power · Near field and far field</div>
 
-# Wave impedance in the near field
+# Close to the board, 377 Ω is not true
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-3 items-center">
 <div>
 <img :src="'figures/lecture6/wave-impedance.svg'" class="fig" style="height: 320px" alt="Wave impedance against distance in wavelengths. Near an electric source it is far above 377 ohm, near a magnetic source far below. Beyond a distance of lambda over 2 pi both reach 377 ohm.">
 </div>
-<div text-lg>
+<div>
 
-$E/H = 377\ \Omega$ holds only for $r > \lambda/2\pi$.
+$E/H = 377\ \Omega$ holds only for $r > \lambda/2\pi$. At $30\ \text{MHz}$ this is $1.6\ \text{m}$.
 
-At $30\ \text{MHz}$, $\lambda/2\pi = 1.6\ \text{m}$.
-
-- **The test antenna** at $3\ \text{m}$ is just in the far field.
-- **The enclosure wall**, $2\ \text{cm}$ from the board, is well inside the near field.
-
-A current loop on the board produces mainly <span class="hfield">$\vec{H}$</span> there. A node with a high voltage produces mainly <span class="efield">$\vec{E}$</span>.
+- **Test antenna,** $3\ \text{m}$: just in the far field
+- **Enclosure wall,** $2\ \text{cm}$: near field
 
 </div>
-</div>
-
-<div class="reading mt-3">
-
-**Reading:** Ott (2009) §6.1–6.2, pp. 238–243; Sevgi (2017) §5.5.
-
 </div>
 
 <!--
-Clock 0:45 to 0:48 (3 min).
+Clock 0:43 to 0:46 (3 min).
 The boundary is not sharp. The two lines are approximations that meet at lambda over 2 pi.
+A current loop on the board produces mainly H close by. A node with a high voltage produces mainly E.
 At 50 Hz the boundary is at about 950 km, so everything near a mains transformer is near field.
 This matters in Lecture 6: metal reflects an electric near field very well, and a magnetic near field poorly.
+Reading: Ott (2009) sections 6.1 and 6.2; Sevgi (2017) section 5.5.
 -->
 
 ---
@@ -663,35 +701,55 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Summary</div>
+<div class="eyebrow">Summary · Results of the lecture</div>
 
-# Summary: field strength and radiated power
+# A few nanowatts fail the test
 
-<div class="compact mt-4">
+<div class="bento mt-2">
+<div class="tile half"><div class="k">At the limit, 100 µV/m at 3 m</div><div class="n">3<small>nW</small></div><div class="d">radiated in total</div></div>
+<div class="tile half night"><div class="k">Our product, 251 µV/m</div><div class="n">19<small>nW</small></div><div class="d">and the test is failed</div></div>
+<div class="tile">
+<div class="k">Speed</div>
 
-| At $3\ \text{m}$ | $E$ (rms) | Radiated power |
-|---|---|---|
-| **Emissions limit** | $100\ \mu\text{V/m}$ | $3\ \text{nW}$ |
-| **Our product** | $251\ \mu\text{V/m}$ | $19\ \text{nW}$ |
-| **Wi-Fi router** | $0.58\ \text{V/m}$ | $100\ \text{mW}$ |
-
-</div>
-
-<div class="say small mt-7 text-center">
-
-A few nanowatts are enough to fail the test. The product has a metal enclosure.<br>Next: <span class="mark">what happens when this wave enters aluminium?</span>
+$$u = \frac{1}{\sqrt{\mu\varepsilon}}$$
 
 </div>
+<div class="tile"><div class="n">377<small>Ω</small></div><div class="d">is E divided by H in air</div></div>
+<div class="tile">
+<div class="k">Power density, rms</div>
 
-<div class="reading mt-6">
+$$S = \frac{E^2}{\eta}$$
 
-**Before Lecture 5:** the self-check on the next slide. **Reading:** Paul et al. (3rd ed.) App. B §B.5, §B.6.1, §B.6.3, pp. 725–738, Ch. 2 §2.2.1, §2.2.4; Ott (2009) §6.1–6.2, pp. 238–243; Sevgi (2017) §5.5.
+</div>
+</div>
+
+<div class="mt-4 text-center" text-lg>
+
+**You can now** convert a field at a distance into a radiated power, and back.
 
 </div>
 
 <!--
+Clock 0:46 to 0:48 (2 min).
+Ask one student to go from field to power in one sentence: density from E squared over eta, times the area of the sphere.
+The product has a metal enclosure. That is the next question.
+-->
+
+---
+layout: end
+chrome: false
+---
+
+<div class="cv-kicker">ENG3023 · Lecture 4 · The next question</div>
+
+<h1 class="cv-title">What happens to this wave <span>in aluminium</span>?</h1>
+
+<div class="cv-sub">Lecture 5: lossy media and skin depth</div>
+
+<!--
 Clock 0:48 to 0:50 (2 min).
-Three results to remember: waves travel at 1 over the square root of mu epsilon; E over H is 377 ohms in air; power density is E squared over eta for rms values.
+Leave this slide on the screen while students leave, and take questions here.
+Ask for a guess: how much of a 30 MHz field is left behind 1 mm of aluminium?
 -->
 
 ---
@@ -701,7 +759,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">Self-check · Backward plane wave · Exam practice, Section A, 8 marks</div>
+<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
 
 # Review question: plane wave
 
@@ -738,25 +796,20 @@ $$\vec{H}(z,t) = -\hat{y}\,\frac{12}{125.7}\cos(\omega t + \beta z) = -\hat{y}\,
 </div>
 <div v-click="3" class="dcheck">
 
-**(&#99;) Time-average power:** $\vec{S}_{\text{av}} = -\hat{z}\,\dfrac{|E_0|^2}{2\eta} = -\hat{z}\,\dfrac{144}{2(125.7)} = -\hat{z}\,\mathbf{0.573\ \text{W/m}^2}$ *(2 marks)*. Check the sign in $(\omega t \pm \beta z)$ before you write any direction.
+**(&#99;) Time-average power:** $\vec{S}_{\text{av}} = -\hat{z}\,\dfrac{|E_0|^2}{2\eta} = -\hat{z}\,\dfrac{144}{2(125.7)} = -\hat{z}\,\mathbf{0.573\ \text{W/m}^2}$ *(2 marks)*. Here $12\ \text{V/m}$ is a peak value.
 
 </div>
+</div>
+
+<div class="reading mt-3">
+
+**Before Lecture 5:** this question. **Reading:** Paul et al. (3rd ed.) App. B §B.5, §B.6.1, §B.6.3, Ch. 2 §2.2.1, §2.2.4; Ott (2009) §6.1–6.2; Sevgi (2017) §5.5.
+
 </div>
 
 <!--
-For students to do after the lecture.
+Not part of the 50 minutes. Check the sign in (omega t plus or minus beta z) before you write any direction.
 -->
-
----
-layout: end
-chrome: false
----
-
-<div class="cv-kicker">ENG3023 · Lecture 4</div>
-
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
-
-<div class="cv-sub">Next: Plane waves in lossy media</div>
 
 ---
 part: 3

@@ -17,7 +17,7 @@ check='--check' in sys.argv; changed=[]
 def word(w):
     core=w.strip('.,:;?!()“”"\'’')
     base=re.sub(r"['’]s$",'',core)
-    if not core or not core[0].isupper() or base in KEEP or any(c.isupper() or c.isdigit() for c in core[1:]) or (len(core)==1 and core!='A') or core[0] in 'ΓΩ':
+    if not core or not core[0].isupper() or base in KEEP or any(c.isupper() or c.isdigit() for c in core[1:]) or (len(core)==1 and core!='A') or core[1:2]=='/' or core[0] in 'ΓΩ':
         return w
     return w.replace(core, core[0].lower()+core[1:],1)
 

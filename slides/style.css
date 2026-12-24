@@ -914,7 +914,7 @@ span.carry { display: inline-block; }
   background: radial-gradient(90% 95% at 88% 118%, color-mix(in srgb, var(--glow) 62%, transparent), transparent 72%), #011451;
 }
 html.dark .tile { box-shadow: none; }
-html.dark .tile.night { border-color: rgb(255 255 255 / 34%); }
+html.dark .tile.night { border-color: var(--accent-text); border-width: 2px; }
 
 /* Tiles arrive one after the other when their slide opens. */
 @keyframes tile-in { from { opacity: 0; transform: translateY(26px) scale(0.965); } }
@@ -935,4 +935,10 @@ html[data-still] :is(.tile, .hero-num) { animation: none !important; }
 }
 @media print { .tile, .hero-num { animation: none !important; } }
 .answers p { margin: 0.55rem 0; }
+
+/* Ten lectures at a glance: the questions (Lecture 1) and the answers (Lecture 10), in two columns. */
+.ten { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0.62rem 2.6rem; }
+.ten > div { display: grid; grid-template-columns: 2.1rem 1fr; align-items: baseline; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+.ten b { font-size: 1.45rem; color: var(--accent-text); }
+.ten strong { font-weight: 700; color: var(--ink); }
 .answers .carry { font-size: 1.25em; line-height: 1.1; color: var(--e-field); vertical-align: baseline; }

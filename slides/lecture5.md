@@ -6,8 +6,9 @@ info: |
   tangent and skin depth, used to find how far a field enters the wall of an enclosure.
   Hasan T Abbas, University of Glasgow.
 block: 3
+text: large
 lectureTag: 'ENG3023 · Lecture 5'
-parts: ['Complex propagation', 'Loss tangent', 'Skin depth']
+parts: ['Waves that lose energy', 'Which formula?', 'The enclosure wall']
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -29,20 +30,20 @@ chrome: false
 
 <h1 class="cv-title">Lossy media and <span>skin depth</span></h1>
 
-<div class="cv-sub">Lecture 5: How far does a field penetrate 1 mm of aluminium?</div>
+<div class="cv-sub">Lecture 5: How much field is left behind 1&nbsp;mm of aluminium?</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The whole lecture answers one question: does the field pass through the wall of our enclosure?
 
-- 0:00 to 0:05  The problem: students sketch the field inside the wall at three frequencies.
-- 0:05 to 0:17  Complex propagation constant; attenuation in decibels.
-- 0:17 to 0:25  Loss tangent; how far a 2.4 GHz wave travels in the human body.
-- 0:25 to 0:48  Skin depth: experiment, derivation, the aluminium wall, common conductors, AC resistance.
-- 0:48 to 0:50  Summary and link to Lecture 6.
+- 0:00 to 0:05  The question: students sketch the field inside the wall at three frequencies.
+- 0:05 to 0:15  A wave that loses energy: one complex number; attenuation in decibels.
+- 0:15 to 0:23  The loss tangent decides which formula to use; 10 cm of muscle at 2.4 GHz.
+- 0:23 to 0:45  Skin depth: experiment, derivation, the aluminium wall, the current in a wire.
+- 0:45 to 0:50  Results and the question for Lecture 6.
 
-If time runs short, skip the last two rows of the hardware table.
+If time runs short, leave the slide on the round wire for students to read.
 -->
 
 ---
@@ -50,103 +51,100 @@ glow: right
 class: task
 ---
 
-<div class="eyebrow">Problem · The enclosure wall · On your own, 3 minutes</div>
+<div class="eyebrow">The question · The enclosure wall · On your own, 3 minutes</div>
 
-# Attenuation in aluminium
+# Sketch the field inside the wall
 
-<div class="mt-2 text-center">
-<img :src="'figures/lecture5/al-wall-sketch.svg'" class="fig" style="height: 235px" alt="Three empty graphs of field amplitude against depth in 1 mm of aluminium, at 50 Hz, 100 kHz and 30 MHz. The amplitude at the front surface is 1. Students draw the curves.">
+<div class="mt-3">
+<WallWave ask />
 </div>
 
-<div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-5 items-start">
-<div text-lg>
+<div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-3 items-start">
+<div>
 
-The enclosure of our product is $1\ \text{mm}$ thick. Inside it there is a mains supply at $50\ \text{Hz}$, a motor driver that switches at $100\ \text{kHz}$, and a clock with a harmonic at $30\ \text{MHz}$.
+The wall is $1\ \text{mm}$ of aluminium. The field is $1$ at the front, on the left. **How does it fall?**
 
 </div>
-<div class="try" text-lg>
+<div class="try">
 
-**Sketch the field amplitude** inside the wall at each frequency. What fraction remains after $1\ \text{mm}$?
+**What fraction is left** behind the wall?
 
 </div>
 </div>
 
 <!--
 Clock 0:00 to 0:05 (5 min): 2 to explain, 3 to sketch and compare with a neighbour.
+Inside the enclosure there is a mains supply at 50 Hz, a motor driver that switches at 100 kHz, and a clock with a harmonic at 30 MHz.
 The amplitude is set to 1 just inside the front surface. How much of the field enters the metal at all is a question of reflection, and that is Lecture 6.
-Do not give the answer now. The same three graphs come back with the calculated curves in the third part.
+Do not give the answer now. The same three graphs come back in the third part.
 -->
 
 ---
 part: 1
 glow: left
-clicks: 5
+clicks: 4
 ---
 
-<div class="eyebrow">Complex propagation · Derivation</div>
+<div class="eyebrow">Waves that lose energy · Derivation</div>
 
-# The complex propagation constant
+# Conductivity makes the wave decay
 
 <div class="deriv">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$\nabla\times\tilde{\vec{E}} = -j\omega\mu\tilde{\vec{H}}, \qquad \nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\tilde{\vec{E}}$$
+$$\nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$$
 
 </div>
 <div class="dwhy">
 
-**1. Lossy curl pair:** conduction current $\sigma\tilde{\vec{E}}$ is added to the displacement current $j\omega\varepsilon\tilde{\vec{E}}$
+**1. One new term:** the conduction current $\sigma\vec{E}$
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$\frac{d^2\tilde{E}_x}{dz^2} - \gamma^2\tilde{E}_x = 0, \qquad \gamma \equiv \sqrt{j\omega\mu(\sigma + j\omega\varepsilon)} = \alpha + j\beta$$
+$$\gamma = \sqrt{j\omega\mu\,(\sigma + j\omega\varepsilon)} = \alpha + j\beta$$
 
 </div>
 <div class="dwhy">
 
-**2. Eliminate $\tilde{H}_y$ as in Lecture 4:** every $j\omega\varepsilon$ becomes $\sigma + j\omega\varepsilon$
+**2. Replace** $j\omega\varepsilon$ by $\sigma + j\omega\varepsilon$ in Lecture 4
 
 </div>
 </div>
 <div v-click="3" class="dstep">
 <div class="dmath">
 
-$$\tilde{E}_x(z) = E_0 e^{-\gamma z} = E_0 e^{-\alpha z} e^{-j\beta z}$$
+$$\tilde{E}_x = E_0\, e^{-\alpha z}\, e^{-j\beta z}$$
 
 </div>
 <div class="dwhy">
 
-**3. Forward wave:** $\alpha\ [\text{Np/m}]$ reduces the amplitude; $\beta\ [\text{rad/m}]$ changes the phase
+**3. The wave:** $\alpha$ makes it smaller, $\beta$ delays it
 
 </div>
 </div>
 <div v-click="4" class="dstep">
 <div class="dmath">
 
-$$\eta_c = \frac{\tilde{E}_x}{\tilde{H}_y} = \sqrt{\frac{j\omega\mu}{\sigma + j\omega\varepsilon}} = |\eta_c|\,e^{j\theta_\eta}$$
+$$\eta_c = \sqrt{\frac{j\omega\mu}{\sigma + j\omega\varepsilon}} = |\eta_c|\,e^{j\theta_\eta}$$
 
 </div>
 <div class="dwhy">
 
-**4. Complex intrinsic impedance:** $\vec{H}$ now lags $\vec{E}$ by angle $\theta_\eta \in [0^\circ, 45^\circ]$
+**4. The impedance is complex:** $\vec{H}$ lags $\vec{E}$ by up to $45°$
 
 </div>
-</div>
-<div v-click="5" class="dcheck">
-
-**Check with $\sigma = 0$:** $\gamma = \sqrt{(j\omega)^2\mu\varepsilon} = j\omega\sqrt{\mu\varepsilon}$ ($\alpha = 0$), and $\eta_c = \sqrt{\mu/\varepsilon}$ ($\theta_\eta = 0^\circ$), the results of Lecture 4.
-
 </div>
 </div>
 
 <!--
-Clock 0:05 to 0:12 (7 min).
+Clock 0:05 to 0:10 (5 min).
 There is one new idea: a conducting medium adds sigma to j omega epsilon. Every result of Lecture 4 stays valid with this replacement.
 Take the square root with the positive real part, because the wave must become smaller in the direction of travel.
+Check with sigma = 0: alpha is zero, beta is omega times the square root of mu epsilon, and eta is real again.
 Reading: Paul et al. App. B, section B.6.2, pp. 734 to 737.
 -->
 
@@ -157,26 +155,24 @@ video: /videos/part3/P3-25-PropagationSpiral-Blender.mp4
 vtitle: Complex propagation constant as a helix
 ---
 
-<div class="eyebrow">Complex propagation · Two factors</div>
+<div class="eyebrow">Waves that lose energy · Two factors</div>
 
-# Attenuation and phase of a lossy wave
+# One complex number describes both effects
 
 ::right::
 
 <div class="label">What to watch</div>
 
-The factor $e^{-j\beta z}$ rotates the phasor by $2\pi$ in each wavelength, $\lambda = 2\pi/\beta$. The factor $e^{-\alpha z}$ reduces its amplitude.
+$e^{-j\beta z}$ turns the phasor once in every wavelength. $e^{-\alpha z}$ makes it shorter.
 
 <div class="label" mt-4>What we measure</div>
 
-$$E_x(z,t) = E_0\,e^{-\alpha z}\cos(\omega t - \beta z)$$
+$$E_0\,e^{-\alpha z}\cos(\omega t - \beta z)$$
 
-<div class="label" mt-4>Physical meaning</div>
-
-One complex number $\gamma = \alpha + j\beta$ describes two effects: $\alpha$ is the attenuation, energy converted to heat, and $\beta$ is the phase delay.
+The lost energy becomes **heat**.
 
 <!--
-Clock 0:12 to 0:14 (2 min).
+Clock 0:10 to 0:12 (2 min).
 Play once without talking. The projection of the helix on the vertical axis is the field that we measure.
 -->
 
@@ -185,48 +181,33 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Complex propagation · A lossy medium</div>
+<div class="eyebrow">Waves that lose energy · Nepers and decibels</div>
 
-# Attenuation in nepers and decibels
+# Every distance 1/α costs 8.69 dB
 
-<div class="mt-0 text-center">
-<img :src="'figures3d/lecture5/lossy-wave-3d.webp'" class="fig" style="height: 205px" alt="A 3D view of a plane wave entering a lossy medium through a framed entry face, over two wavelengths. Red electric field arrows and blue magnetic field arrows become shorter with depth between grey envelope curves. The magnetic field lags the electric field slightly. A black marker shows the depth where the amplitude has fallen to 1/e.">
+<div class="mt-1 text-center">
+<img :src="'figures3d/lecture5/lossy-wave-3d.webp'" class="fig" style="height: 225px" alt="A 3D view of a plane wave entering a lossy medium through a framed entry face, over two wavelengths. Red electric field arrows and blue magnetic field arrows become shorter with depth between grey envelope curves. The magnetic field lags the electric field slightly. A black marker shows the depth where the amplitude has fallen to 1/e.">
 </div>
 
-<div class="grid grid-cols-[1fr_1.05fr_1.1fr] gap-7 mt-1" text-base>
+<div class="grid grid-cols-[1.1fr_1fr] gap-11 mt-3 items-center">
 <div>
 
-<div class="label">Nepers: natural logarithm</div>
-
-$$\ln\frac{|E(0)|}{|E(z)|} = \alpha z\ \text{ Np}$$
-
-$1\ \text{Np}$: the amplitude falls to $e^{-1} = 37\%$.
+After the distance $1/\alpha$ the amplitude is $e^{-1} = 37\%$. This is a loss of $1\ \text{Np}$ (neper).
 
 </div>
 <div>
 
-<div class="label">Decibels</div>
-
-$$20\log_{10}\!\left(e^{\alpha z}\right) = 8.69\,\alpha z\ \text{ dB}$$
-
-So $1\ \text{Np} = 8.69\ \text{dB}$.
-
-</div>
-<div>
-
-<div class="label">Physical meaning</div>
-
-$\alpha$ is the number of nepers per metre. **Every** distance $1/\alpha$ costs the same $1\ \text{Np}$, however weak the wave already is. <span class="hfield">$\vec{H}$</span> lags behind <span class="efield">$\vec{E}$</span> by the angle $\theta_\eta$.
+$$20\log_{10} e^{\alpha z} = 8.69\,\alpha z\ \text{ dB}$$
 
 </div>
 </div>
 
 <!--
-Clock 0:14 to 0:17 (3 min).
+Clock 0:12 to 0:15 (3 min).
 Read the picture: the grey lines are the envelope, the black marker is at the depth 1 over alpha, so the loss up to the marker is 1 Np.
+Every distance 1/alpha costs the same, however weak the wave already is.
 The neper comes from the solution of the wave equation, because the solution is an exponential. The decibel comes from measurement, because receivers show it. Calculate in nepers, then multiply by 8.69.
 8.69 is 20 log10(e). It is worth deriving once, because the whole shielding calculation of Lecture 6 uses it.
-Losses in dB or in nepers add when a wave passes through several layers. The amplitude ratios multiply.
 Quick check: a field that falls by a factor of 10 000 has lost 80 dB, or 9.2 Np.
 The picture is drawn for a loss tangent of 0.3.
 -->
@@ -236,32 +217,50 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Loss tangent · Three classes</div>
+<div class="eyebrow">Which formula? · The loss tangent</div>
 
-# Loss tangent and media classes
+# One ratio chooses the formula
 
-<div class="muted" text-base mt-1>
+<div class="mt-2 text-center" text-xl>
 
-Energy is lost when free charges move, and when molecules align with a changing field. The **loss tangent** $\tan\delta_\ell = \dfrac{\sigma}{\omega\varepsilon}$ combines both in one effective $\sigma$.
+$$\frac{\sigma}{\omega\varepsilon} = \frac{\text{conduction current}}{\text{displacement current}}$$
 
 </div>
 
-<img :src="'figures/lecture5/media-classes.svg'" class="fig mt-2" style="height: 92px" alt="Number line of sigma over omega epsilon showing three regimes: good dielectric below 0.01, general lossy medium between 0.01 and 100, and good conductor above 100.">
+<div class="bento mt-4">
+<div class="tile">
+<div class="k">Good dielectric</div>
+<div class="n" style="font-size: 2.5rem">&lt; 0.01</div>
 
-<div class="compact mt-2" style="font-size: 0.85rem">
+$$\alpha \approx \frac{\sigma\eta}{2}$$
 
-| Regime | Criterion | $\alpha$ and $\beta$ | Intrinsic impedance $\eta_c$ | Examples |
-|---|---|---|---|---|
-| **Good dielectric** | $\sigma/\omega\varepsilon \ll 1$ | $\alpha \approx \sigma\eta/2$, $\;\beta \approx \omega\sqrt{\mu\varepsilon}$ | $\eta_c \approx \sqrt{\mu/\varepsilon}$ ($\theta_\eta \approx 0^\circ$) | Air, PTFE, FR-4 |
-| **General lossy** | $0.01 < \sigma/\omega\varepsilon < 100$ | Exact $\gamma = \sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$ | Complex ($0^\circ < \theta_\eta < 45^\circ$) | Seawater, body tissue |
-| **Good conductor** | $\sigma/\omega\varepsilon \gg 1$ | $\alpha \approx \beta \approx \sqrt{\pi f\mu\sigma}$ | $\eta_c \approx (1+j)\sqrt{\pi f\mu/\sigma}$ ($45^\circ$) | Copper, Al, VLF seawater |
+<div class="d">Air, PTFE</div>
+</div>
+<div class="tile">
+<div class="k">In between</div>
+<div class="n" style="font-size: 2.5rem">0.01 to 100</div>
 
+$$\alpha = \operatorname{Re}\gamma$$
+
+<div class="d">Body tissue, seawater, wet soil</div>
+</div>
+<div class="tile night">
+<div class="k">Good conductor</div>
+<div class="n" style="font-size: 2.5rem">&gt; 100</div>
+
+$$\alpha \approx \beta \approx \sqrt{\pi f\mu\sigma}$$
+
+<div class="d">Copper, aluminium</div>
+</div>
 </div>
 
 <!--
-Clock 0:17 to 0:21 (4 min).
-This is the ratio of conduction to displacement current from Lecture 3 under a new name. Calculate it first; it tells you which formulas are allowed.
+Clock 0:15 to 0:18 (3 min).
+This is the ratio of conduction to displacement current from Lecture 3 under a new name, the loss tangent. Calculate it first; it tells you which formulas are allowed.
 The limits 0.01 and 100 are conventions. The error of the simple formulas is about one percent there.
+The angle of the impedance goes from 0 degrees on the left to 45 degrees on the right.
+FR-4 has a loss tangent of about 0.02, just above the first limit. The simple formula is still good.
+Energy is also lost when molecules align with a changing field. The effective conductivity combines both.
 Reading: Paul et al. App. B, sections B.6.4 and B.6.5.
 -->
 
@@ -270,51 +269,59 @@ part: 2
 glow: left
 clicks: 1
 class: task
+transition: view-transition
 ---
 
-<div class="eyebrow">Loss tangent · Exercise · In pairs, 3 minutes</div>
+<div class="eyebrow">Which formula? · Muscle at 2.4 GHz · In pairs, 3 minutes</div>
 
-# Attenuation in muscle tissue
+# Can a person block a Wi-Fi signal?
 
-<div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
+<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4 items-start">
 <div class="try" text-lg>
 
-A person stands between our product and the Wi-Fi router. Muscle at $2.4\ \text{GHz}$ has $\varepsilon_r = 53$ and $\sigma = 1.7\ \text{S/m}$.
+Muscle has $\varepsilon_r = 53$ and ${\sigma = 1.7\ \text{S/m}}$. At $2.4\ \text{GHz}$, ${\omega\varepsilon = 7.1\ \text{S/m}}$.
 
-**1.** Find the loss tangent. Which class is it?
+**1.** Find the loss tangent.
 
-**2.** Use $\alpha \approx \sigma\eta/2$ to estimate the depth where the field has fallen to $37\%$.
+**2.** Estimate $\alpha \approx \sigma\eta/2$ and ${1/\alpha}$.
 
-**3.** What is the attenuation of $10\ \text{cm}$ of muscle?
-
-</div>
-<div v-click="1" text-lg>
-
-**1.** $\dfrac{\sigma}{\omega\varepsilon} = \dfrac{1.7}{7.1} = 0.24$: a general lossy medium.
-
-**2.** $\eta = \dfrac{377}{\sqrt{53}} = 52\ \Omega$, so $\alpha = 44\ \text{Np/m}$ and $1/\alpha = \mathbf{2.3\ \text{cm}}$.
-
-**3.** $8.69 \times 44 \times 0.10 = 38\ \text{dB}$.
-
-<div class="muted mt-4" text-base>
-
-The exact formula gives the same depth to within $1\%$. The approximation is good even at $0.24$.
+**3.** Find the attenuation of $10\ \text{cm}$.
 
 </div>
+<div v-click="1" class="answers" text-lg>
+
+**1.** $1.7/7.1 = 0.24$: in between
+
+**2.** $\eta = \dfrac{377}{\sqrt{53}} = 52\ \Omega$, so ${\alpha = 44\ \text{Np/m}}$
+
+${1/\alpha = 2.3\ \text{cm}}$
+
+**3.** $8.69 \times 44 \times 0.10 =$ <span class="carry font-bold">38 dB</span>
+
 </div>
-</div>
-
-<div class="say small mt-6 text-center">
-
-The signal reaches the receiver <span class="mark">round the body</span>, by reflection and diffraction.
-
 </div>
 
 <!--
-Clock 0:21 to 0:25 (4 min): 3 in pairs, 1 together.
+Clock 0:18 to 0:22 (4 min): 3 in pairs, 1 together.
+The exact formula gives the same depth to within 1 percent, so the approximation is good even at 0.24.
 The same calculation is used for implants, such as the pacemaker of Lecture 1, and for the limits on heating of the body by a phone.
-omega epsilon at 2.4 GHz for a relative permittivity of 53 is 7.1 S/m. Give this number if the class is slow.
 Tissue values: Gabriel database (IFAC, Florence): muscle at 2.45 GHz, relative permittivity 52.7, conductivity 1.74 S/m.
+-->
+
+---
+layout: hero
+chrome: false
+---
+
+<h1 class="hero-title"><span class="hero-num carry">38<small>dB</small></span> lost in 10 cm of muscle</h1>
+
+<div class="hero-sub">The signal reaches your phone round your body, not through it.</div>
+
+<!--
+Clock 0:22 to 0:23 (1 min).
+38 dB is a factor of 80 in the field and more than 6000 in the power.
+The signal arrives by reflection from the walls and by diffraction round the body.
+If muscle does this, what does a metal do?
 -->
 
 ---
@@ -324,127 +331,113 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Skin depth · Experiment</div>
+<div class="eyebrow">The enclosure wall · Experiment</div>
 
-# Eddy currents in a copper tube
+# Copper is not magnetic. What happens?
 
-<div class="say small" mt-4>
+<div class="say small mt-4">
 
-We drop the same magnet through a plastic tube and through a copper tube. Both are $1\ \text{m}$ long, and copper is <span class="mark">not magnetic</span>.
+We drop the same magnet through a plastic tube and through a <span class="mark">copper tube</span>.
 
 </div>
 
-<div class="grid grid-cols-[1.15fr_1fr] gap-12 mt-6 items-start">
+<div class="grid grid-cols-[1.1fr_1fr] gap-12 mt-6 items-start">
 <div>
-<div class="label">What happens in the copper tube?</div>
+<div class="label">In the copper tube the magnet falls</div>
 <div class="mt-3">
-<Predict :mono="false" :options="['It takes the same time', 'Slower: the magnet sticks', 'Slower: currents flow']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict :mono="false" :options="['in the same time', 'slower: it sticks', 'slower: currents flow']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
 <div text-lg>
 <div class="try">
 
-**Write down the fall time**
+**Write down the time**
 
 plastic: ______ s
 
 copper: ______ s
 
 </div>
-<div v-click="1" class="mt-4" text-base>
+<div v-click="1" class="mt-4">
 
-The moving magnet induces **eddy currents** in the copper, and their field opposes the change (Faraday and Lenz).
-
-A wave that enters metal induces the same kind of current. Its field opposes the incident field, so the total field decreases with depth and only a thin layer at the surface carries current.
+The moving magnet induces **eddy currents**. Their field opposes the change.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:25 to 0:31 (6 min).
+Clock 0:23 to 0:29 (6 min).
 Vote first (1 min). If 30 to 70 percent are right, a minute with a neighbour and vote again. Then drop a non-magnetic slug and the magnet through both tubes.
+Then the link: a wave that enters metal induces the same kind of current. Its field opposes the incident field, so the total field decreases with depth, and only a thin layer at the surface carries current.
 Kit: 1 m copper and acrylic tubes, a taped stack of six 12 x 3 mm N42 discs, a non-magnetic slug of the same size, a towel to catch them. An aluminium tube from the workshop makes a good third case: faster than copper, because its conductivity is lower.
 Expect about 0.45 s in plastic and several seconds in copper; time both in rehearsal. Keep magnets away from phones and cards.
-Optional: a phone rings inside one layer of foil with an open seam, and stops when every seam is folded twice. That is the question of Lecture 6.
 -->
 
 ---
 part: 3
 glow: left
-clicks: 5
+clicks: 4
 ---
 
-<div class="eyebrow">Skin depth · Derivation</div>
+<div class="eyebrow">The enclosure wall · Skin depth</div>
 
-# Skin depth
+# 100 times the frequency, a tenth of the depth
 
-<div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
+<div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
 <div>
-<img :src="'figures/lecture5/skin-depth.svg'" class="fig" style="height: 220px" alt="Field magnitude inside a conductor decaying exponentially as E_0 e to the minus z over delta, reaching 37% at delta, 14% at 2 delta, and 5% at 3 delta.">
-<div v-click="5" class="dcheck mt-2.5">
-
-**Copper ($\sigma = 5.8\times 10^7\ \text{S/m}$):**
-$$\delta_{\text{Cu}} \approx \frac{66.1\ \text{mm}}{\sqrt{f/\text{Hz}}}$$
-At $1\ \text{MHz}$, $\delta = 66\ \mu\text{m}$ and $|\eta_c| = \mathbf{0.37\ \text{m}\Omega}$, compared with $377\ \Omega$ in air.
-
-</div>
+<img :src="'figures/lecture5/skin-depth.svg'" class="fig" style="height: 245px" alt="Field magnitude inside a conductor decaying exponentially as E_0 e to the minus z over delta, reaching 37% at delta, 14% at 2 delta, and 5% at 3 delta.">
 </div>
 <div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$\gamma = \sqrt{j\omega\mu(\sigma + j\omega\varepsilon)} \approx \sqrt{j\omega\mu\sigma}$$
+$$\gamma \approx \sqrt{j\omega\mu\sigma} = (1+j)\sqrt{\pi f\mu\sigma}$$
 
 </div>
 <div class="dwhy">
 
-**1. Good-conductor limit ($\sigma \gg \omega\varepsilon$):** drop $j\omega\varepsilon$
+**1. Good conductor:** $\sigma \gg \omega\varepsilon$, and $\sqrt{j} = (1+j)/\sqrt{2}$
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$\sqrt{j} = e^{j\pi/4} = \frac{1+j}{\sqrt{2}} \;\implies\; \gamma \approx (1+j)\sqrt{\pi f\mu\sigma}$$
+$$\delta \equiv \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
 
 </div>
 <div class="dwhy">
 
-**2. Evaluate $\sqrt{j} = (1+j)/\sqrt{2}$, a rotation by $45^\circ$:** $\alpha = \beta = \sqrt{\pi f\mu\sigma}$. In one wavelength the field falls to $e^{-2\pi} = 0.2\%$
+**2. Skin depth:** here the field is $37\%$
 
 </div>
 </div>
 <div v-click="3" class="dstep">
 <div class="dmath">
 
-$$\delta \equiv \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}} \qquad\left(e^{-z/\delta} = e^{-1} \approx 37\%\text{ at }z=\delta\right)$$
+$$\eta_c = \frac{1+j}{\sigma\delta}$$
 
 </div>
 <div class="dwhy">
 
-**3. Define skin depth $\delta$:** a frequency $100\times$ higher makes $\delta$ $10\times$ smaller
-
-</div>
-</div>
-<div v-click="4" class="dstep">
-<div class="dmath">
-
-$$\eta_c \approx \sqrt{\frac{j\omega\mu}{\sigma}} = (1+j)\sqrt{\frac{\pi f\mu}{\sigma}} = \frac{1+j}{\sigma\delta}$$
-
-</div>
-<div class="dwhy">
-
-**4. Conductor impedance:** very small, with a phase of $45^\circ$
+**3. Impedance:** very small, with a phase of $45°$
 
 </div>
 </div>
 </div>
+</div>
+
+<div v-click="4" class="dcheck mt-3">
+
+**Copper at $1\ \text{MHz}$:** $\delta = 66\ \mu\text{m}$ and $|\eta_c| = 0.37\ \text{m}\Omega$. In air it is $377\ \Omega$.
+
 </div>
 
 <!--
-Clock 0:31 to 0:37 (6 min).
-Line 3 is the result to remember. Line 4 is the result that Lecture 6 needs: the impedance of a metal is a few milliohms or less, and this mismatch reflects the wave.
+Clock 0:29 to 0:34 (5 min).
+Line 2 is the result to remember. Line 3 is the result that Lecture 6 needs: the impedance of a metal is a few milliohms or less, and this mismatch reflects the wave.
+For copper, delta is 66.1 mm divided by the square root of the frequency in hertz.
 The wavelength inside the metal is 2 pi delta. The wave has lost 55 dB after one wavelength, so there is hardly a wave at all.
 Reading: Ott (2009) section 6.4; Paul et al. Ch. 5, section 5.1.1.
 -->
@@ -452,78 +445,76 @@ Reading: Ott (2009) section 6.4; Paul et al. Ch. 5, section 5.1.1.
 ---
 part: 3
 glow: right
+clicks: 3
 ---
 
-<div class="eyebrow">Skin depth · Worked example</div>
+<div class="eyebrow">The enclosure wall · Your sketch and the calculation</div>
 
-# The field in the enclosure wall
+# The same wall, three different answers
 
-<div class="mt-1 text-center">
-<img :src="'figures/lecture5/al-wall.svg'" class="fig" style="height: 250px" alt="Calculated field amplitude in 1 mm of aluminium. At 50 Hz 92 percent remains after 1 mm, at 100 kHz 2.4 percent, and at 30 MHz the field falls to nothing in the first few hundredths of a millimetre.">
-</div>
-
-<div class="compact mt-2">
-
-| | $50\ \text{Hz}$ | $100\ \text{kHz}$ | $30\ \text{MHz}$ |
-|---|---|---|---|
-| **Skin depth in aluminium** | $12\ \text{mm}$ | $0.27\ \text{mm}$ | $15.5\ \mu\text{m}$ |
-| **Wall thickness** | $0.08\,\delta$ | $3.7\,\delta$ | $64\,\delta$ |
-| **Attenuation, $8.69\,t/\delta$** | $0.7\ \text{dB}$ | $32\ \text{dB}$ | $560\ \text{dB}$ |
-
+<div class="mt-4">
+<WallWave :clicks="$clicks" />
 </div>
 
 <!--
-Clock 0:37 to 0:41 (4 min).
-Ask them to compare with their sketch from the start of the lecture. Most people draw the 50 Hz curve far too steep.
-Work through one column together: at 30 MHz delta is 15.5 micrometres, so 1 mm is 64 skin depths, and 64 times 8.69 is 560 dB.
-560 dB cannot be measured. It says only that nothing passes through the metal itself. Our product still fails the test at 30 MHz.
+Clock 0:34 to 0:38 (4 min).
+One click per frequency. Ask for the sketches first, then show the curve. At 50 Hz the curve is much flatter than most people expect.
+For aluminium delta is 85 mm divided by the square root of the frequency in hertz: 12 mm, 0.27 mm and 15.5 micrometres.
+In decibels: 0.7, 32 and 560.
 At 50 Hz this simple formula ignores reflections inside the thin wall. The conclusion is correct: 1 mm of aluminium does not stop a mains magnetic field.
+The dashed line is the lower envelope. The red line is the field at one moment.
 -->
 
 ---
 part: 3
 glow: left
+clicks: 1
+class: task
+transition: view-transition
 ---
 
-<div class="eyebrow">Skin depth · Numbers for design</div>
+<div class="eyebrow">The enclosure wall · On your own, 1 minute</div>
 
-# Skin depth of common conductors
+# How many decibels at 30 MHz?
 
-<div class="compact mt-4">
+<div class="grid grid-cols-[1fr_1.1fr] gap-12 mt-6 items-start">
+<div class="try">
 
-| Frequency | $\delta$ in copper | $35\ \mu\text{m}$ board copper | $16\ \mu\text{m}$ kitchen foil | $1\ \text{mm}$ aluminium |
-|---|---|---|---|---|
-| **$50\ \text{Hz}$** | $9.3\ \text{mm}$ | $0.004\,\delta$ | $0.001\,\delta$ | $0.08\,\delta$ |
-| **$100\ \text{kHz}$** | $0.21\ \text{mm}$ | $0.17\,\delta$ | $0.06\,\delta$ | $3.7\,\delta$ |
-| **$30\ \text{MHz}$** | $12\ \mu\text{m}$ | $2.9\,\delta$ | $1.0\,\delta$ | $64\,\delta$ |
-| **$900\ \text{MHz}$** | $2.2\ \mu\text{m}$ | $16\,\delta$ | $5.6\,\delta$ | $350\,\delta$ |
+The wall is $1\ \text{mm}$ thick, and ${\delta = 15.5\ \mu\text{m}}$.
 
-</div>
+**1.** How many skin depths is the wall?
 
-<div class="grid grid-cols-2 gap-10 mt-6" text-lg>
-<div>
-
-**At radio frequencies**, thin foil is enough. A plastic case with a metal coating can work as a shield.
+**2.** Each one costs $8.69\ \text{dB}$. How large is the attenuation?
 
 </div>
-<div>
+<div v-click="1" class="answers">
 
-**At $50\ \text{Hz}$**, only a large $\mu_r$ helps. Mild steel ($\mu_r \approx 500$) has $\delta \approx 1\ \text{mm}$ and also guides the flux around the circuit.
+**1.** $1000/15.5 = 64$
+
+**2.** $64 \times 8.69 =$ <span class="carry font-bold">560 dB</span>
 
 </div>
-</div>
-
-<div class="reading mt-5">
-
-**Reading:** Ott (2009) §6.4, §6.8 (magnetic materials); Sevgi (2017) §3.3.
-
 </div>
 
 <!--
-Clock 0:41 to 0:45 (4 min).
-Read the table down one column. The same piece of metal is transparent at the top and opaque at the bottom.
-Foil at 100 kHz still reflects an electric field well; the table shows only what happens inside the metal.
-Mu-metal reaches a relative permeability of about 30 000 at 50 Hz. The value falls above a few kilohertz, in strong fields, and after a mechanical shock.
+Clock 0:38 to 0:40 (2 min): 1 alone, 1 together.
+The best receivers measure over a range of 100 to 150 dB. Ask what a result of 560 dB means in practice.
+-->
+
+---
+layout: hero
+chrome: false
+clicks: 1
+---
+
+<h1 class="hero-title"><span class="hero-num carry">560<small>dB</small></span> No field passes through the metal</h1>
+
+<div v-click="1" class="hero-sub">But our product fails at exactly this frequency.</div>
+
+<!--
+Clock 0:40 to 0:41 (1 min).
+560 dB cannot be measured. It says only that nothing passes through the metal itself.
+Click, and wait a moment. Let them find the contradiction before you go on.
 -->
 
 ---
@@ -531,33 +522,26 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Skin depth · Current in a wire</div>
+<div class="eyebrow">The enclosure wall · Current in a round wire</div>
 
-# AC resistance of a round wire
+# At 1 MHz a wire uses only its surface
 
-<div class="mt-1 text-center">
-<img :src="'figures/lecture5/skin-wires.svg'" class="fig" style="height: 286px" alt="Four copper wires of 2 mm diameter with a quarter cut away. The colour of the cut faces is the current density relative to the surface. At 1 kHz the colour is uniform. At 10 kHz the centre carries 77 percent of the surface value. At 100 kHz the current is in an outer layer, with 5 percent at the centre. At 1 MHz it is in a very thin layer at the surface. Below each wire a graph shows the current density against radius, with the skin depth and the ratio of AC to DC resistance: 1.00, 1.10, 2.66 and 7.82.">
+<div class="mt-2 text-center">
+<img :src="'figures/lecture5/skin-wires.svg'" class="fig" style="height: 300px" alt="Four copper wires of 2 mm diameter with a quarter cut away. The colour of the cut faces is the current density relative to the surface. At 1 kHz the colour is uniform. At 10 kHz the centre carries 77 percent of the surface value. At 100 kHz the current is in an outer layer, with 5 percent at the centre. At 1 MHz it is in a very thin layer at the surface. Below each wire a graph shows the current density against radius, with the skin depth and the ratio of AC to DC resistance: 1.00, 1.10, 2.66 and 7.82.">
 </div>
 
-<div class="grid grid-cols-2 gap-10 mt-2">
-<div text-base>
+<div class="mt-3 text-center">
 
-Colour and graphs: current density in a copper wire of $2\ \text{mm}$ diameter, $|J(r)/J(a)| = |J_0(kr)/J_0(ka)|$ with $k = (1-j)/\delta$.
+The resistance of this $2\ \text{mm}$ wire is **$7.8$ times** its value for direct current.
 
-</div>
-<div text-base>
-
-For $a \gg \delta$ the current flows in a layer about $\delta$ thick, so $R_{\text{AC}}/R_{\text{DC}} \approx a/(2\delta)$. **Litz wire** uses many insulated strands, each thinner than $\delta$.
-
-</div>
 </div>
 
 <!--
-Clock 0:45 to 0:48 (3 min).
-Read the picture: the colour on the cut faces is the current density compared with the surface value, on one scale for all four wires. The graph below each wire shows the same numbers along a radius.
-J0 is the Bessel function of order zero, the solution of the skin effect equation in a round wire. Students do not need it for the examination. At 1 kHz the current is uniform, because the radius of 1 mm is half a skin depth.
-A thicker wire does not help much at high frequency, because the resistance falls only with the circumference and not with the area.
-At 1 MHz, a / 2 delta is 1000 / 132 = 7.6; with the correction for a round wire it is 7.8.
+Clock 0:41 to 0:44 (3 min).
+The same effect works inside a conductor that carries a current. Read the picture: the colour on the cut faces is the current density compared with the surface value, on one scale for all four wires.
+For a radius much larger than delta, the ratio is about a / (2 delta): 1000 / 132 = 7.6; with the correction for a round wire it is 7.8.
+A thicker wire does not help much at high frequency, because the resistance falls only with the circumference and not with the area. Litz wire uses many insulated strands, each thinner than delta.
+The curves use the Bessel function J0. Students do not need it for the examination.
 Reading: Ott (2009) section 5.5.3.
 -->
 
@@ -566,35 +550,88 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Summary</div>
+<div class="eyebrow">The enclosure wall · Choosing the metal</div>
 
-# Summary: penetration depth
+# Foil is enough at radio frequencies
 
-<div class="compact mt-4">
+<div class="mt-4">
 
-| Medium | Property | Field falls to 37% after |
-|---|---|---|
-| **Aluminium**, $50\ \text{Hz}$ | Good conductor | $12\ \text{mm}$ |
-| **Aluminium**, $30\ \text{MHz}$ | Good conductor | $15.5\ \mu\text{m}$ |
-| **Muscle**, $2.4\ \text{GHz}$ | $\sigma/\omega\varepsilon = 0.24$ | $2.3\ \text{cm}$ |
-
-</div>
-
-<div class="say small mt-7 text-center">
-
-At $30\ \text{MHz}$ our wall is 64 skin depths thick, so no field passes through the metal.<br>Next: <span class="mark">the product fails at 30 MHz, so by which path does the field leave the enclosure?</span>
+| | Copper on a board, $35\ \mu\text{m}$ | Kitchen foil, $16\ \mu\text{m}$ | Our wall, $1\ \text{mm}$ |
+|---|---|---|---|
+| **50 Hz** | $0.004\,\delta$ | $0.001\,\delta$ | $0.08\,\delta$ |
+| **100 kHz** | $0.17\,\delta$ | $0.06\,\delta$ | $3.7\,\delta$ |
+| **30 MHz** | $2.9\,\delta$ | $1.0\,\delta$ | $64\,\delta$ |
+| **900 MHz** | $16\,\delta$ | $5.6\,\delta$ | $350\,\delta$ |
 
 </div>
 
-<div class="reading mt-6">
+<div class="dcheck mt-6">
 
-**Before Lecture 6:** the self-check on the next slide. **Reading:** Paul et al. (3rd ed.) App. B §B.6.2, §B.6.4–B.6.5, pp. 734–741, Ch. 5 §5.1.1, §5.2, §5.7; Ott (2009) §5.5, §6.4, §6.8; Sevgi (2017) §3.3, §4.2.1.
+**At $50\ \text{Hz}$ only steel helps:** its high $\mu_r$ makes $\delta \approx 1\ \text{mm}$, and it guides the flux round the circuit.
 
 </div>
 
 <!--
+Clock 0:44 to 0:46 (2 min).
+Read the table down one column. The same piece of metal is transparent at the top and opaque at the bottom.
+Foil at 100 kHz still reflects an electric field well; the table shows only what happens inside the metal. At 30 MHz the foil is one skin depth thick, and most of its shielding is reflection (Lecture 6).
+Mild steel has a relative permeability of about 500. Mu-metal reaches about 30 000 at 50 Hz, but the value falls above a few kilohertz, in strong fields, and after a mechanical shock.
+Reading: Ott (2009) sections 6.4 and 6.8; Sevgi (2017) section 3.3.
+-->
+
+---
+part: 3
+glow: right
+---
+
+<div class="eyebrow">Summary · Results of the lecture</div>
+
+# The wall is 64 skin depths thick
+
+<div class="bento mt-2">
+<div class="tile half night"><div class="k">Aluminium at 30 MHz</div><div class="n">15.5<small>µm</small></div><div class="d">skin depth, 560 dB through the wall</div></div>
+<div class="tile half"><div class="k">Aluminium at 50 Hz</div><div class="n">12<small>mm</small></div><div class="d">skin depth, the wall is transparent</div></div>
+<div class="tile">
+<div class="k">Check this first</div>
+
+$$\frac{\sigma}{\omega\varepsilon}$$
+
+</div>
+<div class="tile">
+<div class="k">Skin depth</div>
+
+$$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
+
+</div>
+<div class="tile"><div class="n">8.69<small>dB</small></div><div class="d">for each skin depth</div></div>
+</div>
+
+<div class="mt-4 text-center" text-lg>
+
+**You can now** calculate how deep a field enters any material.
+
+</div>
+
+<!--
+Clock 0:46 to 0:48 (2 min).
+Ask one student: does the 30 MHz field pass through the wall? Then ask the class: why does the product fail?
+-->
+
+---
+layout: end
+chrome: false
+---
+
+<div class="cv-kicker">ENG3023 · Lecture 5 · The next question</div>
+
+<h1 class="cv-title">The wall stops the field. <span>How does it get out?</span></h1>
+
+<div class="cv-sub">Lecture 6: reflection and shielding</div>
+
+<!--
 Clock 0:48 to 0:50 (2 min).
-Three results to remember: check sigma over omega epsilon first; delta is 1 over the square root of pi f mu sigma; each skin depth is 8.69 dB.
+Leave this slide on the screen while students leave, and take questions here.
+Ask each student to choose one route on the way out: the slot, the board, or the cables.
 -->
 
 ---
@@ -604,7 +641,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">Self-check · Skin depth and impedance · Exam practice, Section A, 8 marks</div>
+<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
 
 # Review question: shielding wall
 
@@ -646,20 +683,15 @@ $$A = 8.686\,\frac{t}{\delta} = 8.686\,\frac{500\ \mu\text{m}}{42.5\ \mu\text{m}
 </div>
 </div>
 
+<div class="reading mt-3">
+
+**Before Lecture 6:** this question. **Reading:** Paul et al. (3rd ed.) App. B §B.6.2, §B.6.4–B.6.5, Ch. 5 §5.1.1, §5.2, §5.7; Ott (2009) §5.5, §6.4, §6.8; Sevgi (2017) §3.3, §4.2.1.
+
+</div>
+
 <!--
-For students to do after the lecture.
+Not part of the 50 minutes.
 -->
-
----
-layout: end
-chrome: false
----
-
-<div class="cv-kicker">ENG3023 · Lecture 5</div>
-
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
-
-<div class="cv-sub">Next: Reflection and shielding</div>
 
 ---
 part: 3
