@@ -2,7 +2,8 @@
 // Usage: node scripts/check-contrast.mjs [url]   (default http://localhost:4173; serve dist/ first)
 // Set CHROME=/path/to/chrome if Playwright's own Chromium is not installed.
 // For each slide (final click state, as in the PDF) the script
-//   1. records every text run, its computed colour and its box,
+//   1. records every text run, its computed colour and its box (for equations, the visible
+//      KaTeX text, not the hidden MathML copy for screen readers),
 //   2. hides all text and screenshots the slide, so the real background
 //      (gradients, glow, boxes) is measured and not assumed,
 //   3. composites the text colour over the median background pixel in the box
@@ -10,6 +11,7 @@
 import { chromium } from 'playwright-chromium'
 import { PNG } from 'pngjs'
 const url = process.argv[2] || 'http://localhost:4173'
+const scheme = process.argv[3] || 'light'
 
 const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }
 const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
@@ -18,7 +20,7 @@ const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).j
 
 ;(async () => {
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {})
-  const p = await b.newPage({ viewport: { width: 1280, height: 720 } })
+  const p = await b.newPage({ viewport: { width: 1280, height: 720 }, colorScheme: scheme })
   await p.goto(`${url}/?print=true#/1`)
   await p.waitForTimeout(2500)
   const n = await p.evaluate(() => document.querySelectorAll('[data-slidev-no]').length)
@@ -38,7 +40,7 @@ const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).j
         const t = node.textContent.trim()
         if (!t) continue
         const el = node.parentElement
-        if (!el || el.closest('[aria-hidden="true"]') || el.closest('.a11y-title')) continue
+        if (!el || el.closest('.katex-mathml') || (el.closest('[aria-hidden="true"]') && !el.closest('.katex-html')) || el.closest('.a11y-title')) continue
         const cs = getComputedStyle(el)
         if (cs.visibility === 'hidden' || cs.display === 'none') continue
         let op = 1

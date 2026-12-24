@@ -14,34 +14,53 @@ const el = ref<HTMLVideoElement | null>(null)
 const url = computed(() => asset(props.src))
 const poster = computed(() => asset(props.src.replace(/\.mp4$/, '.webp')))
 
+// WCAG 2.2.2: a clip that loops for more than five seconds needs a pause control, and must
+// not start by itself for people who asked their system for reduced motion.
+const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const wanted = ref(!reduced)
+function toggle(e: MouseEvent) {
+  // After a mouse click, hand the keyboard back to the deck (Slidev ignores shortcuts while a button has focus).
+  if (e.detail > 0) (e.currentTarget as HTMLElement).blur()
+  wanted.value = !wanted.value
+  wanted.value ? el.value?.play().catch(() => {}) : el.value?.pause()
+}
+
 watch(isActive, (active) => {
   if (!el.value) return
-  if (active) el.value.play().catch(() => {})
+  if (active && wanted.value) el.value.play().catch(() => {})
   else el.value.pause()
 }, { flush: 'post' })
 </script>
 
 <template>
   <img v-if="isPrintMode" :src="poster" :alt="alt" class="loop3d" :style="{ height: `${height}px` }">
+  <div v-else class="loop3d-box">
   <video
-    v-else
     ref="el"
     class="loop3d"
     :src="url"
     :poster="poster"
     :style="{ height: `${height}px` }"
-    :autoplay="isActive"
+    :autoplay="isActive && wanted"
     loop
     muted
     playsinline
     preload="metadata"
     :aria-label="alt"
   />
+  <button type="button" class="loop3d-btn" :aria-label="wanted ? 'Pause animation' : 'Play animation'" @click.stop="toggle">{{ wanted ? 'Pause' : 'Play' }}</button>
+  </div>
 </template>
 
 <style scoped>
 .loop3d {
-  display: block; max-width: 100%; margin: 0 auto; object-fit: contain; background: #fff;
-  border-radius: 6px; box-shadow: 0 0 0 1px rgb(9 56 103 / 16%), 0 8px 24px rgb(9 56 103 / 10%);
+  display: block; max-width: 100%; margin: 0 auto; object-fit: contain; background: var(--plate);
+  border-radius: 6px; box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 16%), 0 8px 24px rgb(var(--ink-rgb) / 10%);
 }
+.loop3d-box { position: relative; }
+.loop3d-btn {
+  position: absolute; right: 0; bottom: 0; padding: 4px 10px; border: 1px solid currentColor; border-radius: 4px;
+  background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.loop3d-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 </style>

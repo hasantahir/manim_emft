@@ -1,7 +1,7 @@
 # ENG3023 Electromagnetic Compatibility: lecture slides (Slidev)
 
 The ENG3023 lectures as [Slidev](https://sli.dev) decks, in the theme of the UESTC(HN) 1005
-programming decks (Slidev 53, Quicksand, navy and cream, plain covers with one line drawing,
+programming decks (Slidev 53, Noto Sans, University of Glasgow colours, light and dark modes,
 footer with a map of the lecture). Figures are TikZ, built to SVG; videos are the
 Manim and Blender animations of this repository.
 
@@ -39,6 +39,19 @@ make help           # full target list (l1..l10, t1..t4, r1, r2, QUALITY=l, BLEN
 Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).
 
 Every slide's speaker notes begin with its clock window; the windows of a lecture add up to 50 minutes.
+
+## University theme
+
+* **Colours**: University Blue plus one recommended pair per course block, chosen by `block:` in the headmatter
+  (tokens at the top of `style.css`). The dark colour fills covers, dividers and the summary; the light colour is
+  the band on every slide where students vote, calculate or measure (any slide with a `.cues` line).
+* **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
+  `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
+  recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
+* **Logo**: official boxed artwork on every slide, as in the University template. `logo: cover` in the headmatter
+  keeps it to covers, dividers and the closing slide.
+* **Language**: `python3 scripts/house-style.py` applies the University language guide to titles and labels.
+* **Moodle**: `python3 scripts/build-moodle.py lecture2` makes one self-contained zip.
 
 ## Layout
 

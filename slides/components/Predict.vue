@@ -46,13 +46,13 @@ const letters = 'ABCDEFGH'
   width: 1.4em;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #19595B;
+  color: var(--accent-text);
 }
 
 .pr-text {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #093867;
+  color: var(--ink);
 }
 
 .pr-text.mono {
@@ -62,14 +62,13 @@ const letters = 'ABCDEFGH'
 .pr-tick {
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #19595B;
+  letter-spacing: 0.01em;
+  color: var(--accent-text);
 }
 
 .pr-row.right .pr-text,
 .pr-row.right .pr-letter {
-  color: #19595B;
+  color: var(--accent-text);
 }
 
 .pr-row.dim {

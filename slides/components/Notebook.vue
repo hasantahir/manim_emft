@@ -112,8 +112,8 @@ onBeforeUnmount(() => clearInterval(timer))
   border-radius: 6px;
   object-fit: contain;
   object-position: left top;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(9 56 103 / 12%), 0 8px 24px rgb(9 56 103 / 8%);
+  background: var(--plate);
+  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 12%), 0 8px 24px rgb(var(--ink-rgb) / 8%);
 }
 .nb-under { transition: opacity 0.4s ease; opacity: 0.45; }
 .nb-under.gone { opacity: 0; }
@@ -127,9 +127,9 @@ onBeforeUnmount(() => clearInterval(timer))
   transform: translate(-50%, -50%);
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  background: rgb(255 255 255 / 92%);
-  box-shadow: 0 0 0 1px rgb(9 56 103 / 16%);
-  color: #093867;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 16%);
+  color: var(--ink);
   font-size: 0.85rem;
   font-weight: 600;
 }

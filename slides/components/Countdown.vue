@@ -47,7 +47,7 @@ const text = computed(() => {
   return `${m}:${String(s).padStart(2, '0')}`
 })
 const frac = computed(() => 1 - left.value / props.seconds)
-const ring = computed(() => `conic-gradient(#4FA3A5 ${frac.value * 360}deg, rgb(9 56 103 / 12%) 0)`)
+const ring = computed(() => `conic-gradient(#4DBBC6 ${frac.value * 360}deg, rgb(var(--ink-rgb) / 12%) 0)`)
 const ariaLabel = computed(() => `Countdown timer ${text.value}, ${running.value ? 'running, press to pause' : 'paused, press to start'}, press R to reset`)
 </script>
 
@@ -83,7 +83,7 @@ const ariaLabel = computed(() => `Countdown timer ${text.value}, ${running.value
 }
 
 .cd:focus-visible {
-  outline: 3px solid #E0A82E;
+  outline: 3px solid var(--ink);
   outline-offset: 4px;
   border-radius: 12px;
 }
@@ -104,24 +104,23 @@ const ariaLabel = computed(() => `Countdown timer ${text.value}, ${running.value
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fffcee;
+  background: var(--paper);
   font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
   font-size: 20px;
-  color: #093867;
-  box-shadow: 0 6px 18px rgb(9 56 103 / 12%);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgb(var(--ink-rgb) / 12%);
 }
 
 .cd-label {
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgb(9 56 103 / 80%);
+  letter-spacing: 0.01em;
+  color: rgb(var(--ink-rgb) / 80%);
 }
 
 .cd.done .cd-face {
-  background: rgb(201 71 46 / 30%);
+  background: rgb(var(--bad-rgb) / 30%);
 }
 
 @media screen {

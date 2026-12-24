@@ -26,7 +26,7 @@ const cols = computed(() => `${props.wide ?? 1.6}fr 1fr`)
 
 <style scoped>
 .vl-grid { display: grid; gap: 2rem; align-items: center; margin-top: 1rem; }
-.vl-right :deep(p) { font-size: 1.05rem; line-height: 1.45; margin: 0.25rem 0 0.6rem; }
+.vl-right :deep(p) { font-size: 1.05rem; line-height: 1.42; margin: 0.2rem 0 0.5rem; }
 .vl-right :deep(.label) { margin-top: 0.4rem; }
 .vl-right :deep(.katex-display) { margin: 0.5rem 0; }
 </style>
