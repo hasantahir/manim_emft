@@ -540,7 +540,7 @@ The simulated chip has **no ground-plane metal** on its surface. Are the compute
 
 <div v-click="1" class="say mt-4">
 
-**Too large.** A metal ground plane forces tangential $\vec{E}$ to zero at the chip surface (Lecture 7), so the pads see a smaller field difference. The authors say so themselves.
+**Too large.** A metal ground plane forces tangential $\vec{E}$ to zero at the chip surface (Lecture 6), so the pads see a smaller field difference. The authors say so themselves.
 
 </div>
 <div v-click="2" class="say small mt-2">

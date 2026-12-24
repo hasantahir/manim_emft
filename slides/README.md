@@ -14,7 +14,7 @@ Manim and Blender animations of this repository.
 | Lecture 5: Lossy media and skin depth | `lecture5.md` | 16 | 1 | `l5` |
 | Lecture 6: Reflection and shielding | `lecture6.md` | 18 | 2 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 19 | 2 | `l7` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 21 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
 | Lecture 8: Smith chart and matching | `lecture8.md` | 17 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |

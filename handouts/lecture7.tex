@@ -22,7 +22,7 @@
 
 \subsection{Deriving the four conditions}
 
-Let a surface separate medium~1 from medium~2, with unit normal $\uvec n$ pointing from 2 into 1. We apply each integral law to a region that straddles the surface and then shrink it onto the surface (Figure~\ref{fig:pillbox}).
+Let a surface separate medium~1 from medium~2, with unit normal $\uvec n$ pointing from 2 into 1. We apply each integral law to a region that straddles the surface and then shrink it onto the surface (Figure~\ref{fig:pillbox}). Lecture~6 used this argument for the two tangential components; the normal components are new, and all four are collected here.
 
 \paragraph{Normal components: the pillbox.} Take a short cylinder (a pillbox) with faces of area $\Delta S$ on either side of the interface and height $\Delta h$. Apply Gauss's law. As $\Delta h\to0$ the flux through the curved side vanishes, leaving $(D_{1n} - D_{2n})\Delta S$, while the enclosed charge tends to $\rho_s\Delta S$, where $\rho_s$ is the surface charge density on the interface. Hence $D_{1n} - D_{2n} = \rho_s$. The same argument with $\oint\Bv\cdot\dS = 0$ gives $B_{1n} = B_{2n}$.
 
@@ -346,14 +346,14 @@ Two features of~\eqref{eq:trough} are worth noticing. Away from the lid, the hig
 
 \subsection{Laplace as an average}
 
-Expand $V$ in a Taylor series about a grid node on a square mesh of spacing $h$:
+Expand $V$ in a Taylor series about a grid node on a square mesh of spacing $\Delta$:
 \[
-V(x\pm h,y) = V \pm hV_x + \tfrac{h^2}{2}V_{xx} \pm\tfrac{h^3}{6}V_{xxx} + O(h^4).
+V(x\pm\Delta,y) = V \pm\Delta V_x + \tfrac{\Delta^2}{2}V_{xx} \pm\tfrac{\Delta^3}{6}V_{xxx} + O(\Delta^4).
 \]
-Adding the two, $V_{xx} \approx [V(x+h,y) - 2V + V(x-h,y)]/h^2$, with an error of order $h^2$. Doing the same in $y$ and substituting into Poisson's equation gives, at node $(i,j)$,
+Adding the two, $V_{xx} \approx [V(x+\Delta,y) - 2V + V(x-\Delta,y)]/\Delta^2$, with an error of order $\Delta^2$. Doing the same in $y$ and substituting into Poisson's equation gives, at node $(i,j)$,
 \begin{keyresult}[Five-point finite-difference equation]
 \begin{equation}
-V_{i,j} = \frac14\left(V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1}\right) + \frac{h^2\rho_v}{4\eps}.
+V_{i,j} = \frac14\left(V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1}\right) + \frac{\Delta^2\rho_v}{4\eps}.
 \end{equation}
 For Laplace's equation, each node is the average of its four neighbours.
 \end{keyresult}

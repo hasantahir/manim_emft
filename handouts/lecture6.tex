@@ -52,7 +52,13 @@ The minus sign in $\Hv_r$ is the backward-wave rule of Lecture~4: $\Ev_r\times\H
 
 \subsection{Boundary conditions and the coefficients}
 
-Lecture~7 shows from Faraday's and Ampère's laws that, in the absence of a surface current, the tangential components of $\Ev$ and $\Hv$ are continuous across any boundary. Both fields here are tangential, so at $z = 0$:
+What must match at the boundary follows from the integral laws of Lecture~2. Take a thin rectangular loop of length $\Delta\ell$ along the surface and height $\Delta h$ across it, and let $\Delta h\to0$. The area of the loop vanishes, and with it the magnetic flux, so Faraday's law gives $(E_{1t} - E_{2t})\Delta\ell = 0$. In Ampère's law only a current that flows in the surface itself can remain, so $(H_{1t} - H_{2t})\Delta\ell = J_s\Delta\ell$, where $J_s$ (\si{A/m}) is the surface current density. Hence
+\begin{equation}
+E_{1t} = E_{2t},\qquad H_{1t} - H_{2t} = J_s .
+\end{equation}
+Between two materials of finite conductivity there is no surface current, and both tangential components are continuous. At a perfect conductor the fields inside are zero, so $E_t = 0$ and $H_t = J_s$. Lecture~7 repeats the argument for the normal components and collects all four conditions.
+
+Both fields of a normally incident wave are tangential, so at $z = 0$:
 \begin{equation}
 E_{i0} + E_{r0} = E_{t0},\qquad \frac{E_{i0} - E_{r0}}{\eta_1} = \frac{E_{t0}}{\eta_2}.
 \end{equation}
