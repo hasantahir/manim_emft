@@ -577,6 +577,7 @@ On FR-4 at 2.4 GHz a quarter wavelength is about 17 mm, so a stub fits on a boar
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---

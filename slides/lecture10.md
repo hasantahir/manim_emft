@@ -623,6 +623,7 @@ Try it: read the signal strength on a phone at 1, 2, 4 and 8 m from an access po
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: right
 ---

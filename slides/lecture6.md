@@ -7,6 +7,7 @@ info: |
   fields, applied to an enclosure that is 8 dB over a radiated emissions limit.
   Hasan T Abbas, University of Glasgow.
 block: 3
+text: large
 lectureTag: 'ENG3023 · Lecture 6'
 parts: ['Reflection', 'Shielding effectiveness', 'Apertures and near fields']
 highlighter: shiki
@@ -58,28 +59,26 @@ The review question and the live notebook come after the closing slide and are n
 glow: left
 ---
 
-<div class="eyebrow">The case so far</div>
+<div class="eyebrow">The case so far · Lectures 1 to 5</div>
 
-# Evidence on the 30 MHz emission
+# The clock fails the test at 30 MHz
 
-<div class="grid grid-cols-[1fr_1.25fr] gap-9 mt-5 items-center">
+<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-5 items-center">
 <div>
-<img :src="'figures/lecture6/emission-scan.svg'" class="fig" style="height: 270px" alt="Emission scan from 30 MHz to 1 GHz at 3 metres. The limit line is 40 decibel microvolts per metre up to 230 MHz and 47 above. The peak at 30 MHz reaches 48, which is 8 decibels over. All other peaks are below the limit.">
-<div class="footnote text-center">
-
-Example scan at $3\ \text{m}$. Limit: CISPR 32 Class B (residential).
-
-</div>
+<img :src="'figures/lecture6/emission-scan.svg'" class="fig" style="height: 340px" alt="Emission scan from 30 MHz to 1 GHz at 3 metres. The limit line is 40 decibel microvolts per metre up to 230 MHz and 47 above. The peak at 30 MHz reaches 48, which is 8 decibels over. All other peaks are below the limit.">
 </div>
 <div>
+<div class="big-number" style="font-size: 4.6rem; color: var(--e-field)"><CountUp :value="8" /> dB</div>
+<div text-xl font-bold mt-1>over the limit at 30 MHz</div>
 
-| Evidence | Lecture |
-|---|---|
-| The product is $8\ \text{dB}$ over the limit at $30\ \text{MHz}$, the third harmonic of its clock | 1 |
-| Slower clock edges give $5.5\ \text{dB}$ at most, which is **not enough** | 1 |
-| A radiated power of only $19\ \text{nW}$ explains the reading | 4 |
-| The $1\ \text{mm}$ aluminium wall is **64 skin depths** thick at $30\ \text{MHz}$ | 5 |
+<div class="facts mt-6">
 
+- **Source:** third harmonic of the clock
+- **Slower edges:** $5.5\ \text{dB}$, not enough
+- **Radiated power:** only $19\ \text{nW}$
+- **Wall:** 64 skin depths thick
+
+</div>
 </div>
 </div>
 
@@ -97,29 +96,23 @@ glow: right
 
 <div class="cues"><span class="cue calm">On your own · 2 min</span></div>
 
-<div class="eyebrow">The question · Which way does the field leave?</div>
+<div class="eyebrow">The question · The enclosure under test</div>
 
-# The enclosure under test
+# Which way does the field leave?
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-5 items-center">
+<Routes :list="false" />
 <div>
-<img :src="'figures/lecture6/case-box.svg'" class="fig" style="height: 300px" alt="Cross-section of the product: an aluminium enclosure with 1 mm walls and a 10 cm ventilation slot. Inside, a circuit board carries a 10 MHz clock, a motor driver and a 2.4 GHz radio. A motor lead and a sensor lead leave on the left, and there is a USB port on the right.">
-</div>
-<div text-lg>
+<div class="try" text-xl>
 
-The board is inside a metal enclosure, yet the receiver outside measures a field.
+**1.** List every route out of the enclosure.
 
-<div class="try mt-4">
-
-**1.** List every route by which the $30\ \text{MHz}$ field could leave this enclosure.
-
-**2.** Which route do you think is the cause? Write it down.
+**2.** Which one is the cause? Write it down.
 
 </div>
+<div class="mt-6 muted" text-lg>
 
-<div class="mt-4">
-
-Today we calculate two of the routes.
+Today we calculate routes 1 and 2.
 
 </div>
 </div>
@@ -137,14 +130,12 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Reflection · What must match at a surface?</div>
+<div class="eyebrow">Reflection · Boundary conditions</div>
 
-# Tangential fields at a surface
+# Tangential fields match across a surface
 
-<div class="grid grid-cols-[1.02fr_1.2fr] gap-8 mt-3 items-start">
-<div>
-<img :src="'figures/lecture6/tangential.svg'" class="fig" style="width: 425px" alt="Two thin rectangular loops across the surface between medium 1 and medium 2, with length delta l along the surface and height delta h. The left loop, for Faraday's law, has the tangential electric fields E1t above and E2t below. The right loop, for Ampère's law, has the tangential magnetic fields H1t and H2t, and a surface current J s crosses it.">
-</div>
+<div class="grid grid-cols-[1.15fr_1fr] gap-9 mt-3 items-center">
+<ThinLoop :clicks="$clicks" />
 <div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
@@ -154,7 +145,7 @@ $$(E_{1t} - E_{2t})\,\Delta\ell = -\frac{\partial \Phi}{\partial t} \to 0$$
 </div>
 <div class="dwhy">
 
-**1. Faraday's law round a thin loop:** when $\Delta h \to 0$, no flux $\Phi$ is left inside the loop
+**Faraday:** no flux is left inside the thin loop
 
 </div>
 </div>
@@ -166,19 +157,19 @@ $$(H_{1t} - H_{2t})\,\Delta\ell = J_s\,\Delta\ell$$
 </div>
 <div class="dwhy">
 
-**2. Ampère's law round the same loop:** only a current in the surface itself, $J_s$ in $\text{A/m}$, is left
+**Ampère:** only a current in the surface is left, $J_s$ in $\text{A/m}$
 
 </div>
 </div>
 </div>
 </div>
 
-<div v-click="3" class="compact mt-4">
+<div v-click="3" class="compact mt-3">
 
 | | Electric field | Magnetic field |
 |---|---|---|
 | **Any two materials** | $E_{1t} = E_{2t}$ | $H_{1t} = H_{2t}$ |
-| **Perfect conductor**, no field inside | $E_t = 0$ | $H_t = J_s$, or $\vec{J}_s = \hat{n}\times\vec{H}$ |
+| **Perfect conductor** | $E_t = 0$ | $\vec{J}_s = \hat{n}\times\vec{H}$ |
 
 </div>
 
@@ -186,7 +177,7 @@ $$(H_{1t} - H_{2t})\,\Delta\ell = J_s\,\Delta\ell$$
 Clock 0:04 to 0:08 (4 min).
 Start from the problem: a wave arrives at a wall. What must be the same on both sides?
 Tangential means parallel to the surface. At the surface the fields can jump, so we cannot use derivatives there. This is why we return to the integral laws of Lecture 2.
-Do the Faraday loop step by step. Then let the class say what changes for Ampère.
+First click: the Faraday loop becomes flat and its flux disappears. Before the second click, ask: what is still inside the Ampère loop when it is flat?
 In a real metal the current flows within a few skin depths and not in a sheet of zero thickness, so H is continuous at the surface itself. The perfect conductor is the limit in which the skin depth goes to zero.
 The conditions for the normal components follow in Lecture 7, where charge on the metal matters.
 Reading: Paul et al. App. B, section B.3, pp. 720 to 724.
@@ -198,9 +189,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Reflection · Why does a wave turn back?</div>
+<div class="eyebrow">Reflection · Reflection and transmission coefficients</div>
 
-# Reflection and transmission at a boundary
+# An impedance step reflects part of the wave
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -208,9 +199,9 @@ clicks: 4
 <div v-click="4" class="dcheck mt-2.5">
 
 **Limiting checks:**
-- Matched ($\eta_2 = \eta_1$): $\Gamma = 0$, $\tau = 1$ (zero reflection)
-- Perfect conductor ($\eta_2 \to 0$): $\Gamma = -1$, $\tau = 0$ (total reflection, $E_{\text{tan}} = 0$)
-- Power balance: $|\Gamma|^2 + \frac{\eta_1}{\eta_2}|\tau|^2 = 1$
+- Matched, $\eta_2 = \eta_1$: $\Gamma = 0$
+- Perfect conductor, $\eta_2 \to 0$: $\Gamma = -1$
+- Power: $|\Gamma|^2 + \frac{\eta_1}{\eta_2}|\tau|^2 = 1$
 
 </div>
 </div>
@@ -223,7 +214,7 @@ $$E_{i0} + E_{r0} = E_{t0}, \qquad \frac{E_{i0} - E_{r0}}{\eta_1} = \frac{E_{t0}
 </div>
 <div class="dwhy">
 
-**1. Tangential $\vec{E}$ and $\vec{H}$ match at $z = 0$:** the minus sign is there because the reflected wave travels in $-\hat{z}$
+**1. Both fields match at $z = 0$:** the reflected wave travels in $-\hat{z}$, hence the minus sign
 
 </div>
 </div>
@@ -235,7 +226,7 @@ $$\eta_2(E_{i0} - E_{r0}) = \eta_1(E_{i0} + E_{r0}) \;\implies\; \Gamma \equiv \
 </div>
 <div class="dwhy">
 
-**2. Eliminate $E_{t0}$:** solve directly for the field reflection coefficient $\Gamma$
+**2. Eliminate $E_{t0}$:** the reflection coefficient $\Gamma$
 
 </div>
 </div>
@@ -247,7 +238,7 @@ $$\tau \equiv \frac{E_{t0}}{E_{i0}} = 1 + \Gamma = \frac{2\eta_2}{\eta_1 + \eta_
 </div>
 <div class="dwhy">
 
-**3. Substitute back for $\tau$:** reflected power fraction is $|\Gamma|^2$, transmitted fraction is $1 - |\Gamma|^2$
+**3. Substitute back:** the reflected share of the power is $|\Gamma|^2$
 
 </div>
 </div>
@@ -269,9 +260,9 @@ vtitle: Reflection at a metal wall
 clicks: 1
 ---
 
-<div class="eyebrow">Reflection · What happens at metal, Γ = −1?</div>
+<div class="eyebrow">Reflection · Perfect conductor, Γ = −1</div>
 
-# Standing wave and surface current
+# Metal reflects the wave with a surface current
 
 ::right::
 
@@ -309,9 +300,9 @@ clicks: 1
 
 <div class="cues"><span class="cue ">Vote by hand</span></div>
 
-<div class="eyebrow">Reflection · How much does glass reflect?</div>
+<div class="eyebrow">Reflection · Exercise</div>
 
-# Power reflected by glass
+# How much power does glass reflect?
 
 <div class="say small" mt-5>
 
@@ -327,7 +318,7 @@ $\eta_2 = 377/\sqrt{4} = 188.5\ \Omega$, so $\Gamma = \dfrac{188.5 - 377}{188.5 
 
 $\Gamma$ is a ratio of **fields**. The power ratio is $|\Gamma|^2 = 1/9$, about $11\%$.
 
-**From glass to air**, $\Gamma = +\tfrac13$ and $\tau = 1 + \Gamma = \tfrac43$. The transmitted field is **larger** than the incident field, yet energy is conserved. Power is $E^2/\eta$, and $\eta$ is twice as large in air: $\tfrac12\left(\tfrac43\right)^2 = \tfrac89$ is transmitted and $\tfrac19$ is reflected.
+**From glass to air**, $\tau = 1 + \Gamma = \tfrac43$: the field gets **larger**. Power is $E^2/\eta$, and $\eta$ doubles, so $\tfrac12\left(\tfrac43\right)^2 = \tfrac89$ is transmitted.
 
 <div class="lab mt-5">
 
@@ -348,9 +339,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Shielding · How much passes through a metal sheet?</div>
+<div class="eyebrow">Shielding · Reflection and absorption loss</div>
 
-# Shielding effectiveness of a metal sheet
+# A metal sheet reflects the wave, then absorbs it
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
 <div>
@@ -401,11 +392,6 @@ $$SE = 20\log_{10}\!\left|\frac{E_i}{E_t}\right| = \underbrace{20\log_{10}\frac{
 </div>
 </div>
 
-<div class="reading mt-3">
-
-**Reading:** Paul et al. (3rd ed.) Ch. 10 §10.1–10.2.
-
-</div>
 
 <!--
 Clock 0:16 to 0:20 (4 min).
@@ -420,9 +406,9 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Shielding · How much does our wall stop?</div>
+<div class="eyebrow">Shielding · Worked example</div>
 
-# Shielding effectiveness of 1 mm aluminium
+# In theory, 1 mm of aluminium is enough
 
 <div class="muted" text-base mt-1>
 
@@ -439,7 +425,7 @@ $$\delta = \frac{1}{\sqrt{\pi f\mu_0\sigma}} = 15.5\ \mu\text{m}, \qquad |\eta_s
 </div>
 <div class="dwhy">
 
-**1. The metal at $30\ \text{MHz}$:** $377\ \Omega$ in the air meets a few thousandths of an ohm
+**1. At $30\ \text{MHz}$:** $377\ \Omega$ meets a few milliohms
 
 </div>
 </div>
@@ -451,16 +437,19 @@ $$R = 20\log_{10}\frac{377}{4(2.6\times 10^{-3})} = 91\ \text{dB}, \qquad A = 8.
 </div>
 <div class="dwhy">
 
-**2. Reflection and absorption:** $A$ is far above $10\ \text{dB}$, so $B \approx 0$
+**2. Losses:** $A \gg 10\ \text{dB}$, so $B \approx 0$
 
 </div>
 </div>
 </div>
 
-<div v-click="3" class="say mt-7 text-center">
+<div v-click="3" class="flex items-center gap-10 mt-6">
+<div class="big-number" style="font-size: 4.8rem; color: var(--accent-text)"><CountUp :value="650" :on="$clicks >= 3" /> dB</div>
+<div class="say small">
 
-$SE \approx 650\ \text{dB}$: far more than any test facility could measure.<br>Which <span class="mark">assumptions</span> does a real enclosure break?
+More than any test facility can measure.<br>Which <span class="mark">assumptions</span> does a real enclosure break?
 
+</div>
 </div>
 
 <!--
@@ -478,13 +467,13 @@ clicks: 1
 
 <div class="cues"><span class="cue live">Live demo · Vote</span></div>
 
-<div class="eyebrow">Shielding · What does an opening change?</div>
+<div class="eyebrow">Shielding · Experiment</div>
 
-# Slot length and leakage
+# Which slot length leaks most?
 
 <div class="say small" mt-5>
 
-A $2.4\ \text{GHz}$ transmitter goes inside a metal box. A phone outside reads its signal strength. The lid has a slot $3\ \text{mm}$ wide, covered with copper tape. We peel the tape back in steps.
+A $2.4\ \text{GHz}$ transmitter is inside a metal box, and a phone outside reads its signal. We uncover a slot, $3\ \text{mm}$ wide, in steps.
 
 </div>
 
@@ -492,7 +481,7 @@ A $2.4\ \text{GHz}$ transmitter goes inside a metal box. A phone outside reads i
 <div>
 <div class="label">Which step increases the signal most?</div>
 
-<Predict class="mt-3" :mono="false" :options="['Opening the first 1 cm', 'Going from 1 cm to 6 cm', 'Neither: the slot is only 3 mm wide']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict class="mt-3" :mono="false" :options="['Opening the first 1 cm', 'Going from 1 cm to 6 cm', 'Neither: it is too narrow']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 <div class="try" text-lg>
 
@@ -524,13 +513,13 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Sketch it · 3 min</span></div>
 
-<div class="eyebrow">Apertures · Why does a slot leak?</div>
+<div class="eyebrow">Apertures · Surface current</div>
 
-# Surface current around a slot
+# Where does the current go at a slot?
 
 <div class="say small" mt-3>
 
-The wave induces a vertical current in the metal wall, and the field of this current cancels the wave behind the wall. A slot now interrupts the current. <span class="mark">Copy the right-hand wall and complete the arrows.</span>
+The wave drives a current up the wall. A slot now interrupts it.<br><span class="mark">Copy the right-hand wall and complete the arrows.</span>
 
 </div>
 
@@ -541,7 +530,7 @@ The wave induces a vertical current in the metal wall, and the field of this cur
 
 <div v-click="1" class="say small text-center" mt-2>
 
-The current flows round the slot. This produces a time-varying voltage across the slot, which <span class="mark">radiates</span>. A longer slot gives a longer current path.
+The current flows round the slot, and the voltage across the slot <span class="mark">radiates</span>.
 
 </div>
 
@@ -559,9 +548,9 @@ video: /videos/part3/P3-32-SlotLeakage-Blender.mp4
 vtitle: Slot radiation at resonance
 ---
 
-<div class="eyebrow">Apertures · When does a slot stop all shielding?</div>
+<div class="eyebrow">Apertures · Slot resonance</div>
 
-# Slot radiation and resonance
+# A half-wave slot removes all shielding
 
 ::right::
 
@@ -589,20 +578,18 @@ clicks: 2
 
 <div class="cues"><span class="cue calm">Work in pairs · 4 min</span></div>
 
-<div class="eyebrow">Apertures · Is our slot the cause?</div>
+<div class="eyebrow">Apertures · Exercise</div>
 
-# Shielding of the 10 cm slot
+# Is the 10 cm slot the cause?
 
 <div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-6 items-start">
 <div class="try" text-lg>
-
-The enclosure has a **$10\ \text{cm}$** ventilation slot.
 
 **1.** Find $SE_{\text{slot}}$ at $30\ \text{MHz}$ and at $1\ \text{GHz}$.
 
 **2.** Replace it with ten $1\ \text{cm}$ holes. What changes at $1\ \text{GHz}$?
 
-**3.** The receiver read $48\ \text{dB}\mu\text{V/m}$ with the enclosure on. If that field came through the slot, what would the **bare board** give at $3\ \text{m}$?
+**3.** The receiver read $48\ \text{dB}\mu\text{V/m}$. If this came through the slot, what would the **bare board** give?
 
 <div class="muted" text-base mt-4>
 
@@ -624,18 +611,10 @@ $$
 </div>
 <div v-click="2" text-lg>
 
-**3.** $48 + 34 = 82\ \text{dB}\mu\text{V/m} = 12.6\ \text{mV/m}$, which is **126 times** the limit. A board this small is unlikely to radiate that much at $30\ \text{MHz}$, so the slot is **probably not the cause**.
-
-At $1\ \text{GHz}$ the same slot would limit the shielding.
+**3.** $48 + 34 = 82\ \text{dB}\mu\text{V/m} = 12.6\ \text{mV/m}$, which is **126 times** the limit. A small board is unlikely to radiate that much, so the slot is **probably not the cause**.
 
 </div>
 </div>
-</div>
-
-<div class="reading mt-3">
-
-**Reading:** Paul et al. (3rd ed.) Ch. 10 §10.5; Ott (2009) §6.10.
-
 </div>
 
 <!--
@@ -643,6 +622,8 @@ Clock 0:36 to 0:43 (7 min): 4 in pairs, 3 together.
 At 1 GHz the wall offers far more than 650 dB and the slot 3.5 dB, so the opening sets the shielding.
 Part 3 uses the shielding figure backwards, from the outside field to the source. For you, not for the class yet: a 15 cm trace carrying 10 mA with no return path nearby gives about 80 dBuV/m at 30 MHz and 3 m. With its return current 1.6 mm below, it gives about 20. Lecture 9 derives the formula.
 Be honest about the estimate. lambda/2l treats the slot alone in a plane wave. Close to a source inside a small box at 30 MHz it is only a rough guide, so say "unlikely", not "impossible".
+At 1 GHz the same slot would limit the shielding, although it does not matter at 30 MHz.
+Reading: Paul et al. Ch. 10, section 10.5; Ott (2009) section 6.10.
 The ten holes let the same air through. Common slip: using the slot's width or area.
 -->
 
@@ -654,9 +635,9 @@ clicks: 1
 
 <div class="cues"><span class="cue calm">Think · 1 min</span></div>
 
-<div class="eyebrow">Near fields · And the motor at low frequency?</div>
+<div class="eyebrow">Near fields · Magnetic sources</div>
 
-# Magnetic shielding at 100 Hz
+# Why does copper fail at 100 Hz?
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-4 items-center">
 <div>
@@ -683,63 +664,46 @@ The mismatch is small, so little is reflected. **Steel** helps, because its high
 </div>
 </div>
 
-<div class="reading mt-3">
-
-**Reading:** Paul et al. (3rd ed.) Ch. 10 §10.3–10.4; Ott (2009) §6.8.
-
-</div>
-
 <!--
 Clock 0:43 to 0:47 (4 min).
+Reading: Paul et al. Ch. 10, sections 10.3 and 10.4; Ott (2009) section 6.8.
 Link back to Lecture 2: magnetic field lines always close, so they cannot be made to end on a wall as electric field lines can.
 Numbers at 100 Hz, copper, r = 10 cm: delta = 6.6 mm, |eta_s| = 3.7 micro-ohm, Zw = 79 micro-ohm. R is about 15 dB, A = 0.7 dB, and re-reflection B takes back about 9 dB, leaving about 6 dB. This uses magnitudes only; keeping the phase of Zw gives nearer 4 dB. The point does not change.
 This is the field that reaches the sensor lead of Lecture 2, not the 30 MHz failure.
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: right
-clicks: 2
+clicks: 5
 ---
 
 <div class="cues"><span class="cue ">Vote by hand</span></div>
 
-<div class="eyebrow">Summary</div>
+<div class="eyebrow">Summary · Routes out of the enclosure</div>
 
-# Summary: possible routes
+# Which routes are left?
 
-<div class="compact mt-4">
+<Routes class="mt-4" step :clicks="$clicks" :states="['out', 'unlikely', 'open', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', '', '']" />
 
-| Route at $30\ \text{MHz}$ | Shielding | Verdict |
-|---|---|---|
-| **Through the $1\ \text{mm}$ wall** | About $650\ \text{dB}$ | Ruled out |
-| **Through the $10\ \text{cm}$ slot** | About $34\ \text{dB}$ | Unlikely: the board would need $126$ times the limit |
-| **Currents on the circuit board** | Not calculated yet | Open |
-| **Currents on the leads and the USB cable** | Not calculated yet | Open |
+<div v-click="5" class="mt-4 text-center">
+<div class="say small">
+
+<span class="mark">Which would you test next, and what would you measure?</span>
 
 </div>
+<div class="mt-2" text-base>
 
-<div v-click="1" class="say small mt-6 text-center">
-
-Two routes are open. <span class="mark">Which would you test next, and what would you measure?</span>
-
-</div>
-
-<div v-click="2" class="mt-5 text-center" text-lg>
-
-**You can now** calculate the shielding of a wall and of an opening, and use the result to rule a route out.
+**You can now** calculate the shielding of a wall and of an opening, and use it to rule a route out.
 
 </div>
-
-<div class="reading mt-5">
-
-**Before Lecture 7:** Tutorial 1, and the review question after the closing slide. **Reading:** Paul et al. (3rd ed.) App. B §B.3, pp. 720–724, Ch. 10 §10.1–10.5, pp. 557–590; Ott (2009) §6.10–6.17.
-
 </div>
+
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go back to the list from the start and put the verdict beside each route. How many changed their mind?
+One click per route: ask for the verdict before you show it. How many changed their mind since the start?
 Then the vote: one minute with a neighbour, then hands up for the board or for the leads and the cable. Accept both. Ask one person on each side for the measurement they would make. Good answers: probe the board with the enclosure open; disconnect a lead and measure again.
 Do not say which side is right. We take the board first, because we designed it and know its current.
 The slot matters again near 1.5 GHz, where 10 cm is half a wavelength.
@@ -810,6 +774,12 @@ $$SE_{\text{slot}} = 20\log_{10}\!\left(\frac{50\ \text{cm}}{2\times 5\ \text{cm
 **Five $1\ \text{cm}$ gaps:** $SE = 20\log_{10}\!\left(\dfrac{50}{2\times 1}\right) - 10\log_{10}(5) = 28.0 - 7.0 = \mathbf{21.0\ \text{dB}}$ *(3 marks)*. **Examiner's tip:** always state explicitly *why* you set $B \approx 0$ ($A \gtrsim 10\ \text{dB}$) to earn the full method mark.
 
 </div>
+</div>
+
+<div class="reading mt-4">
+
+**Before Lecture 7:** Tutorial 1 and this question. **Reading:** Paul et al. (3rd ed.) App. B §B.3, pp. 720–724, Ch. 10 §10.1–10.5, pp. 557–590; Ott (2009) §6.8, §6.10–6.17.
+
 </div>
 
 <!--

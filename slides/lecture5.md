@@ -565,6 +565,7 @@ Reading: Ott (2009) section 5.5.3.
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---

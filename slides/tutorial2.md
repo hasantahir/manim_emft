@@ -360,6 +360,7 @@ Clock 0:40 to 0:48.
 -->
 
 ---
+class: tone-panel
 part: 4
 glow: right
 ---

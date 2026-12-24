@@ -677,6 +677,7 @@ The model of a constant sigma does not really hold at 6e17 Hz. The point is only
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---

@@ -763,6 +763,7 @@ Lecture 4 combines the two laws and finds the speed of the wave.
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: left
 ---

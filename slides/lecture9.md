@@ -662,6 +662,7 @@ An antenna for communication needs gain in one band. A test antenna needs a smoo
 -->
 
 ---
+class: tone-panel
 part: 3
 glow: right
 ---
