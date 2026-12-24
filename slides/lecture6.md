@@ -674,7 +674,6 @@ This is the field that reaches the sensor lead of Lecture 2, not the 30 MHz fail
 -->
 
 ---
-class: tone-panel
 part: 3
 glow: right
 clicks: 1

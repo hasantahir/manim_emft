@@ -625,7 +625,6 @@ Expected on the real sheet: 8 V at 0.5 cm, 5 V at 2.3 cm, 2 V at 6.4 cm.
 -->
 
 ---
-class: tone-panel
 part: 3
 glow: right
 ---

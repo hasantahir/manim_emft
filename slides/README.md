@@ -42,14 +42,18 @@ Every slide's speaker notes begin with its clock window; the windows of a lectur
 
 ## University theme
 
-* **Colours**: University Blue plus one recommended pair per course block, chosen by `block:` in the headmatter
-  (tokens at the top of `style.css`). The dark colour fills covers, dividers and the summary; the light colour is
-  the band on every slide where students vote, calculate or measure (any slide with a `.cues` line).
+The Slidev theme is the one of the UESTC(HN) 1005 decks: soft glow, blurred reveals, gradient bar, lecture map,
+pills and markers. Only its colours, font, logo and wording follow the University.
+
+* **Colours**: four palette colours per deck, tinted where needed: University Blue for text, light yellow for the
+  page, the markers and half of the glow, and one dark and one light colour for the course block, chosen by
+  `block:` in the headmatter (tokens at the top of `style.css`).
+* **Glow**: `glow: left | right | top | bottom | center` in a slide's frontmatter places it; `glowOpacity` sets its
+  strength (0.2 by default). It is also in the PDF export.
 * **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
   `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
   recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
-* **Logo**: official boxed artwork on every slide, as in the University template. `logo: cover` in the headmatter
-  keeps it to covers, dividers and the closing slide.
+* **Logo**: official boxed artwork on the cover.
 * **Language**: `python3 scripts/house-style.py` applies the University language guide to titles and labels.
 * **Moodle**: `python3 scripts/build-moodle.py lecture2` makes one self-contained zip.
 
