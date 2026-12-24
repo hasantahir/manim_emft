@@ -522,14 +522,14 @@ Think about each question before you read the comment. A few sentences in your o
 
 \reflect{Where is a change cheapest?}{At the source and at the layout stage. A slower clock edge costs almost nothing and helps every path at once. A shield or a ferrite added after a failed test costs money for every unit produced. Ask yourself which of the four coupling paths in a product that you know could have been avoided on the drawing board.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{Limits, margins and a clock}
 \par\textbf{(a)} State the three conditions for a system to be electromagnetically compatible. \mks{3}
 \par\textbf{(b)} A product measures \SI{46}{dB\micro V/m} at a frequency where the limit is \SI{40}{dB\micro V/m}. Give the field in \si{\micro V/m}, the factor by which it exceeds the limit, and the reduction in decibels needed for a margin of \SI{6}{dB}. \mks{3}
 \par\textbf{(c)} The product contains a \SI{16}{MHz} clock with a duty cycle of 50\% and edges of \SI{4}{ns}. Find both corner frequencies of its spectral bound, and the reduction of the harmonic at \SI{144}{MHz} when the edges are slowed to \SI{10}{ns}. \mks{4}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} It does not cause interference with other systems; it is not susceptible to emissions from other systems; it does not cause interference with itself. \mks{1 each}
 \par\textbf{(b)} $E = 10^{46/20} = \SI{200}{\micro V/m}$ \mks{1}
 The ratio is $10^{6/20} = 2.0$. \mks{1}
@@ -538,6 +538,7 @@ The target is \SI{34}{dB\micro V/m}, so the reduction needed is \SI{12}{dB}. \mk
 The new corner is \SI{31.8}{MHz}. The harmonic at \SI{144}{MHz} (the ninth) is above both values of $f_2$, so its level is proportional to $1/\tau_r$. \mks{1}
 The reduction is $20\log_{10}(10/4) = \SI{8.0}{dB}$. \mks{1}
 \examiner{State that the harmonic lies above both corners before you use $20\log_{10}(\tau_{r2}/\tau_{r1})$. The formula without this check loses the method mark. Even harmonics are absent for a duty cycle of 50\%, so a question about \SI{128}{MHz} would have a different answer.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{Crosstalk between two board traces}
@@ -547,7 +548,7 @@ Two parallel traces have a mutual capacitance $C_{12} = \SI{2}{pF}$. The recepto
 \par\textbf{(c)} The terminations are changed so that their parallel combination is \SI{50}{\ohm}. Find the new voltage and the improvement in decibels. \mks{4}
 \par\textbf{(d)} The source is now a digital edge of \SI{3.3}{V} in \SI{5}{ns}, with the original terminations. A student writes $v = RC_{12}\,\dd v_1/\dd t = \SI{0.66}{V}$. Explain why this is wrong, and give an upper limit for the peak voltage. \mks{4}
 \par\textbf{(e)} Name three changes to the layout that reduce the coupling, and the quantity that each one changes. \mks{3}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} The circuit is Figure~\ref{fig:capmodel} without its source side: $C_{12}$ in series from $V_1$ to the receptor node, and $C_2$ in parallel with $R = R_{S2}\parallel R_{L2}$ from this node to ground. \mks{2}
 The currents at the receptor node add to zero: \mks{2}
 \[
@@ -569,6 +570,7 @@ $|V_R| = \SI{21}{mV}$, which is \SI{18.6}{dB} less. The improvement is slightly 
 The two capacitors then form a divider, so the peak is at most $3.3\times2/20 = \SI{0.33}{V}$. \mks{2}
 \par\textbf{(e)} A larger distance between the traces reduces $C_{12}$; a grounded trace between them also reduces $C_{12}$; a smaller height above the ground plane reduces $C_{12}$ and increases $C_2$. \mks{1 each}
 \examiner{Part (d) is where good answers stand out. Always compare the rise time with the time constant of the receptor before you use a formula with $\dd v/\dd t$.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -593,8 +595,7 @@ The two capacitors then form a divider, so the peak is at most $3.3\times2/20 = 
   \ans{(a) \SI{77}{dB\micro V}; (b) \SI{100}{\micro A}; (c) \SI{66}{dB\micro V/m}.}
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 
 \sol{1}{Paul et al.\ \S1.1--1.2}
@@ -630,6 +631,6 @@ A real trapezoid has less than this above $f_2$, so the fraction is an upper lim
 
 \sol{6}{Paul et al.\ \S1.3}
 (a) $-30 + 107 = \SI{77}{dB\micro V}$. (b) $10^{40/20} = 100$, so \SI{100}{\micro A}. (c) $\SI{2}{mV/m} = \SI{2000}{\micro V/m}$ and $20\log_{10}2000 = \SI{66}{dB\micro V/m}$.
-
+\end{solutions}
 
 \end{document}

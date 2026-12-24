@@ -511,7 +511,7 @@ A grounded screen round the sensor lead is not in the table. It stops the \emph{
 
 \reflect{Which assumption in this lecture would you check first in a real product?}{The infinite straight wire is good here, because \SI{1.5}{m} is much longer than \SI{5}{cm}. The missing return current is the weak point. In a real installation the current comes back somewhere, and its position decides whether the answer is \SI{2.2}{V} or \SI{0.3}{V}.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{A measurement loop beside a busbar}
@@ -520,7 +520,7 @@ A long busbar carries \SI{200}{A} (rms) at \SI{50}{Hz}. A rectangular loop, \SI{
 \par\textbf{(b)} Derive the mutual inductance between the busbar and the loop, and evaluate it. \mks{4}
 \par\textbf{(c)} Find the rms voltage induced in the loop. \mks{2}
 \par\textbf{(d)} Suggest one change that reduces the voltage by much more than \SI{20}{dB} without moving the loop. \mks{2}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} $B = \mu_0I/2\pi\rho = (2\times10^{-7})(200)/0.1 = \SI{0.4}{mT}$ (rms). \mks{2}
 \par\textbf{(b)} The field falls as $1/\rho$ across the loop, so integrate over strips $\ell\,\dd\rho$: \mks{1}
 \[
@@ -532,6 +532,7 @@ $M = (2\times10^{-7})(0.5)(0.262) = \SI{26}{nH}$. \mks{1}
 \par\textbf{(c)} $V = \omega MI = 2\pi(50)(26.2\times10^{-9})(200) = \SI{1.65}{mV}$ (rms). \mks{2}
 \par\textbf{(d)} Twist the two wires of the loop. The voltages of neighbouring half-twists are opposite and cancel. Placing the return conductor directly beside the busbar is also accepted. \mks{2}
 \examiner{Using $B$ at the near side multiplied by the area gives \SI{30}{nH}, 14\% too much. It earns the mark for the method only if the approximation is stated.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{Fields in a coaxial cable}
@@ -541,7 +542,7 @@ A coaxial cable has an inner conductor of radius $a = \SI{0.4}{mm}$, a screen of
 \par\textbf{(c)} Show that $L'C' = \mu\eps$, and find $\sqrt{L'/C'}$. \mks{4}
 \par\textbf{(d)} A voltage of \SI{5}{V} (peak) at \SI{1}{MHz} is applied to one end; the other end is open. Find the total displacement current through the dielectric. \mks{3}
 \par\textbf{(e)} 2\% of the return current flows through the earth and not in the screen. Find $|\Hv|$ at a distance of \SI{5}{cm} from the cable and explain what this means for EMC. \mks{4}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} Let the inner conductor carry the charge $\rho_l$ per metre. By symmetry the field is radial and depends only on $r$. \mks{1}
 Take a cylinder of radius $r$ and length $L$, with $a<r<b$. Its end faces carry no flux. \mks{1}
 $\eps E_r(2\pi rL) = \rho_lL$, so $E_r = \rho_l/2\pi\eps r$. \mks{2}
@@ -562,6 +563,7 @@ $I_d = \omega CV = 2\pi(10^6)(340\times10^{-12})(5) = \SI{10.7}{mA}$ (peak). \mk
 $H = 0.214\times10^{-3}/(2\pi\times0.05) = \SI{0.68}{mA/m}$. \mks{1}
 With a complete return in the screen the field outside is zero. Only the part of the current that returns by another path, the common-mode current, produces an external field. A cable is quiet only if its return current stays inside it. \mks{2}
 \examiner{In (a) and (b) the marks are for the symmetry argument and the choice of surface or path, not for the final formula alone.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -587,8 +589,7 @@ With a complete return in the screen the field outside is zero. Only the part of
   \ans{$I_d = \omega CV = \SI{87}{\micro A}$; $H = \tfrac{1}{2}\eps_0\omega(V/d)r = \SI{0.70}{mA/m}$.}
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ App.~B, \S B.2}
 The field is radial and depends only on $r$. On a sphere of radius $r$, $\eps_0E_r\,4\pi r^2 = Q_\text{enc}$.
@@ -622,6 +623,6 @@ In a figure-eight the two halves are wound in opposite directions, so the voltag
 \sol{6}{Paul et al.\ App.~B, \S B.2}
 $C = \eps_0\pi(0.01)^2/10^{-3} = \SI{2.78}{pF}$. The peak displacement current is $\omega CV = 2\pi(10^6)(2.78\times10^{-12})(5) = \SI{87}{\micro A}$.
 In the gap, a circle of radius $r = \SI{5}{mm}$ encloses the fraction $(r/a)^2 = 1/4$ of this current. Ampère's law with the displacement term gives $H = \frac{I_d/4}{2\pi r} = 21.8\times10^{-6}/(2\pi\times0.005) = \SI{0.70}{mA/m}$, although no charge crosses the gap.
-
+\end{solutions}
 
 \end{document}

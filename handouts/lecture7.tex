@@ -482,7 +482,7 @@ No image can be found for a plane with a slot. This is the point at which engine
 
 \reflect{When is a numerical solution enough, and when do you want a formula?}{A grid gives numbers for one geometry. A formula such as~\eqref{eq:frac} shows what matters: only the ratio $x_0/h$. Use a formula to choose a design and a solver to check it. Always test a solver on a case with a known answer first, such as the centre of the square trough.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{Return current of a trace}
@@ -490,12 +490,13 @@ No image can be found for a plane with a slot. This is the point at which engine
 \par\textbf{(b)} A trace runs \SI{0.4}{mm} above a solid ground plane and carries \SI{15}{mA} at \SI{100}{MHz}. Find the maximum surface current density in the plane. \mks{2}
 \par\textbf{(c)} Find the width of the strip that carries 90\% of the return current. \mks{2}
 \par\textbf{(d)} A second trace runs parallel at a distance of \SI{2}{mm}. Find the current density below it, relative to the maximum, in decibels. \mks{2}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} $E_t = 0$; $D_n = \rho_s$; $B_n = 0$; $H_t = J_s$ (as a vector, $\Jv_s = \uvec n\times\Hv$). \mks{1 each}
 \par\textbf{(b)} At $x = 0$: $J_s = I/\pi h = 0.015/(\pi\times0.4\times10^{-3}) = \SI{11.9}{A/m}$. \mks{2}
 \par\textbf{(c)} $\frac2\pi\arctan(x_0/h) = 0.9$ gives $x_0 = h\tan81^\circ = 6.31h = \SI{2.5}{mm}$. The strip is \SI{5.1}{mm} wide. \mks{2}
 \par\textbf{(d)} $1/[1+(x/h)^2] = 1/(1+25) = 1/26$, which is \SI{-28}{dB}. \mks{2}
 \examiner{In (c) the strip has two sides. The answer \SI{2.5}{mm} is only half of its width.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{A shielded channel}
@@ -505,7 +506,7 @@ A long metal channel has a square cross-section with $a = b = \SI{4}{cm}$. Its l
 \par\textbf{(c)} Use the first two non-zero terms to find the potential at the centre, and show from symmetry that the exact value is \SI{3}{V}. \mks{5}
 \par\textbf{(d)} Derive the finite-difference form of the equation on a square grid, and find the centre potential with a grid that has one interior node. \mks{4}
 \par\textbf{(e)} The channel is now made much deeper. How far below the lid is the potential on the centre line reduced by a further \SI{40}{dB}? \mks{2}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} There is no charge inside, so $\partial^2V/\partial x^2+\partial^2V/\partial y^2 = 0$. \mks{1}
 $V(0,y) = V(a,y) = V(x,0) = 0$ and $V(x,b) = \SI{12}{V}$. \mks{2}
 \par\textbf{(b)} Let $V = X(x)Y(y)$ and divide by $XY$: $X''/X = -Y''/Y$. One side depends only on $x$, the other only on $y$, so both are equal to a constant, $-k^2$. \mks{2}
@@ -529,6 +530,7 @@ Turn the problem by $90^\circ$ three times and add the four solutions. All walls
 One interior node: $\frac14(12+0+0+0) = \SI{3}{V}$. \mks{1}
 \par\textbf{(e)} Away from the lid the first term dominates and falls as $\e^{-\pi s/a}$, with $s$ the distance from the lid. This is $8.686\pi = \SI{27.3}{dB}$ for each width $a$, so \SI{40}{dB} needs $s = 1.47a = \SI{5.9}{cm}$. \mks{2}
 \examiner{The exact result of the one-node grid in (d) is a coincidence of the symmetry, not a sign of accuracy. A comment on this shows understanding. Part (e) is the principle of the waveguide below cut-off that ventilates a shielded enclosure.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -555,8 +557,7 @@ One interior node: $\frac14(12+0+0+0) = \SI{3}{V}$. \mks{1}
   \item Write a short program (or ask an AI assistant for one, then check it) that relaxes a $50\times50$ grid for the trough problem. Compare its centre value with $V_0/4$ and plot the error against the number of sweeps for Jacobi and Gauss--Seidel iteration.
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ App.~B, \S B.3}
 The normal is $\uvec z$. The tangential components do not change: $E_{2x} = 2$, $E_{2y} = -3$. Without surface charge $D_n$ does not change: $E_{2z} = (1/4)\times5 = 1.25$. So $\Ev_2 = 2\uvec x-3\uvec y+1.25\uvec z$\,\si{V/m} and $\Dv_2 = 4\eps_0\Ev_2 = \eps_0(8\uvec x-12\uvec y+5\uvec z)$.
@@ -604,6 +605,6 @@ for step in (jacobi, gauss_seidel):
 \end{verbatim}
 \end{small}
 It prints \texttt{jacobi 3040} and \texttt{gauss\_seidel 1509}. Gauss--Seidel needs half the number of sweeps, as the theory predicts. On a logarithmic scale the error is a straight line against the number of sweeps. Its slope depends on the grid: with twice as many cells per side, four times as many sweeps are needed. If you use an AI assistant to write the program, check these three facts before you trust it.
-
+\end{solutions}
 
 \end{document}

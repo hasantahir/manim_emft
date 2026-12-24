@@ -549,7 +549,7 @@ The radiation resistance is $60\times1.219 = \SI{73.1}{\ohm}$. The number that e
 
 \reflect{Look back at the ten lectures. Which idea did you use most often?}{Compare your answer with a friend. One strong answer is the loop: the flux through it (Lecture~2), its stray inductance (Lecture~3), the return path that makes it small (Lecture~7), and its radiation (Lectures~9 and~10).}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{A sensor link}
@@ -557,13 +557,14 @@ An \SI{868}{MHz} sensor transmits \SI{14}{dBm} with a half-wave dipole. An ident
 \par\textbf{(a)} State three assumptions of the Friis equation. \mks{3}
 \par\textbf{(b)} Find the free-space path loss and the received power in dBm. \mks{5}
 \par\textbf{(c)} Find the effective area of the receiving antenna. \mks{2}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} Far field; matched antennas with the same polarisation, pointed at each other; a single path without obstacles or reflections. \mks{1 each}
 \par\textbf{(b)} $\lambda = 300/868 = \SI{0.346}{m}$ \mks{1}
 FSPL $= 20\log_{10}(4\pi\times800/0.346) = \SI{89.3}{dB}$ \mks{2}
 $P_r = 14+2.15+2.15-89.3 = \SI{-71}{dBm}$ \mks{2}
 \par\textbf{(c)} $A_e = G\lambda^2/4\pi = 1.64\times0.1194/4\pi = \SI{0.0156}{m^2}$ \mks{2}
 \examiner{Gains in the logarithmic form must be in dBi. Add 2.15, not 1.64.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{A cable that fails the test}
@@ -573,7 +574,7 @@ A product has a cable \SI{1.5}{m} long with two wires \SI{1.5}{mm} apart. At \SI
 \par\textbf{(c)} Calculate the field of the common-mode current. Does the product pass? \mks{4}
 \par\textbf{(d)} The impedance of the common-mode circuit is \SI{150}{\ohm}. Which series impedance reduces the common-mode field to \SI{34}{dB\micro V/m}? A ferrite core has \SI{120}{\ohm} for one turn. Is one turn enough? Are two? \mks{5}
 \par\textbf{(e)} Propose two changes to the design of the product that would make the ferrite unnecessary. \mks{3}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} Sketch as in Figure~\ref{fig:dmcm}. Differential mode: equal and opposite currents in the two wires. Common mode: currents in the same direction, returning through the capacitance to the surroundings. \mks{3}
 The clamp measures the magnetic field of the net current. The differential currents add to zero, the common-mode currents do not. \mks{2}
 \par\textbf{(b)} One wire as a short element: $E_1 = 60\pi I_DL/\lambda d$ \mks{2}
@@ -587,6 +588,7 @@ $(150+Z_F)/150 = 3.76$ gives $Z_F = \SI{414}{\ohm}$. \mks{2}
 One turn: \SI{120}{\ohm} is not enough. Two turns: up to $4\times120 = \SI{480}{\ohm}$, which gives $20\log_{10}(630/150) = \SI{12.5}{dB}$ and \SI{33}{dB\micro V/m}. Two turns are enough. \mks{2}
 \par\textbf{(e)} Any two: a solid ground plane without slots near the connector; the cable screen bonded directly to the enclosure at the connector; a common-mode choke or filter on the board at the connector; slower edges of the clock. For full marks, say which quantity each change reduces ($V_\text{CM}$ or $I_\text{CM}$). \mks{3}
 \examiner{In (d) the differential-mode field is not changed by the ferrite and has almost the same size, \SI{33.5}{dB\micro V/m}. In the worst case the two add in phase to \SI{39}{dB\micro V/m}, just below the limit. An answer that mentions this deserves the highest mark.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -614,8 +616,7 @@ One turn: \SI{120}{\ohm} is not enough. Two turns: up to $4\times120 = \SI{480}{
   \item Starting from $|\hat E_C|$ and $|\hat E_D|$, explain why reducing the wire spacing $s$ reduces only one of them, and suggest a remedy for the other.
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ \S7.2}
 $\lambda = 300/433 = \SI{0.693}{m}$. The free half wavelength is \SI{34.6}{cm}. The practical length is about $0.475\lambda = \SI{33}{cm}$, \SI{16.5}{cm} for each arm. Start slightly longer and cut the arms while you watch $|S_{11}|$.
@@ -641,6 +642,6 @@ $\lambda = \SI{0.125}{m}$; FSPL $= 20\log_{10}(4\pi\times50/0.125) = \SI{74.0}{d
 
 \sol{7}{Paul et al.\ \S8.1, \S5.8}
 $\hat E_D$ is proportional to the loop area $Ls$: the fields of the two wires cancel except for the phase $ks$, so a smaller $s$ means better cancellation. Twisting has the same effect. $\hat E_C$ does not contain $s$: the two currents have the same direction and there is nothing to cancel. The remedy must reduce the current itself: a ferrite or a common-mode choke increases the impedance, and a good ground plane and a bonded screen reduce the voltage that drives it.
-
+\end{solutions}
 
 \end{document}

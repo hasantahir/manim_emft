@@ -13,6 +13,9 @@ Every lecture handout has the same parts:
 4. **Exam practice**: one Section A question (10 marks) and one Section B question (25 marks), each with a model answer, marks and a marking note. They are written for these handouts and not taken from past papers.
 5. **Problems and full solutions**, each with the section of the textbook that holds the theory. References are to Paul, Scully and Steffka, 3rd ed. (2023), with Ott (2009) and Sevgi (2017).
 
+`build.sh` makes two versions from the same source: `lectureN.pdf` with everything, and
+`lectureN-questions.pdf` without model answers, short answers and solutions, for release before the answers.
+
 | File | Topic |
 |---|---|
 | `lecture1.tex` | Introduction to EMC: coupling paths, spectra, rise time |
@@ -45,6 +48,6 @@ boxes; colour appears only in figures, where red is reserved for electric fields
 magnetic fields. Vectors carry an arrow (`\vec`, `\Ev`, `\Hv`, ...). The package provides
 the plain headed blocks (`keyresult`, `example` + `\solution`, `deeper`, `inpractice`, `pitfall`,
 `\video`, `\selfcheck`), `outcomes`, `problems` + `\ans`, the study parts (`\plainsection`,
-`\reflect{question}{comment}`, `examq` + `\modelanswer`, `\mks{n}`, `\examiner{note}`,
-`\sol{n}{textbook section}`), and a TikZ Smith chart
+`\reflect{question}{comment}`, `examq` + `modelans`, `\mks{n}`, `\examiner{note}`,
+`solutions` + `\sol{n}{textbook section}`), and a TikZ Smith chart
 (`\smithchart[radius]`, `\zpt{r}{x}`, `\ypt{g}{b}`).

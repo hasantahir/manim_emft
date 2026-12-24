@@ -391,7 +391,7 @@ so $E_z$ cannot change with time. A wave that oscillates has $E_z = 0$. Faraday'
 
 \reflect{Which step of the derivation of the wave equation would fail inside a resistor?}{The step $\Jv = 0$. With $\Jv = \sigma\Ev$ a first derivative in time appears, and the wave loses energy. Lecture~5 follows this path.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{A wave in a dielectric}
@@ -399,7 +399,7 @@ A \SI{900}{MHz} plane wave travels in a lossless, non-magnetic dielectric with $
 \par\textbf{(a)} Find the phase velocity, the wavelength and the intrinsic impedance. \mks{4}
 \par\textbf{(b)} Write the magnetic field $\Hv(z,t)$. \mks{3}
 \par\textbf{(c)} Find the time-average Poynting vector. \mks{3}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} $\sqrt{\eps_r} = 1.5$, so $u_p = c/1.5 = \SI{2.0e8}{m/s}$, \mks{1}
 $\lambda = u_p/f = \SI{0.222}{m}$, \mks{1}
 $\eta = 377/1.5 = \SI{251}{\ohm}$. \mks{2}
@@ -408,6 +408,7 @@ $\Hv = -\uvec x\,31.8\cos(\omega t-\beta z)$\,\si{mA/m}. \mks{1}
 \par\textbf{(c)} \SI{8}{V/m} is a peak value: $S_\text{av} = E_0^2/2\eta = 64/(2\times251) = \SI{0.127}{W/m^2}$, \mks{2}
 in the direction $\uvec y\times(-\uvec x) = +\uvec z$. \mks{1}
 \examiner{Write the cross product. The sign in (b) cannot be guessed, and the check $\Ev\times\Hv\parallel\uvec z$ takes five seconds.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{From Maxwell's equations to an emissions test}
@@ -416,7 +417,7 @@ in the direction $\uvec y\times(-\uvec x) = +\uvec z$. \mks{1}
 \par\textbf{(c)} Predict the reading at \SI{10}{m}. \mks{3}
 \par\textbf{(d)} Comment on the validity of the plane-wave model at \SI{3}{m} and \SI{30}{MHz}. \mks{3}
 \par\textbf{(e)} The reflecting floor of the test site can double the field. A student says: ``Twice the field means twice the power, so the product radiates \SI{3}{dB} more.'' Correct this statement. \mks{4}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} In a region with constant $\mu$, $\eps$ and with $\sigma = 0$, $\Jv = 0$: $\curl\Ev = -\mu\,\partial\Hv/\partial t$ and $\curl\Hv = \eps\,\partial\Ev/\partial t$. \mks{2}
 Take the curl of the first and exchange curl and time derivative: $\curl\curl\Ev = -\mu\,\partial(\curl\Hv)/\partial t$. \mks{1}
 Substitute the second: $\curl\curl\Ev = -\mu\eps\,\partial^2\Ev/\partial t^2$. \mks{1}
@@ -430,6 +431,7 @@ $P = 4\pi r^2S = 4\pi(9)(4.2\times10^{-10}) = \SI{48}{nW}$ \mks{3}
 \par\textbf{(e)} The power density is proportional to $E^2$, so twice the field means four times the power \emph{density at that point}, \SI{6}{dB}. \mks{2}
 The product does not radiate more. The floor redistributes the power: where the two waves are in phase the field is larger, elsewhere it is smaller, and the total power is unchanged. \mks{2}
 \examiner{Using $E^2/2\eta$ with an rms value in (b) loses a factor of two. Write ``rms'' or ``peak'' beside every field.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -454,8 +456,7 @@ The product does not radiate more. The floor redistributes the power: where the 
   \ans{\SI{1.83}{m}; $E = \SI{70.8}{\micro V/m}$, so \SI{77}{km} (in free space; in practice obstacles intervene long before).}
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ App.~B, \S B.5}
 Let $\xi = t-z/u$ and $E = E_0\e^{-\xi^2/\tau^2}$. Write $E' = \dd E/\dd\xi$ and $E'' = \dd^2E/\dd\xi^2$. Since $\partial\xi/\partial t = 1$ and $\partial\xi/\partial z = -1/u$, $\partial^2E/\partial t^2 = E''$ and $\partial^2E/\partial z^2 = E''/u^2$. Therefore $\partial^2E/\partial z^2 - \frac1{u^2}\partial^2E/\partial t^2 = 0$. The Gaussian shape was never used: any function of $\xi$ satisfies the equation. At $t = 0$ the pulse is centred at $z = 0$, and at $t = 2\tau$ it has the same shape centred at $z = 2u\tau$.
@@ -481,6 +482,6 @@ The energy that heats the wire does not travel inside the wire. It arrives throu
 
 \sol{6}{Paul et al.\ \S2.2}
 From~\eqref{eq:P30}, $r = \sqrt{30P}/E$. For \SI{3}{V/m}: $r = \sqrt{30}/3 = \SI{1.8}{m}$. The limit of \SI{37}{dB\micro V/m} is \SI{70.8}{\micro V/m}, so $r = \sqrt{30}/(70.8\times10^{-6}) = \SI{77}{km}$. The result assumes free space. On the ground the curvature of the earth, buildings and hills reduce the field long before this distance. The comparison shows how small emission limits are.
-
+\end{solutions}
 
 \end{document}

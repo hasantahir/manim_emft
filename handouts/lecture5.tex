@@ -443,7 +443,7 @@ Always calculate $\sigma/\omega\eps$ first. The formula $\delta = 1/\sqrt{\pi f\
 
 \reflect{Which everyday observation in this lecture surprised you, and why?}{Three examples: a magnet falls slowly in a copper tube, although copper is not magnetic; at \SI{50}{Hz} a wave in copper moves at about \SI{3}{m/s}, the speed of a jogger; kitchen foil stops a phone signal but not the field of a transformer.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{An aluminium cover in an aircraft}
@@ -451,7 +451,7 @@ An aluminium cover ($\sigma = \SI{3.5e7}{S/m}$, $\mu_r = 1$) is \SI{2}{mm} thick
 \par\textbf{(a)} Define skin depth and state the condition for the formula $\delta = 1/\sqrt{\pi f\mu\sigma}$. \mks{2}
 \par\textbf{(b)} Find the skin depth and the attenuation in the cover at \SI{400}{Hz} and at \SI{1}{MHz}. \mks{5}
 \par\textbf{(c)} The cover must reduce the \SI{400}{Hz} magnetic field. Suggest a better material and support your answer with one calculation. Use $\sigma = \SI{e7}{S/m}$ and $\mu_r = 200$ for steel. \mks{3}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} The depth at which the amplitude has fallen to $1/\e = 37\%$. It holds for a good conductor, $\sigma\gg\omega\eps$. \mks{2}
 \par\textbf{(b)} At \SI{400}{Hz}: $\delta = 1/\sqrt{\pi(400)(4\pi\times10^{-7})(3.5\times10^7)} = \SI{4.3}{mm}$ \mks{2}
 and the attenuation is $8.686\times2/4.25 = \SI{4.1}{dB}$. \mks{1}
@@ -460,6 +460,7 @@ At \SI{1}{MHz}, $\delta$ is $\sqrt{2500} = 50$ times smaller, \SI{85}{\micro m},
 The attenuation is $8.686\times2/0.563 = \SI{31}{dB}$, \SI{27}{dB} more than aluminium. \mks{1}
 The high permeability reduces the skin depth more than the lower conductivity increases it. \mks{1}
 \examiner{Using the square-root law in (b) instead of a second full calculation is good practice and saves time.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{A radio signal from an implant}
@@ -469,7 +470,7 @@ A medical implant transmits at \SI{402}{MHz} from inside muscle tissue ($\eps_r 
 \par\textbf{(c)} Find the wavelength and the phase velocity in the tissue. \mks{3}
 \par\textbf{(d)} Find the attenuation over a depth of \SI{6}{cm}. \mks{3}
 \par\textbf{(e)} Find the magnitude and angle of the intrinsic impedance and explain what the angle means. \mks{4}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} Write $\gamma = \alpha+\je\beta$, so $\gamma^2 = \alpha^2-\beta^2+2\je\alpha\beta$. \mks{1}
 Compare real and imaginary parts with $\gamma^2 = -\omega^2\mu\eps+\je\omega\mu\sigma$: $\alpha^2-\beta^2 = -\omega^2\mu\eps$ and $2\alpha\beta = \omega\mu\sigma$. \mks{3}
 The magnitude gives a third equation: $\alpha^2+\beta^2 = |\gamma^2| = \omega^2\mu\eps\sqrt{1+(\sigma/\omega\eps)^2}$. \mks{2}
@@ -488,6 +489,7 @@ $u_p = \omega/\beta = \SI{3.8e7}{m/s}$, about one eighth of the speed of light. 
 \par\textbf{(e)} $|\eta| = \dfrac{377/\sqrt{57}}{(1+0.628^2)^{1/4}} = \dfrac{49.9}{1.087} = \SI{46}{\ohm}$ \mks{2}
 $\theta_\eta = \frac12\arctan0.628 = 16^\circ$. The magnetic field lags the electric field by $16^\circ$, because part of the current is a conduction current. \mks{2}
 \examiner{The loss tangent of 0.63 is a warning that neither approximation is allowed. A candidate who uses $\alpha = \sqrt{\pi f\mu\sigma}$ obtains \SI{36}{Np/m} and nearly doubles the attenuation in decibels.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -512,8 +514,7 @@ $\theta_\eta = \frac12\arctan0.628 = 16^\circ$. The magnetic field lags the elec
   \ans{$\sigma/\omega\eps = 0.30$; $\alpha = \SI{52}{Np/m}$, depth $1/\alpha \approx \SI{1.9}{cm}$.}
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ App.~B, \S B.6.2}
 Write $K = \omega^2\mu\eps/2$ and $Q = \sqrt{1+(\sigma/\omega\eps)^2}$. Then $\alpha^2 = K(Q-1)$ and $\beta^2 = K(Q+1)$. The difference is $\alpha^2-\beta^2 = -2K = -\omega^2\mu\eps$. The product is $\alpha^2\beta^2 = K^2(Q^2-1) = K^2(\sigma/\omega\eps)^2$, so $2\alpha\beta = 2K\sigma/\omega\eps = \omega\mu\sigma$.
@@ -535,6 +536,6 @@ Just inside the surface let $E_0$ be the tangential field. The power entering pe
 
 \sol{6}{Paul et al.\ App.~B, \S B.6.2}
 $\sigma/\omega\eps = 2/[2\pi(2.4\times10^9)(50)(8.854\times10^{-12})] = 0.30$. The exact expression gives $\alpha = \SI{52.7}{Np/m}$; the approximation $\sigma\eta/2 = \SI{53.3}{Np/m}$ is good. The power density falls as $\e^{-2\alpha z}$ and reaches $1/\e^2$ at $z = 1/\alpha = \SI{1.9}{cm}$. The inside of a larger piece is heated by conduction of heat, which takes time. This is the reason for the standing time in microwave recipes.
-
+\end{solutions}
 
 \end{document}

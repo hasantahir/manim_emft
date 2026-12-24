@@ -383,7 +383,7 @@ At \SI{2.4}{GHz} the values are so small that the pads and vias on the board mat
 
 \reflect{The match is perfect at one frequency. What happens elsewhere?}{The emission limits apply from \SI{30}{MHz} to several gigahertz, not only in the band of the radio. A matching network can be a good match for a harmonic of the clock. A filter and a matching network are the same type of circuit, and both must be examined over the whole range.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{Reading a load}
@@ -391,13 +391,14 @@ A load $Z_L = 75-\je25\,\si{\ohm}$ is connected to a \SI{50}{\ohm} system.
 \par\textbf{(a)} Find the normalised impedance and the reflection coefficient in magnitude and angle. \mks{4}
 \par\textbf{(b)} Find the VSWR, the return loss, the mismatch loss and the percentage of reflected power. \mks{4}
 \par\textbf{(c)} Find the normalised admittance and state in which half of the impedance chart the load lies. \mks{2}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} $z = 1.5-\je0.5$ \mks{1}
 $\Gamma = \dfrac{0.5-\je0.5}{2.5-\je0.5}$, $|\Gamma| = 0.707/2.550 = 0.277$ \mks{2}
 $\angle\Gamma = -45^\circ+11.3^\circ = -33.7^\circ$ \mks{1}
 \par\textbf{(b)} VSWR $= 1.277/0.723 = 1.77$; $RL = -20\log_{10}0.277 = \SI{11.1}{dB}$; $|\Gamma|^2 = 7.7\%$; $ML = -10\log_{10}0.923 = \SI{0.35}{dB}$ \mks{1 each}
 \par\textbf{(c)} $y = 1/z = (1.5+\je0.5)/2.5 = 0.6+\je0.2$. The reactance is negative (capacitive), so the load lies in the lower half. \mks{2}
 \examiner{Return loss is a positive number for a passive load. A negative answer loses the mark.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{Matching a sensor antenna}
@@ -407,7 +408,7 @@ The antenna of an \SI{868}{MHz} sensor has the impedance $Z_L = 30-\je40\,\si{\o
 \par\textbf{(c)} Design both L-networks that have the \emph{series} element next to the antenna. Give the movements on the chart and the component values. \mks{10}
 \par\textbf{(d)} State one reason to prefer each of the two networks. \mks{2}
 \par\textbf{(e)} Explain in one or two sentences why the match becomes worse away from \SI{868}{MHz}. \mks{2}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} $z = (1+\Gamma)/(1-\Gamma)$ with $\Gamma = u+\je v$ \mks{1}
 Real part: $r = \dfrac{1-u^2-v^2}{(1-u)^2+v^2}$ \mks{2}
 Collect: $u^2-\dfrac{2r}{1+r}u+v^2 = \dfrac{1-r}{1+r}$ \mks{2}
@@ -428,8 +429,10 @@ Then $y = 1+\je0.82$. A shunt $b = -0.82$ is an inductor $L = 50/(0.82\,\omega) 
 \par\textbf{(d)} Network~1 (series $L$, shunt $C$) is a low-pass filter and reduces harmonics. Network~2 has a shunt inductor, which gives a direct-current path to ground and protects the radio against electrostatic discharge; its movements on the chart are also shorter, so its bandwidth is larger. \mks{2}
 \par\textbf{(e)} The reactances of $L$ and $C$ change with frequency in opposite ways, and the antenna impedance changes as well. The two arcs no longer end at the centre. \mks{2}
 \examiner{Draw the two arcs on the chart even if you calculate. A sketch such as Figure~\ref{fig:ex8} earns the method marks if an arithmetic error follows.}
+\end{modelans}
 \end{examq}
 
+\begin{withanswers}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
@@ -449,6 +452,7 @@ Then $y = 1+\je0.82$. A shunt $b = -0.82$ is an inductor $L = 50/(0.82\,\omega) 
 \caption{The two series-first networks for $z_L = 0.6-\je0.8$.}
 \label{fig:ex8}
 \end{figure}
+\end{withanswers}
 
 \section*{Further reading}
 \begin{itemize}
@@ -472,8 +476,7 @@ Then $y = 1+\je0.82$. A shunt $b = -0.82$ is an inductor $L = 50/(0.82\,\omega) 
   \ans{$1/Q \approx 58\%$; a numerical sweep gives 45\%.}
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ \S4.4}
 (a) $z = 0.5$ and $\Gamma = -0.5/1.5 = -1/3$. VSWR $= (4/3)/(2/3) = 2$; $RL = 20\log_{10}3 = \SI{9.5}{dB}$; $ML = -10\log_{10}(8/9) = \SI{0.51}{dB}$. A load of \SI{100}{\ohm} gives the same values with $\Gamma = +1/3$.
@@ -494,6 +497,6 @@ $Z_1 = \sqrt{Z_0R_L} = \sqrt{75\times300} = \SI{150}{\ohm}$. In polyethylene $\l
 
 \sol{5}{Pozar \S5.1}
 The load admittance with the capacitor is $Y = 1/200+\je\omega C$, and the input impedance is $Z_\text{in} = \je\omega L+1/Y$. Calculate $|\Gamma_\text{in}|$ for a range of frequencies and find where it passes $1/3$. With $C = \SI{150}{pF}$ and $L = \SI{1.5}{\micro H}$ this happens at \SI{6.7}{MHz} and \SI{11.2}{MHz}. The width is \SI{4.5}{MHz}, or 45\% of \SI{10}{MHz}. The estimate $1/Q = 1/1.73 = 58\%$ is of the right size but too high.
-
+\end{solutions}
 
 \end{document}

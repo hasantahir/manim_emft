@@ -439,14 +439,14 @@ Route & Result & Verdict & Where next \\
 
 \reflect{What did we assume that we have not proved?}{The slot formula is a rule of thumb: no shielding at $\ell = \lambda/2$ and \SI{20}{dB} for each factor of ten below that length. It neglects resonances of the enclosure itself, which can make the result worse at frequencies where the box is half a wavelength long.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{A radar window}
 A \SI{10}{GHz} plane wave in air arrives at normal incidence at a thick, lossless, non-magnetic ceramic with $\eps_r = 9$.
 \par\textbf{(a)} Find $\Gamma$, $\tau$, and the percentages of the power that are reflected and transmitted. \mks{6}
 \par\textbf{(b)} A layer with a thickness of a quarter wavelength and an impedance $\eta = \sqrt{\eta_1\eta_2}$ removes the reflection. Find the relative permittivity and the thickness of this layer. \mks{4}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} $\eta_2 = 377/3 = \SI{125.7}{\ohm}$, so $\Gamma = (125.7-377)/(125.7+377) = -0.50$ \mks{2}
 $\tau = 1+\Gamma = 0.50$ \mks{1}
 Reflected: $|\Gamma|^2 = 25\%$. Transmitted: $1-|\Gamma|^2 = 75\%$. \mks{2}
@@ -454,6 +454,7 @@ Check: $|\tau|^2\eta_1/\eta_2 = 0.25\times3 = 0.75$. \mks{1}
 \par\textbf{(b)} $\eta = \sqrt{377\times125.7} = \SI{218}{\ohm}$, so $\eps_r = (377/218)^2 = 3$ \mks{2}
 The wavelength in the layer is $\SI{30}{mm}/\sqrt3 = \SI{17.3}{mm}$, so the thickness is \SI{4.3}{mm}. \mks{2}
 \examiner{The transmitted power is not $|\tau|^2$. The two media have different impedances. Use $1-|\Gamma|^2$ and keep the other formula as a check.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{The enclosure of a medical instrument}
@@ -462,7 +463,7 @@ An instrument has an enclosure of \SI{0.8}{mm} aluminium ($\sigma = \SI{3.5e7}{S
 \par\textbf{(b)} The lid has a cut-out for a display, \SI{8}{cm} long. Find its shielding effectiveness at \SI{900}{MHz}. It is replaced by a field of 40 round holes of \SI{5}{mm}. Find the new value. \mks{6}
 \par\textbf{(c)} How many holes of \SI{4}{mm} are allowed if the shielding must be \SI{20}{dB} at \SI{900}{MHz}? \mks{5}
 \par\textbf{(d)} The instrument contains a \SI{50}{Hz} transformer whose magnetic field disturbs a device nearby. Explain why this enclosure does not help, and propose a remedy. \mks{4}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} At the first face $\tau_1 = 2\eta_s/(\eta_0+\eta_s)\approx2\eta_s/\eta_0$. At the second face $\tau_2 = 2\eta_0/(\eta_0+\eta_s)\approx2$. \mks{3}
 Without absorption the field behind the sheet is $\tau_1\tau_2E_i = (4\eta_s/\eta_0)E_i$, so $R = 20\log_{10}(\eta_0/4|\eta_s|)$. \mks{2}
 $\delta = \SI{85}{\micro m}$ and $|\eta_s| = \sqrt2/\sigma\delta = \SI{0.475}{m\ohm}$ \mks{2}
@@ -478,6 +479,7 @@ $32.4-10\log_{10}n\ge20$ gives $n\le10^{1.24} = 17.3$, so at most 17 holes. \mks
 Close to a magnetic source the wave impedance $\omega\mu_0r$ is far below \SI{377}{\ohm}, so the reflection loss is small as well. \mks{1}
 Remedies: steel or mu-metal, which has a smaller skin depth and guides the flux round the protected region; a toroidal transformer, which has less stray flux; more distance. \mks{2}
 \examiner{In (c) round down, not up. In (d) both loss mechanisms must be mentioned for full marks.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -500,8 +502,7 @@ Remedies: steel or mu-metal, which has a smaller skin depth and guides the flux 
   \ans{$\ell \le \SI{1.5}{mm}$; with 50 holes, $20\log(\lambda/2D) - 17 \ge 40$, so $D \le \SI{0.21}{mm}$; using thicker material and the waveguide effect relaxes this greatly.}
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ \S7.6.2}
 $\sigma/\omega\eps = 890$: a good conductor. $\eta_s = (1+\je)\sqrt{\pi f\mu_0/\sigma} = 0.99(1+\je)$\,\si{\ohm}. With $\eta_s\ll\eta_0$,
@@ -528,6 +529,6 @@ Neither sheet is a good shield at \SI{50}{Hz} in this model. A closed steel box 
 \sol{5}{Paul et al.\ \S10.5; Ott \S6.10}
 \SI{40}{dB} requires $\lambda/2\ell = 100$, so $\ell = \SI{0.30}{m}/200 = \SI{1.5}{mm}$.
 With 50 holes, $20\log_{10}(\lambda/2D)-10\log_{10}50\ge40$, so $20\log_{10}(\lambda/2D)\ge57$ and $D\le0.30/(2\times708) = \SI{0.21}{mm}$. Such holes are not practical for ventilation. The better solution is a honeycomb panel: each cell is a waveguide below cut-off, and its depth gives the attenuation.
-
+\end{solutions}
 
 \end{document}

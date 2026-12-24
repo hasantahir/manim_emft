@@ -415,7 +415,7 @@ The measurement is correct. A factor of \SI{13}{dB/m} at \SI{30}{MHz} means a ga
 
 \reflect{Which of the four routes had you suspected in Lecture 6, and what changed your mind?}{Look at the kind of evidence: a calculation excluded the wall; a calculation backwards made the slot unlikely; the field of the board excluded both the board and the slot. Each step was simple. The order of the steps made the argument strong. The same method is useful in a laboratory report.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{A short wire on a sensor}
@@ -423,7 +423,7 @@ A connection wire of a sensor is \SI{8}{cm} long and carries \SI{0.5}{mA} (rms) 
 \par\textbf{(a)} Show that a distance of \SI{3}{m} is in the far field and that the wire is short compared with the wavelength. \mks{3}
 \par\textbf{(b)} Find the maximum field at \SI{3}{m} in \si{dB\micro V/m}. \mks{4}
 \par\textbf{(c)} Find the current for which the field is exactly at the limit of \SI{40}{dB\micro V/m}. \mks{3}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} $\lambda = \SI{2}{m}$ and $\lambda/2\pi = \SI{0.32}{m}$, much less than \SI{3}{m}. \mks{2}
 $\dd\ell/\lambda = 0.04\ll1$, so the current is nearly uniform. \mks{1}
 \par\textbf{(b)} $E = 60\pi I\dd\ell/\lambda r = 60\pi(0.5\times10^{-3})(0.08)/(2\times3) = \SI{1.26}{mV/m}$ \mks{3}
@@ -431,6 +431,7 @@ $20\log_{10}1257 = \SI{62}{dB\micro V/m}$ \mks{1}
 \par\textbf{(c)} The field is proportional to the current. The limit is \SI{100}{\micro V/m}, \mks{1}
 so $I = 0.5\ \si{mA}\times100/1257 = \SI{40}{\micro A}$. \mks{2}
 \examiner{Convert to \si{\micro V/m} before you take the logarithm. State ``rms'': emission limits are rms values and need an rms current.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{A clock trace and a slot in its ground plane}
@@ -440,7 +441,7 @@ A clock trace is \SI{12}{cm} long. Its harmonic at \SI{100}{MHz} has a current o
 \par\textbf{(c)} The return current flows in a plane \SI{0.5}{mm} below the trace. Derive an expression for the reduction of the field, and find the new level. \mks{5}
 \par\textbf{(d)} A slot in the plane moves the return current to an average distance of \SI{2}{cm}. Find the level and compare it with the limit of \SI{40}{dB\micro V/m}. \mks{3}
 \par\textbf{(e)} In the test the receiver shows \SI{38}{dB\micro V}. The antenna factor is \SI{9}{dB/m} and the cable loss is \SI{1.5}{dB}. Find the field strength, and give one possible reason for the difference from (d). \mks{4}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} $A_r = A_z\cos\theta$ and $A_\theta = -A_z\sin\theta$ \mks{2}
 $H_\phi = \dfrac1{\mu r}\Big[\dfrac{\partial(rA_\theta)}{\partial r}-\dfrac{\partial A_r}{\partial\theta}\Big]$ \mks{2}
 The first term gives $\je k\sin\theta\,\e^{-\je kr}$ and the second $\frac1r\sin\theta\,\e^{-\je kr}$, both times $\mu I_0\dd\ell/4\pi$: \mks{2}
@@ -458,6 +459,7 @@ $ks = 2\pi(0.0005)/3 = 1.05\times10^{-3}$, which is \SI{-59.6}{dB}. The level is
 \par\textbf{(e)} $38+9+1.5 = \SI{48.5}{dB\micro V/m}$ \mks{2}
 This is \SI{6}{dB} below the estimate. Possible reasons: only a part of the return current is displaced; the antenna is not in the direction of the maximum; the enclosure shields a part of the field. \mks{2}
 \examiner{In (d) the ratio method is faster than a new calculation and is awarded full marks if the proportionality is stated.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -482,8 +484,7 @@ This is \SI{6}{dB} below the estimate. Possible reasons: only a part of the retu
   \item Use the Larmor formula to show that the power radiated by a short dipole agrees with $P_\text{rad}$ above. (Hint: replace $q^2a^2$ by the time average of $(\dd\ell\,\dd I/\dd t)^2$.)
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ \S7.1.1}
 The solution is Steps~1 and~2 of Section~\ref{sec:case9}. A useful check is the limit $kr\ll1$: $H_\phi\to I_0\dd\ell\sin\theta/4\pi r^2$, the law of Biot and Savart for a short current element.
@@ -510,6 +511,6 @@ P = \frac{\omega^2I_0^2\dd\ell^2}{12\pi\eps_0c^3} = \frac{\eta k^2I_0^2\dd\ell^2
 \qquad\text{with}\ \frac1{\eps_0c} = \eta\ \text{and}\ \frac\omega c = k .
 \]
 The integration over the sphere gave $\dfrac{\eta k^2I_0^2\dd\ell^2}{32\pi^2}\cdot2\pi\cdot\dfrac43 = \dfrac{\eta k^2I_0^2\dd\ell^2}{12\pi}$, the same. The picture of accelerated charges and the calculation with currents describe the same process.
-
+\end{solutions}
 
 \end{document}

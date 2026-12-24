@@ -555,7 +555,7 @@ Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:re
 
 \reflect{When do you prefer the integral form, and when the point form?}{Use the integral form when symmetry gives you a surface or path on which the field is constant. Use the point form to derive an equation for the unknown field, such as the wave equation, and to write a numerical solver. Neither contains more physics than the other.}
 
-\plainsection{Exam practice with model answers}
+\plainsection{Exam practice}
 \examintro
 
 \begin{examq}{Section A, 10 marks}{A ground connection at high frequency}
@@ -564,7 +564,7 @@ A ground connection on a circuit board is \SI{6}{cm} long and has an inductance 
 \par\textbf{(b)} The current in the connection rises by \SI{20}{mA} in \SI{1}{ns}. Find the voltage between its ends. \mks{3}
 \par\textbf{(c)} Find the reactance of the connection at \SI{100}{MHz}. \mks{2}
 \par\textbf{(d)} State a suitable model for the connection at \SI{100}{MHz} and at \SI{2.5}{GHz}, with a reason. \mks{3}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} The changing flux through the loop is negligible ($L_s\,\dd i/\dd t\approx0$); the circuit is much smaller than a wavelength. \mks{1 each}
 \par\textbf{(b)} $L = 6\times5.1 = \SI{30.6}{nH}$ \mks{1}
 $v = L\,\Delta i/\Delta t = 30.6\times10^{-9}\times0.020/10^{-9} = \SI{0.61}{V}$ \mks{2}
@@ -573,6 +573,7 @@ $v = L\,\Delta i/\Delta t = 30.6\times10^{-9}\times0.020/10^{-9} = \SI{0.61}{V}$
 At \SI{100}{MHz} the length is $0.036\,\lambda$: an inductor. \mks{1}
 At \SI{2.5}{GHz} it is $0.9\,\lambda$: no single component, a transmission line or a field calculation is needed. \mks{1}
 \examiner{The answer ``a wire'' for \SI{100}{MHz} earns no mark. Nineteen ohms is not negligible in a \SI{50}{\ohm} system.}
+\end{modelans}
 \end{examq}
 
 \begin{examq}{Section B, 25 marks}{Two kinds of current in wet concrete}
@@ -582,7 +583,7 @@ Wet concrete has $\eps_r = 6$ and $\sigma = \SI{0.02}{S/m}$ and is not magnetic.
 \par\textbf{(c)} Classify the material at \SI{1}{MHz} and at \SI{2.4}{GHz}. \mks{4}
 \par\textbf{(d)} The electric field at a point is \SI{10}{V/m} (peak) at \SI{100}{MHz}. Find the magnitudes of both current densities, and the magnitude and phase of their sum relative to $\Ev$. \mks{5}
 \par\textbf{(e)} Take the divergence of the Maxwell--Ampère law and show that it contains the conservation of charge. \mks{4}
-\modelanswer
+\begin{modelans}
 \par\textbf{(a)} Faraday: $\oint_C\Ev\cdot\dl = -\int_S\pdiff\Bv t\cdot\dS$. Stokes's theorem turns the left side into $\int_S(\curl\Ev)\cdot\dS$. \mks{2}
 Both sides are integrals over the same surface, and $S$ is arbitrary. The integrands must be equal at every point: $\curl\Ev = -\partial\Bv/\partial t$. \mks{2}
 In the same way $\oint_C\Hv\cdot\dl = \int_S(\Jv+\partial\Dv/\partial t)\cdot\dS$ gives $\curl\Hv = \Jv + \partial\Dv/\partial t$. \mks{2}
@@ -598,6 +599,7 @@ at an angle $\arctan(0.334/0.20) = 59^\circ$ ahead of $\Ev$. \mks{1}
 \par\textbf{(e)} The divergence of a curl is zero, so $0 = \divg\Jv + \partial(\divg\Dv)/\partial t$. \mks{2}
 With $\divg\Dv = \rho_v$: $\divg\Jv = -\partial\rho_v/\partial t$. A net current out of a point reduces the charge there. Without the displacement current this would not follow. \mks{2}
 \examiner{The key sentence in (a) is ``this holds for every surface''. Without it the step from equal integrals to equal integrands is not justified.}
+\end{modelans}
 \end{examq}
 
 \section*{Further reading}
@@ -625,8 +627,7 @@ With $\divg\Dv = \rho_v$: $\divg\Jv = -\partial\rho_v/\partial t$. A net current
   \ans{(a) \SI{12}{MHz}, (b) \SI{600}{kHz}; at \SI{1}{MHz} wet soil is (moderately) conducting, dry soil is a lossy dielectric.}
 \end{problems}
 
-\plainsection{Full solutions to the problems}
-\solutionsintro
+\begin{solutions}
 
 \sol{1}{Paul et al.\ App.~A}
 (a) $\divg\vec A = \partial x/\partial x + \partial y/\partial y = 2$. The $z$ component of the curl is $\partial y/\partial x - \partial x/\partial y = 0$. The arrows point away from the origin and become longer: a source everywhere, no circulation.
@@ -650,6 +651,6 @@ $\cos\omega t$ has the phasor 1. $\sin\omega t = \cos(\omega t-90^\circ)$ has th
 \sol{6}{Paul et al.\ App.~B, \S B.4}
 $f_\times = \sigma/2\pi\eps$. (a) $10^{-2}/[2\pi(15)(8.854\times10^{-12})] = \SI{12}{MHz}$. (b) $10^{-4}/[2\pi(3)(8.854\times10^{-12})] = \SI{600}{kHz}$.
 At \SI{1}{MHz} wet soil has $\sigma/\omega\eps = 12$: conduction dominates, although the soil is not a good conductor. Dry soil has $0.6$: the displacement current is larger, so it is a lossy dielectric. An AM signal therefore spreads differently after rain.
-
+\end{solutions}
 
 \end{document}
