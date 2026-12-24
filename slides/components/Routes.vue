@@ -98,7 +98,7 @@ const label = computed(() => `The enclosure with its circuit board, and four rou
   min-width: 5.4rem; text-align: center; padding: 3px 12px; border-radius: 999px; font-size: 1.05rem; font-weight: 700;
   background: var(--card); border: 1px solid rgb(var(--ink-rgb) / 16%); transition: background 400ms ease;
 }
-li.s-now .rt-state { background: rgb(var(--gold-rgb) / 70%); color: #011451; }
+li.s-now .rt-state { background: var(--gold); color: #011451; }
 li.s-open .rt-state { background: var(--accent-text); color: var(--paper); border-color: transparent; }
 li.s-out .rt-name { color: var(--ink-muted); }
 </style>
