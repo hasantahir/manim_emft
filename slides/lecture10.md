@@ -219,6 +219,7 @@ The last line is the result we need today. With alpha equal to pi it is the pair
 
 ---
 layout: video
+wide: 1.3
 part: 2
 video: /videos/part6/P6-59-TwoElementArray-Blender.mp4
 vtitle: Two-element antenna array
