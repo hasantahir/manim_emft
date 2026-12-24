@@ -676,7 +676,7 @@ glow: right
 
 <div class="ten mt-5">
 <div><b>1</b><span>The third harmonic of the clock, <strong>2.5 times</strong> the limit</span></div>
-<div><b>2</b><span>The motor induces <strong>2.2 V</strong>, less than 0.2 V if twisted</span></div>
+<div><b>2</b><span>The motor induces <strong>2.2 V</strong>, or 0.2 V if twisted</span></div>
 <div><b>3</b><span>At 30 MHz a 15 cm trace has <strong>23 Ω</strong></span></div>
 <div><b>4</b><span><strong>3 nW</strong> are enough to reach the limit</span></div>
 <div><b>5</b><span>The field enters aluminium by <strong>15.5 µm</strong></span></div>

@@ -625,7 +625,7 @@ Neighbouring half-turns see the flux in **opposite directions**.
 
 <div v-click="1" class="dcheck mt-5">
 
-**$20$ to $40\ \text{dB}$ less:** below $0.2\ \text{V}$ for our lead. The cost is almost nothing.
+**$20$ to $40\ \text{dB}$ less:** ${0.2\ \text{V}}$ or less on our lead. The cost is almost nothing.
 
 </div>
 </div>
@@ -755,7 +755,7 @@ glow: left
 
 <div class="bento mt-2">
 <div class="tile half"><div class="k">Straight sensor lead</div><div class="n">2.2<small>V</small></div><div class="d">from 20 A in 0.5 µs</div></div>
-<div class="tile half night"><div class="k">Twisted sensor lead</div><div class="n">&lt; 0.2<small>V</small></div><div class="d">at almost no cost</div></div>
+<div class="tile half night"><div class="k">Twisted sensor lead</div><div class="n">0.2<small>V</small></div><div class="d">or less, at almost no cost</div></div>
 <div class="tile">
 <div class="k">Ampère</div>
 
