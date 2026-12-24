@@ -64,15 +64,6 @@ for f in sorted(glob.glob('lecture*.md')+glob.glob('tutorial*.md')+glob.glob('re
     s=re.sub(r'(?<=[\w)}$.]) &amp; (?=[\w($∂])',' and ',s)                     # running text
     s=re.sub(r'\buppercase tracking-\S+|\buppercase\b(?=[^<>]*")','',s)          # no all-capitals labels
     s=re.sub(r'(<div text-sm font-semibold)[^>]*>(.*?)(</div>)',lambda m:m.group(1)+'>'+label(m.group(2))+m.group(3),s)
-    # the closing summary of each lecture sits on a panel in the block colour
-    k=s.find('<div class="eyebrow">Summary')
-    if k>0:
-        end=s.rfind('\n---\n',0,k); start=s.rfind('\n---\n',0,end)
-        fm=s[start+5:end]
-        if start>0 and 'class:' not in fm and all(re.match(r'\w+:',l) for l in fm.split('\n') if l):
-            s=s[:start]+'\n---\nclass: tone-panel'+('\n'+fm if fm else '')+s[end:]
-        elif 'class: tone-panel' not in fm:
-            s=s[:end]+'\n\n---\nclass: tone-panel\n---\n'+s[end+5:]
     if s!=o and not check: open(f,'w',encoding='utf8').write(s)
 for f,a,b in changed: print(f'{f:13} {a}  ->  {b}')
 print(len(changed),'headings and labels changed')
