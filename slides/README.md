@@ -1,26 +1,26 @@
 # ENG3023 Electromagnetic Compatibility: lecture slides (Slidev)
 
 The ENG3023 lectures as [Slidev](https://sli.dev) decks, in the theme of the UESTC(HN) 1005
-programming decks (Slidev 53, Quicksand, navy and cream, plain covers with one line drawing,
+programming decks (Slidev 53, Noto Sans, University of Glasgow colours, light and dark modes,
 footer with a map of the lecture). Figures are TikZ, built to SVG; videos are the
 Manim and Blender animations of this repository.
 
 | Deck | File | Slides | Videos | Script suffix |
 |---|---|---|---|---|
-| Lecture 1: Introduction to EMC | `lecture1.md` | 21 | 2 | `l1` |
-| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 18 | 4 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 18 | 1 | `l3` |
-| Lecture 4: Plane waves in lossless media | `lecture4.md` | 17 | 2 | `l4` |
-| Lecture 5: Lossy media and skin depth | `lecture5.md` | 15 | 1 | `l5` |
-| Lecture 6: Reflection and shielding | `lecture6.md` | 17 | 2 | `l6` |
-| Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 17 | 2 | `l7` |
+| Lecture 1: Introduction to EMC | `lecture1.md` | 32 | 2 | `l1` |
+| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 28 | 4 | `l2` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 27 | 1 | `l3` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 27 | 2 | `l4` |
+| Lecture 5: Lossy media and skin depth | `lecture5.md` | 26 | 1 | `l5` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 26 | 2 | `l6` |
+| Tutorial 1: Plane waves and shielding | `tutorial1.md` | 18 | 0 | `t1` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 29 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
-| Lecture 8: Smith chart and matching | `lecture8.md` | 15 | 2 | `l8` |
-| Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 17 | 2 | `l9` |
-| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 18 | 2 | `l10` |
-| Tutorial 4: USB 3.0 meets Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
+| Lecture 8: Smith chart and matching | `lecture8.md` | 27 | 2 | `l8` |
+| Tutorial 2: Smith chart | `tutorial2.md` | 16 | 1 | `t2` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 29 | 2 | `l9` |
+| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 30 | 2 | `l10` |
+| Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
 | Revision 2: mock exam | `revision2.md` | 12 | 0 | `r2` |
 
@@ -39,11 +39,34 @@ make help           # full target list (l1..l10, t1..t4, r1, r2, QUALITY=l, BLEN
 Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).
 
 Every slide's speaker notes begin with its clock window; the windows of a lecture add up to 50 minutes.
+After a change of timing, run `python3 scripts/lecture-times.py`: it checks the windows and updates the timetable in `../handouts/board-notes.tex`.
+
+## University theme
+
+The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, soft glow, blurred reveals, gradient bar and lecture map.
+Its colours, font, logo and wording follow the University.
+
+* **Colours**: four palette colours per deck, tinted where needed: University Blue for text, the cover and the
+  closing slide, light yellow for half of the glow, and one dark and one light colour for the course block, chosen by
+  `block:` in the headmatter (tokens at the top of `style.css`).
+* **Glow**: `glow: left | right | top | bottom | center` in a slide's frontmatter places it; `glowOpacity` sets its
+  strength (0.18 by default). It is also in the PDF export.
+* **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
+  `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
+  recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
+* **Logo**: official boxed artwork on the cover.
+* **Text size**: `text: large` in the headmatter sets body text to about 18 pt on a 13.33 inch slide. Use it when a
+  deck is rebuilt; older decks need shorter text first. Slides for home study (`class: exam`) keep the normal size.
+* **Gauge**: `node scripts/gauge.mjs dist/lecture6` runs axe-core (WCAG 2.2 A and AA) on every slide and counts titles,
+  alt texts, words, text size, figures, motion, steps and student tasks. It counts; a person must still judge.
+* **Language**: `python3 scripts/house-style.py` applies the University language guide to titles and labels.
+* **Moodle**: `python3 scripts/build-moodle.py lecture2` makes one self-contained zip.
 
 ## Layout
 
 * `lecture1.md` ... `lecture10.md`, `tutorial1.md` ... `tutorial4.md`, `revision1.md`, `revision2.md`: one file per deck.
-  The headmatter sets the footer: `lectureTag` and `parts` (the four-step map).
+  The headmatter sets the footer: `lectureTag` and `parts`.
+  `topics` (one list for each part) and `board` fill the outline slide and the section slides, so a topic is changed in one place.
 * `figures/emc-style.tex`: shared TikZ look (navy ink, field colours: electric RED `#C62828`,
   magnetic BLUE `#1565C0`; other accents teal and gold so they never read as fields).
   `figures/lectureN/*.tex` and `figures/tutorial1/*.tex` build to `public/figures/` with `figures/build.sh`.
@@ -71,7 +94,7 @@ Every slide's speaker notes begin with its clock window; the windows of a lectur
 * `utils/asset.ts`: resolves `public/` paths against `import.meta.env.BASE_URL` so static
   builds with `--base ./` work cleanly on subpaths (GitHub Pages or Moodle).
 * `layouts/`, `components/`, `style.css`, `uno.config.ts`, `setup/`, `global-bottom.vue`,
-  `brocade/`, `scripts/`: shared theme, keyboard-accessible `Countdown.vue`, auto-pausing
+  `brocade/`, `scripts/`: shared theme, auto-pausing
   `Video.vue`, and PDF/UA + WCAG AA verification scripts.
 
 ## Skins: classic or VHS
@@ -108,21 +131,92 @@ grain, cover clip art), which the layouts show only when the skin is on.
 ## How a lecture is built
 
 All ten lectures follow one invented product, a motor controller in an aluminium enclosure
-that is 8 dB over the CISPR 32 Class B limit at 30 MHz. All its numbers are calculated.
+that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are calculated.
 
-* **Cover**: one line drawing (`figure:`) and the question the lecture answers.
-* **Problem** (one to three slides): what is tested, the limit, and what the numbers mean.
-* **Content slides**: the label above each title reads "Topic · Kind" (Derivation,
-  Mathematics, Worked example, Exercise, Experiment). Mathematics slides state a result and explain what it means physically.
-* **Live demo** and one or two **votes** (cue in the top right corner). The speaker notes carry the
-  kit and the procedure.
-* **Summary**: the result for the product and the question of the next lecture, then an
+* **Cover**: one line drawing (`figure:`) and the topics of the lecture.
+* **Introduction** (one or two slides): the example that the lecture calculates.
+* **Content slides**: the title names the topic; the label above it gives the part of the lecture and, for a task, the kind and the time
+  ("Coupling paths · In pairs, 3 minutes").
+* **Hardware demonstration** in each lecture, 5 or 6 minutes with its poll, and a **bench test** of one design from the design task (1 or 2 minutes,
+  marked "Measurement" on the slide). One or two **polls** for a show of hands. The speaker notes carry the kit, the settings and the expected
+  values, and the last page of `handouts/board-notes.tex` lists the kit of all lectures. Tutorial 2 measures a match with two coaxial cables. Slides have no tags: the time for a task or the marks of an exam question stand at the
+  end of the line above the title, and the front matter says `class: task` or `class: exam`.
+* **Summary**: a table of results and one learning outcome, the topics of the next lecture, then an
   **exam practice** question.
+* **Backup** (Lectures 4 to 8, after the closing slide): the live notebook of the lecture.
+
+## Structure of a lecture
+
+1. **Learning outcomes** and **outline** (`<Outline />`), together 1 minute, 2 in Lecture 1.
+2. Three parts. Each starts with a **section slide** (`layout: section`, `part: N`, and the name of the part as the title):
+   a full page in one of the light University colours with University Blue text. `colour: yellow | pink | cyan | green` in the frontmatter of
+   the slide selects it. Each lecture uses three different colours, in an order that changes from lecture to lecture.
+3. **Summary**, with the answer to the question in the title and one row for each part, and the closing slide with the topic of the next lecture.
+4. Slides **after the lecture**: review question, extra examples and videos. They are outside the 50 minutes.
+
+**Whiteboard.** Each lecture has two pieces of board work, marked "On the board" above the title of the slide and listed on the outline
+slide. Their minutes allow for writing by hand. The slide shows the figure or the given values first, and one line of the solution with
+each click, so the complete solution is also in the PDF. The speaker notes say what to write, and `handouts/board-notes.tex` has one A4
+page for each lecture with the lines, a sketch and the timetable, to take to the board.
+
+## Discussion and design
+
+Each lecture has two parts without a single answer, about 14 of the 50 minutes. They use the template of Lecture 6:
+
+1. **Discussion** (`class: task`, 4 minutes): two engineers interpret the same facts. Students make one short calculation first, then write a
+   claim, a calculation that supports it, and what is missing. Both statements can be supported under a condition.
+2. **Result and open point** (2 minutes): the condition for each statement, the research paper, and one question that stays open.
+3. **Design task** (5 minutes): a requirement with a number, the formula of the lecture, and "three ways to begin".
+4. **Comparison of designs** (3 minutes, or 4 with the bench test): a table with a value and a disadvantage for each design, and what the formula shows. At least one design
+   misses the requirement. The notes ask for one sentence of reflection.
+
+The slides that gave the time for this are after the closing slide, and all of it is in the handout (section "Discussion and design").
+
+| Lecture | Discussion | Design task | Research paper |
+|---|---|---|---|
+| 1 | A clock with a varying frequency | 8 dB less at 30 MHz | F. Di Vruno et al., *Astron. Astrophys.* 676, A75 (2023) |
+| 2 | The magnetic field in the gap of a capacitor | A quieter sensor lead | E. Boto et al., *Nature* 555, 657 (2018) |
+| 3 | Kirchhoff's voltage law and two voltmeters | A quieter ground connection | T. Yokouchi et al., *Nature* 586, 232 (2020); S. Furuta et al., arXiv:2407.00309 |
+| 4 | The beginning of the far field | A coated window for phone signals | A. Kurs et al., *Science* 317, 83 (2007) |
+| 5 | The frequency for an implant | A radio link to a sensor in the body | J. S. Ho et al., *PNAS* 111, 7974 (2014) |
+| 6 | Absorption and reflection in a thin film | A ventilation opening | F. Shahzad et al., *Science* 353, 1137 (2016) |
+| 7 | One ground plane or two | Placing the parts of a board | M. J. Turner et al., *Phys. Rev. Applied* 14, 014097 (2020) |
+| 8 | The bandwidth of a matching network | A match that also filters | H. Li et al., *Phys. Rev. Lett.* 123, 164102 (2019) |
+| 9 | An antenna that nobody can explain | 20 dB less from one trace | E. A. Karahan et al., *Nat. Commun.* 15 (2024) |
+| 10 | The cable or the board | 14 dB at the lowest cost | E. Petroff et al., *MNRAS* 451, 3933 (2015) |
+
+## Style of the slides
+
+* **The title of a lecture is a question** that can be answered with "no" (Betteridge's law of headlines), in plain words:
+  "Does an aluminium wall stop every field?" The topic is in the line below it, and the summary gives the answer with the reason.
+* **Titles of slides name the topic** ("Mutual inductance of two parallel leads", "Exercise: antenna factor"). They are not statements,
+  slogans or questions.
+* **No panels**: no cards, tiles, tinted boxes, frames or shadows round text or figures. The white background of a clip or a still is
+  made transparent (`no-white` filter in `global-bottom.vue`), so it stands directly on the page.
+* **Text is aligned left** and is normal text. No slide shows a single number or sentence in the centre.
+* **Results are tables** or sentences next to the calculation. The summary has one row for each part of the lecture.
+* **Neutral wording**: describe what is calculated and what the result is. A level is "8 dB above the limit"; a path is "negligible" or
+  "small". Do not write about failure, blame or mistakes, and do not tell the lecture as a detective story.
+
+## Sources and checks
+
+- The text, the exercises, the figures (`figures/`, `components/`) and the clips (`../eng3023/`,
+  `../notebooks/blender/`) were made for this course. Every picture has its source in this repository.
+- Data that comes from others is named on the slide: the ground plane voltages (Ott 2009, Table 16-1) and the
+  tissue values (S. Gabriel et al., 1996), and the results of the papers in the table above. Tutorials 3 and 4 name the
+  papers that they are based on.
+- The papers of the discussions were read as abstracts, open versions or publisher pages, not all in full. Prices in Lecture 10, and the
+  effect of the clamped shield there, are assumed for the exercise.
+- Limits: CISPR 32 Class B at 3 m is 40 dBuV/m from 30 to 230 MHz and 47 dBuV/m up to 1 GHz (quasi-peak), and
+  50 dBuV/m average or 70 dBuV/m peak from 1 to 3 GHz.
+- Signs that are easy to get wrong in a new figure: J_s = n x H, rho_s = n . D, E x H points along the direction of
+  travel, a current that is anticlockwise seen from above gives B upwards inside the loop, and x, y, z must be
+  right-handed.
 
 ## Adding a lecture
 
 1. Copy the headmatter of `lecture1.md` into `lectureN.md`; change `title`, `lectureTag`,
-   `parts` and `exportFilename`.
+   `parts`, `topics`, `board` and `exportFilename`.
 2. Put figures in `figures/lectureN/` and run `sh figures/build.sh lectureN`.
 3. Copy videos into `public/videos/lectureN/` (or add them to `scripts/collect-videos.sh`
    and `scripts/extract-captions.py`) and generate posters (`--posters`) and captions.

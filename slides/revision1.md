@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Revision 1: EMC, Maxwell, BVPs & Antennas'
+title: 'ENG3023 Electromagnetic Compatibility, Revision 1: EMC, Maxwell, BVPs and antennas'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Revision 1: worked exam-style tutorial
   problems covering Blocks 1, 2, 4, and 6 (clock spectra, crosstalk, Maxwell integral laws,
@@ -8,9 +8,9 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 2
 lectureTag: 'ENG3023 · Revision 1'
-parts: ['Spectra & Maxwell', 'BVPs & Images', 'Antennas & Cables']
+parts: ['Spectra and Maxwell', 'BVPs and images', 'Antennas and cables']
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,17 +25,17 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Revision 1: <span>Worked Problems</span></h1>
+<h1 class="cv-title">Revision 1: <span>Worked problems</span></h1>
 
-<div class="cv-sub">Exam-style practice across Blocks 1, 2, 4, and 6 (EMC, Maxwell, BVPs &amp; Antennas)</div>
+<div class="cv-sub">Exam-style practice across Blocks 1, 2, 4, and 6 (EMC, Maxwell, BVPs and Antennas)</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | Hasan.Abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> | hasan.abbas@glasgow.ac.uk · James Watt School of Engineering</div>
 
 <!--
 Revision Session 1 (50 minutes). Fills every course block not covered by Tutorial 1 (Block 3) and Tutorial 2 (Block 5).
-Work calmly through 7 structured problems in pairs, revealing each derivation step only after students have attempted the setup.
+Students work through 7 structured problems in pairs, revealing each derivation step only after students have attempted the setup.
 -->
 
 ---
@@ -44,12 +44,12 @@ glow: left
 
 <div class="eyebrow">Reference</div>
 
-# Core Relations for Today's Problems
+# Core relations for today's problems
 
 <div class="grid grid-cols-2 gap-8 mt-4" text-sm>
 <div>
 
-<div class="label">Blocks 1 &amp; 2 · Spectra, Crosstalk &amp; Maxwell</div>
+<div class="label">Blocks 1 and 2 · Spectra, Crosstalk and Maxwell</div>
 
 - **Trapezoidal corners:** $f_1 = \dfrac{1}{\pi\tau}$ ($-20\ \text{dB/dec}$), $f_2 = \dfrac{1}{\pi\tau_r}$ ($-40\ \text{dB/dec}$)
 - **Capacitive crosstalk:** $\dfrac{V_2}{V_1} = \dfrac{j\omega R_{\text{eq}} C_{12}}{1 + j\omega R_{\text{eq}}(C_{12}+C_2)}$
@@ -59,7 +59,7 @@ glow: left
 </div>
 <div>
 
-<div class="label">Blocks 4 &amp; 6 · BVPs, Images &amp; Antennas</div>
+<div class="label">Blocks 4 and 6 · BVPs, Images and Antennas</div>
 
 - **Coaxial capacitance:** $C' = \dfrac{2\pi\varepsilon}{\ln(b/a)}$, $\;E_{\max} = \dfrac{V_0}{a\ln(b/a)}$
 - **PCB return current:** $f(|x|\le x_0) = \dfrac{2}{\pi}\arctan\!\left(\dfrac{x_0}{h}\right)$
@@ -78,13 +78,12 @@ Keep this one-page reference open while students attempt the problems on paper.
 part: 1
 glow: right
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
+<div class="eyebrow">Problem 1 · Block 1 (crosstalk and spectra) · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">Problem 1 · Block 1 (Crosstalk &amp; Spectra)</div>
-
-# Parallel PCB Traces Carrying a 40 MHz Clock
+# Parallel PCB traces carrying a 40 MHz clock
 
 <div class="try mt-3" text-base>
 
@@ -128,13 +127,12 @@ $$\small \left|\frac{V_2}{V_1}\right|_{40\ \text{MHz}} \approx \omega R_{\text{e
 part: 1
 glow: left
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
+<div class="eyebrow">Problem 2 · Block 2 (Ampère's law and coaxial shielding) · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Problem 2 · Block 2 (Ampère's Law &amp; Coaxial Shielding)</div>
-
-# Magnetic Field Inside and Outside a Coaxial Cable
+# Magnetic field inside and outside a coaxial cable
 
 <div class="try mt-3" text-base>
 
@@ -169,7 +167,7 @@ $$B_\phi = \mu_0 H_\phi = (4\pi\times 10^{-7})(796) = \mathbf{1.00\ \text{mT}}$$
 </div>
 <div v-click="3" class="dcheck">
 
-**(b) Outside the braid ($r > b$):** $I_{\text{enc}} = (+5\ \text{A}) + (-5\ \text{A}) = \mathbf{0} \;\implies\; H_\phi(2\pi r) = 0 \;\implies\; \vec{H} = 0$. Coaxial geometry confines magnetic flux completely inside the cable — *provided* return current stays on the braid rather than taking a stray ground-loop path!
+**(b) Outside the braid ($r > b$):** $I_{\text{enc}} = (+5\ \text{A}) + (-5\ \text{A}) = \mathbf{0} \;\implies\; H_\phi(2\pi r) = 0 \;\implies\; \vec{H} = 0$. Coaxial geometry confines magnetic flux completely inside the cable, *provided that* return current stays on the braid rather than taking a stray ground-loop path!
 
 </div>
 </div>
@@ -178,13 +176,12 @@ $$B_\phi = \mu_0 H_\phi = (4\pi\times 10^{-7})(796) = \mathbf{1.00\ \text{mT}}$$
 part: 1
 glow: right
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
+<div class="eyebrow">Problem 3 · Block 2 (Faraday induction) · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">Problem 3 · Block 2 (Faraday Induction)</div>
-
-# Switching Inverter Bus Next to a Control Loop
+# Switching inverter bus next to a control loop
 
 <div class="try mt-3" text-base>
 
@@ -219,7 +216,7 @@ $$V_{\text{peak}} = \omega M I_{\text{peak}} = 2\pi(25\times 10^3)(35.7\times 10
 </div>
 <div v-click="3" class="dcheck">
 
-**Practical fixes:** (1) **Twist the control pair** (cancels net loop area by $>20\ \text{dB}$); (2) **route the inverter return right beside its supply cable** (turns the single wire into a tight differential pair so external $B$ cancels as $1/r^2$!).
+**Practical fixes:** (1) **Twist the control pair** (cancels net loop area by $>20\ \text{dB}$); (2) **route the inverter return right beside its supply cable** (turns the single wire into a tight differential pair so external $B$ cancels as $1/r^2$).
 
 </div>
 </div>
@@ -228,13 +225,12 @@ $$V_{\text{peak}} = \omega M I_{\text{peak}} = 2\pi(25\times 10^3)(35.7\times 10
 part: 2
 glow: left
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
+<div class="eyebrow">Problem 4 · Block 4 (Laplace's equation) · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">Problem 4 · Block 4 (Laplace's Equation)</div>
-
-# Capacitance and Peak Stress in a PTFE Coaxial Cable
+# Capacitance and peak stress in a PTFE coaxial cable
 
 <div class="try mt-3" text-base>
 
@@ -263,7 +259,7 @@ $$E_r(r) = \frac{V_0}{r\ln(b/a)} \;\implies\; E_{\max} = E_r(a) = \frac{100}{(10
 </div>
 <div class="dwhy">
 
-**(b) Peak field sits at inner surface $r = a$** (smallest radius $\Rightarrow$ highest field!)
+**(b) Peak field sits at inner surface $r = a$** (smallest radius $\Rightarrow$ highest field)
 
 </div>
 </div>
@@ -278,13 +274,12 @@ $$E_r(r) = \frac{V_0}{r\ln(b/a)} \;\implies\; E_{\max} = E_r(a) = \frac{100}{(10
 part: 2
 glow: right
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
+<div class="eyebrow">Problem 5 · Block 4 (finite differences and images) · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Problem 5 · Block 4 (Finite Differences &amp; Images)</div>
-
-# Grid Relaxation and PCB Return-Current Width
+# Grid relaxation and PCB return-current width
 
 <div class="try mt-3" text-base>
 
@@ -328,13 +323,12 @@ $$\frac{x_0}{h} = \frac{0.9\ \text{mm}}{0.3\ \text{mm}} = 3 \;\implies\; f = \fr
 part: 3
 glow: left
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
+<div class="eyebrow">Problem 6 · Block 6 (common-mode cable radiation) · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">Problem 6 · Block 6 (Common-Mode Cable Radiation)</div>
-
-# Sizing a Clamp-On Ferrite for a 150 MHz Cable
+# Sizing a clamp-on ferrite for a 150 MHz cable
 
 <div class="try mt-3" text-base>
 
@@ -351,7 +345,7 @@ $$|E_{\text{CM}}| = \frac{60\pi(30\times 10^{-6})(0.5)}{(2.0)(3.0)} = \mathbf{47
 </div>
 <div class="dwhy">
 
-**(a) Far field:** $20\log_{10}(471) = 53.5\ \text{dB}\mu\text{V/m}$ — **FAILS by $+13.5\ \text{dB}$**
+**(a) Far field:** $20\log_{10}(471) = 53.5\ \text{dB}\mu\text{V/m}$, which is $13.5\ \text{dB}$ **above the limit**
 
 </div>
 </div>
@@ -369,7 +363,7 @@ $$\small 15\ \text{dB} \iff 10^{15/20} = 5.62\times \;\implies\; \frac{50 + Z_{\
 </div>
 <div v-click="3" class="dcheck">
 
-**Hardware selection:** choose a standard clamp-on ferrite rated $\ge 250\text{–}300\ \Omega$ at $150\ \text{MHz}$ (check the manufacturer's impedance-vs-frequency curve!).
+**Hardware selection:** choose a standard clamp-on ferrite rated $\ge 250\text{–}300\ \Omega$ at $150\ \text{MHz}$ (check the manufacturer's impedance-vs-frequency curve).
 
 </div>
 </div>
@@ -378,13 +372,12 @@ $$\small 15\ \text{dB} \iff 10^{15/20} = 5.62\times \;\implies\; \frac{50 + Z_{\
 part: 3
 glow: right
 clicks: 3
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
+<div class="eyebrow">Problem 7 · Block 6 (two-element array) · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">Problem 7 · Block 6 (Two-Element Array)</div>
-
-# Steering a Half-Wavelength Two-Element Array
+# Steering a half-wavelength two-element array
 
 <div class="try mt-3" text-base>
 
@@ -419,7 +412,7 @@ $$\alpha = \pi:\quad |AF(\theta)| = 2\left|\sin\!\left(\frac{\pi}{2}\cos\theta\r
 </div>
 <div v-click="3" class="dcheck">
 
-**Sanity check:** at $d = \lambda/2$, signals travelling along $\theta = 0^\circ$ experience an extra $\pi$ path-length delay — so $\alpha = 0$ cancels end-fire, while $\alpha = \pi$ compensates the delay and beams strictly along the axis!
+**Sanity check:** at $d = \lambda/2$, signals travelling along $\theta = 0^\circ$ experience an extra $\pi$ path-length delay. Therefore $\alpha = 0$ cancels the end-fire field, and $\alpha = \pi$ compensates the delay and directs the beam along the axis.
 
 </div>
 </div>
@@ -429,40 +422,22 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Exam Discipline</div>
+<div class="eyebrow">Exam preparation</div>
 
-# Five Habits That Save Marks in Every Problem
+# Checks for every problem
 
-<div class="flex flex-col gap-2.5 mt-4">
-<div class="numrow"><span class="big-number text-gradient" text-3xl>1</span><div text-base>
+<div class="steps mt-4">
 
-**Check the regime before picking a formula:** compute $\sigma/(\omega\varepsilon)$, $kr = 2\pi r/\lambda$, or $A$ vs. $10\ \text{dB}$ first.
+1. **Check the regime before picking a formula:** compute $\sigma/(\omega\varepsilon)$, $kr = 2\pi r/\lambda$, or $A$ vs. $10\ \text{dB}$ first.
+2. **Keep SI units consistent:** convert $\text{cm} \to \text{m}$, $\mu\text{m} \to \text{m}$, $\text{MHz} \to \text{Hz}$ before substituting.
+3. **Watch $20\log_{10}$ vs. $10\log_{10}$:** fields, voltages, and currents use $20\log_{10}$; powers and hole counts ($n$) use $10\log_{10}$.
+4. **Check signs and directions physically:** $\vec{E}\times\vec{H}$ always points along the wave; $r_L > 1$ starts with a shunt element.
+5. **Write one sentence that interprets the result:** compare it with the limit, and name one practical change.
 
-</div></div>
-<div class="numrow"><span class="big-number text-gradient" text-3xl>2</span><div text-base>
-
-**Keep SI units consistent:** convert $\text{cm} \to \text{m}$, $\mu\text{m} \to \text{m}$, $\text{MHz} \to \text{Hz}$ before substituting.
-
-</div></div>
-<div class="numrow"><span class="big-number text-gradient" text-3xl>3</span><div text-base>
-
-**Watch $20\log_{10}$ vs. $10\log_{10}$:** fields, voltages, and currents use $20\log_{10}$; powers and hole counts ($n$) use $10\log_{10}$.
-
-</div></div>
-<div class="numrow"><span class="big-number text-gradient" text-3xl>4</span><div text-base>
-
-**Check signs &amp; directions physically:** $\vec{E}\times\vec{H}$ always points along the wave; $r_L > 1$ starts with a shunt element.
-
-</div></div>
-<div class="numrow"><span class="big-number text-gradient" text-3xl>5</span><div text-base>
-
-**Write one sentence of engineering judgement:** state whether a limit passes or fails and name one practical fix.
-
-</div></div>
 </div>
 
 <!--
-Wrap up Revision 1 calmly; remind students that Revision 2 walks through a complete mock Section A + Section B exam paper.
+Close Revision 1 and remind students that Revision 2 walks through a complete mock Section A + Section B exam paper.
 -->
 
 ---
@@ -472,6 +447,6 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Revision 1</div>
 
-<h1 class="cv-title">Well done. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Revision 1</h1>
 
-<div class="cv-sub">Next: Revision 2 — Full Mock Exam Walkthrough (Section A &amp; Section B)</div>
+<div class="cv-sub">Next: Revision 2, a mock examination with Section A and Section B</div>

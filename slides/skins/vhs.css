@@ -91,6 +91,8 @@ html.skin-vhs .vhs-osd.br { right: 28px; bottom: 12px; font-size: 26px; }
 
 /* ---------- cover and end ---------- */
 
+html.skin-vhs .cover-layout,
+html.skin-vhs .end-layout,
 html.skin-vhs .lec-brocade,
 html.skin-vhs .lec-plain {
   background: #1A5F8F !important;
@@ -107,21 +109,19 @@ html.skin-vhs .sec-motif {
   display: none;
 }
 
-/* The university keyline sits on a small white plate, like a station ident. */
+/* The boxed university logo sits bottom right, like a station ident. */
 html.skin-vhs .cover-logo {
   z-index: 3;
   left: auto !important;
   top: auto !important;
-  right: 4.5%;
-  bottom: 16%;
-  height: 34px !important;
-  padding: 5px 8px;
-  background: #fff;
-  border: 3px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
-  box-sizing: content-box;
+  right: 4%;
+  bottom: 15%;
+  width: auto !important;
+  height: 52px !important;
 }
 
+html.skin-vhs .cover-layout .cover-body,
+html.skin-vhs .end-layout .cover-body,
 html.skin-vhs .lec-brocade .cover-body,
 html.skin-vhs .lec-plain .cover-body {
   top: 0 !important;
@@ -134,6 +134,7 @@ html.skin-vhs .lec-plain .cover-body {
 }
 
 html.skin-vhs .end-layout .cover-body { width: 70% !important; }
+html.skin-vhs .cv-title, html.skin-vhs .cv-sub, html.skin-vhs .cv-by, html.skin-vhs .cv-kicker { text-align: left; }
 
 html.skin-vhs .cv-kicker {
   align-self: flex-start;
@@ -145,7 +146,7 @@ html.skin-vhs .cv-kicker {
   background: var(--vhs-mag);
   padding: 4px 12px 2px;
   transform: skew(-10deg);
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 #14101A;
 }
 
 html.skin-vhs .cv-title {
@@ -179,10 +180,10 @@ html.skin-vhs .cv-sub {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.35;
-  color: var(--ink);
+  color: #14101A !important;
   background: #fff;
-  border: 3px solid var(--ink);
-  box-shadow: 7px 7px 0 var(--ink);
+  border: 3px solid #14101A;
+  box-shadow: 7px 7px 0 #14101A;
 }
 
 /* Lower third: the name on a mustard bar, the school on teal. */
@@ -194,7 +195,7 @@ html.skin-vhs .cv-by {
   font-weight: 400;
   color: #fff;
   background: var(--vhs-teal-dk);
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 #14101A;
 }
 
 html.skin-vhs .cv-by b {
@@ -205,9 +206,9 @@ html.skin-vhs .cv-by b {
   font-family: 'Bungee', sans-serif;
   font-weight: 400;
   font-size: 20px;
-  color: var(--ink);
+  color: #14101A !important;
   background: var(--vhs-mustard);
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 #14101A;
 }
 
 html.skin-vhs .cv-by.cv-contact {
@@ -224,8 +225,8 @@ html.skin-vhs .vhs-clip {
   width: 36%;
   margin: 0;
   background: #fff;
-  border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--ink);
+  border: 3px solid #14101A;
+  box-shadow: 8px 8px 0 #14101A;
 }
 
 html.skin-vhs .vhs-clip svg { display: block; width: 100%; height: auto; }
@@ -236,7 +237,7 @@ html.skin-vhs .vhs-clip figcaption {
   font-size: 11.5px;
   letter-spacing: 0.03em;
   color: var(--vhs-mustard);
-  background: var(--ink);
+  background: #14101A;
 }
 
 /* ---------- section dividers ---------- */
@@ -264,7 +265,7 @@ html.skin-vhs .section-layout .sec-body > div:first-child {
   background: var(--vhs-mag);
   padding: 4px 12px 2px;
   transform: skew(-10deg);
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 #14101A;
 }
 
 html.skin-vhs .section-layout h1 {
@@ -285,6 +286,43 @@ html.skin-vhs .section-layout h1 {
 
 html.skin-vhs .section-layout h1 span { color: var(--vhs-mustard) !important; }
 
+/* Section slides with a University colour, a generated eyebrow and a topic list. */
+html.skin-vhs .section-layout {
+  --ink: #fff;
+  background: #1A5F8F !important;
+  color: #fff;
+  font-family: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+}
+
+html.skin-vhs .section-layout > :not(.vhs-bd):not(.vhs-grain) {
+  position: relative;
+  z-index: 2;
+}
+
+html.skin-vhs .section-layout > .eyebrow {
+  align-self: flex-start;
+  font-family: 'Bungee', sans-serif !important;
+  font-size: 15px !important;
+  letter-spacing: 0.05em;
+  color: #fff !important;
+  background: var(--vhs-mag);
+  padding: 4px 12px 2px;
+  transform: skew(-10deg);
+  box-shadow: 5px 5px 0 #14101A;
+}
+
+html.skin-vhs .section-topics {
+  align-self: flex-start;
+  padding: 10px 18px 10px 36px !important;
+  color: #14101A;
+  background: #fff;
+  border: 3px solid #14101A;
+  box-shadow: 7px 7px 0 #14101A;
+}
+
+html.skin-vhs .section-topics li { font-size: 1.1rem !important; margin: 0.2rem 0 !important; color: #14101A; }
+html.skin-vhs .section-topics li::marker { color: var(--vhs-mag); }
+
 /* ---------- content slides ---------- */
 
 html.skin-vhs .slidev-layout {
@@ -304,7 +342,7 @@ html.skin-vhs .slidev-layout.video-layout h1 {
   line-height: 1.15;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: #14101A;
   text-shadow: -1.5px 0 0 rgb(0 200 230 / 55%), 1.5px 0 0 rgb(230 0 110 / 50%);
 }
 

@@ -26,7 +26,12 @@ def _():
     import matplotlib.pyplot as plt
 
     INK, GRID, SERIES, SHUNT, LOAD = "#1A1A1A", "#C9C9C9", "#7B1FA2", "#00897B", "#1A1A1A"
-    Z0, F0 = 50.0, 1e9
+    Z0 = 50.0
+    # Design frequency in GHz, optional preset from the URL: ?f0=2.4 (Lecture 8).
+    try:
+        F0 = min(max(float(mo.query_params().get("f0")), 0.1), 10.0) * 1e9
+    except (TypeError, ValueError):
+        F0 = 1e9
     return F0, GRID, INK, LOAD, SERIES, SHUNT, Z0, mo, np, plt
 
 
@@ -56,8 +61,8 @@ def _(mo):
 
 
 @app.cell
-def _(embed, mo):
-    mo.md(r"""
+def _(F0, embed, mo):
+    mo.md(rf"""
     ## Match a load with two elements
 
     A load $Z_L$ on a $Z_0 = 50\ \Omega$ system reflects $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$.
@@ -66,7 +71,7 @@ def _(embed, mo):
     - a **series** element changes $x$ and moves the point along a circle of constant $r$ (purple);
     - a **shunt** element changes $b$ and moves the point along a circle of constant $g$ (teal).
 
-    The element nearest the load acts first. The design frequency is 1 GHz.
+    The element nearest the load acts first. The design frequency is {F0 / 1e9:g} GHz.
 
     **Learning outcome:** choose the order and type of the two elements from where the load sits on
     the chart, size them, and see that the match only holds over a band.
@@ -123,7 +128,7 @@ def _(kind2, value_slider):
 @app.cell
 def _(F0, Z0, kind1, kind2, np, r_load, val1, val2, x_load):
     def load_z(f):
-        """Load modelled as R in series with the L or C that gives X_L at 1 GHz."""
+        """Load modelled as R in series with the L or C that gives X_L at the design frequency."""
         X = x_load.value
         w0, w = 2 * np.pi * F0, 2 * np.pi * f
         x = X * w / w0 if X >= 0 else X * w0 / w
@@ -162,16 +167,16 @@ def _(F0, Z0, kind1, kind2, np, r_load, val1, val2, x_load):
     z1 = apply(zl, element(kind1.value, val1.value, F0))
     path2 = gamma(np.array([apply(z1, element(kind2.value, val2.value, F0), t) for t in fr]))
     g_end = gamma(network(F0))
-    f_band = np.linspace(0.5e9, 1.5e9, 301)
+    f_band = np.linspace(0.5 * F0, 1.5 * F0, 301)
     g_band = np.abs(gamma(np.array([network(f) for f in f_band])))
     return f_band, g_band, g_end, gamma, path1, path2, zl
 
 
 @app.cell
-def _(Z0, np, zl):
+def _(F0, Z0, np, zl):
     def textbook_solutions(z):
-        """Both L-network solutions for a load z (ohms), as text rows, at 1 GHz."""
-        w = 2 * np.pi * 1e9
+        """Both L-network solutions for a load z (ohms), as text rows, at the design frequency."""
+        w = 2 * np.pi * F0
         zn = z / Z0
         rows = []
 
@@ -203,7 +208,7 @@ def _(Z0, np, zl):
 
 
 @app.cell
-def _(GRID, INK, LOAD, SERIES, SHUNT, embed, f_band, g_band, g_end, gamma, kind1, kind2, np, path1, path2, plt):
+def _(F0, GRID, INK, LOAD, SERIES, SHUNT, embed, f_band, g_band, g_end, gamma, kind1, kind2, np, path1, path2, plt):
     def smith_grid(ax):
         t = np.linspace(0, 2 * np.pi, 400)
         ax.fill(np.cos(t), np.sin(t), color="#FAFAFC", zorder=0)
@@ -263,15 +268,15 @@ def _(GRID, INK, LOAD, SERIES, SHUNT, embed, f_band, g_band, g_end, gamma, kind1
     ax2.fill_between(f_band / 1e9, 0, rl, where=ok, color="#C8E6C9", lw=0, interpolate=True)
     ax2.plot(f_band / 1e9, rl, color=INK, lw=2.2)
     ax2.axhline(10, color="#9E9E9E", lw=1, ls="--")
-    ax2.text(0.52, 11, "10 dB", fontsize=7, color=INK)
+    ax2.text(0.52 * F0 / 1e9, 11, "10 dB", fontsize=7, color=INK)
     if ok.any():
         f_ok = f_band[ok] / 1e9
         ax2.text(f_ok.mean(), 2.0, f"{(f_ok.max() - f_ok.min()) * 1e3:.0f} MHz", ha="center", fontsize=8,
                  color="#2E7D32", fontweight="bold")
-    ax2.axvline(1.0, color=GRID, lw=0.8)
+    ax2.axvline(F0 / 1e9, color=GRID, lw=0.8)
     ax2.grid(axis="y", color="#EEEEEE", lw=0.6)
     ax2.set_ylim(0, 40)
-    ax2.set_xlim(0.5, 1.5)
+    ax2.set_xlim(0.5 * F0 / 1e9, 1.5 * F0 / 1e9)
     ax2.set_xlabel("frequency (GHz)")
     ax2.set_ylabel("return loss (dB)")
     for s in ("top", "right"):
@@ -282,17 +287,18 @@ def _(GRID, INK, LOAD, SERIES, SHUNT, embed, f_band, g_band, g_end, gamma, kind1
 
 
 @app.cell
-def _(g_end, mini_stats, mo, np, reveal, solutions):
+def _(F0, g_end, mini_stats, mo, np, reveal, solutions):
+    f0_txt = f"{F0 / 1e9:g} GHz"
     m = abs(g_end)
     vswr = (1 + m) / (1 - m) if m < 0.999 else np.inf
     mini = mini_stats([
-        ("|Γ| at 1 GHz", f"{m:.3f}", "matched" if m < 0.05 else ""),
+        (f"|Γ| at {f0_txt}", f"{m:.3f}", "matched" if m < 0.05 else ""),
         ("return loss", f"{-20 * np.log10(max(m, 1e-6)):.1f} dB", ""),
         ("VSWR", f"{vswr:.2f}" if np.isfinite(vswr) else "∞", ""),
         ("power reflected", f"{100 * m**2:.1f} %", ""),
     ])
     stats = [
-        mo.stat(label="|Γ| at 1 GHz", value=f"{m:.3f}"),
+        mo.stat(label=f"|Γ| at {f0_txt}", value=f"{m:.3f}"),
         mo.stat(label="return loss", value=f"{-20 * np.log10(max(m, 1e-6)):.1f} dB"),
         mo.stat(label="VSWR", value=f"{vswr:.2f}" if np.isfinite(vswr) else "∞"),
         mo.stat(label="power reflected", value=f"{100 * m**2:.1f} %",
@@ -344,7 +350,7 @@ def _(embed, mo):
     ### Try this
 
     1. **$20 + j40\ \Omega$.** Start with shunt C, then series L. Set the shunt C so the teal arc lands on the
-       $r = 1$ circle, then size the series L to reach the centre. Compare with $4.77$ pF and $7.96$ nH.
+       $r = 1$ circle, then size the series L to reach the centre. Compare with $4.77$ pF and $7.96$ nH at 1 GHz.
     2. **Change the order.** Can series-first work for this load? (Where must $z_L$ be for that?)
     3. **Read the band.** How wide is the 10 dB return-loss band? Which of the two solutions is wider?
     4. **Tutorial 2: $60 + j30\ \Omega$.** Find both solutions, then switch on the textbook answers to check.

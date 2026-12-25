@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Closing slide: plain paper, matching the cover.
+// Closing slide: University Blue lit from below, matching the cover.
 // Overrides the built-in end layout, which sets user-select: none and leaves the
 // heading out of the PDF structure tree.
 import { isVhs } from '../utils/skin'
@@ -8,18 +8,20 @@ import VhsGrain from '../components/VhsGrain.vue'
 </script>
 
 <template>
-  <div class="slidev-layout lec-plain end-layout">
+  <div class="slidev-layout lec-dark end-layout">
     <VhsBackdrop v-if="isVhs" />
     <div class="cover-body">
       <slot />
     </div>
-    <div class="cover-rule" />
     <VhsGrain v-if="isVhs" />
   </div>
 </template>
 
 <style scoped>
 .end-layout { user-select: text; }
+.end-layout :deep(.cv-title) { font-size: 44px !important; }
+.end-layout :deep(.cv-sub) { margin-top: 18px; font-size: 24px; }
+.end-layout :deep(.cv-by) { font-size: 18px; }
 
 .cover-body {
   position: absolute;
@@ -32,10 +34,4 @@ import VhsGrain from '../components/VhsGrain.vue'
   justify-content: center;
 }
 
-.cover-rule {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 6px;
-  background: var(--ink);
-}
 </style>

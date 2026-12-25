@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}[scale=0.9]
+  % The same open area (3 cm^2) four ways, drawn to one scale: 1 unit = 2 cm. Below each: the wall in section.
+  \foreach \x in {0,6.2,12.4,18.6}{ \fill[fog] (\x,0) rectangle +(5.4,1.7); \draw[line width=1.2pt] (\x,0) rectangle +(5.4,1.7); }
+  % slot 100 x 3 mm
+  \fill[paper] (0.2,0.775) rectangle +(5,0.15); \draw[line width=0.9pt] (0.2,0.775) rectangle +(5,0.15);
+  % ten holes of 6.2 mm
+  \foreach \i in {0,...,9}{ \fill[paper] (6.2+0.45+\i*0.5,0.85) circle (0.155); \draw[line width=0.9pt] (6.2+0.45+\i*0.5,0.85) circle (0.155); }
+  % 96 holes of 2 mm: 4 rows of 24
+  \foreach \r in {0,...,3} \foreach \i in {0,...,23}{ \fill[paper] (12.4+0.4+\i*0.2,0.55+\r*0.2) circle (0.05); \draw[line width=0.5pt] (12.4+0.4+\i*0.2,0.55+\r*0.2) circle (0.05); }
+  % ten holes, 5 mm deep
+  \foreach \i in {0,...,9}{ \fill[paper] (18.6+0.45+\i*0.5,0.85) circle (0.155); \draw[line width=0.9pt] (18.6+0.45+\i*0.5,0.85) circle (0.155); \draw[line width=0.6pt] (18.6+0.45+\i*0.5,0.85) circle (0.20); }
+  % sections through the wall (thickness drawn 3 times larger)
+  \foreach \x in {0,6.2,12.4,18.6} \fill[ink!75] (\x,-0.95) rectangle +(5.4,0.15);
+  \fill[paper] (0.2,-0.97) rectangle +(5,0.19);
+  \foreach \i in {0,...,9} \fill[paper] (6.2+0.295+\i*0.5,-0.97) rectangle +(0.31,0.19);
+  \foreach \i in {0,...,23} \fill[paper] (12.4+0.35+\i*0.2,-0.97) rectangle +(0.1,0.19);
+  \foreach \i in {0,...,9}{ \fill[paper] (18.6+0.295+\i*0.5,-0.97) rectangle +(0.31,0.19);
+    \fill[ink!75] (18.6+0.235+\i*0.5,-0.95) rectangle +(0.06,0.75); \fill[ink!75] (18.6+0.605+\i*0.5,-0.95) rectangle +(0.06,0.75); }
+  \node[lbl, font=\sffamily\Large] at (2.7,2.12) {1\quad slot}; \node[lbl, font=\sffamily\Large] at (8.9,2.12) {2\quad ten holes};
+  \node[lbl, font=\sffamily\Large] at (15.1,2.12) {3\quad 96 small holes}; \node[lbl, font=\sffamily\Large] at (21.3,2.12) {4\quad ten deep holes};
+\end{tikzpicture}
+\end{document}

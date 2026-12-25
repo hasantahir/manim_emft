@@ -12,9 +12,18 @@
   \item Derive the Friis transmission equation and use it in decibel form to budget a radio link.
 \end{outcomes}
 
-\noindent Lecture~9 derived the field of a current element short compared with the wavelength. Real antennas are not short: a resonant dipole is half a wavelength long, and the cable on a product is often a sizeable fraction of a wavelength at the frequencies where emissions fail. This handout extends the short dipole by superposition, introduces the figures of merit used on every antenna datasheet, then applies the same ideas to the two questions that matter most in EMC: how much a cable radiates, and how much of a transmitted signal arrives at a receptor.
+\noindent Lecture~9 derived the field of a current element short compared with the wavelength. Real antennas are not short: a resonant dipole is half a wavelength long, and the cable on a product is often a sizeable fraction of a wavelength at the frequencies where emissions are often high. This handout extends the short dipole by superposition, introduces the figures of merit used on every antenna datasheet, then applies the same ideas to the two questions that matter most in EMC: how much a cable radiates, and how much of a transmitted signal arrives at a receptor.
 
 \handouttoc
+
+%======================================================================
+\plainsection{Introduction}
+
+Three paths are negligible: the wall (Lecture~6), the slot and the board (Lecture~9). The fourth path is a cable. The product has a USB cable, \SI{1}{m} long, which carries a signal of \SI{1}{mA} at \SI{30}{MHz}. \textbf{Can this cable produce \SI{48}{dB\micro V/m}, and how much current does it need?}
+
+The signal current radiates very little, because it returns in the same cable, as in Lecture~9. A second current, which the circuit diagram does not show, has a much larger effect. It flows in the same direction on all conductors of the cable and returns through the air. Section~\ref{sec:case10} calculates that \SI{40}{\micro A} is enough, driven by a voltage of only \SI{6}{mV}, and shows how to reduce it.
+
+The lecture then turns the question round. The same theory tells how much of a transmitted power an antenna receives, which is needed for the radio of the product and for immunity.
 
 %======================================================================
 \section{The half-wave dipole}
@@ -135,7 +144,7 @@ A dipole is built with a total length of \SI{30}{cm}. Estimate its resonant freq
 \end{example}
 
 \begin{inpractice}[Unintended dipoles]
-Any conductor about half a wavelength long has a resonance where a small drive voltage produces a large current. A \SI{1}{m} cable resonates near \SI{150}{MHz}; a \SI{15}{cm} heatsink or bracket near \SI{1}{GHz}. Emission spectra often show peaks at exactly these frequencies, and the cure is to change the length, bond the conductor to the chassis, or load it with loss.
+Any conductor about half a wavelength long has a resonance where a small drive voltage produces a large current. A \SI{1}{m} cable resonates near \SI{150}{MHz}; a \SI{15}{cm} heatsink or bracket near \SI{1}{GHz}. Emission spectra often show peaks at exactly these frequencies, and the usual methods are to change the length, bond the conductor to the chassis, or load it with loss.
 \end{inpractice}
 
 %======================================================================
@@ -347,7 +356,7 @@ Since the common-mode current returns through a stray path, the cable and that p
 Because both wires pass through the same core, the differential-mode fluxes cancel and the signal is unaffected. A typical clamp gives $Z_F$ of a few hundred ohms at \SIrange{50}{300}{MHz}, worth \SIrange{5}{15}{dB} on a cable whose $Z_\text{CM}$ is of the same order. It helps most where $Z_\text{CM}$ is small (near a cable resonance) and least where it is already large. The other remedies attack $V_\text{CM}$: a short, low-inductance bond between the cable shield and the chassis, and keeping the ground reference continuous across the connector.
 
 \begin{pitfall}
-A ferrite that works on the bench can fail in the test chamber if the cable is routed differently: $Z_\text{CM}$ depends on the cable's height above the ground plane and on what is connected at the far end. Always judge a ferrite by the change in emissions, measured in the final configuration.
+The effect of a ferrite can change between the bench and the test chamber if the cable has a different position: $Z_\text{CM}$ depends on the cable's height above the ground plane and on what is connected at the far end. Evaluate a ferrite by the change in emissions, measured in the final configuration.
 \end{pitfall}
 
 %======================================================================
@@ -422,6 +431,156 @@ Lecture~1 framed every EMC problem as a \emph{source}, a coupling \emph{path} an
 \end{center}
 Every fix acts on one link: reduce the source (slower edges, smaller loops, less common-mode current), lengthen or block the path (distance, shielding, filtering, ferrites), or harden the receptor (filtering, lower gain in the offending band).
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The cable of our product: step by step}
+\label{sec:case10}
+
+\subsection{Field of the signal current}
+
+\par\textbf{Step 1: one wire.} A \SI{1}{m} wire with \SI{1}{mA} at \SI{30}{MHz} gives, at \SI{3}{m},
+\[
+E = \frac{60\pi IL}{\lambda d} = \frac{60\pi(10^{-3})(1)}{10\times3} = \SI{6.3}{mV/m}.
+\]
+\par\textbf{Step 2: the pair.} The return wire is \SI{1}{mm} away. The field is reduced by the factor $ks = 2\pi(0.001)/10 = 6.3\times10^{-4}$ to \SI{3.9}{\micro V/m}, or \SI{12}{dB\micro V/m}. This is \SI{28}{dB} below the limit.
+
+\subsection{Field of the common-mode current}
+
+\par\textbf{Step 1: how much current?} Let $I_\text{CM}$ be the \emph{total} current that flows along the cable in one direction. It has no return nearby, so $E = 60\pi I_\text{CM}L/\lambda d$. For \SI{48}{dB\micro V/m}, or \SI{251}{\micro V/m},
+\[
+I_\text{CM} = \frac{E\lambda d}{60\pi L} = \frac{251\times10^{-6}\times10\times3}{60\pi} = \SI{40}{\micro A}.
+\]
+This is 4\% of the signal current.
+
+\par\textbf{Step 2: how much voltage?} The common-mode circuit (Figure~\ref{fig:cmcircuit}) is the cable, driven against the product, with the capacitance to its surroundings as the return. A typical impedance of this circuit is \SI{150}{\ohm}, the value that EMC standards use for a cable. The voltage is $40\times10^{-6}\times150 = \SI{6}{mV}$. This is the voltage between two points of the ground of the board. Lecture~3 showed that a trace of \SI{15}{cm} used as ground has \SI{230}{mV} at \SI{10}{mA}, and Lecture~7 that a slot in the plane raises it five times. A few millivolts are always present.
+
+\begin{figure}[ht]
+\centering
+\begin{circuitikz}[scale=0.95, transform shape]
+  \draw[ink, line width=1.6pt] (-0.3,-0.5) rectangle (3.2,2.0);
+  \node[lbl, anchor=south] at (1.45,2.05) {product};
+  \draw (0.4,0.2) to[sV, l_={$V_\text{CM} = \SI{6}{mV}$}] (0.4,1.4) -- (9.0,1.4);
+  \draw[line width=0.8pt] (3.2,1.2) -- (9.0,1.2);
+  \node[lbl, anchor=south] at (5.6,2.0) {USB cable, \SI{1}{m}};
+  \draw[gold!80!black, very thick, ->] (4.6,1.72) -- (6.6,1.72) node[right, font=\small, text=gold!60!black] {$I_\text{CM} = \SI{40}{\micro A}$};
+  \draw (0.4,0.2) -- (0.4,-1.6);
+  \draw[line width=1.4pt, ink!60] (-0.7,-1.6) -- (9.2,-1.6) node[right, font=\small] {surroundings};
+  \draw (4.0,1.2) to[C, color=ink!60] (4.0,-1.6); \draw (6.0,1.2) to[C, color=ink!60] (6.0,-1.6); \draw (8.0,1.2) to[C, color=ink!60] (8.0,-1.6);
+  \draw[gold!80!black, thick, dashed, ->] (7.4,-1.3) -- (4.8,-1.3); \node[font=\small, text=gold!60!black, fill=white, inner sep=1pt] at (5.05,-0.75) {return};
+\end{circuitikz}
+\caption{The common-mode circuit. The current flows in the same direction on all conductors of the cable and returns through the capacitance to the surroundings. The impedance of this circuit is about \SI{150}{\ohm}.}
+\label{fig:cmcircuit}
+\end{figure}
+
+\par\textbf{Step 3: confirm by measurement.} A current clamp round the \emph{whole} cable measures only $I_\text{CM}$, because the two signal currents cancel in it. If the clamp shows about \SI{40}{\micro A} at \SI{30}{MHz}, and the reading in the chamber falls when the cable is removed, the measurement confirms the calculation.
+
+\begin{pitfall}
+Two conventions are in use. The formula of Paul,~\eqref{eq:EC}, contains the common-mode current \emph{per wire}, $\hat I_C$, and the factor 2 for two wires. A current clamp measures the total, $I_\text{CM} = 2\hat I_C$. For our cable, $\hat I_C = \SI{20}{\micro A}$ in~\eqref{eq:EC} and $I_\text{CM} = \SI{40}{\micro A}$ in $60\pi I_\text{CM}L/\lambda d$ give the same field. Check which current is meant before you use a formula; the difference is \SI{6}{dB}.
+\end{pitfall}
+
+\subsection{Reducing the common-mode current}
+
+\textbf{A ferrite clamp.} One pass through a ferrite core adds about \SI{150}{\ohm} in series. The current falls by the factor $150/(150+150) = 0.5$, which is \SI{6}{dB}, and the level becomes \SI{42}{dB\micro V/m}: still \SI{2}{dB} above the limit. Two turns through the same core give up to four times the impedance, because both the flux and the voltage that it induces are proportional to the number of turns. The current falls by $150/750$, or \SI{14}{dB}, and the level becomes \SI{34}{dB\micro V/m}. This is \SI{6}{dB} below the limit.
+
+\textbf{Changes at the source.} The ferrite acts on the path and costs money in every unit. The source is the voltage of \SI{6}{mV}. A solid ground plane without slots, the USB connector next to the point where the cable screen is bonded to the enclosure, and slower clock edges (\SI{5.5}{dB}, Lecture~1) reduce the source. These changes cost little if they are made before the board is produced.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Path at \SI{30}{MHz} & Result & Lecture \\
+\midrule
+1 Wall & shielding of \SI{650}{dB} & 5, 6 \\
+2 Slot & field of the board is only \SI{19.5}{dB\micro V/m} & 6, 9 \\
+3 Board & \SI{19.5}{dB\micro V/m}, return current \SI{1.6}{mm} away & 7, 9 \\
+4 Cable & \SI{40}{\micro A} of common-mode current gives \SI{48}{dB\micro V/m} & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Two derivations in full}
+
+\subsection{The integral of the dipole current}
+
+The far field of a centre-fed dipole needs
+\[
+\mathcal I = \int_{-h}^h\sin\!\big(k(h-|z|)\big)\,\e^{\je kz\cos\theta}\,\dd z .
+\]
+\par\textbf{Step 1.} The current is an even function of $z$, so only the even part of the exponential contributes: $\mathcal I = 2\int_0^h\sin(k(h-z))\cos(kz\cos\theta)\,\dd z$.
+\par\textbf{Step 2.} Use $2\sin A\cos B = \sin(A+B)+\sin(A-B)$:
+\[
+\mathcal I = \int_0^h\Big\{\sin\!\big[kh-kz(1-\cos\theta)\big]+\sin\!\big[kh-kz(1+\cos\theta)\big]\Big\}\dd z .
+\]
+\par\textbf{Step 3.} Each term has a simple integral. At the upper limit both cosines are $\cos(kh\cos\theta)$, and at the lower limit both are $\cos kh$:
+\[
+\mathcal I = \frac{\cos(kh\cos\theta)-\cos kh}k\left[\frac1{1-\cos\theta}+\frac1{1+\cos\theta}\right]
+= \frac{2\big[\cos(kh\cos\theta)-\cos kh\big]}{k\sin^2\theta}.
+\]
+
+\subsection{The number 1.219}
+
+The integral for the radiated power has no elementary form, but Simpson's rule finds it by hand. Let $g(\theta) = \cos^2(\frac\pi2\cos\theta)/\sin\theta$, which is zero at both ends. With 12 strips of $15^\circ$ the values from $15^\circ$ to $90^\circ$ are 0.0111, 0.0873, 0.2788, 0.5774, 0.8734 and 1, and symmetric after that. Then
+\[
+\int_0^\pi g\,\dd\theta\approx\frac{\pi/12}3\Big[4\times2(0.0111+0.2788+0.8734)+2\times\big(2(0.0873+0.5774)+1\big)\Big] = 1.219 .
+\]
+The radiation resistance is $60\times1.219 = \SI{73.1}{\ohm}$. The number that every antenna book quotes takes ten minutes by hand.
+
+%======================================================================
+\section{Discussion and design}
+
+\subsection{Discussion: the cable or the board}
+
+\textbf{1.} On another product, a ferrite with one turn halves the current on the cable. The reading falls only from 48 to \SI{47}{dB\micro V/m}. Assume that the field of the cable and the field of all other sources add in phase. Which part is larger?
+
+\textbf{2.} On our product the ferrite helps as expected. Engineer~A: ``Keep the ferrite. The product passes this week, and the cost is known.'' Engineer~B: ``The source is the noise voltage on the board. Repair the board, or the next cable will radiate again.'' Which statement can you support? Which evidence do you have, and which evidence is missing?
+
+\begin{withanswers}
+\textbf{1.} The two readings are 251 and \SI{224}{\micro V/m}. From $E_{\text{cable}}+E_{\text{other}} = 251$ and $\frac12E_{\text{cable}}+E_{\text{other}} = 224$ we get $E_{\text{cable}} = \SI{54}{\micro V/m}$ and $E_{\text{other}} = \SI{197}{\micro V/m}$. The ferrite works, but the cable is not the main source. A repair without this test would have been the wrong repair.
+
+\textbf{2.} Engineer~A is often right for a product that is already in production, and engineer~B for the next version. The customer can use another cable, or remove the ferrite. Useful evidence is a measurement with another cable, without the cable, and with a different clock frequency.
+
+\textbf{Evidence in research.} The Parkes radio telescope in Australia recorded short signals that looked like pulses from space, but came from the ground. Petroff et al.\ (2015) found the source. A second receiver near the telescope showed emission between 2.3 and \SI{2.5}{GHz} at the same times. This suggested a microwave oven. When the authors waited until the oven had finished, no signal appeared. When they opened the door while the oven was running, signals appeared in about half of the attempts. The second test is the important one: the authors could switch the signal on. A ferrite does the same for a cable. It is a test before it is a repair.
+
+\textbf{An open point.} The test shows one source. It cannot show that this is the only one. It can only show that no signal remains when the known source is absent, for a time that is long enough.
+\end{withanswers}
+
+\subsection{Design task: \SI{14}{dB} at the lowest cost}
+
+The cable gives \SI{48}{dB\micro V/m}, and we want \SI{34}{dB\micro V/m}. The cable circuit has \SI{150}{\ohm}. \textbf{Lower the field by \SI{14}{dB} at the lowest cost per unit}, for 1000 and for 100\,000 units. All prices, and the effect of the clamped shield, are assumed for this exercise. The choke and the slower edges need one new board, \pounds4000 together.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Change & Effect & Per unit & Once \\
+\midrule
+Ferrite, one turn & $+$\SI{150}{\ohm} & \pounds0.60 & -- \\
+Ferrite, two turns & $+$\SI{600}{\ohm} & \pounds0.80 & -- \\
+Choke at the connector & $+$\SI{90}{\ohm} & \pounds0.10 & \pounds4000 \\
+Slower clock edges & \SI{-5.5}{dB} & \pounds0.01 & \pounds4000 \\
+Shield clamped to the wall & \SI{-15}{dB} & \pounds0.20 & \pounds15\,000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Change & Reduction & 1000 units & 100\,000 units \\
+\midrule
+Ferrite, two turns & \SI{14}{dB} & \pounds0.80 & \pounds0.80 \\
+Shield clamped to the wall & \SI{15}{dB} & \pounds15.20 & \pounds0.35 \\
+Slower edges, choke, ferrite with one turn & \SI{14}{dB} & \pounds4.71 & \pounds0.75 \\
+Slower edges and choke & \SI{10}{dB} & \pounds4.11 & \pounds0.15 \\
+A radio link and a battery, no cable & all of it & higher & higher \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the calculation shows.} Impedances in one circuit add first, and then we take decibels: the choke and one turn give $20\log_{10}(390/150) = \SI{8.3}{dB}$, not $4.1+6 = \SI{10.1}{dB}$. A lower noise voltage is a separate factor, so its \SI{5.5}{dB} are added. The clamped shield costs less than the ferrite above $15\,000/(0.80-0.20) = 25\,000$ units. The number of units decides which design is best.
+
+\textbf{To think about.} Some costs are not in the table: a customer who uses another cable, a second test, the time until the sale, the material and its recycling, and a product that disturbs a neighbour.
+\end{withanswers}
+
 %======================================================================
 \section{Summary}
 
@@ -435,12 +594,74 @@ Every fix acts on one link: reduce the source (slower edges, smaller loops, less
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{A current of 40 microamperes on the cable exceeds the limit, and 10 milliamperes on the board do not. Why?}{The size of a current does not decide how much it radiates. The distance to its return does. When you look at a design, ask of every conductor: where does its current come back, and how far away is that?}
+
+\reflect{Why is the common-mode current on no circuit diagram?}{Its circuit contains a capacitance to the surroundings and a voltage between two points that the diagram calls by the same name, ``ground''. Compare this with Lecture~3: the limits of circuit theory explain many emissions problems.}
+
+\reflect{A ferrite was added and the product is below the limit. What should the report contain?}{The source is still present, and a longer cable, or a cable in another position, can raise the level again. A complete report names the method, the reason why it works and the margin, and proposes a change of the design for the next version.}
+
+\reflect{The gain of an antenna is 2.15 dBi. Does it amplify?}{No. A passive antenna concentrates the radiated power in some directions and takes it from others. The power in total is never larger than the power supplied. For emissions this means that the direction of the maximum matters, and the test turns the product to find it.}
+
+\reflect{Which idea appears most often in the ten lectures?}{Compare your answer with another student. One possible answer is the loop: the flux through it (Lecture~2), its stray inductance (Lecture~3), the return path that makes it small (Lecture~7), and its radiation (Lectures~9 and~10).}
+
+\reflect{Think of a fault that you repaired. Did you find the source, or did the symptom disappear?}{Ask whether you could switch the fault on and off. If you could not, the repair was a good guess. Write down the test that would have shown the source, and how long it would have taken.}
+
+\plainsection{Exam practice}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{A sensor link}
+An \SI{868}{MHz} sensor transmits \SI{14}{dBm} with a half-wave dipole. An identical dipole receives the signal at a distance of \SI{800}{m} in free space.
+\par\textbf{(a)} State three assumptions of the Friis equation. \mks{3}
+\par\textbf{(b)} Find the free-space path loss and the received power in dBm. \mks{5}
+\par\textbf{(c)} Find the effective area of the receiving antenna. \mks{2}
+\begin{modelans}
+\par\textbf{(a)} Far field; matched antennas with the same polarisation, pointed at each other; a single path without obstacles or reflections. \mks{1 each}
+\par\textbf{(b)} $\lambda = 300/868 = \SI{0.346}{m}$ \mks{1}
+FSPL $= 20\log_{10}(4\pi\times800/0.346) = \SI{89.3}{dB}$ \mks{2}
+$P_r = 14+2.15+2.15-89.3 = \SI{-71}{dBm}$ \mks{2}
+\par\textbf{(c)} $A_e = G\lambda^2/4\pi = 1.64\times0.1194/4\pi = \SI{0.0156}{m^2}$ \mks{2}
+\examiner{Gains in the logarithmic form must be in dBi. Add 2.15, not 1.64.}
+\end{modelans}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{A cable that fails the test}
+A product has a cable \SI{1.5}{m} long with two wires \SI{1.5}{mm} apart. At \SI{40}{MHz} the signal (differential-mode) current is \SI{3}{mA}, and a current clamp round the whole cable shows \SI{15}{\micro A}. The limit at \SI{3}{m} is \SI{40}{dB\micro V/m}. All values are rms.
+\par\textbf{(a)} Explain with a sketch the difference between differential-mode and common-mode current, and why the clamp shows only the second. \mks{5}
+\par\textbf{(b)} Derive an expression for the maximum far field of the differential-mode current, and calculate it in \si{dB\micro V/m}. \mks{8}
+\par\textbf{(c)} Calculate the field of the common-mode current. Does the product pass? \mks{4}
+\par\textbf{(d)} The impedance of the common-mode circuit is \SI{150}{\ohm}. Which series impedance reduces the common-mode field to \SI{34}{dB\micro V/m}? A ferrite core has \SI{120}{\ohm} for one turn. Is one turn enough? Are two? \mks{5}
+\par\textbf{(e)} Propose two changes to the design of the product that would make the ferrite unnecessary. \mks{3}
+\begin{modelans}
+\par\textbf{(a)} Sketch as in Figure~\ref{fig:dmcm}. Differential mode: equal and opposite currents in the two wires. Common mode: currents in the same direction, returning through the capacitance to the surroundings. \mks{3}
+The clamp measures the magnetic field of the net current. The differential currents add to zero, the common-mode currents do not. \mks{2}
+\par\textbf{(b)} One wire as a short element: $E_1 = 60\pi I_DL/\lambda d$ \mks{2}
+The second wire carries $-I_D$, and in the plane of the wires its path differs by $s$: \mks{1}
+$E_D = E_1|1-\e^{-\je ks}| = 2E_1\sin(ks/2)\approx ksE_1 = \dfrac{120\pi^2I_DLs}{\lambda^2d}$ \mks{3}
+$\lambda = \SI{7.5}{m}$: $E_D = \dfrac{120\pi^2(0.003)(1.5)(0.0015)}{7.5^2\times3} = \SI{47}{\micro V/m} = \SI{33.5}{dB\micro V/m}$ \mks{2}
+\par\textbf{(c)} $E_C = 60\pi I_\text{CM}L/\lambda d = 60\pi(15\times10^{-6})(1.5)/(7.5\times3) = \SI{188}{\micro V/m}$ \mks{2}
+\SI{45.5}{dB\micro V/m}. The product fails by \SI{5.5}{dB}. A current 200 times smaller than the signal radiates four times more. \mks{2}
+\par\textbf{(d)} The reduction needed is \SI{11.5}{dB}, a factor of 3.76. \mks{1}
+$(150+Z_F)/150 = 3.76$ gives $Z_F = \SI{414}{\ohm}$. \mks{2}
+One turn: \SI{120}{\ohm} is not enough. Two turns: up to $4\times120 = \SI{480}{\ohm}$, which gives $20\log_{10}(630/150) = \SI{12.5}{dB}$ and \SI{33}{dB\micro V/m}. Two turns are enough. \mks{2}
+\par\textbf{(e)} Any two: a solid ground plane without slots near the connector; the cable screen bonded directly to the enclosure at the connector; a common-mode choke or filter on the board at the connector; slower edges of the clock. For full marks, say which quantity each change reduces ($V_\text{CM}$ or $I_\text{CM}$). \mks{3}
+\examiner{In (d) the differential-mode field is not changed by the ferrite and has almost the same size, \SI{33.5}{dB\micro V/m}. In the worst case the two add in phase to \SI{39}{dB\micro V/m}, just below the limit. An answer that mentions this deserves the highest mark.}
+\end{modelans}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~7.2--7.5 (dipoles, arrays, gain, Friis), 8.1 (differential-mode and common-mode emissions) and 5.8--5.9 (ferrites and chokes).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~5.7, 12.3--12.4 and 18.8.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~4.6, 5.2 and 10.2.3.
   \item C.~A.~Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley: Sections~2.5--2.15 (figures of merit, Friis), 4.6 (half-wave dipole), 6.2--6.3 (two-element and uniform arrays).
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}, 2nd ed., Wiley: Chapter~8 (radiated emission models of DM and CM currents, ferrites).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley: Chapter~12 (digital circuit radiation).
   \item D.~M.~Pozar, \emph{Microwave Engineering}: Section~14.1 (antenna parameters and the Friis formula).
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item E.~Petroff et al., ``Identifying the source of perytons at the Parkes radio telescope'', \emph{Monthly Notices of the Royal Astronomical Society} \textbf{451}, 3933--3940 (2015), doi:10.1093/mnras/stv1242.
+  \item C.~R.~Paul, ``A comparison of the contributions of common-mode and differential-mode currents in radiated emissions'', \emph{IEEE Transactions on Electromagnetic Compatibility} \textbf{31}, 189--193 (1989).
 \end{itemize}
 
 \begin{problems}
@@ -458,5 +679,33 @@ Every fix acts on one link: reduce the source (slower edges, smaller loops, less
   \ans{FSPL $= \SI{74.0}{dB}$; $P_r = 20 + 2 + 2 - 74 = \SI{-50}{dBm}$.}
   \item Starting from $|\hat E_C|$ and $|\hat E_D|$, explain why reducing the wire spacing $s$ reduces only one of them, and suggest a remedy for the other.
 \end{problems}
+
+\begin{solutions}
+
+\sol{1}{Paul et al.\ \S7.2}
+$\lambda = 300/433 = \SI{0.693}{m}$. The free half wavelength is \SI{34.6}{cm}. The practical length is about $0.475\lambda = \SI{33}{cm}$, \SI{16.5}{cm} for each arm. Start slightly longer and cut the arms while you watch $|S_{11}|$.
+
+\sol{2}{Paul et al.\ \S7.2}
+$|E| = 60I_0/r = 60(0.1)/100 = \SI{60}{mV/m}$ (peak). $P_\text{rad} = \frac12I_0^2R_\text{rad} = \frac12(0.01)(73.1) = \SI{0.37}{W}$. As a check, the peak power density is $E^2/2\eta = \SI{4.8}{\micro W/m^2}$, and $D\,P_\text{rad}/4\pi r^2 = 1.64\times0.366/(4\pi10^4) = \SI{4.8}{\micro W/m^2}$.
+
+\sol{3}{Paul et al.\ \S7.3}
+$kd = \pi/2$ and $\alpha = -\pi/2$, so $\psi = \frac\pi2\cos\phi-\frac\pi2 = \frac\pi2(\cos\phi-1)$. At $\phi = 0$, $\psi = 0$ and $\mathrm{AF} = 2$: element~2 is fed a quarter period late, but its path is a quarter wavelength shorter, and the two waves arrive together. At $\phi = 180^\circ$, $\psi = -\pi$ and $\mathrm{AF} = 0$: the two delays add to half a period. At $\phi = 90^\circ$, $\mathrm{AF} = 2\cos45^\circ = 1.41$. The pattern is a heart shape (a cardioid) with one zero.
+
+\sol{4}{Paul et al.\ \S8.1}
+The limit is \SI{100}{\micro V/m}. From~\eqref{eq:EC}, $\hat I_C = E\,d/(1.26\times10^{-6}fL) = 10^{-4}\times3/(1.26\times10^{-6}\times10^8\times1) = \SI{2.4}{\micro A}$ per wire, or \SI{4.8}{\micro A} in a clamp. At \SI{100}{MHz} the cable is $\lambda/3$ long, so the model of a short element is only an estimate.
+
+\sol{5}{Paul et al.\ \S8.1}
+Set the two formulas equal and cancel $f$, $L$ and $d$:
+\[
+f = \frac{1.26\times10^{-6}\,\hat I_C}{1.32\times10^{-14}\,\hat I_Ds} = \frac{1.26\times10^{-6}\times5\times10^{-6}}{1.32\times10^{-14}\times0.01\times1.27\times10^{-3}} = \SI{38}{MHz}.
+\]
+The common-mode field grows as $f$ and the differential-mode field as $f^2$, so the common mode dominates below this frequency. The answer does not depend on the length or the distance.
+
+\sol{6}{Paul et al.\ \S7.5}
+$\lambda = \SI{0.125}{m}$; FSPL $= 20\log_{10}(4\pi\times50/0.125) = \SI{74.0}{dB}$; $P_r = 20+2+2-74 = \SI{-50}{dBm}$, or \SI{10}{nW}. A Wi-Fi receiver needs between \SI{-90}{dBm} and \SI{-65}{dBm}, depending on the data rate. Two or three walls, with 5 to \SI{10}{dB} each, use a large part of this margin.
+
+\sol{7}{Paul et al.\ \S8.1, \S5.8}
+$\hat E_D$ is proportional to the loop area $Ls$: the fields of the two wires cancel except for the phase $ks$, so a smaller $s$ means better cancellation. Twisting has the same effect. $\hat E_C$ does not contain $s$: the two currents have the same direction and there is nothing to cancel. The remedy must reduce the current itself: a ferrite or a common-mode choke increases the impedance, and a good ground plane and a bonded screen reduce the voltage that drives it.
+\end{solutions}
 
 \end{document}
