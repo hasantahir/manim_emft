@@ -18,9 +18,9 @@
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
-Lecture~6 ruled out the wall of the enclosure and found the slot unlikely. The next suspect is the circuit board, and the first question about a board is not where the signal goes, because we can see the trace. It is \textbf{where the current comes back}. The trace of our board is \SI{1.6}{mm} above a solid ground plane. The current may use the whole plane to return. Sketch the path that you expect at \SI{1}{kHz} and at \SI{30}{MHz}, and compare it with Section~\ref{sec:case7}.
+Lecture~6 showed that the wall of the enclosure is negligible as a path, and that the slot is a minor one. The next path is the circuit board. We know where the signal flows, because we can see the trace. The first question is \textbf{where the current comes back}. The trace of our board is \SI{1.6}{mm} above a solid ground plane. The current may use the whole plane to return. Sketch the path that you expect at \SI{1}{kHz} and at \SI{30}{MHz}, and compare it with Section~\ref{sec:case7}.
 
 The answer decides how much the board radiates. Two equal and opposite currents that are close together almost cancel each other at a distance (Lecture~9). If they are far apart, they do not. To find the return current we need three tools, which are the subject of this lecture: conditions at the surface of a conductor, a uniqueness theorem, and the method of images. When the plane is not solid, images no longer work, and a series or a numerical grid is needed.
 
@@ -290,8 +290,8 @@ half the return current flows within $\pm h$ of the point directly below the tra
 \label{fig:lorentz}
 \end{figure}
 
-\begin{inpractice}[never route across a split plane]
-Because the return current wants to flow directly beneath the trace, a slot cut in the plane under the trace forces it to detour around the slot. The loop formed by signal and return grows from about $h$ times the trace length to something set by the slot, its inductance rises, and the loop radiates (Lecture~9) and couples to its neighbours (Lecture~1). Halving $h$ halves the loop area and narrows the return path. This is the boundary-value-problem basis of the rule ``always route fast signals over an unbroken reference plane''.
+\begin{inpractice}[routing across a split plane]
+Because the return current flows directly beneath the trace, a slot cut in the plane under the trace forces it to detour around the slot. The loop formed by signal and return grows from about $h$ times the trace length to something set by the slot, its inductance rises, and the loop radiates (Lecture~9) and couples to its neighbours (Lecture~1). Halving $h$ halves the loop area and narrows the return path. This is the boundary-value-problem basis of the rule ``always route fast signals over an unbroken reference plane''.
 \end{inpractice}
 
 %======================================================================
@@ -365,7 +365,7 @@ V_{i,j} = \frac14\left(V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1}\right) + \f
 For Laplace's equation, each node is the average of its four neighbours.
 \end{keyresult}
 
-\paragraph{Relaxation.} Fix the boundary nodes at their prescribed values, guess the interior (zero, say), and sweep repeatedly through the grid replacing each node by the average of its neighbours. The process converges to the solution. Using each new value as soon as it is computed (Gauss--Seidel) roughly halves the number of sweeps, and over-correcting by a factor $1<\omega<2$ (successive over-relaxation) reduces it dramatically. Commercial field solvers apply the same ideas, or finite elements, to far larger grids.
+\paragraph{Relaxation.} Fix the boundary nodes at their prescribed values, guess the interior (zero, say), and sweep repeatedly through the grid replacing each node by the average of its neighbours. The process converges to the solution. Using each new value as soon as it is computed (Gauss--Seidel) roughly halves the number of sweeps, and over-correcting by a factor $1<\omega<2$ (successive over-relaxation) reduces it considerably. Commercial field solvers apply the same ideas, or finite elements, to far larger grids.
 
 \video{P4-36}{\emph{Laplace relaxation} lets a grid with the lid at $V_0$ relax inward sweep by sweep, then draws $\Ev = -\nabla V$ crossing the equipotentials at right angles.}
 
@@ -474,11 +474,11 @@ No image can be found for a plane with a slot. This is the point at which engine
 
 \plainsection{Reflection}
 
-\reflect{Compare your sketch with the result. What did you assume?}{Perhaps you drew a straight line from the load to the source at both frequencies. This is the correct answer to the question ``what is the shortest path?'', but current does not look for the shortest path. It distributes itself according to impedance, and at high frequency impedance means loop area.}
+\reflect{How does your sketch compare with the result?}{Many sketches show a straight line from the load to the source at both frequencies. This is the shortest path, and it is close to the result at \SI{1}{kHz}. The current distributes itself according to impedance, and at high frequency impedance means loop area.}
 
-\reflect{The image is not real. Why is the answer real?}{The uniqueness theorem allows us to invent anything outside the region of interest, as long as the equation and the boundary values inside it are correct. A good question to ask after every use of images: in which region is the result valid? Below the plane, it is wrong.}
+\reflect{The image is not real. Why is the answer real?}{The uniqueness theorem allows us to invent anything outside the region of interest, as long as the equation and the boundary values inside it are correct. After every use of images, check in which region the result is valid. Here it is valid above the plane only.}
 
-\reflect{A colleague routes a clock trace across a gap in the ground plane ``because it is only 1 mm wide''. What do you answer?}{The width of the gap hardly matters. The \emph{length} of the gap decides how far the return current must travel. Compare this with the slot in the enclosure wall in Lecture~6: it is the same physics seen from the other side.}
+\reflect{A clock trace crosses a gap in the ground plane that is only 1 mm wide. Does the width matter?}{The width of the gap has little effect. The \emph{length} of the gap decides how far the return current must travel. Compare this with the slot in the enclosure wall in Lecture~6: it is the same physics seen from the other side.}
 
 \reflect{When is a numerical solution enough, and when do you want a formula?}{A grid gives numbers for one geometry. A formula such as~\eqref{eq:frac} shows what matters: only the ratio $x_0/h$. Use a formula to choose a design and a solver to check it. Always test a solver on a case with a known answer first, such as the centre of the square trough.}
 

@@ -28,20 +28,20 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Plane waves in <span>lossless media</span></h1>
+<h1 class="cv-title">Plane waves in lossless media</h1>
 
-<div class="cv-sub">Lecture 4: How much power is behind the emissions limit?</div>
+<div class="cv-sub">Lecture 4: the wave equation, intrinsic impedance and radiated power</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
-OUTLINE (50 minutes). The whole lecture answers one question: how much power does a product radiate when its field is exactly at the limit?
+OUTLINE (50 minutes). The example of this lecture is the power that a product radiates when its field is exactly at the limit.
 
-- 0:00 to 0:03  The question: the power behind 100 microvolts per metre.
+- 0:00 to 0:03  The example and a poll: the power for 100 microvolts per metre at 3 m.
 - 0:03 to 0:12  From two curl equations to one wave equation, and the speed of light.
 - 0:12 to 0:26  Plane waves: why they are a good model, TEM, wavelength on a board, experiment with polarisation.
 - 0:26 to 0:46  Impedance, Poynting vector, a Wi-Fi router, 3 nW at the limit, the near field.
-- 0:46 to 0:50  Results and the question for Lecture 5.
+- 0:46 to 0:50  Summary and the topic of Lecture 5.
 
 If time runs short, show the near-field slide without discussion; Lecture 6 uses the result again. All derivations are in the handout.
 -->
@@ -52,9 +52,9 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The question · A product exactly at the limit</div>
+<div class="eyebrow">Introduction · Poll</div>
 
-# How much power does it radiate?
+# Radiated power at the emissions limit
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -64,7 +64,7 @@ class: task
 
 At $3\ \text{m}$ and $30\ \text{MHz}$ the limit is $100\ \mu\text{V/m}$.
 
-**The total radiated power is**
+**Estimate the total radiated power of a product at this limit.**
 
 <div class="mt-4">
 <Predict :mono="false" :options="['3 milliwatts', '3 microwatts', '3 nanowatts']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
@@ -74,7 +74,7 @@ At $3\ \text{m}$ and $30\ \text{MHz}$ the limit is $100\ \mu\text{V/m}$.
 
 <!--
 Clock 0:00 to 0:03 (3 min).
-Vote by hand and write the numbers on the board. Do not click; the class will calculate the answer.
+Poll by show of hands and write the numbers on the board. Do not click yet; the class will calculate the answer.
 Assume that the product radiates equally in every direction. A real product does not, but the answer keeps the right order of magnitude.
 To find it we need three things: that fields travel as waves, how E and H are related in a wave, and how much power a wave carries. These are the three parts of the lecture.
 -->
@@ -86,17 +86,17 @@ video: /videos/part3/P3-20-LeapfrogWave-Blender.mp4
 vtitle: Coupling of E and H in a wave
 ---
 
-<div class="eyebrow">The wave equation · Two curl equations</div>
+<div class="eyebrow">The wave equation</div>
 
-# Each field drives the other forward
+# Coupling of E and H
 
 ::right::
 
-<div class="label">What to watch</div>
+<div class="label">In the video</div>
 
 Where <span class="hfield">$\vec{H}$</span> changes along $z$, <span class="efield">$\vec{E}$</span> changes in time. Where <span class="efield">$\vec{E}$</span> changes along $z$, <span class="hfield">$\vec{H}$</span> changes in time.
 
-<div class="label" mt-4>Why it matters</div>
+<div class="label" mt-4>Example</div>
 
 A fast clock edge produces both fields, and they leave the board **together**.
 
@@ -114,7 +114,7 @@ clicks: 5
 
 <div class="eyebrow">The wave equation · Derivation without sources or losses</div>
 
-# Two curl equations give one wave
+# Derivation of the wave equation
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -187,12 +187,11 @@ part: 1
 glow: left
 clicks: 1
 class: task
-transition: view-transition
 ---
 
 <div class="eyebrow">The wave equation · On your own, 1 minute</div>
 
-# How fast is this wave in free space?
+# Exercise: wave speed in free space
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-7 items-start">
 <div class="try">
@@ -204,37 +203,19 @@ $\varepsilon_0 = 8.85\times 10^{-12}\ \text{F/m}$
 **Calculate** $u = 1/\sqrt{\mu_0\varepsilon_0}$.
 
 </div>
-<div v-click="1" class="answers">
+<div v-click="1">
 
 $u = 3.00\times 10^8\ \text{m/s}$
 
-That is <span class="carry font-bold">300 000 km/s</span>
+This is the speed of light. Maxwell concluded from this result that light is an electromagnetic wave.
 
 </div>
 </div>
 
 <!--
-Clock 0:10 to 0:11 (1 min).
-Most students know the number. Wait until somebody says what it is.
--->
-
----
-layout: hero
-chrome: false
----
-
-<h1 class="hero-title"><span class="hero-num carry" style="font-size: 9.4rem">300 000<small>km/s</small></span> from two constants on a laboratory bench</h1>
-
-<div class="hero-sub">
-
-$1/\sqrt{\mu_0\varepsilon_0}$ is the speed of light.
-
-</div>
-
-<!--
-Clock 0:11 to 0:12 (1 min).
-The exact value is 299 792 km/s. One constant comes from forces between currents, the other from forces between charges. Nobody measured light to find it.
-Maxwell concluded that light is an electromagnetic wave.
+Clock 0:10 to 0:12 (2 min).
+Most students will recognise the number.
+The exact value is 299 792 km/s. One constant comes from forces between currents, the other from forces between charges.
 -->
 
 ---
@@ -242,9 +223,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Plane waves · The model</div>
+<div class="eyebrow">Plane waves</div>
 
-# Far away, a wave looks flat
+# The uniform plane wave
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -278,7 +259,7 @@ clicks: 4
 
 <div class="eyebrow">Plane waves · Derivation</div>
 
-# No field along the direction of travel
+# Transverse fields and the travelling-wave solution
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -343,9 +324,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Plane waves · Speed and wavelength</div>
+<div class="eyebrow">Plane waves</div>
 
-# On a board the wave is half as long
+# Wave speed and wavelength in a dielectric
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
 <WaveRun />
@@ -378,13 +359,13 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Plane waves · Experiment with polarisation</div>
+<div class="eyebrow">Plane waves · Poll</div>
 
-# Can a wire grid bring the signal back?
+# Experiment: polarisation and a wire grid
 
 <div class="mt-2">
 
-The two horns are crossed, and the meter reads zero. We add a wire grid at <span class="mark">45°</span>.
+The two horns are crossed, and the meter reads zero. We add a wire grid at 45° between them.
 
 </div>
 
@@ -416,7 +397,7 @@ The grid passes $E\cos 45°$, and the receiver takes $\cos 45°$ of it: **half t
 
 <!--
 Clock 0:21 to 0:26 (5 min).
-Vote first, then run the demo. Then turn the wires vertical and horizontal: both give zero.
+Poll first, then run the demo. Then turn the wires vertical and horizontal: both give zero.
 The grid passes only the part of E perpendicular to its wires.
 In an emissions test the antenna measures both polarisations for the same reason.
 Kit: 10.5 GHz microwave set from Physics (warm it up for 10 minutes), horns 50 to 60 cm apart, wire grid half way. A square-law meter shows about one quarter of the parallel reading (half the field, 6 dB less power). Keep metal 50 cm away from the beam, and do not look into the horn at close range.
@@ -428,9 +409,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Impedance and power · Intrinsic impedance</div>
+<div class="eyebrow">Impedance and power</div>
 
-# In a wave, E divided by H is 377 Ω
+# Intrinsic impedance
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -492,11 +473,11 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Impedance and power · Direction of travel</div>
+<div class="eyebrow">Impedance and power · Poll</div>
 
-# Which way does H point?
+# Directions of E, H and propagation
 
-<div class="say small mt-4">
+<div class="mt-4">
 
 A wave travels along $-\hat{z}$. At this moment $\vec{E}$ points along $+\hat{x}$.
 
@@ -509,7 +490,7 @@ A wave travels along $-\hat{z}$. At this moment $\vec{E}$ points along $+\hat{x}
 <Predict :mono="false" :options="['+y', '−y', '+z', '−z']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
-<div v-click="1" class="dcheck">
+<div v-click="1">
 
 $\vec{E}\times\vec{H}$ gives the direction of travel:
 
@@ -533,15 +514,15 @@ video: /videos/part3/P3-24-PoyntingVector-Blender.mp4
 vtitle: The Poynting vector
 ---
 
-<div class="eyebrow">Impedance and power · The Poynting vector</div>
+<div class="eyebrow">Impedance and power</div>
 
-# Power always flows forward
+# The Poynting vector
 
 ::right::
 
 $$\vec{S} = \vec{E}\times\vec{H} \quad\left[\text{W/m}^2\right]$$
 
-<div class="label" mt-4>What to watch</div>
+<div class="label" mt-4>In the video</div>
 
 $\vec{E}$ and $\vec{H}$ change sign together, so $\vec{S}$ does **not** change its direction.
 
@@ -562,9 +543,9 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Impedance and power · Worked example, 100 mW at 2.4 GHz</div>
+<div class="eyebrow">Impedance and power · 100 mW at 2.4 GHz</div>
 
-# A router gives 0.58 V/m at 3 m
+# Worked example: field of a Wi-Fi router at 3 m
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -593,9 +574,13 @@ $$E = \sqrt{\eta_0 S} = \sqrt{377 \times 8.84\times 10^{-4}} = 0.58\ \text{V/m}$
 </div>
 </div>
 
-<div v-click="3" class="bento mt-6">
-<div class="tile half"><div class="k">Products in the home must tolerate</div><div class="n">3<small>V/m</small></div></div>
-<div class="tile half night"><div class="k">Our product may radiate</div><div class="n">0.0001<small>V/m</small></div></div>
+<div v-click="3" class="mt-7">
+
+| For comparison | Field |
+|---|---|
+| Immunity level for products in the home | $3\ \text{V/m}$ |
+| Emissions limit for unintentional radiation | $100\ \mu\text{V/m}$ |
+
 </div>
 
 <!--
@@ -611,12 +596,11 @@ part: 3
 glow: left
 clicks: 1
 class: task
-transition: view-transition
 ---
 
 <div class="eyebrow">Impedance and power · In pairs, 3 minutes</div>
 
-# Now calculate the power at the limit
+# Exercise: power at the emissions limit
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -630,11 +614,11 @@ The field at $3\ \text{m}$ is $100\ \mu\text{V/m}$ (rms).
 **3.** Our product is $8\ \text{dB}$ higher. How much power is that?
 
 </div>
-<div v-click="1" class="answers" text-lg>
+<div v-click="1" text-lg>
 
 **1.** $S = \dfrac{(10^{-4})^2}{377} = 2.7\times 10^{-11}\ \text{W/m}^2$
 
-**2.** $P = 4\pi r^2 S =$ <span class="carry font-bold">3 nW</span>
+**2.** $P = 4\pi r^2 S =$ $3\ \text{nW}$
 
 **3.** $10^{8/10} = 6.3$, so $19\ \text{nW}$
 
@@ -642,26 +626,11 @@ The field at $3\ \text{m}$ is $100\ \mu\text{V/m}$ (rms).
 </div>
 
 <!--
-Clock 0:38 to 0:42 (4 min): 3 in pairs, 1 together.
+Clock 0:38 to 0:43 (5 min): 3 in pairs, 1 together.
+Go back to the poll: the answer is nanowatts.
+For comparison: a 3.3 V clock that drives 10 mA delivers about 30 mW, and its part at 30 MHz is a few milliwatts. About one millionth of that reaches the limit.
 Decibels of field and of power are the same number: 8 dB is 2.5 times the field and 6.3 times the power.
 The calculation uses 377 ohms at 30 MHz and 3 m, where the far field is only just reached. A later slide says how good that is.
--->
-
----
-layout: hero
-chrome: false
-clicks: 1
----
-
-<h1 class="hero-title"><span class="hero-num carry">3<small>nW</small></span> is enough to reach the limit</h1>
-
-<div v-click="1" class="hero-sub">A Wi-Fi router may radiate 33 million times more.</div>
-
-<!--
-Clock 0:42 to 0:43 (1 min).
-Go back to the vote: nanowatts.
-This is why emissions problems are difficult. No current that we would notice on an ordinary circuit diagram is involved.
-A 3.3 V clock that drives 10 mA delivers about 30 mW, and its part at 30 MHz is a few milliwatts. One millionth of that is enough.
 -->
 
 ---
@@ -669,9 +638,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Impedance and power · Near field and far field</div>
+<div class="eyebrow">Impedance and power</div>
 
-# Close to the board, 377 Ω is not true
+# Near field and far field
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -692,7 +661,7 @@ Clock 0:43 to 0:46 (3 min).
 The boundary is not sharp. The two lines are approximations that meet at lambda over 2 pi.
 A current loop on the board produces mainly H close by. A node with a high voltage produces mainly E.
 At 50 Hz the boundary is at about 950 km, so everything near a mains transformer is near field.
-This matters in Lecture 6: metal reflects an electric near field very well, and a magnetic near field poorly.
+Lecture 6 uses this result: metal reflects an electric near field very well, and a magnetic near field poorly.
 Reading: Ott (2009) sections 6.1 and 6.2; Sevgi (2017) section 5.5.
 -->
 
@@ -701,38 +670,32 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Summary · Results of the lecture</div>
+<div class="eyebrow">Impedance and power</div>
 
-# A few nanowatts fail the test
+# Summary
 
-<div class="bento mt-2">
-<div class="tile half"><div class="k">At the limit, 100 µV/m at 3 m</div><div class="n">3<small>nW</small></div><div class="d">radiated in total</div></div>
-<div class="tile half night"><div class="k">Our product, 251 µV/m</div><div class="n">19<small>nW</small></div><div class="d">and the test is failed</div></div>
-<div class="tile">
-<div class="k">Speed</div>
+<div class="mt-3">
 
-$$u = \frac{1}{\sqrt{\mu\varepsilon}}$$
-
-</div>
-<div class="tile"><div class="n">377<small>Ω</small></div><div class="d">is E divided by H in air</div></div>
-<div class="tile">
-<div class="k">Power density, rms</div>
-
-$$S = \frac{E^2}{\eta}$$
+| Quantity | Result |
+|---|---|
+| Wave speed | $u = 1/\sqrt{\mu\varepsilon}$, or $3\times 10^8\ \text{m/s}$ in free space |
+| Intrinsic impedance | $\eta = \sqrt{\mu/\varepsilon}$, or $377\ \Omega$ in air |
+| Power density (rms field) | $S = E^2/\eta$ |
+| Power at the limit, $100\ \mu\text{V/m}$ | $3\ \text{nW}$ |
+| Power of the product, $251\ \mu\text{V/m}$ | $19\ \text{nW}$ |
 
 </div>
-</div>
 
-<div class="mt-4 text-center" text-lg>
+<div class="mt-5">
 
-**You can now** convert a field at a distance into a radiated power, and back.
+**Learning outcome:** convert a field at a distance into a radiated power, and a radiated power into a field.
 
 </div>
 
 <!--
 Clock 0:46 to 0:48 (2 min).
 Ask one student to go from field to power in one sentence: density from E squared over eta, times the area of the sphere.
-The product has a metal enclosure. That is the next question.
+The product has a metal enclosure. Lecture 5 calculates how a field behaves inside metal.
 -->
 
 ---
@@ -740,16 +703,17 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 4 · The next question</div>
+<div class="cv-kicker">ENG3023 · Lecture 4</div>
 
-<h1 class="cv-title">What happens to this wave <span>in aluminium</span>?</h1>
+<h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 5: lossy media and skin depth</div>
+<div class="cv-sub">Lecture 5: Lossy media and skin depth</div>
+
+<div class="cv-by">Complex propagation constant, loss tangent, attenuation in decibels and skin depth</div>
 
 <!--
 Clock 0:48 to 0:50 (2 min).
 Leave this slide on the screen while students leave, and take questions here.
-Ask for a guess: how much of a 30 MHz field is left behind 1 mm of aluminium?
 -->
 
 ---
@@ -814,6 +778,7 @@ Not part of the 50 minutes. Check the sign in (omega t plus or minus beta z) bef
 ---
 part: 3
 glow: bottom
+glowOpacity: 0
 ---
 
 <div class="eyebrow">Backup · Live notebook</div>

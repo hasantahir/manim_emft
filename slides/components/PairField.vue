@@ -23,7 +23,6 @@ const up = computed(() => Math.sin(2 * Math.PI * t.value / 2.4))
         <path d="M66 292H132M66 284v16M132 284v16" stroke="var(--ink)" stroke-width="2" /><text x="99" y="322" text-anchor="middle" class="t">1.6 mm</text>
       </g>
       <g v-for="(r, i) in [{ y: 58, l: 'from the trace', a: 34, on: true }, { y: 158, l: 'from the return', a: -34, on: two }, { y: 262, l: two ? 'sum: 1000 times smaller' : 'sum', a: two ? 0.034 : 34, on: true }]" :key="i" class="late" :class="{ on: r.on }">
-        <rect x="224" y="-0" width="312" height="78" :transform="`translate(0 ${r.y - 39})`" rx="8" fill="var(--ink)" opacity="0.05" />
         <path :d="wave(r.y, r.a)" fill="none" :stroke="i === 2 ? 'var(--ink)' : 'var(--e-field)'" :stroke-width="i === 2 ? 5 : 3.6" />
         <text x="528" :y="r.y - 45" text-anchor="end" class="t">{{ r.l }}</text>
       </g>

@@ -34,7 +34,7 @@ chrome: false
 <div class="cv-by"><b>Hasan T Abbas</b> | hasan.abbas@glasgow.ac.uk · James Watt School of Engineering</div>
 
 <!--
-Revision Session 2 (50 minutes): walks calmly through a complete representative ENG3023 exam paper — five 10-mark Section A questions plus all three 25-mark Section B design questions (students pick 2 of 3 in the real exam).
+Revision Session 2 (50 minutes): works through a complete representative ENG3023 exam paper: five 10-mark Section A questions plus all three 25-mark Section B design questions (students pick 2 of 3 in the real exam).
 -->
 
 ---
@@ -59,7 +59,7 @@ glow: right
 <div class="label">How method marks are earned</div>
 
 - State the governing equation and physical assumption **before** plugging in numbers.
-- Show intermediate steps (eg $\delta$, $|\eta_s|$, $z_L$, $\text{FSPL}$) so an arithmetic slip loses at most 1 mark.
+- Show intermediate steps (eg $\delta$, $|\eta_s|$, $z_L$, $\text{FSPL}$) so that an arithmetic error costs at most 1 mark.
 - In Section B, spend 2 minutes reading all three questions before choosing your strongest two.
 
 </div>
@@ -213,7 +213,7 @@ $$\tau = 1 + \Gamma = \frac{2\eta_2}{\eta_1 + \eta_2} = \mathbf{+\frac{2}{3}}$$
 </div>
 <div v-click="3" class="dcheck">
 
-**(b) Power split:** reflected $= |\Gamma|^2 = 1/9 = \mathbf{11.1\%}$; transmitted $= 1 - |\Gamma|^2 = 8/9 = \mathbf{88.9\%}$ *(4 marks)*. *(Common slip: answering $1/3$ for reflected power — always square $|\Gamma|$!)*
+**(b) Power split:** reflected $= |\Gamma|^2 = 1/9 = \mathbf{11.1\%}$; transmitted $= 1 - |\Gamma|^2 = 8/9 = \mathbf{88.9\%}$ *(4 marks)*. The reflected power is $|\Gamma|^2$; the value $1/3$ is the field ratio.
 
 </div>
 </div>
@@ -262,7 +262,7 @@ $$\text{Slot }\perp \vec{J}_s \;\implies\; \text{current detours} \;\implies\; V
 </div>
 <div v-click="3" class="dcheck">
 
-**(b)(ii) Method of Images:** replacing the $V = 0$ ground by an image line charge $-\rho_l$ at depth $-d$ adds an equal downward field directly under the line — doubling $E$ at ground level *(3 marks)*.
+**(b)(ii) Method of Images:** replacing the $V = 0$ ground by an image line charge $-\rho_l$ at depth $-d$ adds an equal downward field directly under the line, which doubles $E$ at ground level *(3 marks)*.
 
 </div>
 </div>
@@ -311,7 +311,7 @@ $$\text{VSWR} = \frac{1 + 0.447}{1 - 0.447} = \mathbf{2.62}, \qquad \text{RL} = 
 </div>
 <div v-click="3" class="dcheck">
 
-**(b) Dipoles:** $10\ \text{cm}$ wire ($\lambda/30$) has $R_r = 80\pi^2(1/30)^2 = \mathbf{0.88\ \Omega}$ (tiny, severe mismatch to $50\ \Omega$, high ohmic loss), whereas a $\lambda/2$ dipole has $R_r = \mathbf{73\ \Omega}$ — naturally close to $50\ \Omega$ coax *(4 marks)*.
+**(b) Dipoles:** $10\ \text{cm}$ wire ($\lambda/30$) has $R_r = 80\pi^2(1/30)^2 = \mathbf{0.88\ \Omega}$ (a large mismatch to $50\ \Omega$, with high ohmic loss), whereas a $\lambda/2$ dipole has $R_r = \mathbf{73\ \Omega}$, which is close to $50\ \Omega$ coax *(4 marks)*.
 
 </div>
 </div>
@@ -372,7 +372,7 @@ $$\small SE_{15\text{cm}} = 20\log_{10}\!\left(\frac{1.5}{0.30}\right) = \mathbf
 </div>
 <div v-click="4" class="dcheck">
 
-**(&#99;) CFRP fuselage:** $1750\times$ lower conductivity raises $\delta$ by $\sim 42\times$ (to $\sim 1.1\ \text{mm}$ at $10\ \text{MHz}$) and lowers $R$ by $\sim 32\ \text{dB}$ — embedded copper mesh restores high-$\sigma$ reflection and lightning current conduction *(5 marks)*.
+**(&#99;) CFRP fuselage:** $1750\times$ lower conductivity raises $\delta$ by $\sim 42\times$ (to $\sim 1.1\ \text{mm}$ at $10\ \text{MHz}$) and lowers $R$ by $\sim 32\ \text{dB}$. An embedded copper mesh restores high-$\sigma$ reflection and lightning current conduction *(5 marks)*.
 
 </div>
 </div>
@@ -415,7 +415,7 @@ $$z_L = 0.5 \;\xrightarrow{\;\Delta x = +0.5\;}\; z_1 = 0.5 + j0.5 \iff y_1 = 1 
 </div>
 <div class="dwhy">
 
-**(b) Path ($r_L < 1 \Rightarrow$ series first!):** ride $r = 0.5$ to $g = 1$, then $g = 1$ to centre *(6 marks)*
+**(b) Path ($r_L < 1 \Rightarrow$ series first):** follow $r = 0.5$ to $g = 1$, then $g = 1$ to centre *(6 marks)*
 
 </div>
 </div>
@@ -464,7 +464,7 @@ $$|E_{\text{DM}}| = \frac{120\pi^2(2\times 10^{-3})(0.8)(2\times 10^{-3})}{3^2\c
 </div>
 <div class="dwhy">
 
-**(a) Differential mode:** $+2.9\ \text{dB}$ over limit — halving spacing $s$ to $1\ \text{mm}$ drops it $6\ \text{dB}$ to **PASS** *(6 marks)*
+**(a) Differential mode:** $+2.9\ \text{dB}$ above the limit. Half the spacing, $s = 1\ \text{mm}$, gives $6\ \text{dB}$ less and meets the limit *(6 marks)*
 
 </div>
 </div>
@@ -476,7 +476,7 @@ $$|E_{\text{CM}}| = \frac{60\pi(25\times 10^{-6})(0.8)}{(3)(3)} = \mathbf{419\ \
 </div>
 <div class="dwhy">
 
-**(a) Common mode ($80\times$ smaller current!):** **FAILS by $+12.4\ \text{dB}$** — fit clamp-on ferrite *(9 marks)*
+**(a) Common mode ($80\times$ smaller current):** $12.4\ \text{dB}$ above the limit. Fit a clamp-on ferrite *(9 marks)*
 
 </div>
 </div>
@@ -494,7 +494,7 @@ $$\text{FSPL} = 20\log_{10}\!\left(\frac{4\pi\cdot 500}{0.06}\right) = \mathbf{1
 </div>
 <div v-click="4" class="dcheck">
 
-**(b) Received power:** $P_r = 17 + 3 + 6 - 100.4 = \mathbf{-74.4\ \text{dBm}}$ ($36\ \text{pW}$) *(5 marks)*. **Examiner's tip:** notice how both parts reuse the exact same far-field antenna physics — unintended emissions vs. intentional links!
+**(b) Received power:** $P_r = 17 + 3 + 6 - 100.4 = \mathbf{-74.4\ \text{dBm}}$ ($36\ \text{pW}$) *(5 marks)*. Both parts use the same far-field theory, for an unintended emission and for an intended link.
 
 </div>
 </div>
@@ -508,18 +508,15 @@ glow: left
 
 # Exam-day checklist
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><span text-lg><b>Read all three Section B choices first:</b> pick the two where you can execute every analytical step cleanly.</span></div>
-<div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
+<div class="steps mt-4">
 
-**Show the regime and assumption check:** $\sigma/(\omega\varepsilon)$, $kr = 1$, $A > 10\ \text{dB}$, or $r_L \gtrless 1$ earns immediate method marks.
+1. <b>Read all three Section B choices first:</b> choose the two that you can complete.
+2. **Show the regime and assumption check:** $\sigma/(\omega\varepsilon)$, $kr = 1$, $A > 10\ \text{dB}$, or $r_L \gtrless 1$ earns method marks.
+3. <b>Bring a ruler, compass, and spare pen</b> for Smith chart constructions (blank charts are provided).
+4. <b>Review all 10 end-of-lecture Exam Practice slides</b> plus Tutorials 1–2 and Revision 1.
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><span text-lg><b>Bring a ruler, compass, and spare pen</b> for Smith chart constructions (blank charts are provided).</span></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><span text-lg><b>Review all 10 end-of-lecture Exam Practice slides</b> plus Tutorials 1–2 and Revision 1 — every core exam archetype is covered.</span></div>
 </div>
 
-<p class="say small" mt-6>Stay calm, trust your physics, and check your units. <span class="mark">Best of luck in the exam!</span></p>
 
 ---
 layout: end
@@ -528,6 +525,6 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Revision 2</div>
 
-<h1 class="cv-title">Good luck in the <span>exam!</span></h1>
+<h1 class="cv-title">End of Revision 2</h1>
 
 <div class="cv-sub">Office hours and Moodle forum remain open throughout the revision period</div>

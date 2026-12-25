@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// The case board of the course: the enclosure and the four routes by which the 30 MHz field could leave it.
-// It returns in every lecture that closes a route. `states` gives the verdict per route:
-//   ask      not discussed yet        out       ruled out
-//   unlikely probably not the cause   now       today's route       open    still open
+// The enclosure of the example product and the four paths by which the 30 MHz field could leave it.
+// It returns in every lecture that calculates a path. `states` gives the result per path:
+//   ask      not discussed yet        out       negligible
+//   unlikely small                    now       topic of this lecture   open    calculated in a later lecture
 import { computed, ref } from 'vue'
 import { useMotion } from '../utils/motion'
 import Flow from './Flow.vue'
@@ -12,7 +12,7 @@ type State = 'ask' | 'out' | 'unlikely' | 'now' | 'open'
 const props = withDefaults(defineProps<{
   states?: State[]            // wall, slot, board, cables
   notes?: string[]
-  clicks?: number             // with `step`, one verdict appears per click
+  clicks?: number             // with `step`, one result appears per click
   step?: boolean
   list?: boolean
 }>(), { states: () => ['ask', 'ask', 'ask', 'ask'], notes: () => ['', '', '', ''], clicks: 0, step: false, list: true })
@@ -20,10 +20,10 @@ const props = withDefaults(defineProps<{
 const svg = ref<SVGSVGElement | null>(null)
 const { wanted, still, toggle, isPrintMode } = useMotion(svg)
 const names = ['Through the wall', 'Through the slot', 'Currents on the board', 'Currents on leads and cable']
-const words: Record<State, string> = { ask: '?', out: 'Ruled out', unlikely: 'Unlikely', now: 'Today', open: 'Open' }
+const words: Record<State, string> = { ask: '?', out: 'Negligible', unlikely: 'Small', now: 'This lecture', open: 'Later' }
 const state = computed(() => props.states.map((s, i) => (props.step && !isPrintMode.value && props.clicks <= i) ? 'ask' : s) as State[])
 const live = (i: number) => state.value[i] !== 'out'
-const label = computed(() => `The enclosure with its circuit board, and four routes for the 30 megahertz field: ${names.map((n, i) => `${n.toLowerCase()}, ${words[state.value[i]] === '?' ? 'not known yet' : words[state.value[i]].toLowerCase()}`).join('; ')}.`)
+const label = computed(() => `The enclosure with its circuit board, and four paths for the 30 megahertz field: ${names.map((n, i) => `${n.toLowerCase()}, ${words[state.value[i]] === '?' ? 'not known yet' : words[state.value[i]].toLowerCase()}`).join('; ')}.`)
 </script>
 
 <template>
@@ -95,10 +95,8 @@ const label = computed(() => `The enclosure with its circuit board, and four rou
 .rt-name { font-size: 1.2rem; font-weight: 600; }
 .rt-name small { display: block; margin-top: 2px; font-size: 1.12rem; font-weight: 500; color: var(--ink-muted); }
 .rt-state {
-  min-width: 5.4rem; text-align: center; padding: 3px 12px; border-radius: 999px; font-size: 1.05rem; font-weight: 700;
-  background: var(--card); border: 1px solid rgb(var(--ink-rgb) / 16%); transition: background 400ms ease;
+  min-width: 5.4rem; text-align: right; font-size: 1.05rem; font-weight: 600; color: var(--ink-muted);
 }
-li.s-now .rt-state { background: var(--gold); color: #011451; }
-li.s-open .rt-state { background: var(--accent-text); color: var(--paper); border-color: transparent; }
+li.s-now .rt-state { color: var(--accent-text); font-weight: 700; }
 li.s-out .rt-name { color: var(--ink-muted); }
 </style>

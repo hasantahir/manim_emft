@@ -7,20 +7,20 @@ Manim and Blender animations of this repository.
 
 | Deck | File | Slides | Videos | Script suffix |
 |---|---|---|---|---|
-| Lecture 1: Introduction to EMC | `lecture1.md` | 24 | 2 | `l1` |
-| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 21 | 4 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 21 | 1 | `l3` |
-| Lecture 4: Plane waves in lossless media | `lecture4.md` | 21 | 2 | `l4` |
-| Lecture 5: Lossy media and skin depth | `lecture5.md` | 19 | 1 | `l5` |
-| Lecture 6: Reflection and shielding | `lecture6.md` | 19 | 2 | `l6` |
-| Tutorial 1: Plane waves and shielding | `tutorial1.md` | 17 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 22 | 2 | `l7` |
-| Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
-| Lecture 8: Smith chart and matching | `lecture8.md` | 20 | 2 | `l8` |
-| Tutorial 2: Smith chart | `tutorial2.md` | 14 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 23 | 2 | `l9` |
-| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 22 | 2 | `l10` |
-| Tutorial 4: USB 3.0 meets Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
+| Lecture 1: Introduction to EMC | `lecture1.md` | 22 | 2 | `l1` |
+| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 19 | 4 | `l2` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 19 | 1 | `l3` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 19 | 2 | `l4` |
+| Lecture 5: Lossy media and skin depth | `lecture5.md` | 17 | 1 | `l5` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 18 | 2 | `l6` |
+| Tutorial 1: Plane waves and shielding | `tutorial1.md` | 14 | 0 | `t1` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 21 | 2 | `l7` |
+| Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 17 | 4 | `t3` |
+| Lecture 8: Smith chart and matching | `lecture8.md` | 18 | 2 | `l8` |
+| Tutorial 2: Smith chart | `tutorial2.md` | 11 | 1 | `t2` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 21 | 2 | `l9` |
+| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 20 | 2 | `l10` |
+| Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 18 | 4 | `t4` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
 | Revision 2: mock exam | `revision2.md` | 12 | 0 | `r2` |
 
@@ -42,14 +42,14 @@ Every slide's speaker notes begin with its clock window; the windows of a lectur
 
 ## University theme
 
-The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, vivid glow, blurred reveals, gradient bar, lecture map,
-pills and markers. Only its colours, font, logo and wording follow the University.
+The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, soft glow, blurred reveals, gradient bar and lecture map.
+Its colours, font, logo and wording follow the University.
 
 * **Colours**: four palette colours per deck, tinted where needed: University Blue for text, the cover and the
-  closing slide, light yellow for the markers and half of the glow, and one dark and one light colour for the course block, chosen by
+  closing slide, light yellow for half of the glow, and one dark and one light colour for the course block, chosen by
   `block:` in the headmatter (tokens at the top of `style.css`).
 * **Glow**: `glow: left | right | top | bottom | center` in a slide's frontmatter places it; `glowOpacity` sets its
-  strength (0.36 by default). It is also in the PDF export.
+  strength (0.18 by default). It is also in the PDF export.
 * **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
   `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
   recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
@@ -98,28 +98,29 @@ pills and markers. Only its colours, font, logo and wording follow the Universit
 ## How a lecture is built
 
 All ten lectures follow one invented product, a motor controller in an aluminium enclosure
-that is 8 dB over the CISPR 32 Class B limit at 30 MHz. All its numbers are calculated.
+that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are calculated.
 
-* **Cover**: one line drawing (`figure:`) and the question the lecture answers.
-* **Problem** (one to three slides): what is tested, the limit, and what the numbers mean.
-* **Content slides**: the label above each title reads "Topic · Kind" (Derivation,
-  Mathematics, Worked example, Exercise, Experiment). Mathematics slides state a result and explain what it means physically.
-* **Live demo** and one or two **votes** for a show of hands. The speaker notes carry the
+* **Cover**: one line drawing (`figure:`) and the topics of the lecture.
+* **Introduction** (one or two slides): the example that the lecture calculates.
+* **Content slides**: the title names the topic; the label above it gives the part of the lecture and, for a task, the kind and the time
+  ("Coupling paths · In pairs, 3 minutes").
+* **Live demo** and one or two **polls** for a show of hands. The speaker notes carry the
   kit and the procedure. Slides have no tags: the time for a task or the marks of an exam question stand at the
   end of the line above the title, and the front matter says `class: task` or `class: exam`.
-* **Summary**: the result for the product and the question of the next lecture, then an
+* **Summary**: a table of results and one learning outcome, the topics of the next lecture, then an
   **exam practice** question.
 * **Backup** (Lectures 4 to 8, after the closing slide): the live notebook of the lecture.
 
-## Showcase slides
+## Style of the slides
 
-Keynote conventions in University colours. Use them for the two or three results that a lecture is about.
-
-* **One number per slide**: `layout: hero` with `chrome: false`, an `h1` of class `hero-title` and the number in `hero-num`.
-* **Carry an element to the next slide**: `class="carry"` on both, and `transition: view-transition` on the first
-  slide. Chrome, Edge, Safari and recent Firefox animate it; other browsers show the normal transition.
-* **Results as tiles**: a `bento` grid of `tile`s, `half` or `full` for the width and `night` for the most important one.
-* All of these stand still in print and for people who asked their system for reduced motion.
+* **Titles name the topic** ("Mutual inductance of two parallel leads", "Exercise: antenna factor"). They are not statements,
+  slogans or rhetorical questions.
+* **No panels**: no cards, tiles, tinted boxes, frames or shadows round text or figures. The white background of a clip or a still is
+  made transparent (`no-white` filter in `global-bottom.vue`), so it stands directly on the page.
+* **Text is aligned left** and is normal text. No slide shows a single number or sentence in the centre.
+* **Results are tables** or sentences next to the calculation. The last slide of a lecture is a table and one learning outcome.
+* **Neutral wording**: describe what is calculated and what the result is. A level is "8 dB above the limit"; a path is "negligible" or
+  "small". Do not write about failure, blame or mistakes, and do not tell the lecture as a detective story.
 
 ## Adding a lecture
 

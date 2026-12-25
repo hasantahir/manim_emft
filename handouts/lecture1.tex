@@ -2,7 +2,7 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 1}{Introduction to EMC}{Sources, coupling paths and receptors, and why fast edges matter}
+\handouttitle{Lecture 1}{Introduction to EMC}{Sources, coupling paths, receptors and the spectrum of a clock}
 
 \begin{outcomes}
   \item Define electromagnetic compatibility (EMC) and electromagnetic interference (EMI), and state the three conditions a compatible system must meet.
@@ -18,15 +18,15 @@
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
 The course follows one product, a motor controller. It is an example made for teaching, and all of its numbers are calculated in these handouts. It has an aluminium enclosure with a \SI{1}{mm} wall and a \SI{10}{cm} ventilation slot, a circuit board with a \SI{10}{MHz} clock and a motor driver, a \SI{2.4}{GHz} radio, and three cables: the motor lead, the sensor lead and a USB cable.
 
-In the emissions test the antenna is \SI{3}{m} from the product. At \SI{30}{MHz} the receiver reads \SI{48}{dB\micro V/m}, and the limit is \SI{40}{dB\micro V/m}. The product may not be sold until this level falls. Lecture~1 asks three questions about this one number:
+In the emissions test the antenna is \SI{3}{m} from the product. At \SI{30}{MHz} the receiver reads \SI{48}{dB\micro V/m}, and the limit is \SI{40}{dB\micro V/m}. The level must be reduced before the product can be sold. Lecture~1 answers three questions about this number:
 \begin{enumerate}
   \item How large is \SI{8}{dB}? The field is $10^{8/20} = 2.5$ times the limit, \SI{251}{\micro V/m} instead of \SI{100}{\micro V/m}.
   \item Why \SI{30}{MHz}, when the clock runs at \SI{10}{MHz}? Section~\ref{sec:spectra} answers this.
-  \item Can the clock itself solve the problem? Section~\ref{sec:case1} shows that slower edges give \SI{5.5}{dB}, which helps but is not enough.
+  \item Can the clock itself solve the problem? Section~\ref{sec:case1} shows that slower edges give \SI{5.5}{dB} of the \SI{8}{dB} that are needed.
 \end{enumerate}
 The remaining question, which way the field leaves the product, needs the nine lectures that follow.
 
@@ -516,11 +516,11 @@ Think about each question before you read the comment. A few sentences in your o
 
 \reflect{Why does the radiated test start at 30 MHz?}{Below \SI{30}{MHz} the wavelength is longer than \SI{10}{m}. Most products are then much smaller than a wavelength and radiate poorly by themselves. The noise leaves along the mains lead, so the standards measure the voltage on the cable instead. The boundary is a practical decision, not a law of physics.}
 
-\reflect{Is the limit there to protect the product?}{No. The emission limit protects radio services and other equipment nearby. A product can work perfectly and still fail. The third condition, self-compatibility, is the one that the designer notices without a test.}
+\reflect{Is the limit there to protect the product?}{No. The emission limit protects radio services and other equipment nearby. A product can work correctly and still exceed the limit. The third condition, self-compatibility, can be observed without an emissions test.}
 
-\reflect{What does the scan not tell us?}{It gives the frequency and the size of the field, not its route out of the product. The peak at \SI{30}{MHz} could come through the wall, through the slot, from the board or from a cable. A good engineer writes down these routes before changing anything, and removes them from the list one at a time. The course does the same.}
+\reflect{Which information does the scan not contain?}{It gives the frequency and the size of the field, not its path out of the product. The peak at \SI{30}{MHz} could come through the wall, through the slot, from the board or from a cable. It is useful to write down these paths before any change, and to calculate them one at a time. The course uses this method.}
 
-\reflect{Where is a change cheapest?}{At the source and at the layout stage. A slower clock edge costs almost nothing and helps every path at once. A shield or a ferrite added after a failed test costs money for every unit produced. Ask yourself which of the four coupling paths in a product that you know could have been avoided on the drawing board.}
+\reflect{Where is a change cheapest?}{At the source and at the layout stage. A slower clock edge costs almost nothing and helps every path at once. A shield or a ferrite that is added later costs money for every unit produced. Think of a product that you know: which of the four coupling paths could be reduced at the design stage?}
 
 \plainsection{Exam practice}
 \examintro

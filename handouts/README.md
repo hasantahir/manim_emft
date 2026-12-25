@@ -7,7 +7,7 @@ pointers to the Manim/Blender animations (P1-01 ... P6-61) and further reading.
 
 Every lecture handout has the same parts:
 
-1. **The question of this lecture**: the motor controller that fails at 30 MHz, and the part of the case that the lecture solves.
+1. **Introduction**: the part of the example product (a motor controller) that the lecture calculates.
 2. **The theory** with full derivations and worked examples, then the case calculated step by step.
 3. **Reflection**: questions with a short comment to compare with.
 4. **Exam practice**: one Section A question (10 marks) and one Section B question (25 marks), each with a model answer, marks and a marking note. They are written for these handouts and not taken from past papers.

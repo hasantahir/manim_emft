@@ -12,16 +12,16 @@
   \item Derive the Friis transmission equation and use it in decibel form to budget a radio link.
 \end{outcomes}
 
-\noindent Lecture~9 derived the field of a current element short compared with the wavelength. Real antennas are not short: a resonant dipole is half a wavelength long, and the cable on a product is often a sizeable fraction of a wavelength at the frequencies where emissions fail. This handout extends the short dipole by superposition, introduces the figures of merit used on every antenna datasheet, then applies the same ideas to the two questions that matter most in EMC: how much a cable radiates, and how much of a transmitted signal arrives at a receptor.
+\noindent Lecture~9 derived the field of a current element short compared with the wavelength. Real antennas are not short: a resonant dipole is half a wavelength long, and the cable on a product is often a sizeable fraction of a wavelength at the frequencies where emissions are often high. This handout extends the short dipole by superposition, introduces the figures of merit used on every antenna datasheet, then applies the same ideas to the two questions that matter most in EMC: how much a cable radiates, and how much of a transmitted signal arrives at a receptor.
 
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
-Three routes are excluded: the wall (Lecture~6), the slot and the board (Lecture~9). One is left. The product has a USB cable, \SI{1}{m} long, which carries a signal of \SI{1}{mA} at \SI{30}{MHz}. \textbf{Can this cable produce \SI{48}{dB\micro V/m}, and how much current does it need?}
+Three paths are negligible: the wall (Lecture~6), the slot and the board (Lecture~9). The fourth path is a cable. The product has a USB cable, \SI{1}{m} long, which carries a signal of \SI{1}{mA} at \SI{30}{MHz}. \textbf{Can this cable produce \SI{48}{dB\micro V/m}, and how much current does it need?}
 
-The signal current cannot be the cause, because it returns in the same cable, as in Lecture~9. The answer is a second current that no circuit diagram shows. It flows in the same direction on all conductors of the cable and returns through the air. Section~\ref{sec:case10} calculates that \SI{40}{\micro A} is enough, driven by a voltage of only \SI{6}{mV}, and shows how to remove it.
+The signal current radiates very little, because it returns in the same cable, as in Lecture~9. A second current, which the circuit diagram does not show, has a much larger effect. It flows in the same direction on all conductors of the cable and returns through the air. Section~\ref{sec:case10} calculates that \SI{40}{\micro A} is enough, driven by a voltage of only \SI{6}{mV}, and shows how to reduce it.
 
 The lecture then turns the question round. The same theory tells how much of a transmitted power an antenna receives, which is needed for the radio of the product and for immunity.
 
@@ -144,7 +144,7 @@ A dipole is built with a total length of \SI{30}{cm}. Estimate its resonant freq
 \end{example}
 
 \begin{inpractice}[Unintended dipoles]
-Any conductor about half a wavelength long has a resonance where a small drive voltage produces a large current. A \SI{1}{m} cable resonates near \SI{150}{MHz}; a \SI{15}{cm} heatsink or bracket near \SI{1}{GHz}. Emission spectra often show peaks at exactly these frequencies, and the cure is to change the length, bond the conductor to the chassis, or load it with loss.
+Any conductor about half a wavelength long has a resonance where a small drive voltage produces a large current. A \SI{1}{m} cable resonates near \SI{150}{MHz}; a \SI{15}{cm} heatsink or bracket near \SI{1}{GHz}. Emission spectra often show peaks at exactly these frequencies, and the usual methods are to change the length, bond the conductor to the chassis, or load it with loss.
 \end{inpractice}
 
 %======================================================================
@@ -356,7 +356,7 @@ Since the common-mode current returns through a stray path, the cable and that p
 Because both wires pass through the same core, the differential-mode fluxes cancel and the signal is unaffected. A typical clamp gives $Z_F$ of a few hundred ohms at \SIrange{50}{300}{MHz}, worth \SIrange{5}{15}{dB} on a cable whose $Z_\text{CM}$ is of the same order. It helps most where $Z_\text{CM}$ is small (near a cable resonance) and least where it is already large. The other remedies attack $V_\text{CM}$: a short, low-inductance bond between the cable shield and the chassis, and keeping the ground reference continuous across the connector.
 
 \begin{pitfall}
-A ferrite that works on the bench can fail in the test chamber if the cable is routed differently: $Z_\text{CM}$ depends on the cable's height above the ground plane and on what is connected at the far end. Always judge a ferrite by the change in emissions, measured in the final configuration.
+The effect of a ferrite can change between the bench and the test chamber if the cable has a different position: $Z_\text{CM}$ depends on the cable's height above the ground plane and on what is connected at the far end. Evaluate a ferrite by the change in emissions, measured in the final configuration.
 \end{pitfall}
 
 %======================================================================
@@ -436,7 +436,7 @@ Every fix acts on one link: reduce the source (slower edges, smaller loops, less
 \section{The cable of our product: step by step}
 \label{sec:case10}
 
-\subsection{The signal current is not the cause}
+\subsection{Field of the signal current}
 
 \par\textbf{Step 1: one wire.} A \SI{1}{m} wire with \SI{1}{mA} at \SI{30}{MHz} gives, at \SI{3}{m},
 \[
@@ -444,7 +444,7 @@ E = \frac{60\pi IL}{\lambda d} = \frac{60\pi(10^{-3})(1)}{10\times3} = \SI{6.3}{
 \]
 \par\textbf{Step 2: the pair.} The return wire is \SI{1}{mm} away. The field is reduced by the factor $ks = 2\pi(0.001)/10 = 6.3\times10^{-4}$ to \SI{3.9}{\micro V/m}, or \SI{12}{dB\micro V/m}. This is \SI{28}{dB} below the limit.
 
-\subsection{The common-mode current is the cause}
+\subsection{Field of the common-mode current}
 
 \par\textbf{Step 1: how much current?} Let $I_\text{CM}$ be the \emph{total} current that flows along the cable in one direction. It has no return nearby, so $E = 60\pi I_\text{CM}L/\lambda d$. For \SI{48}{dB\micro V/m}, or \SI{251}{\micro V/m},
 \[
@@ -472,25 +472,25 @@ This is 4\% of the signal current.
 \label{fig:cmcircuit}
 \end{figure}
 
-\par\textbf{Step 3: test the hypothesis.} A current clamp round the \emph{whole} cable measures only $I_\text{CM}$, because the two signal currents cancel in it. If the clamp shows about \SI{40}{\micro A} at \SI{30}{MHz}, and the reading in the chamber falls when the cable is removed, the cause is confirmed. A calculation makes a cause likely; an experiment proves it.
+\par\textbf{Step 3: confirm by measurement.} A current clamp round the \emph{whole} cable measures only $I_\text{CM}$, because the two signal currents cancel in it. If the clamp shows about \SI{40}{\micro A} at \SI{30}{MHz}, and the reading in the chamber falls when the cable is removed, the measurement confirms the calculation.
 
 \begin{pitfall}
-Two conventions are in use. The formula of Paul,~\eqref{eq:EC}, contains the common-mode current \emph{per wire}, $\hat I_C$, and the factor 2 for two wires. A current clamp measures the total, $I_\text{CM} = 2\hat I_C$. For our cable, $\hat I_C = \SI{20}{\micro A}$ in~\eqref{eq:EC} and $I_\text{CM} = \SI{40}{\micro A}$ in $60\pi I_\text{CM}L/\lambda d$ give the same field. Check which current is meant before you use a formula, or you lose \SI{6}{dB}.
+Two conventions are in use. The formula of Paul,~\eqref{eq:EC}, contains the common-mode current \emph{per wire}, $\hat I_C$, and the factor 2 for two wires. A current clamp measures the total, $I_\text{CM} = 2\hat I_C$. For our cable, $\hat I_C = \SI{20}{\micro A}$ in~\eqref{eq:EC} and $I_\text{CM} = \SI{40}{\micro A}$ in $60\pi I_\text{CM}L/\lambda d$ give the same field. Check which current is meant before you use a formula; the difference is \SI{6}{dB}.
 \end{pitfall}
 
-\subsection{How to pass the test}
+\subsection{Reducing the common-mode current}
 
-\textbf{A ferrite clamp.} One pass through a ferrite core adds about \SI{150}{\ohm} in series. The current falls by the factor $150/(150+150) = 0.5$, which is \SI{6}{dB}, and the level becomes \SI{42}{dB\micro V/m}: still \SI{2}{dB} too high. Two turns through the same core give up to four times the impedance, because both the flux and the voltage that it induces are proportional to the number of turns. The current falls by $150/750$, or \SI{14}{dB}, and the level becomes \SI{34}{dB\micro V/m}. The product passes with a margin of \SI{6}{dB}.
+\textbf{A ferrite clamp.} One pass through a ferrite core adds about \SI{150}{\ohm} in series. The current falls by the factor $150/(150+150) = 0.5$, which is \SI{6}{dB}, and the level becomes \SI{42}{dB\micro V/m}: still \SI{2}{dB} above the limit. Two turns through the same core give up to four times the impedance, because both the flux and the voltage that it induces are proportional to the number of turns. The current falls by $150/750$, or \SI{14}{dB}, and the level becomes \SI{34}{dB\micro V/m}. This is \SI{6}{dB} below the limit.
 
-\textbf{A better solution.} The ferrite acts on the path and costs money in every unit. The cause is the voltage of \SI{6}{mV}. A solid ground plane without slots, the USB connector next to the point where the cable screen is bonded to the enclosure, and slower clock edges (\SI{5.5}{dB}, Lecture~1) reduce the source. These changes cost little if they are made before the board is produced.
+\textbf{Changes at the source.} The ferrite acts on the path and costs money in every unit. The source is the voltage of \SI{6}{mV}. A solid ground plane without slots, the USB connector next to the point where the cable screen is bonded to the enclosure, and slower clock edges (\SI{5.5}{dB}, Lecture~1) reduce the source. These changes cost little if they are made before the board is produced.
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Route at \SI{30}{MHz} & Evidence & Lecture \\
+Path at \SI{30}{MHz} & Result & Lecture \\
 \midrule
 1 Wall & shielding of \SI{650}{dB} & 5, 6 \\
-2 Slot & the board has only \SI{19.5}{dB\micro V/m} to let out & 6, 9 \\
+2 Slot & field of the board is only \SI{19.5}{dB\micro V/m} & 6, 9 \\
 3 Board & \SI{19.5}{dB\micro V/m}, return current \SI{1.6}{mm} away & 7, 9 \\
 4 Cable & \SI{40}{\micro A} of common-mode current gives \SI{48}{dB\micro V/m} & 10 \\
 \bottomrule
@@ -539,15 +539,15 @@ The radiation resistance is $60\times1.219 = \SI{73.1}{\ohm}$. The number that e
 
 \plainsection{Reflection}
 
-\reflect{A current of 40 microamperes failed the test, and 10 milliamperes on the board did not. What is the lesson?}{The size of a current does not decide how much it radiates. The distance to its return does. When you look at a design, ask of every conductor: where does its current come back, and how far away is that?}
+\reflect{A current of 40 microamperes on the cable exceeds the limit, and 10 milliamperes on the board do not. Why?}{The size of a current does not decide how much it radiates. The distance to its return does. When you look at a design, ask of every conductor: where does its current come back, and how far away is that?}
 
-\reflect{Why is the common-mode current on no circuit diagram?}{Its circuit contains a capacitance to the surroundings and a voltage between two points that the diagram calls by the same name, ``ground''. Compare this with Lecture~3: the limits of circuit theory are the reason why products fail an emissions test.}
+\reflect{Why is the common-mode current on no circuit diagram?}{Its circuit contains a capacitance to the surroundings and a voltage between two points that the diagram calls by the same name, ``ground''. Compare this with Lecture~3: the limits of circuit theory explain many emissions problems.}
 
-\reflect{A ferrite was added and the product passed. Is the problem solved?}{The test is passed. The source is still there, and a longer cable, or a cable in another position, can bring the problem back. A good report names the remedy, the reason why it works and the margin, and proposes a change of the design for the next version.}
+\reflect{A ferrite was added and the product is below the limit. What should the report contain?}{The source is still present, and a longer cable, or a cable in another position, can raise the level again. A complete report names the method, the reason why it works and the margin, and proposes a change of the design for the next version.}
 
 \reflect{The gain of an antenna is 2.15 dBi. Does it amplify?}{No. A passive antenna concentrates the radiated power in some directions and takes it from others. The power in total is never larger than the power supplied. For emissions this means that the direction of the maximum matters, and the test turns the product to find it.}
 
-\reflect{Look back at the ten lectures. Which idea did you use most often?}{Compare your answer with a friend. One strong answer is the loop: the flux through it (Lecture~2), its stray inductance (Lecture~3), the return path that makes it small (Lecture~7), and its radiation (Lectures~9 and~10).}
+\reflect{Which idea appears most often in the ten lectures?}{Compare your answer with another student. One possible answer is the loop: the flux through it (Lecture~2), its stray inductance (Lecture~3), the return path that makes it small (Lecture~7), and its radiation (Lectures~9 and~10).}
 
 \plainsection{Exam practice}
 \examintro

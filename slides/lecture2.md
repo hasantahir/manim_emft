@@ -8,7 +8,7 @@ info: |
 block: 2
 text: large
 lectureTag: 'ENG3023 · Lecture 2'
-parts: ["Fields from charges", "From motor current to voltage", "Displacement current"]
+parts: ["Gauss's laws", "Induction between cables", "Displacement current"]
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -28,21 +28,21 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Maxwell's equations, <span>Part 1</span></h1>
+<h1 class="cv-title">Maxwell's equations, Part 1</h1>
 
-<div class="cv-sub">Lecture 2: How much voltage does a motor current induce in a sensor lead?</div>
+<div class="cv-sub">Lecture 2: the integral form, mutual inductance and displacement current</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
-OUTLINE (50 minutes). The whole lecture answers one question: how much voltage does the motor lead induce in the sensor lead?
+OUTLINE (50 minutes). The example of this lecture is the voltage that the motor lead induces in the sensor lead.
 
-- 0:00 to 0:05  The problem, a vote, and the four laws. We need two of them.
+- 0:00 to 0:05  The example, a poll, and the four laws.
 - 0:05 to 0:13  Gauss's laws: field of a power line; what a grounded foil can and cannot do.
 - 0:13 to 0:26  Ampère, closed-path integrals and Faraday; experiment with a falling magnet.
 - 0:26 to 0:40  The voltage in the sensor lead: 2.2 V; exercise on reducing it.
-- 0:40 to 0:47  Displacement current: how fields leave a circuit.
-- 0:47 to 0:50  Results and the question for Lecture 3.
+- 0:40 to 0:47  Displacement current.
+- 0:47 to 0:50  Summary and the topic of Lecture 3.
 
 If time runs short, show only the result of the 400 kV derivation and leave the steps for reading. All steps are in the handout.
 -->
@@ -53,9 +53,9 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The question · Two leads side by side</div>
+<div class="eyebrow">Introduction · Poll</div>
 
-# The motor starts, and the sensor jumps
+# Example: voltage induced in a sensor lead
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -65,7 +65,7 @@ class: task
 
 The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. No component connects the two leads.
 
-**The voltage in the sensor lead is a few**
+**Estimate the voltage in the sensor lead: a few**
 
 <div class="mt-4">
 <Predict :mono="false" :options="['microvolts', 'millivolts', 'volts']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
@@ -75,8 +75,8 @@ The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. No component 
 
 <!--
 Clock 0:00 to 0:03 (3 min).
-Recall from Lecture 1: this is path 3, magnetic coupling, and it is an immunity problem inside our own product.
-Vote by hand and write the numbers on the board, but do not click. The answer comes from the calculation.
+Recall from Lecture 1: this is path 3, magnetic coupling, and it is an immunity topic inside our own product.
+Poll by show of hands and write the numbers on the board. Do not click yet; the calculation at minute 28 gives the answer.
 The two leads run side by side because they leave the enclosure at the same place. The sensor signal is 3.3 V.
 -->
 
@@ -84,9 +84,9 @@ The two leads run side by side because they leave the enclosure at the same plac
 glow: left
 ---
 
-<div class="eyebrow">The question · Maxwell's equations in integral form</div>
+<div class="eyebrow">Introduction</div>
 
-# Two of the four laws solve it
+# Maxwell's equations in integral form
 
 <div class="mt-3">
 
@@ -94,21 +94,23 @@ glow: left
 |---|---|---|
 | Gauss, electric | $\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$ | <span class="efield">$\vec{E}$</span> starts and ends on charge |
 | Gauss, magnetic | $\oint_S \vec{B}\cdot d\vec{S} = 0$ | <span class="hfield">$\vec{B}$</span> lines always close |
-| <span class="mark">Faraday</span> | $\oint_C \vec{E}\cdot d\vec{l} = -\dfrac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$ | A changing flux induces a voltage |
-| <span class="mark">Maxwell–Ampère</span> | $\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J}+\dfrac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$ | A current produces <span class="hfield">$\vec{H}$</span> |
+| Faraday | $\oint_C \vec{E}\cdot d\vec{l} = -\dfrac{d}{dt}\int_S \vec{B}\cdot d\vec{S}$ | A changing flux induces a voltage |
+| Maxwell–Ampère | $\oint_C \vec{H}\cdot d\vec{l} = \int_S\left(\vec{J}+\dfrac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$ | A current produces <span class="hfield">$\vec{H}$</span> |
 
 </div>
 
-<div class="mt-5 text-center" text-lg>
+<div class="mt-5" text-lg>
 
-$\vec{D} = \varepsilon\vec{E}, \qquad \vec{B} = \mu\vec{H}, \qquad \vec{J} = \sigma\vec{E}$
+**Material relations:** $\ \vec{D} = \varepsilon\vec{E}, \qquad \vec{B} = \mu\vec{H}, \qquad \vec{J} = \sigma\vec{E}$
+
+The example uses Ampère's law and Faraday's law.
 
 </div>
 
 <!--
 Clock 0:03 to 0:05 (2 min).
 Do not go through the table line by line. They met these laws in second year.
-Point to the two laws that solve today's problem: the motor current makes a magnetic field (Ampère), and the changing flux makes a voltage (Faraday).
+Point to the two laws that the example needs: the motor current makes a magnetic field (Ampère), and the changing flux makes a voltage (Faraday).
 Colours are the same in every lecture: electric field red, magnetic field blue.
 -->
 
@@ -117,9 +119,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Fields from charges · Gauss's law</div>
+<div class="eyebrow">Gauss's laws</div>
 
-# The flux counts the charge, not the shape
+# Gauss's law
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-3 items-center">
 <div>
@@ -149,9 +151,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Fields from charges · A 400 kV line, 10 m above the ground</div>
+<div class="eyebrow">Gauss's laws · A 400 kV line, 10 m above the ground</div>
 
-# The field of a long line falls as 1/r
+# Example: electric field of a line charge
 
 <div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
 <div>
@@ -217,41 +219,55 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Fields from charges · Two laws of Gauss · A vote</div>
+<div class="eyebrow">Gauss's laws · Poll</div>
 
-# Which field does a grounded foil stop?
+# Shielding of electric and magnetic fields
 
-<div class="grid grid-cols-[1fr_1.75fr] gap-9 mt-4 items-center">
+<div class="mt-3">
+
+A grounded metal foil surrounds the sensor lead. **Which low-frequency field does it stop?**
+
+</div>
+
+<div class="grid grid-cols-[1.15fr_1.3fr_1.3fr] gap-8 mt-6 items-start">
 <div>
 <Predict :mono="false" :options="['both', 'only E', 'only B']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
-<div class="bento">
-<div class="tile half">
-<div class="k">Electric field</div>
+<div>
+
+<div class="label">Electric field</div>
 
 $$\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$$
 
-<div v-click="1" class="d">The lines end on the charge of the foil.</div>
+<div v-click="1">
+
+The field lines end on the charge of the foil.
+
 </div>
-<div class="tile half">
-<div class="k">Magnetic field</div>
+</div>
+<div>
+
+<div class="label">Magnetic field</div>
 
 $$\oint_S \vec{B}\cdot d\vec{S} = 0$$
 
-<div v-click="1" class="d">The lines have no ends. They pass through.</div>
+<div v-click="1">
+
+The field lines have no ends, so they pass through the foil.
+
 </div>
 </div>
 </div>
 
-<div v-click="1" class="say small mt-7 text-center">
+<div v-click="1" class="dcheck mt-7">
 
-A foil round our sensor lead does <span class="mark">not stop</span> the field of the motor current.
+A foil round the sensor lead does not stop the magnetic field of the motor current.
 
 </div>
 
 <!--
 Clock 0:11 to 0:13 (2 min).
-Vote by hand. The hint is in the two right-hand sides. The answer is for low frequency.
+Poll by show of hands. The two right-hand sides give the hint. The answer is for low frequency.
 The zero on the right-hand side is the whole reason: there is no magnetic charge for a line to end on.
 Example: an aluminium box blocks the electric field of a mains transformer, but its 50 Hz magnetic field passes straight through. Lecture 6 calculates this case.
 What works against B: steel with a high permeability, or eddy currents at higher frequency.
@@ -264,9 +280,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">From motor current to voltage · Ampère's law</div>
+<div class="eyebrow">Induction between cables</div>
 
-# The motor current makes a field of 80 µT
+# Ampère's law: field of a straight wire
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-8 mt-2 items-center">
 <div>
@@ -329,11 +345,11 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">From motor current to voltage · Closed paths</div>
+<div class="eyebrow">Induction between cables</div>
 
-# Every path round the wire gives I
+# Closed paths around a wire
 
-<div class="mt-1 text-center">
+<div class="mt-1">
 <img :src="'figures/lecture2/closed-paths.svg'" class="fig" style="height: 215px" alt="View along a wire that carries current I towards the viewer, with blue circular lines of the magnetic field. Three dashed closed paths. A circle round the wire: the integral of H is I. An irregular path round the wire: the integral is also I. An irregular path beside the wire that does not enclose it: the integral is zero.">
 </div>
 
@@ -366,15 +382,15 @@ video: /videos/part2/P2-12-FaradayLaw-Blender.mp4
 vtitle: Faraday's law and loop area
 ---
 
-<div class="eyebrow">From motor current to voltage · Faraday's law</div>
+<div class="eyebrow">Induction between cables</div>
 
-# The voltage follows the change of the flux
+# Faraday's law
 
 ::right::
 
 $$v = -\frac{d\Phi}{dt}, \qquad \Phi = \int_S \vec{B}\cdot d\vec{S}$$
 
-<div class="label" mt-4>What to watch</div>
+<div class="label" mt-4>In the video</div>
 
 When is the voltage largest: when the flux is largest, or when it **changes fastest**?
 
@@ -395,13 +411,13 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">From motor current to voltage · Experiment</div>
+<div class="eyebrow">Induction between cables · Poll</div>
 
-# What if the magnet falls faster?
+# Experiment: magnet falling through a coil
 
-<div class="say small mt-4">
+<div class="mt-4">
 
-A magnet falls through a coil. We drop it again from <span class="mark">twice the height</span>.
+A magnet falls through a coil. We drop it again from twice the height.
 
 </div>
 
@@ -432,7 +448,7 @@ The flux changes faster, so the peak rises. The area is $\int v\,dt = N\Delta\Ph
 
 <!--
 Clock 0:20 to 0:26 (6 min).
-Vote first (1 min). If 30 to 70 percent are right, a minute with a neighbour and vote again. Then drop the magnet twice.
+Poll first (1 min). If 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. Then drop the magnet twice.
 Kit: coil of a few hundred turns on a clear tube, neodymium magnet, oscilloscope on single shot with its area measurement switched on. Magnets pinch: keep them away from phones and cards.
 Twice the height gives a speed about 1.4 times larger, so expect the peak to rise by roughly 40 percent.
 If there is time: hold a straight pair of wires near a sealed low-voltage transformer, then a twisted pair, and watch the 50 Hz pickup fall.
@@ -443,23 +459,21 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">From motor current to voltage · The same law in our product</div>
+<div class="eyebrow">Induction between cables</div>
 
-# The pulse lasts as long as the edge
+# Induced voltage from a current pulse
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
 <PulseInduce />
 <div>
 
-A steady current of $20\ \text{A}$ induces **nothing**.
-
-Only the change counts:
+A steady current of $20\ \text{A}$ induces no voltage. The voltage is proportional to the rate of change:
 
 $$v = M\,\frac{dI}{dt}$$
 
 The edge gives $dI/dt = 40\ \text{A}/\mu\text{s}$.
 
-**What is $M$ for our two leads?**
+The next slide calculates $M$ for our two leads.
 
 </div>
 </div>
@@ -475,12 +489,11 @@ Compare with the magnet: a faster change gives a larger peak.
 part: 2
 glow: left
 clicks: 4
-transition: view-transition
 ---
 
-<div class="eyebrow">From motor current to voltage · Mutual inductance</div>
+<div class="eyebrow">Induction between cables</div>
 
-# M depends on the geometry alone
+# Mutual inductance of two parallel leads
 
 <div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
 <div>
@@ -531,34 +544,19 @@ $$M = (2\times 10^{-7})(1.5)\ln\tfrac{6}{5} = 54.7\ \text{nH}$$
 </div>
 </div>
 
-<div v-click="4" class="dcheck mt-3 answers">
+<div v-click="4" class="dcheck mt-3">
 
-$v = 54.7\ \text{nH} \times 40\ \text{A}/\mu\text{s} =$ <span class="carry font-bold">2.2 V</span>
+$v = 54.7\ \text{nH} \times 40\ \text{A}/\mu\text{s} =$ **2.2 V**, compared with a signal of $3.3\ \text{V}$. A circuit diagram does not show $M$.
 
 </div>
 
 <!--
-Clock 0:28 to 0:33 (5 min).
+Clock 0:28 to 0:34 (6 min).
 This is the main calculation of the lecture, so take it step by step.
 Ask why B times A is only an approximation before showing the integral. For a narrow, distant loop the logarithm becomes w/d and we recover B(d) times the area: 60 nH, ten percent too much.
 The logarithm is where the M of circuit theory comes from.
 Let them calculate the last line: 54.7 times 40 is 2188 millivolts.
--->
-
----
-layout: hero
-chrome: false
-clicks: 1
----
-
-<h1 class="hero-title"><span class="hero-num carry">2.2<small>V</small></span> on a signal of 3.3 V</h1>
-
-<div v-click="1" class="hero-sub">No circuit diagram of this product shows M.</div>
-
-<!--
-Clock 0:33 to 0:34 (1 min).
-Go back to the vote: volts. One step of the calculation decides it: 40 amperes per microsecond is a very fast change.
-2.2 V on a 3.3 V signal is read as a wrong value.
+Go back to the poll: the answer is volts, because 40 amperes per microsecond is a very fast change.
 -->
 
 ---
@@ -568,9 +566,9 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">From motor current to voltage · In pairs, 3 minutes</div>
+<div class="eyebrow">Induction between cables · In pairs, 3 minutes</div>
 
-# Which change helps most?
+# Exercise: reducing the induced voltage
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-10 mt-4 items-start">
 <div class="try" text-lg>
@@ -583,19 +581,19 @@ $$|v| = \frac{\mu_0\ell}{2\pi}\ln\!\left(1+\frac{w}{d}\right)\frac{dI}{dt}$$
 
 **2.** slow the edge from $0.5$ to $2\ \mu\text{s}$
 
-What does each change **cost**?
+Name one disadvantage of each change.
 
 </div>
 <div v-click="1">
 
-| | New voltage | Cost |
+| | New voltage | Disadvantage |
 |---|---|---|
-| **Spacing** | ${2.2 \times \dfrac{\ln 1.05}{\ln 1.2} = 0.59\ \text{V}}$ | Space |
-| **Edge** | ${2.2 \times \dfrac{0.5}{2} = 0.55\ \text{V}}$ | Heat in the driver |
+| **Spacing** | ${2.2 \times \dfrac{\ln 1.05}{\ln 1.2} = 0.59\ \text{V}}$ | More space |
+| **Edge** | ${2.2 \times \dfrac{0.5}{2} = 0.55\ \text{V}}$ | More heat in the driver |
 
 <div class="mt-5">
 
-Half a volt is still too much. **Is there a cheaper way?**
+Both voltages are still large compared with the $3.3\ \text{V}$ signal.
 
 </div>
 </div>
@@ -613,9 +611,9 @@ glow: left
 clicks: 1
 ---
 
-<div class="eyebrow">From motor current to voltage · A twisted pair</div>
+<div class="eyebrow">Induction between cables</div>
 
-# Twisting makes the voltages cancel
+# Twisted pair
 
 <div class="grid grid-cols-[1.45fr_1fr] gap-9 mt-3 items-center">
 <TwistCancel :twist="$clicks >= 1" />
@@ -625,7 +623,7 @@ Neighbouring half-turns see the flux in **opposite directions**.
 
 <div v-click="1" class="dcheck mt-5">
 
-**$20$ to $40\ \text{dB}$ less:** ${0.2\ \text{V}}$ or less on our lead. The cost is almost nothing.
+**$20$ to $40\ \text{dB}$ less:** ${0.2\ \text{V}}$ or less on our lead. The additional cost is very small.
 
 </div>
 </div>
@@ -645,9 +643,9 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Displacement current · A capacitor</div>
+<div class="eyebrow">Displacement current</div>
 
-# No charge crosses the gap, but H is there
+# Displacement current in a capacitor
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-center">
 <div>
@@ -662,7 +660,7 @@ $$S_1:\ \oint_C \vec{H}\cdot d\vec{l} = I \quad\ S_2:\ \oint_C \vec{H}\cdot d\ve
 </div>
 <div class="dwhy">
 
-**1. A contradiction:** both surfaces have the same edge $C$
+**1. Ampère's law without the new term:** two surfaces with the same edge $C$ give different results
 
 </div>
 </div>
@@ -695,7 +693,7 @@ $$\oint_C \vec{H}\cdot d\vec{l} = \int_S \left(\vec{J} + \frac{\partial\vec{D}}{
 
 <!--
 Clock 0:40 to 0:44 (4 min).
-Why it matters to us: a cable that ends in the air still carries current at high frequency, because the displacement current completes the circuit. That is how the USB cable radiates in Lecture 10.
+Relevance to EMC: a cable that ends in the air still carries current at high frequency, because the displacement current completes the circuit. That is how the USB cable radiates in Lecture 10.
 Units: C per square metre per second is A per square metre.
 Maxwell found this term from an inconsistency in the mathematics, not from an experiment.
 -->
@@ -707,41 +705,25 @@ video: /videos/part2/P2-13-DisplacementCurrent-Blender.mp4
 vtitle: Displacement current
 ---
 
-<div class="eyebrow">Displacement current · In 3D</div>
+<div class="eyebrow">Displacement current</div>
 
-# The same edge, the same total current
+# Displacement current in 3D
 
 ::right::
 
-<div class="label">What to watch</div>
+<div class="label">In the video</div>
 
 On the flat disc the current $\vec{J}$ crosses the surface. In the gap $\vec{J}$ is zero, and <span class="efield">$\partial\vec{D}/\partial t$</span> takes its place.
 
-<div class="label" mt-4>Why it matters</div>
+<div class="label" mt-4>Consequence</div>
 
-Even in air, a changing <span class="efield">electric field</span> makes a <span class="hfield">magnetic field</span>.
+A changing <span class="efield">electric field</span> produces a <span class="hfield">magnetic field</span>, and a changing <span class="hfield">magnetic field</span> produces an <span class="efield">electric field</span>. Together they form a wave that leaves the circuit (Lecture 4).
 
 <!--
-Clock 0:44 to 0:46 (2 min).
+Clock 0:44 to 0:47 (3 min).
 Play once without talking. The ring stays still; only the surface moves.
 The total current has no divergence, so every surface with the same edge carries the same total current. The circulation of H can have only one value.
--->
-
----
-layout: hero
-chrome: false
----
-
-<HeroWave label="A wave travels to the right." />
-
-<h1 class="hero-title">Changing fields leave the circuit</h1>
-
-<div class="hero-sub">Each field creates the other. This wave reaches the antenna at 3 m.</div>
-
-<!--
-Clock 0:46 to 0:47 (1 min).
-Faraday: a changing B creates E. Maxwell and Ampère: a changing D creates H. In static fields the two are independent and their energy stays near the source.
-Without displacement current there would be no radio and no radiated emissions. Lecture 4 combines the two laws and finds the speed of the wave.
+In static fields E and H are independent, and their energy stays near the source. Without displacement current there would be no radio and no radiated emissions. Lecture 4 combines the two laws and finds the speed of the wave.
 -->
 
 ---
@@ -749,38 +731,32 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Summary · Results of the lecture</div>
+<div class="eyebrow">Displacement current</div>
 
-# Twist the pair, and the pulse is gone
+# Summary
 
-<div class="bento mt-2">
-<div class="tile half"><div class="k">Straight sensor lead</div><div class="n">2.2<small>V</small></div><div class="d">from 20 A in 0.5 µs</div></div>
-<div class="tile half night"><div class="k">Twisted sensor lead</div><div class="n">0.2<small>V</small></div><div class="d">or less, at almost no cost</div></div>
-<div class="tile">
-<div class="k">Ampère</div>
+<div class="mt-3">
 
-$$B = \frac{\mu_0 I}{2\pi r}$$
-
-</div>
-<div class="tile">
-<div class="k">Faraday</div>
-
-$$v = M\,\frac{dI}{dt}$$
+| Topic | Result |
+|---|---|
+| Ampère's law, straight wire | $B = \mu_0 I/(2\pi r)$ |
+| Faraday's law, two circuits | $v = M\,dI/dt$ |
+| Mutual inductance of the two leads | $54.7\ \text{nH}$ |
+| Voltage in a straight sensor lead | $2.2\ \text{V}$ for $20\ \text{A}$ in $0.5\ \mu\text{s}$ |
+| Voltage in a twisted sensor lead | $0.2\ \text{V}$ or less |
 
 </div>
-<div class="tile"><div class="n">54.7<small>nH</small></div><div class="d">is on no circuit diagram</div></div>
-</div>
 
-<div class="mt-4 text-center" text-lg>
+<div class="mt-7">
 
-**You can now** calculate the voltage that one cable induces in another.
+**Learning outcome:** use Ampère's and Faraday's laws to calculate the voltage that one cable induces in another.
 
 </div>
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go back to the vote at the start and ask one student to explain the answer in two steps: Ampère, then Faraday.
-The last tile leads to the next lecture.
+Go back to the poll at the start and ask one student to explain the calculation in two steps: Ampère, then Faraday.
+A circuit diagram does not show the mutual inductance. Lecture 3 continues from this point.
 -->
 
 ---
@@ -788,11 +764,13 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 2 · The next question</div>
+<div class="cv-kicker">ENG3023 · Lecture 2</div>
 
-<h1 class="cv-title">When does a circuit diagram <span>stop being valid</span>?</h1>
+<h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 3: Maxwell's equations at a point, and the limits of circuit theory</div>
+<div class="cv-sub">Lecture 3: Maxwell's equations in point form</div>
+
+<div class="cv-by">Limits of circuit theory, divergence and curl, phasors, conduction and displacement current</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

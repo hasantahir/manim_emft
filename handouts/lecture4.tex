@@ -2,7 +2,7 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 4}{Plane Waves in Lossless Media}{How a disturbance travels, and what it carries}
+\handouttitle{Lecture 4}{Plane Waves in Lossless Media}{Wave equation, intrinsic impedance, polarisation and power}
 
 \begin{outcomes}
   \item Derive the vector wave equation from the two curl equations of Maxwell, and identify the wave speed $1/\sqrt{\mu\eps}$.
@@ -18,9 +18,9 @@
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
-The limit at \SI{3}{m} and \SI{30}{MHz} is \SI{40}{dB\micro V/m}, a field of \SI{100}{\micro V/m}. \textbf{How much power does a product radiate when it is exactly at the limit?} A natural guess is milliwatts. The answer, derived in Section~\ref{sec:case4}, is \SI{3}{nW}. Our product, at \SI{48}{dB\micro V/m}, radiates \SI{19}{nW}. A Wi-Fi router radiates \SI{100}{mW}, more than thirty million times the power at the limit.
+The limit at \SI{3}{m} and \SI{30}{MHz} is \SI{40}{dB\micro V/m}, a field of \SI{100}{\micro V/m}. \textbf{How much power does a product radiate when it is exactly at the limit?} The answer, derived in Section~\ref{sec:case4}, is \SI{3}{nW}. Our product, at \SI{48}{dB\micro V/m}, radiates \SI{19}{nW}. A Wi-Fi router radiates \SI{100}{mW}, more than thirty million times the power at the limit.
 
 To find this answer we need three results: fields travel as waves, the ratio of $E$ to $H$ in a wave is fixed, and a wave carries a power that depends on $E^2$. These are the three parts of the lecture.
 
@@ -383,13 +383,13 @@ so $E_z$ cannot change with time. A wave that oscillates has $E_z = 0$. Faraday'
 
 \plainsection{Reflection}
 
-\reflect{377 ohms: what is resisting what?}{Nothing. The intrinsic impedance is the ratio of two field strengths in a wave. No heat is produced. The unit is the ohm because \si{V/m} divided by \si{A/m} is \si{V/A}. In a lossless circuit the ratio $\sqrt{L'/C'}$ of a cable has the same meaning.}
+\reflect{What is the physical meaning of 377 ohms?}{The intrinsic impedance is the ratio of two field strengths in a wave. No heat is produced. The unit is the ohm because \si{V/m} divided by \si{A/m} is \si{V/A}. In a lossless circuit the ratio $\sqrt{L'/C'}$ of a cable has the same meaning.}
 
 \reflect{Why does an emissions test above 30 MHz measure only the electric field?}{In the far field $E/H$ is known, so one of the two is enough. Close to the product this is not true, and a measurement of $E$ alone says little about $H$. What would you measure if you searched for the source with a small probe a few millimetres above the board?}
 
 \reflect{Two products each radiate 40 dBµV/m at the same frequency. What does the antenna read with both present?}{It depends on the phase. In phase, the fields add to \SI{46}{dB\micro V/m}. In opposite phase they cancel. If the two are not synchronised, their powers add on average, and the reading is \SI{43}{dB\micro V/m}. You cannot add decibels, and you must say which case you assume.}
 
-\reflect{Which step of the derivation of the wave equation would fail inside a resistor?}{The step $\Jv = 0$. With $\Jv = \sigma\Ev$ a first derivative in time appears, and the wave loses energy. Lecture~5 follows this path.}
+\reflect{Which step of the derivation of the wave equation changes inside a resistor?}{The step $\Jv = 0$. With $\Jv = \sigma\Ev$ a first derivative in time appears, and the wave loses energy. Lecture~5 follows this path.}
 
 \plainsection{Exam practice}
 \examintro

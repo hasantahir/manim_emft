@@ -32,6 +32,11 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
     <filter id="uog-dark" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="0.5717 -1.4244 -0.1434 0 1.0000  -0.3926 -0.3963 -0.1327 0 1.0000  -0.2907 -0.9758 0.5841 0 1.0000  0 0 0 1 0" />
     </filter>
+    <!-- White becomes transparent, so a clip or a still stands directly on the page and not on a white panel. -->
+    <filter id="no-white" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 -4 -4 0 12" result="cut" />
+      <feComposite in="cut" in2="SourceAlpha" operator="in" />
+    </filter>
   </svg>
   <Transition name="chrome">
     <GlowLayer v-if="showChrome" />

@@ -26,7 +26,7 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 1: <span>Waves and shields</span></h1>
+<h1 class="cv-title">Tutorial 1: Plane waves and shielding</h1>
 
 <div class="cv-sub">Worked problems for Lectures 4 to 6</div>
 
@@ -45,9 +45,9 @@ Close, 0:48 to 0:50.
 glow: right
 ---
 
-<div class="eyebrow">Toolkit</div>
+<div class="eyebrow">Reference</div>
 
-# The results you need
+# Equations for this tutorial
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -79,18 +79,6 @@ $$SE_{\text{slot}} \approx 20\log_{10}\frac{\lambda}{2l}$$
 <!--
 Clock 0:01 to 0:02. Use c = 3e8 m/s and 120 pi ohm throughout.
 -->
-
----
-layout: section
-no: 1
-chrome: false
----
-
-<div text-sm font-semibold>Part 1 · Lossless media</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Impedance, speed<br><span>and wavelength.</span>
-</h1>
 
 ---
 part: 1
@@ -204,20 +192,8 @@ The minus sign on $H_y$ makes $\vec{E}\times\vec{H}$ point along $-z$.
 </div>
 
 <!--
-Clock 0:09 to 0:14. The sign of H is the most common error in this problem.
+Clock 0:09 to 0:14. Check the sign of H with the right hand.
 -->
-
----
-layout: section
-no: 2
-chrome: false
----
-
-<div text-sm font-semibold>Part 2 · Lossy media</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Classify first,<br><span>then approximate.</span>
-</h1>
 
 ---
 part: 2
@@ -253,7 +229,7 @@ $\eta = 1.4\angle45^\circ\ \Omega$, $u_p = 1.58\times10^6$ m/s, $\lambda = 1.58$
 
 <div class="say small">
 
-Compare $3\times10^8$ m/s in air: inside a conductor the wave crawls.
+For comparison, the speed in air is $3\times10^8$ m/s. The wave is much slower inside a conductor.
 
 </div>
 </div>
@@ -272,7 +248,7 @@ class: task
 
 <div class="eyebrow">Lossy media · Problem 5 · In pairs, about 4 minutes</div>
 
-# Is 1 mm of aluminium thick?
+# Aluminium wall at three frequencies
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -294,7 +270,7 @@ An enclosure wall is 1 mm of aluminium ($\sigma = 3.82\times10^7$ S/m, $\mu_r = 
 
 <div class="say small mt-4">
 
-The same wall is transparent to mains-frequency fields and nearly opaque at 1 MHz. "Thick" only means something in skin depths.
+The same wall is transparent to mains-frequency fields and nearly opaque at 1 MHz. Compare the thickness of a wall with the skin depth.
 
 </div>
 </div>
@@ -348,18 +324,6 @@ Clock 0:23 to 0:27. Data from the standard table of dielectric constants and los
 -->
 
 ---
-layout: section
-no: 3
-chrome: false
----
-
-<div text-sm font-semibold>Part 3 · Reflection</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Mismatch<br><span>is the shield.</span>
-</h1>
-
----
 part: 3
 glow: left
 clicks: 1
@@ -400,18 +364,6 @@ Clock 0:27 to 0:35. Combine with the 80 dB depth table from Lecture 5: about 1 p
 -->
 
 ---
-layout: section
-no: 4
-chrome: false
----
-
-<div text-sm font-semibold>Part 4 · Shielding</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Solid metal attenuates strongly;<br><span>apertures set the limit.</span>
-</h1>
-
----
 part: 4
 glow: right
 clicks: 1
@@ -445,7 +397,7 @@ $SE \approx 213$ dB
 
 <div class="say small">
 
-Far beyond any instrument's range: on paper the wall is perfect.
+This value is beyond the range of any instrument. It assumes a wall without openings.
 
 </div>
 </div>
@@ -464,7 +416,7 @@ class: task
 
 <div class="eyebrow">Shielding · Problem 9 · In pairs, about 4 minutes</div>
 
-# Now add the slot
+# Enclosure with a ventilation slot
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -486,7 +438,7 @@ Replace the slot with an array of small holes, each under 1.5 cm across; many ho
 
 <div class="say small">
 
-From 213 dB on paper to 3.5 dB in practice: the aperture sets the shielding.
+The solid wall gives 213 dB at 1 MHz and even more at 1 GHz. The slot gives 3.5 dB at 1 GHz, so the opening sets the shielding.
 
 </div>
 </div>
@@ -499,11 +451,12 @@ Clock 0:40 to 0:48.
 ---
 part: 4
 glow: bottom
+glowOpacity: 0
 ---
 
-<div class="eyebrow">Explore · Live notebook</div>
+<div class="eyebrow">After the tutorial · Live notebook</div>
 
-# Check it in the notebook
+# Shielding of a sheet with a slot
 
 <Notebook name="l6_shielding_budget" params="t=1000&slot=100&f=1e9" poster="l6_shielding_budget-t1" title="Shielding budget for the aluminium enclosure" />
 
@@ -521,30 +474,16 @@ glow: right
 
 # Problem-solving checklist
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="steps mt-4">
 
-Classify the medium with $\sigma/\omega\varepsilon$ before choosing a formula.
+1. Classify the medium with $\sigma/\omega\varepsilon$ before choosing a formula.
+2. Check directions: $\vec{E}\times\vec{H}$ must point along the direction of travel.
+3. $\Gamma$ is a field ratio; power goes as $|\Gamma|^2$.
+4. Measure thickness in skin depths and apertures in wavelengths.
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-Check directions: $\vec{E}\times\vec{H}$ must point along the direction of travel.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-$\Gamma$ is a field ratio; power goes as $|\Gamma|^2$.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-Measure thickness in skin depths and apertures in wavelengths.
-
-</div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> structured problem solving; checking an answer by a second method; explaining your reasoning to a peer.</div>
+<div class="skills"><b>Skills in this tutorial:</b> structured problem solving; checking an answer by a second method; explaining your reasoning to a peer.</div>
 
 <!--
 Clock 0:48 to 0:50.
@@ -557,7 +496,7 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Tutorial 1</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Tutorial 1</h1>
 
 <div class="cv-sub">Next: boundary value problems</div>
 

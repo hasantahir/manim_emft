@@ -45,9 +45,9 @@ Close, 0:48 to 0:50.
 glow: right
 ---
 
-<div class="eyebrow">Toolkit</div>
+<div class="eyebrow">Reference</div>
 
-# The rules on one page
+# Smith chart rules for this tutorial
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2 items-center">
   <img :src="'figures/lecture8/smith-chart.svg'" class="fig" style="height: 270px" alt="A Smith chart with the short circuit at the left, the open circuit at the right and the match at the centre; the upper half is inductive and the lower half capacitive.">
@@ -68,18 +68,6 @@ $L = \dfrac{xZ_0}{\omega}$, $C = \dfrac{1}{\omega|x|Z_0}$ (series); $C = \dfrac{
 <!--
 Clock 0:01 to 0:02. Z0 = 50 ohm throughout.
 -->
-
----
-layout: section
-no: 1
-chrome: false
----
-
-<div text-sm font-semibold>Part 1 · Reading the chart</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Plot it,<br><span>then read it.</span>
-</h1>
 
 ---
 part: 1
@@ -156,18 +144,6 @@ Clock 0:06 to 0:12. Links forward to the antennas lectures.
 -->
 
 ---
-layout: section
-no: 2
-chrome: false
----
-
-<div text-sm font-semibold>Part 2 · Shunt first</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the r = 1 circle?<br><span>Start with a shunt element.</span>
-</h1>
-
----
 layout: video
 part: 2
 video: /videos/part5/P5-50-TutorialMatch.mp4
@@ -237,11 +213,12 @@ Clock 0:15 to 0:27.
 ---
 part: 2
 glow: bottom
+glowOpacity: 0
 ---
 
-<div class="eyebrow">Explore · Live notebook</div>
+<div class="eyebrow">After the tutorial · Live notebook</div>
 
-# Check both solutions
+# Matching on the Smith chart
 
 <Notebook name="l8_smith_match" params="R=60&X=30" poster="l8_smith_match-t2" title="Smith chart L-network for 60 + j30 ohm" />
 
@@ -249,18 +226,6 @@ glow: bottom
 Preset to Problem 3: 60 + j30 ohm. Students set the element types and values from their own answers and check that the point lands at the centre, then switch on the textbook solutions.
 Click into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus to the deck. Python starts one slide ahead; the first load needs internet (about 10 s). Offline fallback: marimo run notebooks/l8_smith_match.py on the lecture PC.
 -->
-
----
-layout: section
-no: 3
-chrome: false
----
-
-<div text-sm font-semibold>Part 3 · Series first</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the g = 1 circle?<br><span>Start with a series element.</span>
-</h1>
 
 ---
 part: 3
@@ -303,18 +268,6 @@ Check one on the chart: each path is two arcs, the first on the Z grid, the seco
 <!--
 Clock 0:27 to 0:40. omega = 2 pi 2.4e9 = 1.51e10 rad/s.
 -->
-
----
-layout: section
-no: 4
-chrome: false
----
-
-<div text-sm font-semibold>Part 4 · Other matches</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A quarter wave<br><span>inverts.</span>
-</h1>
 
 ---
 part: 4
@@ -363,30 +316,16 @@ glow: right
 
 # Problem-solving checklist
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="steps mt-4">
 
-Normalise first, and say which grid ($Z$ or $Y$) you are reading.
+1. Normalise first, and say which grid ($Z$ or $Y$) you are reading.
+2. Decide the order from where the load sits: inside $r = 1$ ($g_L < 1$) shunt first, inside $g = 1$ ($r_L < 1$) series first, outside both either works.
+3. Every L-network has two solutions; choose on part size, DC path and bandwidth.
+4. Check the answer: $Z_{in}$ of the finished network should be $Z_0$.
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-Decide the order from where the load sits: inside $r = 1$ ($g_L < 1$) shunt first, inside $g = 1$ ($r_L < 1$) series first, outside both either works.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-Every L-network has two solutions; choose on part size, DC path and bandwidth.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-Check the answer: $Z_{in}$ of the finished network should be $Z_0$.
-
-</div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> graphical design on the Smith chart; checking a design numerically; explaining your reasoning to a peer.</div>
+<div class="skills"><b>Skills in this tutorial:</b> graphical design on the Smith chart; checking a design numerically; explaining your reasoning to a peer.</div>
 
 <!--
 Clock 0:48 to 0:50.
@@ -399,7 +338,7 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Tutorial 2</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Tutorial 2</h1>
 
 <div class="cv-sub">Next: antennas, from current to radiation</div>
 

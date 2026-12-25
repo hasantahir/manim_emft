@@ -54,8 +54,7 @@ watch(isActive, (active) => {
 
 <style scoped>
 .loop3d {
-  display: block; max-width: 100%; margin: 0 auto; object-fit: contain; background: var(--plate);
-  border-radius: 18px; box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 10%), 0 18px 44px rgb(1 20 81 / 13%);
+  display: block; max-width: 100%; margin: 0 auto; object-fit: contain;
 }
 .loop3d-box { position: relative; }
 .loop3d-btn {

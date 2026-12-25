@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Predict, commit, reveal. The options are plain lines of text while the room
-// votes by hand. When `reveal` is true the right one is marked and the others fade.
+// A poll: the options are plain lines of text while the room votes by hand.
+// When `reveal` is true the answer is marked and the others fade.
 const props = withDefaults(defineProps<{
   options: string[]
   answer?: number
@@ -22,7 +22,7 @@ const letters = 'ABCDEFGH'
     >
       <span class="pr-letter">{{ letters[i] }}</span>
       <span class="pr-text" :class="{ mono }">{{ o }}</span>
-      <span v-if="reveal && i === props.answer" class="pr-tick" aria-live="polite">correct</span>
+      <span v-if="reveal && i === props.answer" class="pr-tick" aria-live="polite">answer</span>
     </div>
   </div>
 </template>

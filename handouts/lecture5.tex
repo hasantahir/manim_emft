@@ -2,7 +2,7 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 5}{Lossy Media and Skin Depth}{Why foil stops a phone signal but not a transformer's field}
+\handouttitle{Lecture 5}{Lossy Media and Skin Depth}{Propagation constant, loss tangent, skin depth and attenuation}
 
 \begin{outcomes}
   \item Derive the complex propagation constant $\gamma = \alpha + \je\beta$ of a lossy medium and the exact expressions for $\alpha$ and $\beta$.
@@ -18,7 +18,7 @@
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
 The enclosure of our product is \SI{1}{mm} of aluminium. Inside it there is a mains supply at \SI{50}{Hz}, a motor driver that switches at \SI{100}{kHz}, and a clock with a harmonic at \SI{30}{MHz}. \textbf{How far does the field enter the metal, and what is left after \SI{1}{mm}?}
 
@@ -406,7 +406,7 @@ Attenuation & \SI{0.7}{dB} & \SI{32}{dB} & \SI{560}{dB} \\
 \label{fig:case5}
 \end{figure}
 
-\par\textbf{Step 4: what the numbers mean.} An attenuation of \SI{560}{dB} cannot be measured. It says only that nothing at \SI{30}{MHz} passes \emph{through the metal}. Our product still fails at \SI{30}{MHz}, so the field must leave in some other way. At \SI{50}{Hz} the wall is almost transparent. For such a thin wall the simple exponential also neglects the wave that is reflected at the inner face; Lecture~6 includes it.
+\par\textbf{Step 4: what the numbers mean.} An attenuation of \SI{560}{dB} cannot be measured. It says only that nothing at \SI{30}{MHz} passes \emph{through the metal}. The measured field at \SI{30}{MHz} must therefore leave the enclosure by another path. At \SI{50}{Hz} the wall is almost transparent. For such a thin wall the simple exponential also neglects the wave that is reflected at the inner face; Lecture~6 includes it.
 
 \subsection{A medium in between: muscle at 2.4 GHz}
 
@@ -439,9 +439,9 @@ Always calculate $\sigma/\omega\eps$ first. The formula $\delta = 1/\sqrt{\pi f\
 
 \reflect{Is the attenuation in the metal the shielding of the enclosure?}{Only a part of it. Most of the incident wave is reflected before it enters, which this lecture has not yet counted, and openings are not counted either. Be careful with the words \emph{attenuation}, \emph{absorption} and \emph{shielding effectiveness}. They are three different quantities.}
 
-\reflect{The formula says 560 dB. What does an engineer do with such a number?}{Compare it with what can be measured, about \SI{100}{dB} to \SI{150}{dB}, and conclude that the metal is not the problem. A result far outside the measurable range is a reason to look at the assumptions: an infinite, continuous sheet. The weakest assumption decides the result.}
+\reflect{The formula gives 560 dB. How should this number be interpreted?}{Compare it with what can be measured, about \SI{100}{dB} to \SI{150}{dB}, and conclude that the transmission through the metal is negligible. A result far outside the measurable range is a reason to look at the assumptions: an infinite, continuous sheet. The assumption that holds least well sets the real result.}
 
-\reflect{Which everyday observation in this lecture surprised you, and why?}{Three examples: a magnet falls slowly in a copper tube, although copper is not magnetic; at \SI{50}{Hz} a wave in copper moves at about \SI{3}{m/s}, the speed of a jogger; kitchen foil stops a phone signal but not the field of a transformer.}
+\reflect{Which everyday observations can be explained with this lecture?}{Three examples: a magnet falls slowly in a copper tube, although copper is not magnetic; at \SI{50}{Hz} a wave in copper moves at about \SI{3}{m/s}, the speed of a jogger; kitchen foil stops a phone signal but not the field of a transformer.}
 
 \plainsection{Exam practice}
 \examintro

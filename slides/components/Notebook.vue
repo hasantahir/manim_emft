@@ -115,11 +115,9 @@ onBeforeUnmount(() => clearInterval(timer))
   width: 100%;
   height: 100%;
   border: 0;
-  border-radius: 6px;
   object-fit: contain;
   object-position: left top;
   background: var(--plate);
-  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 12%), 0 8px 24px rgb(var(--ink-rgb) / 8%);
 }
 .nb-under { transition: opacity 0.4s ease; opacity: 0.45; }
 .nb-under.gone { opacity: 0; }
@@ -134,7 +132,6 @@ onBeforeUnmount(() => clearInterval(timer))
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 16%);
   color: var(--ink);
   font-size: 0.85rem;
   font-weight: 600;

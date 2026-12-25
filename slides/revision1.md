@@ -35,7 +35,7 @@ chrome: false
 
 <!--
 Revision Session 1 (50 minutes). Fills every course block not covered by Tutorial 1 (Block 3) and Tutorial 2 (Block 5).
-Work calmly through 7 structured problems in pairs, revealing each derivation step only after students have attempted the setup.
+Students work through 7 structured problems in pairs, revealing each derivation step only after students have attempted the setup.
 -->
 
 ---
@@ -167,7 +167,7 @@ $$B_\phi = \mu_0 H_\phi = (4\pi\times 10^{-7})(796) = \mathbf{1.00\ \text{mT}}$$
 </div>
 <div v-click="3" class="dcheck">
 
-**(b) Outside the braid ($r > b$):** $I_{\text{enc}} = (+5\ \text{A}) + (-5\ \text{A}) = \mathbf{0} \;\implies\; H_\phi(2\pi r) = 0 \;\implies\; \vec{H} = 0$. Coaxial geometry confines magnetic flux completely inside the cable — *provided* return current stays on the braid rather than taking a stray ground-loop path!
+**(b) Outside the braid ($r > b$):** $I_{\text{enc}} = (+5\ \text{A}) + (-5\ \text{A}) = \mathbf{0} \;\implies\; H_\phi(2\pi r) = 0 \;\implies\; \vec{H} = 0$. Coaxial geometry confines magnetic flux completely inside the cable, *provided that* return current stays on the braid rather than taking a stray ground-loop path!
 
 </div>
 </div>
@@ -216,7 +216,7 @@ $$V_{\text{peak}} = \omega M I_{\text{peak}} = 2\pi(25\times 10^3)(35.7\times 10
 </div>
 <div v-click="3" class="dcheck">
 
-**Practical fixes:** (1) **Twist the control pair** (cancels net loop area by $>20\ \text{dB}$); (2) **route the inverter return right beside its supply cable** (turns the single wire into a tight differential pair so external $B$ cancels as $1/r^2$!).
+**Practical fixes:** (1) **Twist the control pair** (cancels net loop area by $>20\ \text{dB}$); (2) **route the inverter return right beside its supply cable** (turns the single wire into a tight differential pair so external $B$ cancels as $1/r^2$).
 
 </div>
 </div>
@@ -259,7 +259,7 @@ $$E_r(r) = \frac{V_0}{r\ln(b/a)} \;\implies\; E_{\max} = E_r(a) = \frac{100}{(10
 </div>
 <div class="dwhy">
 
-**(b) Peak field sits at inner surface $r = a$** (smallest radius $\Rightarrow$ highest field!)
+**(b) Peak field sits at inner surface $r = a$** (smallest radius $\Rightarrow$ highest field)
 
 </div>
 </div>
@@ -345,7 +345,7 @@ $$|E_{\text{CM}}| = \frac{60\pi(30\times 10^{-6})(0.5)}{(2.0)(3.0)} = \mathbf{47
 </div>
 <div class="dwhy">
 
-**(a) Far field:** $20\log_{10}(471) = 53.5\ \text{dB}\mu\text{V/m}$ — **FAILS by $+13.5\ \text{dB}$**
+**(a) Far field:** $20\log_{10}(471) = 53.5\ \text{dB}\mu\text{V/m}$, which is $13.5\ \text{dB}$ **above the limit**
 
 </div>
 </div>
@@ -363,7 +363,7 @@ $$\small 15\ \text{dB} \iff 10^{15/20} = 5.62\times \;\implies\; \frac{50 + Z_{\
 </div>
 <div v-click="3" class="dcheck">
 
-**Hardware selection:** choose a standard clamp-on ferrite rated $\ge 250\text{–}300\ \Omega$ at $150\ \text{MHz}$ (check the manufacturer's impedance-vs-frequency curve!).
+**Hardware selection:** choose a standard clamp-on ferrite rated $\ge 250\text{–}300\ \Omega$ at $150\ \text{MHz}$ (check the manufacturer's impedance-vs-frequency curve).
 
 </div>
 </div>
@@ -412,7 +412,7 @@ $$\alpha = \pi:\quad |AF(\theta)| = 2\left|\sin\!\left(\frac{\pi}{2}\cos\theta\r
 </div>
 <div v-click="3" class="dcheck">
 
-**Sanity check:** at $d = \lambda/2$, signals travelling along $\theta = 0^\circ$ experience an extra $\pi$ path-length delay — so $\alpha = 0$ cancels end-fire, while $\alpha = \pi$ compensates the delay and beams strictly along the axis!
+**Sanity check:** at $d = \lambda/2$, signals travelling along $\theta = 0^\circ$ experience an extra $\pi$ path-length delay. Therefore $\alpha = 0$ cancels the end-fire field, and $\alpha = \pi$ compensates the delay and directs the beam along the axis.
 
 </div>
 </div>
@@ -422,40 +422,22 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Exam discipline</div>
+<div class="eyebrow">Exam preparation</div>
 
-# Five habits that save marks in every problem
+# Checks for every problem
 
-<div class="flex flex-col gap-2.5 mt-4">
-<div class="numrow"><span class="big-number text-gradient" text-3xl>1</span><div text-base>
+<div class="steps mt-4">
 
-**Check the regime before picking a formula:** compute $\sigma/(\omega\varepsilon)$, $kr = 2\pi r/\lambda$, or $A$ vs. $10\ \text{dB}$ first.
+1. **Check the regime before picking a formula:** compute $\sigma/(\omega\varepsilon)$, $kr = 2\pi r/\lambda$, or $A$ vs. $10\ \text{dB}$ first.
+2. **Keep SI units consistent:** convert $\text{cm} \to \text{m}$, $\mu\text{m} \to \text{m}$, $\text{MHz} \to \text{Hz}$ before substituting.
+3. **Watch $20\log_{10}$ vs. $10\log_{10}$:** fields, voltages, and currents use $20\log_{10}$; powers and hole counts ($n$) use $10\log_{10}$.
+4. **Check signs and directions physically:** $\vec{E}\times\vec{H}$ always points along the wave; $r_L > 1$ starts with a shunt element.
+5. **Write one sentence that interprets the result:** compare it with the limit, and name one practical change.
 
-</div></div>
-<div class="numrow"><span class="big-number text-gradient" text-3xl>2</span><div text-base>
-
-**Keep SI units consistent:** convert $\text{cm} \to \text{m}$, $\mu\text{m} \to \text{m}$, $\text{MHz} \to \text{Hz}$ before substituting.
-
-</div></div>
-<div class="numrow"><span class="big-number text-gradient" text-3xl>3</span><div text-base>
-
-**Watch $20\log_{10}$ vs. $10\log_{10}$:** fields, voltages, and currents use $20\log_{10}$; powers and hole counts ($n$) use $10\log_{10}$.
-
-</div></div>
-<div class="numrow"><span class="big-number text-gradient" text-3xl>4</span><div text-base>
-
-**Check signs and directions physically:** $\vec{E}\times\vec{H}$ always points along the wave; $r_L > 1$ starts with a shunt element.
-
-</div></div>
-<div class="numrow"><span class="big-number text-gradient" text-3xl>5</span><div text-base>
-
-**Write one sentence of engineering judgement:** state whether a limit passes or fails and name one practical fix.
-
-</div></div>
 </div>
 
 <!--
-Wrap up Revision 1 calmly; remind students that Revision 2 walks through a complete mock Section A + Section B exam paper.
+Close Revision 1 and remind students that Revision 2 walks through a complete mock Section A + Section B exam paper.
 -->
 
 ---
@@ -465,6 +447,6 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Revision 1</div>
 
-<h1 class="cv-title">Well done. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Revision 1</h1>
 
-<div class="cv-sub">Next: Revision 2 — Full Mock Exam Walkthrough (Section A and Section B)</div>
+<div class="cv-sub">Next: Revision 2, a mock examination with Section A and Section B</div>

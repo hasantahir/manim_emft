@@ -18,15 +18,15 @@
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
-Lecture~7 showed that the return current of our board flows directly below the trace. We can now test the third route: \textbf{do the currents on the board explain the \SI{48}{dB\micro V/m} at \SI{30}{MHz}?} The clock trace is \SI{15}{cm} long and its harmonic at \SI{30}{MHz} is \SI{10}{mA} (rms). The ground plane is \SI{1.6}{mm} below it.
+Lecture~7 showed that the return current of our board flows directly below the trace. We can now calculate the third path: \textbf{do the currents on the board explain the \SI{48}{dB\micro V/m} at \SI{30}{MHz}?} The clock trace is \SI{15}{cm} long and its harmonic at \SI{30}{MHz} is \SI{10}{mA} (rms). The ground plane is \SI{1.6}{mm} below it.
 
-Before the calculation, make a guess: is the field of the trace \emph{alone} below the limit, at the limit, or far above it? Equation~\eqref{eq:shortwire} gives the answer in one line,
+Before the calculation, estimate whether the field of the trace \emph{alone} is below the limit, at the limit, or far above it. Equation~\eqref{eq:shortwire} gives the answer in one line,
 \[
 E = \frac{60\pi(0.010)(0.15)}{10\times3} = \SI{9.4}{mV/m} = \SI{79.5}{dB\micro V/m},
 \]
-which is 94 times the limit. If this were the whole truth, no electronic product could pass a test. The rest of the lecture explains why the estimate is right, and what it leaves out.
+which is 94 times the limit. The estimate is correct for a trace without its return current. The rest of the lecture derives the formula and then adds the return current.
 
 %======================================================================
 \section{Why accelerated charges radiate}
@@ -268,7 +268,7 @@ For a short antenna $R_\text{rad}$ is tiny: at $\dd\ell = \lambda/50$ it is \SI{
 \begin{equation}
 e = \frac{R_\text{rad}}{R_\text{rad} + R_\text{loss}},
 \end{equation}
-and it presents a large capacitive reactance, which makes it hard to drive. In EMC that is good news: short traces and wires are poor antennas. But $R_\text{rad}$ grows as $f^2$, so the same conductor becomes a much better antenna as the harmonics climb.
+and it presents a large capacitive reactance, which makes it hard to drive. This is useful in EMC: short traces and wires radiate little. But $R_\text{rad}$ grows as $f^2$, so the same conductor becomes a much better antenna as the harmonics climb.
 
 \begin{deeper}[the small loop: a magnetic dipole]
 A small loop of area $A$ carrying $I_0$ (circumference $\ll\lambda$) is the \emph{dual} of the short dipole: its far field is
@@ -286,7 +286,7 @@ A \SI{15}{cm} conductor carries a uniform \SI{10}{mA} (peak) at \SI{100}{MHz}. T
 \[
 |E| = \frac{\eta kI_0\,\dd\ell}{4\pi r} = \frac{377\times2.09\times0.01\times0.15}{4\pi\times3} = \SI{31}{mV/m} = \SI{90}{dB\micro V/m}.
 \]
-That is about \SI{50}{dB} over the limit from a tenth of a milliwatt. Real emissions are smaller because the return current usually runs close by and its field nearly cancels, but the scale is the lesson: very small currents on unintended antennas break emission limits.
+That is about \SI{50}{dB} above the limit from a tenth of a milliwatt. Real emissions are smaller because the return current usually runs close by and its field nearly cancels, but the example shows the scale: very small currents on unintended antennas can exceed the emission limits.
 \end{example}
 
 \begin{example}{The same wire with its return current}
@@ -297,7 +297,7 @@ The return current flows in the opposite direction at a distance $s = \SI{1.6}{m
 
 \needspace{16\baselineskip}
 %======================================================================
-\section{The board under test: step by step}
+\section{The field of the board: step by step}
 \label{sec:case9}
 
 \subsection{The curls in full}
@@ -391,7 +391,7 @@ In decibels the field is the sum of three numbers: the reading, the antenna fact
 \]
 The measurement is correct. A factor of \SI{13}{dB/m} at \SI{30}{MHz} means a gain of \SI{-13}{dBi}: the usual test antenna is much shorter than half of the \SI{10}{m} wavelength and is a poor antenna. This is known and included in the calibration.
 
-\textbf{Conclusion.} The wall, the slot and the board are excluded. One route is left: the currents on the leads and the cable. That is Lecture~10.
+\textbf{Conclusion.} The wall, the slot and the board are negligible paths. Lecture~10 calculates the fourth path, the currents on the leads and the cable.
 
 %======================================================================
 \section{Summary}
@@ -407,13 +407,13 @@ The measurement is correct. A factor of \SI{13}{dB/m} at \SI{30}{MHz} means a ga
 
 \plainsection{Reflection}
 
-\reflect{The first estimate was wrong by 60 dB. Was it useless?}{No. It showed what a current of \SI{10}{mA} \emph{could} do, and so how important the return current is. A good estimate gives you the right question. The error was not in the formula but in the model: a trace never exists alone.}
+\reflect{The first estimate and the final result differ by 60 dB. What does the estimate show?}{It shows the field of a current of \SI{10}{mA} without its return, and therefore how important the return current is. The formula is the same in both cases. The difference is in the model: the second model includes the return current.}
 
 \reflect{A direct current produces a magnetic field at a distance. Why does it not radiate?}{Its field falls as $1/r^2$ or faster, and there is no electric field that belongs to it. No energy flows outwards. Radiation needs a change, because only a change has to be communicated to distant points, and this takes time.}
 
 \reflect{The radiation resistance of our trace is 0.18 ohms. Where would you measure it with an ohmmeter?}{Nowhere. It is not a material property. It describes the power that leaves the circuit for good. An ohmmeter uses direct current, which does not radiate.}
 
-\reflect{Which of the four routes had you suspected in Lecture 6, and what changed your mind?}{Look at the kind of evidence: a calculation excluded the wall; a calculation backwards made the slot unlikely; the field of the board excluded both the board and the slot. Each step was simple. The order of the steps made the argument strong. The same method is useful in a laboratory report.}
+\reflect{Which evidence do we have for each of the four paths?}{Look at the kind of evidence: one calculation shows that the wall is negligible; a calculation from the measured field back to the board shows that the slot is probably a minor path; the calculated field of the board shows that both the board and the slot are negligible. Each step is simple. The same method is useful in a laboratory report.}
 
 \plainsection{Exam practice}
 \examintro

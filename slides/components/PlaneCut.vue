@@ -20,7 +20,7 @@ const on = (i: number) => isPrintMode.value || props.clicks >= i
     <svg ref="svg" viewBox="0 0 520 336" role="img" aria-label="Return current of a trace over three planes. Over a solid plane it flows straight, 15 millivolts. A slot 1.5 inches long forces it around the slot, 75 millivolts. A row of separate holes lets it pass between the holes, 15 millivolts.">
       <g v-for="(r, i) in rows" :key="r.t" class="row" :class="{ on: on(i) }" :transform="`translate(0 ${r.y})`">
         <text x="6" y="16" class="t">{{ r.t }}</text>
-        <rect x="4" y="24" width="420" height="80" rx="9" fill="rgb(242 210 92 / 24%)" stroke="var(--ink)" stroke-width="2.2" />
+        <rect x="4" y="24" width="420" height="80" fill="rgb(242 210 92 / 24%)" stroke="var(--ink)" stroke-width="2.2" />
         <rect v-if="i === 1" x="207" y="36" width="14" height="50" rx="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2" />
         <template v-if="i === 2"><circle v-for="c in [36, 50, 76, 90]" :key="c" cx="214" :cy="c" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" /></template>
         <path d="M28 52H400" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" />

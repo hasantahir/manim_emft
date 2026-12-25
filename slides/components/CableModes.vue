@@ -26,7 +26,6 @@ const wave = (y: number, a: number) => Array.from({ length: 61 }, (_, i) => `${i
       </g>
       <text x="140" y="262" text-anchor="middle" class="t">two wires of the cable</text>
       <g v-for="(r, i) in [{ y: 62, l: 'field of wire 1', a: 21 }, { y: 158, l: 'field of wire 2', a: 21 * s }, { y: 262, l: hide ? 'sum: ?' : common ? 'sum: twice as large' : 'sum: 1600 times smaller', a: common ? 42 : 0 }]" :key="i">
-        <rect x="280" :y="r.y - (i === 2 ? 48 : 32)" width="276" :height="i === 2 ? 96 : 64" rx="8" fill="var(--ink)" opacity="0.05" />
         <path v-if="!(i === 2 && hide)" :d="wave(r.y, r.a)" fill="none" :stroke="i === 2 ? 'var(--ink)' : 'var(--e-field)'" :stroke-width="i === 2 ? 5 : 3.6" />
         <text x="550" :y="r.y - (i === 2 ? 55 : 39)" text-anchor="end" class="t">{{ r.l }}</text>
       </g>

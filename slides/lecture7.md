@@ -8,7 +8,7 @@ info: |
 block: 4
 text: large
 lectureTag: 'ENG3023 · Lecture 7'
-parts: ['Boundary conditions', 'Laplace and images', 'Finite regions']
+parts: ['Boundary conditions', "Laplace's equation and images", 'Finite regions']
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -28,24 +28,24 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Boundary value <span>problems</span></h1>
+<h1 class="cv-title">Boundary value problems</h1>
 
-<div class="cv-sub">Lecture 7: Where does the return current of a trace flow?</div>
+<div class="cv-sub">Lecture 7: Laplace's equation, the method of images and return currents</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
-OUTLINE (50 minutes). Two questions. Where does the return current flow in the ground plane of our board? And if the plane is not solid, how do we calculate the field?
+OUTLINE (50 minutes). The example of this lecture is the return current in the ground plane of our board: first for a solid plane, then for a plane with a slot.
 
-- 0:00 to 0:01  The case so far.
-- 0:01 to 0:04  Question 1: students sketch the return current at two frequencies.
+- 0:00 to 0:01  Review of the emission paths.
+- 0:01 to 0:04  Exercise: students sketch the return current at two frequencies.
 - 0:04 to 0:09  Boundary conditions: the normal components, dielectrics and metals.
-- 0:09 to 0:18  Laplace's equation, images, and a vote on the image of a current.
+- 0:09 to 0:18  Laplace's equation, images, and a poll on the image of a current.
 - 0:18 to 0:26  The return current density; students compare it with their sketch and calculate a four-layer board.
-- 0:26 to 0:29  Question 2: the plane is cut.
+- 0:26 to 0:29  A slot in the ground plane.
 - 0:29 to 0:34  Experiment with a resistive sheet: images are not exact here.
 - 0:34 to 0:46  Separation of variables, finite differences, a grid with one point, animation.
-- 0:46 to 0:50  Summary and the question for Lecture 8.
+- 0:46 to 0:50  Summary and the topic of Lecture 8.
 
 The tangential boundary conditions were derived in Lecture 6.
 The capacitance of a coaxial cable is a worked example after the closing slide, for students to do at home. Revision 1 uses it.
@@ -56,16 +56,15 @@ If time runs short, show only the result of the separation of variables.
 glow: left
 ---
 
-<div class="eyebrow">The case so far · Routes out of the enclosure</div>
+<div class="eyebrow">Introduction</div>
 
-# The circuit board is the next route to test
+# Emission paths of the enclosure
 
-<Routes class="mt-5" :states="['out', 'unlikely', 'now', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Where do they flow?', '']" />
+<Routes class="mt-5" :states="['out', 'unlikely', 'now', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Lectures 7 and 9', 'Lecture 10']" />
 
 <!--
 Clock 0:00 to 0:01 (1 min).
-Ask for the verdicts before you read them out. We take the board first, because we designed it and know its current.
-Do not point to the last row. It stays open until Lecture 10.
+Review the two results of Lecture 6. We continue with the board, because we designed it and know its current. This lecture finds where the return current flows; Lecture 9 calculates the field.
 Then one point that students found unclear last time, if there is one.
 -->
 
@@ -74,9 +73,9 @@ glow: right
 class: task
 ---
 
-<div class="eyebrow">Question 1 · A two-layer board · On your own, 2 minutes</div>
+<div class="eyebrow">Introduction · On your own, 2 minutes</div>
 
-# Which way does the current return?
+# Exercise: return current in a ground plane
 
 <div class="grid grid-cols-2 gap-12 mt-5 px-6">
 <ReturnPath mode="ask" title="1 kHz" />
@@ -100,8 +99,8 @@ Below the trace is a solid copper **ground plane**. The current must return to t
 Clock 0:01 to 0:04 (3 min): 1 to explain, 2 to sketch.
 We look at the board from above. The trace is on the top side, the plane covers the whole bottom side.
 Every current returns to its source. The circuit diagram shows only a ground symbol and does not say where.
-Do not give the answer now. They compare the sketch with the calculation at minute 22, so they must keep it.
-The answer needs two tools: the boundary conditions at a metal surface, and the method of images.
+Tell students to keep the sketch. They compare it with the calculation at minute 22.
+The calculation needs two tools: the boundary conditions at a metal surface, and the method of images.
 -->
 
 ---
@@ -109,9 +108,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Boundary conditions · All four conditions</div>
+<div class="eyebrow">Boundary conditions</div>
 
-# Surface charge makes the normal D jump
+# Boundary conditions for tangential and normal fields
 
 <img :src="'figures/lecture7/pillbox.svg'" class="fig mt-1" style="height: 165px" alt="An interface between medium 1 and medium 2 with surface charge rho_s. A Gaussian pillbox and thin rectangular Amperian loop straddle the boundary as height delta h shrinks to zero.">
 
@@ -139,9 +138,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Boundary conditions · Dielectrics and conductors</div>
+<div class="eyebrow">Boundary conditions</div>
 
-# E meets metal at right angles, H runs along it
+# Dielectric and conducting boundaries
 
 <div class="grid grid-cols-2 gap-8 mt-3 items-start">
 <div>
@@ -193,9 +192,9 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Laplace and images · Laplace's equation</div>
+<div class="eyebrow">Laplace's equation and images</div>
 
-# The boundaries alone fix the potential
+# Poisson's and Laplace's equations
 
 <div class="muted" text-base mt-1>
 
@@ -206,7 +205,7 @@ With $\vec{E} = -\nabla V$, Gauss's law becomes **Poisson's equation** $\nabla^2
 <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-2 items-center">
 <div>
 <img :src="'figures/lecture7/laplace-surface.svg'" class="fig" style="width: 430px" alt="The potential between two electrodes and a frame at zero volts, drawn as a height in 3D. It rises smoothly to the first electrode and falls smoothly to the second, without any other peak or valley. A ring marks points at equal distance from a dot; the average potential on the ring equals the potential at the dot.">
-<div class="math text-center" text-base mt-1>
+<div class="math" text-base mt-1>
 
 Height: the potential $V(x, y)$
 
@@ -244,9 +243,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Laplace and images · The method of images</div>
+<div class="eyebrow">Laplace's equation and images</div>
 
-# An image charge can replace the plane
+# The method of images
 
 <img :src="'figures/lecture7/images.svg'" class="fig mt-2" style="height: 225px" alt="Left: field lines from a charge +q end at right angles on a grounded plane, whose colour shows the induced charge, largest directly below q. Right: the plane is replaced by an image charge -q, and the field lines above the plane are identical.">
 
@@ -284,17 +283,17 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Laplace and images · Images of charges and currents</div>
+<div class="eyebrow">Laplace's equation and images · Poll</div>
 
-# Which way is the image current?
+# Images of charges and currents
 
 ::right::
 
-<div class="label">What to watch</div>
+<div class="label">In the video</div>
 
 With the image charge, $\vec{E}$ meets the plane at **right angles** everywhere.
 
-<div class="label" mt-4>Vote</div>
+<div class="label" mt-4>Poll</div>
 
 A trace above the plane carries $+I$. Its **image current** flows the
 
@@ -307,8 +306,8 @@ Only then is $\vec{H}$ **parallel** to the metal.
 </div>
 
 <!--
-Clock 0:15 to 0:18 (3 min): 1 for the video, 1 for the vote, 1 for the answer.
-Play once without talking. Then the vote.
+Clock 0:15 to 0:18 (3 min): 1 for the video, 1 for the poll, 1 for the answer.
+Play once without talking. Then the poll.
 The reason: the current is moving charge. The image of a positive charge that moves to the right is a negative charge that moves to the right, which is a current to the left.
 The second check is the boundary condition: at the plane the vertical parts of H from the trace and from the image must cancel, because the normal B is zero at the metal.
 -->
@@ -317,12 +316,11 @@ The second check is the boundary condition: at the plane the vertical parts of H
 part: 2
 glow: right
 clicks: 3
-transition: view-transition
 ---
 
-<div class="eyebrow">Laplace and images · Return current density</div>
+<div class="eyebrow">Laplace's equation and images</div>
 
-# The height of the trace sets the return path
+# Return current density
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-8 items-center">
 <div class="deriv stack">
@@ -352,7 +350,7 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 </div>
 <div v-click="3" class="dcheck">
 
-**Result:** $50\%$ of the return current flows within $|x| \le h$, and <span class="carry font-bold">80%</span> within $|x| \le 3h$.
+**Result:** $50\%$ of the return current flows within $|x| \le h$, and $80\%$ within $|x| \le 3h$.
 
 </div>
 </div>
@@ -368,26 +366,12 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 </div>
 
 <!--
-Clock 0:18 to 0:21 (3 min).
+Clock 0:18 to 0:22 (4 min).
 Line 1 uses Ampère's law for the trace and for its image. Line 2 is the boundary condition of the metal surface.
 This holds at high frequency, when the current takes the path of least inductance. At low frequency it takes the path of least resistance and spreads out.
 For Lab 1: far from the trace, J(x)/J(0) is close to (h/x) squared (Ott, section 10.6.1).
+Three heights on each side of the trace make a strip six heights wide. The width depends only on the height of the trace.
 Reading: Ott (2009) section 10.6, pp. 391 to 409.
--->
-
----
-layout: hero
-chrome: false
----
-
-<h1 class="hero-title"><span class="hero-num carry">80<small>%</small></span> of the return current stays within three trace heights</h1>
-
-<div class="hero-sub">Only the height of the trace sets the width of its return path.</div>
-
-<!--
-Clock 0:21 to 0:22 (1 min).
-Ask before you go on: how wide is that on our board, with the trace 1.6 mm above the plane? The next slide gives the number.
-Three heights on each side of the trace, so six heights in total.
 -->
 
 ---
@@ -397,9 +381,9 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Question 1 · The answer · On your own, 3 minutes</div>
+<div class="eyebrow">Laplace's equation and images · On your own, 3 minutes</div>
 
-# At 30 MHz it follows the trace
+# Exercise: width of the return current
 
 <div class="grid grid-cols-[1fr_1fr_1.05fr] gap-7 mt-4 items-end">
 <ReturnPath mode="low" title="1 kHz: least resistance" />
@@ -418,7 +402,7 @@ Our two-layer board: $h = 1.6\ \text{mm}$, so $80\%$ flows in a strip $9.6\ \tex
 <div>
 <div class="try" text-lg>
 
-**1.** Correct your sketch.  **2.** With $h = 0.2\ \text{mm}$, how wide is the strip for $80\%$?
+**1.** Compare with your sketch.  **2.** With $h = 0.2\ \text{mm}$, how wide is the strip for $80\%$?
 
 </div>
 <div v-click="1" class="mt-3" text-xl>
@@ -431,10 +415,9 @@ $2 \times 3h = \mathbf{1.2\ mm}$, eight times narrower
 
 <!--
 Clock 0:22 to 0:26 (4 min): 3 for the task, 1 together.
-Many draw the short path at both frequencies. Ask who had to change the sketch, and why.
+Many students draw the short path at both frequencies. Discuss why the path depends on frequency: least resistance at low frequency, least inductance at high frequency.
 Between the two cases the path changes gradually, somewhere between a few kilohertz and some hundred kilohertz for a board like this.
 Current that returns directly below the trace encloses a very small area. Lecture 9 calculates how much less this pair radiates than the trace alone.
-This answers question 1.
 -->
 
 ---
@@ -443,40 +426,44 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Question 2 · A slot in the ground plane</div>
+<div class="eyebrow">Laplace's equation and images</div>
 
-# What if the plane is cut?
+# Slot in a ground plane
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
 <PlaneCut :clicks="$clicks" />
 <div>
-<div class="label">Ott’s test board, across 1 inch of plane</div>
-<div v-click="1">
-<div class="big-number mt-2" style="font-size: 3.6rem; color: var(--accent-text)"><CountUp :value="5" :on="$clicks >= 1" /> times</div>
-<div text-lg font-bold mt-1>the voltage (+14 dB) with a slot</div>
-</div>
 
-<div v-click="3" class="mt-7" text-lg>
+Voltages measured by Ott across $1$ inch of the ground plane of a test board.
 
-**Rule:** never route a fast signal across a gap in its ground plane.
+<div v-click="1" class="mt-4">
 
-<div class="mt-4">
-
-A cut plane has **no simple image**. How do we calculate its field?
+**With a slot** the current flows round it. The voltage is $5$ times larger ($+14\ \text{dB}$).
 
 </div>
+<div v-click="2" class="mt-4">
+
+**With separate holes** the current passes between them.
+
+</div>
+<div v-click="3" class="mt-4">
+
+**Design guideline:** route fast signals over an unbroken ground plane.
+
+A plane with a slot has no simple image, so its field needs a method for finite regions.
+
 </div>
 </div>
 </div>
 
 <!--
 Clock 0:26 to 0:29 (3 min).
-One click per plane. Ask for a guess before the slot appears.
+One click per plane. Ask students for an estimate before the slot appears.
 These are measured values from Ott's test board, with a 10 MHz clock with 3 ns edges. They are not values of our board: there the voltage depends on the current. The ratio is the point. One inch is 25.4 mm.
 A row of vias or connector pins whose clearances touch each other is a slot. Leave copper between the holes.
-Keep the number 75 mV in mind; the voltage across a cut plane returns later in the course. Do not say where.
+Lecture 10 uses the 75 mV again as a source of current on a cable.
 Reading: Ott (2009) sections 16.1 to 16.3, Table 16-1; Sevgi (2017) section 10.6.
-Then the second question. Images need an infinite plane. Real boards have edges, slots and connectors.
+Images need an infinite plane. Real boards have edges, slots and connectors.
 -->
 
 ---
@@ -486,13 +473,13 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Finite regions · Experiment</div>
+<div class="eyebrow">Finite regions · Poll</div>
 
-# Where is the potential 5 V?
+# Experiment: potential on a resistive sheet
 
-<div class="say small" mt-4>
+<div class="mt-4">
 
-On a resistive sheet, a small dot is at $10\ \text{V}$ and a bar $10\ \text{cm}$ away is at $0\ \text{V}$. Where between them is the potential <span class="mark">5 V</span>?
+On a resistive sheet, a small dot is at $10\ \text{V}$ and a bar $10\ \text{cm}$ away is at $0\ \text{V}$. Where between them is the potential $5\ \text{V}$?
 
 </div>
 
@@ -524,7 +511,7 @@ The potential falls steeply near a small electrode. The image solution leaves ou
 
 <!--
 Clock 0:29 to 0:34 (5 min).
-Vote first, then measure with a multimeter under the visualiser and move the probe until it shows 5 V.
+Poll first, then measure with a multimeter under the visualiser and move the probe until it shows 5 V.
 Kit: Velostat sheet 280 x 210 mm with a copper-tape bar and a 4 mm silver dot, bench supply at 10 V, multimeter. Have a photographed sheet with the 2, 5 and 8 V lines as a fallback.
 Current in a thin sheet obeys Laplace's equation, so the sheet is an analogue computer for this problem.
 With images: V is proportional to ln(r2/r1), and 5 V needs r2/r1 = sqrt(2d/a), about 10 for a dot radius of 2 mm.
@@ -537,9 +524,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Finite regions · Separation of variables</div>
+<div class="eyebrow">Finite regions</div>
 
-# Flat sides allow an exact series solution
+# Separation of variables
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-7 mt-2 items-start">
 <div>
@@ -607,9 +594,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Finite regions · Finite differences</div>
+<div class="eyebrow">Finite regions</div>
 
-# Each grid point averages its neighbours
+# Finite-difference method
 
 <div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
 <div>
@@ -674,26 +661,26 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Finite regions · Exercise · On your own, 1 minute</div>
+<div class="eyebrow">Finite regions · On your own, 1 minute</div>
 
-# How good is a grid with one point?
+# Exercise: a grid with one point
 
-<div class="grid grid-cols-[1fr_1.35fr] gap-12 mt-5 items-center">
+<div class="grid grid-cols-[1fr_1.35fr] gap-12 items-start">
 <div>
-<img :src="'figures/lecture7/one-node.svg'" class="fig" style="height: 325px" alt="A square metal channel. The lid is at 10 volts and the other three sides are at 0 volts. A grid with one point in the centre connects to the middle of each side.">
+<img :src="'figures/lecture7/one-node.svg'" class="fig" style="height: 300px" alt="A square metal channel. The lid is at 10 volts and the other three sides are at 0 volts. A grid with one point in the centre connects to the middle of each side.">
 </div>
 <div>
 <div text-lg>
 
-A square channel has its lid at $10\ \text{V}$ and its other sides at $0\ \text{V}$. The grid has **one** point. What is its potential?
+The lid of a square channel is at $10\ \text{V}$, the other sides at $0\ \text{V}$. **Find $V$ at the grid point.**
 
 </div>
-<Predict class="mt-3" :options="['5 V', '3.3 V', '2.5 V']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict class="mt-1" :options="['5 V', '3.3 V', '2.5 V']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 <div v-click="1" class="mt-4">
 
 $V = \tfrac14(10 + 0 + 0 + 0) = 2.5\ \text{V}$. The series solution gives the **same** value.
 
-Nearer the lid, a grid needs more points: $5.27\ \text{V}$ with $3 \times 3$, $5.36\ \text{V}$ with $7 \times 7$, and $5.41\ \text{V}$ exactly.
+Halfway to the lid, $3 \times 3$ points give $5.27\ \text{V}$. The exact value is $5.41\ \text{V}$.
 
 </div>
 </div>
@@ -701,7 +688,7 @@ Nearer the lid, a grid needs more points: $5.27\ \text{V}$ with $3 \times 3$, $5
 
 <!--
 Clock 0:42 to 0:44 (2 min): 1 alone, 1 together.
-The second point is halfway from the centre to the lid.
+The second point is halfway from the centre to the lid. A grid of 7 by 7 points gives 5.36 V there.
 Everyone can do this calculation: it is the average of four numbers.
 Why is one point exact in the centre? Add four such channels, each with a different side at 10 V. Together all sides are at 10 V, so the potential is 10 V everywhere, and each channel gives a quarter. Uniqueness again.
 Elsewhere the grid is only an approximation. Close to the lid the field changes quickly, so we need more points there.
@@ -714,13 +701,13 @@ video: /videos/part4/P4-36-LaplaceRelaxation.mp4
 vtitle: Iterative solution on a finite-difference grid
 ---
 
-<div class="eyebrow">Finite regions · Iterative solution</div>
+<div class="eyebrow">Finite regions</div>
 
-# A computer repeats the average until it settles
+# Iterative solution
 
 ::right::
 
-<div class="label">What to watch</div>
+<div class="label">In the video</div>
 
 Every point starts at zero and becomes the average of its neighbours, again and again, until it reaches the **series solution**.
 
@@ -731,7 +718,7 @@ They solve Maxwell's equations on a grid or mesh in the same way (CST, Ansys HFS
 <!--
 Clock 0:44 to 0:46 (2 min).
 Play once without talking. Any starting values lead to the same result, because the solution is unique.
-A plane with a slot at 30 MHz needs Maxwell's equations on the grid, not Laplace's equation, but the principle is the same. This answers question 2.
+A plane with a slot at 30 MHz needs Maxwell's equations on the grid, not Laplace's equation, but the principle is the same.
 Always compare a field solver with a case that you can calculate, such as the return current of today.
 CST uses finite differences, HFSS finite elements, and FEKO currents on surfaces.
 Reading: Paul et al. Ch. 7, section 7.8.
@@ -742,36 +729,43 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Summary · Return current of a trace</div>
+<div class="eyebrow">Finite regions</div>
 
-# At 30 MHz, signal and return stay together
+# Summary
 
-<div class="bento">
-<div class="tile half night"><div class="k">Where does the current return at 30 MHz?</div><div class="n">80<small>%</small></div><div class="d">within three heights of the trace. At 1 kHz it takes the short path.</div></div>
-<div class="tile half"><div class="k">What if the plane is cut?</div><div class="n">5<small>×</small></div><div class="d">the voltage on Ott’s test board: the current flows round the slot.</div></div>
-<div class="tile"><div class="k">Infinite plane</div><div class="d">Use images</div></div>
-<div class="tile"><div class="k">Flat sides</div><div class="d">Use a series</div></div>
-<div class="tile"><div class="k">Any shape</div><div class="d">Use a grid</div></div>
-</div>
+<div class="grid grid-cols-[1.25fr_1fr] gap-12 mt-3 items-start">
+<div>
 
-<div class="say small mt-4 text-center">
-
-On our board, signal and return stay <span class="mark">close together</span>. How much field is left?
+| Return current | Result |
+|---|---|
+| At $30\ \text{MHz}$ | $80\%$ within three heights of the trace |
+| At $1\ \text{kHz}$ | Path of least resistance |
+| Plane with a slot | Five times the voltage, on Ott's test board |
 
 </div>
+<div>
 
-<div class="mt-2 text-center" text-lg>
+| Region | Method |
+|---|---|
+| Infinite plane | Method of images |
+| Rectangular boundary | Separation of variables |
+| Any shape | Finite differences |
 
-**You can now** predict where a return current flows and choose a method to calculate a field.
+</div>
+</div>
+
+<div class="mt-8">
+
+**Learning outcome:** predict the path of a return current, and choose a method to calculate a static field.
 
 </div>
 
 <!--
 Clock 0:46 to 0:49 (3 min).
-Ask for the two answers before you show them. Then ask: which of the three methods would you use for a trace close to the edge of a board? A grid.
+Ask: which of the three methods would you use for a trace close to the edge of a board? A grid.
 The voltages are Ott's measured values with fast clock edges. They show the ratio; on our board the values depend on the current.
 Three results to remember: E is perpendicular to metal and the surface current is n cross H; 80 percent of the return current is within three heights; Laplace's equation makes each point the average of its neighbours.
-The board stays on the list of open routes. Lecture 9 calculates the field that is left.
+Lecture 9 calculates the field of the signal current and its return current together.
 -->
 
 ---
@@ -779,16 +773,18 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 7 · The next question</div>
+<div class="cv-kicker">ENG3023 · Lecture 7</div>
 
-<h1 class="cv-title">Why is <span>38%</span> of the radio’s power reflected?</h1>
+<h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 8: the Smith chart and impedance matching, for the one antenna on our board that should radiate</div>
+<div class="cv-sub">Lecture 8: The Smith chart and matching</div>
+
+<div class="cv-by">Reflection coefficient on the Smith chart, and a matching network for the 2.4 GHz radio</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
-The board also carries a 2.4 GHz radio, and its antenna radiates only part of the power it receives. Lecture 8 leaves the 30 MHz fault for a week and looks at this antenna. Lecture 9 returns to the fault.
+The board also carries a 2.4 GHz radio, and its antenna radiates only part of the power it receives. Lecture 8 looks at this antenna. Lecture 9 returns to the 30 MHz field of the board.
 -->
 
 ---
@@ -915,13 +911,14 @@ $$E_r = -\frac{dV}{dr} = \frac{V_0}{r\ln(b/a)}, \qquad Q' = \varepsilon E_r(a)\c
 Not part of the 50 minutes. Students work through it at home; the steps are also in the Lecture 7 handout.
 Revision 1 has a problem of this kind, so point students to this slide.
 The dielectric of the cable holds no free charge, so Laplace's equation applies.
-The recipe is always the same: write the equation in suitable coordinates, integrate, use the boundary values, differentiate to get E, then find the charge.
+The steps are always the same: write the equation in suitable coordinates, integrate, use the boundary values, differentiate to get E, then find the charge.
 Lecture 10 uses the capacitance between a cable and its surroundings.
 -->
 
 ---
 part: 3
 glow: bottom
+glowOpacity: 0
 ---
 
 <div class="eyebrow">Backup · Live notebook</div>

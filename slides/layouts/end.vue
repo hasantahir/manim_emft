@@ -14,8 +14,9 @@
 
 <style scoped>
 .end-layout { user-select: text; }
-.end-layout :deep(.cv-title) { font-size: 64px !important; text-wrap: balance; }
-.end-layout :deep(.cv-sub) { margin-top: 18px; font-size: 22px; }
+.end-layout :deep(.cv-title) { font-size: 44px !important; }
+.end-layout :deep(.cv-sub) { margin-top: 18px; font-size: 24px; }
+.end-layout :deep(.cv-by) { font-size: 18px; }
 
 .cover-body {
   position: absolute;

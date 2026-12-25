@@ -2,7 +2,7 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 2}{Maxwell's Equations in Integral Form}{Why circuits couple without touching}
+\handouttitle{Lecture 2}{Maxwell's Equations in Integral Form}{Gauss, Ampère, Faraday, and the coupling between cables}
 
 \begin{outcomes}
   \item Name the four field quantities and two source quantities, their units, and the constitutive relations that link them.
@@ -18,11 +18,11 @@
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
 Each time the motor of our controller starts, the \SI{3.3}{V} signal of the sensor shows a voltage pulse. The motor lead and the sensor lead run side by side for \SI{1.5}{m}, \SI{5}{cm} apart. The two wires of the sensor lead are \SI{1}{cm} apart. The motor current changes by \SI{20}{A} in \SI{0.5}{\micro s}. No component connects the two leads, and the circuit diagram shows nothing between them.
 
-\textbf{How large is the voltage induced in the sensor lead?} A natural guess is a few millivolts. The answer, derived in Section~\ref{sec:case2}, is \SI{2.2}{V}, two thirds of the signal itself. Two of Maxwell's four laws are enough to find it: Ampère's law gives the magnetic field of the motor current, and Faraday's law gives the voltage from the changing flux.
+\textbf{How large is the voltage induced in the sensor lead?} The answer, derived in Section~\ref{sec:case2}, is \SI{2.2}{V}, two thirds of the signal itself. Two of Maxwell's four laws are enough to find it: Ampère's law gives the magnetic field of the motor current, and Faraday's law gives the voltage from the changing flux.
 
 %======================================================================
 \section{Fields, sources and materials}
@@ -509,7 +509,7 @@ A grounded screen round the sensor lead is not in the table. It stops the \emph{
 
 \reflect{A result of zero for a closed-path integral: does it mean that there is no field?}{No. Round a pair of wires with currents $I$ and $-I$ the circulation of $\Hv$ is zero, but the field between the wires is not. The integral tells us about the enclosed current. This is why a current clamp around a whole cable measures only the common-mode current, a fact that Lecture~10 uses.}
 
-\reflect{Which assumption in this lecture would you check first in a real product?}{The infinite straight wire is good here, because \SI{1.5}{m} is much longer than \SI{5}{cm}. The missing return current is the weak point. In a real installation the current comes back somewhere, and its position decides whether the answer is \SI{2.2}{V} or \SI{0.3}{V}.}
+\reflect{Which assumption in this lecture would you check first in a real product?}{The infinite straight wire is good here, because \SI{1.5}{m} is much longer than \SI{5}{cm}. The model has no return current, so this is the assumption to check first. In a real installation the current comes back somewhere, and its position decides whether the answer is \SI{2.2}{V} or \SI{0.3}{V}.}
 
 \plainsection{Exam practice}
 \examintro

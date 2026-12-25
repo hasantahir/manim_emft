@@ -8,7 +8,7 @@ info: |
 block: 2
 text: large
 lectureTag: 'ENG3023 · Lecture 3'
-parts: ['Limits of circuit theory', 'Fields at a point', 'Phasors and materials']
+parts: ['Limits of circuit theory', 'Divergence and curl', 'Phasors and materials']
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -28,21 +28,21 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Maxwell's equations, <span>Part 2</span></h1>
+<h1 class="cv-title">Maxwell's equations, Part 2</h1>
 
-<div class="cv-sub">Lecture 3: When does a circuit diagram stop being valid?</div>
+<div class="cv-sub">Lecture 3: limits of circuit theory, the point form, and phasors</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
-OUTLINE (50 minutes). The whole lecture answers one question: when does a circuit diagram stop being valid?
+OUTLINE (50 minutes). The lecture starts from the limits of circuit theory and then introduces the point form of the laws.
 
-- 0:00 to 0:02  The case so far: the diagram did not show the 2.2 V.
-- 0:02 to 0:05  The question: one trace at three frequencies. Vote.
-- 0:05 to 0:19  Kirchhoff's voltage law from Faraday's law; two voltmeters; the trace and the capacitor at 30 MHz. This answers the question for our board.
-- 0:19 to 0:38  Where no diagram works we need the fields at each point: divergence, curl, experiment with compasses, the four laws. Students match them to effects in the product.
+- 0:00 to 0:02  Review: a circuit diagram does not show the mutual inductance of Lecture 2.
+- 0:02 to 0:05  One trace at three frequencies, with a poll.
+- 0:05 to 0:19  Kirchhoff's voltage law from Faraday's law; two voltmeters; the trace and the capacitor at 30 MHz.
+- 0:19 to 0:38  At high frequencies we need the fields at each point: divergence, curl, experiment with compasses, the four laws. Students match them to effects in the product.
 - 0:38 to 0:47  Phasors; two kinds of current; which materials conduct at 30 MHz.
-- 0:47 to 0:50  Summary and the question for Lecture 4.
+- 0:47 to 0:50  Summary and the topic of Lecture 4.
 
 Kirchhoff's law needs only the integral form of Lecture 2, so it comes first. Divergence and curl follow when they are needed.
 If time runs short, show the two integral theorems without the derivation that follows; the steps are in the handout.
@@ -52,33 +52,30 @@ If time runs short, show the two integral theorems without the derivation that f
 glow: left
 ---
 
-<div class="eyebrow">The case so far · Results of lectures 1 and 2</div>
+<div class="eyebrow">Introduction</div>
 
-# The circuit diagram did not show this voltage
+# Review: induced voltage in the sensor lead
 
 <div class="grid grid-cols-[1.4fr_1fr] gap-10 mt-5 items-center">
 <div>
 <img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 285px" alt="The motor lead, carrying a current that changes by 20 A in 0.5 microseconds, runs parallel to the sensor lead for 1.5 m at a distance of 5 cm. The sensor lead and its return form a loop 1 cm wide. Blue crosses show the magnetic flux passing into the loop.">
 </div>
 <div>
-<div class="big-number" style="font-size: 4.6rem; color: var(--e-field)"><CountUp :value="2.2" :digits="1" /> V</div>
-<div text-xl font-bold mt-1>in the sensor lead, from the motor current</div>
 
-<div class="facts mt-6">
+The motor current of Lecture 2 induces $2.2\ \text{V}$ in the sensor lead.
 
-- **Cause:** a mutual inductance of $55\ \text{nH}$
-- **On the diagram:** two separate wires
-- **Still open:** the clock is $8\ \text{dB}$ over the limit at $30\ \text{MHz}$
+- **Origin:** a mutual inductance of $55\ \text{nH}$
+- **On the circuit diagram:** two separate wires
 
-</div>
+This lecture shows which effects a circuit diagram leaves out, and at which frequencies they become important.
+
 </div>
 </div>
 
 <!--
 Clock 0:00 to 0:02 (2 min).
-Ask what the circuit diagram shows for the two leads: nothing between them. The effect was real all the same.
-Slower clock edges gave 5.5 dB, which is not enough for the 8 dB of Lecture 1. That problem stays open.
-Today's question follows: what else does a diagram leave out, and when does that matter?
+Ask what the circuit diagram shows for the two leads: no connection between them.
+Slower clock edges gave 5.5 dB of the 8 dB that we need (Lecture 1). Later lectures return to this.
 Then one point that students found unclear last time, if there is one.
 -->
 
@@ -88,15 +85,15 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The question · A board trace</div>
+<div class="eyebrow">Introduction · Poll</div>
 
-# When is a trace just a line?
+# Voltage along a board trace
 
 <div class="grid grid-cols-[1.5fr_1fr] gap-9 mt-4 items-center">
 <TraceWave :notes="$nav.isPrintMode || $clicks >= 1" />
 <div text-lg>
 
-The circuit diagram shows this trace as a line: one voltage, no impedance.
+A circuit diagram shows this trace as a line: one voltage, no impedance.
 
 **At which frequencies is that a good model?**
 
@@ -108,7 +105,7 @@ The circuit diagram shows this trace as a line: one voltage, no impedance.
 
 <!--
 Clock 0:02 to 0:05 (3 min).
-Vote by hand, write the three numbers on the board, and go on without a click. We return to the vote at minute 15.
+Poll by show of hands, write the three numbers on the board, and go on without a click. We return to the poll at minute 14.
 Many people choose the first two, because the figure shows almost no change along the trace at 30 MHz.
 Read the figure: the wavelengths are to scale. The time is slowed by a different factor in each row, so that all three move at the same speed on the screen.
 At 1 GHz the trace is about 0.9 wavelengths long on the board, so one voltage cannot describe it.
@@ -122,9 +119,9 @@ glow: left
 clicks: 3
 ---
 
-<div class="eyebrow">Limits of circuit theory · Kirchhoff's voltage law from Faraday's law</div>
+<div class="eyebrow">Limits of circuit theory</div>
 
-# Every real loop has a hidden inductance
+# Kirchhoff's voltage law from Faraday's law
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-9 mt-3 items-center">
 <HiddenLoop :clicks="$clicks" />
@@ -170,13 +167,13 @@ $$\ell \ll \lambda \ \text{ and }\ L_s\frac{di}{dt} \approx 0 \;\implies\; \sum 
 
 <div v-click="3" class="dcheck mt-3">
 
-**Two checks.** If $L_s\,di/dt$ is not small, add an inductor. For $\ell$ near $\lambda$, no diagram works.
+**Two conditions to check:** if $L_s\,di/dt$ is not small, add an inductor to the circuit. If $\ell$ is close to $\lambda$, use the field equations.
 
 </div>
 
 <!--
 Clock 0:05 to 0:09 (4 min).
-Circuit theory is not wrong. It is what Maxwell's equations give for a small, slow circuit.
+Circuit theory is the result of Maxwell's equations for a small, slow circuit.
 Click 1: walk round the loop with the current. Click 2: the current makes flux through the loop, and the flux changes.
 Ls stands for the stray inductance of the loop. It is on no diagram, exactly like the mutual inductance of the two leads.
 A common working rule for the length is one tenth of a wavelength.
@@ -187,9 +184,9 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Limits of circuit theory · Voltage and the integration path</div>
+<div class="eyebrow">Limits of circuit theory</div>
 
-# Two correct meters can disagree
+# Voltage and the integration path
 
 <div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -219,11 +216,11 @@ An oscilloscope also reads the flux through its **probe and ground lead**. Keep 
 
 <!--
 Clock 0:09 to 0:11 (2 min).
-Ask before you explain: which meter is wrong? Neither.
+Ask before you explain: which meter shows the correct voltage? Both do.
 Work through the numbers: the electromotive force is 1 V, the total resistance is 1000 ohm, so the current is 1 mA. It flows from B to A through the 100 ohm resistor and from A to B through the 900 ohm resistor.
 Each meter measures the integral of E along its own leads. The paths on the left and on the right enclose a changing flux between them.
 In Lecture 2 the path round a current did not change the result. Here it does.
-At the bench: move the ground lead of the probe and the ringing on the screen changes. If it does, part of the reading is magnetic pickup and not the signal.
+At the bench: move the ground lead of the probe. If the ringing on the screen changes, part of the reading is magnetic pickup and not the signal.
 Reading: R. H. Romer, "What do 'voltmeters' measure?", Am. J. Physics 50 (12), 1089 to 1093, 1982.
 -->
 
@@ -232,12 +229,11 @@ part: 1
 glow: right
 clicks: 1
 class: task
-transition: view-transition
 ---
 
-<div class="eyebrow">Limits of circuit theory · Exercise · In pairs, 3 minutes</div>
+<div class="eyebrow">Limits of circuit theory · In pairs, 3 minutes</div>
 
-# Is this ground really at 0 V?
+# Exercise: impedance of a ground trace
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
@@ -251,40 +247,24 @@ Our $15\ \text{cm}$ trace is the **ground return** of a chip. It has $8\ \text{n
 **3.** At $1\ \text{GHz}$, $\lambda = 17\ \text{cm}$ on this board. Does an inductor describe the trace?
 
 </div>
-<div v-click="1" class="answers" text-lg>
+<div v-click="1" text-lg>
 
 **1.** $L = 120\ \text{nH}$, so $7.5\ \text{m}\Omega$ at $10\ \text{kHz}$ and $23\ \Omega$ at $30\ \text{MHz}$
 
-**2.** $23\ \Omega \times 10\ \text{mA} =$ <span class="carry font-bold">0.23 V</span>
+**2.** $23\ \Omega \times 10\ \text{mA} =$ $0.23\ \text{V}$. The two ends of this ground are not at the same potential.
 
-**3.** No. The trace is $0.9\,\lambda$ long.
+**3.** The trace is $0.9\,\lambda$ long, so an inductor does not describe it.
 
 </div>
 </div>
 
 <!--
-Clock 0:11 to 0:15 (4 min): 3 in pairs, 1 together.
-Now go back to the vote. At 10 kHz a line is a good model. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it. Who changed their mind?
+Clock 0:11 to 0:16 (5 min): 3 in pairs, 1 together.
+Now go back to the poll. At 10 kHz a line is a good model. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it.
+In EMC, "ground" means a low-impedance path for current back to the source.
 The inductance per centimetre is a working value for a trace far from its return. With a ground plane close below it is several times smaller; Lecture 7 explains why.
-Common myths about ground (Ott, section 3.1.7): that the earth has zero impedance, that it is at one voltage, and that a circuit must be connected to it. Aircraft and satellites work without it.
+Three common assumptions about ground that do not hold (Ott, section 3.1.7): that the earth has zero impedance, that it is at one voltage, and that a circuit must be connected to it. Aircraft and satellites work without it.
 Reading: Ott (2009) section 3.1.7 and sections 5.1 to 5.5; Paul et al. (3rd ed.) Ch. 5, sections 5.3 to 5.6.
--->
-
----
-layout: hero
-chrome: false
-clicks: 1
----
-
-<h1 class="hero-title"><span class="hero-num carry">0.23<small>V</small></span> between two ends of the same ground</h1>
-
-<div v-click="1" class="hero-sub">Ground is a path for current, not a place at 0 V.</div>
-
-<!--
-Clock 0:15 to 0:16 (1 min).
-The number from the exercise grows to fill the slide. Wait a few seconds before you speak.
-In EMC, "ground" means a low-impedance path back to the source.
-Keep the number 0.23 V in mind. A voltage between two ends of a ground returns later in the course. Do not say where.
 -->
 
 ---
@@ -293,9 +273,9 @@ glow: left
 clicks: 1
 ---
 
-<div class="eyebrow">Limits of circuit theory · Real components</div>
+<div class="eyebrow">Limits of circuit theory</div>
 
-# Above 11 MHz this capacitor is an inductor
+# Parasitic inductance of a capacitor
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
 <div>
@@ -307,11 +287,11 @@ A $100\ \text{nF}$ capacitor supplies a chip with fast current. Its connections 
 
 $$f_0 = \frac{1}{2\pi\sqrt{LC}} = 11\ \text{MHz}$$
 
-**Would $1\ \mu\text{F}$ be better at $30\ \text{MHz}$?**
+Compare this with a $1\ \mu\text{F}$ capacitor at $30\ \text{MHz}$.
 
 <div v-click="1" class="dcheck mt-3">
 
-**No.** Above $f_0$ only $L$ counts. **Shorter connections** help, a larger capacitor does not.
+Above $f_0$ the impedance depends on $L$ and hardly on $C$. **Shorter connections** reduce it; a larger capacitance does not.
 
 </div>
 </div>
@@ -319,29 +299,11 @@ $$f_0 = \frac{1}{2\pi\sqrt{LC}} = 11\ \text{MHz}$$
 
 <!--
 Clock 0:16 to 0:19 (3 min).
-Ask the question and wait before the click.
+Ask for the comparison and give students time before the click.
 At 30 MHz the real impedance is 0.32 ohm. The diagram suggests 0.05 ohm, six times less.
 2 nH is a good 0402 or 0603 ceramic part with its vias. A leaded capacitor has 8 to 15 nH, so it resonates below 6 MHz.
 Resistors and inductors have hidden parts as well; the reading for the previous slide covers them.
-This closes the first half: at 30 MHz our diagram is valid only if we add the inductances that it leaves out. The rest of the lecture is about the case where no diagram works.
--->
-
----
-layout: hero
-chrome: false
----
-
-<HeroWave />
-
-<h1 class="hero-title">At 1 GHz, no circuit diagram works</h1>
-
-<div class="hero-sub">Voltage and current change from point to point. We need laws that hold at each point.</div>
-
-<!--
-Clock 0:19 to 0:20 (1 min).
-This opens the second half. The trace is about 0.9 wavelengths long on the board, as in the opening vote.
-Point to two of the dots: which of them is "the voltage of the trace"?
-Until now the laws were about whole loops and surfaces of any size. Now we let them shrink to a point.
+At 30 MHz our circuit diagram is valid only if we add the inductances that it leaves out. The rest of the lecture is about higher frequencies, where we need the field equations.
 -->
 
 ---
@@ -349,11 +311,17 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Fields at a point · Where no circuit diagram works</div>
+<div class="eyebrow">Divergence and curl</div>
 
-# Divergence finds sources, curl finds rotation
+# Divergence and curl
 
-<img :src="'figures/lecture3/div-curl.svg'" class="fig" style="height: 212px" alt="Left: field lines leave a charge in all directions and cross a closed box around it, so the divergence is positive. Right: magnetic field arrows circulate inside a conductor and turn a paddle wheel on its axis, so the curl is not zero. It equals the current density.">
+<div class="mb-1">
+
+At $1\ \text{GHz}$ the fields change from point to point, so we need laws that hold at each point.
+
+</div>
+
+<img :src="'figures/lecture3/div-curl.svg'" class="fig" style="height: 172px" alt="Left: field lines leave a charge in all directions and cross a closed box around it, so the divergence is positive. Right: magnetic field arrows circulate inside a conductor and turn a paddle wheel on its axis, so the curl is not zero. It equals the current density.">
 
 <div class="grid grid-cols-2 gap-10 mt-2">
 <div>
@@ -364,7 +332,7 @@ Divergence $\nabla\cdot\vec{F}$
 
 </div>
 
-Net outward **flux** per unit volume, as the closed surface shrinks to a point
+Net outward **flux** per unit volume at a point
 
 $$\nabla\cdot\vec{F} = \lim_{\Delta V\to 0}\frac{1}{\Delta V}\oint_S \vec{F}\cdot d\vec{S}$$
 
@@ -377,7 +345,7 @@ Curl $\nabla\times\vec{F}$
 
 </div>
 
-Largest **circulation** per unit area, as the closed loop shrinks to a point
+Largest **circulation** per unit area at a point
 
 $$(\nabla\times\vec{F})\cdot\hat{n} = \lim_{\Delta S\to 0}\frac{1}{\Delta S}\oint_C \vec{F}\cdot d\vec{l}$$
 
@@ -385,7 +353,8 @@ $$(\nabla\times\vec{F})\cdot\hat{n} = \lim_{\Delta S\to 0}\frac{1}{\Delta S}\oin
 </div>
 
 <!--
-Clock 0:20 to 0:22 (2 min).
+Clock 0:19 to 0:22 (3 min).
+This opens the second half. Until now the laws were about whole loops and surfaces of any size. Now we let them shrink to a point.
 Give the physical definition before the partial derivatives. Divergence asks whether flux starts or ends at this point. Curl asks whether a tiny paddle wheel placed at this point would turn.
 The Cartesian forms with partial derivatives are in the handout and on the formula sheet.
 -->
@@ -397,13 +366,13 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Fields at a point · Experiment</div>
+<div class="eyebrow">Divergence and curl · Poll</div>
 
-# Does H rotate outside a wire?
+# Experiment: curl of H outside a wire
 
-<div class="say small" mt-5>
+<div mt-5>
 
-A ring of compasses surrounds a wire that carries a few amperes. The needles form a <span class="mark">circle</span>.
+A ring of compasses surrounds a wire that carries a few amperes. The needles form a circle.
 
 </div>
 
@@ -438,7 +407,7 @@ Curl is **local** rotation. Outside the wire $\vec{J} = 0$, so $\nabla\times\vec
 
 <!--
 Clock 0:22 to 0:27 (5 min).
-Vote first (1 min), then run the demo, then vote again if opinions are divided.
+Poll first (1 min), then run the demo, then repeat the poll if opinions are divided.
 Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses. Fallback: a phone magnetometer app.
 Do not explain in detail why it is zero; the video on the next slide shows it with a test wheel.
 -->
@@ -450,17 +419,17 @@ video: /videos/part2/P2-15-Curl.mp4
 vtitle: Curl as local circulation
 ---
 
-<div class="eyebrow">Fields at a point · Curl of the field of a wire</div>
+<div class="eyebrow">Divergence and curl</div>
 
-# The wheel turns only where current flows
+# Curl of the field of a wire
 
 ::right::
 
-<div class="label">What to watch</div>
+<div class="label">In the video</div>
 
 A small paddle wheel moves through the field of a wire. **Outside** the wire it does not rotate: the field on its inner side is stronger, but acts over a shorter path.
 
-<div class="label" mt-4>Why it matters</div>
+<div class="label" mt-4>Result</div>
 
 $\nabla\times\vec{H} = \vec{J}$ holds at **each point**. The curl shows exactly where the current is.
 
@@ -475,9 +444,9 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Fields at a point · Stokes' theorem and the divergence theorem</div>
+<div class="eyebrow">Divergence and curl</div>
 
-# Shared edges cancel, the outer edge remains
+# Stokes' theorem and the divergence theorem
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-3 items-center">
 <CellsCancel :clicks="$clicks" />
@@ -514,9 +483,9 @@ glow: left
 clicks: 3
 ---
 
-<div class="eyebrow">Fields at a point · From the integral form to the point form</div>
+<div class="eyebrow">Divergence and curl</div>
 
-# The four laws also hold at every point
+# From the integral form to the point form
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -576,12 +545,14 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Fields at a point · The four laws · In pairs, 2 minutes</div>
+<div class="eyebrow">Divergence and curl · In pairs, 2 minutes</div>
 
-# Which law explains which effect?
+# Exercise: Maxwell's equations in point form
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-10 mt-4 items-center">
 <div class="try" text-lg>
+
+Match each effect to one law.
 
 **A** &nbsp;The motor current puts $2.2\ \text{V}$ into the sensor lead.
 
@@ -616,11 +587,11 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Phasors and materials · Time-harmonic fields</div>
+<div class="eyebrow">Phasors and materials</div>
 
-# Phasors turn d/dt into a multiplication
+# Phasors for time-harmonic fields
 
-<img :src="'figures/lecture3/phasor.svg'" class="fig" style="height: 240px" alt="Left: phasor F-tilde rotating anticlockwise in the complex plane at angular frequency omega with projection on the real axis. Right: corresponding cosine waveform F(t) = F_m cos(omega t + phi).">
+<img :src="'figures/lecture3/phasor.svg'" class="fig" style="height: 225px" alt="Left: phasor F-tilde rotating anticlockwise in the complex plane at angular frequency omega with projection on the real axis. Right: corresponding cosine waveform F(t) = F_m cos(omega t + phi).">
 
 <div class="grid grid-cols-2 gap-10 mt-3">
 <div>
@@ -635,9 +606,9 @@ $$\frac{\partial}{\partial t} \;\longrightarrow\; j\omega$$
 </div>
 </div>
 
-<div class="text-center" mt-3>
+<div class="mt-3">
 
-A clock is a sum of sinusoids, so we solve for **one frequency at a time**. Ours is $30\ \text{MHz}$.
+A clock is a sum of sinusoids, so we solve for **one frequency at a time**. Here it is $30\ \text{MHz}$.
 
 </div>
 
@@ -654,9 +625,9 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Phasors and materials · Conduction and displacement current</div>
+<div class="eyebrow">Phasors and materials</div>
 
-# Every material carries two kinds of current
+# Conduction and displacement current
 
 <div class="deriv">
 <div v-click="1" class="dstep">
@@ -717,16 +688,16 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Phasors and materials · Exercise · On your own, 2 minutes</div>
+<div class="eyebrow">Phasors and materials · On your own, 2 minutes</div>
 
-# Is it a conductor at 30 MHz?
+# Exercise: classification of materials at 30 MHz
 
 <div class="mt-5">
 
 | Material | $\sigma\ (\text{S/m})$ | $\varepsilon_r$ | $\sigma/(\omega\varepsilon)$ | Behaviour |
 |---|---|---|---|---|
 | **Aluminium** (enclosure) | $3.5\times 10^7$ | $1$ | <span v-click="1">$2\times 10^{10}$</span> | <span v-click="1">Good conductor</span> |
-| **Seawater** | $4$ | $81$ | <span v-click="1">$30$</span> | <span v-click="1">Conductor, not a very good one</span> |
+| **Seawater** | $4$ | $81$ | <span v-click="1">$30$</span> | <span v-click="1">Moderate conductor</span> |
 | **FR-4** (circuit board) | $1.5\times 10^{-4}$ | $4.4$ | <span v-click="1">$0.02$</span> | <span v-click="1">Dielectric with a small loss</span> |
 
 </div>
@@ -754,41 +725,38 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Summary · Validity of the circuit model</div>
+<div class="eyebrow">Phasors and materials</div>
 
-# At 30 MHz, draw the trace as an inductor
+# Summary: validity of the circuit model
 
-<div class="bento">
-<div class="tile">
-<svg class="pic" viewBox="0 0 92 46" aria-hidden="true"><path d="M4 23H88" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg>
-<div class="k">10 kHz</div><div class="n">7.5<small>mΩ</small></div><div class="d">Draw a line</div>
+<div class="mt-3">
+
+| Frequency | $15\ \text{cm}$ trace on the board | Suitable model |
+|---|---|---|
+| $10\ \text{kHz}$ | Reactance $7.5\ \text{m}\Omega$ | Ideal connection |
+| $30\ \text{MHz}$ | Reactance $23\ \Omega$ | Inductor |
+| $1\ \text{GHz}$ | Length $0.9\,\lambda$ | Field equations |
+
 </div>
-<div class="tile night">
-<svg class="pic" viewBox="0 0 92 46" aria-hidden="true"><path d="M2 30H14c0-20 16-20 16 0c0-20 16-20 16 0c0-20 16-20 16 0c0-20 16-20 16 0H90" fill="none" stroke="var(--current)" stroke-width="4" stroke-linecap="round" /></svg>
-<div class="k">30 MHz</div><div class="n">23<small>Ω</small></div><div class="d">Draw an inductor</div>
-</div>
-<div class="tile">
-<svg class="pic" viewBox="0 0 92 46" aria-hidden="true"><path d="M4 23C12 0 18 0 26 23S40 46 48 23S62 0 70 23S82 44 88 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg>
-<div class="k">1 GHz</div><div class="n">0.9<small>λ</small></div><div class="d">Solve the field equations</div>
-</div>
-<div class="tile full text-center">
+
+<div class="mt-6">
+
+**Field equations in phasor form,** the starting point of Lecture 4:
 
 $$\nabla\times\tilde{\vec{E}} = -j\omega\mu\tilde{\vec{H}}, \qquad \nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$$
 
-<div class="d mt-2">Each field produces the other. What happens in empty space?</div>
-</div>
 </div>
 
-<div class="mt-4 text-center" text-lg>
+<div class="mt-5">
 
-**You can now** decide when a circuit diagram is enough, and what to add when it is not.
+**Learning outcome:** decide when a circuit diagram is sufficient, and what to add when it is not.
 
 </div>
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Point back to the opening vote: only at 10 kHz is a plain line good enough.
-Ask for the answer to the question in one word. Someone will say "a wave". Do not confirm it; Lecture 4 combines the two equations and finds it.
+Return to the opening poll: only at 10 kHz is a plain line a sufficient model.
+In the two equations each field produces the other. Lecture 4 combines them.
 -->
 
 ---
@@ -796,16 +764,17 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 3 · The next question</div>
+<div class="cv-kicker">ENG3023 · Lecture 3</div>
 
-<h1 class="cv-title">How strong is the field at the <span>emissions limit</span>?</h1>
+<h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 4: plane waves in lossless media</div>
+<div class="cv-sub">Lecture 4: Plane waves in lossless media</div>
+
+<div class="cv-by">Wave equation, intrinsic impedance, the Poynting vector and radiated power</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
-A hint if they want one: the limit is 40 decibel microvolts per metre at 3 m. Ask them to guess the power that a product may radiate.
 -->
 
 ---

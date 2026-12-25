@@ -18,9 +18,9 @@
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
-Circuit theory assumes that a line on the diagram is a perfect connection: one voltage, no impedance. Lecture~2 showed one case in which this is wrong. The mutual inductance between the motor lead and the sensor lead is on no diagram, and it produced \SI{2.2}{V}. This lecture asks the general question: \textbf{when does a circuit diagram stop being valid?}
+Circuit theory assumes that a line on the diagram is a perfect connection: one voltage, no impedance. Lecture~2 showed one case in which this assumption does not hold. The mutual inductance between the motor lead and the sensor lead is on no diagram, and it produced \SI{2.2}{V}. This lecture asks the general question: \textbf{when does a circuit diagram stop being valid?}
 
 We test it on a board trace, \SI{15}{cm} long, at three frequencies (Table~\ref{tab:trace3}). The table is the result of Section~\ref{sec:limits}. At \SI{10}{kHz} the trace is a line. At \SI{30}{MHz} it must be drawn as an inductor. At \SI{1}{GHz} no component describes it, and we need the field equations at each point. That is why the lecture introduces divergence and curl.
 
@@ -547,9 +547,9 @@ Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:re
 
 \plainsection{Reflection}
 
-\reflect{Is circuit theory wrong?}{No. It is what Maxwell's equations give when a circuit is small and slow. Equation~\eqref{eq:kvlfar} shows exactly what is neglected. A theory with known limits is more useful than one that claims to be general.}
+\reflect{How is circuit theory related to Maxwell's equations?}{It is what Maxwell's equations give when a circuit is small and slow. Equation~\eqref{eq:kvlfar} shows exactly what is neglected. These limits show when a circuit model can be used.}
 
-\reflect{At 30 MHz the trace is only 0.03 wavelengths long. Why is a line not a good model?}{There are two conditions, and only one of them is about length. The voltage is nearly the same along the trace at \emph{no} current, but a current of \SI{10}{mA} produces \SI{0.23}{V} across its inductance. It is easy to check the length and to forget the inductance.}
+\reflect{At 30 MHz the trace is only 0.03 wavelengths long. Why is a line not a good model?}{There are two conditions, and only one of them is about length. The voltage is nearly the same along the trace at \emph{no} current, but a current of \SI{10}{mA} produces \SI{0.23}{V} across its inductance. Both conditions should be checked.}
 
 \reflect{The field lines round a wire are circles. Why is the curl zero outside the wire?}{Curl measures local rotation, not the shape of the lines. A small paddle wheel outside the wire feels a stronger field on the inner side over a shorter path and a weaker field on the outer side over a longer path, and the two effects are equal. The integral form (circulation equals enclosed current) and the point form (curl equals current density at this point) answer different questions.}
 

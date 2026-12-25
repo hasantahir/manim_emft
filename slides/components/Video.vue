@@ -89,9 +89,6 @@ watch(isActive, (active) => {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  background: var(--plate);
-  border-radius: 18px;
-  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 10%), 0 18px 44px rgb(1 20 81 / 13%);
 }
 .vid-fallback {
   position: relative;
@@ -110,13 +107,11 @@ watch(isActive, (active) => {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 2px dashed rgb(var(--ink-rgb) / 45%);
-  border-radius: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: rgb(255 255 255 / 55%);
 }
 .vid-play {
   width: 0;

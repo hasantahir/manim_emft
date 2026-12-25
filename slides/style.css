@@ -6,11 +6,12 @@
 /*
  * ENG3023 Electromagnetic Compatibility: the theme of the UESTC(HN) 1005
  * programming decks (Lectures 7 to 9), after Neko Ayaka's GOSIM Shenzhen 2026 talk: plain text
- * on a light glow, blurred reveals, motion only where it carries meaning.
+ * on a light glow, blurred reveals, motion only where it carries meaning. Nothing stands on a panel: no cards,
+ * no frames round figures, no shadows. Text is aligned left, and titles name the topic.
  *
  * Colours and font follow the University of Glasgow Brand Toolkit (2026). Each deck uses four palette
- * colours, tinted where needed: University Blue for text, the cover and the closing slide, light yellow for the
- * markers and half of the glow, and one dark and one light colour for its course block (headmatter `block:`).
+ * colours, tinted where needed: University Blue for text, the cover and the closing slide, light yellow for
+ * half of the glow, and one dark and one light colour for its course block (headmatter `block:`).
  * Red and blue inside a diagram always mean E and H, so dark blue and dark pink are not used for labels.
  */
 
@@ -19,7 +20,6 @@
   --paper: #FBFCFE;          /* University Blue, 2% tint: the near-white page of the original talk */
   --plate: #FFFFFF;          /* behind videos and notebooks */
   --surface: rgb(255 255 255 / 92%);
-  --card: rgb(255 255 255 / 78%); --card-edge: rgb(255 255 255 / 90%);   /* floating white cards of the original */
   --ink: #011451;            /* University Blue */
   --ink-rgb: 1 20 81;
   --ink-muted: rgb(1 20 81 / 82%);
@@ -46,7 +46,6 @@
   --footer: linear-gradient(90deg, #011451 0%, var(--glow) 55%, var(--gold) 100%);
 
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-showcase: cubic-bezier(0.28, 0.11, 0.32, 1);
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
 }
 
@@ -64,7 +63,6 @@ html.dark {
   --paper: #011451;
   --plate: #011451;
   --surface: #0D2163;
-  --card: rgb(1 20 81 / 55%); --card-edge: rgb(255 255 255 / 20%);
   --ink: #FFFFFF;
   --ink-rgb: 255 255 255;
   --ink-muted: rgb(255 255 255 / 84%);
@@ -79,13 +77,15 @@ html.dark {
 html.dark, html.dark body, html.dark .slidev-slide-container, html.dark .print-slide-container,
 html.dark .bg-main, html.dark .slidev-slide-content, html.dark #slide-content { background: var(--paper) !important; }
 html.dark .slidev-page .slidev-layout { background: transparent; }
-html.dark .bg.transform-gpu { opacity: 0.46; }   /* a softer glow keeps small text above 4.5:1 */
+html.dark .bg.transform-gpu { opacity: 0.6; }   /* a softer glow keeps small text above 4.5:1 */
 html.dark img.fig, .cover-figure { color-scheme: dark; }
 
 /* Flat Manim clips and their stills: white becomes University Blue, ink becomes white,
    red stays red and blue stays blue (matrix in global-bottom.vue). */
-html.dark .vid-media:not(.keep), html.dark .nb-poster, html.dark .loop3d { filter: url(#uog-dark); box-shadow: none !important; }
-html.dark .vid-media, html.dark .loop3d { background: #fff !important; }
+.vid-media, .loop3d { background: #fff; filter: url(#no-white); }        /* no white panel behind a clip (global-bottom.vue) */
+.nb-poster { filter: url(#no-white); }
+html.dark .nb-poster { filter: url(#no-white) url(#uog-dark); }
+html.dark .vid-media:not(.keep), html.dark .loop3d { filter: url(#no-white) url(#uog-dark); }
 
 /* Base ------------------------------------------------------------------ */
 
@@ -265,42 +265,14 @@ body {
   transform: translateY(0.6rem) scale(0.99);
 }
 
-/* Plain text system: no cards, no tinted boxes --------------------------- */
+/* Plain text system: no cards, no tinted boxes, no shadows ---------------- */
 
-/* A statement the room must remember: large text, one colour, nothing around it. */
-.say {
-  font-size: 1.55rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--ink);
-}
+/* Tutorials: a sentence that closes a problem, set as normal text. */
+.say { line-height: 1.45; color: var(--ink); }
 
-.say.small {
-  font-size: 1.25rem;
-}
-
-/* Short facts beside a figure */
-.facts ul { list-style: none; margin: 0; padding: 0; }
-.facts li { padding: 0.42rem 0; border-bottom: 1px solid rgb(var(--ink-rgb) / 14%); margin: 0; font-size: 1.08rem; }
-
-/* a sum of decibel values as a chain of cards */
-.chain { display: flex; align-items: center; justify-content: center; gap: 1.1rem; }
-.chain > div { min-width: 8.6rem; padding: 0.9rem 1.1rem 0.8rem; text-align: center; border-radius: 20px; background: var(--card); border: 1px solid rgb(var(--ink-rgb) / 12%); }
-.chain b { display: block; font-size: 3rem; line-height: 1.1; font-weight: 700; }
-.chain span { font-size: 1.1rem; font-weight: 700; }
-.chain i { display: block; margin-top: 0.2rem; font-style: normal; font-size: 1.05rem; color: var(--ink-muted); }
-.chain em { font-style: normal; font-size: 2.2rem; font-weight: 700; }
-.chain .res b { color: var(--e-field); }
-
-/* A statement slide: a few large words on the glow, as the part openers of the original talk. */
-.statement {
-  font-size: 3.6rem;
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.statement span { color: var(--accent-text); }
+/* Numbered summary of a tutorial */
+.steps li { margin: 0.75rem 0; font-size: 1.12rem; }
+.steps li::marker { font-weight: 700; }
 
 .say p,
 .muted p,
@@ -310,16 +282,8 @@ body {
   color: inherit;
 }
 
-/* Highlight under a few words, like a marker pen. Not a box. */
-.mark {
-  background: linear-gradient(transparent 62%, rgb(var(--gold-rgb) / 75%) 62%);
-  padding: 0 0.1em;
-}
-html.dark .mark { background: linear-gradient(transparent 86%, var(--gold) 86%); }
-
-.mark.pink {
-  background: linear-gradient(transparent 62%, rgb(var(--bad-rgb) / 28%) 62%);
-}
+/* Emphasis inside a sentence */
+.mark { font-weight: 700; }
 
 .label {
   font-size: 0.95rem;
@@ -532,10 +496,6 @@ pre,
   color: var(--ink) !important;
 }
 
-.cv-title span {
-  color: var(--accent-text);
-}
-
 .cv-sub {
   margin-top: 10px;
   font-size: 18.5px;
@@ -606,7 +566,7 @@ body,
 /* Uppercase labels must not turn sigma into Sigma */
 .slidev-layout .label .katex, .slidev-layout .eyebrow .katex, .slidev-layout th .katex { text-transform: none; }
 
-/* Lab connection callout: soft uniform frame, no vertical bar. */
+/* Link to a laboratory */
 .lab {
   margin-top: 0.75rem;
   font-size: 0.92rem;
@@ -616,15 +576,8 @@ body,
 .lab b { color: var(--accent-text); }
 .lab p { margin: 0; }
 
-/* Active learning: warm-up prompts, answers, and the skills line on summary slides. */
-.try {
-  background: linear-gradient(rgb(var(--gold-rgb) / 20%), rgb(var(--gold-rgb) / 20%)), var(--card);
-  border: 1px solid rgb(255 255 255 / 85%);
-  border-radius: 20px;
-  box-shadow: 0 12px 32px rgb(1 20 81 / 9%);
-  padding: 0.85rem 1.2rem;
-}
-html.dark .try { background: linear-gradient(rgb(var(--gold-rgb) / 9%), rgb(var(--gold-rgb) / 9%)), var(--card); border-color: rgb(var(--gold-rgb) / 45%); box-shadow: none; }
+/* Exercise text: plain, like the rest of the slide. */
+.try { padding: 0; }
 
 .try p {
   margin: 0;
@@ -644,27 +597,14 @@ html.dark .try { background: linear-gradient(rgb(var(--gold-rgb) / 9%), rgb(var(
 }
 
 .skills {
-  position: absolute;
-  top: 2.2rem;
-  right: 3.2rem;
-  width: 44%;
-  padding: 0.5rem 0.85rem;
-  background: var(--surface);
-  border: 1px solid rgb(var(--ink-rgb) / 15%);
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgb(var(--ink-rgb) / 6%);
-  font-size: 0.8rem;
-  line-height: 1.38;
+  margin-top: 1.1rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
   color: var(--ink);
 }
 
 /* Go further with AI */
 .prompt {
-  background: rgb(var(--accent-rgb) / 6%);
-  border: 1px solid rgb(var(--accent-rgb) / 22%);
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgb(var(--ink-rgb) / 6%);
-  padding: 0.7rem 1rem;
   font-size: 0.95rem;
   font-style: italic;
 }
@@ -766,13 +706,10 @@ html.dark .try { background: linear-gradient(rgb(var(--gold-rgb) / 9%), rgb(var(
 
 .dcheck {
   margin-top: 0.4rem;
-  background: var(--card);
-  border: 1px solid var(--card-edge);
-  border-radius: 18px;
-  box-shadow: 0 12px 32px rgb(1 20 81 / 8%);
-  padding: 0.6rem 1.1rem;
-  font-size: 0.88rem;
-  line-height: 1.38;
+  border-top: 1px solid rgb(var(--ink-rgb) / 22%);
+  padding-top: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -814,7 +751,7 @@ html.dark .try { background: linear-gradient(rgb(var(--gold-rgb) / 9%), rgb(var(
   margin: 0;
 }
 
-/* Further reading footer strip on Summary slides: soft uniform frame, no vertical bar. */
+/* Further reading, last line of a slide */
 .reading {
   margin-top: 0.55rem;
   font-size: 0.78rem;
@@ -859,86 +796,14 @@ html[data-text="large"] .slidev-layout:not(.exam) .vl-right p { font-size: 1.18r
 html[data-text="large"] .slidev-layout:not(.exam) .footnote { font-size: 15px; }
 html[data-text="large"] .slidev-layout:not(.exam) .reading { font-size: 0.98rem; }
 
-/* ==== Showcase: one idea at a time ====================================================
-   Keynote and product page conventions in University colours: a number that fills a dark slide
-   (`layout: hero`), elements that carry over from one slide to the next (`.carry`), results as tiles
-   of different size (`.bento`), and a light card behind the current step of a derivation. */
-
-/* The content of a rebuilt deck stands in the middle of the space below its title. */
-html[data-text="large"] .slidev-layout:not(.exam) h1 { font-size: 2.45rem; line-height: 1.08; }
-html[data-text="large"] .slidev-layout.default:not(.exam) { display: flex; flex-direction: column; }
-html[data-text="large"] .slidev-layout.default:not(.exam) > .eyebrow { align-self: flex-start; }
-html[data-text="large"] .slidev-layout.default:not(.exam) > h1 + * { margin-top: auto !important; }
-html[data-text="large"] .slidev-layout.default:not(.exam) > :last-child { margin-bottom: auto; }
-
-/* Hero slide: one number or one sentence, lit from below. */
-.hero-layout { text-align: center; }
-.hero-layout .hero-title { margin: 0; color: #fff; font-size: 2.75rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; }
-.hero-layout .hero-num {
-  display: block; width: fit-content; margin: 0 auto 0.1em; padding: 0 0.06em;
-  font-size: 11.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.055em; color: #fff; white-space: nowrap;
-  background: linear-gradient(180deg, #fff 30%, var(--glow-text) 96%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.hero-layout .hero-num small { margin-left: 0.14em; font-size: 0.52em; font-weight: 700; letter-spacing: -0.02em; }
-.hero-layout .hero-kicker { margin-bottom: 0.7rem; font-size: 1.25rem; font-weight: 600; color: var(--glow-text); }
-.hero-layout .hero-sub { margin-top: 1.1rem; font-size: 1.6rem; font-weight: 600; line-height: 1.3; color: #fff; }
-.hero-layout .hero-sub p { margin: 0; }
-.hero-layout .hero-pair { display: flex; justify-content: center; gap: 6.5rem; margin-bottom: 1.3rem; }
-.hero-layout .hero-pair .hero-num { font-size: 8.6rem; }
-.hero-layout .hero-pair i { display: block; font-size: 1.3rem; font-style: normal; font-weight: 600; letter-spacing: 0; color: #fff; }
-html[data-still] .hero-layout .hero-num { background: none; -webkit-text-fill-color: currentColor; }   /* text, not a clipped picture, in the PDF */
-
-/* Carry an element to the next slide: give it `class="carry"` on both, and the first slide `transition: view-transition`. */
-.carry { view-transition-name: carry; width: fit-content; }
-span.carry { display: inline-block; }
-.carry-2 { view-transition-name: carry-2; }
-::view-transition-group(carry), ::view-transition-group(carry-2) { animation-duration: 850ms; animation-timing-function: var(--ease-showcase); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 650ms; }
-
-/* Results as tiles. Three in a row, or `half` or `full` width; `night` is the one that matters most. */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-.tile {
-  position: relative; grid-column: span 2; display: flex; flex-direction: column; justify-content: center; overflow: hidden;
-  padding: 1rem 1.35rem 1.05rem; border-radius: 24px; background: var(--card); border: 1px solid var(--card-edge); box-shadow: 0 16px 40px rgb(1 20 81 / 9%);
-}
-.tile.half { grid-column: span 3; } .tile.full { grid-column: 1 / -1; }
-.tile p { margin: 0; }
-.tile .katex-display { margin: 0.2rem 0 !important; }
-.tile .k { font-size: 1.12rem; font-weight: 600; line-height: 1.3; color: var(--accent-text); }
-.tile .n { font-size: 3.3rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; white-space: nowrap; color: var(--ink); }
-.tile .n small { margin-left: 0.12em; font-size: 0.5em; letter-spacing: -0.02em; }
-.tile .d { font-size: 1.16rem; font-weight: 600; line-height: 1.32; color: var(--ink); }
-.tile svg.pic { position: absolute; right: 1.1rem; top: 1.05rem; width: 92px; height: 46px; }
-.tile.night {
-  --ink: #fff; --ink-rgb: 255 255 255; --accent-text: var(--glow-text); --current: #F2D25C; color-scheme: dark; border-color: rgb(255 255 255 / 14%);
-  background: radial-gradient(90% 95% at 88% 118%, color-mix(in srgb, var(--glow) 62%, transparent), transparent 72%), #011451;
-}
-html.dark .tile { box-shadow: none; }
-html.dark .tile.night { border-color: var(--accent-text); border-width: 2px; }
-
-/* Tiles arrive one after the other when their slide opens. */
-@keyframes tile-in { from { opacity: 0; transform: translateY(26px) scale(0.965); } }
-.tile { animation: tile-in 800ms var(--ease-smooth-out) backwards; }
-.tile:nth-child(2) { animation-delay: 90ms; } .tile:nth-child(3) { animation-delay: 180ms; } .tile:nth-child(4) { animation-delay: 270ms; } .tile:nth-child(5) { animation-delay: 360ms; } .tile:nth-child(6) { animation-delay: 450ms; }
-@keyframes hero-in { from { opacity: 0; transform: scale(0.88); filter: blur(12px); } }
-.hero-layout .hero-num:not(.carry) { animation: hero-in 1000ms var(--ease-smooth-out) backwards; }
-
-/* The current step of a derivation stands on a card. The other steps keep their full contrast. */
-.dstep { border-radius: 14px; transition: background-color 400ms ease, box-shadow 400ms ease, opacity 450ms ease, filter 450ms ease, translate 450ms cubic-bezier(0.16, 1, 0.3, 1); }
-html:not([data-still]) .dstep.slidev-vclick-current { background: var(--card); box-shadow: 0 0 0 0.45rem var(--card), 0 14px 34px 0.3rem rgb(1 20 81 / 10%); border-bottom-color: transparent; }
-html.dark:not([data-still]) .dstep.slidev-vclick-current { background: rgb(255 255 255 / 8%); box-shadow: 0 0 0 0.45rem rgb(255 255 255 / 8%); }
-
-html[data-still] :is(.tile, .hero-num) { animation: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  .tile, .hero-layout .hero-num { animation: none !important; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-}
-@media print { .tile, .hero-num { animation: none !important; } }
-.answers p { margin: 0.55rem 0; }
-
-/* Ten lectures at a glance: the questions (Lecture 1) and the answers (Lecture 10), in two columns. */
-.ten { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0.62rem 2.6rem; }
-.ten > div { display: grid; grid-template-columns: 2.1rem 1fr; align-items: baseline; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
-.ten b { font-size: 1.45rem; color: var(--accent-text); }
-.ten strong { font-weight: 700; color: var(--ink); }
-.answers .carry { font-size: 1.25em; line-height: 1.1; color: var(--e-field); vertical-align: baseline; }
+/* ---- Layout of the lecture slides: title, then the content from the top. ---- */
+html[data-text="large"] .slidev-layout:not(.exam) h1 { font-size: 2.05rem; line-height: 1.15; letter-spacing: -0.02em; }
+html[data-text="large"] .slidev-layout.lec-dark h1 { line-height: 1.12; }
+html[data-text="large"] .slidev-layout.default:not(.exam) h1 { margin-bottom: 0.9rem; }
+.slidev-layout .grid > div > p:first-child { margin-top: 0; }
+.slidev-layout ol { padding-left: 1.5rem; }
+.dstep:has(+ .dcheck) { border-bottom: none; }         /* one line, not two, above the result */
+/* a table with one row per lecture */
+html[data-text="large"] .slidev-layout .rows-ten table { font-size: 1.02rem; }
+html[data-text="large"] .slidev-layout .rows-ten th { font-size: 1rem; }
+html[data-text="large"] .slidev-layout .rows-ten :is(td, th) { padding-top: 0.2rem; padding-bottom: 0.2rem; }

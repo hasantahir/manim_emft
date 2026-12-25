@@ -8,7 +8,7 @@ import MotionButton from './MotionButton.vue'
 const props = withDefaults(defineProps<{ clicks?: number, ask?: boolean }>(), { clicks: 0, ask: false })
 const { t, wanted, toggle } = useClock(0.2)
 const { isPrintMode } = useNav()
-const P = [{ f: '50 Hz', d: 12.03, left: '92% left', skin: 'skin depth 12 mm' }, { f: '100 kHz', d: 0.2689, left: '2.4% left', skin: 'skin depth 0.27 mm' }, { f: '30 MHz', d: 0.01552, left: 'nothing left', skin: 'skin depth 16 µm' }]
+const P = [{ f: '50 Hz', d: 12.03, left: '92% at the back', skin: 'skin depth 12 mm' }, { f: '100 kHz', d: 0.2689, left: '2.4% at the back', skin: 'skin depth 0.27 mm' }, { f: '30 MHz', d: 0.01552, left: 'about 0%', skin: 'skin depth 16 µm' }]
 const W = 220, H = 88
 const zs = (d: number) => Array.from({ length: 141 }, (_, i) => { const u = i / 140; return d < 0.1 ? u * u : u })
 const env = (d: number, s: number) => zs(d).map((z, i) => `${i ? 'L' : 'M'}${(W * z).toFixed(1)} ${(-s * H * Math.exp(-z / d)).toFixed(1)}`).join('')
@@ -25,7 +25,6 @@ const waves = computed(() => P.map(p => wave(p.d)))
         <rect x="0" y="-96" :width="W" height="192" fill="var(--ink)" opacity="0.1" />
         <path :d="`M0 0H${W}`" stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.5" />
         <path :d="`M0 -96V96M${W} -96V96`" stroke="var(--ink)" stroke-width="3" />
-        <text v-if="!on(i)" :x="W / 2" y="22" text-anchor="middle" class="q">?</text>
         <g class="ans" :class="{ on: on(i) }">
           <path :d="env(p.d, 1)" fill="none" stroke="var(--accent-text)" stroke-width="4.5" /><path :d="env(p.d, -1)" fill="none" stroke="var(--accent-text)" stroke-width="2.4" stroke-dasharray="6 6" />
           <path :d="waves[i]" fill="none" stroke="var(--e-field)" stroke-width="4" stroke-linejoin="round" />

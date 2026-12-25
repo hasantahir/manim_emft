@@ -21,7 +21,6 @@ const ends = computed(() => rows.map(r => [v(r.lam, 0), v(r.lam, 1)]))
   <div class="tw">
     <svg viewBox="0 0 580 330" role="img" aria-label="Voltage along a 15 cm board trace. At 10 kilohertz it rises and falls everywhere together. At 30 megahertz it is almost the same everywhere. At 1 gigahertz it is a travelling wave with almost one wavelength on the trace.">
       <g v-for="(r, i) in rows" :key="r.f" :transform="`translate(0 ${52 + i * 98})`">
-        <rect x="86" y="-42" width="330" height="84" rx="8" fill="var(--ink)" opacity="0.05" />
         <path :d="`M86 0H416`" stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.5" />
         <path :d="paths[i]" fill="none" stroke="var(--accent-text)" stroke-width="4.5" stroke-linecap="round" />
         <circle v-for="(e, k) in ends[i]" :key="k" :cx="X(k)" :cy="-34 * e" r="7" fill="var(--current)" />

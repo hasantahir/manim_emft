@@ -2,7 +2,7 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 6}{Reflection and Shielding}{Impedance mismatch, skin depth, and the holes that undo them}
+\handouttitle{Lecture 6}{Reflection and Shielding}{Boundary conditions, shielding effectiveness and apertures}
 
 \begin{outcomes}
   \item Derive the reflection and transmission coefficients $\Gamma$ and $\tau$ for normal incidence on a planar boundary, and check power conservation.
@@ -17,9 +17,9 @@
 \handouttoc
 
 %======================================================================
-\plainsection{The question of this lecture}
+\plainsection{Introduction}
 
-Our product is \SI{8}{dB} over the limit at \SI{30}{MHz}. Lecture~5 showed that \SI{1}{mm} of aluminium is 64 skin depths thick at this frequency. \textbf{Does the \SI{30}{MHz} field leave through the enclosure?} There are four possible routes (Figure~\ref{fig:routes}): through the metal wall, through the \SI{10}{cm} ventilation slot, directly from the currents on the circuit board, and along the leads and the cable. This lecture calculates the first two. Write down which route you suspect before you read on.
+Our product is \SI{8}{dB} above the limit at \SI{30}{MHz}. Lecture~5 showed that \SI{1}{mm} of aluminium is 64 skin depths thick at this frequency. \textbf{Does the \SI{30}{MHz} field leave through the enclosure?} There are four possible paths (Figure~\ref{fig:routes}): through the metal wall, through the \SI{10}{cm} ventilation slot, directly from the currents on the circuit board, and along the leads and the cable. This lecture calculates the first two. Before you read on, write down which path you expect to be the largest.
 
 \begin{figure}[ht]
 \centering
@@ -36,7 +36,7 @@ Our product is \SI{8}{dB} over the limit at \SI{30}{MHz}. Lecture~5 showed that 
   \draw[efl, decorate, decoration={snake, amplitude=1.5pt}, ->] (7.6,0.7) -- (7.6,2.0); \node[box, inner sep=2.5pt, font=\small] at (7.6,2.3) {4};
   \node[lbl, anchor=west, align=left, text width=48mm] at (9.0,2.0) {1 through the metal wall\\ 2 through the \SI{10}{cm} slot\\ 3 from currents on the board\\ 4 from currents on the leads and the cable};
 \end{tikzpicture}
-\caption{Four possible routes of the \SI{30}{MHz} field out of the product.}
+\caption{Four possible paths of the \SI{30}{MHz} field out of the product.}
 \label{fig:routes}
 \end{figure}
 
@@ -373,7 +373,7 @@ Two refinements are often used (Ott, Chapter~6). First, for $n$ identical small 
 \end{deeper}
 
 \begin{inpractice}[the laptop that fails its emissions test]
-A laptop case in \SI{1}{mm} aluminium should offer well over \SI{100}{dB} at \SI{1}{GHz}, yet the product fails radiated emissions. A \SI{10}{cm} ventilation slot or poorly bonded seam at \SI{1}{GHz} ($\lambda = \SI{30}{cm}$) gives $SE \approx 20\log_{10}(30/20) \approx \SI{3.5}{dB}$. The weakest opening sets the shielding. Every opening should be kept below $\lambda/20 = \SI{1.5}{cm}$ at the highest frequency of concern, and cables crossing the shield must be filtered or have their screens bonded all round where they enter: a cable through a hole carries current straight through the shield and defeats it entirely.
+A laptop case in \SI{1}{mm} aluminium should offer well over \SI{100}{dB} at \SI{1}{GHz}, yet a product with this wall can exceed the emissions limit. A \SI{10}{cm} ventilation slot or poorly bonded seam at \SI{1}{GHz} ($\lambda = \SI{30}{cm}$) gives $SE \approx 20\log_{10}(30/20) \approx \SI{3.5}{dB}$. The weakest opening sets the shielding. Every opening should be kept below $\lambda/20 = \SI{1.5}{cm}$ at the highest frequency of concern, and cables crossing the shield must be filtered or have their screens bonded all round where they enter: a cable through a hole carries current straight through the shield and defeats it entirely.
 \end{inpractice}
 
 \needspace{16\baselineskip}
@@ -381,7 +381,7 @@ A laptop case in \SI{1}{mm} aluminium should offer well over \SI{100}{dB} at \SI
 \section{The enclosure of our product}
 \label{sec:case6}
 
-\subsection{Route 1: through the wall}
+\subsection{Path 1: through the wall}
 
 \par\textbf{Step 1: skin depth and impedance.} At \SI{30}{MHz}, $\delta = \SI{15.5}{\micro m}$ and
 \[
@@ -394,25 +394,25 @@ A = 8.686\,\frac{1000}{15.5} = \SI{560}{dB}.
 \]
 \par\textbf{Step 3: re-reflection.} $A$ is far above \SI{10}{dB}, so $B = 0$. The total is \SI{650}{dB}, a field ratio of $10^{32}$. The wall is ruled out.
 
-\par\textbf{Step 4: is the plane wave a fair assumption?} No. The board is a few centimetres from the wall, well inside the near field. For a magnetic source at \SI{10}{cm} the wave impedance is $\omega\mu_0r = \SI{24}{\ohm}$, and $R$ falls by $20\log_{10}(377/24) = \SI{24}{dB}$. The wall still gives more than \SI{600}{dB}. The conclusion is safe, although the model is not exact. This is the kind of check that turns a calculation into an argument.
+\par\textbf{Step 4: is the plane wave a fair assumption?} No. The board is a few centimetres from the wall, well inside the near field. For a magnetic source at \SI{10}{cm} the wave impedance is $\omega\mu_0r = \SI{24}{\ohm}$, and $R$ falls by $20\log_{10}(377/24) = \SI{24}{dB}$. The wall still gives more than \SI{600}{dB}. The conclusion therefore holds, although the model is not exact.
 
-\subsection{Route 2: through the slot}
+\subsection{Path 2: through the slot}
 
 \par\textbf{Step 1: the slot alone.} At \SI{30}{MHz}, $\lambda = \SI{10}{m}$ and $SE = 20\log_{10}(10/0.2) = \SI{34}{dB}$. At \SI{1}{GHz} the same slot gives only $20\log_{10}(0.30/0.20) = \SI{3.5}{dB}$.
 
-\par\textbf{Step 2: use the result backwards.} Suppose that the \SI{48}{dB\micro V/m} came through the slot. Without the enclosure the board would then produce $48+34 = \SI{82}{dB\micro V/m}$, which is \SI{12.6}{mV/m}, or 126 times the limit. A small board with a proper ground plane is unlikely to radiate so much. The slot is \emph{probably not} the cause. We cannot say ``impossible'', because the rule of thumb treats the slot as if a plane wave arrived at it, and we have not yet calculated the field of the board. Lecture~9 completes the argument.
+\par\textbf{Step 2: use the result backwards.} Suppose that the \SI{48}{dB\micro V/m} came through the slot. Without the enclosure the board would then produce $48+34 = \SI{82}{dB\micro V/m}$, which is \SI{12.6}{mV/m}, or 126 times the limit. A small board with a proper ground plane is unlikely to radiate so much. The slot is therefore \emph{probably} a minor path. The result is not certain, because the rule of thumb treats the slot as if a plane wave arrived at it, and we have not yet calculated the field of the board. Lecture~9 completes the calculation.
 
 \par\textbf{Step 3: a better opening.} Replace the slot by a row of ten round holes of \SI{1}{cm}. At \SI{1}{GHz} one hole gives $20\log_{10}(30/2) = \SI{23.5}{dB}$, and ten holes $23.5-10\log_{10}10 = \SI{13.5}{dB}$. That is \SI{10}{dB} better than the slot, at almost no cost.
 
 \begin{center}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Route & Result & Verdict & Where next \\
+Path & Result & Contribution & Continued in \\
 \midrule
-1 Through the wall & \SI{650}{dB} & ruled out & \\
-2 Through the slot & \SI{34}{dB} & unlikely & Lecture~9 \\
-3 Currents on the board & not known yet & open & Lectures 7 and 9 \\
-4 Currents on leads and cable & not known yet & open & Lecture~10 \\
+1 Through the wall & \SI{650}{dB} & negligible & \\
+2 Through the slot & \SI{34}{dB} & small & Lecture~9 \\
+3 Currents on the board & -- & not calculated yet & Lectures 7 and 9 \\
+4 Currents on leads and cable & -- & not calculated yet & Lecture~10 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -431,13 +431,13 @@ Route & Result & Verdict & Where next \\
 
 \plainsection{Reflection}
 
-\reflect{Did you change your mind between the first and the last page of this lecture?}{Perhaps you suspected the slot. It is the visible opening, and at \SI{1}{GHz} it would be the right answer. The same opening is harmless at \SI{30}{MHz} and serious at \SI{1}{GHz}. Always ask about the frequency before you judge an opening.}
+\reflect{How does the result compare with the path that you wrote down at the start?}{Many students choose the slot, because it is the visible opening. At \SI{1}{GHz} the slot is the main path. At \SI{30}{MHz} the same slot gives \SI{34}{dB} of shielding and is a minor path. The effect of an opening depends on the frequency.}
 
 \reflect{Why does the electric field double at the second face of the shield?}{Inside the metal the wave arrives at a medium (air) of much higher impedance, similar to an open circuit at the end of a cable. The reflected wave has the same sign as the incident one, and the two add. Energy is conserved, because the magnetic field almost vanishes there.}
 
 \reflect{The rule for a slot contains only its length. Is its width really unimportant?}{The current in the wall must flow round the slot, and the detour depends on the length across the current. A gap of \SI{0.1}{mm} in a painted seam can leak almost as much as a slot \SI{3}{mm} wide. A lid that looks closed but has only a few screws is a set of long slots.}
 
-\reflect{What did we assume that we have not proved?}{The slot formula is a rule of thumb: no shielding at $\ell = \lambda/2$ and \SI{20}{dB} for each factor of ten below that length. It neglects resonances of the enclosure itself, which can make the result worse at frequencies where the box is half a wavelength long.}
+\reflect{Which assumptions does the slot formula contain?}{The slot formula is a rule of thumb: no shielding at $\ell = \lambda/2$ and \SI{20}{dB} for each factor of ten below that length. It neglects resonances of the enclosure itself, which can reduce the shielding at frequencies where the box is half a wavelength long.}
 
 \plainsection{Exam practice}
 \examintro

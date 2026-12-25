@@ -16,7 +16,7 @@ const view = computed(() => rows.map(r => ({ ...r, d: path(r.lam), x: x0 + ride(
   <div class="wr">
     <svg viewBox="0 0 580 330" role="img" aria-label="A 2.4 gigahertz wave over a length of 15 centimetres. In air its wavelength is 12.5 centimetres. In FR-4 board material it travels at half the speed and its wavelength is 6.0 centimetres.">
       <g v-for="r in view" :key="r.n" :transform="`translate(0 ${r.y})`">
-        <rect :x="x0" y="-54" width="460" height="108" rx="10" :fill="r.lam > 10 ? 'var(--ink)' : 'var(--glow)'" :opacity="r.lam > 10 ? 0.05 : 0.22" />
+        <rect v-if="r.lam < 10" :x="x0" y="-54" width="460" height="108" fill="var(--glow)" opacity="0.22" />
         <path :d="r.d" fill="none" stroke="var(--e-field)" stroke-width="5" stroke-linecap="round" />
         <circle :cx="r.x" cy="-42" r="9" fill="var(--accent-text)" stroke="var(--paper)" stroke-width="2.5" />
         <text x="84" y="6" text-anchor="end" class="n">{{ r.n }}</text>

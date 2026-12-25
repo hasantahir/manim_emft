@@ -8,7 +8,7 @@ info: |
 block: 5
 text: large
 lectureTag: 'ENG3023 · Lecture 8'
-parts: ['A map of reflection', 'Reading and moving', 'Matching the antenna']
+parts: ['The Smith chart', 'Reading and moving', 'Matching networks']
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -28,20 +28,20 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">The Smith chart and <span>matching</span></h1>
+<h1 class="cv-title">The Smith chart and matching</h1>
 
-<div class="cv-sub">Lecture 8: How does the radio deliver its power to the antenna?</div>
+<div class="cv-sub">Lecture 8: reflection coefficient, impedance on the chart and matching networks</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
-OUTLINE (50 minutes). The whole lecture answers one question: 38 percent of the power of the radio is reflected by the antenna. How do we change that with two components?
+OUTLINE (50 minutes). The example of this lecture is the 2.4 GHz radio of the product. Its antenna reflects 38 percent of the power, and we design a network of two components to match it.
 
-- 0:00 to 0:05  The question: how much power comes back, and which component helps?
-- 0:05 to 0:14  Where the circles come from; the chart as a map.
+- 0:00 to 0:05  The reflected power, and a poll on the ways to reduce it.
+- 0:05 to 0:14  Where the circles come from; the regions of the chart.
 - 0:14 to 0:26  Reading a point; experiment with a network analyser; four moves.
 - 0:26 to 0:46  Design of the matching network, two solutions, harmonics, line length.
-- 0:46 to 0:50  Results and the question for Lecture 9.
+- 0:46 to 0:50  Summary and the topic of Lecture 9.
 
 Bring blank Smith charts, or ask students to bring the printed handout. Tutorial 2 continues with worked problems.
 -->
@@ -50,14 +50,13 @@ Bring blank Smith charts, or ask students to bring the printed handout. Tutorial
 glow: right
 clicks: 1
 class: task
-transition: view-transition
 ---
 
-<div class="eyebrow">The question · Our 2.4 GHz radio · On your own, 1 minute</div>
+<div class="eyebrow">Introduction · On your own, 1 minute</div>
 
-# How much of the power comes back?
+# Exercise: reflected power at the antenna
 
-<div class="mt-2 text-center">
+<div class="mt-2">
 <img :src="'figures/lecture8/mismatch-question.svg'" v-show="!($nav.isPrintMode || $clicks >= 1)" class="fig" style="height: 200px" alt="A 2.4 GHz radio with 50 ohm output impedance feeds an antenna of 20 plus j40 ohm through a 50 ohm cable. A part of the power is reflected and the rest is radiated. The two shares are not given.">
 <img :src="'figures/lecture8/mismatch.svg'" v-show="$nav.isPrintMode || $clicks >= 1" class="fig" style="height: 200px" alt="The same radio and antenna. Of the power that arrives, 38 percent is reflected and 62 percent is radiated.">
 </div>
@@ -70,34 +69,20 @@ Calculate $|\Gamma|^2$ for this antenna:
 $$\Gamma = \frac{Z_L - Z_0}{Z_L + Z_0}$$
 
 </div>
-<div v-click="1" class="answers">
+<div v-click="1">
 
 $|\Gamma| = \left|\dfrac{-30 + j40}{70 + j40}\right| = \dfrac{50}{80.6} = 0.62$
 
-$|\Gamma|^2 =$ <span class="carry font-bold">38%</span>
+$|\Gamma|^2 =$ $38\%$ of the power is reflected.
 
 </div>
 </div>
 
 <!--
-Clock 0:00 to 0:02 (2 min).
+Clock 0:00 to 0:03 (3 min).
 The reflection coefficient has the same form as in Lecture 6, with the impedances of the cable and of the antenna.
+Reflected power is also an EMC topic: it can disturb the transmitter, and it drives current onto the outside of cables.
 Other names for the same mismatch: VSWR 4.3, return loss 4.1 dB.
--->
-
----
-layout: hero
-chrome: false
-clicks: 1
----
-
-<h1 class="hero-title"><span class="hero-num carry">38<small>%</small></span> of the radio's power comes back</h1>
-
-<div v-click="1" class="hero-sub">How do we deliver all of it to the antenna?</div>
-
-<!--
-Clock 0:02 to 0:03 (1 min).
-Reflected power is also an EMC problem: it can disturb the transmitter, and it drives current onto the outside of cables.
 -->
 
 ---
@@ -106,29 +91,29 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The question · A vote</div>
+<div class="eyebrow">Introduction · Poll</div>
 
-# Which component removes the reflection?
+# Options for removing the reflection
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-12 mt-8 items-start">
 <div>
 <Predict :mono="false" :options="['a resistor', 'a longer cable', 'L and C']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
-<div v-click="1" class="dcheck answers">
+<div v-click="1">
 
-**Resistor:** no reflection, but it turns $60\%$ of the power into heat.
+**Resistor:** it removes the reflection, but turns $60\%$ of the power into heat.
 
 **Longer cable:** only the phase of the reflection changes.
 
-**Inductor and capacitor:** they store energy, but use none.
+**Inductor and capacitor:** they remove the reflection and dissipate almost no power.
 
 </div>
 </div>
 
 <!--
 Clock 0:03 to 0:05 (2 min).
-Vote by hand, then discuss the resistor: 30 ohm in series, with a capacitor to cancel the +j40, would remove the reflection. But then 60 percent of the power heats the resistor, and only 40 percent is radiated. That is worse than now.
-The question is now which L and which C. The Smith chart shows it without long calculations.
+Poll by show of hands, then discuss the resistor: 30 ohm in series, with a capacitor to cancel the +j40, would remove the reflection. But then 60 percent of the power heats the resistor, and only 40 percent is radiated. That is less than the 62 percent without the resistor.
+The rest of the lecture selects the values of L and C. The Smith chart shows it without long calculations.
 -->
 
 ---
@@ -137,9 +122,9 @@ glow: left
 clicks: 3
 ---
 
-<div class="eyebrow">A map of reflection · Derivation</div>
+<div class="eyebrow">The Smith chart · Derivation</div>
 
-# Straight lines become circles
+# Circles of constant resistance and reactance
 
 <div class="mt-1">
 
@@ -201,17 +186,17 @@ video: /videos/part5/P5-42-MobiusMap.mp4
 vtitle: Mapping of the z-plane to the Smith chart
 ---
 
-<div class="eyebrow">A map of reflection · The mapping</div>
+<div class="eyebrow">The Smith chart</div>
 
-# Every load fits inside one circle
+# Mapping of the impedance plane
 
 ::right::
 
-<div class="label">What to watch</div>
+<div class="label">In the video</div>
 
 The half-plane $r \ge 0$ bends into the circle $|\Gamma| = 1$. The lines still cross at **$90°$**.
 
-<div class="label" mt-4>Three places to know</div>
+<div class="label" mt-4>Three reference points</div>
 
 - **Left:** short circuit
 - **Centre:** matched
@@ -228,9 +213,9 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">A map of reflection · Regions of the chart</div>
+<div class="eyebrow">The Smith chart</div>
 
-# The distance from the centre is the reflection
+# Regions of the chart
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -238,10 +223,12 @@ glow: left
 </div>
 <div>
 
+The distance from the centre is $|\Gamma|$.
+
 - **Upper half:** inductive
 - **Lower half:** capacitive
 - **Horizontal line:** a pure resistance
-- **Outer circle:** all power comes back
+- **Outer circle:** all power is reflected
 
 <div class="lab mt-5">
 
@@ -262,9 +249,9 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Reading and moving · Load 60 + j30 Ω on 50 Ω</div>
+<div class="eyebrow">Reading and moving</div>
 
-# One point gives three results
+# Reading the chart: a load of 60 + j30 Ω
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-9 mt-3 items-center">
 <div>
@@ -301,15 +288,15 @@ clicks: 2
 class: task
 ---
 
-<div class="eyebrow">Reading and moving · Experiment at 10 MHz</div>
+<div class="eyebrow">Reading and moving · Poll · 10 MHz</div>
 
-# Where does a parallel capacitor move it?
+# Experiment: capacitor in parallel with a resistor
 
 <div class="grid grid-cols-[0.78fr_1.25fr] gap-10 mt-3 items-center">
 <SmithMove :start="[4, 0]" :moves="[{ k: 'b', d: 0.433, t: 'C' }, { k: 'x', d: 1.732, t: 'L' }]" :step="$clicks" name="200 Ω" label="Smith chart with a 200 ohm resistor at r = 4 on the right. A parallel capacitor moves the point down along the circle of constant conductance 0.25 to the circle r = 1. A series inductor then moves it up along r = 1 to the centre." />
 <div>
 
-The analyser shows a $200\ \Omega$ resistor. We add a <span class="mark">capacitor in parallel</span>. **The point moves**
+The analyser shows a $200\ \Omega$ resistor. We add a capacitor in parallel. **The point moves**
 
 <div class="mt-2">
 <Predict :mono="false" :options="['up', 'down, constant r', 'down, constant g']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
@@ -330,7 +317,7 @@ A parallel component changes only $b$ in $y = g + jb$.
 
 <!--
 Clock 0:18 to 0:24 (6 min).
-Vote first (1 min). If 30 to 70 percent are right, a minute with a neighbour and vote again. Then connect the capacitor. Click once for the capacitor and once more for the inductor.
+Poll first (1 min). If 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then connect the capacitor. Click once for the capacitor and once more for the inductor.
 Kit: NanoVNA with NanoVNA-Saver on the projector, sweep 1 to 30 MHz, calibrated at the end of the cable; board with 200 ohm, 150 pF, and 1.2 uH plus 100 nH in series.
 Expected at 10 MHz: 200 ohm; then 44 - j83 ohm with the capacitor; then 44 - j1 ohm with the inductor, a return loss of about 24 dB. The figure shows the ideal values, 138 pF and 1.38 uH.
 Optional start: a 1 m open cable from 1 to 100 MHz makes one clockwise turn.
@@ -341,20 +328,25 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Reading and moving · Four moves</div>
+<div class="eyebrow">Reading and moving</div>
 
-# Inductors move up, capacitors move down
+# Effect of series and parallel components
 
-<div class="bento mt-4">
-<div class="tile half"><div class="k">L in series</div><div class="n" style="font-size: 2.6rem">up</div><div class="d">on a circle of constant r</div></div>
-<div class="tile half"><div class="k">L in parallel</div><div class="n" style="font-size: 2.6rem">up</div><div class="d">on a circle of constant g</div></div>
-<div class="tile half night"><div class="k">C in series</div><div class="n" style="font-size: 2.6rem">down</div><div class="d">on a circle of constant r</div></div>
-<div class="tile half night"><div class="k">C in parallel</div><div class="n" style="font-size: 2.6rem">down</div><div class="d">on a circle of constant g</div></div>
+<div class="mt-5">
+
+| | In series | In parallel |
+|---|---|---|
+| **Inductor** | Moves up on a circle of constant $r$ | Moves up on a circle of constant $g$ |
+| **Capacitor** | Moves down on a circle of constant $r$ | Moves down on a circle of constant $g$ |
+
 </div>
 
-<div class="mt-5 text-center">
+<div class="mt-8">
 
-**Two moves reach the centre:** first onto $r = 1$ or $g = 1$, then along it.
+**Matching with two components**
+
+1. Move the load onto the circle $r = 1$ or $g = 1$.
+2. Move along this circle to the centre.
 
 </div>
 
@@ -370,9 +362,9 @@ glow: left
 clicks: 3
 ---
 
-<div class="eyebrow">Matching the antenna · First solution</div>
+<div class="eyebrow">Matching networks</div>
 
-# Two components reach the centre
+# Matching network: first solution
 
 <div class="grid grid-cols-[0.8fr_1.3fr] gap-9 mt-2 items-center">
 <SmithMove :start="[0.4, 0.8]" :moves="[{ k: 'b', d: 1.5, t: 'C' }, { k: 'x', d: 1, t: 'L' }]" :step="$clicks - 1" label="Smith chart with the antenna at 0.4 + j0.8. A parallel capacitor moves the point along the circle g = 0.5 to 1 - j1 on the circle r = 1. A series inductor then moves it along r = 1 to the centre." />
@@ -431,9 +423,9 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Matching the antenna · In pairs, 3 minutes</div>
+<div class="eyebrow">Matching networks · In pairs, 3 minutes</div>
 
-# Now find the second solution
+# Exercise: second solution
 
 <div class="grid grid-cols-[0.8fr_1.3fr] gap-9 mt-2 items-center">
 <SmithMove :start="[0.4, 0.8]" :moves="[{ k: 'b', d: 0.5, t: 'C', inside: true }, { k: 'x', d: -1, t: 'C', inside: true }]" :step="$clicks - 1" label="Smith chart with the antenna at 0.4 + j0.8. A small parallel capacitor moves the point along the circle g = 0.5 to 1 + j1. A series capacitor then moves it down along r = 1 to the centre." />
@@ -449,7 +441,7 @@ The circle $g = 0.5$ also meets $r = 1$ at $z = 1 + j1$, where $y = 0.5 - j0.5$.
 **3.** Name both components.
 
 </div>
-<div v-click="1" class="mt-4 answers">
+<div v-click="1" class="mt-4">
 
 $\Delta b = +0.5$, a capacitor of $0.66\ \text{pF}$ in parallel
 
@@ -471,12 +463,11 @@ part: 3
 glow: left
 clicks: 1
 class: task
-transition: view-transition
 ---
 
-<div class="eyebrow">Matching the antenna · Harmonics of the transmitter</div>
+<div class="eyebrow">Matching networks</div>
 
-# Which network would you choose?
+# Response of the two networks at the harmonics
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
@@ -484,21 +475,23 @@ transition: view-transition
 </div>
 <div>
 
-The transmitter also produces $4.8$ and $7.2\ \text{GHz}$. They must **not** reach the antenna.
+The transmitter also produces $4.8$ and $7.2\ \text{GHz}$. The network should attenuate them. **Compare the two solutions.**
 
 <div v-click="1" class="mt-4">
 
 | At $4.8\ \text{GHz}$ | |
 |---|---|
-| **Solution 1**, C and L | <span class="carry font-bold">−15.5 dB</span> |
+| **Solution 1**, C and L | $-15.5\ \text{dB}$ |
 | **Solution 2**, C and C | $-5\ \text{dB}$ |
+
+Solution 1 also works as an EMC filter.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:36 to 0:39 (3 min).
+Clock 0:36 to 0:40 (4 min).
 Give them a minute with the graph before the click.
 Solution 1 is a low-pass filter. At 7.2 GHz it gives 27 dB, the other one 11 dB.
 Both networks have a return loss better than 10 dB over more than 800 MHz, much more than the 83.5 MHz of the Wi-Fi band. The bandwidth does not decide here.
@@ -508,28 +501,14 @@ Reading: Sevgi (2017) sections 4.8 and 10.7.4.
 -->
 
 ---
-layout: hero
-chrome: false
----
-
-<h1 class="hero-title"><span class="hero-num carry">−15.5<small>dB</small></span> at the harmonic, at no extra cost</h1>
-
-<div class="hero-sub">The matching network is also an EMC filter.</div>
-
-<!--
-Clock 0:39 to 0:40 (1 min).
-The two components are needed anyway for the match. The right choice also reduces an unwanted emission.
--->
-
----
 part: 3
 glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Matching the antenna · Impedance along a line</div>
+<div class="eyebrow">Matching networks</div>
 
-# A longer line only turns the point
+# Impedance along a transmission line
 
 <div class="grid grid-cols-[1.12fr_1fr] gap-8 mt-2 items-center">
 <div>
@@ -537,7 +516,7 @@ clicks: 1
 </div>
 <div>
 
-The wave travels to the antenna **and back**, so its phase changes by $2\beta d$. The size of the reflection stays.
+The wave travels to the antenna **and back**, so its phase changes by $2\beta d$. The magnitude of $\Gamma$ does not change.
 
 - $\lambda/2$: one full turn
 - $\lambda/4$: half a turn, $z \to 1/z$
@@ -552,7 +531,7 @@ The antenna looks like $213\ \Omega$ after $9\ \text{mm}$ of trace. Place the ne
 
 <!--
 Clock 0:40 to 0:43 (3 min).
-This answers the second option of the vote at the start: a longer cable changes the phase of the reflection, not its size.
+This explains the second option of the poll at the start: a longer cable changes the phase of the reflection, not its size.
 Follow the arrow with a finger. Clockwise is towards the transmitter. The full circle is half a wavelength, 34 mm of trace here.
 Numbers: the wavelength on the board is about 68 mm. The antenna is at 97 degrees on the chart. 97/720 of 68 mm is 9.2 mm, and there the point is on the real axis at 50 x 4.27 = 213 ohm.
 Quarter-wave transformer: a line of impedance sqrt(Z1 Z2) matches Z1 to Z2. From 213 ohm to 50 ohm it needs 103 ohm.
@@ -564,9 +543,9 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Matching the antenna · Printed traces</div>
+<div class="eyebrow">Matching networks</div>
 
-# A piece of trace can replace the parts
+# Stub matching and bandwidth
 
 <div class="grid grid-cols-2 gap-12 mt-6 items-start">
 <div>
@@ -608,28 +587,33 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Summary · Results of the lecture</div>
+<div class="eyebrow">Matching networks</div>
 
-# Two parts deliver all the power
+# Summary
 
-<div class="bento mt-2">
-<div class="tile half"><div class="k">Without a network</div><div class="n">38<small>%</small></div><div class="d">of the power is reflected</div></div>
-<div class="tile half night"><div class="k">With 2 pF and 3.3 nH</div><div class="n">0<small>%</small></div><div class="d">at 2.4 GHz, and the harmonics are lower</div></div>
-<div class="tile"><div class="k">The chart</div><div class="d">is a map of the reflection coefficient</div></div>
-<div class="tile"><div class="k">L and C</div><div class="d">move the point up and down</div></div>
-<div class="tile"><div class="k">Position</div><div class="d">next to the antenna, not at the radio</div></div>
+<div class="mt-3">
+
+| Topic | Result |
+|---|---|
+| Smith chart | Shows the reflection coefficient $\Gamma$ and the impedance $z$ together |
+| Inductor, capacitor | Move the point up, or down |
+| Antenna without a network | $38\%$ of the power is reflected at $2.4\ \text{GHz}$ |
+| Antenna with $2\ \text{pF}$ and $3.3\ \text{nH}$ | No reflection at $2.4\ \text{GHz}$, and $-15.5\ \text{dB}$ at $4.8\ \text{GHz}$ |
+| Position of the network | Next to the antenna |
+
 </div>
 
-<div class="mt-4 text-center" text-lg>
+<div class="mt-7">
 
-**You can now** match any load with a resistance to a $50\ \Omega$ cable.
+**Learning outcome:** design a network of two components that matches a load to a $50\ \Omega$ cable.
 
 </div>
 
 <!--
 Clock 0:46 to 0:48 (2 min).
 Ask one student to describe the design in two sentences: which circle first, which circle second?
-The antenna now radiates, as it should. The board also radiates, and it should not.
+The 0 percent holds for ideal components at one frequency.
+The antenna radiates on purpose. Lecture 9 calculates the field that the board radiates without intention.
 -->
 
 ---
@@ -637,11 +621,13 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 8 · The next question</div>
+<div class="cv-kicker">ENG3023 · Lecture 8</div>
 
-<h1 class="cv-title">How does a current make a field <span>3 m away</span>?</h1>
+<h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Tutorial 2 first, then Lecture 9: antennas and radiation</div>
+<div class="cv-sub">Lecture 9: Antennas I, after Tutorial 2</div>
+
+<div class="cv-by">Vector potential, Hertzian dipole, near and far field, radiation resistance</div>
 
 <!--
 Clock 0:48 to 0:50 (2 min).
@@ -710,6 +696,7 @@ Not part of the 50 minutes.
 ---
 part: 3
 glow: bottom
+glowOpacity: 0
 ---
 
 <div class="eyebrow">Backup · Live notebook</div>
