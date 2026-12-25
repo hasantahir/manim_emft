@@ -394,6 +394,64 @@ The measurement is correct. A factor of \SI{13}{dB/m} at \SI{30}{MHz} means a ga
 \textbf{Conclusion.} The wall, the slot and the board are negligible paths. Lecture~10 calculates the fourth path, the currents on the leads and the cable.
 
 %======================================================================
+\section{Discussion and design}
+
+\subsection{Discussion: an antenna that nobody can explain}
+
+A program proposes an antenna with an unusual shape for \SI{433}{MHz}. It is \SI{15}{mm} long, and its report states an efficiency of \SI{90}{\percent}. Treat it as a short wire with a loss resistance of \SI{0.5}{\ohm}, and estimate the efficiency $R_r/(R_r+R_{\text{loss}})$. The program then corrects its report, and the new samples pass every measurement. Engineer~A: ``Nobody can explain the shape. We do not know when it fails, so we should not use it.'' Engineer~B: ``A measurement is the proof. An explanation is useful, but it is not necessary.'' Which statement can you support? Name one test that you require, and one risk that this test does not find.
+
+\begin{withanswers}
+The wavelength is \SI{693}{mm}, so $R_r = 80\pi^2(15/693)^2 = \SI{0.37}{\ohm}$, and the efficiency is about \SI{43}{\percent}. The report was wrong, and we could reject it without understanding the shape.
+
+Both positions occur in engineering companies today, and there is no agreed answer. Four checks limit the risk, and each one leaves something open:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Check & Question & What it cannot show \\
+\midrule
+Limits of physics & Are the values possible for this size? & that the design works \\
+A second method & Does another solver agree? & errors of the model itself \\
+Small changes & Does the result change only a little? & large changes, such as a hand \\
+Measurement & Do several samples pass? & conditions that nobody tested \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{In research.} Karahan et al.\ (2024) trained a program that designs components and circuits for radio frequencies, up to the sub-terahertz range. It needs minutes instead of weeks, and the shapes do not follow known patterns. In the news article of Princeton University the leader of the group says that people cannot really understand these shapes, and that designers are still needed to find and correct mistakes.
+
+\textbf{An open point.} Somebody has to sign the test report of a product that contains such a part. What does this person need to know? The same four checks apply to a calculation that you receive from an AI tool.
+\end{withanswers}
+
+\subsection{Design task: \SI{20}{dB} less from one trace}
+
+A new version of the board has a clock of \SI{100}{MHz}. The trace is still \SI{15}{cm} long and \SI{1.6}{mm} above the plane, with \SI{10}{mA}. Its field at \SI{3}{m} is \SI{40}{dB\micro V/m}, exactly at the limit, and the board has many such traces. \textbf{Lower the field of this trace by about \SI{20}{dB}, with two different changes.} The field of the trace and its return is
+\[
+E_{\text{pair}} = \frac{60\pi I\Delta\ell}{\lambda r}\cdot\frac{2\pi s}{\lambda} = \frac{120\pi^2\,I\,\Delta\ell\,s}{\lambda^2\,r} .
+\]
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Two changes & Field, dB\textmu V/m & Disadvantage \\
+\midrule
+Plane \SI{0.2}{mm} below the trace, half the current & 16 & four layers, slower edges \\
+Trace of \SI{3}{cm}, half the current & 20 & parts must be close together \\
+Clock of \SI{50}{MHz}, plane \SI{0.8}{mm} below & 22 & slower processor, \SI{2}{dB} too high \\
+Trace of \SI{3}{cm}, clock varied by \SI{1}{\percent} & 17 & the energy stays the same \\
+A plane below and above, \SI{0.2}{mm} away & very small & vias and edges now decide \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the formula shows.} All quantities are factors, so their decibels add: \SI{-18}{dB} for one eighth of the height, \SI{-14}{dB} for one fifth of the length, \SI{-6}{dB} for half the current, and \SI{-12}{dB} for half the frequency at the same current. A clock that varies by \SI{1}{\percent} is spread over \SI{1}{MHz}. The test receiver sees \SI{120}{kHz} of it, which lowers the reading by $10\log_{10}(1000/120) = \SI{9}{dB}$. Lecture~1 discussed what this means for other receivers.
+
+\textbf{Why the last design is different.} Half of the current returns above the trace and half below it. The sum of the three fields is $E(1-\cos ks)\approx E(ks)^2/2$, which contains a second small factor $ks$. In practice the edges of the planes and the vias decide what is left.
+
+\textbf{To think about.} A smaller area also receives less from a field outside. A lower current or a varied clock does not help in this direction.
+\end{withanswers}
+
+%======================================================================
 \section{Summary}
 
 \begin{keyresult}[What to remember]
@@ -414,6 +472,8 @@ The measurement is correct. A factor of \SI{13}{dB/m} at \SI{30}{MHz} means a ga
 \reflect{The radiation resistance of our trace is 0.18 ohms. Where would you measure it with an ohmmeter?}{Nowhere. It is not a material property. It describes the power that leaves the circuit for good. An ohmmeter uses direct current, which does not radiate.}
 
 \reflect{Which evidence do we have for each of the four paths?}{Look at the kind of evidence: one calculation shows that the wall is negligible; a calculation from the measured field back to the board shows that the slot is probably a minor path; the calculated field of the board shows that both the board and the slot are negligible. Each step is simple. The same method is useful in a laboratory report.}
+
+\reflect{Which result did you accept this year without being able to explain it?}{It may come from a simulation, from a datasheet or from an AI tool. Apply the four checks of this lecture to it. Which check can you do in ten minutes, and what would remain open after it?}
 
 \plainsection{Exam practice}
 \examintro
@@ -469,6 +529,11 @@ This is \SI{6}{dB} below the estimate. Possible reasons: only a part of the retu
   \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~5.3.1 and 5.6.
   \item C.~A.~Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley: Sections~4.2 (infinitesimal dipole) and 5.2 (small loop).
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Sections~10.2 and 11.1--11.2 (retarded potentials, dipole radiation, Larmor formula).
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item E.~A.~Karahan et al., deep-learning design of radio-frequency and sub-terahertz circuits, \emph{Nature Communications} \textbf{15} (2024), doi:10.1038/s41467-024-54178-1.
+  \item Princeton University, news article on this work, 6 January 2025.
 \end{itemize}
 
 \begin{problems}
