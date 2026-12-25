@@ -2,12 +2,12 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 9}{Antennas I: from Current to Radiation}{Accelerated charges, retarded potentials and the Hertzian dipole}
+\handouttitle{Lecture 9}{Antennas I: from Current to Radiation}{Accelerated charges, the Hertzian dipole and the field of a board}
 
 \begin{outcomes}
   \item Explain why accelerated charges, and therefore changing currents, radiate, and why the radiated field falls as $1/r$.
-  \item Derive the retarded vector potential from Maxwell's equations and interpret the factor $\e^{-\je kr}$ as a propagation delay.
-  \item Derive the complete fields of a Hertzian (short) dipole, and identify the near-field and far-field terms and the boundary $r = \lambda/2\pi$.
+  \item Interpret the factor $\e^{-\je kr}$ in the field of a short wire as a propagation delay.
+  \item Start from the magnetic field of a Hertzian (short) dipole, derive its electric field, and identify the near-field and far-field terms and the boundary $r = \lambda/2\pi$.
   \item Sketch and interpret the radiation pattern of a short dipole and read its half-power beamwidth.
   \item Derive the radiated power and radiation resistance of a short dipole and of a small loop.
   \item Estimate the radiated field of a short conductor and compare it with an emission limit.
@@ -16,6 +16,17 @@
 \noindent Lecture~1 listed radiation as the fourth coupling path. Antennas are designed to radiate, but in EMC most radiators are unintended: cables carrying stray currents, PCB traces and their return paths, slots and seams, heatsinks and brackets. An emissions test measures the field at \SI{3}{m} or \SI{10}{m}; predicting that field starts from the current that produces it. This handout builds the chain from current to field for the simplest radiator, the short current element, from which every other antenna can be assembled.
 
 \handouttoc
+
+%======================================================================
+\plainsection{Introduction}
+
+Lecture~7 showed that the return current of our board flows directly below the trace. We can now calculate the third path: \textbf{do the currents on the board explain the \SI{48}{dB\micro V/m} at \SI{30}{MHz}?} The clock trace is \SI{15}{cm} long and its harmonic at \SI{30}{MHz} is \SI{10}{mA} (rms). The ground plane is \SI{1.6}{mm} below it.
+
+Before the calculation, estimate whether the field of the trace \emph{alone} is below the limit, at the limit, or far above it. Equation~\eqref{eq:shortwire} gives the answer in one line,
+\[
+E = \frac{60\pi(0.010)(0.15)}{10\times3} = \SI{9.4}{mV/m} = \SI{79.5}{dB\micro V/m},
+\]
+which is 94 times the limit. The estimate is correct for a trace without its return current. The rest of the lecture derives the formula and then adds the return current.
 
 %======================================================================
 \section{Why accelerated charges radiate}
@@ -66,7 +77,10 @@ radiated with an intensity proportional to $\sin^2\theta$, where $\theta$ is mea
 A current is moving charge, $I = \dd q/\dd t$, so a \emph{changing} current is accelerating charge. For a short wire of length $\dd\ell$ carrying charges $q$ that move with velocity $v$, $I\,\dd\ell = qv$, and differentiating, $\dd\ell\,\dd I/\dd t = qa$. Every conductor whose current changes therefore radiates. A d.c.\ current does not; a sinusoidal current at frequency $f$ radiates continuously at $f$; and fast edges, with large $\dd I/\dd t$, radiate strongly at high frequencies, as the spectrum of Lecture~1 predicted.
 
 %======================================================================
-\section{Retarded potentials}
+\section{Optional reading: retarded potentials}
+\label{sec:pot}
+
+You do not need this section for the rest of the handout, the exam practice or the examination. It shows where the magnetic field of the short dipole in the next section comes from.
 
 \subsection{The vector potential}
 
@@ -102,10 +116,7 @@ The delay $R/u$ becomes the phase factor $\e^{-\je kR}$: one radian of phase for
 
 \subsection{Setting up}
 
-The elementary radiator is a short current element: a uniform current $I_0$ on a length $\dd\ell\ll\lambda$ along $z$ at the origin (Figure~\ref{fig:geom}). In practice it is a short wire with capacitive end-loads, or simply a small piece of any longer current distribution. Since $\dd\ell\ll\lambda$ and $\dd\ell\ll r$, $R\approx r$ for every point of the element and the integral is trivial:
-\begin{equation}
-\Av = \uvec z\,\frac{\mu I_0\,\dd\ell}{4\pi r}\,\e^{-\je kr}.
-\end{equation}
+The elementary radiator is a short current element: a uniform current $I_0$ on a length $\dd\ell\ll\lambda$ along $z$ at the origin (Figure~\ref{fig:geom}). In practice it is a short wire with capacitive end-loads, or simply a small piece of any longer current distribution. Its magnetic field has only the component $H_\phi$, round the wire.
 
 \begin{figure}[ht]
 \centering
@@ -131,11 +142,7 @@ The elementary radiator is a short current element: a uniform current $I_0$ on a
 
 \subsection{The fields}
 
-In spherical components $A_r = A_z\cos\theta$ and $A_\theta = -A_z\sin\theta$. Only the $\phi$ component of the curl survives (using the spherical curl from the Lecture~3 handout):
-\[
-H_\phi = \frac{1}{\mu r}\left[\pdiff{(rA_\theta)}{r} - \pdiff{A_r}{\theta}\right].
-\]
-Carrying out the derivatives (the $\e^{-\je kr}$ factor produces the $\je k$ terms), and then taking the curl of $\Hv$ for $\Ev$:
+We take the magnetic field as given; optional Section~\ref{sec:pot} and Step~1 of Section~\ref{sec:case9} derive it. Outside the wire the electric field follows from Amp\`ere's law, $\Ev = \frac1{\je\omega\eps}\curl\Hv$:
 \begin{keyresult}[Fields of a Hertzian dipole]
 \begin{align}
 H_\phi &= \frac{\je kI_0\,\dd\ell\sin\theta}{4\pi r}\left[1 + \frac{1}{\je kr}\right]\e^{-\je kr},\\
@@ -143,6 +150,8 @@ E_\theta &= \frac{\je\eta kI_0\,\dd\ell\sin\theta}{4\pi r}\left[1 + \frac{1}{\je
 E_r &= \frac{\eta I_0\,\dd\ell\cos\theta}{2\pi r^2}\left[1 + \frac{1}{\je kr}\right]\e^{-\je kr}.
 \end{align}
 \end{keyresult}
+
+The magnetic field has two terms. Close to the wire, $kr\ll1$, the second term gives $H_\phi = I_0\,\dd\ell\sin\theta/4\pi r^2$. This is the law of Biot and Savart, the field of a steady current. The first term is new. It is proportional to the frequency and falls only as $1/r$. The factor $\e^{-\je kr}$, with $k = \omega/c = 2\pi/\lambda$, is the delay $r/c$.
 
 \subsection{Near field and far field}
 
@@ -192,6 +201,13 @@ E_\theta = \frac{\je\eta kI_0\,\dd\ell}{4\pi r}\sin\theta\,\e^{-\je kr},\qquad H
 \label{eq:far}
 \end{equation}
 \end{keyresult}
+In air $\eta = 120\pi\,\si{\ohm}$ and $k = 2\pi/\lambda$ (the $\beta$ of Lecture~4). At right angles to the wire the magnitude is therefore
+\begin{equation}
+|E| = \frac{120\pi}{4\pi}\cdot\frac{2\pi}{\lambda}\cdot\frac{I\,\dd\ell}{r} = \frac{60\pi I\,\dd\ell}{\lambda r},
+\label{eq:shortwire}
+\end{equation}
+which is the estimate used at the start of the lecture. A peak current gives a peak field, and an rms current an rms field.
+
 Three features carry over to every antenna: the field falls as $1/r$; it is proportional to frequency through $k$ (for a given current); and its dependence on direction separates into a \emph{pattern} factor, here $\sin\theta$. The radiation intensity (power per unit solid angle) is $U = r^2\langle S\rangle\propto\sin^2\theta$: nothing along the axis, maximum broadside. Rotated about the axis, the pattern is a torus (a doughnut). The half-power points are where $\sin^2\theta = 1/2$, at $\theta = 45^\circ$ and $135^\circ$, so the half-power beamwidth is $90^\circ$.
 
 \begin{figure}[ht]
@@ -250,7 +266,7 @@ For a short antenna $R_\text{rad}$ is tiny: at $\dd\ell = \lambda/50$ it is \SI{
 \begin{equation}
 e = \frac{R_\text{rad}}{R_\text{rad} + R_\text{loss}},
 \end{equation}
-and it presents a large capacitive reactance, which makes it hard to drive. In EMC that is good news: short traces and wires are poor antennas. But $R_\text{rad}$ grows as $f^2$, so the same conductor becomes a much better antenna as the harmonics climb.
+and it presents a large capacitive reactance, which makes it hard to drive. This is useful in EMC: short traces and wires radiate little. But $R_\text{rad}$ grows as $f^2$, so the same conductor becomes a much better antenna as the harmonics climb.
 
 \begin{deeper}[the small loop: a magnetic dipole]
 A small loop of area $A$ carrying $I_0$ (circumference $\ll\lambda$) is the \emph{dual} of the short dipole: its far field is
@@ -262,14 +278,176 @@ with $\theta$ measured from the loop's axis. Two things matter for EMC. First, t
 \end{deeper}
 
 \begin{example}{A short wire at \SI{100}{MHz}}
-A \SI{15}{cm} conductor carries a uniform \SI{10}{mA} (peak) at \SI{100}{MHz}. Treating it as a Hertzian dipole, find $R_\text{rad}$, $P_\text{rad}$ and the peak broadside field at \SI{3}{m}. Compare with a Class~B limit of \SI{43.5}{dB\micro V/m} at \SI{3}{m}.
+A \SI{15}{cm} conductor carries a uniform \SI{10}{mA} (peak) at \SI{100}{MHz}. Treating it as a Hertzian dipole, find $R_\text{rad}$, $P_\text{rad}$ and the peak broadside field at \SI{3}{m}. Compare with the CISPR~32 Class~B limit of \SI{40}{dB\micro V/m} at \SI{3}{m}.
 
 \solution $\lambda = \SI{3}{m}$, so $\dd\ell/\lambda = 0.05$ and $R_\text{rad} = 80\pi^2(0.05)^2 = \SI{1.97}{\ohm}$. Then $P_\text{rad} = \frac12(0.01)^2(1.97) = \SI{99}{\micro W}$. At \SI{3}{m}, $kr = 6.3$: far field. From~\eqref{eq:far},
 \[
 |E| = \frac{\eta kI_0\,\dd\ell}{4\pi r} = \frac{377\times2.09\times0.01\times0.15}{4\pi\times3} = \SI{31}{mV/m} = \SI{90}{dB\micro V/m}.
 \]
-That is about \SI{46}{dB} over the limit from a tenth of a milliwatt. Real emissions are smaller because the return current usually runs close by and its field nearly cancels (Lecture~10), but the scale is the lesson: very small currents on unintended antennas break emission limits.
+That is about \SI{50}{dB} above the limit from a tenth of a milliwatt. Real emissions are smaller because the return current usually runs close by and its field nearly cancels, but the example shows the scale: very small currents on unintended antennas can exceed the emission limits.
 \end{example}
+
+\begin{example}{The same wire with its return current}
+The return current flows in the opposite direction at a distance $s = \SI{1.6}{mm}$. How much field is left at \SI{30}{MHz} and \SI{3}{m}, for \SI{10}{mA} (rms)?
+
+\solution The two fields are opposite and differ only by the phase $ks$ of the extra distance, so in the plane of the pair $|E_\text{pair}| = |1 - \e^{-\je ks}|\,|E| \approx ks\,|E|$. The trace alone gives, from~\eqref{eq:shortwire}, $|E| = \SI{9.4}{mV/m} = \SI{79.5}{dB\micro V/m}$. With $ks = 2\pi(0.0016)/10 = 0.0010$ the pair gives \SI{60}{dB} less, \SI{19.5}{dB\micro V/m}, which is \SI{20}{dB} below the limit. Both $|E|$ and $ks$ grow with frequency, so the field of the pair grows as $f^2$.
+\end{example}
+
+\needspace{16\baselineskip}
+%======================================================================
+\section{The field of the board: step by step}
+\label{sec:case9}
+
+\subsection{The curls in full}
+
+The fields of the Hertzian dipole are stated above. Here is the calculation. Step~1 is optional, because it uses the vector potential of Section~\ref{sec:pot}. Practise Step~2, which starts from the magnetic field.
+
+\par\textbf{Step 1 (optional): the magnetic field from $\Av$.} Write $K = \mu I_0\dd\ell/4\pi$. Then $A_z = K\e^{-\je kr}/r$, $A_r = A_z\cos\theta$ and $A_\theta = -A_z\sin\theta$.
+
+Then
+\begin{align*}
+\pdiff{(rA_\theta)}r &= -K\sin\theta\,\pdiff{}r\e^{-\je kr} = \je kK\sin\theta\,\e^{-\je kr},\qquad
+\pdiff{A_r}\theta = -\frac{K\sin\theta}r\e^{-\je kr},\\
+H_\phi &= \frac1{\mu r}\Big[\pdiff{(rA_\theta)}r-\pdiff{A_r}\theta\Big]
+= \frac{I_0\dd\ell\sin\theta}{4\pi r}\Big[\je k+\frac1r\Big]\e^{-\je kr}
+= \frac{\je kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\frac1{\je kr}\Big]\e^{-\je kr}.
+\end{align*}
+\par\textbf{Step 2: the electric field from $\Hv$.} Outside the wire $\Ev = \frac1{\je\omega\eps}\curl\Hv$. The $r$ component is
+\[
+E_r = \frac1{\je\omega\eps}\,\frac1{r\sin\theta}\pdiff{(H_\phi\sin\theta)}\theta,
+\qquad \pdiff{\sin^2\theta}\theta = 2\sin\theta\cos\theta,
+\]
+and with $k/\omega\eps = \eta$ this gives $E_r = \dfrac{\eta I_0\dd\ell\cos\theta}{2\pi r^2}\Big[1+\dfrac1{\je kr}\Big]\e^{-\je kr}$. The $\theta$ component is
+\begin{align*}
+E_\theta &= -\frac1{\je\omega\eps}\,\frac1r\pdiff{(rH_\phi)}r
+= -\frac1{\je\omega\eps}\,\frac{\je kI_0\dd\ell\sin\theta}{4\pi r}\Big[-\je k-\frac1r-\frac1{\je kr^2}\Big]\e^{-\je kr}\\
+&= \frac{\je\eta kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\frac1{\je kr}-\frac1{(kr)^2}\Big]\e^{-\je kr}.
+\end{align*}
+Every $1/r$ inside the brackets comes from the derivative of a factor $1/r$, and every $1$ comes from the derivative of $\e^{-\je kr}$. The radiation term exists only because the field is \emph{delayed}. Without the delay there would be no $\e^{-\je kr}$ and no radiation.
+
+\subsection{Is the test distance in the far field?}
+
+At \SI{30}{MHz} and \SI{3}{m}, $kr = 2\pi\times3/10 = 1.88$. The bracket in $E_\theta$ is then
+\[
+\Big|1-\frac1{1.88^2}-\frac{\je}{1.88}\Big| = |0.72-0.53\je| = 0.89,
+\]
+so the exact field is \SI{1}{dB} below the far-field formula. The far-field formula is accurate enough at the lowest frequency of the test, and better at all others.
+
+\subsection{The trace, its return and the limit}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+At \SI{30}{MHz} and \SI{3}{m} & \si{dB\micro V/m} & Compared with the limit \\
+\midrule
+Trace alone, \SI{10}{mA} & 79.5 & \SI{39.5}{dB} above \\
+Measured on the product & 48.0 & \SI{8}{dB} above \\
+Limit & 40.0 & \\
+Trace with its return \SI{1.6}{mm} below & 19.5 & \SI{20.5}{dB} below \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, axis y line=none, axis x line=bottom, width=10.5cm, height=4.9cm, xmin=0, xmax=95, ymin=0.3, ymax=3.7, clip=false,
+    xlabel={field at \SI{3}{m} and \SI{30}{MHz} (\si{dB\micro V/m})}, xtick={0,20,40,60,80}]
+  \draw[gold, dashed, line width=1.3pt] (axis cs:40,0.3) -- (axis cs:40,3.75) node[above, font=\small] {limit, 40};
+  \fill[efield!65] (axis cs:0,2.7) rectangle (axis cs:79.5,3.3);
+  \node[font=\small, anchor=west] at (axis cs:80,3) {79.5};
+  \node[font=\small, anchor=east] at (axis cs:-1,3) {trace alone};
+  \fill[ink] (axis cs:0,1.7) rectangle (axis cs:48,2.3);
+  \node[font=\small, anchor=west] at (axis cs:48.5,2) {48};
+  \node[font=\small, anchor=east] at (axis cs:-1,2) {measured on the product};
+  \fill[teal] (axis cs:0,0.7) rectangle (axis cs:19.5,1.3);
+  \node[font=\small, anchor=west] at (axis cs:20,1) {19.5};
+  \node[font=\small, anchor=east] at (axis cs:-1,1) {trace with its return};
+\end{axis}
+\end{tikzpicture}
+\caption{The return current reduces the field of the trace by \SI{60}{dB}. The board does not explain the measurement.}
+\label{fig:levels}
+\end{figure}
+
+The current that is just at the limit on a \SI{15}{cm} wire without a return is $\SI{10}{mA}/94 = \SI{106}{\micro A}$. The trace carries a hundred times more and is still quiet, because its return current is close.
+
+The slot of Lecture~6 can now be excluded as well. The field of the board is \SI{19.5}{dB\micro V/m} even without an enclosure. It cannot become \SI{48}{dB\micro V/m} by passing through a slot.
+
+\subsection{Is the measurement correct?}
+\label{sec:af}
+
+Before looking for another source, a careful engineer checks the instrument. The receiver shows a voltage, not a field. The \textbf{antenna factor} is defined as $AF = E/V$, in \si{1/m}. Its connection with the gain follows from three known facts: the power density is $S = E^2/\eta_0$, the received power is $S\,G\lambda^2/4\pi$ (Lecture~10), and the receiver has an input resistance of \SI{50}{\ohm}, so the power is also $V^2/50$. Therefore
+\begin{equation}
+AF = \frac EV = \sqrt{\frac{4\pi\eta_0}{50}}\,\frac1{\lambda\sqrt G} = \frac{9.73}{\lambda\sqrt G},
+\qquad
+AF\,[\si{dB/m}] = 20\log_{10}f_\text{MHz}-G\,[\si{dBi}]-29.8 .
+\label{eq:af}
+\end{equation}
+In decibels the field is the sum of three numbers: the reading, the antenna factor and the loss of the cable,
+\[
+34\ (\si{dB\micro V})+13\ (\si{dB/m})+1\ (\si{dB}) = \SI{48}{dB\micro V/m}.
+\]
+The measurement is correct. A factor of \SI{13}{dB/m} at \SI{30}{MHz} means a gain of \SI{-13}{dBi}: the usual test antenna is much shorter than half of the \SI{10}{m} wavelength and is a poor antenna. This is known and included in the calibration.
+
+\textbf{Conclusion.} The wall, the slot and the board are negligible paths. Lecture~10 calculates the fourth path, the currents on the leads and the cable.
+
+%======================================================================
+\section{Discussion and design}
+
+\subsection{Discussion: an antenna that nobody can explain}
+
+A program proposes an antenna with an unusual shape for \SI{433}{MHz}. It is \SI{15}{mm} long, and its report states an efficiency of \SI{90}{\percent}. Treat it as a short wire with a loss resistance of \SI{0.5}{\ohm}, and estimate the efficiency $R_r/(R_r+R_{\text{loss}})$. The program then corrects its report, and the new samples pass every measurement. Engineer~A: ``Nobody can explain the shape. We do not know when it fails, so we should not use it.'' Engineer~B: ``A measurement is the proof. An explanation is useful, but it is not necessary.'' Which statement can you support? Name one test that you require, and one risk that this test does not find.
+
+\begin{withanswers}
+The wavelength is \SI{693}{mm}, so $R_r = 80\pi^2(15/693)^2 = \SI{0.37}{\ohm}$, and the efficiency is about \SI{43}{\percent}. The report was wrong, and we could reject it without understanding the shape.
+
+Both positions occur in engineering companies today, and there is no agreed answer. Four checks limit the risk, and each one leaves something open:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Check & Question & What it cannot show \\
+\midrule
+Limits of physics & Are the values possible for this size? & that the design works \\
+A second method & Does another solver agree? & errors of the model itself \\
+Small changes & Does the result change only a little? & large changes, such as a hand \\
+Measurement & Do several samples pass? & conditions that nobody tested \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{In research.} Karahan et al.\ (2024) trained a program that designs components and circuits for radio frequencies, up to the sub-terahertz range. It needs minutes instead of weeks, and the shapes do not follow known patterns. In the news article of Princeton University the leader of the group says that people cannot really understand these shapes, and that designers are still needed to find and correct mistakes.
+
+\textbf{An open point.} Somebody has to sign the test report of a product that contains such a part. What does this person need to know? The same four checks apply to a calculation that you receive from an AI tool.
+\end{withanswers}
+
+\subsection{Design task: \SI{20}{dB} less from one trace}
+
+A new version of the board has a clock of \SI{100}{MHz}. The trace is still \SI{15}{cm} long and \SI{1.6}{mm} above the plane, with \SI{10}{mA}. Its field at \SI{3}{m} is \SI{40}{dB\micro V/m}, exactly at the limit, and the board has many such traces. \textbf{Lower the field of this trace by about \SI{20}{dB}, with two different changes.} The field of the trace and its return is
+\[
+E_{\text{pair}} = \frac{60\pi I\Delta\ell}{\lambda r}\cdot\frac{2\pi s}{\lambda} = \frac{120\pi^2\,I\,\Delta\ell\,s}{\lambda^2\,r} .
+\]
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Two changes & Field, dB\textmu V/m & Disadvantage \\
+\midrule
+Plane \SI{0.2}{mm} below the trace, half the current & 16 & four layers, slower edges \\
+Trace of \SI{3}{cm}, half the current & 20 & parts must be close together \\
+Clock of \SI{50}{MHz}, plane \SI{0.8}{mm} below & 22 & slower, \SI{2}{dB} too high \\
+Trace of \SI{3}{cm}, clock varied by \SI{1}{\percent} & 17 & the energy stays the same \\
+A plane below and above, \SI{0.2}{mm} away & very small & vias and edges now decide \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the formula shows.} All quantities are factors, so their decibels add: \SI{-18}{dB} for one eighth of the height, \SI{-14}{dB} for one fifth of the length, \SI{-6}{dB} for half the current, and \SI{-12}{dB} for half the frequency at the same current. A clock that varies by \SI{1}{\percent} is spread over \SI{1}{MHz}. The test receiver sees \SI{120}{kHz} of it, which lowers the reading by $10\log_{10}(1000/120) = \SI{9}{dB}$. Lecture~1 discussed what this means for other receivers.
+
+\textbf{Why the last design is different.} Half of the current returns above the trace and half below it. The sum of the three fields is $E(1-\cos ks)\approx E(ks)^2/2$, which contains a second small factor $ks$. In practice the edges of the planes and the vias decide what is left.
+
+\textbf{To think about.} A smaller area also receives less from a field outside. A lower current or a varied clock does not help in this direction.
+\end{withanswers}
 
 %======================================================================
 \section{Summary}
@@ -283,15 +461,85 @@ That is about \SI{46}{dB} over the limit from a tenth of a milliwatt. Real emiss
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{The first estimate and the final result differ by 60 dB. What does the estimate show?}{It shows the field of a current of \SI{10}{mA} without its return, and therefore how important the return current is. The formula is the same in both cases. The difference is in the model: the second model includes the return current.}
+
+\reflect{A direct current produces a magnetic field at a distance. Why does it not radiate?}{Its field falls as $1/r^2$ or faster, and there is no electric field that belongs to it. No energy flows outwards. Radiation needs a change, because only a change has to be communicated to distant points, and this takes time.}
+
+\reflect{The radiation resistance of our trace is 0.18 ohms. Where would you measure it with an ohmmeter?}{Nowhere. It is not a material property. It describes the power that leaves the circuit for good. An ohmmeter uses direct current, which does not radiate.}
+
+\reflect{Which evidence do we have for each of the four paths?}{Look at the kind of evidence: one calculation shows that the wall is negligible; a calculation from the measured field back to the board shows that the slot is probably a minor path; the calculated field of the board shows that both the board and the slot are negligible. Each step is simple. The same method is useful in a laboratory report.}
+
+\reflect{Which result did you accept this year without being able to explain it?}{It may come from a simulation, from a datasheet or from an AI tool. Apply the four checks of this lecture to it. Which check can you do in ten minutes, and what would remain open after it?}
+
+\plainsection{Exam practice}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{A short wire on a sensor}
+A connection wire of a sensor is \SI{8}{cm} long and carries \SI{0.5}{mA} (rms) at \SI{150}{MHz}. Its return current is far away.
+\par\textbf{(a)} Show that a distance of \SI{3}{m} is in the far field and that the wire is short compared with the wavelength. \mks{3}
+\par\textbf{(b)} Find the maximum field at \SI{3}{m} in \si{dB\micro V/m}. \mks{4}
+\par\textbf{(c)} Find the current for which the field is exactly at the limit of \SI{40}{dB\micro V/m}. \mks{3}
+\begin{modelans}
+\par\textbf{(a)} $\lambda = \SI{2}{m}$ and $\lambda/2\pi = \SI{0.32}{m}$, much less than \SI{3}{m}. \mks{2}
+$\dd\ell/\lambda = 0.04\ll1$, so the current is nearly uniform. \mks{1}
+\par\textbf{(b)} $E = 60\pi I\dd\ell/\lambda r = 60\pi(0.5\times10^{-3})(0.08)/(2\times3) = \SI{1.26}{mV/m}$ \mks{3}
+$20\log_{10}1257 = \SI{62}{dB\micro V/m}$ \mks{1}
+\par\textbf{(c)} The field is proportional to the current. The limit is \SI{100}{\micro V/m}, \mks{1}
+so $I = 0.5\ \si{mA}\times100/1257 = \SI{40}{\micro A}$. \mks{2}
+\examiner{Convert to \si{\micro V/m} before you take the logarithm. State ``rms'': emission limits are rms values and need an rms current.}
+\end{modelans}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{A clock trace and a slot in its ground plane}
+A clock trace is \SI{12}{cm} long. Its harmonic at \SI{100}{MHz} has a current of \SI{5}{mA} (rms).
+\par\textbf{(a)} The magnetic field of a short current element is
+\[
+H_\phi = \frac{\je kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\frac1{\je kr}\Big]\e^{-\je kr}.
+\]
+Identify the near-field and the far-field term, and find the distance at which they are equal. Then use Amp\`ere's law, $E_\theta = -\dfrac1{\je\omega\eps_0r}\,\pdiff{(rH_\phi)}r$, to derive $E_\theta$. \mks{9}
+\par\textbf{(b)} Calculate the field of the trace alone at \SI{3}{m} in \si{dB\micro V/m}. \mks{4}
+\par\textbf{(c)} The return current flows in a plane \SI{0.5}{mm} below the trace. Derive an expression for the reduction of the field, and find the new level. \mks{5}
+\par\textbf{(d)} A slot in the plane moves the return current to an average distance of \SI{2}{cm}. Find the level and compare it with the limit of \SI{40}{dB\micro V/m}. \mks{3}
+\par\textbf{(e)} In the test the receiver shows \SI{38}{dB\micro V}. The antenna factor is \SI{9}{dB/m} and the cable loss is \SI{1.5}{dB}. Find the field strength, and give one possible reason for the difference from (d). \mks{4}
+\begin{modelans}
+\par\textbf{(a)} The term ``1'' falls as $1/r$ and is the far-field (radiation) term. The term $1/\je kr$ falls as $1/r^2$ and is the near-field term, the law of Biot and Savart. \mks{2}
+They are equal at $kr = 1$, so $r = \lambda/2\pi = \SI{0.48}{m}$ at \SI{100}{MHz}. \mks{2}
+$rH_\phi = \dfrac{\je kI_0\dd\ell\sin\theta}{4\pi}\Big[1+\dfrac1{\je kr}\Big]\e^{-\je kr}$, and the product rule gives \mks{1}
+\[
+\pdiff{(rH_\phi)}r = \frac{\je kI_0\dd\ell\sin\theta}{4\pi}\Big[-\je k-\frac1r-\frac1{\je kr^2}\Big]\e^{-\je kr} .
+\tag*{\sffamily\small[2]}
+\]
+With $k/\omega\eps_0 = \eta_0$ this becomes $E_\theta = \dfrac{\je\eta_0kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\dfrac1{\je kr}-\dfrac1{(kr)^2}\Big]\e^{-\je kr}$. \mks{2}
+\par\textbf{(b)} $\lambda = \SI{3}{m}$; $E = 60\pi(0.005)(0.12)/(3\times3) = \SI{12.6}{mV/m}$ \mks{3}
+which is \SI{82}{dB\micro V/m}. \mks{1}
+\par\textbf{(c)} The two currents are opposite, and the path difference in the plane of the pair is $s$. The sum is $E(1-\e^{-\je ks})$, \mks{2}
+with the magnitude $2E\sin(ks/2)\approx ks\,E$ for $ks\ll1$. \mks{1}
+$ks = 2\pi(0.0005)/3 = 1.05\times10^{-3}$, which is \SI{-59.6}{dB}. The level is \SI{22.4}{dB\micro V/m}. \mks{2}
+\par\textbf{(d)} $s$ is 40 times larger, so the field increases by $20\log_{10}40 = \SI{32}{dB}$ to \SI{54.4}{dB\micro V/m}, \SI{14.4}{dB} above the limit. \mks{3}
+\par\textbf{(e)} $38+9+1.5 = \SI{48.5}{dB\micro V/m}$ \mks{2}
+This is \SI{6}{dB} below the estimate. Possible reasons: only a part of the return current is displaced; the antenna is not in the direction of the maximum; the enclosure shields a part of the field. \mks{2}
+\examiner{In (d) the ratio method is faster than a new calculation and is awarded full marks if the proportionality is stated.}
+\end{modelans}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~7.1.1 (Hertzian dipole), 7.4.3 (antenna factor) and 7.7 (measurement antennas).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~12.1 and 18.9.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~5.3.1 and 5.6.
   \item C.~A.~Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley: Sections~4.2 (infinitesimal dipole) and 5.2 (small loop).
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Sections~7.1--7.2 (elemental dipoles) as the basis of emission models.
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Sections~10.2 and 11.1--11.2 (retarded potentials, dipole radiation, Larmor formula).
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item E.~A.~Karahan et al., deep-learning design of radio-frequency and sub-terahertz circuits, \emph{Nature Communications} \textbf{15} (2024), doi:10.1038/s41467-024-54178-1.
+  \item Princeton University, news article on this work, 6 January 2025.
 \end{itemize}
 
 \begin{problems}
-  \item Verify that $H_\phi$ above follows from $\Av = \uvec z\,\mu I_0\dd\ell\,\e^{-\je kr}/(4\pi r)$ by carrying out the curl in spherical coordinates.
+  \item (Optional) Verify that $H_\phi$ above follows from $\Av = \uvec z\,\mu I_0\dd\ell\,\e^{-\je kr}/(4\pi r)$ by carrying out the curl in spherical coordinates.
   \item At what distance from a \SI{27}{MHz} citizens' band transmitter does the far-field term of $E_\theta$ become ten times larger than the other two combined (roughly)?
   \ans{$kr\approx10$, so $r\approx\SI{18}{m}$.}
   \item A \SI{5}{cm} wire on a board carries \SI{1}{mA} at \SI{300}{MHz}. Find $R_\text{rad}$, $P_\text{rad}$ and the maximum field at \SI{3}{m} in \si{dB\micro V/m}.
@@ -302,5 +550,34 @@ That is about \SI{46}{dB} over the limit from a tenth of a milliwatt. Real emiss
   \ans{Loop: $E = \SI{0.35}{mV/m}$ (\SI{51}{dB\micro V/m}); dipole: $E = \SI{8.4}{mV/m}$ (\SI{78}{dB\micro V/m}). The small loop is the weaker radiator at this frequency, but its field grows as $f^2$.}
   \item Use the Larmor formula to show that the power radiated by a short dipole agrees with $P_\text{rad}$ above. (Hint: replace $q^2a^2$ by the time average of $(\dd\ell\,\dd I/\dd t)^2$.)
 \end{problems}
+
+\begin{solutions}
+
+\sol{1}{Paul et al.\ \S7.1.1}
+The solution is Step~1 of Section~\ref{sec:case9}. A useful check is the limit $kr\ll1$: $H_\phi\to I_0\dd\ell\sin\theta/4\pi r^2$, the law of Biot and Savart for a short current element.
+
+\sol{2}{Paul et al.\ \S7.1.1}
+The largest of the other two terms is $1/kr$, so the far-field term is ten times larger at $kr = 10$. $\lambda = 300/27 = \SI{11.1}{m}$ and $r = 10\lambda/2\pi = \SI{17.7}{m}$. This is a stricter condition than $r = \lambda/2\pi$, which only marks the place where the terms are equal.
+
+\sol{3}{Paul et al.\ \S7.1.1}
+$\lambda = \SI{1}{m}$ and $\dd\ell/\lambda = 0.05$. $R_\text{rad} = 80\pi^2(0.05)^2 = \SI{1.97}{\ohm}$. With a peak current of \SI{1}{mA}, $P_\text{rad} = \frac12(10^{-3})^2(1.97) = \SI{0.99}{\micro W}$. $E = 60\pi(10^{-3})(0.05)/(1\times3) = \SI{3.1}{mV/m}$ (peak), or \SI{70}{dB\micro V/m}. The same $\dd\ell/\lambda$ as in Worked example 5.1 gives the same radiation resistance: only the length in wavelengths matters.
+
+\sol{4}{Paul et al.\ \S7.1.1}
+$R_\text{rad} = 80\pi^2/400 = \SI{1.97}{\ohm}$ and $e = 1.97/2.97 = 66\%$. At half the frequency $\dd\ell/\lambda$ is halved, so $R_\text{rad} = \SI{0.49}{\ohm}$. The loss resistance is due to the skin effect and falls as $\sqrt f$, to \SI{0.71}{\ohm}. $e = 0.49/1.20 = 41\%$. Electrically small antennas are inefficient, and they become worse quickly as the frequency falls.
+
+\sol{5}{Paul et al.\ \S8.1; Ott \S12.1}
+$\lambda = \SI{1.5}{m}$ and $k = \SI{4.19}{rad/m}$.
+Loop: $E = \eta k^2IA/4\pi r = 377(4.19)^2(0.01)(2\times10^{-4})/(4\pi\times3) = \SI{0.35}{mV/m}$, \SI{51}{dB\micro V/m}.
+Dipole: $E = 60\pi(0.01)(0.02)/(1.5\times3) = \SI{8.4}{mV/m}$, \SI{78}{dB\micro V/m}.
+The ratio of the two is $kA/\dd\ell = 0.042$. The loop is weaker because its opposite sides cancel. It reaches the dipole only when $k\sqrt A$ is of the order of one, and then the formula for a small loop is no longer valid.
+
+\sol{6}{Balanis \S4.2}
+For a sinusoidal current the time average of $(\dd\ell\,\dd I/\dd t)^2$ is $\frac12(\omega I_0\dd\ell)^2$. The Larmor formula gives
+\[
+P = \frac{\omega^2I_0^2\dd\ell^2}{12\pi\eps_0c^3} = \frac{\eta k^2I_0^2\dd\ell^2}{12\pi},
+\qquad\text{with}\ \frac1{\eps_0c} = \eta\ \text{and}\ \frac\omega c = k .
+\]
+The integration over the sphere gave $\dfrac{\eta k^2I_0^2\dd\ell^2}{32\pi^2}\cdot2\pi\cdot\dfrac43 = \dfrac{\eta k^2I_0^2\dd\ell^2}{12\pi}$, the same. The picture of accelerated charges and the calculation with currents describe the same process.
+\end{solutions}
 
 \end{document}

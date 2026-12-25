@@ -1,41 +1,22 @@
 <script setup lang="ts">
-// Part divider: a large outlined number and the part title. `no` comes from slide frontmatter.
-defineProps<{ no?: string | number }>()
+import { computed } from 'vue'
+import { configs } from '@slidev/client'
+
+// Section slide: a full page in a University of Glasgow colour, with the name of the part and its topics.
+// `colour` in the frontmatter of the slide is yellow, pink, cyan or green (values in style.css).
+// The markdown holds only the title. `part` comes from the frontmatter of the slide,
+// and the topics come from `topics` in the headmatter of the deck, as on the outline slide.
+const props = withDefaults(defineProps<{ part?: string | number, colour?: 'yellow' | 'pink' | 'cyan' | 'green' }>(), { colour: 'yellow' })
+const parts = computed<string[]>(() => (configs as any).parts ?? [])
+const topics = computed<string[]>(() => ((configs as any).topics ?? [])[Number(props.part) - 1] ?? [])
 </script>
 
 <template>
-  <div class="slidev-layout lec-dark section-layout">
-    <div class="sec-no" aria-hidden="true">{{ String(no ?? '').padStart(2, '0') }}</div>
-    <div class="sec-body">
-      <slot />
-    </div>
+  <div class="slidev-layout section-layout" :class="`section-${colour}`">
+    <div class="eyebrow">Part {{ part }} of {{ parts.length }}</div>
+    <slot />
+    <ul class="section-topics">
+      <li v-for="t in topics" :key="t">{{ (t.charAt(0).toUpperCase() + t.slice(1)).replace(/'/g, '’') }}</li>
+    </ul>
   </div>
 </template>
-
-<style scoped>
-.section-layout {
-  display: flex;
-  align-items: center;
-  padding: 0 5% !important;
-}
-
-.sec-no {
-  position: absolute;
-  right: 5%;
-  inset-block: 0;
-  display: flex;
-  align-items: center;
-  font-size: 300px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 3px rgb(255 255 255 / 22%);
-}
-
-.sec-body {
-  position: relative;
-  z-index: 1;
-  max-width: 64%;
-}
-</style>

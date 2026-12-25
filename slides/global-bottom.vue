@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { configs, useNav } from '@slidev/client'
 import GlowLayer from './components/GlowLayer.vue'
 
 // Footer for content slides: a thin gradient bar, the lecture tag, a four-step
 // map of the lecture that lights the current part, and the slide number.
 // Slides opt out with `chrome: false` and choose a background glow with
-// `glow: left | center | right`.
-const { currentSlideRoute, currentPage, total } = useNav()
+// `glow: left | center | right`. The filter below turns white-background clips
+// into University Blue ones in dark mode without changing which colours mean E and H.
+const { currentSlideRoute, currentPage, total, isPrintMode } = useNav()
 
 const fm = computed<Record<string, any>>(() => currentSlideRoute.value?.meta?.slide?.frontmatter ?? {})
 const showChrome = computed(() => fm.value.chrome !== false)
@@ -17,10 +18,26 @@ const part = computed<number>(() => Number(fm.value.part ?? 0))
 //   lectureTag: 'ENG3023 · Lecture 1'
 //   parts: [Course, What Is EMC, Coupling, Spectra]
 const parts = computed<string[]>(() => (configs as any).parts ?? [])
+// Course block, read by style.css: it sets the colour of the glow and of the accents.
+if (typeof document !== 'undefined') {
+  document.documentElement.dataset.block = String((configs as any).block ?? '')
+  document.documentElement.dataset.text = String((configs as any).text ?? '')   // `text: large` for rebuilt decks
+}
+if (typeof document !== 'undefined') watchEffect(() => document.documentElement.toggleAttribute('data-still', isPrintMode.value))   // final states only
 const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 </script>
 
 <template>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="uog-dark" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.5717 -1.4244 -0.1434 0 1.0000  -0.3926 -0.3963 -0.1327 0 1.0000  -0.2907 -0.9758 0.5841 0 1.0000  0 0 0 1 0" />
+    </filter>
+    <!-- White becomes transparent, so a clip or a still stands directly on the page and not on a white panel. -->
+    <filter id="no-white" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 -4 -4 0 12" result="cut" />
+      <feComposite in="cut" in2="SourceAlpha" operator="in" />
+    </filter>
+  </svg>
   <Transition name="chrome">
     <GlowLayer v-if="showChrome" />
   </Transition>
@@ -67,7 +84,7 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
   justify-content: space-between;
   font-size: 11.5px;
   font-weight: 600;
-  color: rgb(9 56 103 / 80%);
+  color: rgb(var(--ink-rgb) / 80%);
 }
 
 .lec-badge {
@@ -77,12 +94,11 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
   border-radius: 999px;
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #093867;
+  letter-spacing: 0.01em;
+  color: var(--ink);
 }
 
-.lec-badge.ass { background: #CFE5E5; border: 1.5px solid #19595B; }
+.lec-badge.ass { background: #CFE5E5; border: 1.5px solid var(--accent-text); }
 .lec-badge.pre { background: #F6E3B4; border: 1.5px dashed #8A6410; }
 
 .lec-map {
@@ -94,7 +110,7 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: rgb(9 56 103 / 80%);
+  color: rgb(var(--ink-rgb) / 80%);
   transition: color 300ms ease;
 }
 
@@ -112,23 +128,23 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 }
 
 .lec-step.done {
-  color: rgb(9 56 103 / 80%);
+  color: rgb(var(--ink-rgb) / 80%);
 }
 
 .lec-step.on {
-  color: #093867;
+  color: var(--ink);
 }
 
 .lec-step.on i {
-  background: #093867;
-  color: #fffcee;
-  border-color: #093867;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
 
 .lec-bar {
   position: absolute;
   inset: auto 0 0 0;
-  height: 5px;
+  height: 4px;
   background: var(--footer);
 }
 </style>

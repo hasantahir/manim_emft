@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 6: Satellites and Radio Astronomy'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 6: Satellites and radio astronomy'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 6: a case study. The electronics on board
   communication satellites radiate at frequencies the satellites were never meant to use, including a
@@ -9,9 +9,14 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 6
 lectureTag: 'ENG3023 · Tutorial 6'
-parts: ['The Source', 'The Distance', 'The Sum', 'The Rules']
+parts: ['The source', 'The distance', 'The sum', 'The rules']
+topics:
+  - ["unintended radiation from satellites", "Problem 1: clock frequency from the harmonics", "a cable as an antenna"]
+  - ["Problem 2: field of one satellite at the telescope"]
+  - ["satellites above the horizon", "Problem 3: limit for each satellite", "effect on the data and the image"]
+  - ["emission rules and their purpose", "remedies at the source, path and receptor", "satellites in optical images"]
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -26,20 +31,20 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 6:<br><span>Satellites and Radio Astronomy</span></h1>
+<h1 class="cv-title">Tutorial 6: Satellites and radio astronomy</h1>
 
 <div class="cv-sub">A case study for Lectures 1, 9 and 10</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
 
 <!--
-THE PLAN (50 minutes). Students work in pairs; each problem has a timer, then the answer is revealed with a click.
+THE PLAN (50 minutes). Students work in pairs; each problem has a time in the line above its title, then the answer is revealed with a click.
 Today's problem, the receptor and the toolkit, 0:00 to 0:06.
 Part 1, the source, 0:06 to 0:13 (observed spectrum, Problem 1, video).
 Part 2, the distance, 0:13 to 0:18 (Problem 2).
-Part 3, the sum, 0:18 to 0:33 (vote, videos, visible satellites, Problem 3, what is left of the data).
+Part 3, the sum, 0:18 to 0:33 (poll, videos, visible satellites, Problem 3, what is left of the data).
 Part 4, the rules, 0:33 to 0:45 (who is protected, remedies, visible light, AI).
 Close, 0:45 to 0:50.
 All calculations use decibels: subtract for distance, add for number. The unit used by astronomers, the jansky, appears only in these notes.
@@ -50,9 +55,9 @@ Sources: Di Vruno et al. 2023, https://arxiv.org/abs/2307.02316; Bassa et al. 20
 glow: right
 ---
 
-<div class="eyebrow">Today · Motivating Problem</div>
+<div class="eyebrow">Introduction</div>
 
-# A Quiet Site Under a Busy Sky
+# Published observation: satellites in a protected band
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-5 items-start">
 <div>
@@ -67,10 +72,10 @@ The SKA-Low radio telescope is being built in a remote part of Western Australia
 <div>
 <div class="try" text-base>
 
-**Today's problem:** why does a satellite radiate at 150 MHz at all, and **would the emission limits used for household electronics be strict enough to protect the telescope?**
+**Problem:** why does a satellite radiate at 150 MHz at all, and **would the emission limits used for household electronics be strict enough to protect the telescope?**
 
 </div>
-<p class="say small" mt-5>The core idea: <span class="mark">an emission limit protects only the receptor it was written for.</span></p>
+<p class="say small" mt-5>Main idea: <b>an emission limit protects only the receptor it was written for.</b></p>
 </div>
 </div>
 
@@ -83,9 +88,9 @@ Grigg et al. 2025: 76 million images, 112,534 detections. In the worst datasets 
 glow: left
 ---
 
-<div class="eyebrow">The Receptor</div>
+<div class="eyebrow">Introduction</div>
 
-# Why Listen at 150 MHz?
+# Radio astronomy at 150 MHz
 
 <img :src="'figures/tutorial6/hydrogen.svg'" class="fig mt-1" style="height: 150px" alt="A wave whose wavelength grows from left to right. Emitted: 21 centimetres, 1420 megahertz. After 13 billion years of expansion it is received at 2 metres, 151 megahertz.">
 
@@ -103,7 +108,7 @@ These signals are extremely weak. To protect telescopes, the ITU recommends that
 
 $$0.8\ \text{nV/m} = -62\ \text{dB}\mu\text{V/m}$$
 
-The limit for household electronics, 10 m away, is **+30 dB$\mu$V/m**.
+The limit for household electronics, 10 m away, is **+30 dBµV/m**.
 
 </div>
 </div>
@@ -117,9 +122,9 @@ The wave is drawn with the true stretch of 9.4 times (redshift 8.4, about 600 mi
 glow: right
 ---
 
-<div class="eyebrow">Toolkit</div>
+<div class="eyebrow">Reference</div>
 
-# Three Rules in Decibels
+# Rules for levels in decibels
 
 <div class="grid grid-cols-3 gap-8 mt-6">
 <div>
@@ -159,7 +164,7 @@ A 10 MHz clock: 20, 30, 40 MHz and so on.
 
 <div class="try mt-6" text-base>
 
-**Reading a level:** dB$\mu$V/m compares a field with 1 $\mu$V/m. So 0 dB$\mu$V/m is 1 $\mu$V/m, 20 dB$\mu$V/m is 10 $\mu$V/m, and $-20$ dB$\mu$V/m is 0.1 $\mu$V/m.
+**Reading a level:** dBµV/m compares a field with 1 µV/m. So 0 dBµV/m is 1 µV/m, 20 dBµV/m is 10 µV/m, and $-20$ dBµV/m is 0.1 µV/m.
 
 </div>
 
@@ -169,24 +174,25 @@ Clock 0:04 to 0:06. From Lectures 1, 4, 9 and 10. The second rule holds when the
 
 ---
 layout: section
-no: 1
+part: 1
+colour: cyan
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · The Source</div>
+# The source
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Every circuit<br><span text="[#E0A82E]">radiates a little.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 1
 glow: left
 ---
 
-<div class="eyebrow">The Source</div>
+<div class="eyebrow">The source</div>
 
-# Not the Transmitter
+# Unintended radiation from satellites
 
 <img :src="'figures/tutorial6/observed-lines.svg'" class="fig mt-1" style="height: 185px" alt="Frequency axis from 110 to 190 megahertz. Narrow lines were seen at 125, 135, 143.05, 150 and 175 megahertz, over broadband emission from 110 to 188 megahertz. The band from 150.05 to 153 megahertz is protected for radio astronomy.">
 
@@ -212,13 +218,12 @@ Not every satellite showed every line. The broadband level was 0.1 to 10 Jy, and
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+<div class="eyebrow">The source · Problem 1 · In pairs, about 3 minutes</div>
 
-<div class="eyebrow">The Source · Problem 1</div>
-
-# Which Lines Share a Clock?
+# Clock frequency from the harmonics
 
 <div class="grid grid-cols-2 gap-10 mt-6">
 <div>
@@ -255,9 +260,9 @@ video: /videos/tutorial6/T6-1-SatelliteCable-Blender.mp4
 vtitle: A cable on a satellite radiates at 150 MHz
 ---
 
-<div class="eyebrow">The Source</div>
+<div class="eyebrow">The source</div>
 
-# A Cable Becomes an Antenna
+# Radiation from a half-wavelength cable
 
 ::right::
 
@@ -275,38 +280,38 @@ Clock 0:11 to 0:13. The field lines are the exact solution for a half-wave wire 
 
 ---
 layout: section
-no: 2
+part: 2
+colour: yellow
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · The Distance</div>
+# The distance
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-From ten metres<br><span text="[#E0A82E]">to orbit.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">The distance · Problem 2 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">The Distance · Problem 2</div>
-
-# A Household Limit in Orbit
+# Field of one satellite at the telescope
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-3">
 <div>
 
 <img :src="'figures/tutorial6/two-distances.svg'" class="fig" style="height: 165px" alt="Left: an emissions test, with an antenna 10 metres from a product and a limit of 30 decibel microvolts per metre in 120 kilohertz. Right: the same emission from a satellite 550 kilometres above a radio telescope, 55,000 times further away.">
 
-Suppose a satellite just meets the household limit: 30 dB$\mu$V/m at 10 m.
+Suppose a satellite just meets the household limit: 30 dBµV/m at 10 m.
 
 1. It orbits 550 km up. By how many dB is its field weaker at the telescope than at 10 m?
-2. What is its field at the telescope, in dB$\mu$V/m?
-3. Is that below the telescope's $-62$ dB$\mu$V/m?
+2. What is its field at the telescope, in dBµV/m?
+3. Is that below the telescope's $-62$ dBµV/m?
 
 </div>
 <div v-click="1" class="mt-6">
@@ -336,27 +341,27 @@ Extension for a fast pair: the same product 10 m from the telescope would be 30 
 
 ---
 layout: section
-no: 3
+part: 3
+colour: pink
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · The Sum</div>
+# The sum
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-One is acceptable.<br><span text="[#E0A82E]">Thousands are not.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Vote</span><Countdown :seconds="60" label="predict" /></div>
+<div class="eyebrow">The sum · Poll</div>
 
-<div class="eyebrow">The Sum · Predict</div>
-
-# Does the Constellation Pass?
+# Total level of 4,408 satellites
 
 <div class="say small" mt-4 mr-32>
 
@@ -386,9 +391,9 @@ video: /videos/tutorial6/T6-2-ConstellationSum-Blender.mp4
 vtitle: The noise of 4,408 satellites adds up at a telescope
 ---
 
-<div class="eyebrow">The Sum</div>
+<div class="eyebrow">The sum</div>
 
-# Adding Up the Sky
+# Sum over the satellites in view
 
 ::right::
 
@@ -409,9 +414,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">The Sum</div>
+<div class="eyebrow">The sum</div>
 
-# How Many Are in View?
+# Satellites above the horizon
 
 <img :src="'figures/tutorial6/visible-cap.svg'" class="fig mt-1" style="height: 175px" alt="Drawn to scale: the curved Earth with a telescope at the top and satellites in orbit 550 kilometres above it. The overhead satellite is 550 kilometres away and those on the horizon are 2,700 kilometres away. Others are below the horizon.">
 
@@ -437,22 +442,21 @@ Real orbits are not spread evenly. An inclination of 53 degrees crowds the satel
 part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">The sum · Problem 3 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">The Sum · Problem 3</div>
-
-# What Must Each One Meet?
+# Limit for each satellite
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-3">
 <div>
 
-The constellation counts as 24 satellites overhead. Each gives $-65$ dB$\mu$V/m at the telescope.
+The constellation counts as 24 satellites overhead. Each gives $-65$ dBµV/m at the telescope.
 
 1. By how many dB do 24 equal sources raise the level?
-2. How far is the total above $-62$ dB$\mu$V/m?
-3. What limit at 10 m should each satellite meet instead of 30 dB$\mu$V/m?
+2. How far is the total above $-62$ dBµV/m?
+3. What limit at 10 m should each satellite meet instead of 30 dBµV/m?
 
 <img v-click="1" :src="'figures/tutorial6/level-ladder.svg'" class="fig mt-3" style="height: 150px" alt="A scale of the field of one satellite at 10 metres, in decibel microvolts per metre. Needed: 11.7. Household limit: 30. Measured: 21 to 39.">
 
@@ -461,17 +465,17 @@ The constellation counts as 24 satellites overhead. Each gives $-65$ dB$\mu$V/m 
 
 **1.** Rule 2: $\;10\log_{10} 24 = 14$ dB
 
-**2.** Total: $\;-65 + 14 = -51$ dB$\mu$V/m, which is **11 dB too high**
+**2.** Total: $\;-65 + 14 = -51$ dBµV/m, which is **11 dB too high**
 
 **3.** Each must be 11 dB lower:
 
 $$30 - 11 = 19\ \text{dB}\mu\text{V/m}$$
 
-A [detailed simulation](https://arxiv.org/abs/2307.02316) with real orbits asks for even less: **11.7 dB$\mu$V/m**.
+A [detailed simulation](https://arxiv.org/abs/2307.02316) with real orbits asks for even less: **11.7 dBµV/m**.
 
 <div class="say small">
 
-Satellites in orbit were measured at 21 to 39 dB$\mu$V/m, so all of them are above what is needed.
+Satellites in orbit were measured at 21 to 39 dBµV/m, so all of them are above what is needed.
 
 </div>
 </div>
@@ -490,9 +494,9 @@ video: /videos/tutorial6/T6-3-BeamCrossing-Blender.mp4
 vtitle: Satellites cross the main beam of a radio telescope
 ---
 
-<div class="eyebrow">The Sum</div>
+<div class="eyebrow">The sum</div>
 
-# Through the Main Beam
+# Satellites in the main beam
 
 ::right::
 
@@ -516,9 +520,9 @@ video: /videos/tutorial6/T6-4-DataLoss-Blender.mp4
 vtitle: What satellites leave in a telescope's data
 ---
 
-<div class="eyebrow">The Consequences</div>
+<div class="eyebrow">The sum</div>
 
-# What Is Left of the Data
+# Effect on the averaged data
 
 ::right::
 
@@ -539,9 +543,9 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">The Consequences</div>
+<div class="eyebrow">The sum</div>
 
-# What Is Left of the Image
+# Effect on a radio image
 
 <img :src="'figures/tutorial6/after-radio.webp'" class="fig mt-1" style="height: 285px" alt="Three simulated radio images of the same field, 8 degrees wide. First: sharp points, each a distant galaxy. Second: three satellites leave bright streaks and a pattern of fine stripes over the whole image, and the faint points are lost. Third: with the spoiled seconds deleted the stripes are gone, but the background is grainier and the faintest points are hard to see.">
 
@@ -570,24 +574,25 @@ If asked why the stripes reach places no satellite crossed: an array builds its 
 
 ---
 layout: section
-no: 4
+part: 4
+colour: green
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · The Rules</div>
+# The rules
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Which receptor<br><span text="[#E0A82E]">does a limit protect?</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 4
 glow: left
 ---
 
-<div class="eyebrow">The Rules</div>
+<div class="eyebrow">The rules</div>
 
-# Four Rules and a Gap
+# Emission rules and their purpose
 
 <div class="compact mt-5">
 
@@ -603,7 +608,7 @@ glow: left
 <div class="grid grid-cols-[1.3fr_1fr] gap-10 mt-5">
 <div class="say small">
 
-Each rule does its own job. None limits what the electronics of thousands of satellites send into a radio telescope.
+Each rule has its own purpose. None limits what the electronics of thousands of satellites send into a radio telescope.
 
 </div>
 <div class="say small">
@@ -622,11 +627,12 @@ The 2027 meeting is the World Radiocommunication Conference, WRC-27, agenda item
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="eyebrow">Think, Pair, Share</div>
+<div class="eyebrow">Discussion in pairs, about 5 minutes</div>
 
-# Source, Path or Receptor?
+# Remedies at the source, path and receptor
 
 <div class="grid grid-cols-[1fr_1.6fr] gap-10 mt-4">
 <div>
@@ -667,9 +673,9 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Beyond Radio</div>
+<div class="eyebrow">The rules</div>
 
-# The Same Satellites in Visible Light
+# Satellites in optical images
 
 <img :src="'figures/tutorial6/after-optical.webp'" class="fig mt-1" style="height: 262px" alt="Three simulated telescope images of stars and galaxies, 3.5 degrees wide. First: no satellites. Second: four bright straight trails cross the image. Third: the trails and the pixels beside them are masked, and 86 percent of the image is left.">
 
@@ -697,11 +703,11 @@ glow: left
 
 <!-- genai -->
 
-<div class="eyebrow">Go further with AI</div>
+<div class="eyebrow">Further work with AI</div>
 
-# Simulate a Constellation
+# Script for the level of a constellation
 
-<div class="say small" mt-3>Have AI write a script that adds up the noise from a whole constellation, then check it against today's results.</div>
+<div class="say small" mt-3>Have AI write a script that adds up the noise from a whole constellation, then check it against the results of this tutorial.</div>
 
 <div grid grid-cols-2 gap-8 mt-5>
 <div class="prompt">
@@ -722,7 +728,7 @@ glow: left
 </div>
 </div>
 
-<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
+<div class="ai-foot">Copilot is available with your University account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 Clock 0:43 to 0:45. The task itself is after the tutorial. Extension: incline the orbits at 53 degrees and move the telescope from the equator to Glasgow. Our version is eng3023/satellites/constellation.py.
@@ -735,32 +741,18 @@ glow: right
 
 <div class="eyebrow">Summary</div>
 
-# What to Remember
+# Summary
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="steps mt-4">
 
-Clocks, power supplies and cables radiate, even on a satellite that transmits at a quite different frequency.
+1. Clocks, power supplies and cables radiate, even on a satellite that transmits at a quite different frequency.
+2. An emission limit protects **the receptor it was written for**. Check it against the receptor you have.
+3. Powers from many sources add. A product that passes alone can fail as part of a constellation.
+4. When the path is open, only the source is left, and it must be right before launch.
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-An emission limit protects **the receptor it was written for**. Check it against the receptor you have.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-Powers from many sources add. A product that passes alone can fail as part of a constellation.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-When the path is open, only the source is left, and it must be right before launch.
-
-</div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> working out a level at a distance in decibels; finding a clock from its harmonics; adding many sources; judging whether a standard fits the problem.</div>
+<div class="skills"><b>Skills in this tutorial:</b> working out a level at a distance in decibels; finding a clock from its harmonics; adding many sources; judging whether a standard fits the problem.</div>
 
 <!--
 Clock 0:45 to 0:50. Back to the problem: the satellites' electronics radiate at 150 MHz; the household limit would be enough for one satellite but about 11 dB too weak for the constellation, and it does not apply in orbit anyway.
@@ -773,8 +765,8 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Tutorial 6</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Tutorial 6</h1>
 
 <div class="cv-sub">Reading: Di Vruno et al., Unintended electromagnetic radiation from Starlink satellites detected with LOFAR, Astronomy & Astrophysics 676, A75, 2023</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>

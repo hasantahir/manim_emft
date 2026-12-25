@@ -14,34 +14,53 @@ const el = ref<HTMLVideoElement | null>(null)
 const url = computed(() => asset(props.src))
 const poster = computed(() => asset(props.src.replace(/\.mp4$/, '.webp')))
 
+// WCAG 2.2.2: a clip that loops for more than five seconds needs a pause control, and must
+// not start by itself for people who asked their system for reduced motion.
+const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const wanted = ref(!reduced)
+function toggle(e: MouseEvent) {
+  // After a mouse click, hand the keyboard back to the deck (Slidev ignores shortcuts while a button has focus).
+  if (e.detail > 0) (e.currentTarget as HTMLElement).blur()
+  wanted.value = !wanted.value
+  wanted.value ? el.value?.play().catch(() => {}) : el.value?.pause()
+}
+
 watch(isActive, (active) => {
   if (!el.value) return
-  if (active) el.value.play().catch(() => {})
+  if (active && wanted.value) el.value.play().catch(() => {})
   else el.value.pause()
 }, { flush: 'post' })
 </script>
 
 <template>
   <img v-if="isPrintMode" :src="poster" :alt="alt" class="loop3d" :style="{ height: `${height}px` }">
+  <div v-else class="loop3d-box">
   <video
-    v-else
     ref="el"
     class="loop3d"
     :src="url"
     :poster="poster"
     :style="{ height: `${height}px` }"
-    :autoplay="isActive"
+    :autoplay="isActive && wanted"
     loop
     muted
     playsinline
     preload="metadata"
     :aria-label="alt"
   />
+  <button type="button" class="loop3d-btn" :aria-label="wanted ? 'Pause animation' : 'Play animation'" @click.stop="toggle"><svg viewBox="0 0 16 16" aria-hidden="true"><path v-if="wanted" d="M5 3h2.2v10H5zM8.8 3H11v10H8.8z" /><path v-else d="M5 2.8 13 8l-8 5.2z" /></svg></button>
+  </div>
 </template>
 
 <style scoped>
 .loop3d {
-  display: block; max-width: 100%; margin: 0 auto; object-fit: contain; background: #fff;
-  border-radius: 6px; box-shadow: 0 0 0 1px rgb(9 56 103 / 16%), 0 8px 24px rgb(9 56 103 / 10%);
+  display: block; max-width: 100%; margin: 0 auto; object-fit: contain;
 }
+.loop3d-box { position: relative; }
+.loop3d-btn {
+  position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 12%, var(--paper)); cursor: pointer;
+}
+.loop3d-btn svg { width: 14px; height: 14px; fill: var(--ink); }
+.loop3d-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 </style>

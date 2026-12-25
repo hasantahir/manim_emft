@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  \fill[fog!50] (0,0) rectangle (4,4);
+  \draw[ink, line width=2pt] (0,4) -- (0,0) -- (4,0) -- (4,4);
+  \draw[efield, line width=3pt] (0.08,4) -- (3.92,4);
+  \draw[ink, line width=1.2pt] (2,2) -- (2,3.95) (2,2) -- (2,0) (2,2) -- (0,2) (2,2) -- (4,2);
+  \foreach \x/\y in {0/2, 4/2, 2/0} \fill[ink] (\x,\y) circle (0.12);
+  \fill[efield] (2,4) circle (0.12);
+  \fill[gold] (2,2) circle (0.16);
+  \node[text=gold, font=\large, anchor=south west] at (2.08,2.08) {$V = \;?$};
+  \node[text=efield, font=\large, above] at (2,4.12) {$10\ \text{V}$};
+  \node[lbl, left] at (-0.15,2) {$0\ \text{V}$};
+  \node[lbl, right] at (4.15,2) {$0\ \text{V}$};
+  \node[lbl, below] at (2,-0.15) {$0\ \text{V}$};
+\end{tikzpicture}
+\end{document}

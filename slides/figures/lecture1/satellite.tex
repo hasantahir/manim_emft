@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Unintended emission from a satellite, received by a field of low antennas. Not to scale.
+  \draw[line width=1.6pt, ink] (-0.6,0) -- (8.6,0);
+  \fill[ink!18] (-0.6,-0.18) rectangle (8.6,0);
+  % satellite: body and one solar panel
+  \begin{scope}[shift={(4.3,5.1)}]
+    \draw[fill=fog, line width=1.3pt] (-0.75,-0.17) rectangle (0.75,0.17);
+    \draw[fill=sky!55, line width=1.1pt] (-0.28,0.24) rectangle (0.28,1.5);
+    \foreach \y in {0.55,0.87,1.19} \draw[line width=0.6pt] (-0.28,\y) -- (0.28,\y);
+    \draw[line width=1.1pt] (0,0.17) -- (0,0.24);
+  \end{scope}
+  \node[lbl, font=\sffamily\large, anchor=west] at (5.2,5.55) {satellite, $550$\,km};
+  % emission
+  \foreach \r in {0.9,1.5,2.1,2.7} \draw[efield, line width=1.5pt] ($(4.3,4.95)+(-128:\r)$) arc[start angle=-128, end angle=-52, radius=\r];
+  \node[lbl, font=\sffamily\large, anchor=east, text=efield, align=right] at (2.35,3.65) {110 to 188\,MHz,\\not intended};
+  % antenna field
+  \foreach \x in {1.4,2.0,2.6,3.2,3.8,4.4,5.0,5.6,6.2,6.8,7.4}{ \draw[line width=1.2pt] (\x,0) -- (\x,0.62); \draw[line width=1pt] (\x,0.62) -- +(-0.24,-0.42) (\x,0.62) -- +(0.24,-0.42); }
+  \node[lbl, font=\sffamily\large] at (4.3,1.15) {radio telescope};
+\end{tikzpicture}
+\end{document}

@@ -1,15 +1,20 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 1: Plane Waves, Losses and Shielding'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 1: Plane waves, losses and shielding'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 1: worked problems on plane waves in
   lossless and lossy media, skin depth, reflection and shielding effectiveness.
   Hasan T Abbas, University of Glasgow.
 block: 3
 lectureTag: 'ENG3023 · Tutorial 1'
-parts: ['Lossless Media', 'Lossy Media', 'Reflection', 'Shielding']
+parts: ['Lossless media', 'Lossy media', 'Reflection', 'Shielding']
+topics:
+  - ["Problem 1: board and chip materials at 1 GHz", "Problem 2: phasor and time-domain forms", "Problem 3: a backward wave in Teflon"]
+  - ["Problem 4: copper and seawater at 1 MHz", "Problem 5: aluminium wall at three frequencies", "Problem 6: water at 3 GHz"]
+  - ["Problem 7: 1 MHz wave on seawater"]
+  - ["Problem 8: an aluminium enclosure", "Problem 9: enclosure with a ventilation slot"]
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -24,9 +29,9 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 1: <span>Waves and Shields</span></h1>
+<h1 class="cv-title">Tutorial 1: Plane waves and shielding</h1>
 
 <div class="cv-sub">Worked problems for Lectures 4 to 6</div>
 
@@ -45,9 +50,9 @@ Close, 0:48 to 0:50.
 glow: right
 ---
 
-<div class="eyebrow">Toolkit</div>
+<div class="eyebrow">Reference</div>
 
-# The Results You Need
+# Equations for this tutorial
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -82,27 +87,27 @@ Clock 0:01 to 0:02. Use c = 3e8 m/s and 120 pi ohm throughout.
 
 ---
 layout: section
-no: 1
+part: 1
+colour: yellow
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Lossless Media</div>
+# Lossless media
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Impedance, speed<br><span text="[#E0A82E]">and wavelength.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
+<div class="eyebrow">Lossless media · Problem 1 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Lossless Media · Problem 1</div>
-
-# Board and Chip Materials at 1 GHz
+# Board and chip materials at 1 GHz
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -136,13 +141,12 @@ Clock 0:02 to 0:06.
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~3 min</span></div>
+<div class="eyebrow">Lossless media · Problem 2 · In pairs, about 3 minutes</div>
 
-<div class="eyebrow">Lossless Media · Problem 2</div>
-
-# Phasor and Time-Domain Forms
+# Phasor and time-domain forms
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -174,13 +178,12 @@ Clock 0:06 to 0:09.
 part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
+<div class="eyebrow">Lossless media · Problem 3 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Lossless Media · Problem 3</div>
-
-# A Backward Wave in Teflon
+# A backward wave in Teflon
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -207,32 +210,32 @@ The minus sign on $H_y$ makes $\vec{E}\times\vec{H}$ point along $-z$.
 </div>
 
 <!--
-Clock 0:09 to 0:14. The sign of H is the most common error in this problem.
+Clock 0:09 to 0:14. Check the sign of H with the right hand.
 -->
 
 ---
 layout: section
-no: 2
+part: 2
+colour: pink
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Lossy Media</div>
+# Lossy media
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Classify first,<br><span text="[#E0A82E]">then approximate.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
+<div class="eyebrow">Lossy media · Problem 4 · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">Lossy Media · Problem 4</div>
-
-# Copper and Seawater at 1 MHz
+# Copper and seawater at 1 MHz
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -257,7 +260,7 @@ $\eta = 1.4\angle45^\circ\ \Omega$, $u_p = 1.58\times10^6$ m/s, $\lambda = 1.58$
 
 <div class="say small">
 
-Compare $3\times10^8$ m/s in air: inside a conductor the wave crawls.
+For comparison, the speed in air is $3\times10^8$ m/s. The wave is much slower inside a conductor.
 
 </div>
 </div>
@@ -271,13 +274,12 @@ Clock 0:14 to 0:19.
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
+<div class="eyebrow">Lossy media · Problem 5 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Lossy Media · Problem 5</div>
-
-# Is 1 mm of Aluminium Thick?
+# Aluminium wall at three frequencies
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -299,7 +301,7 @@ An enclosure wall is 1 mm of aluminium ($\sigma = 3.82\times10^7$ S/m, $\mu_r = 
 
 <div class="say small mt-4">
 
-The same wall is transparent to mains-frequency fields and nearly opaque at 1 MHz. "Thick" only means something in skin depths.
+The same wall is transparent to mains-frequency fields and nearly opaque at 1 MHz. Compare the thickness of a wall with the skin depth.
 
 </div>
 </div>
@@ -313,11 +315,10 @@ Clock 0:19 to 0:23.
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
-
-<div class="eyebrow">Lossy Media · Problem 6</div>
+<div class="eyebrow">Lossy media · Problem 6 · In pairs, about 4 minutes</div>
 
 # Water at 3 GHz
 
@@ -355,27 +356,27 @@ Clock 0:23 to 0:27. Data from the standard table of dielectric constants and los
 
 ---
 layout: section
-no: 3
+part: 3
+colour: cyan
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Reflection</div>
+# Reflection
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Mismatch<br><span text="[#E0A82E]">is the shield.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
+<div class="eyebrow">Reflection · Problem 7 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Reflection · Problem 7</div>
-
-# 1 MHz Wave on Seawater
+# 1 MHz wave on seawater
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -396,7 +397,7 @@ Power entering: $1 - |\Gamma|^2 \approx 1\%$
 
 <div class="lab">
 
-<b>Labs 2 &amp; 3 connection:</b> the exact same algebra $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$ governs a near short circuit on a transmission line: total reflection with a $180^\circ$ phase reversal.
+<b>Labs 2 and 3 connection:</b> the exact same algebra $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$ governs a near short circuit on a transmission line: total reflection with a $180^\circ$ phase reversal.
 
 </div>
 </div>
@@ -408,27 +409,27 @@ Clock 0:27 to 0:35. Combine with the 80 dB depth table from Lecture 5: about 1 p
 
 ---
 layout: section
-no: 4
+part: 4
+colour: green
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Shielding</div>
+# Shielding
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Solid metal attenuates strongly;<br><span text="[#E0A82E]">apertures set the limit.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 4
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~5 min</span></div>
+<div class="eyebrow">Shielding · Problem 8 · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">Shielding · Problem 8</div>
-
-# An Aluminium Enclosure
+# An aluminium enclosure
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2">
 <div>
@@ -453,7 +454,7 @@ $SE \approx 213$ dB
 
 <div class="say small">
 
-Far beyond any instrument's range: on paper the wall is perfect.
+This value is beyond the range of any instrument. It assumes a wall without openings.
 
 </div>
 </div>
@@ -467,13 +468,12 @@ Clock 0:35 to 0:40.
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · ~4 min</span></div>
+<div class="eyebrow">Shielding · Problem 9 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Shielding · Problem 9</div>
-
-# Now Add the Slot
+# Enclosure with a ventilation slot
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -495,7 +495,7 @@ Replace the slot with an array of small holes, each under 1.5 cm across; many ho
 
 <div class="say small">
 
-From 213 dB on paper to 3.5 dB in practice: the aperture sets the shielding.
+The solid wall gives 213 dB at 1 MHz and even more at 1 GHz. The slot gives 3.5 dB at 1 GHz, so the opening sets the shielding.
 
 </div>
 </div>
@@ -508,11 +508,12 @@ Clock 0:40 to 0:48.
 ---
 part: 4
 glow: bottom
+glowOpacity: 0
 ---
 
-<div class="eyebrow">Explore · Live notebook</div>
+<div class="eyebrow">After the tutorial · Live notebook</div>
 
-# Check It in the Notebook
+# Shielding of a sheet with a slot
 
 <Notebook name="l6_shielding_budget" params="t=1000&slot=100&f=1e9" poster="l6_shielding_budget-t1" title="Shielding budget for the aluminium enclosure" />
 
@@ -528,32 +529,18 @@ glow: right
 
 <div class="eyebrow">Summary</div>
 
-# Problem-Solving Checklist
+# Problem-solving checklist
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="steps mt-4">
 
-Classify the medium with $\sigma/\omega\varepsilon$ before choosing a formula.
+1. Classify the medium with $\sigma/\omega\varepsilon$ before choosing a formula.
+2. Check directions: $\vec{E}\times\vec{H}$ must point along the direction of travel.
+3. $\Gamma$ is a field ratio; power goes as $|\Gamma|^2$.
+4. Measure thickness in skin depths and apertures in wavelengths.
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-Check directions: $\vec{E}\times\vec{H}$ must point along the direction of travel.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-$\Gamma$ is a field ratio; power goes as $|\Gamma|^2$.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-Measure thickness in skin depths and apertures in wavelengths.
-
-</div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> structured problem solving; checking an answer by a second method; explaining your reasoning to a peer.</div>
+<div class="skills"><b>Skills in this tutorial:</b> structured problem solving; checking an answer by a second method; explaining your reasoning to a peer.</div>
 
 <!--
 Clock 0:48 to 0:50.
@@ -566,8 +553,8 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Tutorial 1</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Tutorial 1</h1>
 
 <div class="cv-sub">Next: boundary value problems</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>

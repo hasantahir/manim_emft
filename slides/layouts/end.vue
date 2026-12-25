@@ -1,20 +1,22 @@
 <script setup lang="ts">
-// Closing slide: plain paper, matching the cover.
+// Closing slide: University Blue lit from below, matching the cover.
 // Overrides the built-in end layout, which sets user-select: none and leaves the
 // heading out of the PDF structure tree.
 </script>
 
 <template>
-  <div class="slidev-layout lec-plain end-layout">
+  <div class="slidev-layout lec-dark end-layout">
     <div class="cover-body">
       <slot />
     </div>
-    <div class="cover-rule" />
   </div>
 </template>
 
 <style scoped>
 .end-layout { user-select: text; }
+.end-layout :deep(.cv-title) { font-size: 44px !important; }
+.end-layout :deep(.cv-sub) { margin-top: 18px; font-size: 24px; }
+.end-layout :deep(.cv-by) { font-size: 18px; }
 
 .cover-body {
   position: absolute;
@@ -27,10 +29,4 @@
   justify-content: center;
 }
 
-.cover-rule {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 6px;
-  background: var(--ink);
-}
 </style>

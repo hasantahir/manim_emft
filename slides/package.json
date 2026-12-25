@@ -63,7 +63,7 @@
     "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/quicksand": "^5.3.1",
+    "@fontsource-variable/noto-sans": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.2.0",
     "@slidev/cli": "53.0.0",
     "@slidev/theme-default": "^0.25.0",
@@ -74,6 +74,7 @@
   "devDependencies": {
     "@iconify-json/carbon": "^1.2.14",
     "@iconify-json/ph": "^1.2.2",
+    "axe-core": "^4.14.1",
     "pngjs": "^7.0.0"
   }
 }

@@ -1,15 +1,21 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 9: Antennas I, Radiation'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 9: Antennas I, radiation'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 9: from a current to its field, near and
   far fields, radiated power, used to find how much field a circuit board radiates.
   Hasan T Abbas, University of Glasgow.
 block: 6
+text: large
 lectureTag: 'ENG3023 · Lecture 9'
-parts: ['Vector Potential', 'Near & Far Fields', 'Radiated Power & Limits']
+parts: ['Radiation from a current', 'Pattern and power', 'Radiation from the board']
+topics:
+  - ["radiation from a changing current", "fields of a Hertzian dipole", "field lines"]
+  - ["orientation of a dipole", "power through a closed surface", "radiation resistance and directivity", "antennas designed by a program"]
+  - ["fields of the signal and return currents", "design of a quieter trace", "antenna factor", "emission paths of the enclosure"]
+board: "the far field of a short wire, and the field of two opposite currents."
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,387 +31,320 @@ figure: figures/lecture9/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 - Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Antennas I: <span>Radiation</span></h1>
+<h1 class="cv-title">Does every current radiate?</h1>
 
-<div class="cv-sub">Lecture 9: How much field does a circuit board radiate?</div>
+<div class="cv-sub">Lecture 9: Antennas I, radiation</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
-OUTLINE (50 minutes). The whole lecture answers one question: does the current on one trace of our board explain the field at the test antenna?
+OUTLINE (50 minutes). The example of this lecture is the field that the currents on our board produce at the test antenna.
+- 0:00 to 0:05  Learning outcomes, outline and introduction.
+- 0:05 to 0:14  Part 1, Radiation from a current: Radiation from a changing current; fields of a Hertzian dipole; field lines.
+- 0:14 to 0:29  Part 2, Pattern and power: Orientation of a dipole; power through a closed surface; radiation resistance and directivity; antennas designed by a program.
+- 0:29 to 0:49  Part 3, Radiation from the board: Fields of the signal and return currents; design of a quieter trace; antenna factor; emission paths of the enclosure.
+- 0:49 to 0:50  Next lecture, and questions.
+On the board: the far field of a short wire, and the field of two opposite currents. The sheet "Board notes" has the lines to write.
+All currents and fields are rms values, as in the emissions limits. The one exception is marked on its slide.
+The magnetic field of the short wire is given. Its derivation is optional reading in the handout. The near field was discussed in Lecture 4.
+Two parts have no single answer: the discussion of an antenna that nobody can explain, and the design of a quieter trace. Let students speak first, and ask for the calculation behind each statement.
+-->
 
-- 0:00 to 0:03  The problem: 15 cm of trace, 10 mA, 30 MHz.
-- 0:03 to 0:12  Radiation from time-varying currents; the vector potential.
-- 0:12 to 0:24  Fields of a Hertzian dipole; near field and far field; power through a closed surface.
-- 0:24 to 0:48  Pattern, experiment with two dipoles, radiated power, the trace with and without its return, the test receiver.
-- 0:48 to 0:50  Summary and link to Lecture 10.
+---
+glow: left
+---
 
-If time runs short, show only the first and the last line of the vector potential derivation; all steps are in the handout.
+<div class="eyebrow">Introduction</div>
+
+# Learning outcomes
+
+After this lecture you will be able to:
+
+<div class="outcomes">
+
+- Explain how a changing current radiates
+- Calculate the far field of a short wire
+- Calculate the radiation resistance and the radiated power, and use them to check a design
+- Calculate how much the return current reduces the field, and design a quieter trace
+
+</div>
+
+<!--
+Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
+Read the outcomes aloud. The summary at the end returns to them.
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Outline
+
+<Outline />
+
+<!--
+Within the first minutes. Name the three parts, and tell students which derivations are written on the board, so that they have paper ready.
 -->
 
 ---
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue ">Vote by hand</span></div>
+<div class="eyebrow">Introduction · Poll</div>
 
-<div class="eyebrow">Problem · A trace on the board</div>
-
-# Electric Field of a Trace
+# Field of a trace at 3 m
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
 <div>
-<img :src="'figures/lecture9/trace-field.svg'" class="fig" style="height: 325px" alt="A circuit board with one trace, 15 cm long, that carries 10 mA at 30 MHz. The test antenna is 3 m away. The limit there is 100 microvolts per metre. The field E is not known.">
+<img :src="'figures/lecture9/trace-field.svg'" class="fig" style="height: 330px" alt="A circuit board with one trace, 15 cm long, that carries 10 mA at 30 MHz. The test antenna is 3 m away. The limit there is 100 microvolts per metre. The field E is not known.">
 </div>
 <div text-lg>
 
-One trace on our board carries $10\ \text{mA}$ at $30\ \text{MHz}$. We look at this current **alone**, without its return.
+One trace carries $10\ \text{mA}$ (rms) at $30\ \text{MHz}$. We look at this current **alone**, without its return.
 
-**How strong is its field at $3\ \text{m}$?**
+**Estimate its field at $3\ \text{m}$.**
 
 <div class="mt-4">
-<Predict :mono="false" :options="['Far below the limit', 'Close to the limit', '100 times above it']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict :mono="false" :options="['far below the limit', 'close to the limit', '100 × the limit']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:00 to 0:03 (3 min).
-Vote by hand. We calculate the number in the third part of the lecture: 9.4 mV/m, which is 94 times the limit.
-Then the obvious question: every board has traces with 10 mA. How can any product pass? Leave this open; the answer is the return current of Lecture 7.
+Clock 0:01 to 0:02 (1 min).
+Poll by show of hands and write the numbers on the board. Do not click yet; the next slide gives the answer.
+Most people choose the first two.
 All currents and fields today are rms values, as in the emissions limits.
 -->
 
 ---
+glow: left
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Introduction · In pairs, 2 minutes</div>
+
+# Exercise: field of a single trace
+
+<div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-5 items-start">
+<div class="try" text-lg>
+
+At right angles to a short wire in the far field:
+
+$$E = \frac{60\pi\,I\,\Delta\ell}{\lambda\,r}$$
+
+**1.** Find $E$ at $3\ \text{m}$ for $15\ \text{cm}$, $10\ \text{mA}$ and $30\ \text{MHz}$.
+
+**2.** Compare it with the limit, $100\ \mu\text{V/m}$.
+
+**3.** Which current is exactly at the limit?
+
+</div>
+<div v-click="1" text-lg>
+
+**1.** $E = \dfrac{188.5 \times 0.010 \times 0.15}{10 \times 3} = 9.4\ \text{mV/m}$
+
+**2.** $94$ times the limit: $79.5\ \text{dB}\mu\text{V/m}$ compared with $40$
+
+**3.** $106\ \mu\text{A}$
+
+This is the field without the return current. The third part adds the return current.
+
+</div>
+</div>
+
+<!--
+Clock 0:02 to 0:05 (3 min): 2 in pairs, 1 together.
+Use the formula as given for now. The next slides derive it.
+60 pi is 188.5. The wavelength at 30 MHz is 10 m.
+Go back to the poll: about 100 times the limit.
+Ask how a real board can still meet the limit, and collect two or three answers. The hint is Lecture 7: where does the return current flow?
+At 100 MHz the same current gives 90 dB microvolts per metre, because E rises with frequency.
+-->
+
+---
+layout: section
+part: 1
+colour: pink
+chrome: false
+---
+
+# Radiation from a current
+
+<!--
+Section slide, a few seconds. Where the formula for the field of a trace comes from.
+-->
+
+---
 part: 1
 glow: left
 ---
 
-<div class="eyebrow">Vector Potential · The mechanism</div>
+<div class="eyebrow">Radiation from a current</div>
 
-# Radiation from Time-Varying Currents
+# Radiation from a changing current
 
-<div class="grid grid-cols-2 gap-10 mt-5 items-start" text-base>
+<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-4 items-center">
+<Rings />
 <div>
 
-<div class="label">Three kinds of source</div>
+| Source | Field falls as |
+|---|---|
+| Charge at rest | $1/r^2$ |
+| Short piece of steady current | $1/r^2$ |
+| **Changing current** | $\mathbf{1/r}$ |
 
-- A **charge at rest** has a field $\vec{E}$ that falls as $1/r^2$.
-- A short piece of a **steady current** has a field $\vec{H}$ that also falls as $1/r^2$.
-- A **changing current** (accelerated charges) also makes a field that falls only as **$1/r$** and travels outward at $c$. This is the **radiated** field.
+<div class="mt-5">
 
-</div>
-<div>
-
-<div class="label">
-
-How to calculate the field
+At a large distance only the $1/r$ field remains. This is the **radiated** field.
 
 </div>
-
-It is difficult to find $\vec{E}$ and $\vec{H}$ directly from a current $\vec{J}$. Two easier steps:
-
-1. From $\vec{J}$ to the **vector potential $\vec{A}$**: one simple wave equation for each component.
-2. From $\vec{A}$ to $\vec{H}$ and $\vec{E}$: only derivatives, $\vec{H} = \frac{1}{\mu}\nabla\times\vec{A}$.
-
 </div>
 </div>
 
 <!--
-Clock 0:03 to 0:06 (3 min).
-A field that falls as 1/r is the difference between coupling and radiation. At a large distance only this field remains.
-The potential A is a calculation tool, in the same way as V in Lecture 7.
+Clock 0:05 to 0:07 (2 min).
+A long straight wire with a steady current has H proportional to 1/r (Lecture 2), but only up to distances comparable with its length, and it carries no energy away. A complete circuit with a steady current falls as 1/r cubed.
+A changing current means accelerated charges. The change travels outward at the speed of light.
+A field that falls as 1/r is the difference between coupling and radiation.
+The delay at 3 m is 10 ns. At 30 MHz that is about a third of a period.
 -->
 
 ---
 part: 1
-glow: right
-clicks: 5
----
-
-<div class="eyebrow">Vector Potential · Derivation</div>
-
-# The Retarded Vector Potential
-
-<div class="deriv">
-<div v-click="1" class="dstep">
-<div class="dmath">
-
-$$\nabla\cdot\vec{B} = 0 \;\implies\; \vec{B} = \nabla\times\vec{A}, \qquad \vec{H} = \frac{1}{\mu}\nabla\times\vec{A}$$
-
-</div>
-<div class="dwhy">
-
-**1. Define $\vec{A}$:** because $\nabla\cdot(\nabla\times\vec{A}) \equiv 0$, Gauss's magnetic law is always satisfied
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$\nabla\times(\vec{E} + j\omega\vec{A}) = 0 \;\implies\; \vec{E} = -\nabla\phi - j\omega\vec{A}$$
-
-</div>
-<div class="dwhy">
-
-**2. Substitute into Faraday:** any curl-free field equals the gradient of a scalar potential $-\nabla\phi$
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$\nabla^2\vec{A} + k^2\vec{A} = -\mu\vec{J} \qquad\text{using }\nabla\cdot\vec{A} = -j\omega\mu\varepsilon\phi$$
-
-</div>
-<div class="dwhy">
-
-**3. Maxwell–Ampère + Lorenz gauge:** we may choose $\nabla\cdot\vec{A}$ to remove $\phi$. The choice does not change $\vec{E}$ or $\vec{H}$, the fields that we can measure
-
-</div>
-</div>
-<div v-click="4" class="dstep">
-<div class="dmath">
-
-$$\frac{1}{r^2}\frac{d}{dr}\!\left(r^2\frac{d\psi}{dr}\right) + k^2\psi = 0 \;\xrightarrow{\;\psi = G/r\;}\; \psi(r) = \frac{e^{-jkr}}{4\pi r}$$
-
-</div>
-<div class="dwhy">
-
-**4. Spherical point-source Green's function:** outward travelling wave delayed by $r/c$ ($k = \omega/c$)
-
-</div>
-</div>
-<div v-click="5" class="dcheck">
-
-**Hertzian dipole ($I\Delta\ell\,\hat{z}$ at the origin):** $\vec{A}(\vec{r}) = \hat{z}\,\dfrac{\mu_0 I \Delta\ell}{4\pi r}\,e^{-jkr}$. The factor $e^{-jkr}$ is a delay: the field at distance $r$ shows what the current did at the earlier time $t - r/c$.
-
-</div>
-</div>
-
-<!--
-Clock 0:06 to 0:12 (6 min).
-Lines 1 and 2 use the two equations without sources. Line 3 uses Maxwell-Ampère. Line 4 solves the equation for a point source.
-The delay at 3 m is 10 ns. At 30 MHz that is about a third of a period.
-Reading: Paul et al. Ch. 7, section 7.1.1.
--->
-
----
-part: 2
 glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Near &amp; Far Fields · Derivation</div>
+<div class="eyebrow">Radiation from a current · On the board</div>
 
-# Fields of a Hertzian Dipole
+# Fields of a Hertzian dipole
 
-<div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
+<div class="grid grid-cols-[0.85fr_1.35fr] gap-8 mt-2 items-center">
 <div>
-<img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 215px" alt="Short current element I dl along z at the origin with observation point P at spherical coordinates (r, theta), showing E_theta, H_phi, and radial Poynting vector S.">
-<div v-click="4" class="dcheck mt-2">
-
-**Far-field check ($kr \gg 1$):** drop $(kr)^{-2}$ and $(kr)^{-3}$. Then $\vec{E}$ and $\vec{H}$ are perpendicular and in phase, with **$E_\theta / H_\phi = 377\ \Omega$**: the plane wave of Lecture 4.
-
-</div>
+<img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 235px" alt="Short current element I dl along z at the origin, with x towards the reader and y to the right. At the point P, at distance r and angle theta from z, E_theta points down and outwards, H_phi points away from the reader along a circle round z, and the Poynting vector S points radially outwards.">
 </div>
 <div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$A_r = A_z\cos\theta, \qquad A_\theta = -A_z\sin\theta$$
+$$H_\phi = \frac{jk I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr}\right)e^{-jkr}$$
 
 </div>
 <div class="dwhy">
 
-**1. Project $\hat{z}$ into spherical coordinates** before taking $\nabla\times\vec{A}$
+**1. Magnetic field, given:** the second term is Biot–Savart
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$H_\phi = \frac{1}{\mu_0}(\nabla\times\vec{A})_\phi = \frac{jk I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr}\right)e^{-jkr}$$
+$$E_\theta = \frac{j\eta_0 k I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr} - \frac{1}{(kr)^2}\right)e^{-jkr}$$
 
 </div>
 <div class="dwhy">
 
-**2. Curl of $\vec{A}$:** produces $1/r$ (radiation) and $1/r^2$ (Biot–Savart induction)
+**2. Ampère’s law, $\vec{E} = \frac{1}{j\omega\varepsilon_0}\nabla\times\vec{H}$:** three terms
 
 </div>
 </div>
 <div v-click="3" class="dstep">
 <div class="dmath">
 
-$$E_\theta = j\eta_0\frac{k I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr} - \frac{1}{(kr)^2}\right)e^{-jkr}$$
+$$|E_\theta| = \frac{120\pi}{4\pi}\cdot\frac{2\pi}{\lambda}\cdot\frac{I\Delta\ell}{r} = \frac{60\pi\,I\Delta\ell}{\lambda r}$$
 
 </div>
 <div class="dwhy">
 
-**3. $\vec{E} = \frac{1}{j\omega\varepsilon_0}\nabla\times\vec{H}$:** adds $1/r^3$ (electrostatic dipole) plus radial $E_r \propto 1/r^2, 1/r^3$
+**3. Far away, at $\theta = 90°$:** the formula of our estimate
 
 </div>
 </div>
 </div>
+</div>
+
+<div v-click="4" class="dcheck mt-2">
+
+**Check:** $E_\theta / H_\phi = \eta_0 = 377\ \Omega$ and both are in phase. Far away this is the plane wave of Lecture 4.
+
 </div>
 
 <!--
-Clock 0:12 to 0:17 (5 min).
+Clock 0:07 to 0:12 (5 min).
+Line 1 is given. Check it with the class: close to the wire, kr is small and the second term gives I dl sin(theta) / (4 pi r squared), the field of a steady current (Biot and Savart). The first term is new and falls only as 1/r. The factor e^(-jkr) is the delay r/c. A short current element with a constant current is called a Hertzian dipole.
+On the board (5 min): lines 1 and 2 are on the slide. Write only the far-field part. Keep the term 1/r: H = k I dl / (4 pi r) at 90 degrees. Multiply by eta0 for E. Put in eta0 = 120 pi and k = 2 pi / lambda, and simplify to 60 pi I dl / (lambda r).
+Leave this formula on the board; the third part of the lecture uses it again.
 Do not differentiate every term on the board. Show where each power of 1/r comes from: every derivative of 1/r gives one more power.
-The three terms are old friends: 1/r cubed is the static dipole, 1/r squared is the field of a steady current, 1/r is new.
+The first two terms are known: 1/r cubed is the static dipole, 1/r squared is the field of a steady current, 1/r is new.
+Line 3 is the important one. Let them find the numbers: eta0 is 120 pi and k is 2 pi over lambda.
+There is also a radial E, which falls as 1/r squared and faster.
 -->
 
 ---
 layout: video
-part: 2
+part: 1
 video: /videos3d/lecture9/dipole-fields.mp4
 vtitle: Field lines of an oscillating dipole, in 3D
 loop: true
 ---
 
-<div class="eyebrow">Near &amp; Far Fields · Field lines</div>
+<div class="eyebrow">Radiation from a current</div>
 
-# Time-Varying Field of a Hertzian Dipole
+# Field lines of a dipole
 
 ::right::
 
-<div class="label">What to watch</div>
+<div class="label">In the video</div>
 
-Near the dipole, <span class="efield">$\vec{E}$</span> lines start and end on the charges. As the charges reverse, the lines form closed loops, and these propagate outward at speed $c$.
+Near the dipole, <span class="efield">$\vec{E}$</span> lines start and end on the charges. When the charges reverse, the lines close and travel outward at speed $c$.
 
-The <span class="hfield">$\vec{H}$</span> lines are circles around the wire, in phase with $\vec{E}$ far away.
+<div class="label" mt-4>Energy</div>
 
-<div class="label" mt-4>Why it matters</div>
-
-The closed loops carry energy that does not return to the circuit.
+The energy in a **closed loop** does not return to the circuit.
 
 <!--
-Clock 0:17 to 0:19 (2 min).
-The clip repeats, so talk over it. It is calculated from the exact fields of the previous slide.
+Clock 0:12 to 0:14 (2 min).
+The clip repeats, so talk over it. It is calculated from the exact fields of the previous slides.
 Follow one loop from the wire to the edge of the picture. Far away, neighbouring loops are half a wavelength apart.
+The H lines are circles around the wire, in phase with E far away.
+-->
+
+---
+layout: section
+part: 2
+colour: yellow
+chrome: false
+---
+
+# Pattern and power
+
+<!--
+Section slide, a few seconds. In which direction a short wire radiates, and how much power.
 -->
 
 ---
 part: 2
-glow: left
----
-
-<div class="eyebrow">Near &amp; Far Fields · Three terms</div>
-
-# Near-Field and Far-Field Regions
-
-<div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-3 items-center">
-<div>
-<img :src="'figures/lecture9/field-terms.svg'" class="fig" style="height: 260px" alt="Log-log plot of 1/(kr)^3 electrostatic, 1/(kr)^2 induction, and 1/(kr) radiation terms crossing at kr = 1 (r = lambda / 2 pi).">
-</div>
-<div text-base>
-
-All three terms are equal at **$kr = 1$**, i.e. $r = \dfrac{\lambda}{2\pi}$:
-
-- **Near field ($r \ll \lambda/2\pi$):** $1/r^3$ and $1/r^2$ are largest. Energy is stored and returns to the circuit. This is the capacitive and magnetic coupling of Lecture 1.
-- **Far field ($r \gg \lambda/2\pi$):** only **$1/r$** remains. Energy is radiated.
-
-<div class="dcheck mt-3">
-
-**Test at $3\ \text{m}$:** at $30\ \text{MHz}$, $\lambda/2\pi = 1.6\ \text{m}$. The far-field formula has an error of only $1\ \text{dB}$.
-
-</div>
-</div>
-</div>
-
-<!--
-Clock 0:19 to 0:22 (3 min).
-At 30 MHz and 3 m, kr is 1.9. The exact formula gives 78.5 dB microvolts per metre for our trace, the far-field formula 79.5. We use the simple one.
-Below 30 MHz the standards measure the magnetic field or the conducted noise on cables, because 3 m is then in the near field.
--->
-
----
-part: 2
-glow: left
----
-
-<div class="eyebrow">Near &amp; Far Fields · Mathematics</div>
-
-# Radiated Power Through a Closed Surface
-
-<div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-3 items-center">
-<div>
-<img :src="'figures/lecture9/power-cone.svg'" class="fig" style="width: 455px" alt="A small antenna and a cone of directions leaving it. The cone crosses curved patches at the distances r, 2r and 3r. Their areas are A, 4A and 9A, and the power density on them is S, S over 4 and S over 9.">
-<div class="math" text-base mt-1>
-
-$$P_{\text{rad}} = \oint_{\text{any closed } S} \vec{S}_{\text{av}}\cdot d\vec{S}$$
-
-</div>
-</div>
-<div class="math" text-base>
-
-<div class="label">Why the surface does not matter</div>
-
-Air has no loss, so $\nabla\cdot\vec{S}_{\text{av}} = 0$ outside the source. Every closed surface round the source therefore gives the **same** power, as in Gauss's law.
-
-<div class="label" mt-3>Physical meaning</div>
-
-Energy is conserved. The area grows as $r^2$, therefore $S$ falls as $1/r^2$ and $E$ as $1/r$. The near-field terms fall faster and carry **no average power**.
-
-<div class="label" mt-3>In emissions tests</div>
-
-From $3\ \text{m}$ to $10\ \text{m}$ the field falls by $20\log_{10}\tfrac{10}{3} \approx 10\ \text{dB}$. The Class B limit falls with it, from $40$ to $30\ \text{dB}\mu\text{V/m}$.
-
-</div>
-</div>
-
-<!--
-Clock 0:22 to 0:24 (2 min).
-The same amount of power passes through the three patches. The area is 1, 4 and 9 times A, so the density is S, S over 4 and S over 9.
-Compare with Lecture 2: the flux of D through any closed surface round a charge is Q. Here the flux of S through any closed surface round an antenna is the radiated power.
-We choose a large sphere for the calculation only because the formulas are simple there.
-The limits are those of CISPR 32 Class B between 30 and 230 MHz, at 3 m and at 10 m.
--->
-
----
-layout: video
-part: 3
-video: /videos/part6/P6-55-RadiationPattern-Blender.mp4
-vtitle: 3D toroidal radiation pattern of a dipole
----
-
-<div class="eyebrow">Radiated Power &amp; Limits · Angular dependence</div>
-
-# Radiation Pattern of a Short Dipole
-
-::right::
-
-<div class="label">What to watch</div>
-
-The power density follows **$\sin^2\theta$**. It is largest at right angles to the wire and **zero along the wire**. It is the same all around the wire.
-
-<div class="label" mt-4>In the emissions test</div>
-
-The direction of strongest radiation is not known in advance. The product therefore rotates on a **turntable**, and the antenna moves in height.
-
-<!--
-Clock 0:24 to 0:26 (2 min).
-Play once without talking. Keep the pattern in mind for the vote on the next slide.
--->
-
----
-part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span></div>
+<div class="eyebrow">Pattern and power · Poll</div>
 
-<div class="eyebrow">Radiated Power &amp; Limits · Experiment</div>
+# Experiment: orientation of a dipole
 
-# Dipole Pattern Measurement
+<div class="mt-4">
 
-<div class="say small" mt-4>
-
-Two equal dipoles stand side by side, $1\ \text{m}$ apart. A network analyser shows the received signal. We rotate the transmitter until its axis <span class="mark">points at the receiver</span>.
+Two equal dipoles stand side by side, $1\ \text{m}$ apart. We rotate the transmitter until its axis points at the receiver.
 
 </div>
 
@@ -413,7 +352,7 @@ Two equal dipoles stand side by side, $1\ \text{m}$ apart. A network analyser sh
 <div>
 <div class="label">The received signal</div>
 <div class="mt-3">
-<Predict :mono="false" :options="['Rises', 'Stays the same', 'Almost disappears']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict :mono="false" :options="['rises', 'stays the same', 'almost disappears']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
 <div text-lg>
@@ -428,40 +367,74 @@ rotated by 45°: ______ dB
 axis towards the receiver: ______ dB
 
 </div>
-<div v-click="1" class="mt-4" text-base>
+<div v-click="1" class="mt-4" text-lg>
 
-$\sin^2 45° = 0.5$, so $-3\ \text{dB}$. Along its own axis a dipole does not radiate. Reflections from the walls fill part of the null.
+$\sin^2 45° = 0.5$, so $-3\ \text{dB}$. A dipole does not radiate **along its own axis**.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:26 to 0:31 (5 min).
-Vote first (1 min), then turn the transmitter in steps of 15 degrees while a student reads the numbers.
+Clock 0:14 to 0:19 (5 min).
+Poll first (1 min), then turn the transmitter in steps of 15 degrees while a student reads the numbers.
 Kit: NanoVNA as a two-port, sweep 400 to 550 MHz, marker at the resonance near 475 MHz; two 30 cm wire dipoles with ferrites on their cables, about 1 m above the bench.
-Expected: -3 to -4 dB at 45 degrees, -10 to -14 dB at 75 degrees, -20 dB or more end-on.
+Expected: -3 to -4 dB at 45 degrees, -10 to -14 dB at 75 degrees, -20 dB or more end-on. Reflections from the walls fill part of the null.
 Then turn the receiver by 90 degrees about the line between them: the signal falls again, because the polarisations are crossed (Lecture 4).
 -->
 
 ---
-part: 3
+part: 2
+glow: left
+---
+
+<div class="eyebrow">Pattern and power</div>
+
+# Power through a closed surface
+
+<div class="grid grid-cols-[1.2fr_1fr] gap-9 mt-4 items-center">
+<div>
+<img :src="'figures/lecture9/power-cone.svg'" class="fig" style="width: 480px" alt="A small antenna and a cone of directions leaving it. The cone crosses curved patches at the distances r, 2r and 3r. Their areas are A, 4A and 9A, and the power density on them is S, S over 4 and S over 9.">
+<div class="math" mt-2>
+
+$$P_{\text{rad}} = \oint_{\text{any closed } S} \vec{S}_{\text{av}}\cdot d\vec{S}$$
+
+</div>
+</div>
+<div class="math">
+
+<div class="label">Energy is conserved</div>
+
+The area grows as $r^2$, therefore $S$ falls as $1/r^2$ and $E$ as **$1/r$**.
+
+<div class="label" mt-5>In the emissions test</div>
+
+From $3\ \text{m}$ to $10\ \text{m}$ the field falls by about $10\ \text{dB}$. The limit falls with it, from $40$ to $30\ \text{dB}\mu\text{V/m}$.
+
+</div>
+</div>
+
+<!--
+Clock 0:19 to 0:20 (1 min).
+The same amount of power passes through the three patches. The area is 1, 4 and 9 times A, so the density is S, S over 4 and S over 9.
+Compare with Lecture 2: the flux of D through any closed surface round a charge is Q. Here the flux of S through any closed surface round an antenna is the radiated power. Air has no loss, so the divergence of S is zero outside the source.
+We choose a large sphere for the calculation only because the formulas are simple there. The near-field terms carry no average power.
+The limits are those of CISPR 32 Class B between 30 and 230 MHz, at 3 m and at 10 m.
+-->
+
+---
+part: 2
 glow: right
 clicks: 4
 ---
 
-<div class="eyebrow">Radiated Power &amp; Limits · Derivation</div>
+<div class="eyebrow">Pattern and power</div>
 
-# Radiated Power and Radiation Resistance
+# Radiation resistance and directivity
 
-<div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-start">
+<div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
 <div>
-<img :src="'figures/lecture9/pattern.svg'" class="fig" style="height: 215px" alt="Left: E-plane figure-eight sin^2(theta) pattern with 90-degree half-power beamwidth. Right: circular H-plane pattern.">
-<div v-click="4" class="dcheck mt-2">
-
-**Our trace** ($15\ \text{cm}$ at $30\ \text{MHz}$, $\lambda = 10\ \text{m}$): $R_r = 80\pi^2(0.015)^2 = \mathbf{0.18\ \Omega}$. It is an inefficient antenna, but the limit is only $3\ \text{nW}$.
-
-</div>
+<img :src="'figures/lecture9/pattern.svg'" class="fig" style="height: 225px" alt="Left: E-plane figure-eight sin^2(theta) pattern with 90-degree half-power beamwidth. Right: circular H-plane pattern.">
 </div>
 <div class="deriv stack">
 <div v-click="1" class="dstep">
@@ -472,7 +445,7 @@ $$S_{\text{av}} = \frac{|E_\theta|^2}{2\eta_0} = \frac{\eta_0}{2}\!\left(\frac{k
 </div>
 <div class="dwhy">
 
-**1. Far-field Poynting density:** decays as $1/r^2$, shaped by $\sin^2\theta$
+**1. Far-field power density**, with **peak** values
 
 </div>
 </div>
@@ -484,130 +457,427 @@ $$P_{\text{rad}} = \oint S_{\text{av}}\,r^2\sin\theta\,d\theta\,d\phi = 40\pi^2 
 </div>
 <div class="dwhy">
 
-**2. Integrate over sphere** ($\int_0^{2\pi} d\phi = 2\pi$, $\int_0^\pi \sin^3\theta\,d\theta = 4/3$, $\eta_0 = 120\pi$)
+**2. Add it up** over a large sphere
 
 </div>
 </div>
 <div v-click="3" class="dstep">
 <div class="dmath">
 
-$$R_r \equiv \frac{2 P_{\text{rad}}}{I^2} = 80\pi^2\!\left(\frac{\Delta\ell}{\lambda}\right)^2, \qquad D = \frac{S_{\text{max}}}{P_{\text{rad}}/(4\pi r^2)} = \mathbf{1.5}\ (1.76\ \text{dBi})$$
+$$R_r = \frac{2P_{\text{rad}}}{I^2} = 80\pi^2\!\left(\frac{\Delta\ell}{\lambda}\right)^2, \qquad D = \mathbf{1.5}\ (1.76\ \text{dBi})$$
 
 </div>
 <div class="dwhy">
 
-**3. Radiation resistance &amp; directivity:** $R_r$ grows as $f^2$
+**3. Radiation resistance and directivity**
 
 </div>
 </div>
 </div>
+</div>
+
+<div v-click="4" class="dcheck mt-2">
+
+**Our trace:** $\Delta\ell/\lambda = 0.015$, so $R_r = 0.18\ \Omega$. With $10\ \text{mA}$ rms, $P = I^2R_r = 18\ \mu\text{W}$. The limit corresponds to $3\ \text{nW}$.
+
 </div>
 
 <!--
-Clock 0:31 to 0:36 (5 min).
+Clock 0:20 to 0:23 (3 min).
 The radiation resistance does not heat anything. It stands for the power that leaves the circuit as a wave.
-With 10 mA rms, our trace radiates I squared R = 18 microwatts, about 6000 times the 3 nanowatts of Lecture 4.
-In this derivation I is a peak value. For rms values the factor 2 in line 3 disappears.
+In this derivation I is a peak value, as in the handout and in the textbooks. For rms values the factor 2 in line 3 disappears, and P is simply I squared R.
+The integral of sin cubed from 0 to pi is 4/3, and eta0 is 120 pi.
+D compares the largest power density with the same power spread over the whole sphere.
+The 3 nanowatts are the result of Lecture 4: the power of a product that is exactly at the limit.
+A short wire is an inefficient antenna, but without its return current it still radiates 6000 times the power that corresponds to the limit.
 -->
 
 ---
-part: 3
+part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Work in pairs · 3 min</span></div>
+<div class="eyebrow">Pattern and power · In pairs, 3 minutes</div>
 
-<div class="eyebrow">Radiated Power &amp; Limits · Exercise</div>
+# Discussion: an antenna that nobody can explain
 
-# Emission from a Single Trace
+<div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-start">
+<div text-lg>
 
-<div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-5 items-start">
-<div class="try" text-lg>
+A program proposes an antenna with an unusual shape for $433\ \text{MHz}$. It is $15\ \text{mm}$ long, and its report states an **efficiency of $90\,\%$**.
 
-At right angles to a short wire, in the far field:
+**1.** Treat it as a short wire with a loss resistance of $0.5\ \Omega$. Estimate $R_r$ and the efficiency $\dfrac{R_r}{R_r + R_{\text{loss}}}$.
 
-$$E = \frac{60\pi\,I\,\Delta\ell}{\lambda\,r}$$
+<div v-click="1" class="ans">
 
-**1.** Find $E$ at $3\ \text{m}$ for $15\ \text{cm}$, $10\ \text{mA}$ and $30\ \text{MHz}$.
+$R_r = 80\pi^2\left(\dfrac{15}{693}\right)^2 = 0.37\ \Omega$
 
-**2.** Convert it to $\text{dB}\mu\text{V/m}$.
-
-**3.** Which current would be exactly at the limit of $100\ \mu\text{V/m}$?
+The efficiency is about $43\,\%$.
 
 </div>
-<div v-click="1" text-lg>
-
-**1.** $E = \dfrac{188.5 \times 0.010 \times 0.15}{10 \times 3} = 9.4\ \text{mV/m}$
-
-**2.** $20\log_{10}(9400) = 79.5\ \text{dB}\mu\text{V/m}$, almost $40\ \text{dB}$ above the limit.
-
-**3.** $I = 10\ \text{mA} \times \dfrac{100}{9400} = \mathbf{106\ \mu\text{A}}$
-
-<div class="muted mt-4" text-base>
-
-At $100\ \text{MHz}$ the same current gives $90\ \text{dB}\mu\text{V/m}$, because $E$ rises with frequency.
-
-</div>
-</div>
-</div>
-
-<div class="say small mt-6 text-center">
-
-A trace alone would fail by a factor of 94. <span class="mark">Why, then, do circuit boards pass the test?</span>
-
-</div>
-
-<!--
-Clock 0:36 to 0:40 (4 min): 3 in pairs, 1 together.
-Go back to the vote. About 100 times above the limit.
-Let the class answer the last question. The hint is the question of Lecture 7: where does the return current flow?
-60 pi is 188.5. The wavelength at 30 MHz is 10 m.
--->
-
----
-part: 3
-glow: right
----
-
-<div class="eyebrow">Radiated Power &amp; Limits · Result</div>
-
-# Field Reduction by the Return Current
-
-<div class="grid grid-cols-[1.15fr_1fr] gap-9 mt-2 items-center">
-<div>
-<img :src="'figures/lecture9/trace-pair.svg'" class="fig" style="height: 225px" alt="A trace and its return current, 1.6 mm apart, flow in opposite directions. Their electric fields at the antenna are opposite and almost cancel. The sum is k times s times one of them.">
 </div>
 <div text-lg>
 
-The return current flows $s = 1.6\ \text{mm}$ below the trace, in the opposite direction. Only the phase difference $ks$ remains:
+**2.** The program corrects its report. The new samples pass every measurement.
 
-$$E_{\text{pair}} = ks\,E, \qquad ks = \frac{2\pi s}{\lambda} = 0.001$$
+**Engineer A:** nobody can explain the shape. We do not know when it fails, so we should not use it.
+
+**Engineer B:** a measurement is the proof. An explanation is useful, but it is not necessary.
+
+Which statement can you support? Write your **claim**, one **test** that you require, and one **risk** that this test does not find.
 
 </div>
 </div>
 
-<div class="compact mt-4">
+<!--
+Clock 0:23 to 0:27 (4 min): 3 in pairs, 1 to collect the claims.
+Click after about one minute. The point of the calculation: we can reject a wrong report without understanding the shape.
+Both positions occur in engineering companies today. There is no agreed answer.
+For statement A: a design that we understand can be repaired and changed. For statement B: we already use field solvers and components whose details we do not know.
+Students who need a start: what does a customer do with the product that the laboratory did not do?
+Collect one argument for each statement before the next slide.
+-->
 
-| $15\ \text{cm}$, $10\ \text{mA}$, at $3\ \text{m}$ | Trace alone | With its return | Limit |
-|---|---|---|---|
-| **$30\ \text{MHz}$** | $79.5\ \text{dB}\mu\text{V/m}$ | $19.5\ \text{dB}\mu\text{V/m}$ | $40\ \text{dB}\mu\text{V/m}$ |
-| **$100\ \text{MHz}$** | $90\ \text{dB}\mu\text{V/m}$ | $40\ \text{dB}\mu\text{V/m}$ | $43.5\ \text{dB}\mu\text{V/m}$ |
+---
+part: 2
+glow: right
+clicks: 1
+---
+
+<div class="eyebrow">Pattern and power · Discussion</div>
+
+# Checks for a design made by a program
+
+<div class="rows-ten mt-3">
+
+| Check | Question | What it cannot show |
+|---|---|---|
+| **Limits of physics** | Are efficiency and bandwidth possible for this size? | That the design works |
+| **A second method** | Does another solver give the same result? | Errors of the model itself |
+| **Small changes** | Does a small change in size give a small change in result? | Large changes, such as a hand |
+| **Measurement** | Do several samples pass? | Conditions that nobody tested |
 
 </div>
 
 <div class="mt-4" text-lg>
 
-At $30\ \text{MHz}$ the return reduces the field by $60\ \text{dB}$. The board is $20\ \text{dB}$ **below** the limit.
+**In research:** Karahan and co-workers trained a program that designs components and circuits for radio frequencies, up to the sub-terahertz range. It needs minutes instead of weeks. The shapes do not follow known patterns.
+
+</div>
+<div v-click="1" class="mt-4" text-lg>
+
+**Open point:** the group says that people cannot really understand these shapes, and that designers are still needed to correct the program. Who can sign the test report of a product that contains such a part, and what would this person need to know?
+
+</div>
+
+<div class="footnote mt-3">
+
+E. A. Karahan et al., *Nature Communications* 15 (2024), doi:10.1038/s41467-024-54178-1
 
 </div>
 
 <!--
-Clock 0:40 to 0:44 (4 min).
-This is the answer to the question on the last slide. A pair of opposite currents is a small loop, and a small loop radiates little.
-The formula holds in the plane of the pair. In other directions the field is lower.
-The factor ks grows with frequency, and E grows with frequency, so the field of a loop grows as f squared. At 100 MHz the margin is only a few decibels. Tutorial 5 compares boards with the return at 10, 1.6 and 0.2 mm.
-If a slot in the plane forces the return away from the trace, s grows from millimetres to centimetres, and the field grows with it.
+Clock 0:27 to 0:29 (2 min).
+Return to both statements. The four checks do not explain the shape. They limit the risk, and each one leaves something open.
+The group is at Princeton University, with a partner at IIT Madras.
+The two remarks in the open point are from the news article of Princeton University (6 January 2025). The leader of the group also mentions pitfalls there that need human designers.
+Click for the open point. It has no agreed answer. The person who signs is responsible for the product, not the program.
+A useful link to your own work: the same four checks apply to a calculation that you received from an AI tool.
+-->
+
+---
+layout: section
+part: 3
+colour: cyan
+chrome: false
+---
+
+# Radiation from the board
+
+<!--
+Section slide, a few seconds. The same trace again, now with its return current.
+-->
+
+---
+part: 3
+glow: right
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Radiation from the board · Poll</div>
+
+# Fields of the signal and return currents
+
+<div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-4 items-center">
+<PairField :pair="$clicks >= 1" />
+<div text-lg>
+
+The return current is also $10\ \text{mA}$. It flows $1.6\ \text{mm}$ below the trace, in the **opposite** direction.
+
+**The field at the antenna**
+
+<div class="mt-4">
+<Predict :mono="false" :options="['doubles', 'stays the same', 'nearly vanishes']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
+</div>
+</div>
+<div class="mt-4" text-lg>
+
+**Measurement** with the dipoles: a metal sheet near the transmitter carries the opposite current.
+Transmitter alone ______ dB, with a sheet $1\ \text{cm}$ behind it ______ dB
+
+</div>
+
+<!--
+Clock 0:29 to 0:32 (3 min).
+This explains how a board can meet the limit. Poll (1 min), measure (1 min), then click.
+Measurement: the two dipoles of the last experiment, side by side. Hold a sheet of kitchen foil on card, at least 40 x 40 cm, parallel to the transmitting dipole and 1 cm behind it. The current in the foil is the image current of Lecture 7: opposite, and 2 cm away. At 475 MHz the pair gives 2 sin(k x 1 cm) = 0.2, or 14 dB less for the same current. Expect more than 10 dB. The foil also changes the impedance of the dipole, so it accepts less power. Do not touch the dipole with the foil.
+Read the figure: on the left the two currents, on the right their fields at the antenna against time. After the click the third curve is the sum, drawn to scale.
+The two fields do not cancel completely, because one current is 1.6 mm further from the antenna. The next slide calculates what is left.
+-->
+
+---
+part: 3
+glow: left
+clicks: 4
+---
+
+<div class="eyebrow">Radiation from the board · On the board</div>
+
+# Field of the signal and return pair
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-5 items-center">
+<div>
+<LevelBars step :clicks="$clicks >= 3 ? 2 : 1" :items="[{ name: 'Trace alone', level: 79.5 }, { name: 'Trace with its return', level: 19.5 }]" />
+<div class="muted mt-2" text-base>
+
+Levels in $\text{dB}\mu\text{V/m}$ at $30\ \text{MHz}$ and $3\ \text{m}$
+
+</div>
+</div>
+<div>
+
+<div class="deriv stack">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$E_{\text{pair}} = E - E\,e^{-jks}$$
+
+</div>
+<div class="dwhy">
+
+**1. The return current** is opposite, and a distance $s$ further from the antenna
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$|E_{\text{pair}}| \approx ks\,|E|, \qquad ks = \frac{2\pi s}{\lambda} = 0.001$$
+
+</div>
+<div class="dwhy">
+
+**2. Small $ks$:** only the phase difference is left
+
+</div>
+</div>
+</div>
+
+<div v-click="3" class="mt-3">
+
+Our board is $20\ \text{dB}$ **below** the limit.
+
+</div>
+<div v-click="4" class="dcheck mt-3">
+
+**The pair grows as $f^2$.** The same current at $100\ \text{MHz}$ gives $40\ \text{dB}\mu\text{V/m}$, which is the limit.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:32 to 0:36 (4 min).
+On the board (4 min): start from the formula of the single trace. (1) The return current has the opposite sign and its wave travels a distance s further: E minus E times e^(-j k s). (2) For small ks the magnitude of 1 - e^(-j k s) is ks. (3) Numbers: s = 1.6 mm, lambda = 10 m, ks = 0.001, which is -60 dB. Then 79.5 - 60 = 19.5.
+Ask for the number before the third click: a factor 0.001 is how many decibels?
+A pair of opposite currents is a small loop, and a small loop radiates little. The formula holds in the plane of the pair. In other directions the field is lower.
+E grows with frequency and ks grows with frequency, so together f squared. In a real clock the current at 100 MHz is much smaller than at 30 MHz.
+If a slot in the plane forces the return away from the trace, s grows from millimetres to centimetres, and the field grows with it. That is the rule of Lecture 7.
+-->
+
+---
+part: 3
+glow: left
+class: task
+---
+
+<div class="eyebrow">Radiation from the board · Design, in pairs, 4 minutes</div>
+
+# Design task: 20 dB less from one trace
+
+<div class="grid grid-cols-[1.12fr_1fr] gap-11 mt-3 items-start">
+<div text-lg>
+
+A new version of the board has a clock of $100\ \text{MHz}$. The trace is still $15\ \text{cm}$ long and $1.6\ \text{mm}$ above the plane, with $10\ \text{mA}$. Its field at $3\ \text{m}$ is $40\ \text{dB}\mu\text{V/m}$, exactly at the limit. The board has many such traces.
+
+**Lower the field of this trace by about $20\ \text{dB}$, with two different changes.**
+
+From the last slide:
+
+$$E_{\text{pair}} = \frac{120\pi^2\,I\,\Delta\ell\,s}{\lambda^2\,r}$$
+
+</div>
+<div class="try" text-lg>
+
+**Write down**
+
+**1.** the two changes, with numbers
+
+**2.** the new field in $\text{dB}\mu\text{V/m}$
+
+**3.** one disadvantage of each change
+
+**4.** the assumption that you would test first
+
+<div class="mt-6">
+
+**Three ways to begin:** change the area $\Delta\ell\,s$, change the current, or change what the receiver sees.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:36 to 0:41 (5 min): 1 to explain, 4 in pairs.
+There is no single answer. Accept any design that has a calculation or a clear reason.
+The formula is the field of the single trace times k s. All factors multiply, so their decibels add.
+Halving a quantity gives 6 dB, a tenth gives 20 dB.
+Walk round and look for designs that differ. Choose three for the board: one that changes the geometry, one that changes the circuit, and one that changes the signal.
+If a pair is stuck: which quantity in the formula can the layout engineer change, and which one the circuit engineer?
+-->
+
+---
+part: 3
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">Radiation from the board</div>
+
+# Comparison of designs
+
+<div class="rows-ten mt-3">
+
+| | Two changes | Field, $\text{dB}\mu\text{V/m}$ | Disadvantage |
+|---|---|---|---|
+| **1** | Plane $0.2\ \text{mm}$ below the trace, half the current | $16$ | Four layers, slower edges |
+| **2** | Trace of $3\ \text{cm}$, half the current | $20$ | The parts must be close together |
+| **3** | Clock of $50\ \text{MHz}$, plane $0.8\ \text{mm}$ below the trace | $22$ | Slower processor, $2\ \text{dB}$ too high |
+| **4** | Trace of $3\ \text{cm}$, clock varied by $1\,\%$ | $17$ | The energy stays the same |
+| **5** | A plane below **and** above the trace, $0.2\ \text{mm}$ away | Very small | Vias and edges now decide |
+
+</div>
+
+<div v-click="1" class="mt-3" text-lg>
+
+**From the formula:** the field contains $I$, the area $\Delta\ell\,s$ and $f^2$ as factors, so their decibels **add**. Design 5 is different: the two return currents cancel the field of the trace almost completely.
+
+</div>
+<div v-click="2" class="mt-2" text-lg>
+
+**To discuss:** which of these changes also protect the board against a field from **outside**?
+
+</div>
+
+<!--
+Clock 0:41 to 0:44 (3 min).
+Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
+Steps: plane at 0.2 mm gives -18 dB, 3 cm gives -14 dB, half the current -6 dB, 50 MHz with the same current -12 dB, plane at 0.8 mm -6 dB.
+Design 4: 1 percent of 100 MHz is 1 MHz. The receiver has 120 kHz, so 10 log(1000/120) = 9 dB. Lecture 1 discussed what this means for other receivers.
+Design 5: half of the current returns above and half below. What remains is proportional to the square of k s, in theory more than 80 dB below the first design. In practice the edges of the planes and the vias decide.
+To discuss: a smaller area receives less, in the same way as it radiates less. A lower current or a varied clock does not help against a field from outside.
+Ask for one sentence of reflection: which part of your design came from the formula, and which part did not?
+-->
+
+---
+part: 3
+glow: right
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Radiation from the board · On your own, 1 minute</div>
+
+# Exercise: antenna factor
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-12 mt-6 items-start">
+<div>
+
+A receiver shows a voltage. The **antenna factor** $AF = E/V$ converts it into a field. In decibels:
+
+$$E = V + AF + L_{\text{cable}}$$
+
+<div class="mt-5">
+
+| Quantity | Value |
+|---|---|
+| Receiver reading, $V$ | $34\ \text{dB}\mu\text{V}$ |
+| Antenna factor, $AF$ | $13\ \text{dB/m}$ |
+| Cable loss, $L_{\text{cable}}$ | $1\ \text{dB}$ |
+
+</div>
+</div>
+<div>
+
+**Find the field at $3\ \text{m}$,** and compare it with the calculated field of the board, $19.5\ \text{dB}\mu\text{V/m}$.
+
+<div v-click="1" class="mt-5">
+
+$$E = 34 + 13 + 1 = 48\ \text{dB}\mu\text{V/m}$$
+
+The measured field is $28\ \text{dB}$ higher than the field of the board. The board alone does not explain the measurement, so another part of the product also radiates.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:44 to 0:47 (3 min): 1 alone, 1 together.
+The calculation and the measurement differ by 28 dB, a factor of 27 in the field. The first step is to check the measurement.
+Both numbers are correct: the calculation is for the board, and the measurement is for the whole product.
+Decibels add: the receiver shows 34 dB microvolts, which is 50 microvolts. This is where the 48 of Lecture 1 comes from.
+The antenna factor is in the calibration certificate of the antenna; 13 dB/m is a typical value for a biconical antenna at 30 MHz.
+For an ideal antenna in a 50 ohm system: AF in dB/m is 20 log f in MHz, minus gain in dBi, minus 29.8.
+In 50 ohm, dB microvolts are dBm plus 107. The receiver shows -73 dBm.
+A table of the antennas in an emissions laboratory is after the closing slide.
+-->
+
+---
+part: 3
+glow: right
+clicks: 5
+---
+
+<div class="eyebrow">Radiation from the board</div>
+
+# Emission paths after this lecture
+
+<Routes class="mt-4" step :clicks="$clicks" :states="['out', 'unlikely', 'out', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', '28 dB below the measurement', 'Lecture 10']" />
+
+<div v-click="5" class="mt-5">
+
+A lead or a cable is longer than the trace, and its return is not $1.6\ \text{mm}$ away. Lecture 10 calculates its field.
+
+</div>
+
+<!--
+Clock 0:47 to 0:48 (1 min).
+One click per path: ask for the result of the calculation before you show it.
+Ask students to compare a cable with the trace of today: which quantities in the formula change?
 -->
 
 ---
@@ -615,101 +885,153 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Radiated Power &amp; Limits · The test receiver</div>
+<div class="eyebrow">Lecture 9</div>
 
-# Antenna Factor
+# Summary
 
-<div class="grid grid-cols-[1.1fr_1fr] gap-10 mt-5 items-start">
-<div text-lg>
+<div class="answer">
 
-The test receiver measures a voltage $V$ at $50\ \Omega$. The **antenna factor** $AF = E/V$ converts it into a field. In decibels:
-
-$$E = V + AF + L_{\text{cable}}$$
-
-<div class="dcheck mt-4">
-
-**Our product at $30\ \text{MHz}$:** the receiver shows $34\ \text{dB}\mu\text{V}$ ($50\ \mu\text{V}$). With $AF = 13\ \text{dB/m}$ and $1\ \text{dB}$ of cable loss, $E = 34 + 13 + 1 = 48\ \text{dB}\mu\text{V/m}$.
+**Does every current radiate?** No. A steady current does not. A close return current almost cancels the field of a changing one.
 
 </div>
-</div>
-<div>
-<div class="label">Antennas in an emissions laboratory</div>
-<div class="compact mt-2">
 
-| Antenna | Frequency range |
+<div class="recap">
+
+| Part | Main result |
 |---|---|
-| **Shielded loop** (measures $H$) | $9\ \text{kHz}$ to $30\ \text{MHz}$ |
-| **Biconical** | $30$ to $300\ \text{MHz}$ |
-| **Log-periodic** | $200\ \text{MHz}$ to $1\ \text{GHz}$ |
-| **Horn** | $1$ to $18\ \text{GHz}$ |
-
-</div>
-</div>
-</div>
-
-<div class="reading mt-6">
-
-**Reading:** Sevgi (2017) §5.3.1, §5.6; Ott (2009) §18.9; Paul et al. (3rd ed.) Ch. 7 §7.7.
+| Radiation from a current | Far away, at right angles to a short wire, $E = 60\pi\,I\,\Delta\ell/(\lambda r)$. The field falls as $1/r$. |
+| Pattern and power | The field is largest at right angles to the wire and zero along it. $R_r = 80\pi^2(\Delta\ell/\lambda)^2$. |
+| Radiation from the board | At $30\ \text{MHz}$ and $3\ \text{m}$ the trace alone gives $79.5\ \text{dB}\mu\text{V/m}$. With its return $1.6\ \text{mm}$ away it gives $19.5$, which is below the limit of $40$. |
 
 </div>
 
 <!--
-Clock 0:44 to 0:48 (4 min).
-This is where the 48 dB microvolts per metre of Lecture 1 comes from. The antenna factor is in the calibration certificate of the antenna; 13 dB/m is a typical value for a biconical antenna at 30 MHz.
-For an ideal antenna in a 50 ohm system: AF in dB/m is 20 log f in MHz, minus gain in dBi, minus 29.8.
-In 50 ohm, dB microvolts are dBm plus 107. The receiver shows -73 dBm.
-An antenna for communication needs gain in one band. A test antenna needs a smooth, known factor over a wide range.
+Clock 0:48 to 0:49 (1 min).
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
+If time allows, ask one student to explain how a board with a current of 10 mA can meet the limit.
+Without a close return, 106 microamperes on this trace reach the limit.
 -->
 
 ---
-part: 3
-glow: right
+layout: end
+chrome: false
 ---
 
-<div class="eyebrow">Summary</div>
+<div class="cv-kicker">ENG3023 · Lecture 9</div>
 
-# Summary: Emission from the Circuit Board
+<h1 class="cv-title">Next lecture</h1>
 
-<div class="compact mt-4">
+<div class="cv-sub">Lecture 10: Is the signal current the main source of cable radiation?</div>
 
-| At $30\ \text{MHz}$ and $3\ \text{m}$ | Field |
-|---|---|
-| **Trace alone**, $10\ \text{mA}$ | $79.5\ \text{dB}\mu\text{V/m}$ |
-| **Trace with its return**, $1.6\ \text{mm}$ apart | $19.5\ \text{dB}\mu\text{V/m}$ |
-| **Emissions limit** | $40\ \text{dB}\mu\text{V/m}$ |
-| **Measured on our product** | $48\ \text{dB}\mu\text{V/m}$ |
+<div class="cv-by">Antennas II, arrays and cables</div>
+
+<!--
+Clock 0:49 to 0:50 (1 min).
+Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+layout: video
+part: 2
+video: /videos/part6/P6-55-RadiationPattern-Blender.mp4
+vtitle: 3D toroidal radiation pattern of a dipole
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Radiation pattern of a short dipole
+
+::right::
+
+<div class="label">In the video</div>
+
+The power density follows **$\sin^2\theta$**: largest at right angles to the wire, **zero along it**, equal all around it.
+
+<div class="label" mt-4>In the emissions test</div>
+
+The direction of the strongest radiation is not known in advance, so the product rotates on a **turntable**, and the antenna moves in height.
+
+<!--
+Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
+Play once without talking. Then ask where the demonstration measured on this shape: at 90, 45 and 0 degrees.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Emission paths of the enclosure
+
+<Routes class="mt-5" :states="['out', 'unlikely', 'now', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Signal and return, 1.6 mm apart', 'Lecture 10']" />
+
+<!--
+Not part of the 50 minutes. The state of the investigation before this lecture. Show it at the start if the class needs a reminder.
+Lecture 8 was about the antenna of the radio. Today we return to the 30 MHz field of the board.
+Lecture 7 found where the return current flows: directly below the trace.
+Then one point that students found unclear last time, if there is one.
+-->
+
+---
+glow: left
+clicks: 1
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Exercise: near field and far field
+
+<div class="grid grid-cols-[1.15fr_1fr] gap-9 mt-3 items-center">
+<div>
+<img :src="'figures/lecture9/field-terms.svg'" class="fig" style="height: 285px" alt="Log-log plot of 1/(kr)^3 electrostatic, 1/(kr)^2 induction, and 1/(kr) radiation terms crossing at kr = 1 (r = lambda / 2 pi).">
+</div>
+<div>
+<div class="try" text-lg>
+
+The three terms are equal at $kr = 1$. **Find this distance** at $30\ \text{MHz}$.
 
 </div>
+<div v-click="1" class="mt-4">
 
-<div class="say small mt-6 text-center">
+$$r = \frac{\lambda}{2\pi} = 1.6\ \text{m}$$
 
-The board alone gives 28 dB less than we measured.<br>Next: <span class="mark">which other conductor of our product carries current at 30 MHz?</span>
+The test antenna at $3\ \text{m}$ is just in the far field. The far-field formula is accurate to $1\ \text{dB}$.
 
 </div>
+</div>
+</div>
 
-<div class="reading mt-5">
+<div class="grid grid-cols-2 gap-10 mt-3" text-base>
+<div>
 
-**Before Lecture 10:** the self-check on the next slide. **Reading:** Paul et al. (3rd ed.) Ch. 1 §1.3, Ch. 2 §2.1.6, Ch. 7 §7.1.1, §7.4.3, §7.7; Ott (2009) §12.1, §18.9; Sevgi (2017) §5.3.1, §5.6.
+**Near field:** energy is stored and returns to the circuit. This is coupling.
 
+</div>
+<div>
+
+**Far field:** energy leaves and does not return. This is radiation.
+
+</div>
 </div>
 
 <!--
-Clock 0:48 to 0:50 (2 min).
-Lecture 6 found the same for the ventilation slot: the board behind the slot is too weak to explain the measurement.
-Three results to remember: only the 1/r field radiates; a short wire gives 60 pi I l over lambda r; a close return reduces the field by the factor ks.
+Not part of the 50 minutes. For students to do after the lecture. Lecture 4 discussed the error of the far-field formula.
+At 30 MHz and 3 m, kr is 1.9. The exact formula gives 78.5 dB microvolts per metre for our trace, the far-field formula 79.5. We use the simple one.
+The coupling in the near field is that of Lectures 1 and 2.
+Below 30 MHz the standards measure the magnetic field or the conducted noise on cables, because 3 m is then in the near field.
 -->
 
 ---
 part: 3
 glow: left
 clicks: 3
+class: exam
 ---
 
-<div class="cues"><span class="cue exam">Exam Practice · Section A (8 marks)</span></div>
+<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
 
-<div class="eyebrow">Self-Check · Field and radiation resistance</div>
-
-# Review Question: Hertzian Dipole
+# Review question: Hertzian dipole
 
 <div class="try mt-3" text-base>
 
@@ -749,17 +1071,43 @@ $$|E_\theta| = \frac{188.5(2\times 10^{-3})(0.15)}{(6.0)(3.0)} = \mathbf{3.14\ \
 </div>
 </div>
 
+<div class="reading mt-3">
+
+**Before Lecture 10:** this question. **Reading:** Paul et al. (3rd ed.) Ch. 1 §1.3, Ch. 2 §2.1.6, Ch. 7 §7.1.1, §7.4.3, §7.7; Ott (2009) §12.1, §18.9; Sevgi (2017) §5.3.1, §5.6.
+
+</div>
+
 <!--
-For students to do after the lecture.
+Not part of the 50 minutes. For students to do after the lecture.
 -->
 
 ---
-layout: end
-chrome: false
+part: 3
+glow: left
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 9</div>
+<div class="eyebrow">After the lecture</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+# Antennas in an emissions laboratory
 
-<div class="cv-sub">Next: Antennas II, dipoles, arrays and cables</div>
+<div class="mt-6">
+
+| Antenna | Frequency range | Measures |
+|---|---|---|
+| **Shielded loop** | $9\ \text{kHz}$ to $30\ \text{MHz}$ | $H$, because $3\ \text{m}$ is in the near field |
+| **Biconical** | $30$ to $300\ \text{MHz}$ | $E$ |
+| **Log-periodic** | $200\ \text{MHz}$ to $1\ \text{GHz}$ | $E$ |
+| **Horn** | $1$ to $18\ \text{GHz}$ | $E$ |
+
+</div>
+
+<div class="dcheck mt-7">
+
+An antenna for communication needs gain in one band. A test antenna needs a smooth, **known** antenna factor over a wide range.
+
+</div>
+
+<!--
+Not part of the 50 minutes. For questions and for students at home.
+Reading: Sevgi (2017) sections 5.3.1 and 5.6; Ott (2009) section 18.9; Paul et al. (3rd ed.) section 7.7.
+-->

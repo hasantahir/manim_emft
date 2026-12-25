@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 3: EMC Inside a Quantum Processor'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 3: EMC inside a quantum processor'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 3: a research case study. The metal
   package around a superconducting quantum chip is a resonant cavity; each qubit picks up the
@@ -8,9 +8,14 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 4
 lectureTag: 'ENG3023 · Tutorial 3'
-parts: ['The Box', 'The Pickup', 'The Map', 'The Measurement']
+parts: ['Cavity resonance', 'Differential coupling', 'Coupling map', 'Coupling strength']
+topics:
+  - ["Problem 1: resonances of the empty box", "Problem 2: resonance of the box with a chip"]
+  - ["position of a qubit in the box", "Problem 3: from the field to the coupling"]
+  - ["Problem 4: comparison with the full simulation"]
+  - ["Problem 5: coupling from the avoided crossing"]
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -25,9 +30,9 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 3: <span>A Box of Qubits</span></h1>
+<h1 class="cv-title">Tutorial 3: EMC in a quantum processor</h1>
 
 <div class="cv-sub">A research case study for Lectures 1, 6 and 7</div>
 
@@ -48,9 +53,9 @@ Source: R. Molavi et al., "Extracting Electromagnetic Bare Mode Couplings in Lar
 glow: right
 ---
 
-<div class="eyebrow">Today · Motivating Problem</div>
+<div class="eyebrow">Introduction</div>
 
-# One Metal Box, One Hundred Circuits
+# Superconducting quantum processor in a metal box
 
 <div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
@@ -63,10 +68,10 @@ The chip sits inside a metal box that shields it from the outside world. The box
 <div>
 <div class="try" text-base>
 
-**Today's problem:** the shield is supposed to protect the qubits. **Why does it couple every qubit to every other one, and which qubits suffer most?**
+**Problem:** the metal box shields the qubits from outside, but its resonance couples them to each other. **Calculate this coupling, and find the positions where it is largest.**
 
 </div>
-<p class="say small" mt-5>The core idea: <span class="mark">a two-pad circuit feels the difference of a field across it, not the field itself.</span></p>
+<p class="say small" mt-5>Main idea: <b>a two-pad circuit feels the difference of a field across it, not the field itself.</b></p>
 </div>
 </div>
 
@@ -78,9 +83,9 @@ Clock 0:00 to 0:03. Source, coupling path, receptor from Lecture 1: one qubit is
 glow: left
 ---
 
-<div class="eyebrow">Toolkit</div>
+<div class="eyebrow">Reference</div>
 
-# The Results You Need
+# Equations for this tutorial
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -115,15 +120,16 @@ Clock 0:03 to 0:05. Frequencies quoted as g mean g/2pi throughout, in MHz.
 
 ---
 layout: section
-no: 1
+part: 1
+colour: pink
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · The Box</div>
+# Cavity resonance
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Every shield<br><span text="[#E0A82E]">is also a cavity.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 layout: video
@@ -132,9 +138,9 @@ video: /videos/tutorial3/T3-1-BoxMode.mp4
 vtitle: The lowest resonance of the package
 ---
 
-<div class="eyebrow">The Box</div>
+<div class="eyebrow">Cavity resonance</div>
 
-# The Box Rings at 6.5 GHz
+# Lowest resonance of the package
 
 ::right::
 
@@ -154,13 +160,12 @@ Clock 0:05 to 0:07 (2 min).
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+<div class="eyebrow">Cavity resonance · Problem 1 · In pairs, about 3 minutes</div>
 
-<div class="eyebrow">The Box · Problem 1</div>
-
-# Resonances of the Empty Box
+# Resonances of the empty box
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -182,7 +187,7 @@ $$a < \frac{c}{\sqrt{2}\times10^{10}} = 21.2\ \text{mm}$$
 
 <div class="say small">
 
-A $10\times10$ array at 3 mm pitch needs 27 mm. The box cannot be made small enough, which is exactly why the problem exists.
+A $10\times10$ array at 3 mm pitch needs 27 mm. A box of this size has a resonance below 10 GHz.
 
 </div>
 </div>
@@ -196,13 +201,12 @@ Clock 0:07 to 0:11. The 3 mm height does not enter: with d much smaller than a a
 part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">Cavity resonance · Problem 2 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">The Box · Problem 2</div>
-
-# Loading the Box with a Chip
+# Resonance of the box with a chip
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -224,7 +228,7 @@ Completely filled: $7.07/\sqrt{11.9} = 2.05$ GHz, a lower bound.
 
 <div class="say small">
 
-Within 0.3% of the simulation. A thin, high-permittivity layer moves the mode a little, and straight into the qubits' band.
+Within 0.3% of the simulation. The thin layer of high permittivity moves the mode into the frequency band of the qubits.
 
 </div>
 </div>
@@ -236,27 +240,27 @@ Clock 0:11 to 0:16. Ask why series and not parallel: the field crosses the layer
 
 ---
 layout: section
-no: 2
+part: 2
+colour: yellow
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · The Pickup</div>
+# Differential coupling
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A qubit feels<br><span text="[#E0A82E]">the slope, not the field.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Vote</span><Countdown :seconds="60" label="predict" /></div>
+<div class="eyebrow">Differential coupling · Poll</div>
 
-<div class="eyebrow">The Pickup · Predict</div>
-
-# Where Is a Qubit Safest?
+# Position of a qubit in the box
 
 <div class="say small" mt-4 mr-32>
 
@@ -276,7 +280,7 @@ Near the middle of the left and right walls the field is weak but changes fastes
 </div>
 
 <!--
-Clock 0:16 to 0:19. Vote first; if 30 to 70 percent are right, a minute with a neighbour and re-vote. Most students pick A. Reveal after the video if you prefer.
+Clock 0:16 to 0:19. Poll first; if 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. Reveal after the video if you prefer.
 -->
 
 ---
@@ -286,9 +290,9 @@ video: /videos/tutorial3/T3-2-DifferentialPickup.mp4
 vtitle: Two pads pick up the difference of the mode field
 ---
 
-<div class="eyebrow">The Pickup · Core Concept</div>
+<div class="eyebrow">Differential coupling</div>
 
-# Differential Pickup
+# Voltage between the two pads
 
 ::right::
 
@@ -310,13 +314,12 @@ Clock 0:19 to 0:21. Link to Lecture 1: a balanced pair rejects what is common to
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
+<div class="eyebrow">Differential coupling · Problem 3 · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">The Pickup · Problem 3</div>
-
-# From Field to Coupling
+# From the field to the coupling
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -338,7 +341,7 @@ $$\frac{g(1.5)}{g(13.5)} = \frac{\cos(0.05\pi)}{\cos(0.45\pi)} = \frac{0.988}{0.
 
 <div class="say small">
 
-Two qubits only 12 mm apart differ six-fold in coupling. Position is the designer's strongest lever.
+Two qubits only 12 mm apart differ six-fold in coupling. The position of a qubit is therefore an important design choice.
 
 </div>
 </div>
@@ -350,15 +353,16 @@ Clock 0:21 to 0:28. Ask what happens to a qubit whose pads are stacked along y i
 
 ---
 layout: section
-no: 3
+part: 3
+colour: green
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · The Map</div>
+# Coupling map
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-The mode shape<br><span text="[#E0A82E]">maps the crosstalk.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 layout: video
@@ -367,9 +371,9 @@ video: /videos/tutorial3/T3-3-CouplingMap.mp4
 vtitle: Coupling map across the 10 by 10 qubit array
 ---
 
-<div class="eyebrow">The Map</div>
+<div class="eyebrow">Coupling map</div>
 
-# Coupling Across the Array
+# Coupling across the qubit array
 
 ::right::
 
@@ -391,13 +395,12 @@ Clock 0:28 to 0:30. A = 15.6 MHz is the value fitted to the paper's simulations 
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
+<div class="eyebrow">Coupling map · Problem 4 · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">The Map · Problem 4</div>
-
-# Predicting the Simulation
+# Comparison with the full simulation
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -408,7 +411,7 @@ Qubit $(i, j)$ sits at $x = (i + \tfrac12)\cdot 3$ mm, $y = (j + \tfrac12)\cdot 
 2. qubit $(1,1)$,
 3. qubit $(0,4)$, by the middle of the left wall.
 
-Which qubit position in the array is worst?
+Which position in the array has the largest coupling?
 
 </div>
 <div v-click="1" class="compact mt-2">
@@ -421,7 +424,7 @@ Which qubit position in the array is worst?
 
 <div class="say small mt-4">
 
-The paper's full simulation gives 2.42 MHz for qubit (0,0). The worst qubits are (0,4), (0,5), (9,4) and (9,5), halfway along the left and right walls. Corners are quiet because $E_z$ vanishes at the walls.
+The paper's full simulation gives 2.42 MHz for qubit (0,0). The coupling is largest for qubits (0,4), (0,5), (9,4) and (9,5), halfway along the left and right walls. It is small in the corners because $E_z$ vanishes at the walls.
 
 </div>
 </div>
@@ -433,15 +436,16 @@ Clock 0:30 to 0:38. The sign of g flips between the left and right halves; only 
 
 ---
 layout: section
-no: 4
+part: 4
+colour: cyan
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · The Measurement</div>
+# Coupling strength
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Coupled resonators<br><span text="[#E0A82E]">never cross.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 layout: video
@@ -450,9 +454,9 @@ video: /videos/tutorial3/T3-4-AvoidedCrossing.mp4
 vtitle: Avoided crossing of the qubit and the box mode
 ---
 
-<div class="eyebrow">The Measurement</div>
+<div class="eyebrow">Coupling strength</div>
 
-# The Gap Is 2g
+# Avoided crossing of two resonators
 
 ::right::
 
@@ -472,13 +476,12 @@ Clock 0:38 to 0:40. In the paper the qubit is tuned by sweeping the junction ind
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+<div class="eyebrow">Coupling strength · Problem 5 · In pairs, about 3 minutes</div>
 
-<div class="eyebrow">The Measurement · Problem 5</div>
-
-# Closing the Loop
+# Coupling from the avoided crossing
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -499,7 +502,7 @@ $$20\log_{10}k = -54\ \text{dB}$$
 
 <div class="say small">
 
-A pencil-and-paper model of the mode and the pads agrees with a full-wave simulation to better than 1%.
+This calculation by hand agrees with a full-wave simulation to better than 1%.
 
 </div>
 </div>
@@ -515,9 +518,9 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Reading the Paper Critically</div>
+<div class="eyebrow">Discussion</div>
 
-# What Did the Authors Leave Out?
+# Assumptions of the published model
 
 <div class="grid grid-cols-2 gap-10 mt-5">
 <div>
@@ -540,12 +543,12 @@ The simulated chip has **no ground-plane metal** on its surface. Are the compute
 
 <div v-click="1" class="say mt-4">
 
-**Too large.** A metal ground plane forces tangential $\vec{E}$ to zero at the chip surface (Lecture 7), so the pads see a smaller field difference. The authors say so themselves.
+**Too large.** A metal ground plane forces tangential $\vec{E}$ to zero at the chip surface (Lecture 6), so the pads see a smaller field difference. The authors say so themselves.
 
 </div>
 <div v-click="2" class="say small mt-2">
 
-Agreement between four methods checks the numerics, not the model. Always ask what the model leaves out.
+Agreement between four methods checks the numerics, not the model. The assumptions of the model need a separate check.
 
 </div>
 </div>
@@ -562,9 +565,9 @@ glow: left
 
 <!-- genai -->
 
-<div class="eyebrow">Go further with AI</div>
+<div class="eyebrow">Further work with AI</div>
 
-# Map the Coupling Yourself
+# Script for the coupling map
 
 <div class="say small" mt-3>Have AI write a short script that computes and plots the coupling of every qubit in the array.</div>
 
@@ -587,7 +590,7 @@ glow: left
 </div>
 </div>
 
-<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
+<div class="ai-foot">Copilot is available with your University account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 1 minute in class; the task itself is after the tutorial. Extension: ask which orientation each qubit should have to minimise the total coupling.
@@ -600,35 +603,21 @@ glow: right
 
 <div class="eyebrow">Summary</div>
 
-# What to Remember
+# Summary
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="steps mt-4">
 
-A shielded enclosure is a resonant cavity; check $f_{110}$ against every operating band inside it.
+1. A shielded enclosure is a resonant cavity; check $f_{110}$ against every operating band inside it.
+2. A two-terminal circuit feels the **difference** of a field across it, so its coupling follows the **slope** of the mode.
+3. The mode shape from a boundary value problem is a map of where coupling is strong, weak or zero.
+4. Coupled resonators repel; the minimum gap is $2g$.
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-A two-terminal circuit feels the **difference** of a field across it, so its coupling follows the **slope** of the mode.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-The mode shape from a boundary value problem is a map of where coupling is strong, weak or zero.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-Coupled resonators repel; the minimum gap is $2g$.
-
-</div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> reading a research paper; reducing a complex system to a simple model; checking a model against simulation; judging what a model leaves out.</div>
+<div class="skills"><b>Skills in this tutorial:</b> reading a research paper; reducing a complex system to a simple model; checking a model against simulation; judging what a model leaves out.</div>
 
 <!--
-Clock 0:46 to 0:50. Back to the problem: the shield couples every qubit because its lowest mode sits in band and reaches the whole chip; the qubits halfway along the left and right walls suffer most.
+Clock 0:46 to 0:50. Back to the problem: the shield couples every qubit because its lowest mode sits in band and reaches the whole chip; the coupling is largest halfway along the left and right walls.
 -->
 
 ---
@@ -638,8 +627,8 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Tutorial 3</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Tutorial 3</h1>
 
 <div class="cv-sub">Reading: Molavi et al., arXiv:2609.22442, Sections I and IV</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>
