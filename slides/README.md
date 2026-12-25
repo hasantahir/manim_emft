@@ -14,11 +14,11 @@ Manim and Blender animations of this repository.
 | Lecture 5: Lossy media and skin depth | `lecture5.md` | 26 | 1 | `l5` |
 | Lecture 6: Reflection and shielding | `lecture6.md` | 26 | 2 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 18 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 30 | 2 | `l7` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 29 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
 | Lecture 8: Smith chart and matching | `lecture8.md` | 27 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 15 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 30 | 2 | `l9` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 29 | 2 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 30 | 2 | `l10` |
 | Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |

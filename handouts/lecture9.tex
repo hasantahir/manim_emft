@@ -2,12 +2,12 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 9}{Antennas I: from Current to Radiation}{Accelerated charges, retarded potentials and the Hertzian dipole}
+\handouttitle{Lecture 9}{Antennas I: from Current to Radiation}{Accelerated charges, the Hertzian dipole and the field of a board}
 
 \begin{outcomes}
   \item Explain why accelerated charges, and therefore changing currents, radiate, and why the radiated field falls as $1/r$.
-  \item Derive the retarded vector potential from Maxwell's equations and interpret the factor $\e^{-\je kr}$ as a propagation delay.
-  \item Derive the complete fields of a Hertzian (short) dipole, and identify the near-field and far-field terms and the boundary $r = \lambda/2\pi$.
+  \item Interpret the factor $\e^{-\je kr}$ in the field of a short wire as a propagation delay.
+  \item Start from the magnetic field of a Hertzian (short) dipole, derive its electric field, and identify the near-field and far-field terms and the boundary $r = \lambda/2\pi$.
   \item Sketch and interpret the radiation pattern of a short dipole and read its half-power beamwidth.
   \item Derive the radiated power and radiation resistance of a short dipole and of a small loop.
   \item Estimate the radiated field of a short conductor and compare it with an emission limit.
@@ -77,7 +77,10 @@ radiated with an intensity proportional to $\sin^2\theta$, where $\theta$ is mea
 A current is moving charge, $I = \dd q/\dd t$, so a \emph{changing} current is accelerating charge. For a short wire of length $\dd\ell$ carrying charges $q$ that move with velocity $v$, $I\,\dd\ell = qv$, and differentiating, $\dd\ell\,\dd I/\dd t = qa$. Every conductor whose current changes therefore radiates. A d.c.\ current does not; a sinusoidal current at frequency $f$ radiates continuously at $f$; and fast edges, with large $\dd I/\dd t$, radiate strongly at high frequencies, as the spectrum of Lecture~1 predicted.
 
 %======================================================================
-\section{Retarded potentials}
+\section{Optional reading: retarded potentials}
+\label{sec:pot}
+
+You do not need this section for the rest of the handout, the exam practice or the examination. It shows where the magnetic field of the short dipole in the next section comes from.
 
 \subsection{The vector potential}
 
@@ -113,10 +116,7 @@ The delay $R/u$ becomes the phase factor $\e^{-\je kR}$: one radian of phase for
 
 \subsection{Setting up}
 
-The elementary radiator is a short current element: a uniform current $I_0$ on a length $\dd\ell\ll\lambda$ along $z$ at the origin (Figure~\ref{fig:geom}). In practice it is a short wire with capacitive end-loads, or simply a small piece of any longer current distribution. Since $\dd\ell\ll\lambda$ and $\dd\ell\ll r$, $R\approx r$ for every point of the element and the integral is trivial:
-\begin{equation}
-\Av = \uvec z\,\frac{\mu I_0\,\dd\ell}{4\pi r}\,\e^{-\je kr}.
-\end{equation}
+The elementary radiator is a short current element: a uniform current $I_0$ on a length $\dd\ell\ll\lambda$ along $z$ at the origin (Figure~\ref{fig:geom}). In practice it is a short wire with capacitive end-loads, or simply a small piece of any longer current distribution. Its magnetic field has only the component $H_\phi$, round the wire.
 
 \begin{figure}[ht]
 \centering
@@ -142,11 +142,7 @@ The elementary radiator is a short current element: a uniform current $I_0$ on a
 
 \subsection{The fields}
 
-In spherical components $A_r = A_z\cos\theta$ and $A_\theta = -A_z\sin\theta$. Only the $\phi$ component of the curl survives (using the spherical curl from the Lecture~3 handout):
-\[
-H_\phi = \frac{1}{\mu r}\left[\pdiff{(rA_\theta)}{r} - \pdiff{A_r}{\theta}\right].
-\]
-Carrying out the derivatives (the $\e^{-\je kr}$ factor produces the $\je k$ terms), and then taking the curl of $\Hv$ for $\Ev$:
+We take the magnetic field as given; optional Section~\ref{sec:pot} and Step~1 of Section~\ref{sec:case9} derive it. Outside the wire the electric field follows from Amp\`ere's law, $\Ev = \frac1{\je\omega\eps}\curl\Hv$:
 \begin{keyresult}[Fields of a Hertzian dipole]
 \begin{align}
 H_\phi &= \frac{\je kI_0\,\dd\ell\sin\theta}{4\pi r}\left[1 + \frac{1}{\je kr}\right]\e^{-\je kr},\\
@@ -154,6 +150,8 @@ E_\theta &= \frac{\je\eta kI_0\,\dd\ell\sin\theta}{4\pi r}\left[1 + \frac{1}{\je
 E_r &= \frac{\eta I_0\,\dd\ell\cos\theta}{2\pi r^2}\left[1 + \frac{1}{\je kr}\right]\e^{-\je kr}.
 \end{align}
 \end{keyresult}
+
+The magnetic field has two terms. Close to the wire, $kr\ll1$, the second term gives $H_\phi = I_0\,\dd\ell\sin\theta/4\pi r^2$. This is the law of Biot and Savart, the field of a steady current. The first term is new. It is proportional to the frequency and falls only as $1/r$. The factor $\e^{-\je kr}$, with $k = \omega/c = 2\pi/\lambda$, is the delay $r/c$.
 
 \subsection{Near field and far field}
 
@@ -302,11 +300,11 @@ The return current flows in the opposite direction at a distance $s = \SI{1.6}{m
 
 \subsection{The curls in full}
 
-The fields of the Hertzian dipole are stated above. Here is the calculation. Practise it until you can do it without help.
+The fields of the Hertzian dipole are stated above. Here is the calculation. Step~1 is optional, because it uses the vector potential of Section~\ref{sec:pot}. Practise Step~2, which starts from the magnetic field.
 
-\par\textbf{Step 1: components of $\Av$.} Write $K = \mu I_0\dd\ell/4\pi$. Then $A_z = K\e^{-\je kr}/r$, $A_r = A_z\cos\theta$ and $A_\theta = -A_z\sin\theta$.
+\par\textbf{Step 1 (optional): the magnetic field from $\Av$.} Write $K = \mu I_0\dd\ell/4\pi$. Then $A_z = K\e^{-\je kr}/r$, $A_r = A_z\cos\theta$ and $A_\theta = -A_z\sin\theta$.
 
-\par\textbf{Step 2: the magnetic field.}
+Then
 \begin{align*}
 \pdiff{(rA_\theta)}r &= -K\sin\theta\,\pdiff{}r\e^{-\je kr} = \je kK\sin\theta\,\e^{-\je kr},\qquad
 \pdiff{A_r}\theta = -\frac{K\sin\theta}r\e^{-\je kr},\\
@@ -314,7 +312,7 @@ H_\phi &= \frac1{\mu r}\Big[\pdiff{(rA_\theta)}r-\pdiff{A_r}\theta\Big]
 = \frac{I_0\dd\ell\sin\theta}{4\pi r}\Big[\je k+\frac1r\Big]\e^{-\je kr}
 = \frac{\je kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\frac1{\je kr}\Big]\e^{-\je kr}.
 \end{align*}
-\par\textbf{Step 3: the electric field.} Outside the wire $\Ev = \frac1{\je\omega\eps}\curl\Hv$. The $r$ component is
+\par\textbf{Step 2: the electric field from $\Hv$.} Outside the wire $\Ev = \frac1{\je\omega\eps}\curl\Hv$. The $r$ component is
 \[
 E_r = \frac1{\je\omega\eps}\,\frac1{r\sin\theta}\pdiff{(H_\phi\sin\theta)}\theta,
 \qquad \pdiff{\sin^2\theta}\theta = 2\sin\theta\cos\theta,
@@ -325,7 +323,7 @@ E_\theta &= -\frac1{\je\omega\eps}\,\frac1r\pdiff{(rH_\phi)}r
 = -\frac1{\je\omega\eps}\,\frac{\je kI_0\dd\ell\sin\theta}{4\pi r}\Big[-\je k-\frac1r-\frac1{\je kr^2}\Big]\e^{-\je kr}\\
 &= \frac{\je\eta kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\frac1{\je kr}-\frac1{(kr)^2}\Big]\e^{-\je kr}.
 \end{align*}
-Every $1/r$ inside the brackets comes from the derivative of a factor $1/r$, and every $1$ comes from the derivative of $\e^{-\je kr}$. The radiation term exists only because the potential is \emph{delayed}. Without the delay there would be no $\e^{-\je kr}$ and no radiation.
+Every $1/r$ inside the brackets comes from the derivative of a factor $1/r$, and every $1$ comes from the derivative of $\e^{-\je kr}$. The radiation term exists only because the field is \emph{delayed}. Without the delay there would be no $\e^{-\je kr}$ and no radiation.
 
 \subsection{Is the test distance in the far field?}
 
@@ -496,20 +494,24 @@ so $I = 0.5\ \si{mA}\times100/1257 = \SI{40}{\micro A}$. \mks{2}
 
 \begin{examq}{Section B, 25 marks}{A clock trace and a slot in its ground plane}
 A clock trace is \SI{12}{cm} long. Its harmonic at \SI{100}{MHz} has a current of \SI{5}{mA} (rms).
-\par\textbf{(a)} The vector potential of a short current element is $\Av = \uvec z\,\mu I_0\dd\ell\,\e^{-\je kr}/4\pi r$. Derive $H_\phi$, and identify the near-field and far-field terms. \mks{9}
+\par\textbf{(a)} The magnetic field of a short current element is
+\[
+H_\phi = \frac{\je kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\frac1{\je kr}\Big]\e^{-\je kr}.
+\]
+Identify the near-field and the far-field term, and find the distance at which they are equal. Then use Amp\`ere's law, $E_\theta = -\dfrac1{\je\omega\eps_0r}\,\pdiff{(rH_\phi)}r$, to derive $E_\theta$. \mks{9}
 \par\textbf{(b)} Calculate the field of the trace alone at \SI{3}{m} in \si{dB\micro V/m}. \mks{4}
 \par\textbf{(c)} The return current flows in a plane \SI{0.5}{mm} below the trace. Derive an expression for the reduction of the field, and find the new level. \mks{5}
 \par\textbf{(d)} A slot in the plane moves the return current to an average distance of \SI{2}{cm}. Find the level and compare it with the limit of \SI{40}{dB\micro V/m}. \mks{3}
 \par\textbf{(e)} In the test the receiver shows \SI{38}{dB\micro V}. The antenna factor is \SI{9}{dB/m} and the cable loss is \SI{1.5}{dB}. Find the field strength, and give one possible reason for the difference from (d). \mks{4}
 \begin{modelans}
-\par\textbf{(a)} $A_r = A_z\cos\theta$ and $A_\theta = -A_z\sin\theta$ \mks{2}
-$H_\phi = \dfrac1{\mu r}\Big[\dfrac{\partial(rA_\theta)}{\partial r}-\dfrac{\partial A_r}{\partial\theta}\Big]$ \mks{2}
-The first term gives $\je k\sin\theta\,\e^{-\je kr}$ and the second $\frac1r\sin\theta\,\e^{-\je kr}$, both times $\mu I_0\dd\ell/4\pi$: \mks{2}
+\par\textbf{(a)} The term ``1'' falls as $1/r$ and is the far-field (radiation) term. The term $1/\je kr$ falls as $1/r^2$ and is the near-field term, the law of Biot and Savart. \mks{2}
+They are equal at $kr = 1$, so $r = \lambda/2\pi = \SI{0.48}{m}$ at \SI{100}{MHz}. \mks{2}
+$rH_\phi = \dfrac{\je kI_0\dd\ell\sin\theta}{4\pi}\Big[1+\dfrac1{\je kr}\Big]\e^{-\je kr}$, and the product rule gives \mks{1}
 \[
-H_\phi = \frac{\je kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\frac1{\je kr}\Big]\e^{-\je kr}.
-\tag*{\sffamily\small[1]}
+\pdiff{(rH_\phi)}r = \frac{\je kI_0\dd\ell\sin\theta}{4\pi}\Big[-\je k-\frac1r-\frac1{\je kr^2}\Big]\e^{-\je kr} .
+\tag*{\sffamily\small[2]}
 \]
-The term ``1'' falls as $1/r$ and is the radiation field. The term $1/\je kr$ falls as $1/r^2$ and is the field of the current in the near zone. They are equal at $r = \lambda/2\pi$. \mks{2}
+With $k/\omega\eps_0 = \eta_0$ this becomes $E_\theta = \dfrac{\je\eta_0kI_0\dd\ell\sin\theta}{4\pi r}\Big[1+\dfrac1{\je kr}-\dfrac1{(kr)^2}\Big]\e^{-\je kr}$. \mks{2}
 \par\textbf{(b)} $\lambda = \SI{3}{m}$; $E = 60\pi(0.005)(0.12)/(3\times3) = \SI{12.6}{mV/m}$ \mks{3}
 which is \SI{82}{dB\micro V/m}. \mks{1}
 \par\textbf{(c)} The two currents are opposite, and the path difference in the plane of the pair is $s$. The sum is $E(1-\e^{-\je ks})$, \mks{2}
@@ -537,7 +539,7 @@ This is \SI{6}{dB} below the estimate. Possible reasons: only a part of the retu
 \end{itemize}
 
 \begin{problems}
-  \item Verify that $H_\phi$ above follows from $\Av = \uvec z\,\mu I_0\dd\ell\,\e^{-\je kr}/(4\pi r)$ by carrying out the curl in spherical coordinates.
+  \item (Optional) Verify that $H_\phi$ above follows from $\Av = \uvec z\,\mu I_0\dd\ell\,\e^{-\je kr}/(4\pi r)$ by carrying out the curl in spherical coordinates.
   \item At what distance from a \SI{27}{MHz} citizens' band transmitter does the far-field term of $E_\theta$ become ten times larger than the other two combined (roughly)?
   \ans{$kr\approx10$, so $r\approx\SI{18}{m}$.}
   \item A \SI{5}{cm} wire on a board carries \SI{1}{mA} at \SI{300}{MHz}. Find $R_\text{rad}$, $P_\text{rad}$ and the maximum field at \SI{3}{m} in \si{dB\micro V/m}.
@@ -552,7 +554,7 @@ This is \SI{6}{dB} below the estimate. Possible reasons: only a part of the retu
 \begin{solutions}
 
 \sol{1}{Paul et al.\ \S7.1.1}
-The solution is Steps~1 and~2 of Section~\ref{sec:case9}. A useful check is the limit $kr\ll1$: $H_\phi\to I_0\dd\ell\sin\theta/4\pi r^2$, the law of Biot and Savart for a short current element.
+The solution is Step~1 of Section~\ref{sec:case9}. A useful check is the limit $kr\ll1$: $H_\phi\to I_0\dd\ell\sin\theta/4\pi r^2$, the law of Biot and Savart for a short current element.
 
 \sol{2}{Paul et al.\ \S7.1.1}
 The largest of the other two terms is $1/kr$, so the far-field term is ten times larger at $kr = 10$. $\lambda = 300/27 = \SI{11.1}{m}$ and $r = 10\lambda/2\pi = \SI{17.7}{m}$. This is a stricter condition than $r = \lambda/2\pi$, which only marks the place where the terms are equal.

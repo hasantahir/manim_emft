@@ -1,27 +1,29 @@
 <script setup lang="ts">
 // A point that moves on the Smith chart. `start` is the normalised impedance [r, x]; each move is a series element
-// (k: 'x', d: change of reactance) or a shunt element (k: 'b', d: change of susceptance). `step` moves are drawn;
+// (k: 'x', d: change of reactance), a shunt element (k: 'b', d: change of susceptance) or a length of line
+// (k: 'd', d: length in wavelengths, clockwise towards the transmitter). `step` moves are drawn;
 // when it changes, the point travels along the circle of constant r or constant g.
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 import { useTween } from '../utils/motion'
-type Move = { k: 'x' | 'b', d: number, t: string, inside?: boolean }
+type Move = { k: 'x' | 'b' | 'd', d: number, t: string, inside?: boolean }
 const props = withDefaults(defineProps<{ start: [number, number], moves: Move[], step?: number, label?: string, name?: string }>(), { step: 0, name: 'antenna' })
 const { isPrintMode } = useNav()
 const R = 160, C = 180
 const clip = `sm${Math.random().toString(36).slice(2, 9)}`
 const div = (a: number, b: number, c: number, d: number) => { const m = c * c + d * d; return [(a * c + b * d) / m, (b * c - a * d) / m] }
 const P = (z: number[]) => { const [u, v] = div(z[0] - 1, z[1], z[0] + 1, z[1]); return [C + R * u, C - R * v] }
-const at = (z: number[], m: Move, s: number) => { if (m.k === 'x') return [z[0], z[1] + s * m.d]; const y = div(1, 0, z[0], z[1]); return div(1, 0, y[0], y[1] + s * m.d) }
+const turn = (z: number[], a: number) => { const [u, v] = div(z[0] - 1, z[1], z[0] + 1, z[1]), c = Math.cos(a), n = Math.sin(a), p = u * c - v * n, q = u * n + v * c; return div(1 + p, q, 1 - p, -q) }
+const at = (z: number[], m: Move, s: number) => { if (m.k === 'd') return turn(z, -4 * Math.PI * m.d * s); if (m.k === 'x') return [z[0], z[1] + s * m.d]; const y = div(1, 0, z[0], z[1]); return div(1, 0, y[0], y[1] + s * m.d) }
 const nodes = computed(() => props.moves.reduce((a, m) => [...a, at(a[a.length - 1], m, 1)], [props.start as number[]]))
 const pos = useTween(() => isPrintMode.value ? props.moves.length : Math.max(0, Math.min(props.step, props.moves.length)), 1500)
 const seg = (i: number, s: number) => Array.from({ length: 41 }, (_, k) => P(at(nodes.value[i], props.moves[i], s * k / 40)).map(v => v.toFixed(1)).join(' ')).join('L')
 const segs = computed(() => props.moves.map((m, i) => ({ m, s: Math.max(0, Math.min(1, pos.value - i)), d: `M${seg(i, Math.max(0.001, Math.min(1, pos.value - i)))}` })))
 const dot = computed(() => { const i = Math.min(props.moves.length - 1, Math.floor(pos.value)); return P(at(nodes.value[i], props.moves[i], pos.value - i)) })
-const guide = (i: number) => { const z = nodes.value[i], m = props.moves[i]; if (m.k === 'x') return { cx: C + R * z[0] / (1 + z[0]), r: R / (1 + z[0]) }; const g = div(1, 0, z[0], z[1])[0]; return { cx: C - R * g / (1 + g), r: R / (1 + g) } }
-const mid = (i: number) => { const p = P(at(nodes.value[i], props.moves[i], 0.5)); const g = guide(i); const dx = p[0] - g.cx, dy = p[1] - C, l = Math.hypot(dx, dy) || 1; const o = props.moves[i].inside ? -20 : 20; return [p[0] + o * dx / l, p[1] + o * dy / l] }
+const guide = (i: number) => { const z = nodes.value[i], m = props.moves[i]; if (m.k === 'd') { const [u, v] = div(z[0] - 1, z[1], z[0] + 1, z[1]); return { cx: C, r: R * Math.hypot(u, v) } } if (m.k === 'x') return { cx: C + R * z[0] / (1 + z[0]), r: R / (1 + z[0]) }; const g = div(1, 0, z[0], z[1])[0]; return { cx: C - R * g / (1 + g), r: R / (1 + g) } }
+const mid = (i: number) => { const p = P(at(nodes.value[i], props.moves[i], 0.5)); const g = guide(i); const dx = p[0] - g.cx, dy = p[1] - C, l = Math.hypot(dx, dy) || 1; const o = (props.moves[i].inside ? -1 : 1) * (props.moves[i].t.length > 1 ? 32 : 20); return [p[0] + o * dx / l, p[1] + o * dy / l] }
 const rs = [0.2, 0.5, 1, 2, 5], xs = [0.2, 0.5, 1, 2, 5]
-const color = (m: Move) => m.k === 'x' ? 'var(--accent-text)' : 'var(--e-field)'
+const color = (m: Move) => m.k === 'x' ? 'var(--accent-text)' : m.k === 'd' ? 'var(--h-field)' : 'var(--e-field)'
 </script>
 
 <template>

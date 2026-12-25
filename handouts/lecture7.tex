@@ -9,11 +9,10 @@
   \item Derive Poisson's and Laplace's equations and interpret the Laplacian as curvature, or as the departure from a local average.
   \item State and prove the uniqueness theorem, and explain why it licenses guessing a solution.
   \item Solve problems with the method of images, including the capacitance of a wire above a ground plane and the distribution of return current beneath a trace.
-  \item Solve Laplace's equation in a rectangular region by separation of variables.
   \item Discretise Laplace's equation by finite differences and solve a small grid by relaxation.
 \end{outcomes}
 
-\noindent Maxwell's equations hold everywhere, but they do not by themselves determine a field: the same equations govern a trace above a ground plane, a cable inside a shield and a whole metal enclosure. What distinguishes these problems is their \emph{boundaries}. A boundary value problem asks: given the governing equation inside a region and conditions on its boundary, what is the field? This handout develops the conditions that apply at interfaces, the equation that governs the potential, and three ways of solving it. It goes beyond the lecture in the proofs and in the derivations of the image and series results.
+\noindent Maxwell's equations hold everywhere, but they do not by themselves determine a field: the same equations govern a trace above a ground plane, a cable inside a shield and a whole metal enclosure. What distinguishes these problems is their \emph{boundaries}. A boundary value problem asks: given the governing equation inside a region and conditions on its boundary, what is the field? This handout develops the conditions that apply at interfaces, the equation that governs the potential, and two ways of solving it: images and a numerical grid. It goes beyond the lecture in the proofs and in the derivation of the image results. Section~\ref{sec:sep} is optional reading.
 
 \handouttoc
 
@@ -22,7 +21,7 @@
 
 Lecture~6 showed that the wall of the enclosure is negligible as a path, and that the slot is a minor one. The next path is the circuit board. We know where the signal flows, because we can see the trace. The first question is \textbf{where the current comes back}. The trace of our board is \SI{1.6}{mm} above a solid ground plane. The current may use the whole plane to return. Sketch the path that you expect at \SI{1}{kHz} and at \SI{30}{MHz}, and compare it with Section~\ref{sec:case7}.
 
-The answer decides how much the board radiates. Two equal and opposite currents that are close together almost cancel each other at a distance (Lecture~9). If they are far apart, they do not. To find the return current we need three tools, which are the subject of this lecture: conditions at the surface of a conductor, a uniqueness theorem, and the method of images. When the plane is not solid, images no longer work, and a series or a numerical grid is needed.
+The answer decides how much the board radiates. Two equal and opposite currents that are close together almost cancel each other at a distance (Lecture~9). If they are far apart, they do not. To find the return current we need three tools, which are the subject of this lecture: conditions at the surface of a conductor, a uniqueness theorem, and the method of images. When the plane is not solid, images no longer work, and a numerical grid is needed.
 
 %======================================================================
 \section{Boundary conditions}
@@ -295,7 +294,10 @@ Because the return current flows directly beneath the trace, a slot cut in the p
 \end{inpractice}
 
 %======================================================================
-\section{Separation of variables}
+\section{Optional reading: separation of variables}
+\label{sec:sep}
+
+You do not need this section for the rest of the handout, the exam practice or the examination. It shows where the exact values for the square trough come from.
 
 \subsection{The rectangular trough}
 
@@ -458,7 +460,7 @@ At \SI{1}{kHz} the resistance decides and the current takes the direct path. At 
 
 If the plane is cut below the trace, the current must flow round the end of the slot. The loop becomes larger, and with it the inductance and the voltage between the two sides of the plane. Ott (Section~16.3) measured the voltage on such a board with a fast pulse: about \SI{15}{mV} between two points on a solid plane, and about \SI{75}{mV} with a slot between them, a factor of five. A slot is also an antenna, driven by exactly this voltage.
 
-No image can be found for a plane with a slot. This is the point at which engineers use a series (for simple shapes) or a grid (for all others).
+No image can be found for a plane with a slot. This is the point at which engineers use a numerical grid.
 
 %======================================================================
 \section{Discussion and design}
@@ -512,7 +514,7 @@ Motor driver on a board of its own & zero & one more cable \\
   \item Tangential $\Ev$ and normal $\Bv$ are continuous; normal $\Dv$ jumps by $\rho_s$ and tangential $\Hv$ by $J_s$.
   \item At a conductor $\Ev$ is normal and $\Hv$ tangential; at a dielectric interface field lines refract as $\tan\theta_1/\tan\theta_2 = \eps_1/\eps_2$.
   \item $\nabla^2V = -\rho_v/\eps$; by uniqueness, any solution that satisfies the equation and the boundary is the solution.
-  \item Images for planes (wire above ground: $C' = 2\pi\eps/\cosh^{-1}(h/a)$; return current $\propto h/(h^2+x^2)$), series for simple boxes, relaxation for everything else.
+  \item Images for planes (wire above ground: $C' = 2\pi\eps/\cosh^{-1}(h/a)$; return current $\propto h/(h^2+x^2)$), and a grid with relaxation for everything else.
 \end{itemize}
 \end{keyresult}
 
@@ -548,34 +550,34 @@ Motor driver on a board of its own & zero & one more cable \\
 \begin{examq}{Section B, 25 marks}{A shielded channel}
 A long metal channel has a square cross-section with $a = b = \SI{4}{cm}$. Its lid is insulated from the other walls and held at \SI{12}{V}. The other three walls are grounded.
 \par\textbf{(a)} State the equation for the potential inside the channel and the four boundary conditions. \mks{3}
-\par\textbf{(b)} Use separation of variables to derive the potential $V(x,y)$ as a series. \mks{11}
-\par\textbf{(c)} Use the first two non-zero terms to find the potential at the centre, and show from symmetry that the exact value is \SI{3}{V}. \mks{5}
-\par\textbf{(d)} Derive the finite-difference form of the equation on a square grid, and find the centre potential with a grid that has one interior node. \mks{4}
-\par\textbf{(e)} The channel is now made much deeper. How far below the lid is the potential on the centre line reduced by a further \SI{40}{dB}? \mks{2}
+\par\textbf{(b)} State the uniqueness theorem, and use it with the symmetry of the channel to show that the potential at the centre is exactly \SI{3}{V}. \mks{5}
+\par\textbf{(c)} Derive the finite-difference form of the equation on a square grid with the spacing $\Delta$. State how the error depends on $\Delta$. \mks{6}
+\par\textbf{(d)} A grid with $3\times3$ interior nodes gives \SI{6.32}{V}, \SI{3.00}{V} and \SI{1.18}{V} on the centre line, from the lid downwards. Find the potentials of the three nodes to the left of them. \mks{6}
+\par\textbf{(e)} The exact potential half-way between the lid and the centre is \SI{6.49}{V}. A grid with half the spacing gives \SI{6.43}{V} there. Compare the two errors with your answer to (c), and give one reason for a difference. \mks{3}
+\par\textbf{(f)} State where in the channel the electric field is strongest, and give the reason. \mks{2}
 \begin{modelans}
 \par\textbf{(a)} There is no charge inside, so $\partial^2V/\partial x^2+\partial^2V/\partial y^2 = 0$. \mks{1}
 $V(0,y) = V(a,y) = V(x,0) = 0$ and $V(x,b) = \SI{12}{V}$. \mks{2}
-\par\textbf{(b)} Let $V = X(x)Y(y)$ and divide by $XY$: $X''/X = -Y''/Y$. One side depends only on $x$, the other only on $y$, so both are equal to a constant, $-k^2$. \mks{2}
-The negative sign is chosen because $X$ must be zero at two places, which a sine can do and an exponential cannot. \mks{1}
-$X = \sin kx$ with $k = n\pi/a$; $Y = \sinh ky$, which is zero at $y = 0$. \mks{2}
-The equation is linear, so the sum $V = \sum_nc_n\sin(n\pi x/a)\sinh(n\pi y/a)$ is also a solution. \mks{1}
-At the lid, $\sum_nc_n\sinh(n\pi b/a)\sin(n\pi x/a) = V_0$. Multiply by $\sin(m\pi x/a)$ and integrate from 0 to $a$. Only the term $n = m$ is left: \mks{2}
+\par\textbf{(b)} The charges inside a region and the potential on its whole boundary determine one potential. \mks{2}
+Turn the problem by $90^\circ$ three times and add the four solutions. All walls are then at \SI{12}{V}, so by uniqueness the potential is \SI{12}{V} everywhere. \mks{2}
+The centre has the same value in each of the four problems, so it is $12/4 = \SI{3}{V}$. \mks{1}
+\par\textbf{(c)} $V(x\pm\Delta) = V\pm\Delta V_x+\frac{\Delta^2}2V_{xx}\pm\frac{\Delta^3}6V_{xxx}+\dots$ \mks{2}
+The sum gives $V_{xx}\approx[V(x+\Delta)-2V+V(x-\Delta)]/\Delta^2$, and the same in $y$. \mks{2}
+Laplace's equation becomes $V_{i,j} = \frac14(V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1})$. \mks{1}
+The error is proportional to $\Delta^2$. \mks{1}
+\par\textbf{(d)} Let the nodes on the left be $p$, $q$ and $s$, from the lid downwards. Each is the average of its four neighbours: \mks{1}
 \[
-c_m\sinh\frac{m\pi b}a\cdot\frac a2 = \frac{V_0a}{m\pi}(1-\cos m\pi),
-\qquad c_m = \frac{4V_0}{m\pi\sinh(m\pi b/a)}\ (m\text{ odd}),\quad0\ (m\text{ even}).
+4p = 12+0+6.32+q,\qquad 4q = p+0+3.00+s,\qquad 4s = q+0+1.18+0 .
 \tag*{\sffamily\small[2]}
 \]
-\[
-V(x,y) = \frac{4V_0}\pi\sum_{n\ \text{odd}}\frac1n\sin\frac{n\pi x}a\,\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}.
-\tag*{\sffamily\small[1]}
-\]
-\par\textbf{(c)} $n = 1$: $\dfrac{48}\pi\cdot\dfrac{\sinh(\pi/2)}{\sinh\pi} = 15.28\times0.1993 = \SI{3.045}{V}$ \mks{1}
-$n = 3$: $-\dfrac{48}{3\pi}\cdot\dfrac{\sinh(3\pi/2)}{\sinh3\pi} = \SI{-0.046}{V}$. The sum is \SI{2.999}{V}. \mks{2}
-Turn the problem by $90^\circ$ three times and add the four solutions. All walls are then at \SI{12}{V}, so by uniqueness the potential is \SI{12}{V} everywhere. The centre has the same value in each of the four problems, so it is $12/4 = \SI{3}{V}$. \mks{2}
-\par\textbf{(d)} $V(x\pm\Delta) = V\pm\Delta V_x+\frac{\Delta^2}2V_{xx}\pm\dots$; the sum gives $V_{xx}\approx[V(x+\Delta)-2V+V(x-\Delta)]/\Delta^2$, and the same in $y$. Laplace's equation becomes $V_{i,j} = \frac14(V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1})$. \mks{3}
-One interior node: $\frac14(12+0+0+0) = \SI{3}{V}$. \mks{1}
-\par\textbf{(e)} Away from the lid the first term dominates and falls as $\e^{-\pi s/a}$, with $s$ the distance from the lid. This is $8.686\pi = \SI{27.3}{dB}$ for each width $a$, so \SI{40}{dB} needs $s = 1.47a = \SI{5.9}{cm}$. \mks{2}
-\examiner{The exact result of the one-node grid in (d) is a coincidence of the symmetry, not a sign of accuracy. A comment on this shows understanding. Part (e) is the principle of the waveguide below cut-off that ventilates a shielded enclosure.}
+$p = 4.58+q/4$ and $s = 0.295+q/4$. The second equation gives $4q = 7.875+q/2$, so $q = \SI{2.25}{V}$, \mks{2}
+$p = \SI{5.14}{V}$ and $s = \SI{0.86}{V}$. \mks{1}
+\par\textbf{(e)} The errors are \SI{0.17}{V} and \SI{0.06}{V}, a factor of about 3. \mks{1}
+An error proportional to $\Delta^2$ would give a factor of 4. \mks{1}
+At the upper corners the potential changes from 0 to \SI{12}{V} at one point. The Taylor series is not valid there, and the error of these cells also reaches the other nodes. \mks{1}
+\par\textbf{(f)} The field is strongest at the two upper corners. \mks{1}
+The full voltage is across a very small gap between the lid and the walls there, and without charge the field has no maximum inside the region. \mks{1}
+\examiner{In (d), use the symmetry: the nodes on the right have the same values as those on the left. A check with the node below the lid, $4\times6.32 = 12+2\times5.14+3.00$, takes ten seconds.}
 \end{modelans}
 \end{examq}
 
@@ -604,7 +606,7 @@ One interior node: $\frac14(12+0+0+0) = \SI{3}{V}$. \mks{1}
   \ans{\SI{13.5}{pF/m}.}
   \item Find the fraction of the return current flowing within $\pm2$~mm of the centreline beneath a trace at height \SI{0.2}{mm}. What about \SI{1}{mm}?
   \ans{$\tfrac{2}{\pi}\arctan(10) = 94\%$; $\tfrac{2}{\pi}\arctan 2 = 70\%$.}
-  \item For the trough with $a = b$, evaluate the first two non-zero terms of~\eqref{eq:trough} at the centre and compare with the exact value $V_0/4$.
+  \item (Optional) For the trough with $a = b$, evaluate the first two non-zero terms of~\eqref{eq:trough} at the centre and compare with the exact value $V_0/4$.
   \ans{First term $0.2537V_0$; first two $0.2499V_0$.}
   \item Write a short program (or ask an AI assistant for one, then check it) that relaxes a $50\times50$ grid for the trough problem. Compare its centre value with $V_0/4$ and plot the error against the number of sweeps for Jacobi and Gauss--Seidel iteration.
 \end{problems}

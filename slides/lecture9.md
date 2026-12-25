@@ -48,7 +48,7 @@ OUTLINE (50 minutes). The example of this lecture is the field that the currents
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the far field of a short wire, and the field of two opposite currents. The sheet "Board notes" has the lines to write.
 All currents and fields are rms values, as in the emissions limits. The one exception is marked on its slide.
-The derivation of the vector potential is after the closing slide and in the handout. The near field was discussed in Lecture 4.
+The magnetic field of the short wire is given. Its derivation is optional reading in the handout. The near field was discussed in Lecture 4.
 Two parts have no single answer: the discussion of an antenna that nobody can explain, and the design of a quieter trace. Let students speak first, and ask for the calculation behind each statement.
 -->
 
@@ -230,11 +230,7 @@ clicks: 4
 
 <div class="grid grid-cols-[0.85fr_1.35fr] gap-8 mt-2 items-center">
 <div>
-<img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 200px" alt="Short current element I dl along z at the origin, with x towards the reader and y to the right. At the point P, at distance r and angle theta from z, E_theta points down and outwards, H_phi points away from the reader along a circle round z, and the Poynting vector S points radially outwards.">
-
-**Given:** the vector potential of the wire,
-
-$$\vec{A} = \hat{z}\,\frac{\mu_0 I\Delta\ell}{4\pi r}\,e^{-jkr}$$
+<img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 235px" alt="Short current element I dl along z at the origin, with x towards the reader and y to the right. At the point P, at distance r and angle theta from z, E_theta points down and outwards, H_phi points away from the reader along a circle round z, and the Poynting vector S points radially outwards.">
 </div>
 <div class="deriv stack">
 <div v-click="1" class="dstep">
@@ -245,7 +241,7 @@ $$H_\phi = \frac{jk I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr}\righ
 </div>
 <div class="dwhy">
 
-**1. $\vec{H} = \frac{1}{\mu_0}\nabla\times\vec{A}$:** two terms
+**1. Magnetic field, given:** the second term is Biot–Savart
 
 </div>
 </div>
@@ -257,7 +253,7 @@ $$E_\theta = \frac{j\eta_0 k I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{
 </div>
 <div class="dwhy">
 
-**2. $\vec{E} = \frac{1}{j\omega\varepsilon_0}\nabla\times\vec{H}$:** three terms
+**2. Ampère’s law, $\vec{E} = \frac{1}{j\omega\varepsilon_0}\nabla\times\vec{H}$:** three terms
 
 </div>
 </div>
@@ -284,13 +280,13 @@ $$|E_\theta| = \frac{120\pi}{4\pi}\cdot\frac{2\pi}{\lambda}\cdot\frac{I\Delta\el
 
 <!--
 Clock 0:08 to 0:13 (5 min).
-The starting point is the vector potential, a wave that travels outward from the wire. B is its curl. The derivation is in the handout; it is a calculation tool, in the same way as V in Lecture 7. A short current element with a constant current is called a Hertzian dipole.
+Line 1 is given. Check it with the class: close to the wire, kr is small and the second term gives I dl sin(theta) / (4 pi r squared), the field of a steady current (Biot and Savart). The first term is new and falls only as 1/r. The factor e^(-jkr) is the delay r/c. A short current element with a constant current is called a Hertzian dipole.
 On the board (5 min): lines 1 and 2 are on the slide. Write only the far-field part. Keep the term 1/r: H = k I dl / (4 pi r) at 90 degrees. Multiply by eta0 for E. Put in eta0 = 120 pi and k = 2 pi / lambda, and simplify to 60 pi I dl / (lambda r).
 Leave this formula on the board; the third part of the lecture uses it again.
 Do not differentiate every term on the board. Show where each power of 1/r comes from: every derivative of 1/r gives one more power.
 The first two terms are known: 1/r cubed is the static dipole, 1/r squared is the field of a steady current, 1/r is new.
 Line 3 is the important one. Let them find the numbers: eta0 is 120 pi and k is 2 pi over lambda.
-The curl is taken in spherical coordinates, with A_r = A_z cos(theta) and A_theta = -A_z sin(theta). There is also a radial E, which falls as 1/r squared and faster.
+There is also a radial E, which falls as 1/r squared and faster.
 -->
 
 ---
@@ -968,82 +964,6 @@ Not part of the 50 minutes. The state of the investigation before this lecture. 
 Lecture 8 was about the antenna of the radio. Today we return to the 30 MHz field of the board.
 Lecture 7 found where the return current flows: directly below the trace.
 Then one point that students found unclear last time, if there is one.
--->
-
----
-glow: right
-clicks: 5
----
-
-<div class="eyebrow">After the lecture</div>
-
-# The vector potential
-
-<div class="deriv">
-<div v-click="1" class="dstep">
-<div class="dmath">
-
-$$\nabla\cdot\vec{B} = 0 \;\implies\; \vec{B} = \nabla\times\vec{A}$$
-
-</div>
-<div class="dwhy">
-
-**1. Define $\vec{A}$:** the magnetic Gauss law is then always satisfied
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$\nabla\times(\vec{E} + j\omega\vec{A}) = 0 \;\implies\; \vec{E} = -\nabla\phi - j\omega\vec{A}$$
-
-</div>
-<div class="dwhy">
-
-**2. Faraday:** a field without curl is a gradient
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$\nabla^2\vec{A} + k^2\vec{A} = -\mu\vec{J}, \qquad k = \frac{\omega}{c} = \frac{2\pi}{\lambda}$$
-
-</div>
-<div class="dwhy">
-
-**3. Maxwell–Ampère:** a wave equation. In air $k$ is the $\beta$ of Lecture 4
-
-</div>
-</div>
-<div v-click="4" class="dstep">
-<div class="dmath">
-
-$$\vec{A} = \hat{z}\,\frac{\mu_0 I\Delta\ell}{4\pi r}\,e^{-jkr}$$
-
-</div>
-<div class="dwhy">
-
-**4. Short wire at the origin:** an outward wave
-
-</div>
-</div>
-</div>
-
-<div v-click="5" class="dcheck mt-2">
-
-**$e^{-jkr}$ is a delay:** the field at $r$ shows the current at the earlier time $t - r/c$.
-
-</div>
-
-<!--
-Not part of the 50 minutes. For students to read at home; the same steps are in the handout.
-Why a potential: it is difficult to find E and H directly from a current. A needs one simple wave equation for each component, and then only derivatives. It is a calculation tool, in the same way as V in Lecture 7.
-Lines 1 and 2 use the two equations without sources.
-Line 3 also uses the Lorenz gauge: we may choose the divergence of A so that phi disappears from the equation. The choice does not change E or H, the fields that we can measure.
-Line 4 solves the equation for a point source: a function G/r that travels outward.
-A short current element with a constant current is called a Hertzian dipole. Use this name from now on.
-Reading: Paul et al. Ch. 7, section 7.1.1.
 -->
 
 ---

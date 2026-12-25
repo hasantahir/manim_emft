@@ -3,7 +3,7 @@ theme: default
 title: 'ENG3023 Electromagnetic Compatibility, Lecture 7: Boundary value problems'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 7: boundary conditions, Laplace's equation,
-  images, separation of variables and finite differences, used to find the return current below a trace.
+  images and finite differences, used to find the return current below a trace.
   Hasan T Abbas, University of Glasgow.
 block: 4
 text: large
@@ -49,7 +49,7 @@ OUTLINE (50 minutes). The example of this lecture is the return current in the g
 On the board: the return current density under a trace, and the finite-difference formula. The sheet "Board notes" has the lines to write.
 The tangential boundary conditions were derived in Lecture 6.
 The capacitance of a coaxial cable is a worked example after the closing slide, for students to do at home. Revision 1 uses it.
-The separation of variables and the boundary between two dielectrics are after the closing slide and in the handout.
+The boundary between two dielectrics is after the closing slide and in the handout.
 Two parts have no single answer: the discussion of one or two ground planes, and the design of the layout. Let students speak first, and ask for the calculation behind each statement.
 -->
 
@@ -248,7 +248,7 @@ Poisson's equation in words: charge bends the potential. Without charge the pote
 Read the picture: the height is the potential. It behaves like a stretched membrane fixed at the frame and at the two electrodes.
 The ring and the dot show the average property. The average round the ring is equal to the value at the dot.
 Uniqueness in one line: the difference of two solutions satisfies Laplace's equation and is zero on the whole boundary, so its maximum and its minimum are both zero.
-Everything after this slide relies on uniqueness: images, the series, the grid and the resistive sheet.
+Everything after this slide relies on uniqueness: images, the grid and the resistive sheet.
 The field maximum: each component of E also satisfies Laplace's equation, so the magnitude of E has no maximum inside a charge-free region.
 -->
 
@@ -804,7 +804,7 @@ $$\frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} = 0 \;\i
 Clock 0:42 to 0:46 (4 min).
 On the board (4 min): draw the five points of the stencil. (1) The two Taylor series, one below the other. (2) Add them, and solve for the second derivative. (3) The same in y, then set the sum to zero: V is the average of its four neighbours.
 Leave the last line on the board for the exercise on the next slide.
-Images and series work only for simple shapes. For a real board with slots and components we need a grid.
+Images work only for simple shapes. For a real board with slots and components we need a grid.
 Delta is the distance between grid points.
 Ask: what does the error do if we halve the grid spacing? It falls to a quarter, but the number of points in two dimensions is four times larger.
 -->
@@ -833,7 +833,7 @@ The lid of a square channel is at $10\ \text{V}$, the other sides at $0\ \text{V
 <Predict class="mt-1" :options="['5 V', '3.3 V', '2.5 V']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 <div v-click="1" class="mt-4">
 
-$V = \tfrac14(10 + 0 + 0 + 0) = 2.5\ \text{V}$. The series solution gives the **same** value.
+$V = \tfrac14(10 + 0 + 0 + 0) = 2.5\ \text{V}$. By symmetry, the exact value is the **same**.
 
 Halfway to the lid, $3 \times 3$ points give $5.27\ \text{V}$. The exact value is $5.41\ \text{V}$.
 
@@ -957,75 +957,6 @@ Our copper plane at 30 MHz is about three skin depths thick, so treating it as a
 -->
 
 ---
-glow: right
----
-
-<div class="eyebrow">After the lecture</div>
-
-# Separation of variables
-
-<div class="grid grid-cols-[1fr_1.3fr] gap-7 mt-2 items-start">
-<div>
-<img :src="'figures/lecture7/separation.svg'" class="fig" style="width: 372px" alt="Left: a square metal channel of width a with its lid at voltage V0 and the other three sides at zero. The equipotentials for 5 to 90 percent of V0 crowd at the two upper corners and spread out below. Right: the potential across the channel at four depths below the lid. At 0.02 a the profile is almost flat, at 0.1 a it is rounded, and at 0.3 a and 0.6 a it is a single half sine that becomes smaller.">
-<div v-click="4" class="dcheck mt-3">
-
-**Physical meaning:** fine detail disappears first. Deeper down only $n = 1$ is left, and it falls by $e^{\pi} = 23$, or $\mathbf{27\ \text{dB}}$, for each width $a$.
-
-</div>
-</div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
-
-$$V = X(x)\,Y(y) \;\implies\; \frac{X''}{X} = -\frac{Y''}{Y} = -k^2$$
-
-</div>
-<div class="dwhy">
-
-**1. Try a product:** one side depends on $x$ only, the other on $y$ only, so both are the **same constant**
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$X_n = \sin\frac{n\pi x}{a}, \qquad Y_n = \sinh\frac{n\pi y}{a}$$
-
-</div>
-<div class="dwhy">
-
-**2. Three sides at $V = 0$:** a whole number $n$ of half sines must fit into the width, so $k = n\pi/a$
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$V = \frac{4V_0}{\pi}\sum_{n\ \text{odd}}\frac{1}{n}\,\sin\frac{n\pi x}{a}\,\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}$$
-
-</div>
-<div class="dwhy">
-
-**3. Lid at $V_0$:** add the terms as a Fourier series, as for the clock signal in Lecture 1
-
-</div>
-</div>
-</div>
-</div>
-
-<!--
-Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
-Show all lines at once. Explain only line 2 and the physical meaning on the left; the steps are in the handout.
-A rectangular region has flat sides, so a product of one function of x and one function of y can satisfy the boundary conditions. The method of images does not help here.
-Why a constant: change x only. The right side does not change, so the left side cannot change either.
-Why sinh and not exp: Y must be zero at the bottom, y = 0. Far below the lid the ratio of the two sinh terms behaves like exp(-n pi d / a), with d the depth below the lid.
-Uniqueness again: the sum satisfies Laplace's equation and all four boundary values, so it is the solution.
-Check: in the centre of a square channel the series gives V0/4. By symmetry this must be so, because four such problems, one for each side, add up to V0 everywhere.
-EMC use: a metal channel that is deeper than it is wide keeps fields out. Honeycomb ventilation panels use the same decay, 27 dB for each width of depth, as long as the cell is much smaller than the wavelength.
-The video and the notebook after the closing slide solve the same channel on a grid.
--->
-
----
 layout: video
 part: 3
 video: /videos/part4/P4-36-LaplaceRelaxation.mp4
@@ -1040,7 +971,7 @@ vtitle: Iterative solution on a finite-difference grid
 
 <div class="label">In the video</div>
 
-Every point starts at zero and becomes the average of its neighbours, again and again, until it reaches the **series solution**.
+Every point starts at zero and becomes the average of its neighbours, again and again, until the values **no longer change**.
 
 <div class="label" mt-4>Field solvers in industry</div>
 
@@ -1193,12 +1124,12 @@ glowOpacity: 0
 
 # Potential in a shielded channel
 
-<Notebook name="l7_laplace_relaxation" title="Laplace relaxation against the series solution" />
+<Notebook name="l7_laplace_relaxation" title="Laplace relaxation against the exact solution" />
 
 <!--
 Not part of the 50 minutes.
 For questions, for a lecture that ends early, or for students at home.
-This is the channel of the slide Separation of Variables. Step the sweeps from 0: the potential enters from the lid. The centre value approaches V0/4. Change to SOR: the same answer with far fewer sweeps. It must be the same answer, because the solution is unique.
-Then compare with the series and count how many terms are needed near the lid and in the centre.
+This is the channel of the exercise with one grid point. Step the sweeps from 0: the potential enters from the lid. The centre value approaches V0/4. Change to SOR: the same answer with far fewer sweeps. It must be the same answer, because the solution is unique.
+Then compare with the exact solution, which the notebook calculates as a series. Compare the errors near the lid and in the centre.
 Click into the notebook to use it. PageDown and PageUp still change slides, and Escape returns to the slides. Python starts one slide earlier. The first start needs the internet and takes 10 to 20 seconds. Without internet: marimo run notebooks/l7_laplace_relaxation.py on the lecture PC.
 -->
