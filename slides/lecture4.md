@@ -124,6 +124,7 @@ To find it we need three things: that fields travel as waves, how E and H are re
 ---
 layout: section
 part: 1
+colour: pink
 chrome: false
 ---
 
@@ -282,6 +283,7 @@ The exact value is 299 792 km/s. One constant comes from forces between currents
 ---
 layout: section
 part: 2
+colour: cyan
 chrome: false
 ---
 
@@ -479,6 +481,7 @@ Kit: 10.5 GHz microwave set from Physics (warm it up for 10 minutes), horns 50 t
 ---
 layout: section
 part: 3
+colour: green
 chrome: false
 ---
 

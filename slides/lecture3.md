@@ -157,6 +157,7 @@ The wavelengths use an effective permittivity of 3.2 for a trace on FR-4.
 ---
 layout: section
 part: 1
+colour: cyan
 chrome: false
 ---
 
@@ -319,6 +320,7 @@ At 30 MHz our circuit diagram is valid only if we add the inductances that it le
 ---
 layout: section
 part: 2
+colour: green
 chrome: false
 ---
 
@@ -607,6 +609,7 @@ Reading: Paul et al. App. B, sections B.1 to B.4, pp. 694 to 725.
 ---
 layout: section
 part: 3
+colour: yellow
 chrome: false
 ---
 

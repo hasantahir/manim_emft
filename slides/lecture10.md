@@ -140,6 +140,7 @@ Lecture 9 gives the method: 60 pi I l over lambda r.
 ---
 layout: section
 part: 1
+colour: green
 chrome: false
 ---
 
@@ -307,6 +308,7 @@ Ask: which alpha makes the two fields cancel when the elements are very close? A
 ---
 layout: section
 part: 2
+colour: cyan
 chrome: false
 ---
 
@@ -626,6 +628,7 @@ Slower clock edges (Lecture 1) give up to 5.5 dB more at almost no cost, if the 
 ---
 layout: section
 part: 3
+colour: pink
 chrome: false
 ---
 

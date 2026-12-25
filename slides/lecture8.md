@@ -161,6 +161,7 @@ The rest of the lecture selects the values of L and C. The Smith chart shows it 
 ---
 layout: section
 part: 1
+colour: green
 chrome: false
 ---
 
@@ -303,6 +304,7 @@ The network analyser calls Gamma "S11" (Sevgi, section 4.8). At radio frequencie
 ---
 layout: section
 part: 2
+colour: cyan
 chrome: false
 ---
 
@@ -427,6 +429,7 @@ Series components change z: plus j omega L / Z0, or minus j / (omega C Z0). Para
 ---
 layout: section
 part: 3
+colour: yellow
 chrome: false
 ---
 

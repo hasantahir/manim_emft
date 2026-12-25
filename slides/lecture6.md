@@ -161,6 +161,7 @@ The comparison with the calculation at the end is the learning step. There is no
 ---
 layout: section
 part: 1
+colour: cyan
 chrome: false
 ---
 
@@ -344,6 +345,7 @@ The answer 1/3 is the ratio of the fields; the question asks for power. Then ask
 ---
 layout: section
 part: 2
+colour: yellow
 chrome: false
 ---
 
@@ -525,6 +527,7 @@ The next two slides explain the result. The box and the metal are the same in al
 ---
 layout: section
 part: 3
+colour: green
 chrome: false
 ---
 

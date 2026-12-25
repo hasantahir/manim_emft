@@ -77,6 +77,7 @@ Clock 0:01 to 0:02. Z0 = 50 ohm throughout.
 ---
 layout: section
 part: 1
+colour: cyan
 chrome: false
 ---
 
@@ -163,6 +164,7 @@ Clock 0:06 to 0:12. Links forward to the antennas lectures.
 ---
 layout: section
 part: 2
+colour: green
 chrome: false
 ---
 
@@ -259,6 +261,7 @@ Click into the notebook to use it; PageDown/PageUp still change slides, Escape r
 ---
 layout: section
 part: 3
+colour: pink
 chrome: false
 ---
 
@@ -313,6 +316,7 @@ Clock 0:27 to 0:40. omega = 2 pi 2.4e9 = 1.51e10 rad/s.
 ---
 layout: section
 part: 4
+colour: yellow
 chrome: false
 ---
 

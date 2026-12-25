@@ -124,6 +124,7 @@ Pacemakers: the British Heart Foundation advises 15 cm (6 inches). The magnets i
 ---
 layout: section
 part: 1
+colour: yellow
 chrome: false
 ---
 
@@ -308,6 +309,7 @@ The books are on a slide after the end of this lecture. The course textbook is P
 ---
 layout: section
 part: 2
+colour: pink
 chrome: false
 ---
 
@@ -535,6 +537,7 @@ A product must also be compatible with itself. This is the third part of the def
 ---
 layout: section
 part: 3
+colour: cyan
 chrome: false
 ---
 

@@ -2,17 +2,17 @@
 import { computed } from 'vue'
 import { configs } from '@slidev/client'
 
-// Section slide: a full page in a University of Glasgow colour (light yellow for parts 1 and 3, light pink for
-// parts 2 and 4; `--section-1` and `--section-2` in style.css), with the name of the part and its topics.
+// Section slide: a full page in a University of Glasgow colour, with the name of the part and its topics.
+// `colour` in the frontmatter of the slide is yellow, pink, cyan or green (values in style.css).
 // The markdown holds only the title. `part` comes from the frontmatter of the slide,
 // and the topics come from `topics` in the headmatter of the deck, as on the outline slide.
-const props = defineProps<{ part?: string | number }>()
+const props = withDefaults(defineProps<{ part?: string | number, colour?: 'yellow' | 'pink' | 'cyan' | 'green' }>(), { colour: 'yellow' })
 const parts = computed<string[]>(() => (configs as any).parts ?? [])
 const topics = computed<string[]>(() => ((configs as any).topics ?? [])[Number(props.part) - 1] ?? [])
 </script>
 
 <template>
-  <div class="slidev-layout section-layout" :class="Number(part) % 2 ? 'section-1' : 'section-2'">
+  <div class="slidev-layout section-layout" :class="`section-${colour}`">
     <div class="eyebrow">Part {{ part }} of {{ parts.length }}</div>
     <slot />
     <ul class="section-topics">

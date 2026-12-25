@@ -124,6 +124,7 @@ Tell students to keep their sketch. The same three graphs come back in the third
 ---
 layout: section
 part: 1
+colour: yellow
 chrome: false
 ---
 
@@ -276,6 +277,7 @@ The picture is drawn for a loss tangent of 0.3.
 ---
 layout: section
 part: 2
+colour: green
 chrome: false
 ---
 
@@ -372,6 +374,7 @@ Tissue values: Gabriel database (IFAC, Florence): muscle at 2.45 GHz, relative p
 ---
 layout: section
 part: 3
+colour: pink
 chrome: false
 ---
 

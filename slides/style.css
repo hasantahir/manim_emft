@@ -817,15 +817,16 @@ html[data-text="large"] .slidev-layout .rows-ten :is(td, th) { padding-top: 0.2r
 .lecture-outline li::marker { font-weight: 700; }
 .lecture-outline li b { font-size: 1.32rem; }
 .slidev-layout .lecture-board { margin-top: 1.6rem; font-size: 1.22rem; line-height: 1.45; }
-/* Section slides: solid light yellow and light pink with University Blue text, the same in dark mode */
-:root { --section-1: #F2D25C; --section-2: #E98BAF; }
+/* Section slides: a solid light colour of the University palette with University Blue text, the same in dark mode */
 .section-layout {
   --ink: #011451; --accent-text: #011451; color-scheme: light;
   display: flex; flex-direction: column; justify-content: center;
   padding: 2.6rem 3.2rem !important;
 }
-.section-1 { background: var(--section-1) !important; }
-.section-2 { background: var(--section-2) !important; }
+.section-yellow { background: #F2D25C !important; }
+.section-pink { background: #E98BAF !important; }
+.section-cyan { background: #4DBBC6 !important; }
+.section-green { background: #81C071 !important; }
 .section-layout .eyebrow { font-size: 20px !important; margin-bottom: 0.6rem; }
 .section-layout h1 { font-size: 64px !important; line-height: 1.08 !important; margin-bottom: 1.6rem !important; }
 .section-topics li { font-size: 1.4rem; margin: 0.45rem 0; }

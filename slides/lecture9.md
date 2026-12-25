@@ -188,6 +188,7 @@ At 100 MHz the same current gives 90 dB microvolts per metre, because E rises wi
 ---
 layout: section
 part: 1
+colour: pink
 chrome: false
 ---
 
@@ -462,6 +463,7 @@ The H lines are circles around the wire, in phase with E far away.
 ---
 layout: section
 part: 2
+colour: yellow
 chrome: false
 ---
 
@@ -635,6 +637,7 @@ A short wire is an inefficient antenna, but without its return current it still 
 ---
 layout: section
 part: 3
+colour: cyan
 chrome: false
 ---
 

@@ -144,6 +144,7 @@ The calculation needs two tools: the boundary conditions at a metal surface, and
 ---
 layout: section
 part: 1
+colour: pink
 chrome: false
 ---
 
@@ -240,6 +241,7 @@ Our copper plane at 30 MHz is about three skin depths thick, so treating it as a
 ---
 layout: section
 part: 2
+colour: green
 chrome: false
 ---
 
@@ -533,6 +535,7 @@ Images need an infinite plane. Real boards have edges, slots and connectors.
 ---
 layout: section
 part: 3
+colour: cyan
 chrome: false
 ---
 

@@ -121,6 +121,7 @@ Clock 0:03 to 0:05. Frequencies quoted as g mean g/2pi throughout, in MHz.
 ---
 layout: section
 part: 1
+colour: pink
 chrome: false
 ---
 
@@ -240,6 +241,7 @@ Clock 0:11 to 0:16. Ask why series and not parallel: the field crosses the layer
 ---
 layout: section
 part: 2
+colour: yellow
 chrome: false
 ---
 
@@ -352,6 +354,7 @@ Clock 0:21 to 0:28. Ask what happens to a qubit whose pads are stacked along y i
 ---
 layout: section
 part: 3
+colour: green
 chrome: false
 ---
 
@@ -434,6 +437,7 @@ Clock 0:30 to 0:38. The sign of g flips between the left and right halves; only 
 ---
 layout: section
 part: 4
+colour: cyan
 chrome: false
 ---
 
