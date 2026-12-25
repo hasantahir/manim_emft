@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\tikzset{blk/.style={draw=ink, fill=paper, line width=1.2pt, rounded corners=2pt, align=center, font=\sffamily\large, inner sep=4pt}}
+\begin{document}
+\begin{tikzpicture}
+  % One plane with areas: the motor current and the clock current stay in their areas.
+  \fill[goldL!35] (0,0) rectangle (9.4,5.2);
+  \draw[line width=1.4pt] (0,0) rectangle (9.4,5.2);
+  \draw[dashed, line width=1.2pt] (3.35,0) -- (3.35,5.2) (3.35,2.35) -- (9.4,2.35);
+  \node[blk] at (1.6,3.9) {sensor};
+  \node[blk] (a) at (1.6,1.2) {converter};
+  \node[blk] (c) at (4.75,3.7) {clock};
+  \node[blk] (u) at (8.2,3.7) {USB};
+  \node[blk] (m) at (5.0,1.2) {motor\\driver};
+  \node[blk] (p) at (8.2,1.2) {power};
+  \draw[line width=3pt, goldL] (c) -- (u);
+  \draw[->, hfield, line width=1.8pt] (7.45,3.42) -- (5.5,3.42);
+  \draw[->, hfield, line width=1.8pt] (5.75,0.85) to[bend right=10] (7.45,0.85);
+  \draw[->, hfield, line width=1.8pt] (5.75,1.55) to[bend left=10] (7.45,1.55);
+  \node[font=\sffamily\large, text=hfield] at (6.45,4.55) {return current};
+  \draw[hfield, line width=0.8pt] (6.45,4.3) -- (6.45,3.5);
+\end{tikzpicture}
+\end{document}

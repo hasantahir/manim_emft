@@ -461,6 +461,50 @@ If the plane is cut below the trace, the current must flow round the end of the 
 No image can be found for a plane with a slot. This is the point at which engineers use a series (for simple shapes) or a grid (for all others).
 
 %======================================================================
+\section{Discussion and design}
+
+\subsection{Discussion: one ground plane or two}
+
+A board carries a sensor with a 12-bit converter, a motor driver with an average current of \SI{2}{A}, and a clock at \SI{30}{MHz}. Engineer~A: ``Use two ground planes with one bridge. The motor current then stays away from the sensor.'' Engineer~B: ``Use one plane. A trace that crosses the gap loses the return path below it.'' Which statement can you support, and for which current?
+
+\begin{withanswers}
+Calculate both currents at the sensor. For the clock, equation~\eqref{eq:frac} gives the share of the return current further than $x$ to one side. For $x\gg h$ it is about $h/(\pi x)$. With $h = \SI{1.6}{mm}$ and $x = \SI{20}{mm}$ this is \SI{2.5}{\percent}. The average motor current takes the path of least resistance and spreads over the whole plane. The plane has about \SI{0.5}{m\ohm} for each square, so \SI{2}{A} gives up to \SI{1}{mV}. One step of a 12-bit converter at \SI{3.3}{V} is \SI{0.8}{mV}.
+
+Engineer~A is concerned with the motor, and engineer~B with the clock. A gap helps against the motor current as long as no fast trace crosses it. One solid plane with separate \emph{areas} serves both: the motor driver is beside the power connector, the clock is beside the USB connector, and the sensor has its own area. This is the advice in Ott's article on mixed-signal boards.
+
+\textbf{In research.} Turner et al.\ (2020) measured the magnetic field above a working chip with a thin layer of diamond. Defects in the diamond emit light that depends on the magnetic field, and a camera records it. The image covers $3.7\times\SI{3.7}{mm}$ and shows details of about \SI{10}{\um}. The authors could recognise which circuits on the chip were active.
+
+\textbf{An open point.} Uniqueness works from the sources to the field: one distribution of current gives one field. In the other direction it is not general. For one thin layer of current, the field above the layer gives the current. For several layers, different currents can give the same field above the chip. An image of $\Bv$ needs additional knowledge about the chip before it becomes a map of the current.
+\end{withanswers}
+
+\subsection{Design task: placing the parts of a board}
+
+A board of $100\times\SI{60}{mm}$ carries a power connector, the motor driver (\SI{2}{A}), a processor with the \SI{30}{MHz} clock, a USB connector, and the sensor with its converter. \textbf{Place the parts and choose the planes} so that the motor current gives less than \SI{0.08}{mV} below the sensor, a tenth of one step of the converter, and at most \SI{1}{\percent} of the clock current returns below the sensor. Draw every return current in a second colour.
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Design & At the sensor & Disadvantage \\
+\midrule
+The motor current passes below the sensor & \SI{0.3}{mV} & four times too much \\
+Motor driver at the power connector, sensor \SI{60}{mm} away & \SI{0.02}{mV} & uses the full length \\
+The same, with the plane \SI{0.2}{mm} below the traces & \SI{0.02}{mV} & four layers \\
+A gap, with a bridge at the converter & near zero & no trace may cross \\
+Motor driver on a board of its own & zero & one more cable \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The first two values.} A sensor area of \SI{20}{mm} on a plane \SI{60}{mm} wide is one third of a square, which gives $\SI{2}{A}\times\SI{0.5}{m\ohm}/3 = \SI{0.33}{mV}$. When the driver is \SI{20}{mm} from the power connector, the current spreads round these two points like the field of two charges. The voltage along \SI{20}{mm} at a distance $r = \SI{60}{mm}$ is about
+\[
+\frac{I R_\square}{2\pi}\,\frac{d\,s}{r^2} = \frac{2\times0.5\times10^{-3}}{2\pi}\cdot\frac{20\times20}{60^2} \approx \SI{0.02}{mV}.
+\]
+
+\textbf{What the formula shows.} A share of \SI{1}{\percent} needs $x = 32h$. This is \SI{51}{mm} for $h = \SI{1.6}{mm}$ and \SI{6}{mm} for $h = \SI{0.2}{mm}$. The height of the trace decides how close the parts may be.
+\end{withanswers}
+
+%======================================================================
 \section{Summary}
 
 \begin{keyresult}[What to remember]
@@ -481,6 +525,8 @@ No image can be found for a plane with a slot. This is the point at which engine
 \reflect{A clock trace crosses a gap in the ground plane that is only 1 mm wide. Does the width matter?}{The width of the gap has little effect. The \emph{length} of the gap decides how far the return current must travel. Compare this with the slot in the enclosure wall in Lecture~6: it is the same physics seen from the other side.}
 
 \reflect{When is a numerical solution enough, and when do you want a formula?}{A grid gives numbers for one geometry. A formula such as~\eqref{eq:frac} shows what matters: only the ratio $x_0/h$. Use a formula to choose a design and a solver to check it. Always test a solver on a case with a known answer first, such as the centre of the square trough.}
+
+\reflect{Two engineers disagreed about one plane. Both were right about one current. How would you have started that conversation?}{Ask first which current each person has in mind, and at which frequency. Many disagreements about grounding end at this question. Then think of a disagreement in one of your group projects: did both sides talk about the same case?}
 
 \plainsection{Exam practice}
 \examintro
@@ -541,6 +587,12 @@ One interior node: $\frac14(12+0+0+0) = \SI{3}{V}$. \mks{1}
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~3 (Laplace's equation, uniqueness, images, separation of variables) is the best single reference for this lecture.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~4.8--4.10 and 5.6 (boundary conditions, images).
   \item M.~N.~O.~Sadiku, \emph{Numerical Techniques in Electromagnetics}, CRC Press: Chapter~3 (finite differences) for the numerical side.
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item M.~J.~Turner et al., ``Magnetic field fingerprinting of integrated-circuit activity with a quantum diamond microscope'', \emph{Physical Review Applied} \textbf{14}, 014097 (2020), doi:10.1103/PhysRevApplied.14.014097.
+  \item H.~W.~Ott, ``Partitioning and layout of a mixed-signal PCB'', \emph{Printed Circuit Design} (2001).
+  \item Texas Instruments, ``Grounding in mixed-signal systems demystified, Part 2'', application article SLYT512 (2013).
 \end{itemize}
 
 \begin{problems}

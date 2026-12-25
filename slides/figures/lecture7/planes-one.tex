@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\tikzset{blk/.style={draw=ink, fill=paper, line width=1.2pt, rounded corners=2pt, align=center, font=\sffamily\large, inner sep=4pt}}
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (9.4,4.4);
+  % One plane. The motor current spreads over the whole plane.
+  \fill[goldL!35] (0,0) rectangle (9.4,4.4);
+  \draw[line width=1.4pt] (0,0) rectangle (9.4,4.4);
+  \draw[->, hfield, line width=1.5pt] (5.75,2) .. controls (4.9,4.75) and (8.7,4.75) .. (8.45,1.85);
+  \draw[->, hfield, line width=1.2pt] (5.35,1.7) .. controls (2.6,5.2) and (9.3,5.2) .. (8.95,1.85);
+  \draw[->, hfield, line width=2pt] (6.6,0.42) to[bend right=12] (8.3,0.55);
+  \draw[->, hfield, line width=2pt] (6.6,1.98) to[bend left=14] (8.3,1.85);
+  \node[blk] at (1.5,3.25) {sensor};
+  \node[blk] at (2.7,1.35) {converter};
+  \node[blk] at (7,2.95) {clock};
+  \node[blk] (m) at (6.2,1.2) {motor\\driver};
+  \node[blk] (p) at (8.4,1.2) {power};
+\end{tikzpicture}
+\end{document}
