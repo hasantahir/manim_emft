@@ -1,15 +1,20 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 2: Matching on the Smith Chart'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 2: Matching on the Smith chart'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 2: reading loads on the Smith chart and
-  designing L-network and quarter-wave matches.
+  designing L-network, quarter-wave and stub matches.
   Hasan T Abbas, University of Glasgow.
 block: 5
 lectureTag: 'ENG3023 · Tutorial 2'
-parts: ['Reading the Chart', 'Shunt First', 'Series First', 'Other Matches']
+parts: ['Reading the chart', 'Shunt first', 'Series first', 'Other matches']
+topics:
+  - ["Problem 1: a capacitive load", "Problem 2: a dipole on a 50 Ω cable"]
+  - ["Problem 3: both solutions for 60 + j30 Ω at 1 GHz"]
+  - ["Problem 4: a small antenna at 2.4 GHz"]
+  - ["Problem 5: a quarter-wave transformer", "Problem 6: a line and a stub, with a measurement"]
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -24,9 +29,9 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 2: <span>Smith Chart</span></h1>
+<h1 class="cv-title">Tutorial 2: <span>Smith chart</span></h1>
 
 <div class="cv-sub">Matching networks, worked on the chart</div>
 
@@ -34,10 +39,10 @@ chrome: false
 
 <!--
 THE PLAN (50 minutes). Hand out printed Smith charts; students work in pairs with a compass.
-Part 1, reading loads, 0:02 to 0:12 (Problems 1 and 2).
-Part 2, shunt-first L-network, 0:12 to 0:27 (P5-50, Problem 3).
-Part 3, series-first L-network, 0:27 to 0:40 (Problem 4).
-Part 4, quarter-wave transformer and discussion, 0:40 to 0:48 (Problem 5).
+Part 1, reading loads, 0:02 to 0:10 (Problems 1 and 2).
+Part 2, shunt-first L-network, 0:10 to 0:21 (P5-50, Problem 3).
+Part 3, series-first L-network, 0:21 to 0:30 (Problem 4).
+Part 4, quarter-wave transformer, 0:30 to 0:35 (Problem 5); a line and a stub, with the hardware demonstration, 0:35 to 0:48 (Problem 6).
 Close, 0:48 to 0:50.
 -->
 
@@ -45,9 +50,9 @@ Close, 0:48 to 0:50.
 glow: right
 ---
 
-<div class="eyebrow">Toolkit</div>
+<div class="eyebrow">Reference</div>
 
-# The Rules on One Page
+# Smith chart rules for this tutorial
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2 items-center">
   <img :src="'figures/lecture8/smith-chart.svg'" class="fig" style="height: 270px" alt="A Smith chart with the short circuit at the left, the open circuit at the right and the match at the centre; the upper half is inductive and the lower half capacitive.">
@@ -71,27 +76,27 @@ Clock 0:01 to 0:02. Z0 = 50 ohm throughout.
 
 ---
 layout: section
-no: 1
+part: 1
+colour: cyan
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Reading the Chart</div>
+# Reading the chart
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Plot it,<br><span text="[#E0A82E]">then read it.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">Reading the chart · Problem 1 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Reading the Chart · Problem 1</div>
-
-# A Capacitive Load
+# A capacitive load
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -111,7 +116,7 @@ $y_L = 1/z_L = 0.4 + j0.8$, diametrically opposite
 
 $\Gamma = 0.62\angle{-82.9^\circ}$
 
-VSWR $= 4.27$, $RL = 4.2$ dB, power delivered $1 - |\Gamma|^2 = 62\%$
+VSWR $= 4.27$, $RL = 4.1$ dB, power delivered $1 - |\Gamma|^2 = 62\%$
 
 </div>
 </div>
@@ -124,13 +129,12 @@ Clock 0:02 to 0:06.
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">Reading the chart · Problem 2 · In pairs, about 3 minutes</div>
 
-<div class="eyebrow">Reading the Chart · Problem 2</div>
-
-# A Dipole on a 50 Ω Cable
+# A dipole on a 50 Ω cable
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -154,20 +158,21 @@ VSWR slightly above 2: in practice the dipole is shortened a little to make it r
 </div>
 
 <!--
-Clock 0:06 to 0:12. Links forward to the antennas lectures.
+Clock 0:06 to 0:10. Links forward to the antennas lectures.
 -->
 
 ---
 layout: section
-no: 2
+part: 2
+colour: green
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Shunt First</div>
+# Shunt first
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the r = 1 circle?<br><span text="[#E0A82E]">Start with a shunt element.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 layout: video
@@ -176,7 +181,7 @@ video: /videos/part5/P5-50-TutorialMatch.mp4
 vtitle: Tutorial example worked on the chart
 ---
 
-<div class="eyebrow">Shunt First</div>
+<div class="eyebrow">Shunt first</div>
 
 # Matching $60 + j30\ \Omega$ at 1 GHz
 
@@ -191,20 +196,19 @@ Normalise to $z_L = 1.2 + j0.6$ and read $y_L = 0.667 - j0.333$. Since $g_L < 1$
 Carry out a complete L-network design on the chart.
 
 <!--
-Clock 0:12 to 0:15. Pause the video at each move and let students do it on paper first.
+Clock 0:10 to 0:12. Pause the video at each move and let students do it on paper first.
 -->
 
 ---
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="600" label="click to start" /></div>
+<div class="eyebrow">Shunt first · Problem 3 · In pairs, about 8 minutes</div>
 
-<div class="eyebrow">Shunt First · Problem 3</div>
-
-# Both Solutions for $60 + j30\ \Omega$
+# Both solutions for $60 + j30\ \Omega$
 
 <div class="grid grid-cols-[0.75fr_1.5fr] gap-8 mt-4">
 <div>
@@ -234,17 +238,18 @@ Solution 1 is the one in the video. Solution 2 needs a large inductor, which at 
 </div>
 
 <!--
-Clock 0:15 to 0:27.
+Clock 0:12 to 0:21.
 -->
 
 ---
 part: 2
 glow: bottom
+glowOpacity: 0
 ---
 
-<div class="eyebrow">Explore · Live notebook</div>
+<div class="eyebrow">After the tutorial · Live notebook</div>
 
-# Check Both Solutions
+# Matching on the Smith chart
 
 <Notebook name="l8_smith_match" params="R=60&X=30" poster="l8_smith_match-t2" title="Smith chart L-network for 60 + j30 ohm" />
 
@@ -255,27 +260,27 @@ Click into the notebook to use it; PageDown/PageUp still change slides, Escape r
 
 ---
 layout: section
-no: 3
+part: 3
+colour: pink
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Series First</div>
+# Series first
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Inside the g = 1 circle?<br><span text="[#E0A82E]">Start with a series element.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="600" label="click to start" /></div>
+<div class="eyebrow">Series first · Problem 4 · In pairs, about 8 minutes</div>
 
-<div class="eyebrow">Series First · Problem 4</div>
-
-# A Small Antenna at 2.4 GHz
+# A small antenna at 2.4 GHz
 
 <div class="grid grid-cols-[0.75fr_1.5fr] gap-8 mt-4">
 <div>
@@ -305,32 +310,32 @@ Check one on the chart: each path is two arcs, the first on the Z grid, the seco
 </div>
 
 <!--
-Clock 0:27 to 0:40. omega = 2 pi 2.4e9 = 1.51e10 rad/s.
+Clock 0:21 to 0:30. omega = 2 pi 2.4e9 = 1.51e10 rad/s.
 -->
 
 ---
 layout: section
-no: 4
+part: 4
+colour: yellow
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Other Matches</div>
+# Other matches
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A quarter wave<br><span text="[#E0A82E]">inverts.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
+<div class="eyebrow">Other matches · Problem 5 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">Other Matches · Problem 5</div>
-
-# A Quarter-Wave Transformer
+# A quarter-wave transformer
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -356,7 +361,57 @@ Only a real $Z_{in}$ comes out of the half-turn of a real $z_L$; a complex load 
 </div>
 
 <!--
-Clock 0:40 to 0:48.
+Clock 0:30 to 0:35.
+-->
+
+---
+part: 4
+glow: right
+clicks: 2
+class: task
+---
+
+<div class="eyebrow">Other matches · Problem 6 · In pairs, about 8 minutes, then a measurement</div>
+
+# A line and a stub from two cables
+
+<div class="grid grid-cols-[1.75fr_1fr] gap-9 mt-3 items-start">
+<div>
+
+A $25\ \Omega$ load is at the end of a $1\ \text{m}$ coaxial cable. A second cable of the same length, with an **open** end, is connected in parallel at the input. Both have $50\ \Omega$ and a wave speed of $0.66\,c$.
+
+1. Which length of line, in wavelengths, brings the point to the circle $g = 1$?
+2. Which length of open stub then gives the match?
+3. At which frequency do these two cables match the load?
+
+<div v-click="2" class="ans mt-3">
+
+**1.** $z_L = 0.5$. A turn of $70.5^\circ$ gives $d = 0.098\,\lambda$ and $y = 1 - j0.71$.
+
+**2.** $\tan\beta\ell = 0.71$, so $\ell = 0.098\,\lambda$, the **same length**.
+
+**3.** $\lambda = 1\ \text{m}/0.098 = 10.2\ \text{m}$, so $f = \dfrac{1.98\times 10^8}{10.2} = 19.4\ \text{MHz}$
+
+</div>
+</div>
+<div>
+<SmithMove :start="[0.5, 0]" :moves="[{ k: 'd', d: 0.09797, t: 'line' }, { k: 'b', d: 0.7071, t: 'stub' }]" :step="$clicks" name="25 Ω" below label="Smith chart with a 25 ohm load at r = 0.5. A line of 0.098 wavelengths turns the point clockwise by 70.5 degrees to the circle g = 1. An open stub in parallel then moves it along g = 1 to the centre." />
+<div class="mt-3">
+
+**Measured:** ______ MHz
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:35 to 0:48: 8 minutes in pairs, 5 for the measurement and the discussion.
+First click: the line on the chart. Second click: the stub and the answers. Measure before the second click if the class has an answer.
+Kit: the NanoVNA of Lecture 8 with NanoVNA-Saver on the projector; two T-pieces; two equal 50 ohm cables of 1 m; two 50 ohm terminations, which give 25 ohm on the second T-piece; adaptors. Calibrate at the first T-piece. Sweep 1 to 100 MHz.
+First measure the load through one cable only: S11 is -9.5 dB at every frequency (|Gamma| = 1/3), and the point runs round the chart at constant radius. Then connect the open cable.
+Expected: a deep minimum near 19.4 MHz. The connectors add a few centimetres, so the measured value is a little lower, about 19 MHz. Other cables have another wave speed: 0.70 c for PTFE gives 20.5 MHz.
+Questions for the discussion. Where is the next minimum? Near 79.6 MHz, where both cables are 0.402 wavelengths long; this is the other crossing. What happens at 49 MHz? The open cable is a quarter wavelength long and is a short circuit, so everything is reflected.
+A match with lines repeats in frequency. A match with two components does not.
 -->
 
 ---
@@ -366,32 +421,18 @@ glow: right
 
 <div class="eyebrow">Summary</div>
 
-# Problem-Solving Checklist
+# Problem-solving checklist
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="steps mt-4">
 
-Normalise first, and say which grid ($Z$ or $Y$) you are reading.
+1. Normalise first, and say which grid ($Z$ or $Y$) you are reading.
+2. Decide the order from where the load sits: inside $r = 1$ ($g_L < 1$) shunt first, inside $g = 1$ ($r_L < 1$) series first, outside both either works.
+3. Every L-network has two solutions; choose on part size, DC path and bandwidth.
+4. Check the answer: $Z_{in}$ of the finished network should be $Z_0$.
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-Decide the order from where the load sits: inside $r = 1$ ($g_L < 1$) shunt first, inside $g = 1$ ($r_L < 1$) series first, outside both either works.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-Every L-network has two solutions; choose on part size, DC path and bandwidth.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-Check the answer: $Z_{in}$ of the finished network should be $Z_0$.
-
-</div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> graphical design on the Smith chart; checking a design numerically; explaining your reasoning to a peer.</div>
+<div class="skills"><b>Skills in this tutorial:</b> graphical design on the Smith chart; checking a design numerically and by measurement; explaining your reasoning to a peer.</div>
 
 <!--
 Clock 0:48 to 0:50.
@@ -404,8 +445,8 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Tutorial 2</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Tutorial 2</h1>
 
 <div class="cv-sub">Next: antennas, from current to radiation</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>

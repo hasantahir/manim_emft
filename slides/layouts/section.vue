@@ -1,47 +1,22 @@
 <script setup lang="ts">
-// Part divider: the part title and the current block's woven Li brocade EMC
-// motif tile, nothing else (the eyebrow already says which part it is). `no` comes from slide frontmatter;
-// `block` comes from slide frontmatter or deck headmatter.
 import { computed } from 'vue'
 import { configs } from '@slidev/client'
-import { asset } from '../utils/asset'
 
-const props = defineProps<{ no?: string | number, block?: number | string }>()
-const blockNo = computed(() => props.block ?? (configs as any).block)
-const motif = computed(() => blockNo.value ? asset(`/assets/motif-block${blockNo.value}.png`) : undefined)
+// Section slide: a full page in a University of Glasgow colour, with the name of the part and its topics.
+// `colour` in the frontmatter of the slide is yellow, pink, cyan or green (values in style.css).
+// The markdown holds only the title. `part` comes from the frontmatter of the slide,
+// and the topics come from `topics` in the headmatter of the deck, as on the outline slide.
+const props = withDefaults(defineProps<{ part?: string | number, colour?: 'yellow' | 'pink' | 'cyan' | 'green' }>(), { colour: 'yellow' })
+const parts = computed<string[]>(() => (configs as any).parts ?? [])
+const topics = computed<string[]>(() => ((configs as any).topics ?? [])[Number(props.part) - 1] ?? [])
 </script>
 
 <template>
-  <div class="slidev-layout lec-dark section-layout">
-    <img v-if="motif" :src="motif" class="sec-motif" alt="" role="presentation">
-    <div class="sec-body">
-      <slot />
-    </div>
+  <div class="slidev-layout section-layout" :class="`section-${colour}`">
+    <div class="eyebrow">Part {{ part }} of {{ parts.length }}</div>
+    <slot />
+    <ul class="section-topics">
+      <li v-for="t in topics" :key="t">{{ (t.charAt(0).toUpperCase() + t.slice(1)).replace(/'/g, '’') }}</li>
+    </ul>
   </div>
 </template>
-
-<style scoped>
-.section-layout {
-  display: flex;
-  align-items: center;
-  padding: 0 5% !important;
-}
-
-.sec-motif {
-  position: absolute;
-  right: 9%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 170px;
-  height: auto;
-  border-radius: 12px;
-  pointer-events: none;
-  user-select: none;
-}
-
-.sec-body {
-  position: relative;
-  z-index: 1;
-  max-width: 64%;
-}
-</style>

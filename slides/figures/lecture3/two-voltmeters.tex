@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\begin{document}
+% Two voltmeters on the same two points A and B, on opposite sides of a changing flux.
+\begin{tikzpicture}
+  \fill[hfield!10] (0,0) circle (1.15); \draw[hfield, line width=1.4pt] (0,0) circle (1.15);
+  \foreach \a in {0,60,...,300} { \draw[hfield, line width=1.1pt] (\a:0.72) circle (0.13); \fill[hfield] (\a:0.72) circle (0.045); }
+  \node[text=hfield, font=\sffamily\bfseries\large] at (0,0) {$\Phi(t)$};
+  \draw[line width=1.8pt] (-1.9,1.9) -- (1.9,1.9) (-1.9,-1.9) -- (1.9,-1.9);
+  \draw[line width=1.8pt] (-1.9,1.9) -- (-1.9,0.7) (-1.9,-0.7) -- (-1.9,-1.9) (1.9,1.9) -- (1.9,0.7) (1.9,-0.7) -- (1.9,-1.9);
+  \draw[line width=1.4pt, fill=paper] (-2.13,-0.7) rectangle (-1.67,0.7) (1.67,-0.7) rectangle (2.13,0.7);
+  \node[lbl, rotate=90, font=\sffamily\small] at (-1.9,0) {100 $\Omega$}; \node[lbl, rotate=90, font=\sffamily\small] at (1.9,0) {900 $\Omega$};
+  \draw[line width=1.2pt] (0,1.9) -- (0,2.55) (-4.3,2.55) -- (4.3,2.55) (-4.3,2.55) -- (-4.3,0.8) (4.3,2.55) -- (4.3,0.8);
+  \draw[line width=1.2pt] (0,-1.9) -- (0,-2.55) (-4.3,-2.55) -- (4.3,-2.55) (-4.3,-2.55) -- (-4.3,-0.8) (4.3,-2.55) -- (4.3,-0.8);
+  \draw[line width=1.6pt, fill=goldL!25] (-4.3,0) circle (0.8) (4.3,0) circle (0.8);
+  \node[font=\sffamily\bfseries\large] at (-4.3,0) {$-$0.1 V}; \node[font=\sffamily\bfseries\large] at (4.3,0) {$+$0.9 V};
+  \fill (0,1.9) circle (0.09) (0,-1.9) circle (0.09);
+  \node[lbl, font=\sffamily\bfseries\large, anchor=north] at (0,1.8) {P}; \node[lbl, font=\sffamily\bfseries\large, anchor=south] at (0,-1.8) {Q};
+  \draw[gold, line width=2.2pt, -{Stealth[length=9pt]}] (-1.55,1.62) -- (-0.45,1.62);
+  \node[text=gold, font=\sffamily\bfseries, anchor=north] at (-1.0,1.55) {1 mA};
+\end{tikzpicture}
+\end{document}

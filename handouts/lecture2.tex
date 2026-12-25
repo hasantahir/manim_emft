@@ -2,7 +2,7 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 2}{Maxwell's Equations in Integral Form}{Why circuits couple without touching}
+\handouttitle{Lecture 2}{Maxwell's Equations in Integral Form}{Gauss, Ampère, Faraday, and the coupling between cables}
 
 \begin{outcomes}
   \item Name the four field quantities and two source quantities, their units, and the constitutive relations that link them.
@@ -10,12 +10,19 @@
   \item Use Gauss's law with a symmetric surface to find the electric field of point, line and cylindrical charge distributions.
   \item Use Ampère's law with a symmetric path to find the magnetic field of a wire and of a coaxial cable.
   \item Apply Faraday's law to find the emf induced in a loop, and turn it into design rules for magnetic coupling.
-  \item Explain why Maxwell added the displacement current, and derive the equation of charge continuity from it.
+  \item Explain why Ampère's law needs the displacement current, and derive the equation of charge continuity from it.
 \end{outcomes}
 
 \noindent Lecture~1 described four coupling paths. This handout links each of them to one of Maxwell's four equations, written in the integral form that applies to a whole region of space. Lecture~3 shrinks the same laws to a single point.
 
 \handouttoc
+
+%======================================================================
+\plainsection{Introduction}
+
+Each time the motor of our controller starts, the \SI{3.3}{V} signal of the sensor shows a voltage pulse. The motor lead and the sensor lead run side by side for \SI{1.5}{m}, \SI{5}{cm} apart. The two wires of the sensor lead are \SI{1}{cm} apart. The motor current changes by \SI{20}{A} in \SI{0.5}{\micro s}. No component connects the two leads, and the circuit diagram shows nothing between them.
+
+\textbf{How large is the voltage induced in the sensor lead?} The answer, derived in Section~\ref{sec:case2}, is \SI{2.2}{V}, two thirds of the signal itself. Two of Maxwell's four laws are enough to find it: Ampère's law gives the magnetic field of the motor current, and Faraday's law gives the voltage from the changing flux.
 
 %======================================================================
 \section{Fields, sources and materials}
@@ -327,7 +334,7 @@ Equation~\eqref{eq:faraday} with $\partial\Bv/\partial t$ inside the integral de
 \end{deeper}
 
 \begin{inpractice}[falling magnet]
-Drop a magnet through a coil connected to an oscilloscope. Dropping it from higher makes it faster, so the flux changes faster and the peak of the emf rises, but the pulse becomes shorter. The area under the pulse, $\int\mathcal{E}\,\dd t = N\Delta\Phi$, is fixed by the magnet and the coil and does not change.
+Drop a magnet through a coil connected to an oscilloscope. Dropping it from higher makes it faster, so the flux changes faster and the peak of the emf rises, but the pulse becomes shorter. The pulse has two halves of opposite sign, because the flux rises and then falls. The area under one half, $\int\mathcal{E}\,\dd t = N\Phi_\text{max}$, is fixed by the magnet and the coil and does not change. The areas of the two halves cancel.
 \end{inpractice}
 
 %======================================================================
@@ -367,7 +374,7 @@ Between the plates there is no conduction current, but the electric field is cha
 \[
 I = C\diff{V}{t} = \frac{\eps A}{d}\,d\,\diff{E}{t} = A\,\diff{D}{t}.
 \]
-The current in the wire equals the rate of change of electric flux in the gap. Maxwell therefore added a \textbf{displacement current density} $\partial\Dv/\partial t$ to the conduction current.
+The current in the wire equals the rate of change of electric flux in the gap. We therefore add a \textbf{displacement current density} $\partial\Dv/\partial t$ to the conduction current. Maxwell introduced this term in 1861 and 1862 from a mechanical model of the medium; the argument from the two surfaces is the modern one. Hertz demonstrated the predicted waves in 1887 and 1888.
 
 \begin{keyresult}[Maxwell--Ampère law]
 \begin{equation}
@@ -413,6 +420,105 @@ Maxwell--Ampère & $\oint_C\Hv\cdot\dl = \displaystyle\int_S\Big(\Jv + \pdiff{\D
 \end{tabular}
 \end{table}
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The motor lead and the sensor lead: step by step}
+\label{sec:case2}
+
+\subsection{From a current to a mutual inductance}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[ink, line width=2pt, midarrow=0.5] (0,2.6) -- (9,2.6);
+  \node[lbl, anchor=west] at (9.1,2.6) {motor lead, $I$};
+  \fill[hfield!8] (0.6,0.35) rectangle (8.4,1.25);
+  \foreach \x in {1.2,2.2,...,8.2} { \node[hfield] at (\x,0.95) {$\otimes$}; \node[hfield!70, font=\footnotesize] at (\x,0.55) {$\otimes$}; }
+  \foreach \x in {0.7,1.7,...,8.7} \node[hfield] at (\x,1.95) {$\otimes$};
+  \draw[ink, line width=1.2pt] (0.6,1.25) -- (8.4,1.25) -- (8.4,0.35) -- (0.6,0.35) -- cycle;
+  \node[lbl, anchor=west] at (9.1,0.8) {sensor lead};
+  \draw[<->, ink!70] (0.25,1.25) -- node[left, font=\small] {$d$} (0.25,2.6);
+  \draw[<->, ink!70] (0.25,0.35) -- node[left, font=\small] {$w$} (0.25,1.25);
+  \draw[<->, ink!70] (0.6,0.0) -- node[below, font=\small] {$\ell$} (8.4,0.0);
+\end{tikzpicture}
+\caption{The motor lead and the loop of the sensor lead (not to scale). $\ell = \SI{1.5}{m}$, $d = \SI{5}{cm}$, $w = \SI{1}{cm}$. The field of the motor current goes through the loop and is weaker at its far side.}
+\label{fig:leads}
+\end{figure}
+
+
+\par\textbf{Step 1: the field of the motor lead.} The lead (Figure~\ref{fig:leads}) is long compared with its distance from the sensor lead, so we treat it as an infinite straight wire. Ampère's law on a circle of radius $\rho$ gives $B = \mu_0I/2\pi\rho$, at right angles to the plane that contains both leads.
+
+\par\textbf{Step 2: the flux through the sensor loop.} The field is not uniform across the loop. We divide the loop into strips of width $\dd\rho$ parallel to the wire, on which $B$ is constant, and add their fluxes:
+\[
+\Phi = \int_d^{d+w}\frac{\mu_0I}{2\pi\rho}\,\ell\,\dd\rho = \frac{\mu_0\ell}{2\pi}\Big[\ln\rho\Big]_d^{d+w}I = \underbrace{\frac{\mu_0\ell}{2\pi}\ln\Big(1+\frac wd\Big)}_{M}\,I .
+\]
+$M$ contains only lengths and $\mu_0$. This is the mutual inductance of circuit theory, obtained from two field laws.
+
+\par\textbf{Step 3: the voltage.} The geometry does not change, so $|v| = M\,|\dd I/\dd t|$.
+
+\par\textbf{Step 4: the numbers.}
+\[
+M = (2\times10^{-7})(1.5)\ln\frac65 = \SI{54.7}{nH},\qquad
+|v| = (54.7\times10^{-9})\times\frac{20}{0.5\times10^{-6}} = \SI{2.2}{V}.
+\]
+\par\textbf{Step 5: a check.} If the loop is narrow, $w\ll d$, then $\ln(1+w/d)\approx w/d$ and $\Phi\approx\frac{\mu_0I}{2\pi d}\,\ell w$, which is the field at the loop multiplied by its area. For our loop this simple estimate gives \SI{60}{nH}, about 10\% too much, because the field is weaker at the far wire.
+
+\subsection{Four ways to reduce it}
+
+Table~\ref{tab:fix2} compares four changes. The third needs a short calculation. If the return wire of the motor lies directly beside the supply wire, \SI{1}{cm} further from the sensor loop, its current is opposite and its flux is subtracted:
+\[
+M_\text{net} = \frac{\mu_0\ell}{2\pi}\left[\ln\frac65 - \ln\frac76\right] = (3\times10^{-7})(0.1823-0.1542) = \SI{8.5}{nH}.
+\]
+
+\begin{table}[ht]
+\centering
+\caption{Changes that reduce the voltage in the sensor lead.}
+\label{tab:fix2}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Change & Quantity & New voltage & Cost \\
+\midrule
+Distance \SI{5}{cm} to \SI{20}{cm} & $\ln(1+w/d)$ & \SI{0.59}{V} & space \\
+Edge \SI{0.5}{\micro s} to \SI{2}{\micro s} & $\dd I/\dd t$ & \SI{0.55}{V} & losses in the driver \\
+Motor return beside its supply & net current & \SI{0.34}{V} & a different cable \\
+Twisted sensor wires & loop area & close to zero & almost none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A grounded screen round the sensor lead is not in the table. It stops the \emph{electric} field, whose lines can end on the charge of the screen. Magnetic field lines have no ends, so at low frequency they pass through a screen that is grounded at one end only.
+
+%======================================================================
+\section{Discussion and design}
+
+\subsection{Design task: a quieter sensor lead}
+
+The motor lead induces \SI{2.2}{V} in the sensor lead, and the sensor resolves \SI{10}{mV}. \textbf{Change the installation so that the induced voltage is below \SI{10}{mV}.} This is a factor of 220, or \SI{47}{dB}. Write down a sketch, the voltage, one disadvantage, and the assumption that you would test first. Then compare your design with these examples.
+
+\begin{withanswers}
+Table~\ref{tab:fix2} shows that no single change to the leads gives a factor of 220. The factors multiply, however. A slower edge, a motor return beside its supply lead and a twisted sensor lead give together
+\[
+\SI{2.2}{V}\times\frac{8.5}{54.7}\times\frac14\times(0.1\ \text{to}\ 0.01) = \SI{8}{mV}\ \text{to}\ \SI{1}{mV}.
+\]
+The range in the last factor, \SI{20}{dB} to \SI{40}{dB}, is the assumption to test first: it depends on how regular the twist is, and on the untwisted part at the connector. A different idea removes the loop completely. The sensor sends a digital signal on an optical fibre. This needs a converter and a supply at the sensor.
+
+\textbf{Cancellation in research.} Boto et al.\ (2018) built a brain scanner that a person can wear. The fields of the brain are about a hundred million times smaller than the field of the Earth. The scanner stands in a shielded room, where \SI{22}{nT} remain. Coils beside the person make an equal and opposite field, controlled by four sensors near the head, and the remaining field becomes \SI{0.44}{nT}, a factor of 50. A twisted pair and this scanner use the same principle: two contributions of opposite sign. The pair needs no control, because the disturbance itself supplies both. The scanner needs a measurement, and it works only when the disturbance is slower than the controller.
+\end{withanswers}
+
+\subsection{Discussion: the magnetic field in the gap}
+
+A capacitor has round plates with a radius of \SI{10}{cm} and is charged with \SI{1}{A}. A circle of radius \SI{5}{cm} in the gap encloses a quarter of the flux of $\Dv$. Hence $B = \mu_0(I/4)/(2\pi\times\SI{0.05}{m}) = \SI{1}{\micro T}$, although no charge crosses the gap.
+
+Physicist~A: ``The changing electric field in the gap produces the magnetic field.'' Physicist~B: ``The currents in the wires and in the plates produce it. The Biot--Savart law for these currents gives the same \SI{1}{\micro T}.'' Which statement can you support, and which experiment could decide?
+
+\begin{withanswers}
+French and Tessman (1963) showed that both calculations give the same field while the field changes slowly. No measurement of $\Bv$ in the gap can therefore decide between the statements. The Maxwell--Amp\`ere law states that two quantities are \emph{equal at the same time}. It does not say which one is the cause.
+
+\textbf{Further arguments.} For Physicist~B: the general solution of Maxwell's equations has only charges and currents as sources, at an earlier time. For Physicist~A: a wave far from its source continues after the source is switched off, and at that place only the local equation is available. The debate has continued in the teaching journals for more than sixty years.
+
+\textbf{What it means for an engineer.} The term $\partial\Dv/\partial t$ is needed in the calculation, whatever word is used. A discussion about causes can be interesting and useful. It should not be confused with a disagreement about a prediction.
+\end{withanswers}
+
 %======================================================================
 \section{Summary}
 
@@ -426,11 +532,85 @@ Maxwell--Ampère & $\oint_C\Hv\cdot\dl = \displaystyle\int_S\Big(\Jv + \pdiff{\D
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{Gauss's law is always true. Why is it so rarely enough to find a field?}{The law gives one number, the total flux. To obtain the field at a point we must already know, from symmetry, that the field has the same size everywhere on the surface. Without symmetry the law is still true, and useful as a check, but it does not give the field. The same is true of Ampère's law.}
+
+\reflect{Where in the circuit diagram is the mutual inductance of the two leads?}{Nowhere. The diagram shows connections, not positions. Two leads that are not connected appear to be independent. Think of a circuit that you have built: which conductors were close and parallel, and what would the diagram need to show them?}
+
+\reflect{A result of zero for a closed-path integral: does it mean that there is no field?}{No. Round a pair of wires with currents $I$ and $-I$ the circulation of $\Hv$ is zero, but the field between the wires is not. The integral tells us about the enclosed current. This is why a current clamp around a whole cable measures only the common-mode current, a fact that Lecture~10 uses.}
+
+\reflect{Which assumption in this lecture would you check first in a real product?}{The infinite straight wire is good here, because \SI{1.5}{m} is much longer than \SI{5}{cm}. The model has no return current, so this is the assumption to check first. In a real installation the current comes back somewhere, and its position decides whether the answer is \SI{2.2}{V} or \SI{0.3}{V}.}
+
+\reflect{How do you recognise a discussion that no experiment can settle?}{Ask both sides for a number. If they predict the same value for every measurement, they agree about the physics and differ in the description. In your own project, look for a disagreement of this kind. Which words would you replace with a prediction?}
+
+\plainsection{Exam practice}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{A measurement loop beside a busbar}
+A long busbar carries \SI{200}{A} (rms) at \SI{50}{Hz}. A rectangular loop, \SI{0.5}{m} long and \SI{3}{cm} wide, lies in the plane of the busbar with its near side \SI{10}{cm} away.
+\par\textbf{(a)} Find the magnetic flux density at the near side of the loop. \mks{2}
+\par\textbf{(b)} Derive the mutual inductance between the busbar and the loop, and evaluate it. \mks{4}
+\par\textbf{(c)} Find the rms voltage induced in the loop. \mks{2}
+\par\textbf{(d)} Suggest one change that reduces the voltage by much more than \SI{20}{dB} without moving the loop. \mks{2}
+\begin{modelans}
+\par\textbf{(a)} $B = \mu_0I/2\pi\rho = (2\times10^{-7})(200)/0.1 = \SI{0.4}{mT}$ (rms). \mks{2}
+\par\textbf{(b)} The field falls as $1/\rho$ across the loop, so integrate over strips $\ell\,\dd\rho$: \mks{1}
+\[
+\Phi = \int_{0.10}^{0.13}\frac{\mu_0I}{2\pi\rho}\,\ell\,\dd\rho = \frac{\mu_0\ell I}{2\pi}\ln\frac{0.13}{0.10}
+\quad\Longrightarrow\quad M = \frac{\mu_0\ell}{2\pi}\ln1.3 .
+\tag*{\sffamily\small[2]}
+\]
+$M = (2\times10^{-7})(0.5)(0.262) = \SI{26}{nH}$. \mks{1}
+\par\textbf{(c)} $V = \omega MI = 2\pi(50)(26.2\times10^{-9})(200) = \SI{1.65}{mV}$ (rms). \mks{2}
+\par\textbf{(d)} Twist the two wires of the loop. The voltages of neighbouring half-twists are opposite and cancel. Placing the return conductor directly beside the busbar is also accepted. \mks{2}
+\examiner{Using $B$ at the near side multiplied by the area gives \SI{30}{nH}, 14\% too much. It earns the mark for the method only if the approximation is stated.}
+\end{modelans}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{Fields in a coaxial cable}
+A coaxial cable has an inner conductor of radius $a = \SI{0.4}{mm}$, a screen of inner radius $b = \SI{1.8}{mm}$ and a dielectric with $\eps_r = 2.3$. It is \SI{4}{m} long.
+\par\textbf{(a)} Use Gauss's law to derive the electric field between the conductors and the capacitance per metre, and evaluate the capacitance. \mks{8}
+\par\textbf{(b)} Use Ampère's law to derive the magnetic field and the inductance per metre due to the flux between the conductors, and evaluate the inductance. \mks{6}
+\par\textbf{(c)} Show that $L'C' = \mu\eps$, and find $\sqrt{L'/C'}$. \mks{4}
+\par\textbf{(d)} A voltage of \SI{5}{V} (peak) at \SI{1}{MHz} is applied to one end; the other end is open. Find the total displacement current through the dielectric. \mks{3}
+\par\textbf{(e)} 2\% of the return current flows through the earth and not in the screen. Find $|\Hv|$ at a distance of \SI{5}{cm} from the cable and explain what this means for EMC. \mks{4}
+\begin{modelans}
+\par\textbf{(a)} Let the inner conductor carry the charge $\rho_l$ per metre. By symmetry the field is radial and depends only on $r$. \mks{1}
+Take a cylinder of radius $r$ and length $L$, with $a<r<b$. Its end faces carry no flux. \mks{1}
+$\eps E_r(2\pi rL) = \rho_lL$, so $E_r = \rho_l/2\pi\eps r$. \mks{2}
+$V = \int_a^bE_r\,\dd r = \dfrac{\rho_l}{2\pi\eps}\ln\dfrac ba$, so $C' = \dfrac{\rho_l}{V} = \dfrac{2\pi\eps}{\ln(b/a)}$. \mks{2}
+$C' = 2\pi(2.3)(8.854\times10^{-12})/\ln4.5 = \SI{85}{pF/m}$. \mks{2}
+\par\textbf{(b)} A circle of radius $r$ between the conductors encloses the current $I$ of the inner conductor, so $H_\phi = I/2\pi r$. \mks{2}
+The flux per metre through the radial strip between the conductors is
+\[
+\Phi' = \int_a^b\mu_0\frac{I}{2\pi r}\,\dd r = \frac{\mu_0I}{2\pi}\ln\frac ba,\qquad L' = \frac{\Phi'}{I} = \frac{\mu_0}{2\pi}\ln\frac ba .
+\tag*{\sffamily\small[2]}
+\]
+$L' = (2\times10^{-7})\ln4.5 = \SI{0.30}{\micro H/m}$. \mks{2}
+\par\textbf{(c)} In the product the logarithms cancel: $L'C' = \dfrac{\mu_0}{2\pi}\ln\dfrac ba\cdot\dfrac{2\pi\eps}{\ln(b/a)} = \mu_0\eps$. \mks{2}
+$\sqrt{L'/C'} = \sqrt{0.301\times10^{-6}/85.1\times10^{-12}} = \SI{59.5}{\ohm}$, the characteristic impedance. \mks{2}
+\par\textbf{(d)} The cable is short compared with the wavelength (about \SI{200}{m} in the cable), so it acts as one capacitor $C = 4\times85.1 = \SI{340}{pF}$. \mks{1}
+$I_d = \omega CV = 2\pi(10^6)(340\times10^{-12})(5) = \SI{10.7}{mA}$ (peak). \mks{2}
+\par\textbf{(e)} The net current inside a circle of \SI{5}{cm} is 2\% of \SI{10.7}{mA}, \SI{0.21}{mA}. \mks{1}
+$H = 0.214\times10^{-3}/(2\pi\times0.05) = \SI{0.68}{mA/m}$. \mks{1}
+With a complete return in the screen the field outside is zero. Only the part of the current that returns by another path, the common-mode current, produces an external field. A cable is quiet only if its return current stays inside it. \mks{2}
+\examiner{In (a) and (b) the marks are for the symmetry argument and the choice of surface or path, not for the final formula alone.}
+\end{modelans}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~B.2.1--B.2.3 (the laws in integral form), 5.1.2 (inductance and capacitance of wires) and 9.6 (crosstalk).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~2.1--2.4 and 2.12.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~3.2 and 8.6.1.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~4 (electrostatics, Gauss's law), Chapter~5 (magnetostatics, Ampère's law) and Chapter~6 (Faraday's law, displacement current).
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}, 4th ed.: Sections~2.2, 5.3 and 7.1--7.3 for a careful physical treatment.
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Appendix~A (review of the laws of electromagnetics).
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item E.~Boto et al., ``Moving magnetoencephalography towards real-world applications with a wearable system'', \emph{Nature} \textbf{555}, 657--661 (2018), doi:10.1038/nature26147.
+  \item A.~P.~French and J.~R.~Tessman, ``Displacement currents and magnetic fields'', \emph{American Journal of Physics} \textbf{31}, 201--204 (1963). A recent review of the debate: arXiv:2311.15877.
 \end{itemize}
 
 \begin{problems}
@@ -446,5 +626,41 @@ Maxwell--Ampère & $\oint_C\Hv\cdot\dl = \displaystyle\int_S\Big(\Jv + \pdiff{\D
   \item A parallel-plate capacitor has circular plates of radius \SI{10}{mm} and a voltage $v(t) = 5\sin(2\pi\times10^6 t)$~V across a \SI{1}{mm} air gap. Find the peak displacement current, and the peak $|\Hv|$ in the gap at a radius of \SI{5}{mm}.
   \ans{$I_d = \omega CV = \SI{87}{\micro A}$; $H = \tfrac{1}{2}\eps_0\omega(V/d)r = \SI{0.70}{mA/m}$.}
 \end{problems}
+
+\begin{solutions}
+
+\sol{1}{Paul et al.\ App.~B, \S B.2}
+The field is radial and depends only on $r$. On a sphere of radius $r$, $\eps_0E_r\,4\pi r^2 = Q_\text{enc}$.
+Inside, the sphere encloses $Q_\text{enc} = \rho_v\frac43\pi r^3$, so $E_r = \rho_vr/3\eps_0$: it grows linearly from zero at the centre.
+Outside, $Q_\text{enc} = \rho_v\frac43\pi a^3$ is constant, so $E_r = \rho_va^3/3\eps_0r^2$. At $r = a$ both expressions give $\rho_va/3\eps_0$, as they must, because there is no surface charge. The graph rises in a straight line to $r = a$ and then falls as $1/r^2$.
+
+\sol{2}{Paul et al.\ App.~B, \S B.2}
+Between the shells Gauss's law gives $E_r = Q/4\pi\eps r^2$. The voltage is
+\[
+V = \int_a^b\frac{Q}{4\pi\eps r^2}\,\dd r = \frac{Q}{4\pi\eps}\Big(\frac1a - \frac1b\Big) = \frac{Q}{4\pi\eps}\,\frac{b-a}{ab},
+\qquad C = \frac QV = \frac{4\pi\eps ab}{b-a}.
+\]
+Divide the numerator and the denominator by $b$: $C = 4\pi\eps a/(1-a/b)\to4\pi\eps a$ for $b\to\infty$. Every isolated object has a capacitance to its surroundings. For a sphere of radius \SI{10}{cm} it is \SI{11}{pF}. Such small capacitances close the circuit of common-mode currents.
+
+\sol{3}{Paul et al.\ App.~B, \S B.2}
+At $r = \SI{1}{mm}$ the path encloses only the inner conductor: $H = 1/(2\pi\times10^{-3}) = \SI{159}{A/m}$. At \SI{5}{mm} it encloses $1 - 1 = 0$, so $H = 0$.
+With a return of \SI{0.9}{A} the field at \SI{1}{mm} does not change. At \SI{5}{mm} the path encloses \SI{0.1}{A} and $H = 0.1/(2\pi\times0.005) = \SI{3.2}{A/m}$.
+
+\sol{4}{Paul et al.\ Ch.~4}
+The flux per metre between the conductors is $\Phi' = \int_a^b\frac{\mu I}{2\pi r}\,\dd r = \frac{\mu I}{2\pi}\ln\frac ba$, so $L' = \frac\mu{2\pi}\ln\frac ba$.
+From the energy: the energy density is $\frac12\mu H^2$, and
+\[
+\tfrac12L'I^2 = \int_a^b\tfrac12\mu\Big(\frac{I}{2\pi r}\Big)^22\pi r\,\dd r = \frac{\mu I^2}{4\pi}\ln\frac ba ,
+\]
+which gives the same $L'$. With $C' = 2\pi\eps/\ln(b/a)$ the product is $L'C' = \mu\eps$. The logarithm, which contains the geometry, cancels. The result holds for every line with two conductors in a uniform medium, and it means that every such line carries signals at the speed of a plane wave in this medium.
+
+\sol{5}{Paul et al.\ App.~B, \S B.2}
+$B = \mu_0I/2\pi\rho = (2\times10^{-7})/0.2 = \SI{1}{\micro T}$ and $A = \pi(0.05)^2 = \SI{7.85e-3}{m^2}$, so $|\mathcal E| = \omega BA = 2\pi(50)(10^{-6})(7.85\times10^{-3}) = \SI{2.5}{\micro V}$.
+In a figure-eight the two halves are wound in opposite directions, so the voltages of a uniform field cancel completely. What remains comes from the difference of the field between the two halves. If the halves lie one behind the other along a radius of the wire, their centres are about \SI{5}{cm} apart, and the field differs by a factor of about $0.05/0.2 = 25\%$. Placed side by side along the wire, both halves see the same field and the cancellation is almost perfect.
+
+\sol{6}{Paul et al.\ App.~B, \S B.2}
+$C = \eps_0\pi(0.01)^2/10^{-3} = \SI{2.78}{pF}$. The peak displacement current is $\omega CV = 2\pi(10^6)(2.78\times10^{-12})(5) = \SI{87}{\micro A}$.
+In the gap, a circle of radius $r = \SI{5}{mm}$ encloses the fraction $(r/a)^2 = 1/4$ of this current. Ampère's law with the displacement term gives $H = \frac{I_d/4}{2\pi r} = 21.8\times10^{-6}/(2\pi\times0.005) = \SI{0.70}{mA/m}$, although no charge crosses the gap.
+\end{solutions}
 
 \end{document}

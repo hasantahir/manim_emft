@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % A source that radiates equally in every direction, and the sphere of radius 3 m
+  % on which the field equals the emissions limit, 100 uV/m.
+  \fill[fog] (0,0) circle (3.4);
+  \draw[ink, line width=1.6pt] (0,0) circle (3.4);
+  \draw[ink!45, line width=1pt] (-3.4,0) arc (180:360:3.4 and 0.95);
+  \draw[ink!45, line width=1pt, dashed] (3.4,0) arc (0:180:3.4 and 0.95);
+  \foreach \a in {75,120,165,195,345} \draw[->, gold, line width=1.3pt] (\a:0.62) -- (\a:1.75);
+  \fill[ink] (-0.34,-0.24) rectangle (0.34,0.24);
+  \node[lbl, anchor=north] at (0,-0.36) {power $P$};
+  \draw[<->, line width=1.1pt] (25:0.5) -- node[above=1pt, sloped, lbl] {$r = 3$ m} (25:3.32);
+  \begin{scope}[shift={(25:3.4)}]
+    \fill[gold] (0,0) circle (0.12);
+    \draw[efield, line width=2.4pt, -{Stealth[length=9pt]}] (0,0) -- (0,1.35);
+    \node[lbl, text=efield, anchor=west, font=\sffamily\bfseries] at (0.18,1.15) {$E$ = 100 $\mu$V/m};
+    \node[lbl, anchor=west, align=left] at (0.25,0.1) {40 dB$\mu$V/m,\\the limit};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -40,21 +40,33 @@
     "dev:t3": "slidev tutorial3.md --open",
     "build:t3": "slidev build tutorial3.md --out dist/tutorial3 --base ./",
     "export:t3": "sh scripts/export-accessible-pdf.sh tutorial3",
+    "dev:t6": "slidev tutorial6.md --open",
+    "build:t6": "slidev build tutorial6.md --out dist/tutorial6 --base ./",
+    "export:t6": "sh scripts/export-accessible-pdf.sh tutorial6",
     "dev:t2": "slidev tutorial2.md --open",
     "build:t2": "slidev build tutorial2.md --out dist/tutorial2 --base ./",
     "export:t2": "sh scripts/export-accessible-pdf.sh tutorial2",
     "dev:t4": "slidev tutorial4.md --open",
     "build:t4": "slidev build tutorial4.md --out dist/tutorial4 --base ./",
     "export:t4": "sh scripts/export-accessible-pdf.sh tutorial4",
+    "dev:t5": "slidev tutorial5.md --open",
+    "build:t5": "slidev build tutorial5.md --out dist/tutorial5 --base ./",
+    "export:t5": "sh scripts/export-accessible-pdf.sh tutorial5",
+    "dev:r1": "slidev revision1.md --open",
+    "build:r1": "slidev build revision1.md --out dist/revision1 --base ./",
+    "export:r1": "sh scripts/export-accessible-pdf.sh revision1",
+    "dev:r2": "slidev revision2.md --open",
+    "build:r2": "slidev build revision2.md --out dist/revision2 --base ./",
+    "export:r2": "sh scripts/export-accessible-pdf.sh revision2",
     "build:site": "sh scripts/build-site.sh",
-    "export:all": "for d in lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4; do sh scripts/export-accessible-pdf.sh $d; done",
+    "export:all": "for d in lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4 tutorial5 tutorial6 revision1 revision2; do sh scripts/export-accessible-pdf.sh $d; done",
     "figures": "sh figures/build.sh",
     "collect:videos": "sh scripts/collect-videos.sh",
     "captions": "python3 scripts/extract-captions.py",
     "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/quicksand": "^5.3.1",
+    "@fontsource-variable/noto-sans": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.2.0",
     "@slidev/cli": "53.0.0",
     "@slidev/theme-default": "^0.25.0",
@@ -65,6 +77,7 @@
   "devDependencies": {
     "@iconify-json/carbon": "^1.2.14",
     "@iconify-json/ph": "^1.2.2",
+    "axe-core": "^4.14.1",
     "pngjs": "^7.0.0"
   }
 }

@@ -1,36 +1,31 @@
-\documentclass[tikz,border=6pt]{standalone}
+\documentclass[tikz,border=2pt]{standalone}
 \input{emc-style}
+\usepackage{graphicx}
 \begin{document}
+% A point charge above a grounded plane, and the charge with its image. Exact field lines with equal flux
+% between neighbours; the colour of the plane is the induced charge density.
+% Pictures and label positions: eng3023/blender/field_stills.py, scenes image-r and image-i.
 \begin{tikzpicture}
-  % real problem
-  \begin{scope}
-    \fill[ink!18] (-2.8,-1.6) rectangle (2.8,0);
-    \draw[line width=1.6pt] (-2.8,0) -- (2.8,0);
-    \node[lbl] at (0,-0.8) {grounded plane, $V = 0$};
-    \fill[efield] (0,1.6) circle (0.13); \node[text=efield, font=\small, anchor=west] at (0.15,1.75) {$+q$};
-    \draw[<->, line width=0.9pt] (-0.6,0) -- node[left, lbl] {$h$} (-0.6,1.6);
-    \foreach \a in {200,220,240,260,280,300,320,340} {
-      \pgfmathsetmacro{\c}{cos(\a)} \pgfmathsetmacro{\s}{sin(\a)}
-      % approximate curved lines to plane: from charge to plane foot
-      \pgfmathsetmacro{\xf}{1.6*\c/(-\s)*1.0}
-    }
-    \foreach \xf/\bx in {-2.2/-0.9,-1.2/-0.55,-0.5/-0.25,0.5/0.25,1.2/0.55,2.2/0.9} \draw[efl, -{Stealth[length=6pt]}] (0,1.6) .. controls (\bx,1.2) and (\xf,0.6) .. (\xf,0.02);
-    \draw[efl, -{Stealth[length=6pt]}] (0,1.6) -- (0,0.02);
-    \node[capt] at (0,2.4) {real problem};
+  \tikzset{tag/.style={lbl, font=\sffamily\Large}}
+  \path[use as bounding box] (-0.1,-0.7) rectangle (23.3,5.55);
+  \begin{scope}[shift={(1.5,0.55)}, x=9.2cm, y=9.2cm]
+    \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=9.2cm]{lecture7/renders/image-r.png}};
+    \input{lecture7/renders/image-r-points}
+    \node[tag, text=efield, anchor=south] at ($(q)+(0,0.03)$) {$+q$};
+    \node[tag, anchor=north] at ($(left)!0.45!(front)+(0,-0.035)$) {grounded plane, $V = 0$};
   \end{scope}
-  \node[font=\Large, text=ink] at (3.6,0.4) {$=$};
-  % image problem
-  \begin{scope}[shift={(7.2,0)}]
-    \draw[dashed, ink!60, line width=1pt] (-2.8,0) -- (2.8,0);
-    \node[lbl, text=ink!70, anchor=north west] at (1.0,-0.05) {$V = 0$};
-    \fill[efield] (0,1.6) circle (0.13); \node[text=efield, font=\small, anchor=west] at (0.15,1.75) {$+q$};
-    \fill[efield!50] (0,-1.6) circle (0.13); \node[text=efield!70, font=\small, anchor=west] at (0.15,-1.75) {$-q$ (image)};
-    \foreach \xf/\bx in {-2.2/-0.9,-1.2/-0.55,-0.5/-0.25,0.5/0.25,1.2/0.55,2.2/0.9} {
-      \draw[efl, -{Stealth[length=6pt]}] (0,1.6) .. controls (\bx,1.2) and (\xf,0.6) .. (\xf,0);
-      \draw[efl, opacity=0.45, -{Stealth[length=6pt]}] (\xf,0) .. controls (\xf,-0.6) and (\bx,-1.2) .. (0,-1.48);
-    }
-    \draw[efl, -{Stealth[length=6pt]}] (0,1.6) -- (0,-1.45);
-    \node[capt] at (0,2.4) {image problem};
+  \node[inner sep=0, anchor=south west] at (0.0,1.1) {\includegraphics[width=0.32cm, height=2.7cm]{lecture7/renders/bar-sigma.png}};
+  \draw[line width=0.6pt] (0.0,1.1) rectangle +(0.32,2.7);
+  \node[lbl, font=\sffamily\large, anchor=west] at (0.38,3.68) {max};
+  \node[lbl, font=\sffamily\large, anchor=west] at (0.38,1.22) {$0$};
+  \node[lbl, font=\sffamily\large, anchor=south west, align=left] at (-0.12,3.95) {induced\\charge $|\rho_s|$};
+  \node[font=\Huge, text=ink] at (12.0,2.6) {$=$};
+  \begin{scope}[shift={(12.9,0.1)}, x=9.2cm, y=9.2cm]
+    \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=9.2cm]{lecture7/renders/image-i.png}};
+    \input{lecture7/renders/image-i-points}
+    \node[tag, text=efield, anchor=south] at ($(q)+(0,0.03)$) {$+q$};
+    \node[tag, text=efield, anchor=north] at ($(mq)+(0,-0.1)$) {image $-q$};
+    \node[tag, anchor=north] at ($(right)+(0.0,-0.09)$) {$V = 0$};
   \end{scope}
 \end{tikzpicture}
 \end{document}

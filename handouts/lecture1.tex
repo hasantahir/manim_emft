@@ -2,7 +2,7 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 1}{Introduction to EMC}{Sources, coupling paths and receptors, and why fast edges matter}
+\handouttitle{Lecture 1}{Introduction to EMC}{Sources, coupling paths, receptors and the spectrum of a clock}
 
 \begin{outcomes}
   \item Define electromagnetic compatibility (EMC) and electromagnetic interference (EMI), and state the three conditions a compatible system must meet.
@@ -16,6 +16,19 @@
 \noindent This handout follows the four parts of Lecture~1 and goes further than the slides in three places: the circuit model of crosstalk (Section~\ref{sec:cap}), the Fourier analysis behind the trapezoidal spectrum (Section~\ref{sec:spectra}), and the decibel units used in every EMC standard (Section~\ref{sec:db}). Sections headed \emph{Going deeper} are not needed for the examination but will make later lectures easier.
 
 \handouttoc
+
+%======================================================================
+\plainsection{Introduction}
+
+The course follows one product, a motor controller. It is an example made for teaching, and all of its numbers are calculated in these handouts. It has an aluminium enclosure with a \SI{1}{mm} wall and a \SI{10}{cm} ventilation slot, a circuit board with a \SI{10}{MHz} clock and a motor driver, a \SI{2.4}{GHz} radio, and three cables: the motor lead, the sensor lead and a USB cable.
+
+In the emissions test the antenna is \SI{3}{m} from the product. At \SI{30}{MHz} the receiver reads \SI{48}{dB\micro V/m}, and the limit is \SI{40}{dB\micro V/m}. The level must be reduced before the product can be sold. Lecture~1 answers three questions about this number:
+\begin{enumerate}
+  \item How large is \SI{8}{dB}? The field is $10^{8/20} = 2.5$ times the limit, \SI{251}{\micro V/m} instead of \SI{100}{\micro V/m}.
+  \item Why \SI{30}{MHz}, when the clock runs at \SI{10}{MHz}? Section~\ref{sec:spectra} answers this.
+  \item Can the clock itself solve the problem? Section~\ref{sec:case1} shows that slower edges give \SI{5.5}{dB} of the \SI{8}{dB} that are needed.
+\end{enumerate}
+The remaining question, which way the field leaves the product, needs the nine lectures that follow.
 
 %======================================================================
 \section{What is electromagnetic compatibility?}
@@ -410,6 +423,142 @@ Crosstalk & This lecture; Lab 1 \\
 \end{tabularx}
 \end{table}
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The product at 30 MHz: step by step}
+\label{sec:case1}
+
+\subsection{The spectrum of a trapezoid in full}
+
+The result~\eqref{eq:trapcn} is worth deriving once in full, because every step uses a property that returns later in the course.
+
+\par\textbf{Step 1: differentiate twice.} The trapezoid is made of straight lines, so its first derivative is constant on each part: $+A/\tau_r$ during the rise, $-A/\tau_r$ during the fall, zero elsewhere. The second derivative is zero everywhere except at the four corners, where it is an impulse:
+\[
+v''(t) = \frac{A}{\tau_r}\Big[\delta(t) - \delta(t-\tau_r) - \delta(t-\tau) + \delta(t-\tau-\tau_r)\Big],\qquad\text{repeated with period }T .
+\]
+\par\textbf{Step 2: take the Fourier coefficients.} An impulse at $t_0$ contributes $\frac1T\e^{-\je n\omega_0t_0}$, so
+\[
+c''_n = \frac{A}{T\tau_r}\Big[1 - \e^{-\je n\omega_0\tau_r} - \e^{-\je n\omega_0\tau} + \e^{-\je n\omega_0(\tau+\tau_r)}\Big]
+= \frac{A}{T\tau_r}\big(1 - \e^{-\je n\omega_0\tau_r}\big)\big(1 - \e^{-\je n\omega_0\tau}\big).
+\]
+The bracket factorises. This is the reason why the pulse width and the rise time act independently.
+
+\par\textbf{Step 3: write each factor as a sine.} For any $x$, $1 - \e^{-\je x} = \e^{-\je x/2}\big(\e^{\je x/2} - \e^{-\je x/2}\big) = 2\je\sin(x/2)\,\e^{-\je x/2}$. Therefore
+\[
+c''_n = \frac{A}{T\tau_r}(2\je)^2\sin\frac{n\omega_0\tau_r}{2}\,\sin\frac{n\omega_0\tau}{2}\;\e^{-\je n\omega_0(\tau+\tau_r)/2}.
+\]
+\par\textbf{Step 4: integrate twice.} Each integration divides the coefficient by $\je n\omega_0$. With $n\omega_0/2 = n\pi/T$,
+\[
+c_n = \frac{c''_n}{(\je n\omega_0)^2} = A\,\frac{\tau}{T}\;\frac{\sin(n\pi\tau/T)}{n\pi\tau/T}\;\frac{\sin(n\pi\tau_r/T)}{n\pi\tau_r/T}\;\e^{-\je n\omega_0(\tau+\tau_r)/2}.
+\]
+\textbf{Check.} For $\tau_r\to0$ the second factor tends to 1 and the result is the spectrum of a rectangular pulse. For $n\to0$ it gives $A\tau/T$, the average value of the waveform.
+
+\subsection{Slower edges on the 10 MHz clock}
+
+The clock has $T = \SI{100}{ns}$ and $\tau = \SI{50}{ns}$. Its third harmonic is at \SI{30}{MHz}. We compare edges of \SI{5}{ns} and \SI{20}{ns}.
+
+\emph{With the bound} (Figure~\ref{fig:case1}). The corner $f_2 = 1/\pi\tau_r$ moves from \SI{63.7}{MHz} to \SI{15.9}{MHz}. At \SI{30}{MHz} the first bound has not yet reached its second corner, and the second bound has fallen by $20\log_{10}(30/15.9) = \SI{5.5}{dB}$.
+
+\emph{With the exact spectrum.} Only the factor with $\tau_r$ changes. At \SI{30}{MHz} it is $\sin(0.471)/0.471 = 0.963$ for \SI{5}{ns} and $\sin(1.885)/1.885 = 0.505$ for \SI{20}{ns}. The ratio is \SI{5.6}{dB}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[emc, width=12.5cm, height=5.8cm, xmode=log, xmin=5e6, xmax=5e8, ymin=-90, ymax=5,
+    xlabel={frequency}, ylabel={level relative to $2A\tau/T$ (dB)}, grid=major, grid style={fog},
+    xtick={1e7,3e7,1e8,3e8}, xticklabels={\SI{10}{MHz},\SI{30}{MHz},\SI{100}{MHz},\SI{300}{MHz}},
+    legend style={draw=none, fill=white, font=\small, at={(0.02,0.04)}, anchor=south west}]
+  \addplot[ink, line width=1.4pt] coordinates {(5e6,0) (6.366e6,0) (6.366e7,-20) (5e8,-55.8)};
+  \addlegendentry{\SI{5}{ns} edges}
+  \addplot[teal, dashed, line width=1.4pt] coordinates {(5e6,0) (6.366e6,0) (1.5915e7,-7.96) (5e8,-67.84)};
+  \addlegendentry{\SI{20}{ns} edges}
+  \draw[gold, dashed] (axis cs:3e7,-90) -- (axis cs:3e7,5);
+  \draw[<->, efield, line width=1pt] (axis cs:3e7,-13.46) -- (axis cs:3e7,-18.97);
+  \node[efield, font=\small, anchor=west, fill=white, inner sep=1pt] at (axis cs:3.3e7,-9) {\SI{5.5}{dB}};
+  \draw[<->, efield, line width=1pt] (axis cs:3e8,-46.93) -- (axis cs:3e8,-58.97);
+  \node[efield, font=\small, anchor=west, fill=white, inner sep=1pt] at (axis cs:3.2e8,-44) {\SI{12}{dB}};
+\end{axis}
+\end{tikzpicture}
+\caption{The bound of the \SI{10}{MHz} clock for two rise times. The distance between the lines is \SI{12}{dB} only above both corner frequencies.}
+\label{fig:case1}
+\end{figure}
+
+The two methods agree to \SI{0.1}{dB}. The required improvement is \SI{8}{dB} to reach the limit and \SI{14}{dB} for a margin of \SI{6}{dB}, so slower edges are useful but not sufficient.
+
+\begin{pitfall}
+The well-known statement ``four times the rise time gives \SI{12}{dB}'' holds only \emph{above both} corner frequencies. At \SI{300}{MHz} it is true for this clock. At \SI{30}{MHz} it is not, and the difference between \SI{12}{dB} and \SI{5.5}{dB} decides whether the product passes.
+\end{pitfall}
+
+\subsection{The shared ground track in numbers}
+
+A copper track of length $\ell$, width $w$ and thickness $t_c$ has the resistance $R = \rho\ell/(wt_c)$. For $\ell = \SI{10}{cm}$, $w = \SI{1}{mm}$, $t_c = \SI{35}{\micro m}$ and $\rho = \SI{1.72e-8}{\ohm m}$,
+\[
+R = \frac{1.72\times10^{-8}\times0.1}{10^{-3}\times35\times10^{-6}} = \SI{49}{m\ohm}.
+\]
+A useful short cut is the \emph{sheet resistance} $\rho/t_c = \SI{0.49}{m\ohm}$ per square: the track is 100 squares long. A steady motor current of \SI{4}{A} produces \SI{200}{mV}, an error of 20 degrees for a sensor with \SI{10}{mV} per degree. The sensor and the motor driver both work correctly. The error is in the layout.
+
+%======================================================================
+\section{Discussion and design}
+
+\subsection{Research example: unintended emission from satellites}
+
+Starlink satellites are designed to transmit between \SI{10.7}{GHz} and \SI{12.7}{GHz}. Di Vruno et al.\ (2023) observed 68 of them with the radio telescope LOFAR, and detected emission from 47 between \SI{110}{MHz} and \SI{188}{MHz}. Its source is the electronics on board, not the transmitter. Narrow lines correspond to field strengths of \SI{24}{dB\micro V/m} to \SI{49}{dB\micro V/m} at a distance of \SI{10}{m}. For equipment in the home, CISPR~32 Class~B allows \SI{30}{dB\micro V/m} at this distance. No emission limit applies to the satellites, because the international radio regulations cover intended transmissions only.
+
+The three elements are the same as in our product: the source is the electronics, the path is radiation, and the receptor is a very sensitive receiver. One line in the data, at \SI{143.05}{MHz}, was not an emission. It was the reflection of a radar in France. A careful search for other explanations is a part of the result.
+
+\subsection{Discussion: a clock with a varying frequency}
+
+Many products vary the frequency of their clock on purpose (Hardin et al., 1994). With a variation of 1\%, the third harmonic of \SI{10}{MHz} is spread over \SI{300}{kHz}. The test receiver has a bandwidth of \SI{120}{kHz}. If the power is spread evenly, the receiver takes only the part $120/300$ of it, and the reading falls by $10\log_{10}(300/120) = \SI{4}{dB}$.
+
+Engineer~A: ``The reading is lower, so the product disturbs other equipment less.'' Engineer~B: ``The radiated power is the same, so the product disturbs as much as before.'' Which statement can you support, and for which receptor?
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Receptor & Bandwidth & Received power \\
+\midrule
+Voice radio & \SI{10}{kHz} & \SI{-15}{dB} on one channel, but on 30 channels \\
+Test receiver & \SI{120}{kHz} & \SI{-4}{dB} \\
+Wide receiver & \SI{1}{MHz} & no change \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Claim, evidence, assumption.} Engineer~A is right for a narrow receiver, and Engineer~B is right for a wide one. The evidence is the ratio of two bandwidths. The assumption is that the power is spread evenly; a real reading also depends on the detector and on the speed of the variation. A complete claim therefore names its receptor.
+
+\textbf{An open question.} The standard uses one bandwidth for every product. It comes from a time when most receptors were broadcast radios. Which receptors does it represent less well today?
+\end{withanswers}
+
+\subsection{Design task: \SI{8}{dB} less at \SI{30}{MHz}}
+
+The clock has a swing of \SI{3.3}{V}, a frequency of \SI{10}{MHz}, a duty cycle $D = 1/2$ and edges of \SI{5}{ns}. The amplitude of line $n$ follows from equation~\eqref{eq:trapcn}:
+\begin{equation}
+2|c_n| = 2VD\left|\frac{\sin(n\pi D)}{n\pi D}\right|\left|\frac{\sin(n\pi\tau_r f_0)}{n\pi\tau_r f_0}\right|.
+\label{eq:line}
+\end{equation}
+For $n=3$ this is \SI{0.67}{V}. \textbf{Change the clock so that this line falls by at least \SI{8}{dB}.} Write down the quantity that you change, the new level, one disadvantage, and what you would measure first. Then compare your design with these examples.
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Change & Line at \SI{30}{MHz} & Disadvantage \\
+\midrule
+Edges of \SI{20}{ns} & \SI{-5.6}{dB} & less time for the logic \\
+\SI{1.8}{V} instead of \SI{3.3}{V} & \SI{-5.3}{dB} & less margin against noise \\
+Both & \SI{-11}{dB} & both \\
+$D = 1/3$ & zero & new lines at 20 and \SI{40}{MHz} \\
+\SI{9.9}{MHz} & moves to \SI{29.7}{MHz} & the field is as large as before \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the formula shows.} A factor can be made small, or it can be made zero. With $D = 1/3$ the factor $\sin(3\pi D)$ vanishes. The result is sensitive: with $D = 0.34$ the reduction is \SI{24}{dB}. The wave is no longer symmetrical, so even harmonics appear. The line at \SI{40}{MHz} is then only \SI{4}{dB} below the old line at \SI{30}{MHz}.
+
+\textbf{What the formula does not show.} The radiated test starts at \SI{30}{MHz}. A \SI{9.9}{MHz} clock therefore passes, although nothing has changed for a receptor at \SI{29.7}{MHz}. The rule is met, and its purpose is not. Would you accept this design, and what would you write in the report?
+\end{withanswers}
+
 %======================================================================
 \section{Summary}
 
@@ -423,11 +572,83 @@ Crosstalk & This lecture; Lab 1 \\
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+Think about each question before you read the comment. A few sentences in your own words are more useful than the exact wording here.
+
+\reflect{Why does the radiated test start at 30 MHz?}{Below \SI{30}{MHz} the wavelength is longer than \SI{10}{m}. Most products are then much smaller than a wavelength and radiate poorly by themselves. The noise leaves along the mains lead, so the standards measure the voltage on the cable instead. The boundary is a practical decision, not a law of physics.}
+
+\reflect{Is the limit there to protect the product?}{No. The emission limit protects radio services and other equipment nearby. A product can work correctly and still exceed the limit. The third condition, self-compatibility, can be observed without an emissions test.}
+
+\reflect{Which information does the scan not contain?}{It gives the frequency and the size of the field, not its path out of the product. The peak at \SI{30}{MHz} could come through the wall, through the slot, from the board or from a cable. It is useful to write down these paths before any change, and to calculate them one at a time. The course uses this method.}
+
+\reflect{Where is a change cheapest?}{At the source and at the layout stage. A slower clock edge costs almost nothing and helps every path at once. A shield or a ferrite that is added later costs money for every unit produced. Think of a product that you know: which of the four coupling paths could be reduced at the design stage?}
+
+\reflect{Which of your designs for the clock would you defend, and against which objection?}{Give the claim, the calculation and the assumption, and then the strongest objection that a colleague could make. For design~3: ``The formula gives \SI{11}{dB}. I assume that the logic still works at \SI{1.8}{V} with slow edges. You may object that the timing margin is smaller. I would measure it at the highest temperature before I decide.''}
+
+\plainsection{Exam practice}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{Limits, margins and a clock}
+\par\textbf{(a)} State the three conditions for a system to be electromagnetically compatible. \mks{3}
+\par\textbf{(b)} A product measures \SI{46}{dB\micro V/m} at a frequency where the limit is \SI{40}{dB\micro V/m}. Give the field in \si{\micro V/m}, the factor by which it exceeds the limit, and the reduction in decibels needed for a margin of \SI{6}{dB}. \mks{3}
+\par\textbf{(c)} The product contains a \SI{16}{MHz} clock with a duty cycle of 50\% and edges of \SI{4}{ns}. Find both corner frequencies of its spectral bound, and the reduction of the harmonic at \SI{144}{MHz} when the edges are slowed to \SI{10}{ns}. \mks{4}
+\begin{modelans}
+\par\textbf{(a)} It does not cause interference with other systems; it is not susceptible to emissions from other systems; it does not cause interference with itself. \mks{1 each}
+\par\textbf{(b)} $E = 10^{46/20} = \SI{200}{\micro V/m}$ \mks{1}
+The ratio is $10^{6/20} = 2.0$. \mks{1}
+The target is \SI{34}{dB\micro V/m}, so the reduction needed is \SI{12}{dB}. \mks{1}
+\par\textbf{(c)} $T = \SI{62.5}{ns}$ and $\tau = \SI{31.25}{ns}$, so $f_1 = 1/\pi\tau = \SI{10.2}{MHz}$ and $f_2 = 1/\pi\tau_r = \SI{79.6}{MHz}$. \mks{2}
+The new corner is \SI{31.8}{MHz}. The harmonic at \SI{144}{MHz} (the ninth) is above both values of $f_2$, so its level is proportional to $1/\tau_r$. \mks{1}
+The reduction is $20\log_{10}(10/4) = \SI{8.0}{dB}$. \mks{1}
+\examiner{State that the harmonic lies above both corners before you use $20\log_{10}(\tau_{r2}/\tau_{r1})$. The formula without this check loses the method mark. Even harmonics are absent for a duty cycle of 50\%, so a question about \SI{128}{MHz} would have a different answer.}
+\end{modelans}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{Crosstalk between two board traces}
+Two parallel traces have a mutual capacitance $C_{12} = \SI{2}{pF}$. The receptor trace has a capacitance $C_2 = \SI{18}{pF}$ to ground and is terminated by \SI{1}{k\ohm} at each end. The source trace carries \SI{3.3}{V} at \SI{10}{MHz}.
+\par\textbf{(a)} Draw the equivalent circuit and derive the ratio $V_R/V_1$. \mks{8}
+\par\textbf{(b)} Find the corner frequency, and the voltage on the receptor trace. \mks{6}
+\par\textbf{(c)} The terminations are changed so that their parallel combination is \SI{50}{\ohm}. Find the new voltage and the improvement in decibels. \mks{4}
+\par\textbf{(d)} The source is now a digital edge of \SI{3.3}{V} in \SI{5}{ns}, with the original terminations. A student writes $v = RC_{12}\,\dd v_1/\dd t = \SI{0.66}{V}$. Explain why this is wrong, and give an upper limit for the peak voltage. \mks{4}
+\par\textbf{(e)} Name three changes to the layout that reduce the coupling, and the quantity that each one changes. \mks{3}
+\begin{modelans}
+\par\textbf{(a)} The circuit is Figure~\ref{fig:capmodel} without its source side: $C_{12}$ in series from $V_1$ to the receptor node, and $C_2$ in parallel with $R = R_{S2}\parallel R_{L2}$ from this node to ground. \mks{2}
+The currents at the receptor node add to zero: \mks{2}
+\[
+\je\omega C_{12}(V_1 - V_R) = \frac{V_R}{R} + \je\omega C_2V_R .
+\]
+Collect the terms in $V_R$ on one side and multiply by $R$: \mks{2}
+\[
+\je\omega RC_{12}\,V_1 = V_R\big[1 + \je\omega R(C_{12}+C_2)\big]
+\quad\Longrightarrow\quad
+\frac{V_R}{V_1} = \frac{\je\omega RC_{12}}{1 + \je\omega R(C_{12}+C_2)}.
+\]
+It is a first-order high-pass response: proportional to frequency at first, then constant at $C_{12}/(C_{12}+C_2)$. \mks{2}
+\par\textbf{(b)} $R = \SI{500}{\ohm}$, so $f_c = 1/[2\pi(500)(20\times10^{-12})] = \SI{15.9}{MHz}$. \mks{2}
+At \SI{10}{MHz}, $\omega RC_{12} = 0.0628$ and $\omega R(C_{12}+C_2) = 0.628$. \mks{2}
+$|V_R/V_1| = 0.0628/\sqrt{1+0.628^2} = 0.0532$ (\SI{-25.5}{dB}) and $|V_R| = \SI{0.18}{V}$. \mks{2}
+\par\textbf{(c)} With \SI{50}{\ohm} the corner is \SI{159}{MHz} and $|V_R/V_1| = 0.00627$. \mks{2}
+$|V_R| = \SI{21}{mV}$, which is \SI{18.6}{dB} less. The improvement is slightly smaller than the ratio of the resistances (\SI{20}{dB}), because the original circuit was already close to its corner. \mks{2}
+\par\textbf{(d)} The formula assumes that $V_R\ll V_1$ and that $C_2$ takes no current, which holds only when the edge is slow compared with $R(C_{12}+C_2) = \SI{10}{ns}$. Here the edge is faster. \mks{2}
+The two capacitors then form a divider, so the peak is at most $3.3\times2/20 = \SI{0.33}{V}$. \mks{2}
+\par\textbf{(e)} A larger distance between the traces reduces $C_{12}$; a grounded trace between them also reduces $C_{12}$; a smaller height above the ground plane reduces $C_{12}$ and increases $C_2$. \mks{1 each}
+\examiner{Part (d) is where good answers stand out. Always compare the rise time with the time constant of the receptor before you use a formula with $\dd v/\dd t$.}
+\end{modelans}
+\end{examq}
+
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}, 2nd ed., Wiley, 2006: Chapter~1 (EMC concepts and units) and Chapter~3 (spectra of digital signals).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Chapter~2 (cabling and crosstalk) and Chapter~3 (grounding).
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~1.1--1.3 (EMC concepts and units), 2.1.2--2.1.4 (Maxwell and waveforms) and 3.2 (spectra of digital signals).
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Chapter~1.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Chapter~1.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}, Pearson: Chapter~1 for a review of phasors and complex numbers.
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item F.~Di~Vruno et al., ``Unintended electromagnetic radiation from Starlink satellites detected with LOFAR between 110 and 188 MHz'', \emph{Astronomy \& Astrophysics} \textbf{676}, A75 (2023), arXiv:2307.02316.
+  \item C.~G.~Bassa et al., ``Bright unintended electromagnetic radiation from second-generation Starlink satellites'', \emph{Astronomy \& Astrophysics} \textbf{689} (2024), arXiv:2409.11767.
+  \item K.~B.~Hardin, J.~T.~Fessler and D.~R.~Bush, ``Spread spectrum clock generation for the reduction of radiated emissions'', \emph{IEEE International Symposium on EMC}, 227--231 (1994).
 \end{itemize}
 
 \begin{problems}
@@ -438,10 +659,48 @@ Crosstalk & This lecture; Lab 1 \\
   \item A \SI{40}{mm} by \SI{40}{mm} receptor loop has its near side \SI{10}{mm} from a long wire carrying a \SI{100}{kHz} sinusoidal current of \SI{2}{A} peak. Find the peak induced voltage. By what factor does it change if the loop is moved to \SI{40}{mm}?
   \ans{$M = \SI{12.9}{nH}$, $V = \omega M I = \SI{16}{mV}$; at \SI{40}{mm}, $M = \SI{5.5}{nH}$, a factor of \num{0.43}.}
   \item A \SI{25}{MHz} clock of \SI{3.3}{V} amplitude has a 50\% duty cycle and \SI{1}{ns} edges. (a) Find $f_1$ and $f_2$. (b) Estimate the bound at \SI{525}{MHz} in \si{dB\micro V}. (c) What rise time is needed to reduce this by \SI{10}{dB}?
-  \ans{(a) \SI{15.9}{MHz}, \SI{318}{MHz}; (b) $\approx \SI{95.6}{dB\micro V}$; (c) $\tau_r = \SI{3.2}{ns}$, with $f_2$ now below \SI{525}{MHz}.}
+  \ans{(a) \SI{15.9}{MHz}, \SI{318}{MHz}; (b) $\approx \SI{95.7}{dB\micro V}$; (c) $\tau_r = \SI{3.2}{ns}$, with $f_2$ now below \SI{525}{MHz}.}
   \item Show that for a trapezoid with $\tau_r \ll \tau$ the total energy per period above $f_2$ is a small fraction of the total. Hence explain why slowing the edges hardly affects the logic levels yet greatly reduces radiated emissions.
   \item Convert: (a) \SI{-30}{dBm} to \si{dB\micro V} in \SI{50}{\ohm}; (b) \SI{40}{dB\micro A} to \si{\micro A}; (c) \SI{2}{mV/m} to \si{dB\micro V/m}.
   \ans{(a) \SI{77}{dB\micro V}; (b) \SI{100}{\micro A}; (c) \SI{66}{dB\micro V/m}.}
 \end{problems}
+
+\begin{solutions}
+
+
+\sol{1}{Paul et al.\ \S1.1--1.2}
+(a) \emph{Source:} the transmitter of the phone, which switches on and off about 217 times per second in GSM operation. \emph{Path:} radiation, then pickup on the wiring of the radio. \emph{Receptor:} an audio amplifier, which rectifies the radio signal and so reproduces its envelope as a buzz. Fixes: move the phone (source and path), filter the amplifier input with a small capacitor (receptor).
+\par(b) \emph{Source:} the switching transistor of the charger. \emph{Path:} conducted common-mode noise along the charging cable. \emph{Receptor:} the touch controller, which measures very small capacitances. Fixes: a better filter in the charger, a ferrite on the cable, a changed scanning frequency in the controller.
+\par(c) \emph{Source:} the lightning current. \emph{Path:} a surge conducted along the line, and a voltage induced in the loop formed by the line and earth. \emph{Receptor:} the line interface of the modem. The source cannot be changed. A surge arrester acts on the path, an isolated interface on the receptor.
+
+\sol{2}{Paul et al.\ Ch.~9}
+The total capacitances are $C_{12} = \SI{10}{pF}$ and $C_2 = \SI{50}{pF}$, and $R = 1000\parallel1000 = \SI{500}{\ohm}$. The corner is $f_c = 1/[2\pi(500)(60\times10^{-12})] = \SI{5.3}{MHz}$.
+At \SI{1}{MHz}: $\omega RC_{12} = 0.0314$ and $\omega R(C_{12}+C_2) = 0.188$, so $|V_R/V_1| = 0.0314/1.018 = 0.031$ (\SI{-30}{dB}).
+At \SI{1}{GHz} the response has reached its constant value $10/60 = 0.167$ (\SI{-15.6}{dB}).
+The lumped model needs conductors much shorter than a wavelength. At \SI{1}{GHz} on FR-4 the wavelength is about \SI{150}{mm}, and the traces are \SI{100}{mm} long. The second value is therefore not reliable, and transmission-line theory is needed.
+
+\sol{3}{Paul et al.\ App.~B, \S B.2}
+From the worked example, $M = \frac{\mu_0\ell}{2\pi}\ln(1+w/d) = (2\times10^{-7})(0.04)\ln5 = \SI{12.9}{nH}$. The peak voltage is $\omega MI = 2\pi(10^5)(12.9\times10^{-9})(2) = \SI{16}{mV}$.
+At $d = \SI{40}{mm}$, $M = (2\times10^{-7})(0.04)\ln2 = \SI{5.5}{nH}$, a factor of $\ln2/\ln5 = 0.43$. Four times the distance reduces the voltage by only \SI{7}{dB}, because the loop is as wide as the new distance. For a loop that is narrow compared with $d$ the voltage would fall as $1/d$, by \SI{12}{dB}.
+
+\sol{4}{Paul et al.\ \S3.2}
+(a) $T = \SI{40}{ns}$ and $\tau = \SI{20}{ns}$: $f_1 = 1/\pi\tau = \SI{15.9}{MHz}$ and $f_2 = 1/\pi\tau_r = \SI{318}{MHz}$.
+\par(b) The starting level is $2A\tau/T = \SI{3.3}{V} = \SI{130.4}{dB\micro V}$. The frequency lies above both corners, so
+\[
+130.4 + 20\log_{10}\frac{15.9}{525} + 20\log_{10}\frac{318}{525} = 130.4 - 30.4 - 4.3 = \SI{95.7}{dB\micro V}.
+\]
+\par(c) Above $f_2$ the bound is proportional to $1/\tau_r$. A reduction of \SI{10}{dB} is a factor of $10^{10/20} = 3.16$, so $\tau_r = \SI{3.2}{ns}$. The new corner, \SI{101}{MHz}, is still below \SI{525}{MHz}, so the use of the $1/\tau_r$ rule was allowed.
+
+\sol{5}{Paul et al.\ \S3.2}
+Take a duty cycle of 50\% and ignore the rise time at first. The odd harmonics have amplitude $2A/n\pi$ and power $\frac12(2A/n\pi)^2$. The alternating part of the waveform has the total power $A^2/4$. The part above the harmonic number $N = f_2/f_0 = T/\pi\tau_r$ is
+\[
+\frac{2A^2}{\pi^2}\sum_{\substack{n>N\\ n\ \text{odd}}}\frac1{n^2}\approx\frac{2A^2}{\pi^2}\cdot\frac12\int_N^\infty\frac{\dd n}{n^2} = \frac{A^2}{\pi^2N},
+\qquad\text{a fraction}\qquad \frac{A^2/\pi^2N}{A^2/4} = \frac{4}{\pi^2N} = \frac{4\tau_r}{\pi T}.
+\]
+A real trapezoid has less than this above $f_2$, so the fraction is an upper limit. For the clock of P4 it is $4(1)/(40\pi) = 3\%$. The shape of the pulse, and so the logic level, is carried by the low harmonics. The high harmonics contain almost no energy, but they are the ones that radiate well.
+
+\sol{6}{Paul et al.\ \S1.3}
+(a) $-30 + 107 = \SI{77}{dB\micro V}$. (b) $10^{40/20} = 100$, so \SI{100}{\micro A}. (c) $\SI{2}{mV/m} = \SI{2000}{\micro V/m}$ and $20\log_{10}2000 = \SI{66}{dB\micro V/m}$.
+\end{solutions}
 
 \end{document}

@@ -1,16 +1,21 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Lecture 10: Antennas II, Real Antennas and Cables'
+title: 'ENG3023 Electromagnetic Compatibility, Lecture 10: Antennas II, arrays and cables'
 info: |
-  ENG3023 Electromagnetic Compatibility (EMC). Lecture 10: the half-wave dipole; directivity, gain
-  and effective area; two-element arrays; differential- and common-mode radiation from cables; the
-  Friis transmission equation.
+  ENG3023 Electromagnetic Compatibility (EMC). Lecture 10: half-wave dipole, two-element array, the field of a
+  cable, common-mode current and how to reduce it, and the Friis equation.
   Hasan T Abbas, University of Glasgow.
 block: 6
+text: large
 lectureTag: 'ENG3023 · Lecture 10'
-parts: ['Half-Wave Dipole', 'Directivity and Gain', 'Arrays', 'Antennas in EMC']
+parts: ['Dipoles and arrays', 'Radiation from cables', 'Radio link and course summary']
+topics:
+  - ["half-wave dipole", "directivity, gain and effective area", "array of two elements"]
+  - ["differential-mode and common-mode current", "common-mode current of the USB cable", "connection of the cable shield", "ferrite on the cable", "evidence for a source", "design at the lowest cost"]
+  - ["Friis equation", "summary of the course"]
+board: "the array factor of two elements, and the common-mode current of the cable."
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -20,748 +25,895 @@ routerMode: hash
 preload: false
 fonts:
   provider: none
-exportFilename: ENG3023-Lecture-10-Antennas-Cables
+exportFilename: ENG3023-Lecture-10-Antennas-II
 layout: cover
+figure: figures/lecture10/cover.svg
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Antennas II: <span>Dipoles to Cables</span></h1>
+<h1 class="cv-title">Is the signal current the main source of cable radiation?</h1>
 
-<div class="cv-sub">Lecture 10: from the textbook dipole to the cable on your desk</div>
+<div class="cv-sub">Lecture 10: Antennas II, arrays and cables</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
-THE PLAN (50 minutes).
-Part 1, the half-wave dipole, 0:02 to 0:10 (P6-57).
-Part 2, directivity, gain and effective area, 0:10 to 0:18 (P6-58).
-Part 3, two-element arrays, 0:18 to 0:27 (P6-59, beam-steering exercise).
-Part 4, cables as antennas and the Friis equation, 0:27 to 0:47 (P6-60, cable exercise, P6-61).
-Close and course wrap-up, 0:47 to 0:50.
+OUTLINE (50 minutes). The example of this lecture is the current on the USB cable: the field that it produces, and two methods that reduce it to 6 dB below the limit.
+- 0:00 to 0:02  Learning outcomes, outline and introduction.
+- 0:02 to 0:08  Part 1, Dipoles and arrays: Half-wave dipole; directivity, gain and effective area; array of two elements.
+- 0:08 to 0:43  Part 2, Radiation from cables: Differential-mode and common-mode current; common-mode current of the USB cable; connection of the cable shield; ferrite on the cable; evidence for a source; design at the lowest cost.
+- 0:43 to 0:49  Part 3, Radio link and course summary: Friis equation; summary of the course.
+- 0:49 to 0:50  Next lecture, and questions.
+On the board: the array factor of two elements, and the common-mode current of the cable. The sheet "Board notes" has the lines to write.
+All currents and fields are rms values. If time runs short, show the slide on directivity, gain and effective area together with the Friis equation.
+Two parts have no single answer: the discussion of the cable and the board, and the design at the lowest cost. Let students speak first, and ask for the calculation behind each statement.
 -->
 
 ---
-glow: right
-clicks: 1
+glow: left
 ---
 
-<!-- active-learning -->
+<div class="eyebrow">Introduction</div>
 
-<div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
+# Learning outcomes
 
-<div class="eyebrow">Warm-up</div>
+After this lecture you will be able to:
 
-# Two Questions from Last Time
+<div class="outcomes">
 
-<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
-<div class="flex flex-col gap-5">
-<div class="try">
+- Define directivity, gain and effective area, and use them in the Friis equation
+- Explain the array factor of two elements
+- Distinguish differential-mode from common-mode current, and calculate the field of each
+- Calculate the effect of a ferrite on the common-mode current
+- Choose a change to a product from evidence, reduction and cost
 
-**1.** How does a short dipole's radiated power scale with its length?
-
-<div v-click="1" class="ans">
-
-As $(d\ell/\lambda)^2$: double the length, four times the power.
-
-</div>
-</div>
-<div class="try">
-
-**2.** Where does the near field give way to the far field?
-
-<div v-click="1" class="ans">
-
-Around $r = \lambda/2\pi$.
-
-</div>
-</div>
-</div>
-<div>
-
-<div class="label">Common questions</div>
-
-- Why do accelerated charges radiate but steady currents do not? *Only a change in velocity sends a kink out along the field lines.*
-- Why is $R_{rad}$ so small for a short wire? *It scales as $(d\ell/\lambda)^2$.*
-
-</div>
 </div>
 
 <!--
-Clock: first 3 minutes. Retrieval practice: students answer both on paper with no notes (2 min), then click to reveal.
-"You asked": replace these with the top two answers to last lecture's Menti question "What is still unclear?", one line of response each. The ones here are the usual sticking points.
+Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
+Read the outcomes aloud. The summary at the end returns to them.
 -->
 
 ---
 glow: right
 ---
 
-<div class="eyebrow">Today · Motivating Problem</div>
+<div class="eyebrow">Introduction</div>
 
-# From Elementary Dipoles to Real Antennas
+# Outline
 
-<div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
-<div>
-
-Lecture 9 developed the Hertzian dipole ($d\ell \ll \lambda$). Real antennas and cables are longer and carry non-uniform currents—yet superposition still applies: sum the delayed fields of short current elements along the conductor.
-
-Any conductor carrying current where its length is not negligible compared with $\lambda$ acts as an antenna—including **attached cables**.
-
-</div>
-<div>
-<div class="try" text-base>
-
-**Today's problem:** A product passes radiated-emissions testing standalone, then exceeds the limit by $8\ \text{dB}$ once a $1\ \text{m}$ USB cable is attached—with no internal circuit changes. **Why?**
-
-</div>
-<p class="say small" mt-5>Today: half-wave dipoles, directivity, arrays, and why <span class="mark">common-mode cable currents</span> dominate EMC emissions.</p>
-</div>
-</div>
+<Outline />
 
 <!--
-Clock 0:03 to 0:05 (2 min). Introduce the attached-cable compliance problem (resolved quantitatively in Part 4) and motivate superposition from short dipoles to real antennas.
+Within the first minutes. Name the three parts, and tell students which derivations are written on the board, so that they have paper ready.
 -->
 
 ---
-layout: section
-no: 1
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · Half-Wave Dipole</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Half a wavelength,<br><span text="[#E0A82E]">seventy-three ohms.</span>
-</h1>
-
----
-part: 1
-glow: left
----
-
-<div class="eyebrow">Half-Wave Dipole</div>
-
-# The Half-Wave Dipole
-
-<img :src="'figures/lecture10/halfwave.svg'" class="fig mt-1" style="height: 220px" alt="Left: a centre-fed dipole of total length lambda over 2 with a gold standing-wave current I = I0 cos k z, largest at the feed and zero at the ends. Right: E-plane power patterns: the half-wave dipole, red, is slightly narrower (78 degree half-power beamwidth) than the short dipole, dashed grey (90 degrees).">
-
-<div class="grid grid-cols-2 gap-10 mt-2">
-<div>
-
-Summing short elements with $I(z) = I_0\cos kz$:
-
-$$E_\theta = \frac{j60I_0}{r}\,\frac{\cos\left(\frac{\pi}{2}\cos\theta\right)}{\sin\theta}\,e^{-jkr}$$
-
-</div>
-<div>
-
-- $R_{rad} \approx 73\ \Omega$; input impedance $\approx 73 + j42.5\ \Omega$.
-- Shortened by a few per cent it becomes resonant ($X = 0$), close to $70\ \Omega$.
-- Half-power beamwidth $78^\circ$; directivity $1.64$.
-
-</div>
-</div>
-
-<!--
-Clock 0:02 to 0:06 (4 min). 73 ohm is a good match to 75 ohm cable, and tolerable on 50 ohm (Tutorial 2, Problem 2).
--->
-
----
-part: 1
-glow: left
+glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="45" label="predict" /></div>
+<div class="eyebrow">Introduction · Poll</div>
 
-<div class="eyebrow">Demo · Half-Wave Dipole · Predict</div>
+# Current on the USB cable
 
-# Trim the Dipole
-
-<div class="say small" mt-4 mr-32>
-
-A 30 cm wire dipole on the NanoVNA shows a dip in $S_{11}$ near 475 MHz. I cut 1 cm off each arm. The dip will:
-
+<div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-2 items-center">
+<div>
+<img :src="'figures/lecture10/cable-field.svg'" class="fig" style="height: 340px" alt="A metal enclosure with a circuit board that gives 19.5 dB microvolts per metre. A USB cable, 1 m long, hangs down from it with an unknown current. The test antenna, 3 m away, measures 48 dB microvolts per metre.">
 </div>
+<div>
 
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Move down', 'Move up about 7%', 'Move up about 25%', 'Stay put']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
+A USB cable, $1\ \text{m}$ long, leaves the enclosure.
 
-Resonance sits near $\ell = \lambda/2$: $f \approx 0.95\,c/2\ell \approx 475$ MHz for 30 cm. $f \propto 1/\ell$, so 28 cm gives about 510 MHz.
+**Estimate the current that produces $48\ \text{dB}\mu\text{V/m}$ at $3\ \text{m}$.**
 
-At resonance $Z_{in} \approx 73\ \Omega$, so in 50 Ω the dip bottoms out near $-14$ dB.
-
+<div class="mt-4">
+<Predict :mono="false" :options="['40 mA', '1 mA', '40 µA']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
 </div>
 </div>
 
 <!--
-Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: NanoVNA, 30 cm wire dipole on SMA with a ferrite on the cable, side cutters; sweep 300 to 700 MHz. 3 minutes. Point cut ends down. Fallback: a pre-cut 28 cm dipole.
-To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
--->
-
----
-layout: video
-part: 1
-video: /videos/part6/P6-57-HalfWaveDipole-Blender.mp4
-vtitle: The half-wave dipole
----
-
-<div class="eyebrow">Half-Wave Dipole</div>
-
-# Many Short Elements, One Pattern
-
-::right::
-
-<div class="label">Idea</div>
-
-A half-wave dipole carries a standing wave of current, largest at the feed and zero at the ends. Treating it as many short elements, each with its own current and path phase, and adding their fields gives a power pattern sharper than one short element: beamwidth $78^\circ$, input resistance about $73\ \Omega$.
-
-<div class="label">Learning outcome</div>
-
-Build the field of a real antenna by superposing Hertzian dipoles.
-
-<!--
-Clock 0:06 to 0:10 (4 min including discussion).
+Clock 0:01 to 0:02 (1 min).
+Poll by show of hands and write the numbers on the board. Do not click yet; the class calculates the current in the second part.
+Lecture 9 gives the method: 60 pi I l over lambda r.
+48 dB microvolts per metre is 251 microvolts per metre, 2.5 times the limit. The target is 6 dB below the limit, at 34.
 -->
 
 ---
 layout: section
-no: 2
+part: 1
+colour: green
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · Directivity and Gain</div>
+# Dipoles and arrays
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Where does the power go,<br><span text="[#E0A82E]">and how much is lost?</span>
-</h1>
+<!--
+Section slide, a few seconds. Antennas longer than the short wire of Lecture 9, and two antennas together.
+-->
+
+---
+part: 1
+glow: left
+---
+
+<div class="eyebrow">Dipoles and arrays</div>
+
+# The half-wave dipole
+
+<div>
+<img :src="'figures/lecture10/halfwave.svg'" class="fig" style="height: 192px" alt="Left: a half-wave dipole, fed at the centre. The current is largest at the feed and zero at the ends. Right: its power pattern has a half-power beamwidth of 78 degrees, compared with 90 degrees for a short dipole.">
+</div>
+
+<div class="mt-4">
+
+| Antenna | Radiation resistance |
+|---|---|
+| Trace of $15\ \text{cm}$ at $30\ \text{MHz}$ (Lecture 9) | $0.18\ \Omega$ |
+| Half-wave dipole | $73\ \Omega$ |
+
+</div>
+
+<div class="mt-4">
+
+A cable of $1\ \text{m}$ is half a wavelength long at $150\ \text{MHz}$, where it can radiate efficiently.
+
+</div>
+
+<!--
+Clock 0:02 to 0:04 (2 min).
+The current is zero at the open ends, I0 cos kz. The fields of all short elements add up to cos(pi/2 cos theta) / sin theta. The integral is in the handout.
+Input impedance 73 + j42.5 ohm; a slightly shorter dipole, about 0.48 wavelengths, has no reactance. Directivity 1.64, or 2.15 dBi; a short dipole has 1.5.
+A cable is not designed as an antenna, but at some frequency it has the right length to be one.
+If time allows, show it on the network analyser: 1 cm less on each arm moves the minimum of S11 from about 475 to 510 MHz.
+-->
+
+---
+part: 1
+glow: right
+clicks: 3
+---
+
+<div class="eyebrow">Dipoles and arrays</div>
+
+# Directivity, gain and effective area
+
+<div class="deriv mt-3">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$D = \frac{S_{\text{max}}}{P_{\text{rad}}/(4\pi r^2)}$$
+
+</div>
+<div class="dwhy">
+
+**Directivity:** compared with equal radiation in all directions
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$G = \frac{R_r}{R_r + R_{\text{loss}}}\,D$$
+
+</div>
+<div class="dwhy">
+
+**Gain:** includes the loss, given in $\text{dBi}$
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$A_e = \frac{\lambda^2}{4\pi}\,G$$
+
+</div>
+<div class="dwhy">
+
+**Effective area:** received power divided by power density
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:04 to 0:05 (1 min).
+An antenna is passive. A high gain sends more of the same power in one direction, and less in the others.
+The effective area is used in the Friis equation at the end of the lecture. The relation between gain and effective area holds for every antenna, large or small.
+-->
+
+---
+part: 1
+glow: left
+clicks: 3
+---
+
+<div class="eyebrow">Dipoles and arrays · On the board</div>
+
+# Array of two elements
+
+<div class="mt-1">
+
+Two equal elements, a distance $d$ apart. Their currents differ in phase by $\alpha$. **Find:** the total field far away.
+
+</div>
+
+<div class="deriv mt-1">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$E = E_0\!\left(\frac{e^{-jkR_1}}{R_1}\,e^{+j\alpha/2} + \frac{e^{-jkR_2}}{R_2}\,e^{-j\alpha/2}\right)$$
+
+</div>
+<div class="dwhy">
+
+**1. Superposition** of the two far fields
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$R_{1,2} \approx r \mp \frac{d}{2}\cos\theta$$
+
+</div>
+<div class="dwhy">
+
+**2. Far away** the path difference matters only in the phase
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$E = E_{\text{single}} \times 2\cos\!\left(\frac{kd\cos\theta + \alpha}{2}\right)$$
+
+</div>
+<div class="dwhy">
+
+**3. Array factor:** between $0$ and $2$
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:05 to 0:08 (3 min).
+On the board (3 min): draw the two elements a distance d apart and two parallel rays at the angle theta. Mark the path difference d cos(theta). Lines 1 and 2 are on the slide. Write only line 3: the sum of the two exponentials is 2 cos. The full derivation is in the handout.
+Then two checks at theta = 90 degrees: alpha = 0 gives 2, alpha = pi gives 0. The video on beam steering is after the closing slide.
+Stop at line 2. The difference between R1 and R2 is far too small to change the amplitude, but half a wavelength changes the sign of the field. That is why it stays in the phase.
+Line 3 is general: a pattern is the pattern of one element times the array factor.
+Ask: which alpha makes the two fields cancel when the elements are very close? Alpha equal to pi. That is the pair of currents from Lecture 9.
+-->
+
+---
+layout: section
+part: 2
+colour: cyan
+chrome: false
+---
+
+# Radiation from cables
+
+<!--
+Section slide, a few seconds. The path that explains our measurement, and how to reduce it.
+-->
 
 ---
 part: 2
 glow: right
 ---
 
-<div class="eyebrow">Directivity and Gain</div>
+<div class="eyebrow">Radiation from cables</div>
 
-# Describing Any Antenna
+# Signal current, or differential mode
 
-<div class="grid grid-cols-[1.25fr_1fr] gap-8 mt-4">
+<div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
+<CableModes />
 <div>
 
-**Radiation intensity** (power per steradian): $U = r^2\langle S\rangle$
+The signal goes out on one wire and returns on the other, $1\ \text{mm}$ away.
 
-**Directivity**: the peak compared with an isotropic source of the same total power
+$$E_D = \frac{60\pi\,I_D\,\ell}{\lambda r} \times \frac{2\pi s}{\lambda}$$
 
-$$D = \frac{4\pi U_{max}}{P_{rad}}$$
-
-**Gain** includes losses: $G = e_{rad}D$, with $e_{rad} = \dfrac{R_{rad}}{R_{rad} + R_{loss}}$
-
-**Effective area**: $A_e = \dfrac{G\lambda^2}{4\pi}$
+The second factor is $0.0006$ at $30\ \text{MHz}$.
 
 </div>
-<div class="compact">
+</div>
 
-| Antenna | $D$ | dBi | HPBW |
+<!--
+Clock 0:08 to 0:10 (2 min).
+This is Lecture 9 again, with a cable instead of a trace: alpha is pi, and only the phase difference ks is left.
+Follow the dots: the two currents run in opposite directions.
+-->
+
+---
+part: 2
+glow: left
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Radiation from cables · Poll</div>
+
+# Common-mode current
+
+<div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
+<CableModes common :ask="$clicks < 1" />
+<div>
+
+Now both wires carry current in the same direction. **Compared with one wire, the field at the antenna is**
+
+<div class="mt-3">
+<Predict :mono="false" :options="['zero', 'the same', 'twice as large']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
+
+<div v-click="1" class="mt-4">
+
+$$E_C = \frac{60\pi\,I_C\,\ell}{\lambda r}$$
+
+$I_C$ is the **total** current. There is no small factor.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:10 to 0:12 (2 min).
+Poll, then click. Now alpha is zero and the array factor is 2.
+Ask where this current returns. Not in the cable: it returns through the capacitance to the surroundings (displacement current, Lecture 2).
+A ferrite ring clamped round the cable measures the total current (Ampère, Lecture 2). It does not see the signal.
+Paul et al. write the formula with the current of one wire. Then the constant is twice as large.
+-->
+
+---
+part: 2
+glow: right
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Radiation from cables · In pairs, 3 minutes</div>
+
+# Exercise: common-mode current on the cable
+
+<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4 items-start">
+<div class="try" text-lg>
+
+${\ell = 1\ \text{m}}$, ${s = 1\ \text{mm}}$, ${r = 3\ \text{m}}$, ${\lambda = 10\ \text{m}}$
+
+**1.** The signal current is $1\ \text{mA}$. Find its field $E_D$.
+
+**2.** We measured $251\ \mu\text{V/m}$. Which $I_C$ gives this field?
+
+</div>
+<div v-click="1" text-lg>
+
+**1.** One wire: $\dfrac{188.5 \times 10^{-3} \times 1}{10 \times 3} = 6.3\ \text{mV/m}$
+
+times $6.3\times 10^{-4}$: $3.9\ \mu\text{V/m}$, or $12\ \text{dB}\mu\text{V/m}$
+
+**2.** $I_C = \dfrac{251\times 10^{-6} \times 30}{188.5} =$ $40\ \mu\text{A}$
+
+This is $25$ times smaller than the signal current.
+
+</div>
+</div>
+
+<!--
+Clock 0:12 to 0:16 (4 min): 3 in pairs, 1 together.
+On the board (the last 2 min): solve question 2 with the class. Write E = 60 pi I l / (lambda r), solve for I, and put in 251 microvolts per metre: 40 microamperes.
+The signal in the cable is 28 dB below the limit. The common-mode current alone explains the measurement.
+Go back to the poll: 40 microamperes, 20 on each wire. The radiated field depends on the current and on the distance to its return, not on the current alone.
+Two simplifications: the current is taken as constant along the cable, and the product as small. The result is good enough to choose a method, and the test then confirms it.
+-->
+
+---
+part: 2
+glow: right
+---
+
+<div class="eyebrow">Radiation from cables</div>
+
+# Source of the common-mode current
+
+<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-3 items-center">
+<div>
+<img :src="'figures/lecture10/cable-drive.svg'" class="fig" style="height: 265px" alt="A circuit board inside a metal enclosure. A noise voltage of 6 mV in the board ground drives a current along the USB cable. The current returns through the capacitance between the cable and the floor, walls and other equipment.">
+</div>
+<div>
+
+A noise voltage on the board ground drives the whole cable. The impedance of this circuit is about $150\ \Omega$:
+
+$$40\ \mu\text{A} \times 150\ \Omega = 6\ \text{mV}$$
+
+</div>
+</div>
+
+<div class="dcheck mt-5">
+
+**For comparison:** Ott measured $15\ \text{mV}$ across a solid ground plane, and $75\ \text{mV}$ with a slot in it.
+
+</div>
+
+<!--
+Clock 0:16 to 0:18 (2 min).
+This slide uses results of five earlier lectures: the clock (1), the displacement current (2), the inductance of the ground (3), the return current (7) and the radiation of a wire (9).
+The values of Ott are from his own test board with a fast pulse, not from our product (Ott, section 16.3). They show that a few millivolts are a typical value.
+150 ohm is a typical value for a cable above a floor. The immunity standard IEC 61000-4-6 uses the same number.
+Reading: Ott section 12.3; Paul et al. Ch. 8, section 8.1.
+-->
+
+---
+part: 2
+glow: left
+---
+
+<div class="eyebrow">Radiation from cables · Method 1</div>
+
+# Connection of the cable shield
+
+<div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-1 items-center">
+<div>
+<img :src="'figures/lecture10/shield-bond.svg'" class="fig" style="height: 365px" alt="Top: the cable shield passes through the wall and is joined to the board by a wire. The current flows on the outside of the shield. Bottom: the shield is clamped to the wall all round. The current returns to the board inside the enclosure.">
+</div>
+<div>
+
+**A wire to the board** (a pigtail) lets the noise drive the outside of the shield.
+
+**A clamp all round** makes the shield a part of the enclosure. The current returns **inside**.
+
+</div>
+</div>
+
+<!--
+Clock 0:18 to 0:20 (2 min).
+At 30 MHz a wire of 20 nH has a reactance of 3.8 ohm, so it is not a good ground connection.
+This reduces the common-mode current at its source, and it costs little if it is planned early: a USB connector with a metal shell that touches the enclosure on all sides.
+It works because of the skin effect (Lecture 5): at 30 MHz the current on the inner side of the metal and the current on the outer side are separate.
+In our product the connector sits on the board and does not touch the enclosure, so this needs a new mechanical part.
+-->
+
+---
+part: 2
+glow: right
+clicks: 2
+class: task
+---
+
+<div class="eyebrow">Radiation from cables · Method 2 · On your own, 2 minutes</div>
+
+# Exercise: ferrite on the cable
+
+<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-3 items-center">
+<div>
+<img :src="'figures/lecture10/ferrite-impedance.svg'" class="fig" style="height: 300px" alt="Impedance of a clip-on ferrite from 1 MHz to 1 GHz. It rises to 150 ohms at 30 MHz and about 210 ohms at 100 MHz. Above about 20 MHz the resistance is larger than the reactance.">
+</div>
+<div>
+<div class="try" text-lg>
+
+The ferrite adds $150\ \Omega$. With $N$ turns it adds $N^2$ times as much. **Find the current from $6\ \text{mV}$, and the level.**
+
+</div>
+<div class="mt-4">
+
+| | Impedance | $I_C$ | Level |
 |---|---|---|---|
-| Isotropic (reference) | $1$ | $0$ | – |
-| Short dipole | $1.5$ | $1.76$ | $90^\circ$ |
-| Half-wave dipole | $1.64$ | $2.15$ | $78^\circ$ |
-
-<div class="say small mt-4">
-
-For the short dipole, $U \propto \sin^2\theta$ and $\oint\sin^2\theta\,d\Omega = 8\pi/3$, so $D = 4\pi/(8\pi/3) = 1.5$.
+| None | $150\ \Omega$ | $40\ \mu\text{A}$ | $48$ |
+| One turn | $300\ \Omega$ | <span v-click="1">$20\ \mu\text{A}$</span> | <span v-click="1">$42$</span> |
+| **Two turns** | $750\ \Omega$ | <span v-click="2">$8\ \mu\text{A}$</span> | <span v-click="2">$34$</span> |
 
 </div>
+
 </div>
 </div>
 
 <!--
-Clock 0:10 to 0:14 (4 min). EIRP = Pt Gt is the figure that regulators limit.
+Clock 0:20 to 0:23 (3 min): 2 alone, 1 together.
+Levels are in dB microvolts per metre at 3 m. Half the current is 6 dB less; a fifth is 14 dB less.
+The signal is not changed: its two currents are opposite and their magnetic fields cancel in the core.
+Above 20 MHz the core is mainly a resistance. It converts the noise into heat.
+We add the magnitudes, which is slightly optimistic. With the phase, one pass gives 5.7 dB and two turns 13.8 dB. N squared is the ideal value; the capacitance between the turns reduces it at high frequencies.
+A ferrite helps only if its impedance is large compared with the 150 ohm of the circuit.
+Reading: Paul et al. Ch. 5, sections 5.8 and 5.9; Ott section 5.7.
 -->
 
 ---
-layout: video
 part: 2
-video: /videos/part6/P6-58-Directivity.mp4
-vtitle: Directivity
+glow: left
+clicks: 1
+class: task
 ---
 
-<div class="eyebrow">Directivity and Gain</div>
+<div class="eyebrow">Radiation from cables · Poll</div>
 
-# Peak Against Average
+# Experiment: ferrite on a USB cable
 
-::right::
+<div class="mt-3">
 
-<div class="label">Idea</div>
+A small power converter runs from a $1\ \text{m}$ USB cable. A spectrum analyser with a whip antenna stands $30\ \text{cm}$ away.
 
-The normalised power pattern of a short dipole is compared with an isotropic antenna radiating the same total power, which would sit at the average level everywhere. The ratio at the peak is the directivity: $1.5$ for the short dipole, $1.64$ for the half-wave dipole. Gain also counts losses: $G = e_{rad}D$.
+</div>
 
-<div class="label">Learning outcome</div>
+<div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-5 items-start">
+<div>
+<div class="label">The highest peak</div>
+<div class="mt-3">
+<Predict :mono="false" :options="['stays the same', 'falls by 5 to 15 dB', 'disappears']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
+</div>
+<div text-lg>
+<div class="try">
 
-Compute directivity from a pattern and distinguish it from gain.
+**Write down the highest peak**
+
+no ferrite: ______ dBm
+
+ferrite at the converter: ______ dBm
+
+ferrite in the middle: ______ dBm
+
+two ferrites at the converter: ______ dBm
+
+</div>
+<div v-click="1" class="mt-3">
+
+A ferrite reduces the current, but does not remove it. The second one adds less than the first.
+
+</div>
+</div>
+</div>
 
 <!--
-Clock 0:14 to 0:18 (4 min).
+Clock 0:23 to 0:29 (6 min).
+Poll first (1 min), then measure without and with the ferrite.
+Kit: Adafruit 4683 converter board (3.3 V output) on a 1 m USB cable from a sealed commercial charger, load of three 200 ohm resistors in parallel; tinySA with its whip parallel to the cable; Würth 74271111 clip-on ferrite.
+Settings: 30 to 300 MHz, RBW 100 kHz, maximum hold for 10 s. Store the first trace, clip the ferrite about 5 cm from the converter, clear and measure again.
+Expected: the broad peaks fall by 5 to 15 dB. In the middle of the cable the ferrite usually helps less, because the current is not the same everywhere on the cable.
+Two ferrites: in the model of the last exercise the first one gives 6 dB, and the second one only 3.5 dB more, because the impedances add in one circuit: 150, 300, 450 ohm. The design task uses this result. If the core has room, a second turn through one ferrite is better, because its impedance grows with the square of the turns.
+This is also the fastest test in a laboratory: if a ferrite on one cable changes the result, that cable radiates.
+-->
+
+---
+part: 2
+glow: left
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Radiation from cables · In pairs, 3 minutes</div>
+
+# Discussion: the cable or the board
+
+<div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-start">
+<div text-lg>
+
+**1.** On another product, a ferrite with one turn halves the current on the cable. The reading falls only from $48$ to $47\ \text{dB}\mu\text{V/m}$. Assume that two fields add in phase:
+
+$$\begin{aligned}E_{\text{cable}} + E_{\text{other}} &= 251\ \mu\text{V/m}\\ \tfrac12 E_{\text{cable}} + E_{\text{other}} &= 224\ \mu\text{V/m}\end{aligned}$$
+
+Which part is larger?
+
+<div v-click="1" class="ans">
+
+$E_{\text{cable}} = 54$ and $E_{\text{other}} = 197\ \mu\text{V/m}$
+
+</div>
+</div>
+<div text-lg>
+
+**2.** On **our** product the ferrite helps as expected.
+
+**Engineer A:** keep the ferrite. The product passes this week, and the cost is known.
+
+**Engineer B:** the source is the noise voltage on the board. Repair the board, or the next cable will radiate again.
+
+Which statement can you support? Write your **claim**, the **evidence** that you have, and the evidence that is still missing.
+
+</div>
+</div>
+
+<!--
+Clock 0:29 to 0:33 (4 min): 3 in pairs, 1 to collect the claims.
+Click after about one minute. Here the cable is not the main source, although the ferrite works. A repair without this test would have been the wrong repair.
+Both statements are common in industry. A is often right for a product that is already in production, B for the next version.
+Students who need a start: who chooses the cable after the product is sold?
+Evidence that is still missing on our product: a measurement with another cable, with the cable removed, and with a different clock frequency.
+Collect one argument for each statement before the next slide.
+-->
+
+---
+part: 2
+glow: right
+clicks: 1
+---
+
+<div class="eyebrow">Radiation from cables · Discussion</div>
+
+# Evidence for the source of a signal
+
+<div class="mt-3" text-lg>
+
+**In research:** the Parkes radio telescope in Australia recorded short signals that looked like pulses from space, but came from the ground. Petroff and co-workers found the source.
+
+</div>
+<div class="rows-ten mt-3">
+
+| Step | Result |
+|---|---|
+| **Observe:** a second receiver near the telescope | Emission near $2.4\ \text{GHz}$ at the same times |
+| **Test 1:** cook with a microwave oven, and wait until the oven has finished | No signal |
+| **Test 2:** open the door while the oven runs | Signals in about half of the attempts |
+
+</div>
+<div v-click="1" class="mt-4" text-lg>
+
+The oven was the source. The second test is important: the authors could **switch the signal on**. A ferrite does the same for a cable: it is a test before it is a repair.
+
+**Open point:** the test shows **one** source. What would show that it is the **only** one?
+
+</div>
+
+<div class="footnote mt-3">
+
+E. Petroff et al., *Mon. Not. R. Astron. Soc.* 451, 3933 (2015)
+
+</div>
+
+<!--
+Clock 0:33 to 0:35 (2 min).
+These signals were called perytons. The telescope observed at 1.4 GHz, and the emission at this frequency appeared when the magnetron was shut down by the open door.
+The test on 17 March 2015 gave three signals, and six more with a second oven.
+Click for the conclusion. Then return to both statements of the discussion: which test on our product switches the emission on and off?
+Open point: in general a test cannot show this. It can only show that no signal remains when the known source is absent, for a time that is long enough. The authors also calculated that the ovens on the site could not have caused one well-known burst from 2001. That signal therefore needed another explanation.
+-->
+
+---
+part: 2
+glow: left
+class: task
+---
+
+<div class="eyebrow">Radiation from cables · Design, in pairs, 4 minutes</div>
+
+# Design task: 14 dB at the lowest cost
+
+<div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-start">
+<div>
+<div class="rows-ten">
+
+| Change | Effect | Per unit | Once |
+|---|---|---|---|
+| Ferrite, one turn | $+150\ \Omega$ | £0.60 | – |
+| Ferrite, two turns | $+600\ \Omega$ | £0.80 | – |
+| Choke at the connector | $+90\ \Omega$ | £0.10 | £4000 |
+| Slower clock edges | $-5.5\ \text{dB}$ | £0.01 | £4000 |
+| Shield clamped to the wall | $-15\ \text{dB}$ | £0.20 | £15 000 |
+
+</div>
+<div class="mt-3" text-lg>
+
+The cable circuit has $150\ \Omega$. Choke and slower edges need **one** new board, £4000 together.
+
+**Lower the field by $14\ \text{dB}$ at the lowest cost per unit,** for $1000$ and for $100\,000$ units.
+
+</div>
+</div>
+<div class="try" text-lg>
+
+**Write down**
+
+**1.** your change or combination
+
+**2.** the reduction in decibels
+
+**3.** the cost per unit for both numbers
+
+**4.** the value in the table that you would check first
+
+<div class="mt-6">
+
+**Three ways to begin:** one large change, several small changes, or a product without this cable.
+
+</div>
+</div>
+</div>
+
+<div class="footnote mt-3">
+
+All prices, and the effect of the clamped shield, are assumed for this exercise.
+
+</div>
+
+<!--
+Clock 0:35 to 0:40 (5 min): 1 to explain, 4 in pairs.
+There is no single answer. Accept any design that has a calculation or a clear reason.
+Say clearly that the prices are assumed. Real prices depend on the supplier and on the quantity.
+Impedances add first, and then we take decibels: 20 log((150 + added)/150).
+Walk round and look for designs that differ. Choose three for the board: one for a small series, one for a large series, and one combination.
+If a pair is stuck: calculate the cost of the clamped shield for 1000 units, and then for 100 000.
+-->
+
+---
+part: 2
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">Radiation from cables</div>
+
+# Comparison of designs
+
+<div class="rows-ten mt-3">
+
+| | Change | Reduction | $1000$ units | $100\,000$ units |
+|---|---|---|---|---|
+| **1** | Ferrite, two turns | $14\ \text{dB}$ | **£0.80** | £0.80 |
+| **2** | Shield clamped to the wall | $15\ \text{dB}$ | £15.20 | **£0.35** |
+| **3** | Slower edges, choke, ferrite with one turn | $14\ \text{dB}$ | £4.71 | £0.75 |
+| **4** | Slower edges and choke | $10\ \text{dB}$ | £4.11 | £0.15 |
+| **5** | A radio link and a battery, no cable | All of it | Higher | Higher |
+
+</div>
+
+<div v-click="1" class="mt-3" text-lg>
+
+**From the calculation:** above $25\,000$ units the clamped shield costs less than the ferrite. For $100\,000$ units design 4 costs least, but it misses the requirement by $4\ \text{dB}$. Would you accept a smaller margin?
+
+</div>
+<div v-click="2" class="mt-2" text-lg>
+
+**To discuss:** which costs are **not** in the table?
+
+</div>
+
+<!--
+Clock 0:40 to 0:43 (3 min).
+Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
+Break-even of designs 1 and 2: 15 000 / (0.80 - 0.20) = 25 000 units.
+Design 3: the choke and one turn give 150 + 90 + 150 = 390 ohm, 8.3 dB, and the slower edges 5.5 dB, together 13.8 dB. The separate values, 4.1 and 6 dB, do not add, because both are in the same circuit.
+Design 4: 5.5 + 4.1 = 9.6 dB. The level is 38.4, which is below the limit with a margin of 1.6 dB. Lecture 1 explains why we want 6 dB.
+Costs that are not in the table: a customer who removes the ferrite or uses another cable, a second test, the time until the sale, the material and its recycling, and a product that disturbs a neighbour.
+Ask for one sentence of reflection: which part of your design came from the calculation, and which part did not?
 -->
 
 ---
 layout: section
-no: 3
+part: 3
+colour: pink
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · Arrays</div>
+# Radio link and course summary
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Two sources,<br><span text="[#E0A82E]">one steerable beam.</span>
-</h1>
+<!--
+Section slide, a few seconds. The received power of a radio, and a review of the ten lectures.
+-->
+
+---
+part: 3
+glow: left
+clicks: 3
+---
+
+<div class="eyebrow">Radio link and course summary</div>
+
+# The Friis equation
+
+<div class="grid grid-cols-[0.95fr_1.3fr] gap-9 mt-2 items-center">
+<div>
+<img :src="'figures/lecture10/friis.svg'" class="fig" style="height: 205px" alt="A transmitting antenna with power P t and gain G t, and a receiving antenna at the distance r with gain G r and effective area A e.">
+</div>
+<div class="deriv stack">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$P_r = \underbrace{\frac{P_t\,G_t}{4\pi r^2}}_{\text{power density}} \times \underbrace{\frac{\lambda^2}{4\pi}\,G_r}_{A_e}$$
+
+</div>
+<div class="dwhy">
+
+**1. Density times effective area**
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$P_r = P_t + G_t + G_r - 20\log_{10}\frac{4\pi r}{\lambda}$$
+
+</div>
+<div class="dwhy">
+
+**2. In decibels:** the last term is the path loss
+
+</div>
+</div>
+</div>
+</div>
+
+<div v-click="3" class="dcheck mt-3">
+
+**Our radio:** $10\ \text{dBm}$, antennas of $0\ \text{dBi}$, $20\ \text{m}$. The path loss is $66\ \text{dB}$, so $P_r = -56\ \text{dBm}$.
+
+</div>
+
+<!--
+Clock 0:43 to 0:46 (3 min).
+The same equation gives the wanted signal of a radio and the interference from a transmitter.
+Without the matching network of Lecture 8, 38% of the power is reflected, which costs 2.1 dB more. The full equation has a factor 1 minus |Gamma| squared for each antenna.
+Twice the distance costs 6 dB. Walls and people cost 3 to 20 dB more, so the free-space value is the best case.
+Try it: read the signal strength on a phone at 1, 2, 4 and 8 m from an access point.
+-->
 
 ---
 part: 3
 glow: left
 ---
 
-<div class="eyebrow">Arrays</div>
+<div class="eyebrow">Lecture 10</div>
 
-# The Two-Element Array
+# Summary
 
-<div class="grid grid-cols-2 gap-10 mt-4">
-<div>
+<div class="answer">
 
-Two identical elements a distance $d$ apart, the second fed with a phase lead $\alpha$. Towards a distant point at angle $\phi$ from the array axis their contributions differ in phase by
-
-$$\psi = kd\cos\phi + \alpha$$
-
-and the total field is the element pattern times the **array factor**
-
-$$|AF| = \left|2\cos\frac{\psi}{2}\right|$$
+**Is the signal current the main source of cable radiation?** No. The common-mode current is, although it is $25$ times smaller than the signal current.
 
 </div>
-<div>
 
-- **Pattern multiplication**: element pattern $\times$ array factor.
-- Maxima where $\psi = 0$; nulls where $\psi = \pm\pi$.
-- $d = \lambda/2$, $\alpha = 0$: **broadside** beams, nulls along the axis.
-- $d = \lambda/2$, $\alpha = \pi$: **endfire**, beams along the axis.
-- Changing $\alpha$ electronically swings the beam: a phased array.
+<div class="recap">
 
-</div>
+| Part | Main result |
+|---|---|
+| Dipoles and arrays | A half-wave dipole has a radiation resistance of $73\ \Omega$. The array factor of two elements is $2\cos\!\left(\frac{kd\cos\theta + \alpha}{2}\right)$. |
+| Radiation from cables | A common-mode current of $40\ \mu\text{A}$ gives $48\ \text{dB}\mu\text{V/m}$. A ferrite with two turns reduces the level to $34$, which is $6\ \text{dB}$ below the limit. |
+| Radio link | In decibels, $P_r = P_t + G_t + G_r - 20\log_{10}(4\pi r/\lambda)$. |
+
 </div>
 
 <!--
-Clock 0:18 to 0:21 (3 min).
--->
-
----
-layout: video
-part: 3
-video: /videos/part6/P6-59-TwoElementArray-Blender.mp4
-vtitle: Two-element array
----
-
-<div class="eyebrow">Arrays</div>
-
-# Adding Two Phasors
-
-::right::
-
-<div class="label">Idea</div>
-
-Two equal sources half a wavelength apart, seen from a distant point at angle $\phi$. Each contributes a phasor; their phases differ by $\psi = kd\cos\phi + \alpha$. The length of the sum traces the array factor. Feeding one element with a phase shift swings the beam round.
-
-<div class="label">Learning outcome</div>
-
-Predict the beam and null directions of a two-element array.
-
-<!--
-Clock 0:21 to 0:23 (2 min).
+Clock 0:46 to 0:47 (1 min).
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
+The next slide is the summary of all ten lectures.
 -->
 
 ---
 part: 3
 glow: right
-clicks: 1
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+<div class="eyebrow">Radio link and course summary</div>
 
-<div class="eyebrow">Arrays · Exercise</div>
+# Summary of the course
 
-# Steering the Beam
+<div class="rows-ten">
 
-<div class="grid grid-cols-2 gap-10 mt-4">
-<div>
+| Lecture | Topic | Result for the example product |
+|---|---|---|
+| **1** | Introduction to EMC | Third harmonic of the clock, $2.5$ times the limit |
+| **2** | Maxwell's equations, integral form | $2.2\ \text{V}$ in the sensor lead, $0.2\ \text{V}$ if twisted |
+| **3** | Maxwell's equations, point form | $23\ \Omega$ for a $15\ \text{cm}$ trace at $30\ \text{MHz}$ |
+| **4** | Plane waves | $3\ \text{nW}$ radiated power at the limit |
+| **5** | Lossy media | $15.5\ \mu\text{m}$ skin depth in aluminium |
+| **6** | Reflection and shielding | $650\ \text{dB}$ for the wall, $34\ \text{dB}$ for the slot |
+| **7** | Boundary value problems | $80\%$ of the return current within $4.8\ \text{mm}$ |
+| **8** | Smith chart and matching | Two components remove a reflection of $38\%$ |
+| **9** | Antennas I | $19.5\ \text{dB}\mu\text{V/m}$ from the board |
+| **10** | Antennas II | $48\ \text{dB}\mu\text{V/m}$ from the cable, $34$ with a ferrite |
 
-Two elements are $\lambda/2$ apart.
-
-1. With $\alpha = 0$, where are the maxima and nulls?
-2. What phase $\alpha$ points the main beam at $\phi = 60^\circ$?
-
-</div>
-<div v-click="1">
-
-$kd = \pi$, so $\psi = \pi\cos\phi + \alpha$.
-
-With $\alpha = 0$: maxima at $\psi = 0$, $\phi = 90^\circ$ (broadside); nulls at $\psi = \pm\pi$, $\phi = 0^\circ$ and $180^\circ$.
-
-For a beam at $60^\circ$: $\psi = 0 \Rightarrow \alpha = -\pi\cos60^\circ = -90^\circ$, a $90^\circ$ phase lag on the second element.
-
-</div>
 </div>
 
 <!--
-Clock 0:23 to 0:27 (4 min).
--->
-
----
-layout: section
-no: 4
-chrome: false
----
-
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · Antennas in EMC</div>
-
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Microamps on a cable<br><span text="[#E0A82E]">fail the test.</span>
-</h1>
-
----
-part: 4
-glow: left
----
-
-<div class="eyebrow">Antennas in EMC</div>
-
-# Differential- and Common-Mode Currents
-
-<img :src="'figures/lecture10/cm-dm.svg'" class="fig mt-1" style="height: 230px" alt="Top: a two-wire cable between a source and a load carries differential-mode current, equal and opposite on the two wires; their fields nearly cancel, and the residual grows as f squared times length times spacing. Bottom: a common-mode current flows the same way on both wires and returns through stray capacitance to ground; the fields add, growing as f times length.">
-
-<div class="say small mt-2">
-
-Worst-case far fields of an electrically short two-wire cable of length $L$ and spacing $s$, at distance $d$ (Paul):
-
-</div>
-
-<div class="grid grid-cols-2 gap-10">
-<div>
-
-$$|E_D| = 1.32\times10^{-14}\,\frac{|I_D|f^2Ls}{d}$$
-
-</div>
-<div>
-
-$$|E_C| = 1.26\times10^{-6}\,\frac{|I_C|fL}{d}$$
-
-</div>
-</div>
-
-<!--
-Clock 0:27 to 0:31 (4 min). These follow from two Hertzian dipoles with the currents opposite (DM, the image idea of Lecture 7) or in phase (CM).
--->
-
----
-part: 4
-glow: right
-clicks: 1
----
-
-<div class="cues"><span class="cue">Vote by hand</span><Countdown :seconds="30" label="commit" /></div>
-
-<div class="eyebrow">Antennas in EMC</div>
-
-# Predict: Halving the Wire Spacing
-
-<div class="say small" mt-6>
-
-You move the two conductors of a cable **twice as close together** (halving $s$), without changing $I_D$ or $I_C$. Which radiated field drops by 6 dB?
-
-</div>
-
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Differential mode only', 'Common mode only', 'Both modes equally', 'Neither mode']" :answer="0" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-Only **differential mode** ($|E_D| \propto s$). Common-mode current flows in the same direction on both conductors, so $|E_C| \propto I_C f L/d$ does **not** depend on $s$—tighter spacing or twisting alone will not suppress common-mode radiation.
-
-</div>
-</div>
-
-<!--
-Clock 0:31 to 0:33 (2 min). Drives home why a ferrite choke or chassis bond is needed for common-mode failures.
--->
-
----
-part: 4
-glow: left
-clicks: 1
----
-
-<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
-
-<div class="eyebrow">Demo · Common Mode · Predict</div>
-
-# Clip On a Ferrite
-
-<div class="say small" mt-4 mr-32>
-
-A spectrum analyser 30 cm from a 1 m USB cable powering an active digital board. Clipping a ferrite choke onto the cable reduces the emission peak by approximately:
-
-</div>
-
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['1 dB', '10 dB', '40 dB']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-Typically 5 to 15 dB from 30 to 300 MHz. The ferrite adds series impedance to the **common-mode** current only; the differential signal current passes untouched.
-
-Common-mode current flows the same way on both wires, so its fields add: microamps on a 1 m cable can fail a test.
-
-</div>
-</div>
-
-<!--
-Live demo, about 8 minutes, run as predict, observe, explain: vote on Menti (1 min); if 30 to 70 percent are right, two minutes with a neighbour and re-vote; run the demo; a pair who changed their mind explains; click to reveal. Kit: tinySA with a small whip or near-field loop, 1 m USB cable to a DC-DC converter board or a microcontroller with a fast clock, clip-on ferrites. Try the ferrite near the noisy end, then mid-cable.
-To make room, set the video that follows as pre-lecture viewing and spend less time on it in class.
--->
-
----
-layout: video
-part: 4
-video: /videos/part6/P6-60-CommonModeRadiation-Blender.mp4
-vtitle: Differential- and common-mode radiation from cables
----
-
-<div class="eyebrow">Antennas in EMC</div>
-
-# Why Common Mode Dominates
-
-::right::
-
-<div class="label">Idea</div>
-
-A cable pair carries the signal as differential-mode current: their far fields almost cancel. A small common-mode current flows the same way on both wires, so their fields add. To just reach a typical limit at 30 MHz (1 m cable, 3 m away) takes about 20 mA of differential-mode current but only about 8 $\mu$A of common-mode current.
-
-<div class="label">Learning outcome</div>
-
-Explain why common-mode currents usually set a product's radiated emissions.
-
-<!--
-Clock 0:31 to 0:33 (2 min).
--->
-
----
-part: 4
-glow: right
-clicks: 1
----
-
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
-
-<div class="eyebrow">Antennas in EMC · Back to the Problem</div>
-
-# Which Current Fails the Test?
-
-<div class="grid grid-cols-2 gap-10 mt-4">
-<div>
-
-A 1 m ribbon cable ($s = 1.27$ mm) carries a 30 MHz clock harmonic: $I_D = 20$ mA and a stray $I_C = 20\ \mu$A. The limit is $40$ dB$\mu$V/m at 3 m.
-
-1. Find $|E_D|$ and $|E_C|$ in dB$\mu$V/m.
-2. Which mode dominates?
-3. Propose two mitigation measures.
-
-</div>
-<div v-click="1">
-
-$|E_D| = 101\ \mu$V/m $= 40$ dB$\mu$V/m
-
-$|E_C| = 252\ \mu$V/m $= 48$ dB$\mu$V/m
-
-The common-mode current—a thousand times smaller—exceeds the limit by 8 dB.
-
-Mitigation: a ferrite choke on the cable (raises common-mode impedance), low-impedance bonding of the cable shield to the chassis, common-mode filtering at the connector, or a shorter cable.
-
-</div>
-</div>
-
-<!--
-Clock 0:33 to 0:39 (6 min). E_D = 1.32e-14 (0.02)(9e14)(1)(1.27e-3)/3 = 1.01e-4 V/m; E_C = 1.26e-6 (2e-5)(3e7)(1)/3 = 2.52e-4 V/m. At 30 MHz, 3 m is beyond lambda/2pi = 1.6 m, and a 1 m cable is short compared with lambda = 10 m, so the formulas apply.
--->
-
----
-part: 4
-glow: left
----
-
-<div class="eyebrow">Antennas in EMC</div>
-
-# The Friis Transmission Equation
-
-<img :src="'figures/lecture10/friis.svg'" class="fig mt-1" style="height: 190px" alt="A transmitting dipole with power P t and gain G t sends out spherical wavefronts; at distance r the power density is P t G t over 4 pi r squared. A receiving dipole with gain G r collects the power falling on its effective area A e = G r lambda squared over 4 pi.">
-
-<div class="grid grid-cols-2 gap-10 mt-2">
-<div>
-
-Power density times effective area, in the far field:
-
-$$\frac{P_r}{P_t} = G_tG_r\left(\frac{\lambda}{4\pi r}\right)^2$$
-
-The factor $(4\pi r/\lambda)^2$ is the free-space path loss.
-
-</div>
-<div>
-
-**Example**: 1 W at 1 GHz between two half-wave dipoles 10 m apart:
-
-$$P_r = (1.64)^2\left(\frac{0.3}{40\pi}\right)^2\text{W} = 15.3\ \mu\text{W}$$
-
-or $-18.1$ dBm.
-
-</div>
-</div>
-
-<!--
-Clock 0:39 to 0:43 (4 min). The same equation estimates radiated coupling from an unintended antenna, such as a cable, into a receptor.
--->
-
----
-layout: video
-part: 4
-video: /videos/part6/P6-61-FriisLink.mp4
-vtitle: Friis link budget
----
-
-<div class="eyebrow">Antennas in EMC</div>
-
-# A Link Budget
-
-::right::
-
-<div class="label">Idea</div>
-
-A transmitter spreads its power over an expanding sphere, concentrated by its gain: $S = P_tG_t/4\pi r^2$. A receiving antenna collects the power falling on its effective area $A_e$. Multiplying them gives the Friis equation, then a worked link budget.
-
-<div class="label">Learning outcome</div>
-
-Compute received power, and use the same steps for radiated coupling between equipment.
-
-<!--
-Clock 0:43 to 0:47 (4 min including discussion).
--->
-
----
-part: 4
-glow: right
----
-
-<!-- genai -->
-
-<div class="eyebrow">Go further with AI</div>
-
-# Plan a Pre-Compliance Test
-
-<div class="say small" mt-3>Let AI draft a pre-compliance test plan and link budget for an IoT sensor node.</div>
-
-<div grid grid-cols-2 gap-8 mt-6>
-<div class="prompt">
-
-**Start from a prompt like**
-
-“Draft a radiated-emissions pre-compliance test plan for a battery IoT node with a USB cable, using a near-field probe and a tinySA. Then compute a Friis link budget at 868 MHz for 1 km with 14 dBm transmit power.”
-
-</div>
-<div class="verify">
-
-**Then verify it**
-
-- Free-space path loss by hand: about 91 dB
-- Are the cable and ferrite steps in the plan?
-- Compare with the RSSI measurement from class
-
-</div>
-</div>
-
-<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
-
-<!--
-2 minutes in class; the task itself is after the lecture. This is close to what a graduate EMC engineer would be asked to draft in week one.
--->
-
----
-part: 4
-glow: right
----
-
-<div class="eyebrow">Summary</div>
-
-# What to Remember
-
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
-
-The half-wave dipole: $R_{rad} \approx 73\ \Omega$, $D = 1.64$ (2.15 dBi), beamwidth $78^\circ$.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-$D = 4\pi U_{max}/P_{rad}$, $G = e_{rad}D$, $A_e = G\lambda^2/4\pi$.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-Arrays: pattern = element $\times$ array factor; the phase $\alpha$ steers the beam.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-Cables radiate mostly through common-mode current; microamps matter. Friis links source to receptor.
-
-</div></div>
-</div>
-
-<div class="skills"><b>Skills you used today:</b> diagnosing emissions with a spectrum analyser; trading off a link budget; applying emission limits (FCC, CISPR).</div>
-
-<!--
-Clock 0:47 to 0:49.
--->
-
----
-part: 4
-glow: left
----
-
-<div class="eyebrow">The Course in One Slide</div>
-
-# Source, Path, Receptor: Revisited
-
-<div class="grid grid-cols-3 gap-8 mt-8">
-<div>
-
-<div class="label">Source</div>
-
-Changing currents: fast edges and harmonics (Lecture 1), radiating as dipoles and through common-mode currents (Lectures 9 and 10).
-
-</div>
-<div>
-
-<div class="label">Path</div>
-
-Maxwell's equations (2 and 3), waves in lossless and lossy media (4 and 5), reflection and shielding (6), boundaries (7), matching (8).
-
-</div>
-<div>
-
-<div class="label">Receptor</div>
-
-An antenna, intended or not, collecting power over its effective area; reduce the coupling at the source, the path or the receptor.
-
-</div>
-</div>
-
-<!--
-Clock 0:49 to 0:50.
+Clock 0:47 to 0:49 (2 min).
+Do not read the table aloud. Ask which two rows together explain the measured field (1 and 10), and which rows show that the other paths are small (5, 6 and 9).
+Then one minute with a neighbour: choose one topic to review before the revision sessions.
+The method is the same in every project: estimate each path in decibels, work on the largest one, and confirm by measurement.
 -->
 
 ---
@@ -771,8 +923,176 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Lecture 10</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of the lectures</h1>
 
-<div class="cv-sub">Good luck with the labs and the exam</div>
+<div class="cv-sub">Tutorials, handouts and past papers are on the course page</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<!--
+Clock 0:49 to 0:50 (1 min).
+Leave this slide on the screen and take questions. Tell the students where the tutorials, the handouts and the past papers are, and when the two revision sessions take place.
+-->
+
+---
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Field level with a ferrite
+
+<div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-3 items-center">
+<div>
+<LevelBars step :clicks="$clicks + 1" :items="[{ name: 'Cable without a ferrite', level: 48 }, { name: 'One turn', level: 42 }, { name: 'Two turns', level: 34 }]" />
+<div class="muted mt-1" text-base>
+
+Levels in $\text{dB}\mu\text{V/m}$ at $30\ \text{MHz}$ and $3\ \text{m}$
+
+</div>
+</div>
+<div>
+
+With two turns the calculated level is $34\ \text{dB}\mu\text{V/m}$. This is $6\ \text{dB}$ below the limit.
+
+A new measurement must confirm the calculation. A USB connector that is clamped to the enclosure would be the next step in the design.
+
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. For students to read at home: the numbers of the ferrite exercise as levels.
+The limit is 40, so the margin is 6 dB, as in Lecture 1.
+More shielding on the board would not change the result: the board gives 19.5 and the signal in the cable 12.
+Slower clock edges (Lecture 1) give up to 5.5 dB more at almost no cost, if the circuit allows them.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Emission paths of the enclosure
+
+<Routes class="mt-5" :states="['out', 'unlikely', 'out', 'now']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', '19.5 dBµV/m of the measured 48', 'One USB cable, 1 m long']" />
+
+<!--
+Not part of the 50 minutes. The state of the investigation before this lecture. Show it at the start if the class needs a reminder.
+Review the three results.
+Since Lecture 9 the slot can also be neglected: the board gives only 19.5 dB microvolts per metre even without an enclosure, so 48 cannot come through a slot.
+-->
+
+---
+layout: video
+wide: 1.3
+part: 1
+video: /videos/part6/P6-59-TwoElementArray-Blender.mp4
+vtitle: Two-element antenna array
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Beam steering
+
+::right::
+
+<div class="label">In the video</div>
+
+The antennas do not move. Only the phase $\alpha$ of one current changes.
+
+Where the fields are in phase, the field is **twice** as large. Where they are opposite, it is **zero**.
+
+<div class="label" mt-4>In use</div>
+
+5G base stations, automotive radar, satellites.
+
+<!--
+Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
+Play once without talking. Point at the phasor picture: the green arrow is the sum of the two red ones.
+The spacing is half a wavelength. The total power is not increased, only redistributed.
+-->
+
+---
+part: 3
+glow: left
+clicks: 3
+class: exam
+---
+
+<div class="eyebrow">After the lecture · Self-check · Exam practice, Section B, 10 marks</div>
+
+# Review question: UAV radio link
+
+<div class="try mt-3" text-base>
+
+A UAV transmits $P_t = 250\ \text{mW}$ ($+24\ \text{dBm}$) at $2.4\ \text{GHz}$ ($\lambda = 0.125\ \text{m}$) via a half-wave dipole ($G_t = 2.15\ \text{dBi}$) to a ground-station array ($G_r = 10\ \text{dBi}$) at range $r = 2\ \text{km}$. **(a)** Find the free-space path loss in dB. *(4 marks)* **(b)** Compute $P_r$ in dBm and the fade margin above a $-90\ \text{dBm}$ receiver sensitivity. *(4 marks)* **(&#99;)** How does $P_r$ change if range doubles to $4\ \text{km}$? *(2 marks)*
+
+</div>
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\text{FSPL} = 20\log_{10}\!\left(\frac{4\pi r}{\lambda}\right) = 20\log_{10}\!\left(\frac{4\pi\cdot 2000}{0.125}\right) = \mathbf{106.1\ \text{dB}}$$
+
+</div>
+<div class="dwhy">
+
+**(a) Free-space path loss:** check $4\pi r/\lambda = 2.01\times 10^5$ *(4 marks)*
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$P_r = P_t + G_t + G_r - \text{FSPL} = 24 + 2.15 + 10 - 106.1 = \mathbf{-70\ \text{dBm}}$$
+
+</div>
+<div class="dwhy">
+
+**(b) Received power:** $20\ \text{dB}$ margin above $-90\ \text{dBm}$ sensitivity *(4 marks)*
+
+</div>
+</div>
+<div v-click="3" class="dcheck">
+
+**(&#99;) Doubling range ($2 \to 4\ \text{km}$):** since $P_r \propto 1/r^2$, received power drops by $20\log_{10}(2) = \mathbf{6.0\ \text{dB}}$ to $-76\ \text{dBm}$, which still leaves a margin of $14\ \text{dB}$ *(2 marks)*. Keep $r$ and $\lambda$ in the same unit.
+
+</div>
+</div>
+
+<div class="reading mt-2">
+
+**Reading:** Paul et al. (3rd ed.) Ch. 5 §5.8–5.9, Ch. 7 §7.2–7.5, §7.8, Ch. 8 §8.1, Ch. 11 §11.5; Ott (2009) §5.7, §12.3–12.4, §18.8; Sevgi (2017) §4.6, §5.2, §10.2.3.
+
+</div>
+
+<!--
+Not part of the 50 minutes.
+-->
+
+---
+layout: video
+part: 2
+video: /videos/part6/P6-60-CommonModeRadiation-Blender.mp4
+vtitle: Differential- and common-mode radiation
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Radiation patterns of the two modes
+
+::right::
+
+<div class="label">In the video</div>
+
+With **opposite** currents the pattern is small. With currents in the **same direction** it is large.
+
+<div class="label" mt-4>In numbers</div>
+
+At $30\ \text{MHz}$ the limit is reached with $20\ \text{mA}$ of signal, or with only $8\ \mu\text{A}$ of common-mode current on each wire.
+
+<!--
+Not part of the 50 minutes. For questions and for students at home.
+The wire spacing in the video is 1.27 mm. It counts the common-mode current of one wire: 8 microamperes on each of two wires is 16 in total.
+-->

@@ -100,7 +100,9 @@ class CouplingClip(FrameSet):
                 m = len(P3) // 3
                 for j in (m, 2 * m):
                     d = P3[j + 1] - P3[j - 1]
-                    d = d / (np.linalg.norm(d) + 1e-9) * np.sign(i1)
+                    # along B: the contours of psi run against (B_rho, B_z) = (-dpsi/dz, dpsi/drho) / rho, hence the minus.
+                    # A current that is anticlockwise seen from above gives B upwards inside the loop.
+                    d = -d / (np.linalg.norm(d) + 1e-9) * np.sign(i1)
                     heads.append(arrow(P3[j] - 0.14 * s * d, P3[j] + 0.16 * s * d, r=0.001, head_r=0.09 * s,
                                        head_len=0.3 * s))
         self.heads.set(*concat(heads) if heads else (np.zeros((0, 3)), []))

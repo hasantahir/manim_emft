@@ -6,7 +6,7 @@
 #   make l2 BLENDER=1             # use Cycles 3D Blender renders for Lecture 2's 3D scenes
 #   make dev-l4                   # present Lecture 4 live in Slidev
 #   make pdf-l4                   # export tagged accessible Moodle PDF for Lecture 4
-#   make site                     # build full student portal (all 12 decks + handouts)
+#   make site                     # build full student portal (10 lectures, 6 tutorials + handouts)
 #   make help                     # list all targets and options
 
 .DEFAULT_GOAL := help
@@ -48,7 +48,8 @@ DIST_DIR     := slides/dist
 NODE_LOCK    := slides/node_modules/.package-lock.json
 
 DECKS := lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 \
-         lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4
+         lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4 tutorial5 tutorial6 \
+         revision1 revision2
 
 ALIAS_lecture1  := l1
 ALIAS_lecture2  := l2
@@ -64,6 +65,10 @@ ALIAS_tutorial3 := t3
 ALIAS_lecture9  := l9
 ALIAS_lecture10 := l10
 ALIAS_tutorial4 := t4
+ALIAS_tutorial5 := t5
+ALIAS_tutorial6 := t6
+ALIAS_revision1 := r1
+ALIAS_revision2 := r2
 
 # ---------------------------------------------------------------------------
 # Video rules: one real file target per MP4 in slides/public/videos/
@@ -89,6 +94,21 @@ endef
 # Blender-capable 3D scenes:
 #   BLENDER=1 -> build via eng3023/blender/build.sh
 #   BLENDER=0 -> reuse existing media/blender/<Scene>-Blender.mp4 if present, else render Manim fallback
+# A Blender video without a 2D fallback: DECK, FOLDER, NAME, BLENDER SCRIPT, OVERLAY FILE, OVERLAY SCENE, FADE START.
+# Without BLENDER=1 a finished file in $(BLENDER_DIR) is copied; if there is none, the slide keeps its poster.
+define BLENDER_ONLY_VIDEO
+VIDEOS_$(1) += $(VIDEOS_DIR)/$(2)/$(3).mp4
+ALL_VIDEOS  += $(VIDEOS_DIR)/$(2)/$(3).mp4
+
+$(VIDEOS_DIR)/$(2)/$(3).mp4: eng3023/blender/$(4) eng3023/$(5) eng3023/blender/bl_common.py eng3023/overlay.py eng3023/style.py
+	@mkdir -p "$$(dir $$@)posters" "$(BLENDER_DIR)"
+	@if [ "$(BLENDER)" = 1 ] && [ ! -f "$(BLENDER_DIR)/$(3).mp4" ]; then \
+	  RENDER_FPS=24 RES=67 SAMPLES=5 eng3023/blender/build.sh "$(4)" "$(5)" "$(6)" "$(7)" "$(BLENDER_DIR)/$(3).mp4"; \
+	fi
+	@if [ -f "$(BLENDER_DIR)/$(3).mp4" ]; then cp "$(BLENDER_DIR)/$(3).mp4" "$$@"; \
+	else echo "SKIP    $(3): no 2D version (set BLENDER=1 to render it)"; fi
+endef
+
 define BLENDER_VIDEO
 VIDEOS_$(1) += $(VIDEOS_DIR)/$(2)/$(3).mp4
 ALL_VIDEOS  += $(VIDEOS_DIR)/$(2)/$(3).mp4
@@ -223,6 +243,12 @@ $(eval $(call BLENDER_VIDEO,tutorial4,tutorial4,T4-2-NoiseFloor-Blender,t4_usb_w
 $(eval $(call BLENDER_VIDEO,tutorial4,tutorial4,T4-3-ConnectorLeak-Blender,t4_usb_wifi,ConnectorLeak,connector_leak.py,t4_overlays.py,ConnectorLeakOverlay,33.5))
 $(eval $(call BLENDER_VIDEO,tutorial4,tutorial4,T4-4-RangeLoss-Blender,t4_usb_wifi,RangeLoss,range_loss.py,t4_overlays.py,RangeLossOverlay,31.2))
 
+# --- Tutorial 6: case study, satellites and radio astronomy (4 videos, Blender only) ---
+$(eval $(call BLENDER_ONLY_VIDEO,tutorial6,tutorial6,T6-1-SatelliteCable-Blender,satellite_cable.py,t6_overlays.py,SatelliteCableOverlay,24.6))
+$(eval $(call BLENDER_ONLY_VIDEO,tutorial6,tutorial6,T6-2-ConstellationSum-Blender,constellation_sum.py,t6_overlays.py,ConstellationSumOverlay,25.6))
+$(eval $(call BLENDER_ONLY_VIDEO,tutorial6,tutorial6,T6-3-BeamCrossing-Blender,beam_crossing.py,t6_overlays.py,BeamCrossingOverlay,27.6))
+$(eval $(call BLENDER_ONLY_VIDEO,tutorial6,tutorial6,T6-4-DataLoss-Blender,data_loss.py,t6_overlays.py,DataLossOverlay,29.8))
+
 # ---------------------------------------------------------------------------
 # TikZ figures and printable A4 handouts
 # ---------------------------------------------------------------------------
@@ -259,7 +285,7 @@ $(NODE_LOCK): slides/package.json slides/package-lock.json
 
 # ---------------------------------------------------------------------------
 # Per-deck targets: <deck>, videos-<deck>, figures-<deck>, slides-<deck>,
-#                   dev-<deck>, pdf-<deck>  (plus short aliases l1..l10, t1..t4)
+#                   dev-<deck>, pdf-<deck>  (plus short aliases l1..l10, t1..t6)
 # ---------------------------------------------------------------------------
 
 define DECK_RULES
@@ -340,12 +366,12 @@ handouts: $(HANDOUT_PDF) ## Build printable A4 student handouts (formula sheet, 
 captions: ## Regenerate WebVTT captions and video-transcripts.html
 	$(UV) run python slides/scripts/extract-captions.py
 
-site: figures handouts | $(NODE_LOCK) ## Build full student portal (all 12 decks + landing page + handouts)
+site: figures handouts | $(NODE_LOCK) ## Build full student portal (10 lectures, 6 tutorials + landing page + handouts)
 	cd slides && $(NPM) run build:site
 
-pdfs: $(addprefix pdf-,$(DECKS)) ## Export tagged accessible Moodle PDFs for all 12 decks
+pdfs: $(addprefix pdf-,$(DECKS)) ## Export tagged accessible Moodle PDFs for all 17 decks
 
-check-contrast: $(addprefix check-contrast-,$(DECKS)) ## Run WCAG 2.1 AA contrast audit on all 12 decks
+check-contrast: $(addprefix check-contrast-,$(DECKS)) ## Run WCAG 2.1 AA contrast audit on all 17 decks
 
 all: videos figures handouts captions site ## Build everything: all 61 videos, figures, handouts, captions, and portal
 
@@ -366,7 +392,7 @@ list: ## Show every deck with its alias, video count, and figure count
 help: ## Show this help
 	@echo "ENG3023 build targets"
 	@echo ""
-	@echo "Per-lecture workflow (replace lecture1/l1 with lecture1..lecture10, tutorial1..tutorial4 or l1..l10, t1..t4):"
+	@echo "Per-lecture workflow (replace lecture1/l1 with lecture1..lecture10, tutorial1..tutorial6 or l1..l10, t1..t6):"
 	@echo "  make lecture1              Render videos + build figures + compile Lecture 1 slides"
 	@echo "  make l1 QUALITY=l          Fast 480p preview build of Lecture 1"
 	@echo "  make l2 BLENDER=1          Render 3D scenes with Cycles/Blender instead of Manim"
@@ -379,14 +405,14 @@ help: ## Show this help
 	@echo ""
 	@echo "Course-wide targets:"
 	@echo "  make setup                 Install Python (uv --extra slides) and Node (npm) deps"
-	@echo "  make list                  List all 12 decks with aliases and asset counts"
+	@echo "  make list                  List all 17 decks with aliases and asset counts"
 	@echo "  make videos                Render and install all 61 ENG3023 videos"
 	@echo "  make figures               Build all TikZ slide figures"
 	@echo "  make handouts              Compile printable A4 handouts (formula sheet, Smith chart)"
 	@echo "  make captions              Regenerate WebVTT captions and video-transcripts.html"
-	@echo "  make site                  Build full student portal (all 12 decks + landing page)"
-	@echo "  make pdfs                  Export tagged accessible PDFs for all 12 decks"
-	@echo "  make check-contrast        Run WCAG 2.1 AA contrast audit across all 12 decks"
+	@echo "  make site                  Build full student portal (10 lectures, 6 tutorials + landing page)"
+	@echo "  make pdfs                  Export tagged accessible PDFs for all 17 decks"
+	@echo "  make check-contrast        Run WCAG 2.1 AA contrast audit across all 17 decks"
 	@echo "  make all                   Build all videos, figures, handouts, captions, and portal"
 	@echo "  make clean                 Remove built slides/dist, PDFs, and LaTeX scratch files"
 	@echo "  make clean-videos          Remove rendered media/ and copied slide MP4s"

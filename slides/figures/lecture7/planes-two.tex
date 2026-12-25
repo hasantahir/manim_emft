@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+\tikzset{blk/.style={draw=ink, fill=paper, line width=1.2pt, rounded corners=2pt, align=center, font=\sffamily\large, inner sep=4pt}}
+\begin{document}
+\begin{tikzpicture}
+  % Two ground planes with one bridge. The motor current stays on the right.
+  \fill[goldL!35] (0,0) rectangle (9.4,4.4);
+  \fill[white] (4.25,0.95) rectangle (4.75,4.4);
+  \draw[line width=1.4pt] (4.25,4.4) -- (0,4.4) -- (0,0) -- (9.4,0) -- (9.4,4.4) -- (4.75,4.4) -- (4.75,0.95) -- (4.25,0.95) -- cycle;
+  \node[blk] at (2.1,3.25) {sensor};
+  \node[blk] at (2.7,1.35) {converter};
+  \node[blk] at (6.35,3.25) {clock};
+  \node[blk] (m) at (6.2,1.2) {motor\\driver};
+  \node[blk] (p) at (8.4,1.2) {power};
+  \draw[->, hfield, line width=2pt] (6.6,0.42) to[bend right=12] (8.3,0.55);
+  \draw[->, hfield, line width=2pt] (6.6,1.98) to[bend left=14] (8.3,1.85);
+\end{tikzpicture}
+\end{document}

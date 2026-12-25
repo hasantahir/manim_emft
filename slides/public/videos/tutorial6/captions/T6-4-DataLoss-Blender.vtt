@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:07.600
+One hour of simulated telescope data. At any one moment, the signal is lost in the noise.
+
+00:00:07.700 --> 00:00:13.800
+Satellites cross the beam. Each one raises a ridge across every frequency.
+
+00:00:13.900 --> 00:00:19.800
+The spoiled data are deleted: here, 61% of the hour.
+
+00:00:19.900 --> 00:00:25.400
+Some interference is weaker than the noise. It goes unnoticed, so it is not deleted.
+
+00:00:25.500 --> 00:00:29.800
+It survives the averaging and looks like a signal. Only the source can prevent this.

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % The product with its 1 m USB cable, and the test antenna 3 m away.
+  \draw[line width=5pt, draw=ink!45] (-0.9,3.2) rectangle (2.6,5.0);
+  \fill[goldL!30] (-0.5,3.6) rectangle (2.2,3.85);
+  \draw[line width=1pt] (-0.5,3.6) rectangle (2.2,3.85);
+  \node[lbl] at (0.85,4.4) {board: 19.5 dB$\mu$V/m};
+  \node[lbl, font=\sffamily\bfseries] at (0.85,5.5) {metal enclosure};
+  \draw[ink, line width=3.4pt] (1.7,3.6) -- (1.7,-0.4);
+  \draw[gold, line width=3pt, -{Stealth[length=11pt]}] (2.1,0.7) -- (2.1,2.2);
+  \node[text=gold, font=\sffamily\bfseries\large, anchor=west] at (2.25,1.0) {$I$ = ?};
+  \draw[<->, line width=1pt] (1.25,-0.4) -- node[left=1pt, lbl, align=right] {USB cable\\1 m} (1.25,3.1);
+  \foreach \r in {1.7,2.4,3.1} \draw[efield!75, line width=1.3pt] ($(1.7,1.9)+(-30:\r+0.6)$) arc (-30:30:\r+0.6);
+  \draw[<->, line width=1.1pt] (1.7,-0.95) -- node[below=1pt, lbl] {3 m} (8.7,-0.95);
+  \draw[line width=2pt] (8.7,0.55) -- (8.7,1.75) (8.7,2.05) -- (8.7,3.25);
+  \draw[line width=1.4pt] (8.7,1.75) -- (9.2,1.75) (8.7,2.05) -- (9.2,2.05) (9.2,1.65) rectangle (9.8,2.15);
+  \node[lbl, font=\sffamily\bfseries] at (8.6,5.5) {test antenna};
+  \draw[efield, line width=2.4pt, -{Stealth[length=9pt]}] (7.7,1.25) -- (7.7,2.55);
+  \node[lbl, text=efield, font=\sffamily\bfseries] at (8.5,4.3) {measured:\\48 dB$\mu$V/m};
+\end{tikzpicture}
+\end{document}

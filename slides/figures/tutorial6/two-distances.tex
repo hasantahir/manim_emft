@@ -1,0 +1,26 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\tikzset{sat/.pic={
+  \fill[ink] (-0.16,-0.16) rectangle (0.16,0.16);
+  \draw[ink, fill=sky, line width=0.9pt] (0.22,-0.12) rectangle (1.0,0.12) (-0.22,-0.12) rectangle (-1.0,0.12);
+  \draw[line width=0.9pt] (0.16,0) -- (0.22,0) (-0.16,0) -- (-0.22,0);
+}}
+\begin{document}
+\begin{tikzpicture}[lbl/.append style={font=\sffamily\large}, capt/.append style={font=\sffamily\bfseries\large}]
+  % emissions test
+  \draw[line width=1.4pt] (-0.4,0) -- (6.2,0);
+  \draw[fill=white] (0.1,0) rectangle (1.3,0.85);
+  \draw[fill=sky!50] (0.35,0.85) -- (1.05,0.85) -- (1.15,1.4) -- (0.25,1.4) -- cycle;
+  \draw[line width=1.4pt] (5.2,0) -- (5.2,1.2) (4.75,1.2) -- (5.65,1.2) (4.9,1.0) -- (4.9,1.4) (5.2,0.9) -- (5.2,1.5) (5.5,1.0) -- (5.5,1.4);
+  \draw[<->, gold] (1.35,0.4) -- node[lbl, above, text=gold] {10 m} (5.1,0.4);
+  \node[capt] at (2.9,4.2) {Emissions test};
+  \node[lbl] at (2.9,3.0) {limit: 30 dB$\mu$V/m\\in 120 kHz};
+  % telescope
+  \draw[line width=1.4pt] (8.9,0) -- (12.9,0);
+  \draw[line width=1.6pt, fill=white] (10.0,1.35) arc[start angle=200, end angle=340, radius=0.96] -- cycle;
+  \draw[line width=1.4pt] (10.9,0.72) -- (10.55,0) (10.9,0.72) -- (11.25,0);
+  \pic at (10.9,3.5) {sat};
+  \draw[<->, gold] (10.9,1.55) -- node[lbl, right, text=gold] {550 km} (10.9,3.2);
+  \node[capt] at (10.9,4.2) {In orbit};
+\end{tikzpicture}
+\end{document}

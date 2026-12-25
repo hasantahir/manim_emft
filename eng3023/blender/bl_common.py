@@ -370,6 +370,28 @@ def vertex_coloured(name, rough=0.4, emit=0.15, coat=0.0):
     return m
 
 
+def field_sheet(name, emit=0.55):
+    """Flat glowing sheet whose colour and opacity come from the RGBA vertex attribute `col`."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    nodes.clear()
+    out, at = nodes.new("ShaderNodeOutputMaterial"), nodes.new("ShaderNodeAttribute")
+    at.attribute_name = "col"
+    tr, em, df = nodes.new("ShaderNodeBsdfTransparent"), nodes.new("ShaderNodeEmission"), nodes.new("ShaderNodeBsdfDiffuse")
+    add, mix = nodes.new("ShaderNodeAddShader"), nodes.new("ShaderNodeMixShader")
+    em.inputs["Strength"].default_value = emit
+    links.new(at.outputs["Color"], em.inputs["Color"])
+    links.new(at.outputs["Color"], df.inputs["Color"])
+    links.new(em.outputs["Emission"], add.inputs[0])
+    links.new(df.outputs["BSDF"], add.inputs[1])
+    links.new(at.outputs["Alpha"], mix.inputs["Fac"])
+    links.new(tr.outputs["BSDF"], mix.inputs[1])
+    links.new(add.outputs["Shader"], mix.inputs[2])
+    links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
 def colour_ramp(v, stops):
     """Linear-RGB colours for the array v from [(value, hex), ...] with increasing values."""
     xs = [a for a, _ in stops]
@@ -399,6 +421,7 @@ class Video:
     KEY = 1700.0
     RIM = 800.0
     DENOISE = False  # Open Image Denoise: lets opaque studio scenes render at 6 to 10 samples
+    DENOISE_QUALITY = None  # e.g. ("BALANCED", "FAST"), about 2.5 times faster than the default; use "ACCURATE" with glass
 
     def __init__(self):
         self.setup()
@@ -528,6 +551,8 @@ class Video:
         if self.DENOISE:
             sc.cycles.denoiser = "OPENIMAGEDENOISE"
             sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+            if self.DENOISE_QUALITY:
+                sc.cycles.denoising_quality, sc.cycles.denoising_prefilter = self.DENOISE_QUALITY
         sc.cycles.max_bounces = 4
         sc.cycles.diffuse_bounces = 1
         sc.cycles.glossy_bounces = 1
@@ -554,11 +579,12 @@ class Video:
     def render(self, outdir, frames=None, samples=None):
         self.configure(samples or self.SAMPLES)
         os.makedirs(outdir, exist_ok=True)
-        n = int(round(self.END * self.FPS))
+        fps = float(os.environ.get("RENDER_FPS", self.FPS))
+        n = int(round(self.END * fps))
         a, b = frames if frames else (0, n - 1)
         prev, prev_path = object(), None
         for f in range(a, b + 1):
-            t = f / self.FPS
+            t = f / fps
             path = os.path.join(outdir, f"{f:04d}.png")
             st = self.state(t)
             if st is not None and st == prev and prev_path:
