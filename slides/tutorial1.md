@@ -88,7 +88,7 @@ Clock 0:01 to 0:02. Use c = 3e8 m/s and 120 pi ohm throughout.
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # Lossless media
@@ -215,7 +215,7 @@ Clock 0:09 to 0:14. Check the sign of H with the right hand.
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Lossy media
@@ -355,7 +355,7 @@ Clock 0:23 to 0:27. Data from the standard table of dielectric constants and los
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # Reflection
@@ -407,7 +407,7 @@ Clock 0:27 to 0:35. Combine with the 80 dB depth table from Lecture 5: about 1 p
 ---
 layout: section
 part: 4
-glow: right
+chrome: false
 ---
 
 # Shielding

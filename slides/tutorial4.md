@@ -123,7 +123,7 @@ Clock 0:03 to 0:05. The random-data spectrum is the continuous version of the Le
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # The source
@@ -201,7 +201,7 @@ Clock 0:07 to 0:12. The edges matter little here: with 60 ps edges the second co
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # The noise floor
@@ -313,7 +313,7 @@ Clock 0:17 to 0:22. 2.5 mW is a swing of plus or minus 0.5 V across 100 ohms. Th
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # The path
@@ -395,7 +395,7 @@ Clock 0:24 to 0:29. The seam formula treats the longest opening only, as in Lect
 ---
 layout: section
 part: 4
-glow: right
+chrome: false
 ---
 
 # The range

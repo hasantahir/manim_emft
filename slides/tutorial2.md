@@ -77,7 +77,7 @@ Clock 0:01 to 0:02. Z0 = 50 ohm throughout.
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # Reading the chart
@@ -163,7 +163,7 @@ Clock 0:06 to 0:12. Links forward to the antennas lectures.
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Shunt first
@@ -259,7 +259,7 @@ Click into the notebook to use it; PageDown/PageUp still change slides, Escape r
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # Series first
@@ -313,7 +313,7 @@ Clock 0:27 to 0:40. omega = 2 pi 2.4e9 = 1.51e10 rad/s.
 ---
 layout: section
 part: 4
-glow: right
+chrome: false
 ---
 
 # Other matches

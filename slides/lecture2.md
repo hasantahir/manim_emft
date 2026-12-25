@@ -158,7 +158,7 @@ Colours are the same in every lecture: electric field red, magnetic field blue.
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # Gauss's laws
@@ -330,7 +330,7 @@ A screen does help with magnetic coupling when it is connected at both ends, bec
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Induction between cables
@@ -710,7 +710,7 @@ Reading: Paul et al. (3rd ed.) Ch. 9, section 9.6, pp. 529 to 549; Ott (2009) se
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # Displacement current

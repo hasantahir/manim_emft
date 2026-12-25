@@ -116,7 +116,9 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
 ## Structure of a lecture
 
 1. **Learning outcomes** and **outline** (`<Outline />`), together 1 minute, 2 in Lecture 1.
-2. Three parts. Each starts with a **section slide** (`layout: section`, `part: N`, and the name of the part as the title).
+2. Three parts. Each starts with a **section slide** (`layout: section`, `part: N`, and the name of the part as the title):
+   a full page in light yellow (parts 1 and 3) or light pink (parts 2 and 4) with University Blue text, as in the University template. The two
+   colours are `--section-1` and `--section-2` in `style.css`.
 3. **Summary**, one row for each part, and the closing slide with the topic of the next lecture.
 4. Slides **after the lecture**: review question, extra examples and videos. They are outside the 50 minutes.
 

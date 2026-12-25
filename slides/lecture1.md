@@ -124,7 +124,7 @@ Pacemakers: the British Heart Foundation advises 15 cm (6 inches). The magnets i
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # The product and the course
@@ -308,7 +308,7 @@ The books are on a slide after the end of this lecture. The course textbook is P
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Coupling paths
@@ -535,7 +535,7 @@ A product must also be compatible with itself. This is the third part of the def
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # The spectrum of a clock

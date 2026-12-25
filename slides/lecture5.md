@@ -124,7 +124,7 @@ Tell students to keep their sketch. The same three graphs come back in the third
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # Propagation in lossy media
@@ -276,7 +276,7 @@ The picture is drawn for a loss tangent of 0.3.
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Classification of media
@@ -372,7 +372,7 @@ Tissue values: Gabriel database (IFAC, Florence): muscle at 2.45 GHz, relative p
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # Skin depth

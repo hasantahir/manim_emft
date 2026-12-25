@@ -140,7 +140,7 @@ Lecture 9 gives the method: 60 pi I l over lambda r.
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # Dipoles and arrays
@@ -307,7 +307,7 @@ Ask: which alpha makes the two fields cancel when the elements are very close? A
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Radiation from cables
@@ -626,7 +626,7 @@ Slower clock edges (Lecture 1) give up to 5.5 dB more at almost no cost, if the 
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # Radio link and course summary

@@ -144,7 +144,7 @@ The calculation needs two tools: the boundary conditions at a metal surface, and
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # Boundary conditions
@@ -240,7 +240,7 @@ Our copper plane at 30 MHz is about three skin depths thick, so treating it as a
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Laplace's equation and images
@@ -533,7 +533,7 @@ Images need an infinite plane. Real boards have edges, slots and connectors.
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # Finite regions

@@ -161,7 +161,7 @@ The comparison with the calculation at the end is the learning step. There is no
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # Reflection
@@ -344,7 +344,7 @@ The answer 1/3 is the ratio of the fields; the question asks for power. Then ask
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Shielding effectiveness
@@ -525,7 +525,7 @@ The next two slides explain the result. The box and the metal are the same in al
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # Apertures and near fields

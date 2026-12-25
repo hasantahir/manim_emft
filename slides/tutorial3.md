@@ -121,7 +121,7 @@ Clock 0:03 to 0:05. Frequencies quoted as g mean g/2pi throughout, in MHz.
 ---
 layout: section
 part: 1
-glow: left
+chrome: false
 ---
 
 # Cavity resonance
@@ -240,7 +240,7 @@ Clock 0:11 to 0:16. Ask why series and not parallel: the field crosses the layer
 ---
 layout: section
 part: 2
-glow: right
+chrome: false
 ---
 
 # Differential coupling
@@ -352,7 +352,7 @@ Clock 0:21 to 0:28. Ask what happens to a qubit whose pads are stacked along y i
 ---
 layout: section
 part: 3
-glow: left
+chrome: false
 ---
 
 # Coupling map
@@ -434,7 +434,7 @@ Clock 0:30 to 0:38. The sign of g flips between the left and right halves; only 
 ---
 layout: section
 part: 4
-glow: right
+chrome: false
 ---
 
 # Coupling strength

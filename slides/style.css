@@ -402,7 +402,7 @@ body {
   }
 }
 
-/* Dark layouts (cover, section) -------------------------------------------- */
+/* Dark layouts (cover, closing slide) -------------------------------------------- */
 
 .lec-dark {
   --ink: #FFFFFF; --ink-rgb: 255 255 255; --ink-muted: rgb(255 255 255 / 88%); --accent-text: var(--glow-text);
@@ -817,10 +817,18 @@ html[data-text="large"] .slidev-layout .rows-ten :is(td, th) { padding-top: 0.2r
 .lecture-outline li::marker { font-weight: 700; }
 .lecture-outline li b { font-size: 1.32rem; }
 .slidev-layout .lecture-board { margin-top: 1.6rem; font-size: 1.22rem; line-height: 1.45; }
-.section-layout { padding: 150px 3.2rem 2.6rem !important; }
-.section-layout .eyebrow { font-size: 17px !important; }
-.section-layout h1 { font-size: 2.7rem !important; margin-bottom: 1.4rem; }
-.section-topics li { font-size: 1.32rem; margin: 0.6rem 0; }
+/* Section slides: solid light yellow and light pink with University Blue text, the same in dark mode */
+:root { --section-1: #F2D25C; --section-2: #E98BAF; }
+.section-layout {
+  --ink: #011451; --accent-text: #011451; color-scheme: light;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 2.6rem 3.2rem !important;
+}
+.section-1 { background: var(--section-1) !important; }
+.section-2 { background: var(--section-2) !important; }
+.section-layout .eyebrow { font-size: 20px !important; margin-bottom: 0.6rem; }
+.section-layout h1 { font-size: 64px !important; line-height: 1.08 !important; margin-bottom: 1.6rem !important; }
+.section-topics li { font-size: 1.4rem; margin: 0.45rem 0; }
 /* What is given and what we look for, before the steps of a derivation */
 .start { margin-top: 0.3rem; margin-bottom: 0.2rem; line-height: 1.45; }
 .start p { margin: 0; }
