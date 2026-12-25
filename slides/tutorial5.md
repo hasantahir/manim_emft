@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 5: One Circuit, Three Boards'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 5: One circuit, three boards'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 5: an introduction to circuit boards. The same
   circuit is laid out on one, two and four layers. The current that returns to the source, and the loop it
@@ -9,8 +9,14 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 6
 lectureTag: 'ENG3023 · Tutorial 5'
+parts: ['Circuit boards', 'The ground plane', 'Automatic checks', 'Chips']
+topics:
+  - ["parts of a circuit board", "the return current and its loop", "Problem 1: emission of the three boards"]
+  - ["a gap in the ground plane", "Problem 2: a supply that crosses the clock track"]
+  - ["the design rule check", "Problem 3: three faults in a layout", "a rule for the return path"]
+  - ["a capacitor beside each chip", "shielding on a board"]
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -26,9 +32,9 @@ figure: figures3d/tutorial5/parts.webp
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 5:<br><span>One Circuit, Three Boards</span></h1>
+<h1 class="cv-title">Tutorial 5: One circuit, three boards</h1>
 
 <div class="cv-sub">Where does the current return on a circuit board?</div>
 
@@ -51,9 +57,9 @@ If time runs short, leave out the shielding slide. The calculations behind the p
 glow: right
 ---
 
-<div class="eyebrow">Problem · An emissions test</div>
+<div class="eyebrow">Introduction</div>
 
-# One Circuit, Three Boards
+# One circuit, three boards
 
 <div class="mt-3">
 <img :src="'figures3d/tutorial5/boards.webp'" class="fig" style="width: 860px; margin: 0 auto" alt="Three circuit boards side by side, each full of chips, small parts and connectors, with a bare copper clock track between two of the chips. The first board has one copper layer, the second two and the third four. From above the second and third look the same.">
@@ -62,17 +68,17 @@ glow: right
 <div class="grid grid-cols-3 text-center text-lg mt-1">
 <div>
 
-One layer: <b text="[#B23A24]">fails</b>
+One layer: <b>above the limit</b>
 
 </div>
 <div>
 
-Two layers: <b text="[#0F6B6E]">passes</b>
+Two layers: <b>below the limit</b>
 
 </div>
 <div>
 
-Four layers: <b text="[#0F6B6E]">passes</b>
+Four layers: <b>below the limit</b>
 
 </div>
 </div>
@@ -96,12 +102,26 @@ A clock is a signal that switches on and off at a steady rate and keeps the chip
 -->
 
 ---
+layout: section
+part: 1
+colour: cyan
+chrome: false
+---
+
+# Circuit boards
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
+part: 1
 glow: left
 ---
 
-<div class="eyebrow">Circuit Boards · Definitions</div>
+<div class="eyebrow">Circuit boards</div>
 
-# Parts of a Circuit Board
+# Parts of a circuit board
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-2 items-center">
 <div class="pl-4 pr-14">
@@ -117,7 +137,7 @@ glow: left
 <div><b>Ground plane:</b> a full sheet of copper, used as the 0 V connection of every chip.</div>
 <div><b>Via:</b> a copper-lined hole that joins two layers.</div>
 
-<p class="say small" mt-2>The number of <span class="mark">layers</span> is the number of copper sheets. This board has two.</p>
+<p class="say small" mt-2>The number of <b>layers</b> is the number of copper sheets. This board has two.</p>
 
 </div>
 </div>
@@ -128,16 +148,17 @@ A one-layer board has no ground plane: 0 V is just another track. A four-layer b
 -->
 
 ---
+part: 1
 glow: right
 ---
 
-<div class="eyebrow">Circuit Boards · The complete circuit</div>
+<div class="eyebrow">Circuit boards</div>
 
-# The Return Current
+# The return current
 
 <div class="mt-8">
 
-<Labelled src="figures3d/tutorial5/loop.webp" :width="650" alt="A board cut open along a track. Current flows from the left chip to the right chip along the track, down a via, and back to the left through the ground plane directly below. The area between the two paths is shaded gold." :labels="[{ text: 'Out: along the track', at: [48.6, 30], to: [48.6, -4], side: 'above' }, { text: 'Back: through the ground plane', at: [34, 70], to: [34, 100], side: 'below' }, { text: 'The current loop', at: [48.6, 53], side: 'mid' }]" />
+<Labelled src="figures3d/tutorial5/loop.webp" :width="650" alt="A board cut open along a track. Current flows from the left chip to the right chip along the track, down a via, and back to the left through the ground plane directly below. The area between the two paths is shaded gold." :labels="[{ text: 'Out: along the track', at: [48.6, 30], to: [48.6, -4], side: 'above' }, { text: 'Back: through the ground plane', at: [34, 70], to: [34, 100], side: 'below' }, { text: 'The current loop', at: [48.6, 53], side: 'mid', color: '#011451' }]" />
 
 </div>
 
@@ -160,15 +181,15 @@ At the frequencies of a fast signal the return current flows directly below the 
 -->
 
 ---
+part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Vote by hand · 1 min</span></div>
+<div class="eyebrow">Circuit boards · Poll, about 1 minute</div>
 
-<div class="eyebrow">Loop Area · Predict</div>
-
-# Loop Area and Radiation
+# Loop area and radiation
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-3 items-center">
 <div class="pl-20">
@@ -193,17 +214,18 @@ The two currents are equal and opposite, so their fields nearly cancel. **The cl
 </div>
 
 <!--
-Clock 0:12 to 0:16. Vote first, then reveal. Most will choose C from the picture; ask one student to say why in a full sentence.
+Clock 0:12 to 0:16. Poll first, then reveal. Most will choose C from the picture; ask one student to say why in a full sentence.
 The same argument works for reception: a small loop also picks up less from outside (Faraday's law, Lecture 2). One-layer boards are still used, because they are cheap; the ground track is then placed right beside the fast track.
 -->
 
 ---
+part: 1
 glow: right
 ---
 
-<div class="eyebrow">Loop Area · Field lines</div>
+<div class="eyebrow">Circuit boards</div>
 
-# Fields Around a Track
+# Fields around a track
 
 <div class="mt-12">
 
@@ -214,8 +236,8 @@ glow: right
 <div class="grid grid-cols-2 gap-10 mt-5">
 <div>
 
-<b text="[#C9302C]">Red:</b> electric field lines, from one conductor to the other.<br>
-<b text="[#1F55B5]">Blue:</b> magnetic field lines, around each current.
+<b class="efield">Red:</b> electric field lines, from one conductor to the other.<br>
+<b class="hfield">Blue:</b> magnetic field lines, around each current.
 
 </div>
 <div>
@@ -231,15 +253,15 @@ Both boards are to the same scale. The lines are calculated for thin conductors,
 -->
 
 ---
+part: 1
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">In pairs · 5 min</span></div>
+<div class="eyebrow">Circuit boards · Problem 1 · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">Loop Area · Worked example</div>
-
-# Emission of the Three Boards
+# Emission of the three boards
 
 <div class="grid grid-cols-[1fr_1.35fr] gap-10 mt-4 items-start">
 <div>
@@ -252,18 +274,18 @@ The field is proportional to the distance between the track and its return.
 | 6 times smaller | 16 dB lower |
 | 8 times smaller | 18 dB lower |
 
-At 100 MHz the limit is **43.5 dB$\mu$V/m**, which is a field of 150 $\mu$V/m measured 3 m away.
+The limit is **40 dB$\mu$V/m**, which is a field of 100 $\mu$V/m measured 3 m away (Lecture&nbsp;1).
 
 </div>
 <div>
 
 The first row is done. **Complete the other two rows.**
 
-| Board | Distance | Field (dB$\mu$V/m) | Result |
+| Board | Distance | <span style="white-space: nowrap">Field, dB$\mu$V/m</span> | <span style="white-space: nowrap">Against the limit</span> |
 |---|---|---|---|
-| One layer | 10 mm | 56 | fails by 13 dB |
-| Two layers | 1.6 mm | <span v-click="1">56 − 16 = 40</span> | <span v-click="1">passes by 3 dB</span> |
-| Four layers | 0.2 mm | <span v-click="1">40 − 18 = 22</span> | <span v-click="1">passes by 21 dB</span> |
+| One layer | 10 mm | 50 | 10 dB above |
+| Two layers | 1.6 mm | <span v-click="1">50 − 16 = 34</span> | <span v-click="1">6 dB below</span> |
+| Four layers | 0.2 mm | <span v-click="1">34 − 18 = 16</span> | <span v-click="1">24 dB below</span> |
 
 <div v-click="1" class="say small" mt-4>
 
@@ -276,18 +298,33 @@ The circuit and its current did not change. **Only the way back moved closer.**
 <!--
 Clock 0:19 to 0:26. Two minutes on the table, one with a neighbour, then reveal. dB in one line: every 6 dB is a factor of 2 in the field, every 20 dB is a factor of 10.
 10/1.6 is 6.25, which is 15.9 dB; 1.6/0.2 is 8, which is 18.1 dB.
-Where 56 comes from, for a student who asks: the 100 MHz case of Lecture 9, a 15 cm trace with 10 mA, gives 90 dBuV/m alone. The return current multiplies the field by ks = 2 pi s / lambda, which is 0.021 for s = 10 mm, or 34 dB lower. The row for two layers is the 40 dBuV/m of the table in Lecture 9.
+Where 50 comes from, for a student who asks: the 15 cm trace of Lecture 9 gives 90 dBuV/m with 10 mA at 100 MHz. The harmonic here is 5 mA, half as much, so 84 dBuV/m. The return current multiplies the field by ks = 2 pi s / lambda, which is 0.021 for s = 10 mm, or 34 dB lower.
+The limit is CISPR 32 Class B, 40 dBuV/m at 3 m from 30 to 230 MHz, as in the lectures.
 This is the board alone. A cable plugged into it can radiate much more, which is the next topic.
 -->
 
 ---
+layout: section
+part: 2
+colour: yellow
+chrome: false
+---
+
+# The ground plane
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
+part: 2
 glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">The Ground Plane · A common layout fault</div>
+<div class="eyebrow">The ground plane</div>
 
-# A Gap in the Ground Plane
+# A gap in the ground plane
 
 <div class="relative mt-1" style="height: 285px">
 <div v-click.hide="1" class="absolute inset-0">
@@ -316,22 +353,22 @@ It flows around the gap, like traffic around a closed road, and the loop becomes
 </div>
 
 <!--
-Clock 0:26 to 0:30. Let students draw the path in the air or on paper before the click. The track crosses the gap on the top layer without any trouble; only the way back is broken.
+Clock 0:26 to 0:30. Let students draw the path in the air or on paper before the click. The track crosses the gap on the top layer without any trouble; only the way back is broken. Lecture 7 calls the gap a slot.
 The pictures show the return current calculated for the KiCad boards of this tutorial at 100 MHz. Each line carries one tenth of the current; the board is drawn only at its two ends, and its thickness is exaggerated.
 Experiment: Britt, Hockanson, Sha, Drewniak, Hubing and Van Doren, IEEE EMC Symposium 1997: about 31 dB more common-mode current on a cable joined to the board, 5 to 50 MHz. The two halves of the plane act as the two arms of an antenna, and the cable makes one arm longer (Lecture 10).
-If asked for a number: the gap adds about 7 nH to the way back, so 10 mA at 100 MHz leaves 44 mV between the two halves.
+If asked for a number: the gap adds about 7 nH to the way back, so 5 mA at 100 MHz leaves 22 mV between the two halves.
 -->
 
 ---
+part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">In pairs · 4 min</span></div>
+<div class="eyebrow">The ground plane · Problem 2 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">The Ground Plane · Design exercise</div>
-
-# Repair of the Layout
+# A supply that crosses the clock track
 
 <div class="grid grid-cols-2 gap-10 mt-5 items-start">
 <div>
@@ -361,12 +398,26 @@ Moving the clock and the chip closer together is also a very good answer: it mak
 -->
 
 ---
+layout: section
+part: 3
+colour: green
+chrome: false
+---
+
+# Automatic checks
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
+part: 3
 glow: right
 ---
 
-<div class="eyebrow">Automatic Checks · Design tools</div>
+<div class="eyebrow">Automatic checks</div>
 
-# The Design Rule Check
+# The design rule check
 
 <div class="mt-5 text-lg">Boards are drawn in a design tool such as KiCad or Altium. The tool checks the drawing against a list of rules, much as a word processor checks spelling.</div>
 
@@ -380,7 +431,7 @@ glow: right
 
 </div>
 
-<p class="say small" mt-7>The check takes seconds. A mistake found after manufacture costs <span class="mark">a new set of boards and weeks of waiting.</span></p>
+<p class="say small" mt-7>The check takes seconds. An error found after manufacture costs <b>a new set of boards and weeks of waiting.</b></p>
 
 <!--
 Clock 0:35 to 0:37. The point is appreciation: these rules hold the experience of many engineers, and the tool applies all of them to every track, every time. KiCad has about 60 types of check, and most are switched on from the start.
@@ -389,15 +440,15 @@ Optional live demonstration (2 min): open clock-faults.kicad_pcb in KiCad, choos
 -->
 
 ---
+part: 3
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">In pairs · 3 min</span></div>
+<div class="eyebrow">Automatic checks · Problem 3 · In pairs, about 3 minutes</div>
 
-<div class="eyebrow">Automatic Checks · Find the faults</div>
-
-# Three Faults in a Layout
+# Three faults in a layout
 
 <div class="relative mt-1" style="height: 300px">
 <div v-click.hide="1" class="absolute inset-0">
@@ -427,15 +478,15 @@ KiCad 10.0.9 reported: items shorting two nets; missing connection between items
 -->
 
 ---
+part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue calm">Vote by hand · 1 min</span></div>
+<div class="eyebrow">Automatic checks · Poll, about 1 minute</div>
 
-<div class="eyebrow">Automatic Checks · Predict</div>
-
-# The Limits of the Check
+# Limits of the check
 
 <div class="grid grid-cols-2 gap-10 mt-5 items-start">
 <div>
@@ -447,7 +498,7 @@ clicks: 1
 </div>
 <div>
 
-<Predict :mono="false" :options="['The gap below the clock track', 'A short circuit', 'No errors']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict :mono="false" :options="['A gap below the track', 'A short circuit', 'No errors']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 
 <div v-click="1" mt-5>
 
@@ -464,12 +515,13 @@ Clock 0:41 to 0:43. This is a real result: KiCad 10.0.9 gives no errors and no w
 -->
 
 ---
+part: 3
 glow: left
 ---
 
-<div class="eyebrow">Automatic Checks · Adding a rule</div>
+<div class="eyebrow">Automatic checks</div>
 
-# A Rule for the Return Path
+# A rule for the return path
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-5 items-start">
 <div>
@@ -489,7 +541,7 @@ glow: left
 | Capacitor close to its chip | the loop stays small (Lecture&nbsp;2) |
 | No long openings in a shield | openings leak (Lecture&nbsp;6) |
 
-<p class="say small" mt-4>Each rule began with an engineer who <span class="mark">understood the fields.</span></p>
+<p class="say small" mt-4>Each rule began with an engineer who <b>understood the fields.</b></p>
 
 </div>
 </div>
@@ -500,16 +552,30 @@ Tools with such rules: Ansys EMI Scanner (https://ansys.synopsys.com/en-gb/blog/
 -->
 
 ---
+layout: section
+part: 4
+colour: pink
+chrome: false
+---
+
+# Chips
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
+part: 4
 glow: right
 ---
 
-<div class="eyebrow">Chips · Supply current</div>
+<div class="eyebrow">Chips</div>
 
-# Chips and Their Capacitors
+# A capacitor beside each chip
 
 <div class="mt-3">
 
-<Labelled src="figures3d/tutorial5/capacitor.webp" :width="580" alt="Two boards cut open. On the first, a capacitor sits right beside the chip and the current loop between them is small. On the second the capacitor is far away and the loop is long." :labels="[{ text: 'Capacitor beside the chip: small loop', at: [40, 11], to: [60, -4], side: 'right' }, { text: 'Capacitor far away: large loop', at: [50, 74], to: [50, 101], side: 'below' }]" />
+<Labelled src="figures3d/tutorial5/capacitor.webp" :width="580" alt="Two boards cut open. On the first, a capacitor sits right beside the chip and the current loop between them is small. On the second the capacitor is far away and the loop is long." :labels="[{ text: 'Capacitor beside the chip: small loop', at: [40, 11], to: [66, -2], side: 'right' }, { text: 'Capacitor far away: large loop', at: [50, 74], to: [50, 101], side: 'below' }]" />
 
 </div>
 
@@ -532,12 +598,13 @@ For a student who wants numbers: a chip that draws 50 mA more within 1 ns sees a
 -->
 
 ---
+part: 4
 glow: left
 ---
 
-<div class="eyebrow">Chips · Shielding</div>
+<div class="eyebrow">Chips</div>
 
-# Shielding on a Board
+# Shielding on a board
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-8 mt-1 items-center">
 <div class="pr-16">
@@ -565,14 +632,15 @@ Good layout comes first: a chip with a whole ground plane and close capacitors o
 -->
 
 ---
+part: 4
 glow: right
 ---
 
 <!-- genai -->
 
-<div class="eyebrow">Go further with AI</div>
+<div class="eyebrow">Further work with AI</div>
 
-# Explaining the Return Current
+# Explaining the return current
 
 <div class="say small" mt-3>Explaining an idea in your own words is the best test of whether you understand it. Let AI ask the questions.</div>
 
@@ -597,19 +665,20 @@ glow: right
 
 <p text-base mt-5><b>Try the real tool:</b> KiCad is free. <a href="./handouts/tutorial5-kicad-boards.zip" download>Download today's boards</a>, open <code>clock-faults</code> and run Inspect, Design Rules Checker.</p>
 
-<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
+<div class="ai-foot">Copilot is available with your University account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 Clock 0:48 to 0:49. For after the tutorial. Students who already use KiCad can try a harder task: a script that finds gaps below the clock track. Ours is eng3023/pcb/return_path.py in the course repository, about 40 lines.
 -->
 
 ---
+part: 4
 glow: left
 ---
 
 <div class="eyebrow">Summary</div>
 
-# Questions for Any Board
+# Four questions for any board
 
 <div class="flex flex-col gap-4 mt-6">
   <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
@@ -634,7 +703,7 @@ glow: left
 </div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> reading a circuit board; tracing a current loop; comparing emissions in dB; interpreting a design rule check.</div>
+<div class="skills"><b>Skills in this tutorial:</b> reading a circuit board; tracing a current loop; comparing emissions in dB; interpreting a design rule check.</div>
 
 <!--
 Clock 0:49 to 0:50. Return to the opening question: the chips and the current were the same, and only the way back was different. Ask students to keep these four questions in mind whenever they see a board, in a lab, a project or a job.
@@ -647,8 +716,8 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Tutorial 5</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Tutorial 5</h1>
 
 <div class="cv-sub">Reading: H. W. Ott, Electromagnetic Compatibility Engineering (Wiley, 2009), Chapter 16, PCB Layout and Stackup</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>

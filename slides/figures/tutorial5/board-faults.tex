@@ -1,6 +1,12 @@
 \documentclass[tikz,border=4pt]{standalone}
 \input{emc-style}
 \definecolor{copper}{HTML}{F2A25C}
+% Text and lines beside the board. figures-dark.py gives only these two colours a dark version;
+% the board itself is a picture and keeps its colours.
+\definecolor{ink}{HTML}{011451}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{beside}{HTML}{093868}
+\definecolor{fault}{HTML}{8A5A01}
 \definecolor{board}{HTML}{1F5A3A}
 \definecolor{plane}{HTML}{3F9163}
 \definecolor{supply}{HTML}{0A2F52}
@@ -880,12 +886,12 @@
   \node[tag] at (8.474,-1.010) {chip};
   \draw[goldL, line width=2.4pt] (2.914,-1.316) circle[radius=0.235];
   \draw[gold, line width=1.2pt] (3.337,-1.570) -- ($(2.914,-1.316)!0.235cm!(3.337,-1.570)$);
-  \node[lbl, font=\sffamily\small, text=gold!80!black, anchor=west, fill=paper, rounded corners=1.5pt, inner sep=2pt] at (3.337,-1.570) {short circuit};
+  \node[lbl, font=\sffamily\small, text=ink, fill=paper, rounded corners=1.5pt, anchor=west, inner sep=2pt] at (3.337,-1.570) {short circuit};
   \draw[goldL, line width=2.4pt] (5.875,-2.796) circle[radius=0.282];
   \draw[gold, line width=1.2pt] (5.405,-3.031) -- ($(5.875,-2.796)!0.282cm!(5.405,-3.031)$);
-  \node[lbl, font=\sffamily\small, text=gold!80!black, anchor=east, fill=paper, rounded corners=1.5pt, inner sep=2pt] at (5.405,-3.031) {copper at the board edge};
+  \node[lbl, font=\sffamily\small, text=fault, anchor=east, inner sep=2pt] at (5.405,-3.031) {copper at the board edge};
   \draw[goldL, line width=2.4pt] (6.615,-0.423) circle[radius=0.376];
   \draw[gold, line width=1.2pt] (7.097,0.188) -- ($(6.615,-0.423)!0.376cm!(7.097,0.188)$);
-  \node[lbl, font=\sffamily\small, text=gold!80!black, anchor=west, fill=paper, rounded corners=1.5pt, inner sep=2pt] at (7.097,0.188) {not connected};
+  \node[lbl, font=\sffamily\small, text=fault, anchor=west, inner sep=2pt] at (7.097,0.188) {not connected};
 \end{tikzpicture}
 \end{document}

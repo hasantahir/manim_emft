@@ -364,6 +364,16 @@ class Picture(B.Video):
         self.marks = {"can": (w, -d, z + 0.6), "vias": (0.77, -d, 0.3), "plane": (4.0, -3.2, 0.0), "chip": (0.6, -1.0, h + 0.4)}
 
     # -- output
+    def outline(self):
+        """How much of each pixel the board and its parts cover, 0 to 1: a second, quick render without the floor."""
+        sc, png = self.sc, os.path.join("/tmp", f"t5-{self.name}-outline.png")
+        B.bpy.data.objects["floor"]["hidden"] = True
+        sc.render.film_transparent = True
+        sc.render.image_settings.color_mode = "RGBA"
+        sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces = 8, False, 0
+        self.render_frame(0.0, png)
+        return np.asarray(Image.open(png).convert("RGBA"))[..., 3].astype(np.float32) / 255
+
     def save(self, out, width=1600, height=1000):
         self.configure(int(os.environ.get("SAMPLES", self.SAMPLES)))
         self.sc.render.resolution_x, self.sc.render.resolution_y = width, height
@@ -377,8 +387,9 @@ class Picture(B.Video):
         m = 14
         box = (max(xs.min() - m, 0), max(ys.min() - m, 0), min(xs.max() + m, im.width), min(ys.max() + m, im.height))
         c = np.asarray(im.crop(box)).astype(np.float32) / 255
-        al = (1 - c).max(2)
-        al = np.clip((al - 0.02) / 0.98, 0, 1)[..., None]  # white becomes transparent, so the picture sits on the slide's paper
+        # The parts are opaque. Of the white floor only the shadow stays, so the picture works on light and dark slides.
+        shadow = np.clip(((1 - c).max(2) - 0.02) / 0.98, 0, 1)
+        al = np.maximum(self.outline()[box[1]:box[3], box[0]:box[2]], shadow)[..., None]
         rgb = np.where(al > 0, (c - (1 - al)) / np.maximum(al, 1e-6), 1)
         rgba = (np.dstack([np.clip(rgb, 0, 1), al]) * 255 + 0.5).astype(np.uint8)
         Image.fromarray(rgba, "RGBA").save(os.path.join(out, self.name + ".webp"), "WEBP", quality=88, method=4)

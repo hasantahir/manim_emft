@@ -21,7 +21,7 @@ Manim and Blender animations of this repository.
 | Lecture 9: Antennas I, current to radiation | `lecture9.md` | 29 | 2 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 30 | 2 | `l10` |
 | Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
-| Tutorial 5: one circuit, three boards (circuit boards and design tools) | `tutorial5.md` | 18 | 0 | `t5` |
+| Tutorial 5: one circuit, three boards (circuit boards and design tools) | `tutorial5.md` | 22 | 0 | `t5` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
 | Revision 2: mock exam | `revision2.md` | 12 | 0 | `r2` |
 
@@ -65,7 +65,7 @@ Its colours, font, logo and wording follow the University.
 
 ## Layout
 
-* `lecture1.md` ... `lecture10.md`, `tutorial1.md` ... `tutorial4.md`, `revision1.md`, `revision2.md`: one file per deck.
+* `lecture1.md` ... `lecture10.md`, `tutorial1.md` ... `tutorial5.md`, `revision1.md`, `revision2.md`: one file per deck.
   The headmatter sets the footer: `lectureTag` and `parts`.
   `topics` (one list for each part) and `board` fill the outline slide and the section slides, so a topic is changed in one place.
 * `figures/emc-style.tex`: shared TikZ look (navy ink, field colours: electric RED `#C62828`,

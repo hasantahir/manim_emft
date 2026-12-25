@@ -15,6 +15,12 @@ S = 0.047  # cm per mm
 HEAD = r"""\documentclass[tikz,border=4pt]{standalone}
 \input{emc-style}
 \definecolor{copper}{HTML}{F2A25C}
+% Text and lines beside the board. figures-dark.py gives only these two colours a dark version;
+% the board itself is a picture and keeps its colours.
+\definecolor{ink}{HTML}{011451}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{beside}{HTML}{093868}
+\definecolor{fault}{HTML}{8A5A01}
 \definecolor{board}{HTML}{1F5A3A}
 \definecolor{plane}{HTML}{3F9163}
 \definecolor{supply}{HTML}{0A2F52}
@@ -104,10 +110,12 @@ def label(x, y, text, style="lbl"):
     return f"\\node[{style}] at {pt(x, y)} {{{text}}};"
 
 
-def marker(x, y, r, text, tx, ty, anchor="west"):
+def marker(x, y, r, text, tx, ty, anchor="west", beside=True):
+    """A ring around a point, with its label beside the board or on it."""
+    look = "text=fault" if beside else "text=ink, fill=paper, rounded corners=1.5pt"
     return [f"\\draw[goldL, line width=2.4pt] {pt(x, y)} circle[radius={r * S:.3f}];",
             f"\\draw[gold, line width=1.2pt] {pt(tx, ty)} -- ($({x * S:.3f},{-y * S:.3f})!{r * S:.3f}cm!{pt(tx, ty)}$);",
-            f"\\node[lbl, font=\\sffamily\\small, text=gold!80!black, anchor={anchor}, fill=paper, rounded corners=1.5pt, inner sep=2pt] at {pt(tx, ty)} {{{text}}};"]
+            f"\\node[lbl, font=\\sffamily\\small, {look}, anchor={anchor}, inner sep=2pt] at {pt(tx, ty)} {{{text}}};"]
 
 
 def write(out, name, lines):
@@ -120,22 +128,22 @@ def main(geo, out):
     os.makedirs(out, exist_ok=True)
     g = {b: json.load(open(os.path.join(geo, f"g-{b}.json"))) for b in ("2layer", "2layer-slot", "guarded", "faults")}
 
-    plane = ["\\draw[ink, line width=0.9pt] " + pt(45, 57.5) + " -- " + pt(45, 63) + ";",
-             f"\\fill[ink] {pt(45, 57.5)} circle[radius=1.4pt];",
-             label(45, 63, "ground plane (bottom)", "lbl, font=\\sffamily\\small, anchor=north")]
+    plane = ["\\draw[beside, line width=0.9pt] " + pt(45, 57.5) + " -- " + pt(45, 63) + ";",
+             f"\\fill[beside] {pt(45, 57.5)} circle[radius=1.4pt];",
+             label(45, 63, "ground plane (bottom)", "lbl, font=\\sffamily\\small, text=beside, anchor=north")]
     track = [label(62, 34, "150 mm clock track", "note")]
 
     write(out, "board-slot", board(g["2layer-slot"]) + names() + track + plane
           + [label(XM + 3, 34, "motor supply (bottom)", "note, anchor=west")])
 
     write(out, "board-rerouted", board(g["2layer"]) + names() + track + plane
-          + ["\\draw[ink, line width=0.9pt] " + pt(145, 56) + " -- " + pt(145, 63) + ";",
-             label(145, 63, "motor supply (top)", "lbl, font=\\sffamily\\small, anchor=north")])
+          + ["\\draw[beside, line width=0.9pt] " + pt(145, 56) + " -- " + pt(145, 63) + ";",
+             label(145, 63, "motor supply (top)", "lbl, font=\\sffamily\\small, text=beside, anchor=north")])
 
     # both pictures take the same space, so the board stays still when the answer appears
     lines = [f"\\path[use as bounding box] {pt(-1, -8)} rectangle {pt(W + 1, 68)};"] + board(g["faults"]) + names()
     write(out, "board-faults-open", lines)
-    lines += marker(62, YC, 5, "short circuit", 71, 33.4)
+    lines += marker(62, YC, 5, "short circuit", 71, 33.4, beside=False)
     lines += marker(125, H - 0.5, 6, "copper at the board edge", 115, 64.5, anchor="east")
     lines += marker(140.75, 9, 8, "not connected", 151, -4)
     write(out, "board-faults", lines)
@@ -147,7 +155,7 @@ def main(geo, out):
     lines += clock() + names()
     lines += marker(XM, YC, 7, "items not allowed", 110, 66.5)
     lines += ["\\draw[gold, line width=1pt] " + pt(32.6, 32.8) + " -- " + pt(32.6, 63) + ";",
-              label(32.6, 63, "rule area", "lbl, font=\\sffamily\\small, text=gold!80!black, anchor=north")]
+              label(32.6, 63, "rule area", "lbl, font=\\sffamily\\small, text=fault, anchor=north")]
     write(out, "board-guarded", lines)
 
 
