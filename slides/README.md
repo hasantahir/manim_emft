@@ -39,6 +39,8 @@ make help           # full target list (l1..l10, t1..t4, r1, r2, QUALITY=l, BLEN
 Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).
 
 Every slide's speaker notes begin with its clock window; the windows of a lecture add up to 50 minutes.
+The student site and the Moodle packages are built without the notes. To see them in class, present from the repository
+with `make dev-l1` and open the presenter view (`p`).
 After a change of timing, run `python3 scripts/lecture-times.py`: it checks the windows and updates the timetable in `../handouts/board-notes.tex`.
 
 ## University theme
