@@ -7,19 +7,19 @@ Manim and Blender animations of this repository.
 
 | Deck | File | Slides | Videos | Script suffix |
 |---|---|---|---|---|
-| Lecture 1: Introduction to EMC | `lecture1.md` | 27 | 2 | `l1` |
-| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 24 | 4 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 24 | 1 | `l3` |
-| Lecture 4: Plane waves in lossless media | `lecture4.md` | 24 | 2 | `l4` |
-| Lecture 5: Lossy media and skin depth | `lecture5.md` | 22 | 1 | `l5` |
+| Lecture 1: Introduction to EMC | `lecture1.md` | 32 | 2 | `l1` |
+| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 28 | 4 | `l2` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 27 | 1 | `l3` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 27 | 2 | `l4` |
+| Lecture 5: Lossy media and skin depth | `lecture5.md` | 26 | 1 | `l5` |
 | Lecture 6: Reflection and shielding | `lecture6.md` | 26 | 2 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 18 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 26 | 2 | `l7` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 30 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
-| Lecture 8: Smith chart and matching | `lecture8.md` | 23 | 2 | `l8` |
+| Lecture 8: Smith chart and matching | `lecture8.md` | 27 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 15 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 26 | 2 | `l9` |
-| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 26 | 2 | `l10` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 30 | 2 | `l9` |
+| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 30 | 2 | `l10` |
 | Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
 | Revision 2: mock exam | `revision2.md` | 12 | 0 | `r2` |
@@ -127,6 +127,32 @@ slide. Their minutes allow for writing by hand. The slide shows the figure or th
 each click, so the complete solution is also in the PDF. The speaker notes say what to write, and `handouts/board-notes.tex` has one A4
 page for each lecture with the lines, a sketch and the timetable, to take to the board.
 
+## Discussion and design
+
+Each lecture has two parts without a single answer, about 14 of the 50 minutes. They use the template of Lecture 6:
+
+1. **Discussion** (`class: task`, 4 minutes): two engineers interpret the same facts. Students make one short calculation first, then write a
+   claim, a calculation that supports it, and what is missing. Both statements can be supported under a condition.
+2. **Result and open point** (2 minutes): the condition for each statement, the research paper, and one question that stays open.
+3. **Design task** (5 minutes): a requirement with a number, the formula of the lecture, and "three ways to begin".
+4. **Comparison of designs** (3 minutes): a table with a value and a disadvantage for each design, and what the formula shows. At least one design
+   misses the requirement. The notes ask for one sentence of reflection.
+
+The slides that gave the time for this are after the closing slide, and all of it is in the handout (section "Discussion and design").
+
+| Lecture | Discussion | Design task | Research paper |
+|---|---|---|---|
+| 1 | A clock with a varying frequency | 8 dB less at 30 MHz | F. Di Vruno et al., *Astron. Astrophys.* 676, A75 (2023) |
+| 2 | The magnetic field in the gap of a capacitor | A quieter sensor lead | E. Boto et al., *Nature* 555, 657 (2018) |
+| 3 | Kirchhoff's voltage law and two voltmeters | A quieter ground connection | T. Yokouchi et al., *Nature* 586, 232 (2020); S. Furuta et al., arXiv:2407.00309 |
+| 4 | The beginning of the far field | A coated window for phone signals | A. Kurs et al., *Science* 317, 83 (2007) |
+| 5 | The frequency for an implant | A radio link to a sensor in the body | J. S. Ho et al., *PNAS* 111, 7974 (2014) |
+| 6 | Absorption and reflection in a thin film | A ventilation opening | F. Shahzad et al., *Science* 353, 1137 (2016) |
+| 7 | One ground plane or two | Placing the parts of a board | M. J. Turner et al., *Phys. Rev. Applied* 14, 014097 (2020) |
+| 8 | The bandwidth of a matching network | A match that also filters | H. Li et al., *Phys. Rev. Lett.* 123, 164102 (2019) |
+| 9 | An antenna that nobody can explain | 20 dB less from one trace | E. A. Karahan et al., *Nat. Commun.* 15 (2024) |
+| 10 | The cable or the board | 14 dB at the lowest cost | E. Petroff et al., *MNRAS* 451, 3933 (2015) |
+
 ## Style of the slides
 
 * **The title of a lecture is a question** that can be answered with "no" (Betteridge's law of headlines), in plain words:
@@ -145,8 +171,10 @@ page for each lecture with the lines, a sketch and the timetable, to take to the
 - The text, the exercises, the figures (`figures/`, `components/`) and the clips (`../eng3023/`,
   `../notebooks/blender/`) were made for this course. Every picture has its source in this repository.
 - Data that comes from others is named on the slide: the ground plane voltages (Ott 2009, Table 16-1) and the
-  tissue values (S. Gabriel et al., 1996), and the MXene film (F. Shahzad et al., 2016). Tutorials 3 and 4 name the
+  tissue values (S. Gabriel et al., 1996), and the results of the papers in the table above. Tutorials 3 and 4 name the
   papers that they are based on.
+- The papers of the discussions were read as abstracts, open versions or publisher pages, not all in full. Prices in Lecture 10, and the
+  effect of the clamped shield there, are assumed for the exercise.
 - Limits: CISPR 32 Class B at 3 m is 40 dBuV/m from 30 to 230 MHz and 47 dBuV/m up to 1 GHz (quasi-peak), and
   50 dBuV/m average or 70 dBuV/m peak from 1 to 3 GHz.
 - Signs that are easy to get wrong in a new figure: J_s = n x H, rho_s = n . D, E x H points along the direction of

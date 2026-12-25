@@ -721,7 +721,7 @@ glow: right
 | Part | Main result |
 |---|---|
 | Propagation in lossy media | $\gamma = \alpha + j\beta$. The field falls as $e^{-\alpha z}$, which is $8.69\ \text{dB}$ for each distance $1/\alpha$. |
-| Classification of media | The loss tangent $\sigma/(\omega\varepsilon)$ shows which approximation for $\alpha$ is valid. In $10\ \text{cm}$ of muscle a wave loses $38\ \text{dB}$ at $2.4\ \text{GHz}$ and $17\ \text{dB}$ at $403\ \text{MHz}$. |
+| Classification of media | The loss tangent $\sigma/(\omega\varepsilon)$ shows which approximation for $\alpha$ is valid. Muscle of $10\ \text{cm}$ takes $38\ \text{dB}$ at $2.4\ \text{GHz}$. |
 | Skin depth | $\delta = 1/\sqrt{\pi f\mu\sigma}$ in a good conductor. The $1\ \text{mm}$ aluminium wall attenuates a wave by $560\ \text{dB}$ at $30\ \text{MHz}$, but only by $0.7\ \text{dB}$ at $50\ \text{Hz}$. |
 
 </div>
