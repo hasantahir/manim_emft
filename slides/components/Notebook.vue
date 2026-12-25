@@ -117,7 +117,7 @@ onBeforeUnmount(() => clearInterval(timer))
   border: 0;
   object-fit: contain;
   object-position: left top;
-  background: var(--plate);
+  background: #fff;   /* taken out again by the filter in style.css, so no panel is left */
 }
 .nb-under { transition: opacity 0.4s ease; opacity: 0.45; }
 .nb-under.gone { opacity: 0; }

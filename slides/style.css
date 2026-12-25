@@ -18,7 +18,6 @@
 :root {
   color-scheme: light;
   --paper: #FBFCFE;          /* University Blue, 2% tint: the near-white page of the original talk */
-  --plate: #FFFFFF;          /* behind videos and notebooks */
   --surface: rgb(255 255 255 / 92%);
   --ink: #011451;            /* University Blue */
   --ink-rgb: 1 20 81;
@@ -61,7 +60,6 @@ html[data-block="6"] { --glow: var(--light-pink); --glow-text: #F3BFD3; }
 html.dark {
   color-scheme: dark;
   --paper: #011451;
-  --plate: #011451;
   --surface: #0D2163;
   --ink: #FFFFFF;
   --ink-rgb: 255 255 255;
@@ -83,8 +81,8 @@ html.dark img.fig, .cover-figure { color-scheme: dark; }
 /* Flat Manim clips and their stills: white becomes University Blue, ink becomes white,
    red stays red and blue stays blue (matrix in global-bottom.vue). */
 .vid-media, .loop3d { background: #fff; filter: url(#no-white); }        /* no white panel behind a clip (global-bottom.vue) */
-.nb-poster { filter: url(#no-white); }
-html.dark .nb-poster { filter: url(#no-white) url(#uog-dark); }
+.nb-poster, .nb-frame { filter: url(#no-white); }
+html.dark .nb-poster, html.dark .nb-frame { filter: url(#no-white) url(#uog-dark); }
 html.dark .vid-media:not(.keep), html.dark .loop3d { filter: url(#no-white) url(#uog-dark); }
 
 /* Base ------------------------------------------------------------------ */
