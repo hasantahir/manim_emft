@@ -30,7 +30,7 @@ From the **repository root**, use the [`Makefile`](../Makefile) to build videos,
 
 ```bash
 make l1             # render Lecture 1 videos + build figures + compile slides
-make dev-l1         # present Lecture 1 live at http://localhost:3030 (o = overview, p = presenter view)
+make dev-l1         # present Lecture 1 live at http://localhost:3030 (o = overview); notes at http://localhost:3030/#/presenter/
 make pdf-l1         # export tagged accessible PDF slides/lecture1.pdf
 make site           # build the 14 published decks + landing page + handouts into slides/dist/
 make help           # full target list (l1..l10, t1..t4, r1, r2, QUALITY=l, BLENDER=1, etc.)
@@ -40,7 +40,7 @@ Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `
 
 Every slide's speaker notes begin with its clock window; the windows of a lecture add up to 50 minutes.
 The student site and the Moodle packages are built without the notes. To see them in class, present from the repository
-with `make dev-l1` and open the presenter view (`p`).
+with `make dev-l1` and open http://localhost:3030/#/presenter/.
 After a change of timing, run `python3 scripts/lecture-times.py`: it checks the windows and updates the timetable in `../handouts/board-notes.tex`.
 
 ## University theme
