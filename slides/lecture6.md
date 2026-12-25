@@ -216,7 +216,7 @@ $$(H_{1t} - H_{2t})\,\Delta\ell = J_s\,\Delta\ell$$
 
 | | Electric field | Magnetic field |
 |---|---|---|
-| **Any two materials** | $E_{1t} = E_{2t}$ | $H_{1t} = H_{2t}$ |
+| **Real materials** (no surface current) | $E_{1t} = E_{2t}$ | $H_{1t} = H_{2t}$ |
 | **Perfect conductor** | $E_t = 0$ | $\vec{J}_s = \hat{n}\times\vec{H}$ |
 
 </div>
@@ -665,7 +665,7 @@ class: task
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-4 items-center">
 <div>
-<img :src="'figures/lecture6/se-two.svg'" class="fig" style="height: 300px" alt="Shielding of 0.5 mm copper against frequency from 100 Hz to 1 MHz. For a plane wave it stays above 134 dB. For a magnetic source 10 cm away it is about 6 dB at 100 Hz and rises to 120 dB at 1 MHz.">
+<img :src="'figures/lecture6/se-two.svg'" class="fig" style="height: 300px" alt="Shielding of 0.5 mm copper against frequency from 100 Hz to 1 MHz. For a plane wave it stays above 134 dB. For a magnetic source 10 cm away it is about 4 dB at 100 Hz and rises to 120 dB at 1 MHz.">
 <div class="footnote mt-1">
 
 $0.5\ \text{mm}$ copper, no openings, source $10\ \text{cm}$ away
@@ -674,13 +674,13 @@ $0.5\ \text{mm}$ copper, no openings, source $10\ \text{cm}$ away
 </div>
 <div text-lg>
 
-At $100\ \text{Hz}$ this sheet reduces the magnetic field of a motor by only about $6\ \text{dB}$. **Which loss is small: reflection, absorption, or both?**
+At $100\ \text{Hz}$ this sheet reduces the magnetic field of a motor by only about $4\ \text{dB}$. **Which loss is small: reflection, absorption, or both?**
 
 <div v-click="1" class="mt-4">
 
 **Both.** The sheet is $0.08$ skin depths thick, so $A < 1\ \text{dB}$. Near a coil, $E/H$ is very small:
 
-$$Z_w \approx \omega\mu_0 r = 0.08\ \text{m}\Omega,\ \text{not}\ 377\ \Omega$$
+$$|Z_w| \approx \omega\mu_0 r = 0.08\ \text{m}\Omega,\ \text{not}\ 377\ \Omega$$
 
 The mismatch is small, so little is reflected. **Steel** helps, because its high $\mu_r$ draws the flux into the metal.
 
@@ -692,7 +692,7 @@ The mismatch is small, so little is reflected. **Steel** helps, because its high
 Clock 0:42 to 0:46 (4 min).
 Reading: Paul et al. Ch. 10, sections 10.3 and 10.4; Ott (2009) section 6.8.
 Link back to Lecture 2: magnetic field lines always close, so they cannot be made to end on a wall as electric field lines can.
-Numbers at 100 Hz, copper, r = 10 cm: delta = 6.6 mm, |eta_s| = 3.7 micro-ohm, Zw = 79 micro-ohm. R is about 15 dB, A = 0.7 dB, and re-reflection B takes back about 9 dB, leaving about 6 dB. This uses magnitudes only; keeping the phase of Zw gives nearer 4 dB. The point does not change.
+Numbers at 100 Hz, copper, r = 10 cm: delta = 6.6 mm, |eta_s| = 3.7 micro-ohm, Zw = 79 micro-ohm. R is about 15 dB, A = 0.7 dB, and re-reflection B takes back about 12 dB, leaving 3.7 dB. B needs the complex impedance Zw = j omega mu0 r; with magnitudes only, the result would be 6 to 7 dB.
 This is the field that reaches the sensor lead of Lecture 2, not the 30 MHz field of the clock.
 -->
 

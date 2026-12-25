@@ -1,25 +1,28 @@
 \documentclass[tikz,border=6pt]{standalone}
 \input{emc-style}
 \begin{document}
-\begin{tikzpicture}[x={(1cm,0cm)}, y={(0.5cm,0.32cm)}, z={(0cm,1cm)}]
-  \draw[->, line width=1.1pt] (0,0,0) -- (3.6,0,0) node[right, lbl] {$y$};
-  \draw[->, line width=1.1pt] (0,0,0) -- (0,3.4,0) node[above right, lbl] {$x$};
-  \draw[->, line width=1.1pt] (0,0,0) -- (0,0,3.6) node[above, lbl] {$z$};
+% Orthographic view from slightly above. Right-handed axes: x towards the reader, y to the right, z up.
+% P lies in the y-z plane, where phi-hat = -x-hat, so H_phi points away from the reader and E x H points outwards.
+\begin{tikzpicture}[x={(-0.40cm,-0.34cm)}, y={(0.92cm,-0.15cm)}, z={(0cm,0.93cm)}]
+  \def\Py{2.5}\def\Pz{2.1}% P = (0, 2.5, 2.1): theta = 50 degrees
+  \draw[->, line width=1.1pt] (0,0,0) -- (0,3.9,0) node[right, lbl] {$y$};
+  \draw[->, line width=1.1pt] (0,0,0) -- (2.7,0,0) node[below left, lbl] {$x$};
+  \draw[->, line width=1.1pt] (0,0,0) -- (0,0,3.7) node[above, lbl] {$z$};
   % current element
   \draw[gold, line width=4pt] (0,0,-0.45) -- (0,0,0.45);
-  \draw[ink, line width=1.4pt, -{Stealth[length=7pt]}] (-0.35,0,-0.3) -- (-0.35,0,0.35) node[left, lbl] {$I\,d\ell$};
+  \draw[ink, line width=1.4pt, -{Stealth[length=7pt]}] ($(0,0,-0.3)+(-0.32cm,0)$) -- ($(0,0,0.4)+(-0.32cm,0)$) node[left, lbl] {$I\,d\ell$};
+  % circle of constant r and theta, and H along it
+  \draw[hfield!45, line width=1pt, dashed, domain=0:360, samples=90, smooth] plot ({\Py*cos(\x)}, {\Py*sin(\x)}, \Pz);
   % point P
-  \coordinate (P) at (2.6,0,2.2);
+  \coordinate (P) at (0,\Py,\Pz);
   \draw[ink!70, dashed, line width=1pt] (0,0,0) -- (P);
-  \node[lbl, anchor=south east] at (1.25,0,1.15) {$r$};
-  \fill[ink] (P) circle (0.08); \node[lbl, anchor=south east] at ($(P)+(-0.08,0.08)$) {$P$};
-  \draw[ink, line width=0.9pt] (0,0,1.0) arc[start angle=90, end angle=40.2, radius=1.0];
-  \node[lbl] at (0.32,0,1.25) {$\theta$};
-  % unit vectors at P: a_r outward, E_theta (red) perpendicular downward-outward, H_phi (blue) out of page
-  \draw[efl, line width=2pt, -{Stealth[length=8pt]}] (P) -- ++(0.75,0,-0.89) node[right, text=efield, font=\normalsize] {$E_\theta$};
-  \draw[hfield!45, line width=1pt, dashed, domain=0:360, samples=90, smooth] plot ({2.6*cos(\x)}, {2.6*sin(\x)}, 2.2);
-  \draw[hfl, line width=2.2pt, -{Stealth[length=8pt]}, domain=0:-38, samples=20, smooth] plot ({2.6*cos(\x)}, {2.6*sin(\x)}, 2.2);
-  \node[text=hfield, font=\normalsize, anchor=south] at ({2.6*cos(-30)}, {2.6*sin(-30)}, 2.35) {$H_\phi$};
-  \draw[line width=2pt, draw=goldL!80!ink, -{Stealth[length=8pt]}] (P) -- ++(0.84,0,0.71) node[above right, text=gold, font=\normalsize] {$\vec{S}$, along $\hat{a}_r$};
+  \node[lbl, anchor=north west] at (0,1.35,1.12) {$r$};
+  \draw[ink, line width=0.9pt, domain=0:50, samples=20, smooth] plot (0, {1.0*sin(\x)}, {1.0*cos(\x)});
+  \node[lbl] at (0,0.55,1.22) {$\theta$};
+  \draw[hfl, line width=2.2pt, -{Stealth[length=8pt]}, domain=90:140, samples=20, smooth] plot ({\Py*cos(\x)}, {\Py*sin(\x)}, \Pz);
+  \node[text=hfield, font=\normalsize, anchor=south] at ({\Py*cos(128)}, {\Py*sin(128)}, {\Pz+0.12}) {$H_\phi$};
+  \draw[efl, line width=2pt, -{Stealth[length=8pt]}] (P) -- (0, {\Py+1.15*cos(50)}, {\Pz-1.15*sin(50)}) node[right, text=efield, font=\normalsize] {$E_\theta$};
+  \draw[line width=2pt, draw=goldL!80!ink, -{Stealth[length=8pt]}] (P) -- (0, {\Py+1.15*sin(50)}, {\Pz+1.15*cos(50)}) node[above right, text=gold, font=\normalsize] {$\vec{S}$, along $\hat{a}_r$};
+  \fill[ink] (P) circle[radius=2.4pt]; \node[lbl, anchor=north] at ($(P)+(0,-0.1cm)$) {$P$};
 \end{tikzpicture}
 \end{document}

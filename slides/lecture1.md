@@ -238,7 +238,7 @@ $10^{8/20} = 2.5$. The clock runs at $10\ \text{MHz}$, and this peak is at $30\ 
 Clock 0:08 to 0:12 (4 min).
 On the board (1 min of these 4), after the poll: write E = 10^(48/20) = 251 microvolts per metre and 10^(40/20) = 100, then the ratio 10^(8/20) = 2.5.
 Poll by show of hands. 6.3 is the ratio of powers, 10 to the 8/10. The limit is on the field, so use 20 log.
-The field is 251 microvolts per metre where 100 is allowed. Limit: CISPR 32 Class B (residential) at 3 m.
+The field is 251 microvolts per metre where 100 is allowed. Limit: CISPR 32 Class B (residential) at 3 m, quasi-peak detector. The generic standard for homes, IEC 61000-6-3, has the same values.
 All other peaks are below the limit.
 Designers normally ask for about 6 dB of margin, so a reduction of 14 dB is a sensible target. Lecture 10 returns to this number.
 The third part of this lecture explains why a 10 MHz clock has a component at 30 MHz.
@@ -362,7 +362,7 @@ glow: left
 <!--
 Clock 0:18 to 0:20 (2 min).
 A radio altimeter measures height above ground during landing. The mast stays inside its own band, but the altimeter's receiver was not designed to reject a strong signal just below 4.2 GHz.
-Since 2022 the operators in the USA have accepted limits on power and emissions near airports. The FAA rule signed on 24 July 2026 sets immunity requirements for the altimeters and gives airlines until 30 December 2030.
+Since 2022 the operators in the USA have accepted limits on power and emissions near airports. The FAA rule signed on 24 July 2026 sets immunity requirements for the altimeters and gives airlines until 30 December 2030. Other aircraft have until 31 October 2034.
 EMC therefore covers emission at the source and immunity at the receptor.
 -->
 
@@ -401,7 +401,8 @@ class: task
 <!--
 Clock 0:20 to 0:22 (2 min).
 Poll by show of hands, then click. The voltage that the motor induces in the sensor lead (Lecture 2) is an immunity topic.
-The rules: the EMC Directive 2014/30/EU, the UK EMC Regulations and the US FCC rules.
+The rules: the EMC Directive 2014/30/EU, the UK EMC Regulations 2016 and the US FCC rules (Part 15).
+Our product contains a 2.4 GHz radio. For products with a radio, the EU applies the Radio Equipment Directive 2014/53/EU and the UK the Radio Equipment Regulations 2017. EMC is one of their essential requirements.
 Why 30 MHz? Below it the wavelength is over 10 m and most products are too small to radiate well, so the standards limit the noise on the cable instead.
 Standards: CISPR 32 for multimedia equipment, RTCA DO-160 for aircraft, MIL-STD-461 for defence, CISPR 25 for vehicles.
 A change at the layout stage costs very little. The same change after the test means a new board and a second measurement.
@@ -490,7 +491,7 @@ $$v_2 = M\,\frac{di_1}{dt}$$
 <!--
 Clock 0:26 to 0:28 (2 min).
 The clip loops, so talk over it. Blue lines are the magnetic field; the thicker ones pass through the second loop. The dark arrows show the source current and, a quarter of a period later, the induced current.
-A grounded screen does not stop this path at low frequency, because magnetic field lines close on themselves. Twisting the wires reduces the loop area.
+A grounded screen does not stop this path at low frequency, because magnetic field lines close on themselves. Twisting the two wires helps, because the voltages of neighbouring half-turns cancel. A small loop area helps too.
 -->
 
 ---
@@ -586,15 +587,15 @@ class: task
 
 <div class="mt-4">
 
-The oscilloscope shows the spectrum of a $10\ \text{MHz}$ clock. A filter <b>doubles its rise time</b>.
+The oscilloscope shows the spectrum of a $10\ \text{MHz}$ clock. The generator then <b>doubles the rise time</b> from $5$ to $10\ \text{ns}$.
 
 </div>
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-6 items-start">
 <div>
-<div class="label">The highest harmonics</div>
+<div class="label">The envelope of the highest harmonics</div>
 <div class="mt-3">
-<Predict :mono="false" :options="['do not change', 'fall by 3 dB', 'fall by 6 dB', 'fall by 20 dB']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict :mono="false" :options="['does not change', 'falls by 3 dB', 'falls by 6 dB', 'falls by 20 dB']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
 </div>
 <div text-lg>
@@ -602,14 +603,14 @@ The oscilloscope shows the spectrum of a $10\ \text{MHz}$ clock. A filter <b>dou
 
 **Write down two levels**
 
-at 30 MHz: ______ dB, then ______ dB
+line at 30 MHz: ______ dB, then ______ dB
 
-at 210 MHz: ______ dB, then ______ dB
+envelope at 300 MHz: ______ dB, then ______ dB
 
 </div>
 <div v-click="1" class="mt-4" text-lg>
 
-At high frequencies the amplitude is proportional to $1/\tau_r$. Twice the rise time gives $-6\ \text{dB}$.
+At high frequencies the envelope is proportional to $1/\tau_r$. Twice the rise time gives $-6\ \text{dB}$.
 
 </div>
 </div>
@@ -618,9 +619,11 @@ At high frequencies the amplitude is proportional to $1/\tau_r$. Twice the rise 
 <!--
 Clock 0:36 to 0:42 (6 min).
 Poll first (1 min). If 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then run the demo and have students write down the levels.
-Kit: microcontroller or signal generator, oscilloscope with FFT or a tinySA, switchable RC low-pass (1 kOhm with 100 pF or 1 nF).
-REHEARSE THIS FIRST, and choose the filter so that the rise time really doubles.
-The 30 MHz line hardly changes. Ask why, and let the next slide answer it.
+Kit: pulse generator with an adjustable edge time, oscilloscope with FFT, or a tinySA behind an attenuator. A microcontroller pin with two slew-rate settings also works.
+REHEARSE THIS FIRST. Check the shortest edge of your generator. If it cannot make 5 ns, use another pair with a ratio of two and change the numbers on the slide.
+Envelope means the line over the tops of the harmonics. Read it, and not one single harmonic: for straight edges the spectrum has zeros at multiples of 1/tau_r (200 MHz for 5 ns, 100 MHz for 10 ns), so one line near a zero can change by much more or much less than 6 dB.
+An RC low-pass is not a good replacement. It takes away a further 20 dB per decade, so the highest harmonics fall by much more than 6 dB.
+Expected: the 30 MHz line falls by only 1 dB. Ask why, and let the next slide answer it.
 -->
 
 ---
@@ -645,7 +648,7 @@ Above $f_2$ it falls twice as fast.
 
 <div v-click="1" class="dcheck mt-5">
 
-At $300\ \text{MHz}$ the same change gives $12\ \text{dB}$. At $30\ \text{MHz}$ it gives $5.5\ \text{dB}$ of the $8\ \text{dB}$ that we need.
+From $5$ to $20\ \text{ns}$ the envelope falls by $12\ \text{dB}$ at $300\ \text{MHz}$, but by $5.5\ \text{dB}$ at $30\ \text{MHz}$. We need $8\ \text{dB}$.
 
 </div>
 </div>
@@ -657,7 +660,9 @@ On the board (3 min of these 5): draw level in dB against log f. A flat line up 
 Mark f2 for 5 ns (64 MHz) and for 20 ns (16 MHz), and read the difference at 30 MHz: 20 log(30/15.9) = 5.5 dB. Then click to compare with the figure.
 The click slows the edge from 5 to 20 ns. Watch the second corner move down past 30 MHz.
 The pulse width sets the first corner, 1/(pi x 50 ns) = 6.4 MHz. The rise time sets the second: 64 MHz for 5 ns, 16 MHz for 20 ns.
-At 30 MHz the two envelopes differ by 20 log(30/15.9) = 5.5 dB. This is why the 30 MHz line hardly moved in the experiment.
+At 30 MHz the two envelopes differ by 20 log(30/15.9) = 5.5 dB. In the experiment the second corner moved only from 64 to 32 MHz. It stayed above 30 MHz, so the 30 MHz line hardly moved.
+The rise time here is the full time of a straight edge, from 0 to 100 percent. An oscilloscope shows 10 to 90 percent, which is 0.8 of it.
+A real clock is never exactly symmetrical, so small even harmonics (20 MHz, 40 MHz) also appear.
 Design rule: do not use a faster edge than the circuit needs. A series resistor or a lower drive strength on the output pin is often enough.
 Reading: Paul et al. Ch. 3, section 3.2, pp. 93 to 111. The full derivation is in the handout.
 -->
@@ -773,31 +778,32 @@ A drone's flight controller sits $3\ \text{cm}$ from a brushless motor ESC (elec
 </div>
 <div class="dwhy">
 
-**(a)** Fast-changing current in the power loop makes a field at the magnetic sensor
+**(a)** The current in the power loop makes a magnetic field at the sensor, which measures magnetic fields
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-**Near-field magnetic (inductive)** &nbsp;($3\ \text{cm} \ll \lambda/2\pi$)
+**Near-field magnetic** &nbsp;($3\ \text{cm} \ll \lambda/2\pi$)
 
 </div>
 <div class="dwhy">
 
-**(b)** At switching frequencies the wavelength is hundreds of metres, so $3\ \text{cm}$ is close. A shared ground may add conduction
+**(b)** At switching frequencies of some $10\ \text{kHz}$ the wavelength is kilometres, so $3\ \text{cm}$ is close. A shared ground may add conduction
 
 </div>
 </div>
 <div v-click="3" class="dcheck">
 
-**(&#99;) Design changes:** at the source, twist the power wires together to reduce the loop area and add capacitors close to the ESC; on the path, move the compass away from the power wires and give it its own return.
+**(&#99;) Design changes:** at the source, twist the power wires, so that the fields of the two currents cancel, and add capacitors close to the ESC; on the path, move the compass away from the power wires.
 
 </div>
 </div>
 
 <!--
 Not part of the 50 minutes. For students to do before Lecture 2.
+Size: one wire with 30 A makes B = mu0 I / (2 pi r) = 200 microtesla at 3 cm. The field of the Earth is about 50 microtesla. The compass reads the field directly, so even a constant current disturbs it.
 -->
 
 ---
@@ -841,5 +847,5 @@ glow: left
 
 <!--
 Not part of the 50 minutes.
-The Reading and Lab Guide on the course page lists the sections by lecture. Paul (3rd ed.) App. D.2 has LTspice checks that match the labs.
+The Reading and Lab Guide on the course page lists the sections by lecture. Paul (3rd ed.) App. D.2 shows how to create an LTspice simulation, which is useful for the labs.
 -->

@@ -838,18 +838,18 @@ $$\text{FSPL} = 20\log_{10}\!\left(\frac{4\pi r}{\lambda}\right) = 20\log_{10}\!
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$P_r = P_t + G_t + G_r - \text{FSPL} = 24 + 2.15 + 10 - 106.1 = \mathbf{-70.0\ \text{dBm}}$$
+$$P_r = P_t + G_t + G_r - \text{FSPL} = 24 + 2.15 + 10 - 106.1 = \mathbf{-70\ \text{dBm}}$$
 
 </div>
 <div class="dwhy">
 
-**(b) Received power:** $20.0\ \text{dB}$ margin above $-90\ \text{dBm}$ sensitivity *(4 marks)*
+**(b) Received power:** $20\ \text{dB}$ margin above $-90\ \text{dBm}$ sensitivity *(4 marks)*
 
 </div>
 </div>
 <div v-click="3" class="dcheck">
 
-**(&#99;) Doubling range ($2 \to 4\ \text{km}$):** since $P_r \propto 1/r^2$, received power drops by $20\log_{10}(2) = \mathbf{6.0\ \text{dB}}$ to $-76.0\ \text{dBm}$, which still leaves a margin of $14\ \text{dB}$ *(2 marks)*. Keep $r$ and $\lambda$ in the same unit.
+**(&#99;) Doubling range ($2 \to 4\ \text{km}$):** since $P_r \propto 1/r^2$, received power drops by $20\log_{10}(2) = \mathbf{6.0\ \text{dB}}$ to $-76\ \text{dBm}$, which still leaves a margin of $14\ \text{dB}$ *(2 marks)*. Keep $r$ and $\lambda$ in the same unit.
 
 </div>
 </div>

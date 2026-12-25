@@ -124,7 +124,8 @@ $|\Gamma|^2 =$ $38\%$ of the power is reflected.
 <!--
 Clock 0:01 to 0:04 (3 min).
 The reflection coefficient has the same form as in Lecture 6, with the impedances of the cable and of the antenna.
-Reflected power is also an EMC topic: it can disturb the transmitter, and it drives current onto the outside of cables.
+Reflected power is also an EMC topic: it changes the load of the power amplifier, which can raise its harmonics.
+The figure assumes an antenna without loss, so all the power that it accepts is radiated.
 Other names for the same mismatch: VSWR 4.3, return loss 4.1 dB.
 -->
 
@@ -346,7 +347,7 @@ $z = 1.2 + j0.6$
 
 <!--
 Clock 0:16 to 0:20 (4 min).
-Students plot the point on their own chart first, then we read the three values together. 7.8 percent of the power is reflected.
+Students plot the point on their own chart first, then we read the three values together. 7.7 percent of the power is reflected.
 VSWR is (1 + |Gamma|) / (1 - |Gamma|).
 Then read our antenna, 0.4 + j0.8, in the same way: |Gamma| 0.62, VSWR 4.3, return loss 4.1 dB.
 Replacing Gamma by minus Gamma turns the fraction (1 + Gamma)/(1 - Gamma) upside down. That is the whole proof for the admittance.
@@ -619,7 +620,7 @@ The antenna looks like $213\ \Omega$ after $9\ \text{mm}$ of trace. Place the ne
 Clock 0:42 to 0:45 (3 min).
 This explains the second option of the poll at the start: a longer cable changes the phase of the reflection, not its size.
 Follow the arrow with a finger. Clockwise is towards the transmitter. The full circle is half a wavelength, 34 mm of trace here.
-Numbers: the wavelength on the board is about 68 mm. The antenna is at 97 degrees on the chart. 97/720 of 68 mm is 9.2 mm, and there the point is on the real axis at 50 x 4.27 = 213 ohm.
+Numbers: the wavelength on the board is about 68 mm (a 50 ohm trace is wide, with an effective permittivity of about 3.3). The antenna is at 97 degrees on the chart. 97/720 of 68 mm is 9.2 mm, and there the point is on the real axis at 50 x 4.27 = 213 ohm.
 Quarter-wave transformer: a line of impedance sqrt(Z1 Z2) matches Z1 to Z2. From 213 ohm to 50 ohm it needs 103 ohm.
 Measurement: a network analyser at the end of a cable sees the turned impedance. Calibrate at the connector of the antenna.
 -->
@@ -697,7 +698,7 @@ glow: right
 Clock 0:47 to 0:49 (2 min).
 Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Ask one student to describe the design in two sentences: which circle first, which circle second?
-The 0 percent holds for ideal components at one frequency.
+The reflection is zero only for ideal components, and only at 2.4 GHz.
 The antenna radiates on purpose. Lecture 9 calculates the field that the board radiates without intention.
 -->
 

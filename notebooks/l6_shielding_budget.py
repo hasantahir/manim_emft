@@ -63,7 +63,9 @@ def _(embed, mo):
     $$SE = R + A + B,\qquad
     R = 20\log_{10}\frac{|Z_w|}{4|\eta_s|},\qquad
     A = 8.686\,\frac{t}{\delta},\qquad
-    B = 20\log_{10}\bigl|1 - q^2 e^{-2\gamma t}\bigr|.$$
+    B = 20\log_{10}\bigl|1 - q^2 e^{-2\gamma t}\bigr|,\qquad q = \frac{Z_w - \eta_s}{Z_w + \eta_s}.$$
+
+    $Z_w$ and $\eta_s$ are complex, and $B$ needs their phase.
 
     A slot of length $\ell$ caps the whole enclosure at $SE_{\text{slot}} \approx 20\log_{10}(\lambda/2\ell)$.
 
@@ -122,14 +124,14 @@ def _(C0, ETA0, MU0, metal, metals, np, r_cm, slot_mm, source, t_um):
         delta = np.sqrt(2 / (w * mur * MU0 * sigma))
         gamma = (1 + 1j) / delta
         eta_s = (1 + 1j) * np.sqrt(w * mur * MU0 / (2 * sigma))
-        kr = w / C0 * r
+        jkr = 1j * w / C0 * r
         if source.value.startswith("Electric"):
-            zw = ETA0 * np.maximum(1.0, 1.0 / kr)
+            zw = ETA0 * (1 + 1 / jkr + 1 / jkr**2) / (1 + 1 / jkr)  # exact, short dipole, broadside
         elif source.value.startswith("Magnetic"):
-            zw = ETA0 * np.minimum(1.0, kr)
+            zw = ETA0 * (1 + 1 / jkr) / (1 + 1 / jkr + 1 / jkr**2)  # exact, small loop, broadside
         else:
             zw = ETA0 * np.ones_like(f)
-        R = 20 * np.log10(zw / (4 * np.abs(eta_s)))
+        R = 20 * np.log10(np.abs((zw + eta_s) ** 2 / (4 * zw * eta_s)))  # zw keeps its phase: B needs it
         A = 8.686 * t / delta
         q = (zw - eta_s) / (zw + eta_s)
         B = 20 * np.log10(np.abs(1 - q**2 * np.exp(-2 * gamma * t)))

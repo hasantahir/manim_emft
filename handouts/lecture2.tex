@@ -10,7 +10,7 @@
   \item Use Gauss's law with a symmetric surface to find the electric field of point, line and cylindrical charge distributions.
   \item Use Ampère's law with a symmetric path to find the magnetic field of a wire and of a coaxial cable.
   \item Apply Faraday's law to find the emf induced in a loop, and turn it into design rules for magnetic coupling.
-  \item Explain why Maxwell added the displacement current, and derive the equation of charge continuity from it.
+  \item Explain why Ampère's law needs the displacement current, and derive the equation of charge continuity from it.
 \end{outcomes}
 
 \noindent Lecture~1 described four coupling paths. This handout links each of them to one of Maxwell's four equations, written in the integral form that applies to a whole region of space. Lecture~3 shrinks the same laws to a single point.
@@ -334,7 +334,7 @@ Equation~\eqref{eq:faraday} with $\partial\Bv/\partial t$ inside the integral de
 \end{deeper}
 
 \begin{inpractice}[falling magnet]
-Drop a magnet through a coil connected to an oscilloscope. Dropping it from higher makes it faster, so the flux changes faster and the peak of the emf rises, but the pulse becomes shorter. The area under the pulse, $\int\mathcal{E}\,\dd t = N\Delta\Phi$, is fixed by the magnet and the coil and does not change.
+Drop a magnet through a coil connected to an oscilloscope. Dropping it from higher makes it faster, so the flux changes faster and the peak of the emf rises, but the pulse becomes shorter. The pulse has two halves of opposite sign, because the flux rises and then falls. The area under one half, $\int\mathcal{E}\,\dd t = N\Phi_\text{max}$, is fixed by the magnet and the coil and does not change. The areas of the two halves cancel.
 \end{inpractice}
 
 %======================================================================
@@ -374,7 +374,7 @@ Between the plates there is no conduction current, but the electric field is cha
 \[
 I = C\diff{V}{t} = \frac{\eps A}{d}\,d\,\diff{E}{t} = A\,\diff{D}{t}.
 \]
-The current in the wire equals the rate of change of electric flux in the gap. Maxwell therefore added a \textbf{displacement current density} $\partial\Dv/\partial t$ to the conduction current.
+The current in the wire equals the rate of change of electric flux in the gap. We therefore add a \textbf{displacement current density} $\partial\Dv/\partial t$ to the conduction current. Maxwell introduced this term in 1861 and 1862 from a mechanical model of the medium; the argument from the two surfaces is the modern one. Hertz demonstrated the predicted waves in 1887 and 1888.
 
 \begin{keyresult}[Maxwell--Ampère law]
 \begin{equation}

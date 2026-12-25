@@ -26,13 +26,15 @@ def fit(rgb):
     hx=lambda v:'#%02X%02X%02X'%tuple(int(round(x)) for x in np.clip(v,0,255))
     return hx(WHITE+t*(h(l)-WHITE)), hx(BG+max(t,0)*(h(d)-BG))
 n=0
+SCALE={'skin-wires'}  # the gradients of these figures are the colour scale of a rendered picture: keep them as they are
 for f in sys.argv[1:]:
     s=open(f,encoding='utf8').read()
+    kinds=('fill|stroke' if f.rsplit('/',1)[-1][:-4] in SCALE else 'fill|stroke|stop-color')
     s=re.sub(r'<style id="theme">.*?</style>','',s,flags=re.S)
     L,D=[],[]
-    for a,q,c in sorted(set(re.findall(r'\b(fill|stroke|stop-color)=(["\'])(#[0-9a-fA-F]{6}|rgb\([^)]*\))\2',s))):
+    for a,q,c in sorted(set(re.findall(r'\b('+kinds+r')=(["\'])(#[0-9a-fA-F]{6}|rgb\([^)]*\))\2',s))):
         l,d=fit(parse(c)); L.append(f'[{a}="{c}"]{{{a}:{l}}}'); D.append(f'[{a}="{c}"]{{{a}:{d}}}')
-    for a,c in sorted(set(re.findall(r'\b(fill|stroke|stop-color)\s*:\s*(#[0-9a-fA-F]{6}|rgb\([^)]*\))',s))):
+    for a,c in sorted(set(re.findall(r'\b('+kinds+r')\s*:\s*(#[0-9a-fA-F]{6}|rgb\([^)]*\))',s))):
         l,d=fit(parse(c)); L.append(f'[style*="{a}:{c}"]{{{a}:{l}!important}}'); D.append(f'[style*="{a}:{c}"]{{{a}:{d}!important}}')
     st='<style id="theme">'+''.join(L)+'@media (prefers-color-scheme:dark){svg{color:#fff}'+''.join(D)+'}</style>'
     s=re.sub(r'(<svg\b[^>]*>)',lambda m:m.group(1)+st,s,count=1,flags=re.S)

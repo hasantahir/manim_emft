@@ -140,6 +140,18 @@ page for each lecture with the lines, a sketch and the timetable, to take to the
 * **Neutral wording**: describe what is calculated and what the result is. A level is "8 dB above the limit"; a path is "negligible" or
   "small". Do not write about failure, blame or mistakes, and do not tell the lecture as a detective story.
 
+## Sources and checks
+
+- The text, the exercises, the figures (`figures/`, `components/`) and the clips (`../eng3023/`,
+  `../notebooks/blender/`) were made for this course. Every picture has its source in this repository.
+- Data that comes from others is named on the slide: the ground plane voltages (Ott 2009, Table 16-1) and the
+  tissue values (S. Gabriel et al., 1996). Tutorials 3 and 4 name the papers that they are based on.
+- Limits: CISPR 32 Class B at 3 m is 40 dBuV/m from 30 to 230 MHz and 47 dBuV/m up to 1 GHz (quasi-peak), and
+  50 dBuV/m average or 70 dBuV/m peak from 1 to 3 GHz.
+- Signs that are easy to get wrong in a new figure: J_s = n x H, rho_s = n . D, E x H points along the direction of
+  travel, a current that is anticlockwise seen from above gives B upwards inside the loop, and x, y, z must be
+  right-handed.
+
 ## Adding a lecture
 
 1. Copy the headmatter of `lecture1.md` into `lectureN.md`; change `title`, `lectureTag`,

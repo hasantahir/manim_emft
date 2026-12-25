@@ -272,7 +272,7 @@ Our $15\ \text{cm}$ trace is the **ground return** of a chip. It has $8\ \text{n
 
 <!--
 Clock 0:11 to 0:16 (5 min): 3 in pairs, 1 together.
-Now go back to the poll. At 10 kHz a line is a good model. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it.
+Now go back to the poll. At 10 kHz a line is a good model: the reactance is 7.5 milliohm, and the resistance of the copper (about 70 milliohm for a trace 1 mm wide) is also small. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it.
 In EMC, "ground" means a low-impedance path for current back to the source.
 The inductance per centimetre is a working value for a trace far from its return. With a ground plane close below it is several times smaller; Lecture 7 explains why.
 Three common assumptions about ground that do not hold (Ott, section 3.1.7): that the earth has zero impedance, that it is at one voltage, and that a circuit must be connected to it. Aircraft and satellites work without it.
@@ -434,6 +434,7 @@ Curl is **local** rotation. Outside the wire $\vec{J} = 0$, so $\nabla\times\vec
 Clock 0:21 to 0:26 (5 min).
 Poll first (1 min), then run the demo, then repeat the poll if opinions are divided.
 Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses. Fallback: a phone magnetometer app.
+The field of the Earth (about 50 microtesla) also acts on the needles. At 2 cm from the wire, 5 A gives the same value and 20 A gives 200 microtesla, so keep the compasses close and use a short pulse of the largest current that your supply allows.
 Do not explain in detail why it is zero; the video on the next slide shows it with a test wheel.
 -->
 
@@ -713,7 +714,7 @@ $$\frac{|\tilde{\vec{J}}_c|}{|\tilde{\vec{J}}_d|} = \frac{\sigma}{\omega\varepsi
 
 <div v-click="4" class="dcheck mt-3">
 
-**Seawater ($\sigma = 4\ \text{S/m}$, $\varepsilon_r = 81$):** $f_x = 890\ \text{MHz}$. It is a good conductor at $20\ \text{kHz}$, but mostly a dielectric at $10\ \text{GHz}$.
+**Seawater ($\sigma = 4\ \text{S/m}$, $\varepsilon_r = 81$):** $f_x = 890\ \text{MHz}$. It is a good conductor at $20\ \text{kHz}$. At $10\ \text{GHz}$ the displacement current is $11$ times larger.
 
 </div>
 
@@ -724,6 +725,7 @@ Let students calculate fx for seawater before the last click: 4 / (2 pi x 81 x 8
 Lectures 4 and 5 both start from line 2. Lecture 4 sets sigma to zero, Lecture 5 keeps it.
 Shortcut for the exam: sigma/(w eps) equals fx/f, so one calculation of fx is enough for every frequency.
 The words "conductor" and "dielectric" depend on the frequency. Submarines receive at about 20 kHz, where seawater is a good conductor.
+At 10 GHz seawater still absorbs strongly, because the polar water molecules cannot follow the field without loss. A model with constant sigma and epsilon leaves this out.
 -->
 
 ---

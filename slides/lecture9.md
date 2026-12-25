@@ -215,7 +215,7 @@ glow: left
 | Source | Field falls as |
 |---|---|
 | Charge at rest | $1/r^2$ |
-| Steady current | $1/r^2$ |
+| Short piece of steady current | $1/r^2$ |
 | **Changing current** | $\mathbf{1/r}$ |
 
 <div class="mt-5">
@@ -228,7 +228,7 @@ At a large distance only the $1/r$ field remains. This is the **radiated** field
 
 <!--
 Clock 0:09 to 0:11 (2 min).
-The steady current means a short piece of it; a long wire falls as 1/r in H, but it carries no energy away.
+A long straight wire with a steady current has H proportional to 1/r (Lecture 2), but only up to distances comparable with its length, and it carries no energy away. A complete circuit with a steady current falls as 1/r cubed.
 A changing current means accelerated charges. The change travels outward at the speed of light.
 A field that falls as 1/r is the difference between coupling and radiation.
 The delay at 3 m is 10 ns. At 30 MHz that is about a third of a period.
@@ -323,7 +323,7 @@ clicks: 4
 
 <div class="grid grid-cols-[0.85fr_1.35fr] gap-8 mt-2 items-center">
 <div>
-<img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 235px" alt="Short current element I dl along z at the origin with observation point P at spherical coordinates (r, theta), showing E_theta, H_phi, and radial Poynting vector S.">
+<img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 235px" alt="Short current element I dl along z at the origin, with x towards the reader and y to the right. At the point P, at distance r and angle theta from z, E_theta points down and outwards, H_phi points away from the reader along a circle round z, and the Poynting vector S points radially outwards.">
 </div>
 <div class="deriv stack">
 <div v-click="1" class="dstep">

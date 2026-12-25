@@ -164,7 +164,7 @@ glow: left
 
 # Boundary conditions for tangential and normal fields
 
-<img :src="'figures/lecture7/pillbox.svg'" class="fig mt-1" style="height: 165px" alt="An interface between medium 1 and medium 2 with surface charge rho_s. A Gaussian pillbox and thin rectangular Amperian loop straddle the boundary as height delta h shrinks to zero.">
+<img :src="'figures/lecture7/pillbox.svg'" class="fig mt-1" style="height: 165px" alt="An interface between medium 1 and medium 2 with surface charge rho_s. The normal points from medium 2 to medium 1. A Gaussian pillbox and a thin rectangular loop enclose a part of the surface, and their height delta h shrinks to zero.">
 
 <div class="compact mt-3">
 
@@ -196,7 +196,7 @@ glow: right
 
 <div class="grid grid-cols-2 gap-8 mt-3 items-start">
 <div>
-<img :src="'figures/lecture7/refraction.svg'" class="fig" style="height: 185px" alt="Electric field line refracting at an interface between dielectric 1 and higher-permittivity dielectric 2.">
+<img :src="'figures/lecture7/refraction.svg'" class="fig" style="height: 185px" alt="Electric field line bending at an interface between dielectric 1 and higher-permittivity dielectric 2.">
 <div class="label mt-2">
 
 Case 1 · Dielectric interface ($\rho_s = 0$)
@@ -213,7 +213,7 @@ A higher $\varepsilon_r$ bends the line towards the surface.
 </div>
 </div>
 <div>
-<img :src="'figures/lecture7/conductor.svg'" class="fig" style="height: 185px" alt="Above a perfect conductor, electric field lines arrive normal to the surface terminating on surface charge rho_s, and magnetic field lines run tangential above surface current J_s.">
+<img :src="'figures/lecture7/conductor.svg'" class="fig" style="height: 185px" alt="Above a perfect conductor. Left: electric field lines point down at right angles to the surface and end on negative surface charge. Right: the magnetic field points to the right along the surface, and the surface current flows into the page.">
 <div class="label mt-2">
 
 Case 2 · Perfect conductor ($\vec{E}_2 = \vec{H}_2 = 0$)
@@ -235,6 +235,7 @@ The surface current is $\vec{J}_s = \hat{n}\times\vec{H}$.
 Clock 0:08 to 0:10 (2 min).
 The left-hand case is the board material. Show the result; the review question practises it.
 The right-hand case is the one we need today. If we know H at the surface of the ground plane, we know the current in it.
+Check the signs in the figure. The normal points up. E points down, so rho_s is negative. H points to the right, so n cross H points into the page.
 It is also the wall current of Lecture 6: a slot radiates when it lies across this current.
 Our copper plane at 30 MHz is about three skin depths thick, so treating it as a perfect conductor is a good approximation.
 -->
@@ -280,7 +281,7 @@ Height: the potential $V(x, y)$
 
 <div class="label">Average value</div>
 
-Each point is the **average** of any circle or sphere round it.
+Each point is the **average** of a charge-free circle or sphere round it.
 
 <div class="label" mt-3>No maximum between the conductors</div>
 
@@ -326,7 +327,7 @@ The pair gives $V = 0$ on the plane, and above it the charge is the same. By uni
 
 <div class="label">The 400 kV line of Lecture 2</div>
 
-The image adds an **equal field** at the ground: $6.4\ \text{kV/m}$, not $3.2\ \text{kV/m}$.
+The image adds an **equal field** at the ground: $6.5\ \text{kV/m}$, not $3.2\ \text{kV/m}$.
 
 </div>
 </div>
@@ -426,7 +427,7 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 
 <div class="lab mt-2">
 
-**Lab 1:** half the height gives a quarter of the crosstalk ($-12\ \text{dB}$) at the same distance.
+**Lab 1:** between traces that are far apart compared with $h$, half the height gives a quarter of the crosstalk ($-12\ \text{dB}$).
 
 </div>
 
@@ -849,14 +850,14 @@ Every point starts at zero and becomes the average of its neighbours, again and 
 
 <div class="label" mt-4>Field solvers in industry</div>
 
-They solve Maxwell's equations on a grid or mesh in the same way (CST, Ansys HFSS, FEKO).
+They also divide the region or its surfaces into small cells, and solve Maxwell's equations for them (CST, Ansys HFSS, FEKO).
 
 <!--
 Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
 Play once without talking. Any starting values lead to the same result, because the solution is unique.
 A plane with a slot at 30 MHz needs Maxwell's equations on the grid, not Laplace's equation, but the principle is the same.
 Always compare a field solver with a case that you can calculate, such as the return current of today.
-CST uses finite differences, HFSS finite elements, and FEKO currents on surfaces.
+The main methods: CST uses finite integration, which is close to finite differences. HFSS uses finite elements. FEKO uses the method of moments for the currents on surfaces.
 Reading: Paul et al. Ch. 7, section 7.8.
 -->
 

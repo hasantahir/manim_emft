@@ -159,7 +159,7 @@ A fast clock edge produces both fields, and they leave the board **together**.
 <!--
 Clock 0:04 to 0:06 (2 min).
 Play once without talking. These are the two curl equations at the end of Lecture 3, with sigma set to zero, solved in small steps.
-The step-by-step update is the Yee scheme (finite-difference time domain, FDTD) used in commercial field solvers such as CST Studio Suite.
+The step-by-step update is the Yee scheme (finite-difference time domain, FDTD). The time-domain solver of CST Studio Suite uses the finite integration technique, which is closely related.
 -->
 
 ---
@@ -278,7 +278,7 @@ This is the speed of light. Maxwell concluded from this result that light is an 
 <!--
 Clock 0:13 to 0:15 (2 min).
 Most students will recognise the number.
-The exact value is 299 792 km/s. One constant comes from forces between currents, the other from forces between charges.
+The exact value is 299 792.458 km/s. One constant comes from forces between currents, the other from forces between charges.
 -->
 
 ---
@@ -414,7 +414,7 @@ At $2.4\ \text{GHz}$ in FR-4 ($\varepsilon_r = 4.4$) the wave needs twice the ti
 
 <div class="dcheck mt-5">
 
-A $3\ \text{cm}$ trace is already $\lambda/2$ long. At $30\ \text{MHz}$ in air, $\lambda = 10\ \text{m}$.
+A $3\ \text{cm}$ trace inside the board is already $\lambda/2$ long. At $30\ \text{MHz}$ in air, $\lambda = 10\ \text{m}$.
 
 </div>
 </div>
@@ -634,7 +634,7 @@ $$E = \sqrt{\eta_0 S} = \sqrt{377 \times 8.84\times 10^{-4}} = 0.58\ \text{V/m}$
 | For comparison | Field |
 |---|---|
 | Immunity level for products in the home | $3\ \text{V/m}$ |
-| Emissions limit for unintentional radiation | $100\ \mu\text{V/m}$ |
+| Emissions limit from $1$ to $3\ \text{GHz}$ for unintentional radiation | $316\ \mu\text{V/m}$ |
 
 </div>
 
@@ -642,8 +642,9 @@ $$E = \sqrt{\eta_0 S} = \sqrt{377 \times 8.84\times 10^{-4}} = 0.58\ \text{V/m}$
 Clock 0:35 to 0:39 (4 min).
 Equal radiation in all directions; at 3 m, 24 wavelengths away, the wave is locally plane.
 The magnetic field is 0.58/377 = 1.5 mA/m rms.
-The router may do this because it transmits in a band that is reserved for it. The 100 microvolts per metre apply to energy that a product radiates without intention, which would disturb the services in other bands. The router is 5800 times above that limit.
-3 V/m is the immunity level of IEC 61000-4-3 for residential products. E falls as 1/r: at 30 cm the router gives 5.8 V/m.
+The router may do this because it transmits in a licence-exempt band, within the power that is allowed there (100 mW in the UK and the EU). The limit applies to energy that a product radiates without intention, which would disturb the services in other bands. The router is 1800 times above that limit.
+Limit: CISPR 32 Class B, 1 to 3 GHz, 50 dB microvolts per metre at 3 m with the average detector. The 40 dB microvolts per metre of our product hold from 30 to 230 MHz.
+3 V/m is the level for homes in the generic immunity standard IEC 61000-6-1. IEC 61000-4-3 describes the test. E falls as 1/r: at 30 cm the router gives 5.8 V/m.
 -->
 
 ---
@@ -685,7 +686,7 @@ Clock 0:39 to 0:44 (5 min): 3 in pairs, 1 together.
 Go back to the poll: the answer is nanowatts.
 For comparison: a 3.3 V clock that drives 10 mA delivers about 30 mW, and its part at 30 MHz is a few milliwatts. About one millionth of that reaches the limit.
 Decibels of field and of power are the same number: 8 dB is 2.5 times the field and 6.3 times the power.
-The calculation uses 377 ohms at 30 MHz and 3 m, where the far field is only just reached. A later slide says how good that is.
+The calculation uses 377 ohms at 30 MHz and 3 m, where the far field is only just reached. The next slide says how good that is.
 -->
 
 ---
@@ -703,9 +704,9 @@ glow: right
 </div>
 <div>
 
-$E/H = 377\ \Omega$ holds only for $r > \lambda/2\pi$. At $30\ \text{MHz}$ this is $1.6\ \text{m}$.
+$E/H = 377\ \Omega$ holds only well beyond $r = \lambda/2\pi$. At $30\ \text{MHz}$ this distance is $1.6\ \text{m}$.
 
-- **Test antenna,** $3\ \text{m}$: just in the far field
+- **Test antenna,** $3\ \text{m}$: just in the far field, error about $1\ \text{dB}$
 - **Enclosure wall,** $2\ \text{cm}$: near field
 
 </div>
@@ -713,7 +714,7 @@ $E/H = 377\ \Omega$ holds only for $r > \lambda/2\pi$. At $30\ \text{MHz}$ this 
 
 <!--
 Clock 0:44 to 0:47 (3 min).
-The boundary is not sharp. The two lines are approximations that meet at lambda over 2 pi.
+The boundary is not sharp. The two lines are approximations that meet at lambda over 2 pi. For a short wire at 3 m and 30 MHz the exact ratio E/H is 297 ohm, and the field is 1 dB below the far-field formula.
 A current loop on the board produces mainly H close by. A node with a high voltage produces mainly E.
 At 50 Hz the boundary is at about 950 km, so everything near a mains transformer is near field.
 Lecture 6 uses this result: metal reflects an electric near field very well, and a magnetic near field poorly.

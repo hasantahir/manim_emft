@@ -8,7 +8,7 @@
 
 All numbers are computed: Gamma = (eta2 - eta1)/(eta2 + eta1); copper
 |eta_s| = sqrt(w mu / sigma); R = 20 log10(|Z_w| / 4|eta_s|) with Z_w = eta0
-for a plane wave and Z_w = w mu0 r for the near field of a small loop;
+for a plane wave and Z_w = j w mu0 r for the near field of a small loop (B needs its phase);
 A = 8.686 t / delta; B = 20 log10 |1 - q^2 exp(-2 gamma t)|; slot SE = 20 log10(lambda / 2 l).
 """
 
@@ -269,7 +269,7 @@ class ShieldingEffectiveness(Base):
         freqs = [1e2, 1e3, 1e4, 1e5, 1e6]
         names = ["100\\ \\text{Hz}", "1\\ \\text{kHz}", "10\\ \\text{kHz}", "100\\ \\text{kHz}", "1\\ \\text{MHz}"]
         pw = [shield_terms(f, T, ETA0) for f in freqs]
-        mg = [shield_terms(f, T, TAU * f * MU0 * RLOOP) for f in freqs]
+        mg = [shield_terms(f, T, 1j * TAU * f * MU0 * RLOOP) for f in freqs]
 
         ax = Axes(x_range=[0, 5, 1], y_range=[-20, 200, 20], x_length=8.4, y_length=5.0,
                   axis_config={"color": S.MUTED, "stroke_width": 2, "include_tip": False, "include_ticks": True,

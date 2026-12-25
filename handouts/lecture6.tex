@@ -290,12 +290,12 @@ R = 20\log_{10}\frac{|Z_w|}{4|\eta_s|}\ \text{dB}.
 
 \subsection{Why low-frequency magnetic fields are hard to shield}
 
-For a magnetic source, $Z_w = \omega\mu_0 r$ and $|\eta_s| = \sqrt{\omega\mu/\sigma}$, so $R \propto 20\log_{10}\sqrt{\omega}\,r$: the reflection loss falls with decreasing frequency and decreasing distance, and can vanish. At the same time $A$ is small because $\delta$ is large. Both mechanisms fail together.
+For a magnetic source, $|Z_w| = \omega\mu_0 r$ and $|\eta_s| = \sqrt{\omega\mu/\sigma}$, so $R \propto 20\log_{10}\sqrt{\omega}\,r$: the reflection loss falls with decreasing frequency and decreasing distance, and can vanish. At the same time $A$ is small because $\delta$ is large. Both mechanisms fail together.
 
 \begin{example}{A transformer behind a copper sheet}
 A \SI{0.5}{mm} copper sheet is \SI{10}{cm} from a \SI{100}{Hz} magnetic source. Estimate $SE$.
 
-\solution $|\eta_s| = \sqrt{2\pi\times100\times4\pi\times10^{-7}/5.8\times10^7} = \SI{3.7e-6}{\ohm}$ and $Z_w = \omega\mu_0 r = \SI{7.9e-5}{\ohm}$, so $R = 20\log_{10}\big(7.9\times10^{-5}/(4\times3.7\times10^{-6})\big) \approx \SI{15}{dB}$. With $\delta = \SI{6.6}{mm}$, $t/\delta = 0.076$ and $A \approx \SI{0.7}{dB}$. Because the sheet is so thin, the re-reflection term~\eqref{eq:B} (with $\eta_0$ replaced by $Z_w$) is large: evaluating it gives $B \approx \SI{-9}{dB}$. Altogether $SE \approx \SI{6}{dB}$, compared with \SI{174}{dB} for a plane wave at \SI{1}{MHz}.
+\solution $|\eta_s| = \sqrt{2\pi\times100\times4\pi\times10^{-7}/5.8\times10^7} = \SI{3.7e-6}{\ohm}$ and $|Z_w| = \omega\mu_0 r = \SI{7.9e-5}{\ohm}$, so $R = 20\log_{10}\big(7.9\times10^{-5}/(4\times3.7\times10^{-6})\big) \approx \SI{15}{dB}$. With $\delta = \SI{6.6}{mm}$, $t/\delta = 0.076$ and $A \approx \SI{0.7}{dB}$. Because the sheet is so thin, the re-reflection term~\eqref{eq:B} (with $\eta_0$ replaced by the complex impedance $Z_w = \je\omega\mu_0 r$) is large: evaluating it gives $B \approx \SI{-12}{dB}$. Altogether $SE \approx \SI{4}{dB}$, compared with \SI{174}{dB} for a plane wave at \SI{1}{MHz}.
 \end{example}
 
 The remedy is to raise $A$: use thicker metal, or a high-permeability material (steel, mu-metal) that shrinks $\delta$ through $\mu$. A second mechanism also helps for static and very-low-frequency fields: a high-$\mu$ enclosure offers the flux a low-reluctance path around the protected region, \emph{diverting} it rather than reflecting or absorbing it.

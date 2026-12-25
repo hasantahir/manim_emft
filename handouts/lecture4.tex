@@ -51,7 +51,7 @@ u = \frac{1}{\sqrt{\mu\eps}} = \frac{c}{\sqrt{\mu_r\eps_r}},\qquad c = \frac{1}{
 \end{equation}
 \end{keyresult}
 
-That the speed computed from two constants measured with capacitors and coils came out equal to the measured speed of light was how Maxwell concluded, in 1865, that light is an electromagnetic wave.
+That the speed computed from two constants measured with capacitors and coils came out equal to the measured speed of light was how Maxwell concluded, in 1862, that light is an electromagnetic wave.
 
 \video{P3-20}{\emph{Leapfrog wave} is a genuine one-dimensional simulation of $\partial E_x/\partial t = -\frac{1}{\eps}\partial H_y/\partial z$ and $\partial H_y/\partial t = -\frac{1}{\mu}\partial E_x/\partial z$: each field drives the other one step further on. The update scheme is the Yee (FDTD) algorithm used in commercial EMC solvers.}
 
@@ -298,7 +298,7 @@ The energy flows radially outward from the access point, along $\Ev\times\Hv$. A
 \end{example}
 
 \begin{inpractice}[field strength limits]
-Exposure guidelines and immunity standards are written in \si{V/m} (r.m.s.). A typical immunity test for domestic equipment (IEC~61000-4-3) applies \SI{3}{V/m}, for industrial equipment \SI{10}{V/m}. By the result above, \SI{3}{V/m} r.m.s.\ is the field of a \SI{1}{W} isotropic transmitter at about \SI{1.8}{m}, which is why handheld radios close to equipment are a common source of interference.
+Exposure guidelines and immunity standards are written in \si{V/m} (r.m.s.). The generic immunity standards ask for \SI{3}{V/m} in homes (IEC~61000-6-1) and, below \SI{1}{GHz}, \SI{10}{V/m} in industry (IEC~61000-6-2); IEC~61000-4-3 describes the test. By the result above, \SI{3}{V/m} r.m.s.\ is the field of a \SI{1}{W} isotropic transmitter at about \SI{1.8}{m}, which is why handheld radios close to equipment are a common source of interference.
 \end{inpractice}
 
 \needspace{16\baselineskip}
@@ -355,7 +355,7 @@ Wi-Fi router & \SI{0.58}{V/m} & \SI{100}{mW} \\
 Three assumptions were used.
 \begin{itemize}
   \item \emph{Equal radiation in all directions.} No real product does this. The largest reading decides the test, and a typical small radiator has a directivity of 1.5 to 3. The true power is then smaller by this factor.
-  \item \emph{Far field.} At \SI{30}{MHz}, $\lambda/2\pi = \SI{1.6}{m}$. The antenna at \SI{3}{m} is just outside this distance, and $E/H$ is close to \SI{377}{\ohm} but not exactly equal to it.
+  \item \emph{Far field.} At \SI{30}{MHz}, $\lambda/2\pi = \SI{1.6}{m}$. The antenna at \SI{3}{m} is just outside this distance, and $E/H$ is not yet exactly \SI{377}{\ohm}. For a short wire it is about \SI{300}{\ohm}, and the field is \SI{1}{dB} below the far-field formula.
   \item \emph{Free space.} A test site has a reflecting floor. When the direct wave and the reflected wave arrive in phase, the field is up to twice as large. Fields add, powers do not: twice the field is four times the power density, \SI{6}{dB}. The antenna moves in height to find this maximum.
 \end{itemize}
 Each effect changes the answer by a factor of a few. The conclusion does not change: a few nanowatts are enough to fail.
@@ -427,7 +427,7 @@ $\nabla^2\Ev = \mu\eps\,\partial^2\Ev/\partial t^2$. Comparison with the standar
 $S = E^2/\eta_0 = (3.98\times10^{-4})^2/377 = \SI{4.2e-10}{W/m^2}$ (rms value, no factor $\frac12$) \mks{2}
 $P = 4\pi r^2S = 4\pi(9)(4.2\times10^{-10}) = \SI{48}{nW}$ \mks{3}
 \par\textbf{(c)} In the far field $E\propto1/r$. The change is $20\log_{10}(3/10) = \SI{-10.5}{dB}$, so the reading is \SI{41.5}{dB\micro V/m}. \mks{3}
-\par\textbf{(d)} $\lambda = \SI{10}{m}$ and $\lambda/2\pi = \SI{1.6}{m}$. At \SI{3}{m}, $\beta r = 1.9$: just in the far field. The ratio $E/H$ is close to \SI{377}{\ohm}, but terms that fall faster than $1/r$ are not completely negligible. \mks{3}
+\par\textbf{(d)} $\lambda = \SI{10}{m}$ and $\lambda/2\pi = \SI{1.6}{m}$. At \SI{3}{m}, $\beta r = 1.9$: just in the far field. The ratio $E/H$ is not yet exactly \SI{377}{\ohm} (for a short wire it is about \SI{300}{\ohm}), because the terms that fall faster than $1/r$ are not completely negligible. \mks{3}
 \par\textbf{(e)} The power density is proportional to $E^2$, so twice the field means four times the power \emph{density at that point}, \SI{6}{dB}. \mks{2}
 The product does not radiate more. The floor redistributes the power: where the two waves are in phase the field is larger, elsewhere it is smaller, and the total power is unchanged. \mks{2}
 \examiner{Using $E^2/2\eta$ with an rms value in (b) loses a factor of two. Write ``rms'' or ``peak'' beside every field.}

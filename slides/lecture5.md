@@ -321,7 +321,7 @@ Calculate the loss tangent first. It shows which formula applies.
 
 <!--
 Clock 0:17 to 0:20 (3 min).
-This is the ratio of conduction to displacement current from Lecture 3 under a new name, the loss tangent. The limits 0.01 and 100 are conventions. The error of the simple formulas is about one percent there.
+This is the ratio of conduction to displacement current from Lecture 3 under a new name, the loss tangent. The limits 0.01 and 100 are conventions. The error of the simple formulas is 0.5 percent at 100, and far smaller at 0.01.
 The angle of the impedance goes from 0 degrees for a good dielectric to 45 degrees for a good conductor.
 FR-4 has a loss tangent of about 0.02, just above the first limit. The simple formula is still good.
 Energy is also lost when molecules align with a changing field. The effective conductivity combines both.
@@ -349,6 +349,12 @@ Muscle has $\varepsilon_r = 53$ and ${\sigma = 1.7\ \text{S/m}}$. At $2.4\ \text
 **2.** Estimate $\alpha \approx \sigma\eta/2$ and ${1/\alpha}$.
 
 **3.** Find the attenuation of $10\ \text{cm}$.
+
+<div class="footnote mt-4">
+
+Tissue data: S. Gabriel, R. W. Lau and C. Gabriel, *Phys. Med. Biol.* 41, 2271 (1996)
+
+</div>
 
 </div>
 <div v-click="1" text-lg>

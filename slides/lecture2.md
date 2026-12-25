@@ -120,6 +120,7 @@ Clock 0:01 to 0:04 (3 min).
 Recall from Lecture 1: this is path 3, magnetic coupling, and it is an immunity topic inside our own product.
 Poll by show of hands and write the numbers on the board. Do not click yet; the calculation on the board gives the answer.
 The two leads run side by side because they leave the enclosure at the same place. The sensor signal is 3.3 V.
+State the assumption: the motor current returns through the frame of the machine, far from the sensor lead, so only the lead itself counts.
 -->
 
 ---
@@ -262,7 +263,7 @@ $$E_r = \frac{\rho_l}{2\pi\varepsilon_0 r}$$
 
 <!--
 Clock 0:07 to 0:10 (3 min).
-Two habits to point out. First, L was our own choice, so it must cancel; if it does not, check the algebra. Second, we ignored the ground, and we said so. Lecture 7 adds it with an image charge and the field doubles to about 6.4 kV/m.
+Two habits to point out. First, L was our own choice, so it must cancel; if it does not, check the algebra. Second, we ignored the ground, and we said so. Lecture 7 adds it with an image charge and the field doubles to about 6.5 kV/m.
 On the end caps E is parallel to the surface, so no flux passes through them.
 For comparison, the ICNIRP reference level for the public at 50 Hz is 5 kV/m. Real lines have three phases whose fields partly cancel, so the measured field is lower than this single-phase estimate.
 -->
@@ -326,7 +327,7 @@ Poll by show of hands. The two right-hand sides give the hint. The answer is for
 The zero on the right-hand side is the whole reason: there is no magnetic charge for a line to end on.
 Example: an aluminium box blocks the electric field of a mains transformer, but its 50 Hz magnetic field passes straight through. Lecture 6 calculates this case.
 What works against B: steel with a high permeability, or eddy currents at higher frequency.
-A screen does help with magnetic coupling when it is connected at both ends, because then a return current can flow in it (Ott, section 2.12).
+A screen does help with magnetic coupling when it is connected at both ends, because then a return current can flow in it (Ott, chapter 2).
 -->
 
 ---
@@ -505,12 +506,12 @@ A magnet falls through a coil. We drop it again from twice the height.
 
 peak: ______ mV, then ______ mV
 
-area: ______ mV s, then ______ mV s
+area, first half: ____ mV s, then ____ mV s
 
 </div>
 <div v-click="1" class="mt-4">
 
-The flux changes faster, so the peak rises. The area is $\int v\,dt = N\Delta\Phi$, which is the same.
+The flux changes faster, so the peak rises. The area of the first half is $\int v\,dt = N\Phi_{\max}$, which is the same.
 
 </div>
 </div>
@@ -520,6 +521,7 @@ The flux changes faster, so the peak rises. The area is $\int v\,dt = N\Delta\Ph
 Clock 0:20 to 0:26 (6 min).
 Poll first (1 min). If 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. Then drop the magnet twice.
 Kit: coil of a few hundred turns on a clear tube, neodymium magnet, oscilloscope on single shot with its area measurement switched on. Magnets pinch: keep them away from phones and cards.
+The pulse has two halves of opposite sign, because the flux rises and then falls. Over the whole pulse the two areas cancel, so set the area measurement to the first half only.
 Twice the height gives a speed about 1.4 times larger, so expect the peak to rise by roughly 40 percent.
 If there is time: hold a straight pair of wires near a sealed low-voltage transformer, then a twisted pair, and watch the 50 Hz pickup fall.
 -->
@@ -570,7 +572,7 @@ clicks: 4
 <img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 215px" alt="Motor-drive cable carrying 20 A parallel to a sensor loop of length 1.5 m, width 1 cm, at distance 5 cm, showing integration strip dS = l dr at radial distance r.">
 <div class="mt-3" text-base>
 
-**Find:** the voltage $v$. The field falls as $1/r$ across the loop, so we add up thin strips.
+**Find:** the voltage $v$. The motor current returns far away. The field falls as $1/r$, so we add up thin strips.
 
 </div>
 </div>
@@ -675,7 +677,8 @@ Both voltages are still large compared with the $3.3\ \text{V}$ signal.
 <!--
 Clock 0:37 to 0:41 (4 min): 3 in pairs, 1 together.
 Moving the leads four times further apart does not reduce the voltage four times, but 3.7 times, because of the logarithm.
-Ask for ideas before the next slide. Somebody usually says "twist them".
+Ask for ideas before the next slide. Two good answers: keep the return of the motor current next to its lead, or twist the wires.
+With the motor return 1 cm behind the lead, the fields of the two currents nearly cancel and 2.2 V becomes 0.34 V. This is the first measure in practice, because it costs nothing.
 -->
 
 ---
@@ -781,7 +784,7 @@ $$\oint_C \vec{H}\cdot d\vec{l} = \int_S \left(\vec{J} + \frac{\partial\vec{D}}{
 Clock 0:43 to 0:47 (4 min).
 Relevance to EMC: a cable that ends in the air still carries current at high frequency, because the displacement current completes the circuit. That is how the USB cable radiates in Lecture 10.
 Units: C per square metre per second is A per square metre.
-Maxwell found this term from an inconsistency in the mathematics, not from an experiment.
+History: Maxwell added this term in 1861 and 1862, from a mechanical model of the medium, before any experiment showed it. The argument on the slide is the modern one. Hertz demonstrated the waves in 1887 and 1888.
 -->
 
 ---
@@ -875,7 +878,7 @@ class: exam
 
 <div class="try mt-3" text-base>
 
-An actuator cable switches $15\ \text{A}$ in $0.3\ \mu\text{s}$ and runs $\ell = 1.0\ \text{m}$ parallel to a sensor loop of width $w = 1\ \text{cm}$ at spacing $d = 4\ \text{cm}$. **(a)** Derive $M$ by integrating $B_\phi(r)$ across the loop. *(5 marks)* **(b)** Find $|v_{\text{ind}}|$ and state the error of the uniform-field approximation $B(d)A$. *(5 marks)*
+An actuator cable switches $15\ \text{A}$ in $0.3\ \mu\text{s}$ and runs $\ell = 1.0\ \text{m}$ parallel to a sensor loop of width $w = 1\ \text{cm}$ at spacing $d = 4\ \text{cm}$. Its return current is far away. **(a)** Derive $M$ by integrating $B_\phi(r)$ across the loop. *(5 marks)* **(b)** Find $|v_{\text{ind}}|$ and state the error of the uniform-field approximation $B(d)A$. *(5 marks)*
 
 </div>
 
