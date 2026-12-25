@@ -20,9 +20,10 @@ else
   echo "warning: marimo not installed; notebook slides will show their still images only" >&2
 fi
 
+# The speaker notes hold expected results and answers, so they stay out of the public build.
 for d in $DECKS; do
   echo "=== Building $d ==="
-  VITE_NOTEBOOK_BASE=../notebooks/ npx slidev build "$d.md" --out "dist/$d" --base ./
+  VITE_NOTEBOOK_BASE=../notebooks/ npx slidev build "$d.md" --out "dist/$d" --base ./ --without-notes
   rm -rf "dist/$d/notebooks/assets" "dist/$d/notebooks/public"
   rm -f "dist/$d"/notebooks/*.html
 done

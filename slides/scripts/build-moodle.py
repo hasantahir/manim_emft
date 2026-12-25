@@ -8,7 +8,7 @@ Moodle "SCORM package", or unzipped as a "File" resource with index.html as the 
 import html, pathlib, re, shutil, subprocess, sys, zipfile
 deck=sys.argv[1]; root=pathlib.Path(__file__).resolve().parent.parent; out=root/'dist'/f'moodle-{deck}'
 shutil.rmtree(out,ignore_errors=True)
-subprocess.run(['npx','slidev','build',f'{deck}.md','--out',str(out),'--base','./'],cwd=root,check=True,stdout=subprocess.DEVNULL)
+subprocess.run(['npx','slidev','build',f'{deck}.md','--out',str(out),'--base','./','--without-notes'],cwd=root,check=True,stdout=subprocess.DEVNULL)
 code=''.join(p.read_text('utf8','ignore') for p in [*out.glob('assets/*.js'),*out.glob('assets/slidev/*.js'),*out.glob('assets/*.css'),out/'index.html'])
 pub=root/'public'; kept=drop=0
 for f in list(out.rglob('*')):
