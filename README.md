@@ -59,6 +59,7 @@ labs, and design work.
 | **Lecture 9** | Antennas I: Current to Radiation | Accelerated charges, retarded potentials, Hertzian dipole | [Open deck](https://hasantahir.github.io/manim_emft/lecture9/) |
 | **Lecture 10** | Antennas II: Dipoles to Cables | Half-wave dipole, gain, arrays, DM/CM cable radiation, Friis | [Open deck](https://hasantahir.github.io/manim_emft/lecture10/) |
 | **Tutorial 4** | USB 3.0 Meets Wi-Fi | Case study: data spectrum, noise floor, connector bonding, range ([Intel 327216](https://www.usb.org/sites/default/files/327216.pdf)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial4/) |
+| **Tutorial 5** | One Circuit, Three Boards | An introduction to circuit boards: the return current, loop area, ground plane gaps and automatic design checks, on real KiCad boards | [Open deck](https://hasantahir.github.io/manim_emft/tutorial5/) |
 
 ---
 
@@ -126,13 +127,13 @@ make setup                 # install Python (uv) and Slidev (npm) dependencies
 make lecture1              # render videos + build figures + compile Lecture 1 slides
 make dev-lecture1          # present Lecture 1 live at http://localhost:3030
 make pdf-lecture1          # export tagged accessible PDF for Moodle (slides/lecture1.pdf)
-make site                  # build the 14 published decks, landing page & handouts into slides/dist/
+make site                  # build the 15 published decks, landing page & handouts into slides/dist/
 make help                  # list every target and option
 ```
 
-Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial4`, `revision1`, `revision2`)
-or short alias (`l1`–`l10`, `t1`–`t4`, `r1`, `r2`). Run `make list` to see
-all 16 decks with their video and figure counts.
+Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial5`, `revision1`, `revision2`)
+or short alias (`l1`–`l10`, `t1`–`t5`, `r1`, `r2`). Run `make list` to see
+all 17 decks with their video and figure counts.
 
 ```bash
 make l3 QUALITY=l          # fast 480p preview build (l=480p15, m=720p30, h=1080p60, k=4K60)
