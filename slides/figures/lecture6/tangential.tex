@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{emc-style}
+% Thin loops round a surface. Clockwise loops, so the positive surface current points into the page.
+\newcommand{\thinloop}{%
+  \draw[teal, line width=1.7pt, ->] (-1.15,0.45) -- (1.15,0.45);
+  \draw[teal, line width=1.7pt, ->] (1.15,0.45) -- (1.15,-0.45);
+  \draw[teal, line width=1.7pt, ->] (1.15,-0.45) -- (-1.15,-0.45);
+  \draw[teal, line width=1.7pt, ->] (-1.15,-0.45) -- (-1.15,0.45);}
+\begin{document}
+\begin{tikzpicture}
+  \fill[fog!60] (0,0) rectangle (8.6,2.45);
+  \fill[sky!35] (0,-1.95) rectangle (8.6,0);
+  \draw[line width=1.8pt] (0,0) -- (8.6,0);
+  \node[lbl, font=\large, anchor=south west] at (0.1,-1.9) {medium 2};
+  \node[lbl, font=\large, anchor=north west] at (0.1,2.4) {medium 1};
+  \begin{scope}[shift={(2.35,0)}]
+    \thinloop
+    \draw[efl, ->, line width=2.2pt] (-0.9,0.9) -- (0.55,0.9) node[right, text=efield, font=\Large] {$E_{1t}$};
+    \draw[efl, ->, line width=2.2pt] (-0.9,-0.9) -- (0.55,-0.9) node[right, text=efield, font=\Large] {$E_{2t}$};
+    \draw[<->, line width=0.9pt] (-1.45,-0.45) -- (-1.45,0.45);
+    \node[lbl, font=\large, anchor=south east] at (-1.4,0.42) {$\Delta h$};
+    \draw[<->, line width=0.9pt] (-1.15,1.45) -- node[above, lbl, font=\large] {$\Delta\ell$} (1.15,1.45);
+  \end{scope}
+  \begin{scope}[shift={(6.35,0)}]
+    \thinloop
+    \draw[hfl, ->, line width=2.2pt] (-0.9,0.9) -- (0.55,0.9) node[right, text=hfield, font=\Large] {$H_{1t}$};
+    \draw[hfl, ->, line width=2.2pt] (-0.9,-0.9) -- (0.55,-0.9) node[right, text=hfield, font=\Large] {$H_{2t}$};
+    \foreach \x in {-0.8,-0.4,0,0.4,0.8} {
+      \draw[gold, fill=white, line width=1.2pt] (\x,0) circle (0.15);
+      \draw[gold, line width=1.2pt] (\x-0.1,-0.1) -- (\x+0.1,0.1) (\x-0.1,0.1) -- (\x+0.1,-0.1);
+    }
+    \node[text=gold, font=\Large, anchor=south west] at (1.2,0.02) {$J_s$};
+  \end{scope}
+  \node[capt, font=\sffamily\bfseries\large] at (2.35,2.8) {Faraday's law};
+  \node[capt, font=\sffamily\bfseries\large] at (6.35,2.8) {Ampère's law};
+\end{tikzpicture}
+\end{document}

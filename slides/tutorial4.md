@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 'ENG3023 Electromagnetic Compatibility, Tutorial 4: USB 3.0 Meets Wi-Fi'
+title: 'ENG3023 Electromagnetic Compatibility, Tutorial 4: Interference from USB 3.0 to Wi-Fi'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 4: a case study. The data on a USB 3.0
   lane fills DC to 5 GHz, across the 2.4 GHz radio band. Noise inside the receiver's own band
@@ -9,9 +9,14 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 6
 lectureTag: 'ENG3023 · Tutorial 4'
-parts: ['The Source', 'The Noise Floor', 'The Path', 'The Range']
+parts: ['The source', 'The noise floor', 'The path', 'The range']
+topics:
+  - ["spectrum of USB 3.0 data", "Problem 1: data power in the Wi-Fi bands"]
+  - ["options for improving the link", "Problem 2: coupling that raises the noise floor by 20 dB"]
+  - ["bonding of the connector to the chassis", "Problem 3: shielding of the connector"]
+  - ["Problem 4: noise floor and data rate", "Problem 5: comparison with Intel's measurement"]
 highlighter: shiki
-colorSchema: light
+colorSchema: auto
 transition: fade-out
 lineNumbers: false
 drawings:
@@ -26,9 +31,9 @@ layout: cover
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Electromagnetic Compatibility</div>
+<div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Tutorial 4:<br><span>USB 3.0 Meets Wi-Fi</span></h1>
+<h1 class="cv-title">Tutorial 4: Interference from USB 3.0 to Wi-Fi</h1>
 
 <div class="cv-sub">A case study for Lectures 1, 6 and 10</div>
 
@@ -49,9 +54,9 @@ Source: Intel, "USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless 
 glow: right
 ---
 
-<div class="eyebrow">Today · Motivating Problem</div>
+<div class="eyebrow">Introduction</div>
 
-# A Disk Drive That Stops a Mouse
+# Published measurement: USB 3.0 drive and wireless mouse
 
 <div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
@@ -66,10 +71,10 @@ In 2012 Intel published measurements of a problem many users had met. An externa
 <div>
 <div class="try" text-base>
 
-**Today's problem:** a USB cable is not a radio. **How does it disturb one, and why can the radio not simply filter it out?**
+**Problem:** a USB cable is not designed as a transmitter. **How does its signal reach the radio receiver, and which changes reduce it?**
 
 </div>
-<p class="say small" mt-5>The core idea: <span class="mark">noise inside the receiver's own band cannot be filtered out; it must be stopped before it gets there.</span></p>
+<p class="say small" mt-5>Main idea: <b>noise inside the receiver's own band cannot be filtered out; it must be stopped before it gets there.</b></p>
 </div>
 </div>
 
@@ -82,9 +87,9 @@ Intel, Section 3 and Table 3-1: external hard drive on a 3-foot cable, mouse rec
 glow: left
 ---
 
-<div class="eyebrow">Toolkit</div>
+<div class="eyebrow">Reference</div>
 
-# The Results You Need
+# Equations for this tutorial
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -117,15 +122,16 @@ Clock 0:03 to 0:05. The random-data spectrum is the continuous version of the Le
 
 ---
 layout: section
-no: 1
+part: 1
+colour: green
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 1 · The Source</div>
+# The source
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Fast data is<br><span text="[#E0A82E]">a wideband signal.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 layout: video
@@ -134,9 +140,9 @@ video: /videos/tutorial4/T4-1-DataSpectrum-Blender.mp4
 vtitle: Spectrum of USB 3.0 data across the 2.4 GHz band
 ---
 
-<div class="eyebrow">The Source</div>
+<div class="eyebrow">The source</div>
 
-# Data From DC to 5 GHz
+# Spectrum of USB 3.0 data
 
 ::right::
 
@@ -156,13 +162,12 @@ Clock 0:05 to 0:07 (2 min). The surface shows the spectrum at every data rate fr
 part: 1
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">The source · Problem 1 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">The Source · Problem 1</div>
-
-# How Much Lands in the Band?
+# Data power in the Wi-Fi bands
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -196,27 +201,27 @@ Clock 0:07 to 0:12. The edges matter little here: with 60 ps edges the second co
 
 ---
 layout: section
-no: 2
+part: 2
+colour: cyan
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 2 · The Noise Floor</div>
+# The noise floor
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-A radio hears a ratio,<br><span text="[#E0A82E]">not a signal.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 part: 2
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Vote</span><Countdown :seconds="60" label="predict" /></div>
+<div class="eyebrow">The noise floor · Poll</div>
 
-<div class="eyebrow">The Noise Floor · Predict</div>
-
-# Which Fix Works?
+# Options for improving the link
 
 <div class="say small" mt-4 mr-32>
 
@@ -236,7 +241,7 @@ Only a change before the antenna improves the ratio.
 </div>
 
 <!--
-Clock 0:12 to 0:15. Vote first; if 30 to 70 percent are right, a minute with a neighbour and re-vote. Many students pick the filter. Reveal after the video if you prefer.
+Clock 0:12 to 0:15. Poll first; if 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Reveal after the video if you prefer.
 -->
 
 ---
@@ -246,9 +251,9 @@ video: /videos/tutorial4/T4-2-NoiseFloor-Blender.mp4
 vtitle: In-band noise passes the channel filter with the signal
 ---
 
-<div class="eyebrow">The Noise Floor · Core Concept</div>
+<div class="eyebrow">The noise floor</div>
 
-# In-Band Noise Cannot Be Filtered
+# Signal-to-noise ratio inside the channel
 
 ::right::
 
@@ -270,13 +275,12 @@ Clock 0:15 to 0:17. The front face of the block is the spectrum now; older spect
 part: 2
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="300" label="click to start" /></div>
+<div class="eyebrow">The noise floor · Problem 2 · In pairs, about 5 minutes</div>
 
-<div class="eyebrow">The Noise Floor · Problem 2</div>
-
-# How Small a Leak Is Enough?
+# Coupling that raises the noise floor by 20 dB
 
 <img :src="'figures/tutorial4/noise-chain.svg'" class="fig mt-1" style="height: 135px" alt="Three boxes in a chain. Source: a USB 3.0 lane, 2.5 milliwatts in total at 5 gigabits per second. Path: connector and cable, coupling unknown. Receptor: Wi-Fi antenna, whose noise floor of minus 95 dBm is lifted by 20 dB.">
 
@@ -298,7 +302,7 @@ $$-75 - (-21) = -54\ \text{dB}$$
 
 <div class="say small">
 
-A leak of four millionths of the power is enough.
+This is four millionths of the transmitted power.
 
 </div>
 </div>
@@ -310,15 +314,16 @@ Clock 0:17 to 0:22. 2.5 mW is a swing of plus or minus 0.5 V across 100 ohms. Th
 
 ---
 layout: section
-no: 3
+part: 3
+colour: yellow
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 3 · The Path</div>
+# The path
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-The metal is fine.<br><span text="[#E0A82E]">The joint leaks.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 layout: video
@@ -327,9 +332,9 @@ video: /videos/tutorial4/T4-3-ConnectorLeak-Blender.mp4
 vtitle: A poor connector bond drives the cable shield as an antenna
 ---
 
-<div class="eyebrow">The Path</div>
+<div class="eyebrow">The path</div>
 
-# The Connector Drives the Cable
+# Bonding of the connector to the chassis
 
 ::right::
 
@@ -351,13 +356,12 @@ Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field s
 part: 3
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">The path · Problem 3 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">The Path · Problem 3</div>
-
-# Metal or Seam?
+# Shielding of the connector
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-3">
 <div>
@@ -381,7 +385,7 @@ $$SE_{3} = 20\log_{10}\frac{122}{6} = 26\ \text{dB}$$
 
 <div class="say small">
 
-Nothing passes through the metal. Three extra contacts gain 12 dB. Intel measured at least 10 dB from better chassis contact and a back shield.
+The transmission through the metal is negligible. Three extra contacts gain 12 dB. Intel measured at least 10 dB from better chassis contact and a back shield.
 
 </div>
 </div>
@@ -393,15 +397,16 @@ Clock 0:24 to 0:29. The seam formula treats the longest opening only, as in Lect
 
 ---
 layout: section
-no: 4
+part: 4
+colour: pink
 chrome: false
 ---
 
-<div text-sm font-semibold tracking-widest uppercase text="white/70">Part 4 · The Range</div>
+# The range
 
-<h1 text="[56px]!" leading="[1.05]!" font-bold mt-3>
-Decibels of noise<br><span text="[#E0A82E]">are metres of range.</span>
-</h1>
+<!--
+Section slide, a few seconds.
+-->
 
 ---
 layout: video
@@ -410,9 +415,9 @@ video: /videos/tutorial4/T4-4-RangeLoss-Blender.mp4
 vtitle: A higher noise floor shortens the range
 ---
 
-<div class="eyebrow">The Range</div>
+<div class="eyebrow">The range</div>
 
-# 20 dB Costs a Factor of Ten
+# Noise floor and range
 
 ::right::
 
@@ -434,13 +439,12 @@ Clock 0:29 to 0:31. Height is received power, so the hill is the Friis equation 
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="180" label="click to start" /></div>
+<div class="eyebrow">The range · Problem 4 · In pairs, about 3 minutes</div>
 
-<div class="eyebrow">The Range · Problem 4</div>
-
-# Full Bars, Slow Wi-Fi
+# Noise floor and data rate
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -462,7 +466,7 @@ $$C_2 = 20\log_2(32.6) = 101\ \text{Mbit/s}$$
 
 <div class="say small">
 
-The icon does not change, because the signal has not changed. More than half the capacity is gone.
+The icon does not change, because the signal has not changed. The capacity falls to less than half.
 
 </div>
 </div>
@@ -476,13 +480,12 @@ Clock 0:31 to 0:34. Shannon's limit is for one spatial stream; real Wi-Fi rates 
 part: 4
 glow: right
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue">Work in pairs</span><Countdown :seconds="240" label="click to start" /></div>
+<div class="eyebrow">The range · Problem 5 · In pairs, about 4 minutes</div>
 
-<div class="eyebrow">The Range · Problem 5</div>
-
-# Predicting Intel's Measurement
+# Comparison with Intel's measurement
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
 <div>
@@ -508,7 +511,7 @@ $$10^{10/20} = 3.2:\quad \text{limit from 6.3 to 9.5 feet, or more}$$
 
 <div class="say small mt-3">
 
-The mouse worked at every distance tested, up to 8 feet: consistent with the prediction. Neither fix was enough alone.
+The mouse worked at every distance tested, up to 8 feet: consistent with the prediction. Both changes were needed to reach this distance.
 
 </div>
 </div>
@@ -522,13 +525,12 @@ Clock 0:34 to 0:39. Data: Intel 327216, Table 5-1; yes = normal response, lag = 
 part: 4
 glow: left
 clicks: 1
+class: task
 ---
 
-<div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="60" label="predict" /></div>
+<div class="eyebrow">Experiment · Poll</div>
 
-<div class="eyebrow">Demo · Noise Floor · Predict</div>
-
-# Copy a File, Watch Wi-Fi
+# Noise at a Wi-Fi receiver during a file copy
 
 <div class="say small" mt-4 mr-32>
 
@@ -548,7 +550,7 @@ A well-shielded laptop and drive may show little change, which is the result a g
 </div>
 
 <!--
-Clock 0:39 to 0:44, about 5 minutes: vote, demo, explain, reveal. NOT YET REHEARSED: try it on your own laptop and drive first, as the size of the effect varies between models.
+Clock 0:39 to 0:44, about 5 minutes: poll, demo, explain, reveal. NOT YET REHEARSED: try it on your own laptop and drive first, as the size of the effect varies between models.
 Kit: a Mac on a 2.4 GHz network (hold Option and click the Wi-Fi icon: it lists RSSI and Noise), a USB 3.0 drive on a short cable, an extension cable. An older or cheaper unshielded drive should show more.
 Backup without a Mac: put a 2.4 GHz mouse receiver in the port beside the USB 3.0 drive and walk the mouse away until it lags, with and without the drive. This repeats Intel's Table 3-1.
 -->
@@ -559,9 +561,9 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Think, Pair, Share</div>
+<div class="eyebrow">Discussion in pairs</div>
 
-# Will the Fix Last?
+# Effect of a higher data rate
 
 <div class="grid grid-cols-2 gap-10 mt-5">
 <div>
@@ -604,9 +606,9 @@ glow: left
 
 <!-- genai -->
 
-<div class="eyebrow">Go further with AI</div>
+<div class="eyebrow">Further work with AI</div>
 
-# Check Any Link Against Any Radio
+# Script for the spectrum of a digital link
 
 <div class="say small" mt-3>Have AI write a short script that shows which radio bands a digital link can disturb.</div>
 
@@ -629,7 +631,7 @@ glow: left
 </div>
 </div>
 
-<div class="ai-foot">Copilot is available with your UofG account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
+<div class="ai-foot">Copilot is available with your University account. Record the tool, prompt, and hand-check whenever you use AI in your study.</div>
 
 <!--
 The task itself is after the tutorial. Extension: add HDMI or PCI Express lanes and GPS at 1.575 GHz.
@@ -642,32 +644,18 @@ glow: right
 
 <div class="eyebrow">Summary</div>
 
-# What to Remember
+# Summary
 
-<div class="flex flex-col gap-4 mt-6">
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>1</span><div text-lg>
+<div class="steps mt-4">
 
-Random data at bit rate $1/T_b$ fills the spectrum up to $1/T_b$; check every radio band below it.
+1. Random data at bit rate $1/T_b$ fills the spectrum up to $1/T_b$; check every radio band below it.
+2. Noise inside the receiver's own band **cannot be filtered out**. Stop it at the source or along the path.
+3. Seams and bonds, not the metal, decide how well a connector is shielded.
+4. In free space, 20 dB more noise means one tenth of the range.
 
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>2</span><div text-lg>
-
-Noise inside the receiver's own band **cannot be filtered out**. Stop it at the source or along the path.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>3</span><div text-lg>
-
-Seams and bonds, not the metal, decide how well a connector is shielded.
-
-</div></div>
-  <div class="numrow"><span class="big-number text-gradient" text-4xl>4</span><div text-lg>
-
-In free space, 20 dB more noise means one tenth of the range.
-
-</div></div>
 </div>
 
-<div class="skills"><b>Skills you used today:</b> reading an industry white paper; building a noise budget; predicting a published measurement; testing whether a fix will last.</div>
+<div class="skills"><b>Skills in this tutorial:</b> reading an industry white paper; building a noise budget; predicting a published measurement; testing whether a fix will last.</div>
 
 <!--
 Clock 0:47 to 0:50. Back to the problem: the drive's data occupies the mouse's band, leaks out at the connector and cable, and raises the noise floor. No filter can remove it, so the fixes are bonding, shielding and distance.
@@ -680,8 +668,8 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Tutorial 4</div>
 
-<h1 class="cv-title">Thank you. <span>Questions?</span></h1>
+<h1 class="cv-title">End of Tutorial 4</h1>
 
 <div class="cv-sub">Reading: Intel document 327216, USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless Devices</div>
 
-<div class="cv-by cv-contact">Hasan.Abbas@glasgow.ac.uk</div>
+<div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>

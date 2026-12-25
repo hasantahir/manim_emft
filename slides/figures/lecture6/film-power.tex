@@ -1,0 +1,18 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % Shares of the incident power at a 45 um conducting film, 10 GHz. The widths of the arrows show the size only roughly.
+  \fill[goldL!40] (5,-1.75) rectangle (6.5,2.35);
+  \draw[line width=1.4pt] (5,-1.75) rectangle (6.5,2.35);
+  \node[lbl, font=\sffamily\large] at (5.75,2.7) {film, $45\,\mu$m};
+  \draw[draw=ink!75, line width=5pt, -{Stealth[length=17pt,width=17pt]}] (0.3,1.45) -- (4.9,1.45);
+  \node[lbl, font=\sffamily\large, anchor=south west] at (0.3,1.65) {incident: 100\,\%};
+  \draw[draw=gold, line width=5pt, -{Stealth[length=17pt,width=17pt]}] (4.9,0.0) -- (0.3,0.0);
+  \node[lbl, font=\sffamily\large, anchor=south west, text=gold] at (0.3,0.2) {reflected: 99.7\,\%};
+  \draw[draw=efield, line width=1.1pt, -{Stealth[length=8pt]}] (5.08,-0.95) -- (6.3,-0.95);
+  \node[lbl, font=\sffamily\large, anchor=east, text=efield] at (4.85,-0.95) {enters: 0.3\,\%};
+  \draw[draw=teal, line width=0.7pt, dash pattern=on 2pt off 3pt, -{Stealth[length=6pt]}] (6.6,-0.95) -- (8.6,-0.95);
+  \node[lbl, font=\sffamily\large, anchor=west, text=teal, align=left] at (6.75,-0.25) {passes: about\\$10^{-8}$\,\%};
+\end{tikzpicture}
+\end{document}

@@ -10,8 +10,8 @@
  * - glowHue: number - Hue shift for the polygons (default: 0)
  * - glowSeed: string | false - Seed for the stable random distribution (default: 'default')
  *
- * Copied from the GOSIM Shenzhen 2026 talk (nekomeowww). The blue and gold are the
- * same family as our course palette; the page is the course cream.
+ * Copied from the GOSIM Shenzhen 2026 talk (nekomeowww). The colours are tints of the University
+ * palette: the light colour of the course block (--glow) and light yellow (--glow-2), see style.css.
  */
 
 import { useNav } from '@slidev/client'
@@ -37,13 +37,12 @@ export type Distribution
 
 const formatter = computed(() => (currentSlideRoute.value.meta?.slide as any)?.frontmatter || {})
 const distribution = computed(() => (formatter.value.glow || 'full') as Distribution)
-const opacity = computed<number>(() => +(formatter.value.glowOpacity ?? 0.08))
+const opacity = computed<number>(() => +(formatter.value.glowOpacity ?? 0.18))
 const hue = computed<number>(() => +(formatter.value.glowHue || 0))
 const seed = computed<string>(() => (formatter.value.glowSeed === 'false' || formatter.value.glowSeed === false)
   ? Date.now().toString()
   : formatter.value.glowSeed || 'default',
 )
-const theme = computed(() => (formatter.value.theme || 'light') as 'light' | 'dark')
 const overflow = 0.3
 const disturb = 0.3
 const disturbChance = 0.3
@@ -156,23 +155,13 @@ const poly3 = usePloy(3)
 
 <template>
   <div
-    class="bg transform-gpu overflow-hidden pointer-events-none"
+    class="bg transform-gpu overflow-hidden pointer-events-none scale-150"
     :style="{ filter: `blur(70px) hue-rotate(${hue}deg)` }"
-    :class="theme === 'light' ? 'bg-[#fffcee] scale-150' : 'bg-[#0a1428]'"
     aria-hidden="true"
   >
-    <div
-      class="clip bg-gradient-to-r from-[#8FB8DE] to-[#4FA3A5]"
-      :style="{ 'clip-path': `polygon(${poly1})`, 'opacity': opacity }"
-    />
-    <div
-      class="clip bg-gradient-to-l from-[#E0A82E] to-[#E0A82E]"
-      :style="{ 'clip-path': `polygon(${poly2})`, 'opacity': opacity }"
-    />
-    <div
-      class="clip bg-gradient-to-t from-[#8FB8DE] to-[#E0A82E]"
-      :style="{ 'clip-path': `polygon(${poly3})`, 'opacity': 0.25 }"
-    />
+    <div class="clip one" :style="{ 'clip-path': `polygon(${poly1})`, 'opacity': opacity }" />
+    <div class="clip two" :style="{ 'clip-path': `polygon(${poly2})`, 'opacity': opacity * 0.85 }" />
+    <div class="clip three" :style="{ 'clip-path': `polygon(${poly3})`, 'opacity': opacity * 1.1 }" />
   </div>
 </template>
 
@@ -186,7 +175,12 @@ const poly3 = usePloy(3)
   position: absolute;
   inset: 0;
   z-index: -10;
+  background: var(--paper);
 }
+
+.one { background: var(--glow); }
+.two { background: var(--glow-2); }
+.three { background: linear-gradient(0deg, var(--glow), var(--glow-2)); }
 
 .clip {
   clip-path: circle(75%);
@@ -199,12 +193,6 @@ const poly3 = usePloy(3)
   .bg,
   .clip {
     transition: none !important;
-  }
-}
-
-@media print {
-  .bg {
-    opacity: 0.14;
   }
 }
 </style>

@@ -8,14 +8,14 @@ conventions: one idea, a stated learning outcome, red E and blue H, and a
 
 | Notebook | Topic | Embedded in |
 |---|---|---|
-| `l4_fdtd_wave.py` | Lecture 4: a pulse enters a dielectric | not in a deck |
-| `l5_lossy_wave.py` | Lecture 5: a plane wave in a lossy medium | not in a deck |
-| `l6_shielding_budget.py` | Lecture 6: SE = R + A + B with a slot | T1, "Check It in the Notebook" |
-| `l7_laplace_relaxation.py` | Lecture 7: finite differences for Laplace's equation | not in a deck |
-| `l8_smith_match.py` | Lecture 8: L-network matching on the Smith chart | T2, "Check Both Solutions" |
+| `l4_fdtd_wave.py` | Lecture 4: a pulse enters a dielectric | L4 |
+| `l5_lossy_wave.py` | Lecture 5: a plane wave in a lossy medium | L5 |
+| `l6_shielding_budget.py` | Lecture 6: SE = R + A + B with a slot | L6 (1 mm aluminium, 10 cm slot, 30 MHz); T1, "Check It in the Notebook" |
+| `l7_laplace_relaxation.py` | Lecture 7: finite differences for Laplace's equation | L7 |
+| `l8_smith_match.py` | Lecture 8: L-network matching on the Smith chart | L8 (20 + j40 Ω at 2.4 GHz); T2, "Check Both Solutions" |
 
-The reworked lectures (December 2026) do not embed the notebooks. To show one in a
-lecture, add a slide with the `<Notebook>` component described below.
+In Lectures 4 to 8 the notebook is a backup slide after the closing slide, outside the
+50 minutes. On the course site all decks share one copy in `dist/notebooks/`.
 
 ## Run on your own machine
 
@@ -80,7 +80,7 @@ through `blender/nb_common.py`. Red is only for E and blue only for H.
 ## 3D pictures on the lecture slides
 
 The same Blender setup makes the 3D field pictures that replace flat figures and 2D
-videos on the slides (Tier 1 of the plan: L1, L2, L4, L5, L9).
+videos on the slides of L1 to L5, L7, L9 and L10.
 
 | Slide | Script | Output (under `slides/public/`) |
 |---|---|---|
@@ -90,9 +90,16 @@ videos on the slides (Tier 1 of the plan: L1, L2, L4, L5, L9).
 | L2 Gauss's Law; L2 Ampère's Law | `blender/clip_gauss.py`, `blender/clip_ampere.py` | `videos3d/lecture2/*.mp4` (`<Loop3D>`) |
 | L1 Magnetic-Field Coupling | `blender/clip_coupling.py` | `videos3d/lecture1/magnetic-coupling.mp4` (video layout, `loop: true`) |
 | L9 Field Lines Pinch Off | `blender/clip_dipole.py` | `videos3d/lecture9/dipole-fields.mp4` (video layout, `loop: true`) |
+| L1 Capacitive Coupling | `blender/clip_capacitive.py` + `blender/capacitive_overlay.tex` (labels and graphs, needs pdflatex) | `videos3d/lecture1/capacitive-coupling.mp4` (192 frames, already framed: no `crop_frames.py`) |
+| L3 Divergence and Curl | `eng3023/blender/field_stills.py` scenes `div`, `curl` | `figures/lecture3/div-curl.svg` |
+| L4 Polarisation and a Wire Grid | `field_stills.py` scenes `grid-q`, `grid-a` | `figures/lecture4/wire-grid-question.svg`, `wire-grid-answer.svg` (shown on the click) |
+| L7 The Method of Images; L7 Return Current Density Below a Trace | `field_stills.py` scenes `image-r`, `image-i`, `return` | `figures/lecture7/images.svg`, `return-density.svg` (flat colour = exact values, no lighting) |
+| L10 Differential-Mode and Common-Mode Current | `field_stills.py` scenes `dm`, `cm` | `figures/lecture10/cm-dm.svg` |
 
 Stills: render with `--out ../../slides/public/figures3d --only <name>`, then
 `python crop_one.py <file>` (crops and makes the white background transparent).
+`field_stills.py SCENE out.png points.tex 32` writes a cropped transparent picture and its label
+positions; copy both to `slides/figures/<deck>/renders/` and run `sh figures/build.sh <deck>` in `slides/`.
 Clips: render 144 frames to a folder, `python crop_frames.py <folder>`, then
 `sh encode_clip.sh <folder> ../../slides/public/videos3d/<deck>/<name>.mp4`, which also
 writes the posters used in the PDF export. The 2D videos they replace are still in the repo.

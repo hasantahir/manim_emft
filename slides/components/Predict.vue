@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Predict, commit, reveal. The options are plain lines of text while the room
-// votes by hand. When `reveal` is true the right one is marked and the others fade.
+// A poll: the options are plain lines of text while the room votes by hand.
+// When `reveal` is true the answer is marked and the others fade.
 const props = withDefaults(defineProps<{
   options: string[]
   answer?: number
@@ -22,7 +22,7 @@ const letters = 'ABCDEFGH'
     >
       <span class="pr-letter">{{ letters[i] }}</span>
       <span class="pr-text" :class="{ mono }">{{ o }}</span>
-      <span v-if="reveal && i === props.answer" class="pr-tick" aria-live="polite">correct</span>
+      <span v-if="reveal && i === props.answer" class="pr-tick" aria-live="polite">answer</span>
     </div>
   </div>
 </template>
@@ -46,13 +46,13 @@ const letters = 'ABCDEFGH'
   width: 1.4em;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #19595B;
+  color: var(--accent-text);
 }
 
 .pr-text {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #093867;
+  color: var(--ink);
 }
 
 .pr-text.mono {
@@ -60,16 +60,15 @@ const letters = 'ABCDEFGH'
 }
 
 .pr-tick {
-  font-size: 0.8rem;
+  font-size: 1.12rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #19595B;
+  letter-spacing: 0.01em;
+  color: var(--accent-text);
 }
 
 .pr-row.right .pr-text,
 .pr-row.right .pr-letter {
-  color: #19595B;
+  color: var(--accent-text);
 }
 
 .pr-row.dim {

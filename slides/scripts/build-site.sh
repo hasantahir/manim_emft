@@ -9,16 +9,22 @@ cd "$(dirname "$0")/.."
 DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4 tutorial5"
 mkdir -p dist
 
-# Live notebooks embedded in T1 and T2 (public/notebooks/*.html, git-ignored).
+# Live notebooks embedded in L4-L8, T1 and T2. The site keeps one copy in dist/notebooks/
+# (about 40 MB) for all decks; without marimo the slides show their still images.
+rm -rf dist/notebooks
 if command -v marimo > /dev/null; then
   sh ../notebooks/build.sh
+  mkdir -p dist/notebooks
+  cp -R public/notebooks/*.html public/notebooks/assets public/notebooks/public dist/notebooks/
 else
   echo "warning: marimo not installed; notebook slides will show their still images only" >&2
 fi
 
 for d in $DECKS; do
   echo "=== Building $d ==="
-  npx slidev build "$d.md" --out "dist/$d" --base ./
+  VITE_NOTEBOOK_BASE=../notebooks/ npx slidev build "$d.md" --out "dist/$d" --base ./
+  rm -rf "dist/$d/notebooks/assets" "dist/$d/notebooks/public"
+  rm -f "dist/$d"/notebooks/*.html
 done
 
 cp site/index.html dist/index.html

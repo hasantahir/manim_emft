@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Title slide: plain paper, the University logo, and an optional line figure for the
+// Title slide: University Blue lit from below, the University logo, and an optional line figure for the
 // lecture. In the cover slide's frontmatter:  figure: figures/lecture6/cover.svg
 import { asset } from '../utils/asset'
 
@@ -7,23 +7,23 @@ defineProps<{ figure?: string }>()
 </script>
 
 <template>
-  <div class="slidev-layout lec-plain cover-layout">
-    <img :src="asset('/assets/UoG_keyline.svg')" class="cover-logo" alt="University of Glasgow">
+  <div class="slidev-layout lec-dark cover-layout">
+    <img :src="asset('/assets/UoG_logo_boxed.svg')" class="cover-logo" alt="University of Glasgow">
     <div class="cover-body" :class="{ narrow: figure }">
       <slot />
     </div>
     <img v-if="figure" :src="asset(`/${figure}`)" class="cover-figure" alt="" role="presentation">
-    <div class="cover-rule" />
   </div>
 </template>
 
 <style scoped>
+/* The artwork carries its own clear space, so the offset puts the shield on the text margin. */
 .cover-logo {
   position: absolute;
-  left: 6%;
-  top: 9%;
-  height: 40px;
-  width: auto;
+  left: 2.6%;
+  top: 5%;
+  width: 21%;
+  height: auto;
 }
 
 .cover-body {
@@ -37,7 +37,8 @@ defineProps<{ figure?: string }>()
   justify-content: center;
 }
 
-.cover-body.narrow { width: 50%; }
+.cover-body.narrow { width: 51%; }
+.cover-body.narrow :deep(.cv-title) { font-size: 49px !important; }
 
 .cover-figure {
   position: absolute;
@@ -47,10 +48,4 @@ defineProps<{ figure?: string }>()
   transform: translateY(-46%);
 }
 
-.cover-rule {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 6px;
-  background: var(--ink);
-}
 </style>

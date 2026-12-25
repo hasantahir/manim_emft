@@ -2,7 +2,7 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 8}{The Smith Chart and Matching Networks}{Impedance matching as trajectories on circles}
+\handouttitle{Lecture 8}{The Smith Chart and Matching Networks}{Reflection coefficient, the chart and matching networks}
 
 \begin{outcomes}
   \item Compute the reflection coefficient, VSWR, return loss and mismatch loss of a load.
@@ -16,6 +16,13 @@
 \noindent Lecture~6 showed that a wave meeting a change of impedance is partly reflected. The same is true of a signal arriving at a load whose impedance differs from the reference impedance $Z_0$ of the system (normally \SI{50}{\ohm}): part of the incident power comes back, less reaches an antenna, and interconnects ring. A \emph{matching network} of lossless reactive elements transforms the load to $Z_0$ at the design frequency. The Smith chart turns that design into a geometric construction with two arcs. This handout derives the chart, then uses it to design matching networks.
 
 \handouttoc
+
+%======================================================================
+\plainsection{Introduction}
+
+Up to now the course calculated emissions that a product should not have. Our product also has one part that \emph{must} radiate: the \SI{2.4}{GHz} radio. Its antenna has an impedance of $20+\je40\,\si{\ohm}$, and the transmitter expects \SI{50}{\ohm}. The laboratory report says that 38\% of the power comes back. \textbf{Where does it come from, and which two components remove the reflection?}
+
+The mismatch is also a question of EMC. A transmitter that must send a given power into the air through a mismatch needs more drive current, and its harmonics and its supply current increase. The reflected wave can return to the board and leave by another path.
 
 %======================================================================
 \section{The reflection coefficient of a load}
@@ -275,6 +282,26 @@ Match $Z_L = 100 + \je50\,\si{\ohm}$ to a \SI{50}{\ohm} line with a short-circui
 \solution $z_L = 2 + \je1$ and $y_L = 0.4 - \je0.2$. Rotating towards the generator, the point first reaches the $g = 1$ circle at $y = 1 + \je1$, after $d = 0.199\lambda$. A stub with $y_\text{stub} = -\je1$ requires $\cot\beta\ell = 1$, i.e.\ $\ell = \lambda/8$. (A second solution is $d = 0.375\lambda$, $y = 1 - \je1$, with a $3\lambda/8$ stub.)
 \end{example}
 
+\begin{example}{The antenna of the radio with a line and a stub}
+Match the antenna, $z_L = 0.4+\je0.8$ at \SI{2.4}{GHz}, without components. The wavelength on the board is \SI{68}{mm}.
+
+\solution $|\Gamma| = 0.62$ at an angle of $97^\circ$. On the circle $g = 1$, where $y = 1+\je b$, the magnitude is $|\Gamma| = |b|/\sqrt{4+b^2}$, so $b = \pm2|\Gamma|/\sqrt{1-|\Gamma|^2} = \pm1.58$.
+\par\emph{First crossing.} At $y = 1+\je1.58$ the angle of $\Gamma$ is $-128^\circ$. The point turns clockwise by $97^\circ+128^\circ = 225^\circ$, and one wavelength is $720^\circ$, so $d = 0.313\lambda = \SI{21}{mm}$. The stub must supply $-1.58$. With a shorted end, $-\cot\beta\ell = -1.58$ gives $\beta\ell = 32.3^\circ$ and $\ell = 0.090\lambda = \SI{6.1}{mm}$.
+\par\emph{Second crossing.} At $y = 1-\je1.58$ the turn is $329^\circ$, so $d = 0.457\lambda = \SI{31}{mm}$. The stub must supply $+1.58$. With an open end, $\tan\beta\ell = 1.58$ gives $\beta\ell = 57.7^\circ$ and $\ell = 0.160\lambda = \SI{10.9}{mm}$. This stub needs no via to ground.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Match & Band with $|\Gamma|$ below \SI{-10}{dB} & At \SI{4.8}{GHz} \\
+\midrule
+\SI{2}{pF} and \SI{3.3}{nH} & \SI{820}{MHz} & \SI{-15.5}{dB} \\
+Line of \SI{21}{mm}, shorted stub of \SI{6}{mm} & \SI{290}{MHz} & \SI{-4}{dB} \\
+Line of \SI{31}{mm}, open stub of \SI{11}{mm} & \SI{210}{MHz} & \SI{-10}{dB} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The longer the line, the faster the point turns with frequency, and the narrower the band. All three are wide enough for the \SI{83.5}{MHz} of the Wi-Fi band. The table assumes an antenna of \SI{20}{\ohm} in series with \SI{2.65}{nH}, and lines without losses.
+\end{example}
+
 \video{P5-48}{\emph{Single-stub match} rotates $y_L$ to the $g = 1$ circle and cancels the susceptance.}
 
 \subsection{Bandwidth}
@@ -301,6 +328,105 @@ Every element's reactance depends on frequency, so a match is exact at one frequ
 
 \video{P5-49}{\emph{Match bandwidth} sweeps the matched antenna from 0.6 to \SI{1.4}{GHz} and shows the locus curling past the centre.}
 
+\needspace{16\baselineskip}
+%======================================================================
+\section{The radio of our product}
+\label{sec:case8}
+
+\subsection{The circles of the chart, with every step}
+
+The algebra behind the chart is short and a good exercise for the examination. Start from $z = (1+\Gamma)/(1-\Gamma)$ with $\Gamma = u+\je v$ and multiply the numerator and the denominator by the complex conjugate of the denominator, $(1-u)+\je v$:
+\[
+r+\je x = \frac{(1+u)+\je v}{(1-u)-\je v}\cdot\frac{(1-u)+\je v}{(1-u)+\je v} = \frac{(1-u^2-v^2)+\je\,2v}{(1-u)^2+v^2}.
+\]
+\textbf{Constant $r$.} Multiply the real part by the denominator and collect the terms in $u$:
+\[
+r(1-2u+u^2+v^2) = 1-u^2-v^2
+\;\Longrightarrow\;
+(1+r)(u^2+v^2)-2ru = 1-r
+\;\Longrightarrow\;
+u^2-\frac{2r}{1+r}u+v^2 = \frac{1-r}{1+r}.
+\]
+Add $r^2/(1+r)^2$ to both sides to complete the square:
+\[
+\Big(u-\frac r{1+r}\Big)^2+v^2 = \frac{(1-r)(1+r)+r^2}{(1+r)^2} = \Big(\frac1{1+r}\Big)^2 .
+\]
+\textbf{Constant $x$.} From the imaginary part, $x[(1-u)^2+v^2] = 2v$. Divide by $x$, move $2v/x$ to the left and add $1/x^2$ to both sides:
+\[
+(u-1)^2+\Big(v-\frac1x\Big)^2 = \Big(\frac1x\Big)^2 .
+\]
+\textbf{Check.} The point $\Gamma = 1$ satisfies both equations for every $r$ and $x$. All circles meet at the open circuit.
+
+\subsection{The numbers of the radio}
+
+$z = 0.4+\je0.8$ and
+\[
+\Gamma = \frac{z-1}{z+1} = \frac{-0.6+\je0.8}{1.4+\je0.8},\qquad |\Gamma| = \frac{1.000}{1.612} = 0.62,\qquad \angle\Gamma = 126.9^\circ-29.7^\circ = 97^\circ .
+\]
+The figures of merit follow: 38\% of the power is reflected, VSWR $= 1.62/0.38 = 4.3$, $RL = \SI{4.1}{dB}$ and $ML = \SI{2.1}{dB}$. A mismatch loss of \SI{2.1}{dB} reduces the range of the radio by $10^{-2.1/20} = 0.78$, to about four fifths.
+
+The design in Section~\ref{sec:lmatch} was made for \SI{1}{GHz}. The movements on the chart, $\Delta b$ and $\Delta x$, are the same at every frequency. Only the component values change, in proportion to $1/f$:
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & Shunt, next to the antenna & Series & At \SI{1}{GHz} & At \SI{2.4}{GHz} \\
+\midrule
+Solution 1 & $\Delta b = +1.5$ & $\Delta x = +1$ & \SI{4.77}{pF}, \SI{7.96}{nH} & \SI{1.99}{pF}, \SI{3.32}{nH} \\
+Solution 2 & $\Delta b = +0.5$ & $\Delta x = -1$ & \SI{1.59}{pF}, \SI{3.18}{pF} & \SI{0.66}{pF}, \SI{1.33}{pF} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At \SI{2.4}{GHz} the values are so small that the pads and vias on the board matter: \SI{1}{mm} of trace has about \SI{0.5}{nH}. Engineers therefore leave places for three components in the feed line and choose the final values with a network analyser. Solution~1 is a low-pass structure and also reduces the harmonics of the transmitter, which is an advantage for EMC. Solution~2 stops direct current.
+
+%======================================================================
+\section{Discussion and design}
+
+\subsection{Design task: a match that also filters}
+
+Another antenna has $60+j30\,\si{\ohm}$ at \SI{2.4}{GHz}. The usual network is \SI{1.1}{pF} in parallel with the antenna and \SI{2.3}{nH} in series. It matches, but it takes only \SI{3}{dB} from the harmonic at \SI{4.8}{GHz}. \textbf{Design a network} that matches at \SI{2.4}{GHz} and attenuates \SI{4.8}{GHz} by at least \SI{15}{dB}. An open stub of length $\lambda/8$ has $b = \SI{50}{\ohm}/Z_{\text{stub}}$, and an open stub of length $\lambda/4$ is a short circuit at its input.
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Network, beginning at the antenna & At \SI{4.8}{GHz} & Disadvantage \\
+\midrule
+\SI{1.1}{pF} parallel, \SI{2.3}{nH} series & \SI{3}{dB} & not sufficient \\
+\SI{24}{nH} parallel, \SI{1.9}{pF} series & \SI{1}{dB} & passes harmonics \\
+\SI{1.9}{pF} parallel, \SI{3.8}{nH} series, \SI{1.6}{pF} parallel & \SI{18}{dB} & narrower band \\
+\SI{0.8}{pF} with \SI{1.4}{nH} as one parallel branch, \SI{2.3}{nH} series & about \SI{25}{dB} & needs exact values \\
+Open stub of \SI{62}{\ohm} and \SI{8.5}{mm}, \SI{2.3}{nH} series & about \SI{25}{dB} & space on the board \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The first network, step by step.} $z = 1.2+j0.6$ gives $y = 0.667-j0.333$. The circle $g = 0.667$ meets $r = 1$ at $z = 1\mp j0.707$, where $y = 0.667\pm j0.471$. For the low-pass solution $\Delta b = 0.471+0.333 = 0.805$, so $C = 0.805/\omega Z_0 = \SI{1.07}{pF}$. Then $\Delta x = 0.707$, so $L = 0.707\,Z_0/\omega = \SI{2.34}{nH}$.
+
+\textbf{A capacitor that is a short circuit at the harmonic.} Put a small inductor in series with a smaller capacitor, so that they resonate at \SI{4.8}{GHz}: $L_tC_t = 1/(2\omega)^2$. At \SI{2.4}{GHz} this branch has the susceptance $\omega C_t/(1-\frac14)$. It equals that of \SI{1.07}{pF} when $C_t = \SI{0.80}{pF}$, and then $L_t = \SI{1.37}{nH}$. The open stub uses the same idea without components: it is $\lambda/8$ long at \SI{2.4}{GHz} and $\lambda/4$ long at \SI{4.8}{GHz}. With exact values and no losses these two networks stop the harmonic completely. The value of \SI{25}{dB} is typical for an error of 3 to \SI{5}{\percent} in the values.
+
+\textbf{What the chart does not show.} All five networks end at the centre at \SI{2.4}{GHz}. The chart shows one frequency. The harmonic is a second design question, and it needs a second degree of freedom.
+\end{withanswers}
+
+\subsection{Discussion: the bandwidth of a matching network}
+
+A match is exact at one frequency only. For a load with a resonance of quality factor $Q$ and any passive network, Bode and Fano derived the limit
+\[
+\frac{\Delta f}{f_0}\le\frac{\pi}{Q\,\ln(1/|\Gamma|)} .
+\]
+A small antenna at \SI{30}{MHz} has $Q = 100$, and we accept $|\Gamma| = 0.32$ (\SI{-10}{dB}). Find $\Delta f$. We need \SI{8}{MHz}. Engineer~A: ``The limit is a proof. No network can do this, so we need a larger antenna.'' Engineer~B: ``The proof assumes a passive network that does not change with time. An active or a switched network does not have to obey it.'' Which statement can you support, and what is the price of the solution?
+
+\begin{withanswers}
+With $\ln(1/0.316) = 1.15$ the limit is $\pi/115 = 0.027$, or \SI{0.8}{MHz}. Both statements are correct within their conditions. Engineer~A changes the antenna and keeps the assumptions. Engineer~B keeps the antenna and gives up one assumption.
+
+\textbf{Without the assumption ``passive''.} Transistors can act as a negative capacitor, which cancels the reactance of the antenna over a wide band. Sussman-Fort and Rudish (2009) built such networks. The price is noise, power, and the possibility of oscillation.
+
+\textbf{Without the assumption ``constant in time''.} Li, Mekawy and Al\`u (2019) calculated a network that changes periodically. For a small loop antenna the bandwidth is \SI{11.3}{MHz}, and \SI{2.7}{MHz} with a passive network. The price is a second signal source. A component that changes at one frequency mixes with the signal and produces new frequencies.
+
+\textbf{An open point.} The second paper contains calculations and simulations, and no value for the noise. For an EMC engineer the new frequencies are emissions. Good first measurements are the noise of a receiver with and without the network, the spectrum around the signal, and the stability with a real antenna near a person.
+\end{withanswers}
+
 %======================================================================
 \section{Summary}
 
@@ -309,16 +435,108 @@ Every element's reactance depends on frequency, so a match is exact at one frequ
   \item $\Gamma = (z-1)/(z+1)$; VSWR, return loss and mismatch loss follow from $|\Gamma|$.
   \item The Smith chart is the $z$ grid drawn on the $\Gamma$ plane: constant-$r$ circles and constant-$x$ arcs. $y$ is a half-turn away.
   \item Series elements move along constant-$r$ circles, shunt elements along constant-$g$ circles; an L-network combines the two to reach the centre.
-  \item A line rotates the point clockwise at constant $|\Gamma|$; $\lambda/4$ inverts the impedance.
+  \item A line rotates the point clockwise at constant $|\Gamma|$; $\lambda/4$ inverts the impedance. A line to the circle $g = 1$ and a stub in parallel match a load without components.
   \item A match is exact at one frequency and holds over a band set roughly by $1/Q$.
 \end{itemize}
 \end{keyresult}
 
+\plainsection{Reflection}
+
+\reflect{A resistor of 50 ohms in series would also change the impedance. Why use only inductors and capacitors?}{A resistor absorbs power, and the aim is to deliver power to the antenna. Ideal reactances absorb nothing. The same argument explains the opposite advice in EMC: where you do \emph{not} want power to be delivered, for example in a ferrite or a damping resistor, loss is useful.}
+
+\reflect{Why does the point move on a circle when only one quantity changes?}{A series element changes $x$ and leaves $r$ alone, so the point must stay on the circle of its $r$. The chart does not add physics. It makes visible that each element controls one coordinate only. Which other diagrams in your course work in this way?}
+
+\reflect{A datasheet states ``VSWR below 2''. How is this value interpreted?}{A VSWR of 2 means $|\Gamma| = 1/3$, 11\% of the power reflected and a loss of \SI{0.5}{dB}. For a small antenna this is normally accepted. For an immunity test amplifier the reflected power may be hundreds of watts, and the same value can be a problem. The meaning of the number depends on the application.}
+
+\reflect{The match is perfect at one frequency. What happens elsewhere?}{The emission limits apply from \SI{30}{MHz} to several gigahertz, not only in the band of the radio. A matching network can be a good match for a harmonic of the clock. A filter and a matching network are the same type of circuit, and both must be examined over the whole range.}
+
+\reflect{Which assumption of a proof could you give up?}{A proof is as strong as its assumptions. Take one limit from your degree, such as the limit of Bode and Fano here or the sampling theorem, and write down its assumptions. For each one, ask what a device without this assumption would need, and what it would cost.}
+
+\plainsection{Exam practice}
+\examintro
+
+\begin{examq}{Section A, 10 marks}{Reading a load}
+A load $Z_L = 75-\je25\,\si{\ohm}$ is connected to a \SI{50}{\ohm} system.
+\par\textbf{(a)} Find the normalised impedance and the reflection coefficient in magnitude and angle. \mks{4}
+\par\textbf{(b)} Find the VSWR, the return loss, the mismatch loss and the percentage of reflected power. \mks{4}
+\par\textbf{(c)} Find the normalised admittance and state in which half of the impedance chart the load lies. \mks{2}
+\begin{modelans}
+\par\textbf{(a)} $z = 1.5-\je0.5$ \mks{1}
+$\Gamma = \dfrac{0.5-\je0.5}{2.5-\je0.5}$, $|\Gamma| = 0.707/2.550 = 0.277$ \mks{2}
+$\angle\Gamma = -45^\circ+11.3^\circ = -33.7^\circ$ \mks{1}
+\par\textbf{(b)} VSWR $= 1.277/0.723 = 1.77$; $RL = -20\log_{10}0.277 = \SI{11.1}{dB}$; $|\Gamma|^2 = 7.7\%$; $ML = -10\log_{10}0.923 = \SI{0.35}{dB}$ \mks{1 each}
+\par\textbf{(c)} $y = 1/z = (1.5+\je0.5)/2.5 = 0.6+\je0.2$. The reactance is negative (capacitive), so the load lies in the lower half. \mks{2}
+\examiner{Return loss is a positive number for a passive load. A negative answer loses the mark.}
+\end{modelans}
+\end{examq}
+
+\begin{examq}{Section B, 25 marks}{Matching a sensor antenna}
+The antenna of an \SI{868}{MHz} sensor has the impedance $Z_L = 30-\je40\,\si{\ohm}$. It must be matched to \SI{50}{\ohm}.
+\par\textbf{(a)} Derive the equation of the constant-$r$ circles in the $\Gamma$ plane. \mks{7}
+\par\textbf{(b)} Find $\Gamma$, the VSWR and the percentage of reflected power without matching. \mks{4}
+\par\textbf{(c)} Design both L-networks that have the \emph{series} element next to the antenna. Give the movements on the chart and the component values. \mks{10}
+\par\textbf{(d)} State one reason to prefer each of the two networks. \mks{2}
+\par\textbf{(e)} Explain in one or two sentences why the match becomes worse away from \SI{868}{MHz}. \mks{2}
+\begin{modelans}
+\par\textbf{(a)} $z = (1+\Gamma)/(1-\Gamma)$ with $\Gamma = u+\je v$ \mks{1}
+Real part: $r = \dfrac{1-u^2-v^2}{(1-u)^2+v^2}$ \mks{2}
+Collect: $u^2-\dfrac{2r}{1+r}u+v^2 = \dfrac{1-r}{1+r}$ \mks{2}
+Complete the square: $\Big(u-\dfrac r{1+r}\Big)^2+v^2 = \dfrac1{(1+r)^2}$ \mks{1}
+This is a circle with its centre at $u = r/(1+r)$, $v = 0$ and the radius $1/(1+r)$. \mks{1}
+\par\textbf{(b)} $z = 0.6-\je0.8$ and $\Gamma = \dfrac{-0.4-\je0.8}{1.6-\je0.8} = -\je0.5$ \mks{2}
+VSWR $= 1.5/0.5 = 3$; $|\Gamma|^2 = 25\%$ \mks{2}
+\par\textbf{(c)} A series element moves the point along $r = 0.6$ until it reaches the $g = 1$ circle. For $z = 0.6+\je x$, \mks{1}
+\[
+g = \Re\Big\{\frac1{0.6+\je x}\Big\} = \frac{0.6}{0.36+x^2} = 1\quad\Longrightarrow\quad x = \pm\sqrt{0.24} = \pm0.49 .
+\tag*{\sffamily\small[2]}
+\]
+$\omega = 2\pi(868\times10^6) = \SI{5.45e9}{rad/s}$.
+\emph{Network 1.} From $x = -0.80$ to $+0.49$: $\Delta x = +1.29$, a series inductor $L = 1.29\times50/\omega = \SI{11.8}{nH}$. \mks{2}
+Then $y = 1/(0.6+\je0.49) = 1-\je0.82$. A shunt $b = +0.82$ reaches the centre: $C = 0.82/(50\omega) = \SI{3.0}{pF}$. \mks{2}
+\par\emph{Network 2.} From $x = -0.80$ to $-0.49$: $\Delta x = +0.31$, a series inductor $L = \SI{2.8}{nH}$. \mks{1}
+Then $y = 1+\je0.82$. A shunt $b = -0.82$ is an inductor $L = 50/(0.82\,\omega) = \SI{11.2}{nH}$. \mks{2}
+\par\textbf{(d)} Network~1 (series $L$, shunt $C$) is a low-pass filter and reduces harmonics. Network~2 has a shunt inductor, which gives a direct-current path to ground and protects the radio against electrostatic discharge; its movements on the chart are also shorter, so its bandwidth is larger. \mks{2}
+\par\textbf{(e)} The reactances of $L$ and $C$ change with frequency in opposite ways, and the antenna impedance changes as well. The two arcs no longer end at the centre. \mks{2}
+\examiner{Draw the two arcs on the chart even if you calculate. A sketch such as Figure~\ref{fig:ex8} earns the method marks if an arithmetic error follows.}
+\end{modelans}
+\end{examq}
+
+\begin{withanswers}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[3.0]
+  \draw[ink!45, line width=0.8pt, dashed] (-0.5*\SR,0) circle (0.5*\SR);
+  \node[ink!70, font=\scriptsize, fill=white, inner sep=1pt] at (-0.5*\SR,-0.5*\SR) {$g = 1$};
+  \draw[seriesc, line width=1.8pt, ->] plot[domain=-0.8:0.49, samples=60] ({\SR*gre(0.6,\x)},{\SR*gim(0.6,\x)});
+  \draw[shuntc, line width=1.8pt, ->] plot[domain=-0.8165:0, samples=50] ({-\SR*gre(1,\x)},{-\SR*gim(1,\x)});
+  \draw[shuntc!60, line width=1.5pt, dashed, ->] plot[domain=0.8165:0, samples=50] ({-\SR*gre(1,\x)},{-\SR*gim(1,\x)});
+  \fill[ink] \zpt{0.6}{-0.8} circle (0.09) node[below right, font=\small, fill=white, inner sep=1pt, xshift=3pt] {$z_L$};
+  \fill[ink] \zpt{0.6}{-0.49} circle (0.07);
+  \fill[ink] \zpt{0.6}{0.49} circle (0.07);
+  \fill[gold] (0,0) circle (0.08);
+  \node[lbl, anchor=west, text width=52mm, align=left] at (4.2,1.0) {Network 1 (solid): series $L$ along $r = 0.6$ to $x = +0.49$, then shunt $C$ along $g = 1$ to the centre.};
+  \node[lbl, anchor=west, text width=52mm, align=left] at (4.2,-1.2) {Network 2 (dashed): series $L$ only to $x = -0.49$, then shunt $L$ along $g = 1$.};
+\end{tikzpicture}
+\caption{The two series-first networks for $z_L = 0.6-\je0.8$.}
+\label{fig:ex8}
+\end{figure}
+\end{withanswers}
+
 \section*{Further reading}
 \begin{itemize}
+  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~4.4--4.5 (transmission lines) and 7.4.5.
+  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Section~5.6.
+  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~4.8 and 10.7.4.
   \item D.~M.~Pozar, \emph{Microwave Engineering}: Sections~2.4 (the Smith chart) and 5.1--5.2 (L-networks and single-stub matching).
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~2.9--2.11.
   \item C.~Bowick, \emph{RF Circuit Design}, Newnes: Chapter~4 (impedance matching), very practical.
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item H.~Li, A.~Mekawy and A.~Al\`u, ``Beyond Chu's limit with Floquet impedance matching'', \emph{Physical Review Letters} \textbf{123}, 164102 (2019), doi:10.1103/PhysRevLett.123.164102.
+  \item S.~E.~Sussman-Fort and R.~M.~Rudish, ``Non-Foster impedance matching of electrically-small antennas'', \emph{IEEE Transactions on Antennas and Propagation} \textbf{57}, 2230--2241 (2009).
+  \item R.~M.~Fano, ``Theoretical limitations on the broadband matching of arbitrary impedances'', \emph{Journal of the Franklin Institute} \textbf{249}, 57--83 and 139--154 (1950).
 \end{itemize}
 
 \begin{problems}
@@ -326,11 +544,40 @@ Every element's reactance depends on frequency, so a match is exact at one frequ
   \ans{(a) $-1/3$, 2, \SI{9.5}{dB}, \SI{0.51}{dB}; (b) $0.447\angle{-63.4^\circ}$, 2.62, \SI{7.0}{dB}, \SI{0.97}{dB}.}
   \item Show that the constant-$|\Gamma|$ circle through a load crosses the positive real axis at $r = $ VSWR.
   \item Design both shunt-first L-networks to match $Z_L = 10 - \je15\,\si{\ohm}$ to \SI{50}{\ohm} at \SI{2.4}{GHz}. Is a series-first network also possible?
-  \ans{$y_L = 1.54 + \je2.31$, $g_L > 1$: shunt-first is not possible. Series-first: $z_L = 0.2 - \je0.3$; series $\Delta x = +0.7$ or $+0.1$ to reach $g = 1$ at $z = 0.2\pm\je0.4$, then shunt $b = \mp2$.}
+  \ans{$y_L = 1.54 + \je2.31$, $g_L > 1$: shunt-first is not possible. Series-first: $z_L = 0.2 - \je0.3$; series $\Delta x = +0.7$ or $-0.1$ to reach $g = 1$ at $z = 0.2\pm\je0.4$, then shunt $b = \pm2$.}
   \item A \SI{75}{\ohm} video cable is to feed a \SI{300}{\ohm} antenna through a quarter-wave transformer. Find the transformer impedance, and its length at \SI{100}{MHz} in polyethylene-filled line ($\eps_r = 2.25$).
   \ans{\SI{150}{\ohm}; \SI{0.5}{m}.}
   \item For the \SI{200}{\ohm} demonstration load, compute the fractional bandwidth over which VSWR $<2$ for the 150~pF / 1.5~\si{\micro H} match, either numerically or with the $1/Q$ estimate.
-  \ans{$1/Q \approx 58\%$; a numerical sweep gives a somewhat smaller value.}
+  \ans{$1/Q \approx 58\%$; a numerical sweep gives 45\%.}
+  \item Match a load of \SI{100}{\ohm} to a \SI{50}{\ohm} line at \SI{2.4}{GHz} with a length of line and a \emph{shorted} stub in parallel. The wavelength on the board is \SI{68}{mm}. Choose the shorter line. (Tutorial~2 solves a load of \SI{25}{\ohm} with an open stub, and measures it.)
+  \ans{$d = 0.152\lambda = \SI{10.3}{mm}$ and $\ell = 0.152\lambda = \SI{10.3}{mm}$.}
 \end{problems}
+
+\begin{solutions}
+
+\sol{1}{Paul et al.\ \S4.4}
+(a) $z = 0.5$ and $\Gamma = -0.5/1.5 = -1/3$. VSWR $= (4/3)/(2/3) = 2$; $RL = 20\log_{10}3 = \SI{9.5}{dB}$; $ML = -10\log_{10}(8/9) = \SI{0.51}{dB}$. A load of \SI{100}{\ohm} gives the same values with $\Gamma = +1/3$.
+\par(b) $z = 1-\je1$ and $\Gamma = -\je/(2-\je)$, so $|\Gamma| = 1/\sqrt5 = 0.447$ and $\angle\Gamma = -90^\circ+26.6^\circ = -63.4^\circ$. VSWR $= 1.447/0.553 = 2.62$; $RL = \SI{7.0}{dB}$; $ML = -10\log_{10}0.8 = \SI{0.97}{dB}$. The real part is perfectly matched, and still 20\% of the power is reflected.
+
+\sol{2}{Pozar \S2.4}
+On the positive real axis $\Gamma$ is real and positive, equal to $|\Gamma|$ at the crossing. There $z = (1+\Gamma)/(1-\Gamma) = (1+|\Gamma|)/(1-|\Gamma|)$, which is real and equal to the VSWR. Physically it is the place on the line where the voltage has its maximum and the impedance is largest.
+
+\sol{3}{Pozar \S5.1}
+$z_L = 0.2-\je0.3$ and $y_L = 1/z_L = 1.54+\je2.31$. Since $g_L>1$, a shunt element moves the point on a circle that does not touch $r = 1$, so shunt-first is not possible.
+Series-first: $r = 0.2$ meets $g = 1$ where $0.2/(0.04+x^2) = 1$, so $x = \pm0.4$. $\omega = \SI{1.508e10}{rad/s}$.
+\par\emph{Network 1.} $\Delta x = +0.7$: $L = 0.7\times50/\omega = \SI{2.3}{nH}$. Then $y = 1/(0.2+\je0.4) = 1-\je2$, and a shunt capacitor with $b = +2$, $C = 2/(50\omega) = \SI{2.7}{pF}$, completes the match.
+\par\emph{Network 2.} $\Delta x = -0.1$: a series capacitor $C = 1/(0.1\times50\,\omega) = \SI{13}{pF}$. Then $y = 1+\je2$, and a shunt inductor with $b = -2$, $L = 50/2\omega = \SI{1.7}{nH}$, completes the match.
+In both cases $|b| = 2$, so the loaded $Q$ is 2 and the match is narrow.
+
+\sol{4}{Paul et al.\ \S4.5; Pozar \S5.4}
+$Z_1 = \sqrt{Z_0R_L} = \sqrt{75\times300} = \SI{150}{\ohm}$. In polyethylene $\lambda = c/(f\sqrt{2.25}) = 3/1.5 = \SI{2}{m}$, so the length is \SI{0.5}{m}. The transformer is also correct at \SI{300}{MHz}, where it is three quarter-wavelengths long, but not at \SI{200}{MHz}.
+
+\sol{5}{Pozar \S5.1}
+The load admittance with the capacitor is $Y = 1/200+\je\omega C$, and the input impedance is $Z_\text{in} = \je\omega L+1/Y$. Calculate $|\Gamma_\text{in}|$ for a range of frequencies and find where it passes $1/3$. With $C = \SI{150}{pF}$ and $L = \SI{1.5}{\micro H}$ this happens at \SI{6.7}{MHz} and \SI{11.2}{MHz}. The width is \SI{4.5}{MHz}, or 45\% of \SI{10}{MHz}. The estimate $1/Q = 1/1.73 = 58\%$ is of the right size but too high.
+
+\sol{6}{Pozar \S5.2}
+$z_L = 2$ and $\Gamma = +1/3$, an angle of $0^\circ$. On the circle $g = 1$, $b = \pm2|\Gamma|/\sqrt{1-|\Gamma|^2} = \pm0.707$. Turning clockwise, the point first meets the circle at $y = 1+\je0.707$. There $\Gamma = -\je0.707/(2+\je0.707)$ has the angle $-90^\circ-19.5^\circ = -109.5^\circ$, so $d = 109.5/720 = 0.152\lambda = \SI{10.3}{mm}$. The stub must supply $-0.707$. With a shorted end, $\cot\beta\ell = 0.707$, so $\beta\ell = 54.7^\circ$ and $\ell = 0.152\lambda = \SI{10.3}{mm}$.
+\par Check: $\tan\beta d = \tan54.7^\circ = 1.414$ and $y_L = 0.5$, so $y = (0.5+\je1.414)/(1+\je0.707) = 1+\je0.707$.
+\end{solutions}
 
 \end{document}

@@ -1,25 +1,26 @@
-\documentclass[tikz,border=6pt]{standalone}
+\documentclass[tikz,border=2pt]{standalone}
 \input{emc-style}
+\usepackage{graphicx}
 \begin{document}
+% Left: field lines out of a charge through a closed surface S. Right: H inside a conductor with uniform
+% current density J (arrow length to scale, |H| = J r / 2) turns a paddle wheel.
+% Pictures and label positions: eng3023/blender/field_stills.py, scenes div and curl.
 \begin{tikzpicture}
-  % divergence: source
-  \begin{scope}
-    \fill[sky!20] (-2.2,-2.2) rectangle (2.2,2.2);
-    \foreach \a in {0,45,...,315} \draw[efl, -{Stealth[length=7pt]}] (\a:0.45) -- (\a:1.9);
-    \shade[ball color=efield!70] (0,0) circle (0.32);
-    \node[capt] at (0,2.65) {DIVERGENCE $\nabla\cdot\vec{A} > 0$};
-    \node[lbl, font=\small] at (0,-2.6) {net flux out of a point: a source};
+  \tikzset{tag/.style={lbl, font=\sffamily\fontsize{13.5}{16}\selectfont}, lead/.style={draw=ink, line width=0.9pt}}
+  \path[use as bounding box] (0,-0.1) rectangle (23.4,6.75);
+  \begin{scope}[shift={(4.35,0)}, x=5.8cm, y=5.8cm]
+    \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=5.8cm]{lecture3/renders/div.png}};
+    \input{lecture3/renders/div-points}
+    \draw[lead] ($(s)+(0.0,0.10)$) -- ++(0.36,-0.08) node[tag, anchor=west, align=left] {closed\\surface $S$};
   \end{scope}
-  % curl: circulation
-  \begin{scope}[xshift=6.2cm]
-    \fill[goldL!15] (-2.2,-2.2) rectangle (2.2,2.2);
-    \foreach \r in {0.7,1.3,1.85} \draw[hfl, decoration={markings, mark=at position 0.125 with {\arrow{Stealth[length=7pt]}}, mark=at position 0.375 with {\arrow{Stealth[length=7pt]}}, mark=at position 0.625 with {\arrow{Stealth[length=7pt]}}, mark=at position 0.875 with {\arrow{Stealth[length=7pt]}}}, postaction={decorate}] (0,0) circle (\r);
-    % paddle wheel
-    \draw[line width=1.4pt, ink] (-0.35,0) -- (0.35,0) (0,-0.35) -- (0,0.35);
-    \fill[ink] (0,0) circle (0.07);
-    \draw[-{Stealth[length=6pt]}, line width=1.2pt, gold] (0.45,0.2) arc (25:115:0.5);
-    \node[capt] at (0,2.65) {CURL $\nabla\times\vec{A} \neq 0$};
-    \node[lbl, font=\small] at (0,-2.6) {local rotation: a paddle wheel turns};
+  \node[capt, font=\sffamily\bfseries\Large, anchor=west] at (0,5.3) {$\bm{\nabla\cdot\vec{F} > 0}$};
+  \node[tag, anchor=north west, align=left] at (0,4.8) {more flux leaves $S$\\than enters it:\\a source inside $S$};
+  \begin{scope}[shift={(15.75,0.05)}, x=7.6cm, y=7.6cm]
+    \node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=7.6cm]{lecture3/renders/curl.png}};
+    \input{lecture3/renders/curl-points}
+    \node[tag, text=gold, anchor=west] at ($(j)+(0.025,0.022)$) {$\nabla\times\vec{H} = \vec{J}$};
   \end{scope}
+  \node[capt, font=\sffamily\bfseries\Large, anchor=west] at (11.7,5.3) {$\bm{\nabla\times\vec{F} \neq 0}$};
+  \node[tag, anchor=north west, align=left] at (11.7,4.8) {the field turns a\\paddle wheel:\\here $\textcolor{hfield}{\vec{H}}$ inside a\\conductor};
 \end{tikzpicture}
 \end{document}
