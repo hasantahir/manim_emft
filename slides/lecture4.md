@@ -699,7 +699,7 @@ A. Kurs et al., *Science* 317, 83 (2007)
 </div>
 
 <!--
-Clock 0:37 to 0:40 (3 min).
+Clock 0:37 to 0:39 (2 min).
 Return to both statements. Engineer A may use the formula at 3 m if 1 dB is acceptable. Engineer B is right that it is not exact, and at 1 m it would be wrong by 7 dB.
 Click for the research example. The system uses two coils with a radius of 30 cm, both resonant at 9.9 MHz, with an efficiency of about 40 percent at 2 m.
 Open point: in the near field E and H are largely out of phase. Most of the energy moves out and returns in every cycle, so S = E^2/eta does not apply there. The second coil can take energy from this field.
@@ -749,7 +749,7 @@ $$T = \frac{1}{1 + (B/2)^2}, \qquad B = \frac{4p}{\lambda}\ln\frac{1}{\sin(\pi g
 </div>
 
 <!--
-Clock 0:40 to 0:45 (5 min): 1 to explain, 4 in pairs.
+Clock 0:39 to 0:44 (5 min): 1 to explain, 4 in pairs.
 There is no single answer. Accept any design that has a calculation or a clear reason.
 Start from the experiment: a metal surface that is cut into pieces treats two waves differently, and the size of the pieces compared with the wavelength decides.
 The formula describes a sheet of separate patches as a capacitor across the wave. The area removed is about 2g/p.
@@ -781,12 +781,18 @@ clicks: 2
 
 <div v-click="1" class="mt-3" text-lg>
 
-**From the formula:** the patch must be small compared with $86\ \text{mm}$, and the gap must remove little area. The two requirements concern **different wavelengths**, so both can be met.
+**From the formula:** the patch must be small compared with $86\ \text{mm}$, and the gap must remove little area. These are **different wavelengths**, so both are possible.
 
 </div>
 <div v-click="2" class="mt-2" text-lg>
 
-**In research:** a laser cuts such a pattern in large energy-saving windows. The authors report a reduction of the loss by up to $29\ \text{dB}$.
+**In research:** a laser cuts such a pattern in large windows, with up to $29\ \text{dB}$ less loss.
+
+</div>
+
+<div class="mt-2" text-lg>
+
+**Measurement:** design 4 is our wire grid. Wires across $\vec{E}$ ______, along $\vec{E}$ ______
 
 </div>
 
@@ -797,7 +803,9 @@ L. Burnier et al., *IET Microw. Antennas Propag.* (2017), doi:10.1049/iet-map.20
 </div>
 
 <!--
-Clock 0:45 to 0:48 (3 min).
+Clock 0:44 to 0:48 (4 min).
+Last minute, on the bench: turn the receiving horn back, so that both horns are parallel, and put the wire grid between them. With the wires at right angles to E expect almost the full reading, with the wires along E almost zero. One surface passes one polarisation and reflects the other.
+Optional, if the workshop has time to make it: a sheet with copper squares of 5 mm and gaps of 1 mm. At 10.5 GHz the formula gives 76 percent of the power, and a solid sheet gives nothing.
 Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
 Design 4 is the wire grid of the experiment. The strips pass the component of E across the lines and reflect the component along them. A phone can be held at any angle.
 The heat calculation is simple: where the coating is removed, the glass loses heat like ordinary glass, so the area counts.

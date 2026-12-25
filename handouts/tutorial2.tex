@@ -9,9 +9,10 @@
   \item Decide from the position of a load whether an L-network must start with a shunt or a series element.
   \item Design both L-network solutions on the chart, check them algebraically and convert them to component values.
   \item Design a quarter-wave transformer and explain why it only matches real loads.
+  \item Match a load with a length of line and a stub, and predict the frequency of the match.
 \end{outcomes}
 
-\noindent These are the five problems worked in the tutorial, with full solutions and charts, followed by further practice. Do each problem on a printed chart first (a blank chart is in the course handouts), then compare your arcs with the figures here. Every graphical answer is also checked algebraically: the chart gives insight, the algebra gives accuracy.
+\noindent These are the six problems worked in the tutorial, with full solutions and charts, followed by further practice. Do each problem on a printed chart first (a blank chart is in the course handouts), then compare your arcs with the figures here. Every graphical answer is also checked algebraically: the chart gives insight, the algebra gives accuracy.
 
 \handouttoc
 
@@ -54,7 +55,7 @@ y_L = \frac{1}{0.5 - \je1} = \frac{0.5 + \je1}{1.25} = 0.4 + \je0.8 .
 \]
 By calculation,
 \[
-\Gamma = \frac{-0.5 - \je1}{1.5 - \je1} = 0.62\angle{-82.9^\circ},\qquad \text{VSWR} = \frac{1.62}{0.38} = 4.27,\qquad RL = \SI{4.2}{dB},
+\Gamma = \frac{-0.5 - \je1}{1.5 - \je1} = 0.62\angle{-82.9^\circ},\qquad \text{VSWR} = \frac{1.62}{0.38} = 4.27,\qquad RL = \SI{4.1}{dB},
 \]
 and the power delivered is $1 - |\Gamma|^2 = 62\%$. On the chart, $|\Gamma|$ is the distance from the centre as a fraction of the radius, and the VSWR is where the constant-$|\Gamma|$ circle crosses the right-hand real axis (Figure~\ref{fig:p1}).
 \end{example}
@@ -206,6 +207,33 @@ A half-turn of a point on the real axis lands on the real axis, so a real load g
 \label{fig:p5}
 \end{figure}
 
+\begin{example}{A line and a stub from two cables, with a measurement}
+A \SI{25}{\ohm} load is at the end of a \SI{1}{m} coaxial cable. A second cable of the same length, with an open end, is connected in parallel at the input. Both have \SI{50}{\ohm} and a wave speed of $0.66\,c$. At which frequency do these two cables match the load?
+\solution $z_L = 0.5$ and $\Gamma = -1/3$, at an angle of $180^\circ$. On the circle $g = 1$, where $y = 1+\je b$, the magnitude is $|\Gamma| = |b|/\sqrt{4+b^2}$. With $|\Gamma| = 1/3$ this gives $b = \pm0.707$.
+
+\par\textbf{Line.} The point turns clockwise. It first meets $g = 1$ at $109.5^\circ$, where $y = 1-\je0.707$. This is a turn of $70.5^\circ$, and one wavelength is $720^\circ$, so $d = 0.098\lambda$.
+\par\textbf{Stub.} The open stub must supply $+0.707$: $\tan\beta\ell = 0.707$ gives $\beta\ell = 35.3^\circ$ and $\ell = 0.098\lambda$. The stub and the line have the same length (Figure~\ref{fig:p6}).
+\par\textbf{Frequency.} Both cables are \SI{1}{m} long, so $\lambda = 1/0.098 = \SI{10.2}{m}$ and $f = (0.66\times3\times10^8)/10.2 = \SI{19.4}{MHz}$.
+
+\par\textbf{Measurement.} The load is made of two \SI{50}{\ohm} terminations on a T-piece. Without the open cable the network analyser shows $S_{11} = \SI{-9.5}{dB}$ at every frequency. With the open cable there is a deep minimum near \SI{19.4}{MHz}. The connectors add a few centimetres, so the measured frequency is a little lower. A second minimum is near \SI{79.6}{MHz}, where both cables are $0.402\lambda$ long. This is the other crossing of $g = 1$. Near \SI{49}{MHz} the open cable is a quarter wavelength long. It is a short circuit there, and everything is reflected. A match with lines repeats in frequency.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \smithchart[2.6]
+  \pgfmathsetmacro{\gt}{0.3333*\SR}
+  \draw[ink!45, line width=0.8pt, dashed] (-0.5*\SR,0) circle (0.5*\SR);
+  \draw[power, line width=1.8pt, ->] (-\gt,0) arc[start angle=180, end angle=109.5, radius=\gt];
+  \draw[shuntc, line width=1.8pt, ->] plot[domain=-0.707:0, samples=40] ({-\SR*gre(1,\x)},{-\SR*gim(1,\x)});
+  \fill[ink] (-\gt,0) circle (0.07) node[below left, font=\small, fill=white, inner sep=1pt, yshift=-2pt] {$z_L = 0.5$};
+  \fill[gold] (0,0) circle (0.08);
+  \node[lbl, anchor=west, text width=58mm, align=left] at (3.3,0.4) {\textcolor{power}{Line of $0.098\lambda$: clockwise by $70.5^\circ$} to the circle $g = 1$ (dashed).\\[2pt] \textcolor{shuntc}{Open stub of $0.098\lambda$ in parallel}: along $g = 1$ to the centre.};
+\end{tikzpicture}
+\caption{Problem 6: the load of \SI{25}{\ohm} matched with a line and an open stub of the same length.}
+\label{fig:p6}
+\end{figure}
+
 \begin{inpractice}[Bandwidth]
 Both the L-network and the quarter-wave transformer match exactly at one frequency only. The quarter-wave transformer is exact where the line is $\lambda/4$; for a \SI{2}{:}\SI{1}{} impedance ratio it keeps the VSWR below 1.2 over about $\pm17\%$ of the design frequency. Higher ratios narrow the band; cascading two or more sections with intermediate impedances widens it.
 \end{inpractice}
@@ -224,13 +252,13 @@ Both the L-network and the quarter-wave transformer match exactly at one frequen
 
 \section*{Further reading}
 \begin{itemize}
-  \item D.~M.~Pozar, \emph{Microwave Engineering}, 4th ed.: Sections~5.1 (L-networks) and 5.4 (quarter-wave transformer).
+  \item D.~M.~Pozar, \emph{Microwave Engineering}, 4th ed.: Sections~5.1 (L-networks), 5.2 (single-stub matching) and 5.4 (quarter-wave transformer).
   \item C.~Bowick, \emph{RF Circuit Design}, 2nd ed.: Chapter~4 (impedance matching with the Smith chart).
 \end{itemize}
 
 \begin{problems}
   \item $Z_L = 100 + \je100\,\si{\ohm}$ on \SI{50}{\ohm}. Find $\Gamma$, the VSWR, the return loss and the power delivered.
-  \ans{$z = 2 + \je2$, $\Gamma = 0.62\angle29.7^\circ$, VSWR $= 4.27$, $RL = \SI{4.2}{dB}$, 62\%. (Same $|\Gamma|$ as Problem~1: both loads lie on the same circle.)}
+  \ans{$z = 2 + \je2$, $\Gamma = 0.62\angle29.7^\circ$, VSWR $= 4.27$, $RL = \SI{4.1}{dB}$, 62\%. (Same $|\Gamma|$ as Problem~1: both loads lie on the same circle.)}
   \item Match $Z_L = 100 + \je100\,\si{\ohm}$ to \SI{50}{\ohm} at \SI{500}{MHz} with an L-network. Which element goes next to the load? Give both solutions.
   \ans{$y_L = 0.25 - \je0.25$: shunt first; $b = \pm0.433$. (1) shunt $C = \SI{4.35}{pF}$ ($\Delta b = +0.683$), series $L = \SI{27.6}{nH}$ ($x = +1.732$). (2) shunt $L = \SI{87}{nH}$ ($\Delta b = -0.183$), series $C = \SI{3.68}{pF}$.}
   \item Design a quarter-wave transformer to match a \SI{25}{\ohm} load to \SI{50}{\ohm}.

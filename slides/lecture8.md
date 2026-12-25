@@ -42,8 +42,8 @@ chrome: false
 <!--
 OUTLINE (50 minutes). The example of this lecture is the 2.4 GHz radio of the product. Its antenna reflects 38 percent of the power, and we design a network of two components to match it.
 - 0:00 to 0:03  Learning outcomes, outline and introduction.
-- 0:03 to 0:10  Part 1, The Smith chart: Circles of constant resistance and reactance; mapping of the impedance plane.
-- 0:10 to 0:19  Part 2, Reading and moving: Reading a load of 60 + j30 Ω; effect of series and parallel components.
+- 0:03 to 0:09  Part 1, The Smith chart: Circles of constant resistance and reactance; mapping of the impedance plane.
+- 0:09 to 0:19  Part 2, Reading and moving: Reading a load of 60 + j30 Ω; effect of series and parallel components.
 - 0:19 to 0:49  Part 3, Matching networks: Two solutions for the antenna; response at the harmonics; impedance along a transmission line; matching with a line and a stub; design of a network that filters; limit of the bandwidth.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the circles of constant resistance, and the component values of the network. The sheet "Board notes" has the lines to write.
@@ -236,7 +236,7 @@ The half-plane $r \ge 0$ bends into the circle $|\Gamma| = 1$. The lines still c
 **Upper half:** inductive. **Lower half:** capacitive.
 
 <!--
-Clock 0:08 to 0:10 (2 min).
+Clock 0:08 to 0:09 (1 min).
 Give the handout with the chart out now. Play once without talking. The map is conformal: angles do not change, so the two sets of circles cross at right angles.
 A real part r above zero absorbs power, which means that the magnitude of Gamma is below 1.
 -->
@@ -284,7 +284,7 @@ $z = 1.2 + j0.6$
 </div>
 
 <!--
-Clock 0:10 to 0:13 (3 min).
+Clock 0:09 to 0:12 (3 min).
 Students plot the point on their own chart first, then we read the three values together. 7.7 percent of the power is reflected.
 VSWR is (1 + |Gamma|) / (1 - |Gamma|).
 Then read our antenna, 0.4 + j0.8, in the same way: |Gamma| 0.62, VSWR 4.3, return loss 4.1 dB.
@@ -326,7 +326,7 @@ A parallel component changes only $b$ in $y = g + jb$.
 </div>
 
 <!--
-Clock 0:13 to 0:18 (5 min).
+Clock 0:12 to 0:18 (6 min).
 Poll first (1 min). If 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then connect the capacitor. Click once for the capacitor and once more for the inductor.
 Kit: NanoVNA with NanoVNA-Saver on the projector, sweep 1 to 30 MHz, calibrated at the end of the cable; board with 200 ohm, 150 pF, and 1.2 uH plus 100 nH in series.
 Expected at 10 MHz: 200 ohm; then 44 - j83 ohm with the capacitor; then 44 - j1 ohm with the inductor, a return loss of about 24 dB. The figure shows the ideal values, 138 pF and 1.38 uH.
@@ -622,6 +622,7 @@ The value 1.58: on the circle g = 1 the magnitude of Gamma is |b| / sqrt(4 + b s
 A stub is a short piece of line in parallel. Its input is a pure susceptance: -cot(beta l) with a shorted end, tan(beta l) with an open end.
 Third click: the second crossing is at y = 1 - j1.58, after 0.457 wavelengths. There b must rise by 1.58, which an open stub of 0.160 wavelengths gives. It needs no via to ground.
 The wavelength on the board is 68 mm, as on the last slide.
+Tutorial 2 measures a match of this kind, with two coaxial cables and the network analyser of the experiment.
 Compare the rows. The stub costs nothing to buy, but a longer line gives a narrower band. All three are wider than the 83.5 MHz of the Wi-Fi band. A shorter total length is one reason to prefer the shorted stub.
 The table uses the same antenna model as before, 20 ohm in series with 2.65 nH, and lines without losses.
 At several gigahertz small inductors no longer behave as inductors (Lecture 3), so a printed match becomes the usual choice.

@@ -41,8 +41,8 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The lecture starts from the limits of circuit theory and then introduces the point form of the laws.
-- 0:00 to 0:04  Learning outcomes, outline and introduction.
-- 0:04 to 0:31  Part 1, Limits of circuit theory: Kirchhoff's voltage law from Faraday's law; impedance of a ground trace; design of a quieter ground; two voltmeters on the same two points.
+- 0:00 to 0:03  Learning outcomes, outline and introduction.
+- 0:03 to 0:31  Part 1, Limits of circuit theory: Kirchhoff's voltage law from Faraday's law; impedance of a ground trace; design of a quieter ground; two voltmeters on the same two points.
 - 0:31 to 0:41  Part 2, Divergence and curl: Physical meaning of divergence and curl; Stokes' theorem and the divergence theorem; Maxwell's equations in point form.
 - 0:41 to 0:49  Part 3, Phasors and materials: Phasors for time-harmonic fields; conduction and displacement current.
 - 0:49 to 0:50  Next lecture, and questions.
@@ -116,7 +116,7 @@ A circuit diagram shows this trace as a line: one voltage, no impedance.
 </div>
 
 <!--
-Clock 0:01 to 0:04 (3 min).
+Clock 0:01 to 0:03 (2 min).
 Say first what we have: the motor lead induces 2.2 V in the sensor lead (Lecture 2), and the circuit diagram shows two separate wires.
 Poll by show of hands, write the three numbers on the board, and go on without a click. We return to the poll in the exercise on the ground trace.
 Many people choose the first two, because the figure shows almost no change along the trace at 30 MHz.
@@ -198,7 +198,7 @@ $$\ell \ll \lambda \ \text{ and }\ L_s\frac{di}{dt} \approx 0 \;\implies\; \sum 
 </div>
 
 <!--
-Clock 0:04 to 0:10 (6 min).
+Clock 0:03 to 0:09 (6 min).
 On the board (6 min): draw the loop with source, resistor and capacitor, and shade the area inside it. The figure on the screen shows the same loop.
 (1) Faraday's law round the loop. (2) Replace each side: minus V, plus V_R, plus V_C on the left, minus Ls di/dt on the right. (3) Ask when the right-hand side can be neglected, and write the two conditions: small and slow.
 Circuit theory is the result of Maxwell's equations for a small, slow circuit.
@@ -214,7 +214,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Limits of circuit theory · In pairs, 3 minutes</div>
+<div class="eyebrow">Limits of circuit theory · In pairs, 2 minutes</div>
 
 # Exercise: impedance of a ground trace
 
@@ -242,7 +242,7 @@ Our $15\ \text{cm}$ trace is the **ground return** of a chip. It has $8\ \text{n
 </div>
 
 <!--
-Clock 0:10 to 0:14 (4 min): 3 in pairs, 1 together.
+Clock 0:09 to 0:12 (3 min): 2 in pairs, 1 together.
 Now go back to the poll. At 10 kHz a line is a good model: the reactance is 7.5 milliohm, and the resistance of the copper (about 70 milliohm for a trace 1 mm wide) is also small. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it.
 In EMC, "ground" means a low-impedance path for current back to the source.
 The inductance per centimetre is a working value for a trace far from its return. With a ground plane close below it is several times smaller; Lecture 7 explains why.
@@ -293,7 +293,7 @@ $f = 30\ \text{MHz}$, $L' = 8\ \text{nH/cm}$, $\ell = 15\ \text{cm}$ and $I = 10
 </div>
 
 <!--
-Clock 0:14 to 0:19 (5 min): 1 to explain, 4 in pairs.
+Clock 0:12 to 0:17 (5 min): 1 to explain, 4 in pairs.
 There is no single answer. Accept any design that has a calculation or a clear reason.
 Walk round and look for designs that differ. Choose three for the board: one with a shorter trace, one that changes the path of the current, and one that accepts the voltage.
 If a pair is stuck: does the fast current have to travel the whole 15 cm? Where could the chip get this current from?
@@ -340,7 +340,7 @@ D. Reusch and J. Strydom, *IEEE Trans. Power Electron.* 29, 2008 (2014)
 </div>
 
 <!--
-Clock 0:19 to 0:22 (3 min).
+Clock 0:17 to 0:20 (3 min).
 Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
 Design 3: at 30 MHz the capacitor with 2 nH has 0.32 ohm, and the trace has 23 ohm. The current divides, and 10 mA through 0.32 ohm gives 3 mV. The slide on the parasitic inductance of a capacitor is after the closing slide.
 Design 4: the same capacitor with 10 nH has 1.8 ohm. The inductance decides, not the capacitance.
@@ -382,8 +382,8 @@ $I = 1\ \text{V}/1000\ \Omega = 1\ \text{mA}$. One meter reads $-0.1\ \text{V}$ 
 </div>
 
 <!--
-Clock 0:22 to 0:25 (3 min).
-Poll by show of hands (1 min). Then show the measurement and click.
+Clock 0:20 to 0:25 (5 min).
+Poll by show of hands (1 min). Then show the measurement (2 min) and click. Use the last two minutes to move the wires of one channel, as described below.
 Kit: a ferrite ring with ten turns, driven by a function generator at about 100 kHz; one turn made of the two resistors in series through the ring; an oscilloscope with two channels. Connect both ground clips to Q and both tips to P. Lead one pair of wires past the ring on the inner side and the other on the outer side. Do not use mains voltage.
 REHEARSE THIS FIRST. With 10 V peak to peak at the generator, expect a little less than 1 V round the loop. The two traces have opposite signs and a ratio of nine.
 Then move the wires of one channel to the other side of the ring, with P and Q unchanged. The reading changes to the other value. This is the strongest part of the experiment.

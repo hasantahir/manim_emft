@@ -43,9 +43,9 @@ chrome: false
 <!--
 OUTLINE (50 minutes). One example product is introduced today and used in every lecture. Today we calculate how a 10 MHz clock produces a field at 30 MHz.
 - 0:00 to 0:03  Learning outcomes, outline and introduction.
-- 0:03 to 0:12  Part 1, The product and the course: Radiated emissions test; example product: a motor controller; comparison with the emissions limit; assessment.
-- 0:12 to 0:22  Part 2, Coupling paths: Source, path and receptor; unintended emission from satellites; electric-field and magnetic-field coupling.
-- 0:22 to 0:49  Part 3, The spectrum of a clock: Harmonics of a square wave; rise time and spectral envelope; a clock with a varying frequency; design of a clock with a lower third harmonic.
+- 0:03 to 0:11  Part 1, The product and the course: Radiated emissions test; example product: a motor controller; comparison with the emissions limit; assessment.
+- 0:11 to 0:21  Part 2, Coupling paths: Source, path and receptor; unintended emission from satellites; electric-field and magnetic-field coupling.
+- 0:21 to 0:49  Part 3, The spectrum of a clock: Harmonics of a square wave; rise time and spectral envelope; a clock with a varying frequency; design of a clock with a lower third harmonic.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: field levels in decibels, and the spectral envelope of a clock. The sheet "Board notes" has the lines to write.
 The product is a teaching example; say so. Its numbers are calculated from the models in the course.
@@ -236,8 +236,8 @@ $10^{8/20} = 2.5$. The clock runs at $10\ \text{MHz}$, and this peak is at $30\ 
 </div>
 
 <!--
-Clock 0:07 to 0:11 (4 min).
-On the board (1 min of these 4), after the poll: write E = 10^(48/20) = 251 microvolts per metre and 10^(40/20) = 100, then the ratio 10^(8/20) = 2.5.
+Clock 0:07 to 0:10 (3 min).
+On the board (1 min of these 3), after the poll: write E = 10^(48/20) = 251 microvolts per metre and 10^(40/20) = 100, then the ratio 10^(8/20) = 2.5.
 Poll by show of hands. 6.3 is the ratio of powers, 10 to the 8/10. The limit is on the field, so use 20 log.
 The field is 251 microvolts per metre where 100 is allowed. Limit: CISPR 32 Class B (residential) at 3 m, quasi-peak detector. The generic standard for homes, IEC 61000-6-3, has the same values.
 All other peaks are below the limit.
@@ -270,7 +270,7 @@ Each lecture ends with a practice question in the style of the examination. An o
 </div>
 
 <!--
-Clock 0:11 to 0:12 (1 min).
+Clock 0:10 to 0:11 (1 min).
 All three labs run at the same time. The report answers the questions printed in bold italic in the lab sheet.
 The full specification is in the Course Catalogue: gla.ac.uk/coursecatalogue/course/?code=ENG3023.
 The books are on a slide after the end of this lecture. The course textbook is Paul, Scully and Steffka, 3rd edition.
@@ -307,7 +307,7 @@ Interference needs all three. It is reduced when any one of them is reduced.
 </div>
 
 <!--
-Clock 0:12 to 0:14 (2 min).
+Clock 0:11 to 0:13 (2 min).
 Some devices belong in more than one column: a mobile phone is a source and a receptor. Ask where our motor controller sits. (All three: its clock is a source, its sensor input is a receptor, and its cables are paths.)
 -->
 
@@ -347,7 +347,7 @@ F. Di Vruno et al., *Astronomy & Astrophysics* 676, A75 (2023)
 </div>
 
 <!--
-Clock 0:14 to 0:16 (2 min).
+Clock 0:13 to 0:15 (2 min).
 This is EMC at the front of research: the same physics as our motor controller, with a satellite as the product and an observatory as the neighbour.
 Facts from the paper: 68 satellites passed through the beams, and emission was detected from 47 of them. Narrow lines at 125, 135, 150 and 175 MHz correspond to 24 to 49 dBuV/m at 10 m, and the broad emission to 21 to 39 dBuV/m, both in a bandwidth of 120 kHz. CISPR 32 Class B allows 30 dBuV/m at 10 m.
 The authors compare with CISPR 32 themselves. They also write that international radio regulations do not cover unintended emission from spacecraft.
@@ -374,7 +374,7 @@ The test antenna at $3\ \text{m}$ measures the radiated field, path 4.
 </div>
 
 <!--
-Clock 0:16 to 0:18 (2 min).
+Clock 0:15 to 0:17 (2 min).
 Path 1 is conducted and needs a shared conductor. In paths 2 and 3 the circuits are close together and one field dominates: E when a voltage changes quickly, H when a current changes quickly. In path 4 the two fields travel together as a wave.
 The first three decide which currents end up on which conductor.
 -->
@@ -406,7 +406,7 @@ $$i_2 = C_{12}\,\frac{dv_1}{dt}$$
 </div>
 
 <!--
-Clock 0:18 to 0:20 (2 min).
+Clock 0:17 to 0:19 (2 min).
 Play once without talking. Then ask which two changes would reduce the current: slow the edge, or move the conductors apart. A grounded screen between them also works, because it collects the field lines.
 -->
 
@@ -437,7 +437,7 @@ $$v_2 = M\,\frac{di_1}{dt}$$
 </div>
 
 <!--
-Clock 0:20 to 0:22 (2 min).
+Clock 0:19 to 0:21 (2 min).
 The clip loops, so talk over it. Blue lines are the magnetic field; the thicker ones pass through the second loop. The dark arrows show the source current and, a quarter of a period later, the induced current.
 A grounded screen does not stop this path at low frequency, because magnetic field lines close on themselves. Twisting the two wires helps, because the voltages of neighbouring half-turns cancel. A small loop area helps too.
 -->
@@ -473,7 +473,7 @@ The third harmonic of a $10\ \text{MHz}$ clock is at $30\ \text{MHz}$. Its ampli
 </div>
 
 <!--
-Clock 0:22 to 0:25 (3 min).
+Clock 0:21 to 0:24 (3 min).
 From Fourier series: a square wave of amplitude 1 V has odd harmonics of amplitude 4/(n pi), so 1.27 V, 0.42 V, 0.25 V and so on.
 Physical meaning: the average product of two sinusoids of different frequency is zero, so a receiver tuned to one harmonic does not respond to the others. Each harmonic can be measured, calculated and reduced separately.
 The harmonics continue far beyond the clock frequency, and higher harmonics radiate better from small objects. A slow clock can therefore produce measurable fields at high frequencies.
@@ -523,7 +523,7 @@ At high frequencies the envelope is proportional to $1/\tau_r$. Twice the rise t
 </div>
 
 <!--
-Clock 0:25 to 0:30 (5 min).
+Clock 0:24 to 0:29 (5 min).
 Poll first (1 min). If 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then run the demo and have students write down the levels.
 Kit: pulse generator with an adjustable edge time, oscilloscope with FFT, or a tinySA behind an attenuator. A microcontroller pin with two slew-rate settings also works.
 REHEARSE THIS FIRST. Check the shortest edge of your generator. If it cannot make 5 ns, use another pair with a ratio of two and change the numbers on the slide.
@@ -561,7 +561,7 @@ From $5$ to $20\ \text{ns}$ the envelope falls by $12\ \text{dB}$ at $300\ \text
 </div>
 
 <!--
-Clock 0:30 to 0:34 (4 min).
+Clock 0:29 to 0:33 (4 min).
 On the board (3 min of these 4): draw level in dB against log f. A flat line up to f1 = 1/(pi tau) = 6.4 MHz, then 20 dB per decade, then 40 dB per decade above f2 = 1/(pi tau_r).
 Mark f2 for 5 ns (64 MHz) and for 20 ns (16 MHz), and read the difference at 30 MHz: 20 log(30/15.9) = 5.5 dB. Then click to compare with the figure.
 The click slows the edge from 5 to 20 ns. Watch the second corner move down past 30 MHz.
@@ -617,7 +617,7 @@ Method: K. B. Hardin, J. T. Fessler and D. R. Bush, *IEEE Int. Symp. on EMC*, 22
 </div>
 
 <!--
-Clock 0:34 to 0:38 (4 min): 3 in pairs, 1 to collect the claims.
+Clock 0:33 to 0:37 (4 min): 3 in pairs, 1 to collect the claims.
 Click after about one minute, when most pairs have the 4 dB. Both engineers accept this number.
 Collect one argument for each statement before the next slide. Ask for the calculation, not for a vote. A useful question for both sides: "disturbs whom?"
 Students who need a start: which part of the 300 kHz does a narrow receiver see, and which part does a wide one see?
@@ -659,7 +659,7 @@ Each statement can be supported for one receptor. It is possible to say if a pro
 </div>
 
 <!--
-Clock 0:38 to 0:40 (2 min).
+Clock 0:37 to 0:39 (2 min).
 Return to both statements. Engineer A is right for a narrow receiver on one channel, and Engineer B is right for a wide one. A voice radio hears less on its own channel, but thirty neighbouring channels now receive something.
 This disagreement is a real one. The method has been in use since the 1990s, and engineers have argued about it since then.
 Open point, no single answer. The bandwidth of 120 kHz comes from the time when most receptors were broadcast radios. A radio telescope, a digital receiver and a sensor input are different receptors.
@@ -708,7 +708,7 @@ At present $c_3 = 0.67\ \text{V}$.
 </div>
 
 <!--
-Clock 0:40 to 0:45 (5 min): 1 to explain, 4 in pairs.
+Clock 0:39 to 0:44 (5 min): 1 to explain, 4 in pairs.
 There is no single answer. Accept any design that has a calculation or a clear reason.
 The formula is the exact line of a trapezoid; the envelope on the board is its upper bound. n = 3 for the line at 30 MHz.
 Walk round and look for designs that differ. Choose three for the board: one with slower edges or a lower voltage, one that uses D, and one that changes the frequency.
@@ -748,9 +748,15 @@ clicks: 2
 **To discuss:** the radiated test starts at $30\ \text{MHz}$, so design 5 passes. Is the product repaired?
 
 </div>
+<div class="mt-3" text-lg>
+
+**Measurement:** design 4 on the generator. Line at $30\ \text{MHz}$: ______ dB before, ______ dB after.
+
+</div>
 
 <!--
-Clock 0:45 to 0:48 (3 min).
+Clock 0:44 to 0:48 (4 min).
+Last minute, on the bench: the generator and the analyser are still connected. Set the width of the pulse to 33 ns, a third of the period. Expect the line at 30 MHz to fall by 24 dB or more (24 dB for a width of 34 ns), and new lines at 20 and 40 MHz.
 Start with the designs on the board, and use the table to compare them. These five are examples, not the answers.
 Design 4: sin(3 pi/3) = 0. The even harmonics appear, because the wave is no longer symmetrical. The line at 40 MHz is only 4 dB below the old line at 30 MHz, so with the same path it would exceed the limit by 4 dB.
 Design 5: the third harmonic leaves the radiated test. Below 30 MHz the standard limits the noise on the mains lead instead. Nothing changes for a receptor at 29.7 MHz. Let students argue: the rule is met, and the purpose of the rule is not.

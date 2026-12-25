@@ -17,7 +17,7 @@ Manim and Blender animations of this repository.
 | Lecture 7: Boundary value problems | `lecture7.md` | 29 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
 | Lecture 8: Smith chart and matching | `lecture8.md` | 27 | 2 | `l8` |
-| Tutorial 2: Smith chart | `tutorial2.md` | 15 | 1 | `t2` |
+| Tutorial 2: Smith chart | `tutorial2.md` | 16 | 1 | `t2` |
 | Lecture 9: Antennas I, current to radiation | `lecture9.md` | 29 | 2 | `l9` |
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 30 | 2 | `l10` |
 | Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
@@ -106,8 +106,9 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
 * **Introduction** (one or two slides): the example that the lecture calculates.
 * **Content slides**: the title names the topic; the label above it gives the part of the lecture and, for a task, the kind and the time
   ("Coupling paths · In pairs, 3 minutes").
-* **Live demo** and one or two **polls** for a show of hands. The speaker notes carry the
-  kit and the procedure. Slides have no tags: the time for a task or the marks of an exam question stand at the
+* **Hardware demonstration** in each lecture, 5 or 6 minutes with its poll, and a **bench test** of one design from the design task (1 or 2 minutes,
+  marked "Measurement" on the slide). One or two **polls** for a show of hands. The speaker notes carry the kit, the settings and the expected
+  values, and the last page of `handouts/board-notes.tex` lists the kit of all lectures. Tutorial 2 measures a match with two coaxial cables. Slides have no tags: the time for a task or the marks of an exam question stand at the
   end of the line above the title, and the front matter says `class: task` or `class: exam`.
 * **Summary**: a table of results and one learning outcome, the topics of the next lecture, then an
   **exam practice** question.
@@ -135,7 +136,7 @@ Each lecture has two parts without a single answer, about 14 of the 50 minutes. 
    claim, a calculation that supports it, and what is missing. Both statements can be supported under a condition.
 2. **Result and open point** (2 minutes): the condition for each statement, the research paper, and one question that stays open.
 3. **Design task** (5 minutes): a requirement with a number, the formula of the lecture, and "three ways to begin".
-4. **Comparison of designs** (3 minutes): a table with a value and a disadvantage for each design, and what the formula shows. At least one design
+4. **Comparison of designs** (3 minutes, or 4 with the bench test): a table with a value and a disadvantage for each design, and what the formula shows. At least one design
    misses the requirement. The notes ask for one sentence of reflection.
 
 The slides that gave the time for this are after the closing slide, and all of it is in the handout (section "Discussion and design").

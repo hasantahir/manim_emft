@@ -549,8 +549,8 @@ Then $y = 1+\je0.82$. A shunt $b = -0.82$ is an inductor $L = 50/(0.82\,\omega) 
   \ans{\SI{150}{\ohm}; \SI{0.5}{m}.}
   \item For the \SI{200}{\ohm} demonstration load, compute the fractional bandwidth over which VSWR $<2$ for the 150~pF / 1.5~\si{\micro H} match, either numerically or with the $1/Q$ estimate.
   \ans{$1/Q \approx 58\%$; a numerical sweep gives 45\%.}
-  \item Match a load of \SI{25}{\ohm} to a \SI{50}{\ohm} line at \SI{2.4}{GHz} with a length of line and an \emph{open} stub in parallel. The wavelength on the board is \SI{68}{mm}. Choose the shorter line.
-  \ans{$d = 0.098\lambda = \SI{6.7}{mm}$ and $\ell = 0.098\lambda = \SI{6.7}{mm}$.}
+  \item Match a load of \SI{100}{\ohm} to a \SI{50}{\ohm} line at \SI{2.4}{GHz} with a length of line and a \emph{shorted} stub in parallel. The wavelength on the board is \SI{68}{mm}. Choose the shorter line. (Tutorial~2 solves a load of \SI{25}{\ohm} with an open stub, and measures it.)
+  \ans{$d = 0.152\lambda = \SI{10.3}{mm}$ and $\ell = 0.152\lambda = \SI{10.3}{mm}$.}
 \end{problems}
 
 \begin{solutions}
@@ -576,8 +576,8 @@ $Z_1 = \sqrt{Z_0R_L} = \sqrt{75\times300} = \SI{150}{\ohm}$. In polyethylene $\l
 The load admittance with the capacitor is $Y = 1/200+\je\omega C$, and the input impedance is $Z_\text{in} = \je\omega L+1/Y$. Calculate $|\Gamma_\text{in}|$ for a range of frequencies and find where it passes $1/3$. With $C = \SI{150}{pF}$ and $L = \SI{1.5}{\micro H}$ this happens at \SI{6.7}{MHz} and \SI{11.2}{MHz}. The width is \SI{4.5}{MHz}, or 45\% of \SI{10}{MHz}. The estimate $1/Q = 1/1.73 = 58\%$ is of the right size but too high.
 
 \sol{6}{Pozar \S5.2}
-$z_L = 0.5$ and $\Gamma = -1/3$, an angle of $180^\circ$. On the circle $g = 1$, $b = \pm2|\Gamma|/\sqrt{1-|\Gamma|^2} = \pm0.707$. An open stub gives a positive susceptance $\tan\beta\ell$ when it is short, so the line must end at $y = 1-\je0.707$. There $\Gamma = \je0.707/(2-\je0.707)$ has the angle $90^\circ+19.5^\circ = 109.5^\circ$. The turn is $180^\circ-109.5^\circ = 70.5^\circ$, so $d = 70.5/720 = 0.098\lambda = \SI{6.7}{mm}$. The stub needs $\tan\beta\ell = 0.707$, so $\beta\ell = 35.3^\circ$ and $\ell = 0.098\lambda = \SI{6.7}{mm}$.
-\par Check: $\tan\beta d = \tan35.3^\circ = 0.707$ and $y_L = 2$, so $y = (2+\je0.707)/(1+\je1.414) = 1-\je0.707$.
+$z_L = 2$ and $\Gamma = +1/3$, an angle of $0^\circ$. On the circle $g = 1$, $b = \pm2|\Gamma|/\sqrt{1-|\Gamma|^2} = \pm0.707$. Turning clockwise, the point first meets the circle at $y = 1+\je0.707$. There $\Gamma = -\je0.707/(2+\je0.707)$ has the angle $-90^\circ-19.5^\circ = -109.5^\circ$, so $d = 109.5/720 = 0.152\lambda = \SI{10.3}{mm}$. The stub must supply $-0.707$. With a shorted end, $\cot\beta\ell = 0.707$, so $\beta\ell = 54.7^\circ$ and $\ell = 0.152\lambda = \SI{10.3}{mm}$.
+\par Check: $\tan\beta d = \tan54.7^\circ = 1.414$ and $y_L = 0.5$, so $y = (0.5+\je1.414)/(1+\je0.707) = 1+\je0.707$.
 \end{solutions}
 
 \end{document}

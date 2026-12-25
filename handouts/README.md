@@ -34,7 +34,7 @@ Every lecture handout has the same parts:
 ## Board notes
 
 `board-notes.tex` is for the lecturer: one A4 page for each lecture, with the lines to write on the board, a sketch, the minutes and the
-timetable of the slides. The timetable (`board-times.tex`) is written by `python3 slides/scripts/lecture-times.py` from the speaker notes.
+timetable of the slides. The last page lists the kit and the expected results of the hardware demonstrations. The timetable (`board-times.tex`) is written by `python3 slides/scripts/lecture-times.py` from the speaker notes.
 
 ## Build
 

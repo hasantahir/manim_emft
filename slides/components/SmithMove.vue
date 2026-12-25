@@ -7,7 +7,7 @@ import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 import { useTween } from '../utils/motion'
 type Move = { k: 'x' | 'b' | 'd', d: number, t: string, inside?: boolean }
-const props = withDefaults(defineProps<{ start: [number, number], moves: Move[], step?: number, label?: string, name?: string }>(), { step: 0, name: 'antenna' })
+const props = withDefaults(defineProps<{ start: [number, number], moves: Move[], step?: number, label?: string, name?: string, below?: boolean }>(), { step: 0, name: 'antenna' })
 const { isPrintMode } = useNav()
 const R = 160, C = 180
 const clip = `sm${Math.random().toString(36).slice(2, 9)}`
@@ -43,7 +43,7 @@ const color = (m: Move) => m.k === 'x' ? 'var(--accent-text)' : m.k === 'd' ? 'v
       <text v-if="s.s > 0.6" :x="mid(i)[0]" :y="mid(i)[1] + 6" text-anchor="middle" class="m" :fill="color(s.m)">{{ s.m.t }}</text>
     </template></g>
     <circle :cx="P(start)[0]" :cy="P(start)[1]" r="7" fill="var(--ink)" />
-    <text :x="P(start)[0]" :y="P(start)[1] - 14" text-anchor="middle" class="n">{{ name }}</text>
+    <text :x="P(start)[0]" :y="P(start)[1] + (below ? 27 : -14)" text-anchor="middle" class="n">{{ name }}</text>
     <circle :cx="dot[0]" :cy="dot[1]" r="10" fill="var(--current)" stroke="var(--paper)" stroke-width="3" />
   </svg>
 </template>

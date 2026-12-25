@@ -43,9 +43,9 @@ chrome: false
 <!--
 OUTLINE (50 minutes). The example of this lecture is the shielding of the aluminium enclosure and its ventilation slot at 30 MHz.
 - 0:00 to 0:03  Learning outcomes, outline and introduction.
-- 0:03 to 0:14  Part 1, Reflection: Boundary conditions for tangential fields; reflection and transmission coefficients.
-- 0:14 to 0:33  Part 2, Shielding effectiveness: Reflection loss and absorption loss; the 1 mm aluminium wall at 30 MHz; absorption and reflection in a thin film; leakage through a slot.
-- 0:33 to 0:49  Part 3, Apertures and near fields: Slot resonance; design of a ventilation opening; low-frequency magnetic fields; emission paths of the enclosure.
+- 0:03 to 0:13  Part 1, Reflection: Boundary conditions for tangential fields; reflection and transmission coefficients.
+- 0:13 to 0:32  Part 2, Shielding effectiveness: Reflection loss and absorption loss; the 1 mm aluminium wall at 30 MHz; absorption and reflection in a thin film; leakage through a slot.
+- 0:32 to 0:49  Part 3, Apertures and near fields: Slot resonance; design of a ventilation opening; low-frequency magnetic fields; emission paths of the enclosure.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the reflection coefficient, and the shielding of the aluminium wall. The sheet "Board notes" has the lines to write.
 The product is a teaching example; say so. The numbers are calculated from the models in the course.
@@ -192,7 +192,7 @@ $$(H_{1t} - H_{2t})\,\Delta\ell = J_s\,\Delta\ell$$
 </div>
 
 <!--
-Clock 0:03 to 0:07 (4 min).
+Clock 0:03 to 0:06 (3 min).
 Start from the physical situation: a wave arrives at a wall. Ask which field components are the same on both sides.
 Tangential means parallel to the surface. At the surface the fields can jump, so we cannot use derivatives there. This is why we return to the integral laws of Lecture 2.
 First click: the Faraday loop becomes flat and its flux disappears. Before the second click, ask: what is still inside the Ampère loop when it is flat?
@@ -264,7 +264,7 @@ $$\tau \equiv \frac{E_{t0}}{E_{i0}} = 1 + \Gamma = \frac{2\eta_2}{\eta_1 + \eta_
 </div>
 
 <!--
-Clock 0:07 to 0:14 (7 min).
+Clock 0:06 to 0:13 (7 min).
 On the board (7 min): draw the boundary with the three waves, and mark E and H on each. (1) The two conditions at z = 0. (2) Multiply the second one by eta1 eta2, remove E_t0 and collect the terms in E_r0. (3) tau = 1 + Gamma.
 Then the two limits: equal impedances, and a perfect conductor. For the perfect conductor E is zero at the wall and H is doubled.
 Before the algebra, give the physical reason for the reflected wave. The surface allows only one value of E and one value of H, and the two media need different ratios of the two. A third wave, the reflected one, makes both possible.
@@ -347,7 +347,7 @@ $$SE = 20\log_{10}\!\left|\frac{E_i}{E_t}\right| = \underbrace{20\log_{10}\frac{
 
 
 <!--
-Clock 0:14 to 0:18 (4 min).
+Clock 0:13 to 0:17 (4 min).
 This is the calculation of the last slides, used twice: once at each face.
 Explain tau_2 = 2, because it is not obvious that the electric field doubles as it leaves the metal. For the wave inside the metal, the air looks like an open circuit: Gamma_2 is close to +1, so 1 + Gamma_2 is close to 2. This gives the factor 4 in R = 20 log10(eta_0 / 4 |eta_s|).
 The full expression for B is in the Lecture 6 handout.
@@ -403,7 +403,7 @@ $$\begin{aligned} R &= 20\log_{10}\frac{377}{4(2.6\times 10^{-3})} = 91\ \text{d
 </div>
 
 <!--
-Clock 0:18 to 0:21 (3 min).
+Clock 0:17 to 0:20 (3 min).
 On the board (3 min): calculate this example with the class. A is known from Lecture 5; students calculate |eta_s|, and you write R and the sum. Click after each line to compare.
 650 dB is a field ratio of about 10 to the 32, far beyond any measurement range.
 Ask students to name the assumptions behind it before you read them out. The experiment after the discussion tests the assumption of no openings.
@@ -454,7 +454,7 @@ Film data: F. Shahzad et al., *Science* 353, 1137 (2016)
 </div>
 
 <!--
-Clock 0:21 to 0:25 (4 min): 3 in pairs, 1 to collect the claims.
+Clock 0:20 to 0:24 (4 min): 3 in pairs, 1 to collect the claims.
 Say why this matters: papers and data sheets often give R and A, and an engineer has to know what the two numbers mean.
 First click after about one minute, when most pairs have R and A. Both readers accept these two numbers.
 Collect one argument for each statement before the next slide. Ask for the calculation, not for a vote. A useful question for both sides: "largest of what: decibels, or power?"
@@ -502,7 +502,7 @@ The calculation supports **Reader B**. $R$ and $A$ are factors of the transmitte
 </div>
 
 <!--
-Clock 0:25 to 0:27 (2 min).
+Clock 0:24 to 0:26 (2 min).
 Return to both statements. The numbers of Reader A are right; the step from "A is larger" to "absorbs most of the wave" is the part that the calculation does not support.
 The approximation: Gamma = (eta_s - eta_0)/(eta_s + eta_0) with |eta_s| much smaller than eta_0. Re(eta_s) = 1/(sigma delta) = 0.29 ohm.
 Isari and co-authors review the field and report that many papers make the step of Reader A.
@@ -547,7 +547,7 @@ $6\ \text{cm}$ open: ______ dBm
 </div>
 
 <!--
-Clock 0:27 to 0:33 (6 min).
+Clock 0:26 to 0:32 (6 min).
 Poll first (1 min). If 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. Then run the demo and have students write down the three readings.
 Kit: Hammond 1590DE diecast aluminium box with a 6 cm x 3 mm slot milled in the lid, under conductive copper tape, and the lid seam taped all round; battery ESP32 advertising over BLE inside; phone with a BLE scanner app on the visualiser. File the cut edges.
 REHEARSE THIS FIRST. Readings wander by several dB, so average a few and keep the box and the phone still. The simple estimate gives 16 dB of shielding at 1 cm and almost none at 6 cm, but the tape, the lid seam and reflections in the room all matter. If the taped box still leaks, use it for discussion: ask where else it is open.
@@ -594,7 +594,7 @@ $$SE_{\text{slot}} \approx 20\log_{10}\frac{\lambda}{2\,\ell}\ \text{dB}$$
 **Our $10\ \text{cm}$ slot:** $34\ \text{dB}$ at $30\ \text{MHz}$, but only $3.5\ \text{dB}$ at $1\ \text{GHz}$
 
 <!--
-Clock 0:33 to 0:35 (2 min).
+Clock 0:32 to 0:34 (2 min).
 Play once without talking. Ask students to follow the current at the two ends of the slot. Then link the formula to the picture: at l = lambda/2 the logarithm is zero. It uses the longest dimension of the opening, not its area, and holds only for l below lambda/2.
 Return to the readings: at 2.4 GHz lambda/2 is 6.25 cm, which is why the 6 cm slot leaked much more than the 1 cm slot.
 -->
@@ -642,7 +642,7 @@ $$SE \approx 20\log_{10}\frac{\lambda}{2d} \;-\; 10\log_{10} n \;+\; 32\,\frac{t
 </div>
 
 <!--
-Clock 0:35 to 0:40 (5 min): 1 to explain, 4 in pairs.
+Clock 0:34 to 0:39 (5 min): 1 to explain, 4 in pairs.
 There is no single answer, and that is the point of the task. Accept any design that has a calculation or a clear reason.
 The first two terms: one hole, and n holes whose leaked power adds. The last term: a hole that is deeper than it is wide is a waveguide below cut-off, and the field decays along it, 32 dB for each diameter of depth.
 Walk round and look for designs that differ. Choose three for the board: one with many small holes, one that uses the depth, and one that needs no formula.
@@ -681,12 +681,13 @@ clicks: 2
 </div>
 <div v-click="2" class="mt-2" text-base>
 
-**Assumption to test:** the leaked powers of the holes add. Which design would you measure first?
+**Measurement:** slot of $6\ \text{cm}$ ______ dBm, divided into six openings ______ dBm. Do the powers add?
 
 </div>
 
 <!--
-Clock 0:40 to 0:43 (3 min).
+Clock 0:39 to 0:43 (4 min).
+Last minute, on the bench: put five strips of copper tape, 2 mm wide, across the open 6 cm slot of the box. Six openings of about 8 mm remain, with almost the same open area. The formula gives 9 dB less at 2.4 GHz: 20 log(125/17) - 10 log 6 = 9.5 dB, against 0.4 dB for the slot. Press the tape down well, and average a few readings.
 Start with the designs on the board, and use the table to compare them. These five are examples, not the answers.
 Design 4 has the same holes as design 2. Only the depth changes, by 4 mm, and it adds 21 dB. The honeycomb vents of shielded rooms use the same idea with deeper cells.
 First click: with n d^2 fixed, 20 log(lambda/2d) and 10 log n change by the same amount and cancel, which leaves 17.7 dB. Let students check it with two of their own designs.

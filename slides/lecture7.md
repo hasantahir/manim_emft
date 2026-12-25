@@ -41,10 +41,10 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the return current in the ground plane of our board: first for a solid plane, then for a plane with a slot.
-- 0:00 to 0:04  Learning outcomes, outline and introduction.
-- 0:04 to 0:07  Part 1, Boundary conditions: Tangential and normal fields; surface current on a metal.
-- 0:07 to 0:38  Part 2, Laplace's equation and images: Poisson's and Laplace's equations; method of images; return current density; slot in a ground plane; one ground plane or two; design of a board layout.
-- 0:38 to 0:49  Part 3, Finite regions: Potential on a resistive sheet; finite-difference method.
+- 0:00 to 0:03  Learning outcomes, outline and introduction.
+- 0:03 to 0:06  Part 1, Boundary conditions: Tangential and normal fields; surface current on a metal.
+- 0:06 to 0:37  Part 2, Laplace's equation and images: Poisson's and Laplace's equations; method of images; return current density; slot in a ground plane; one ground plane or two; design of a board layout.
+- 0:37 to 0:49  Part 3, Finite regions: Potential on a resistive sheet; finite-difference method.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the return current density under a trace, and the finite-difference formula. The sheet "Board notes" has the lines to write.
 The tangential boundary conditions were derived in Lecture 6.
@@ -94,22 +94,6 @@ Within the first minutes. Name the three parts, and tell students which derivati
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Introduction</div>
-
-# Emission paths of the enclosure
-
-<Routes class="mt-5" :states="['out', 'unlikely', 'now', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Lectures 7 and 9', 'Lecture 10']" />
-
-<!--
-Clock 0:01 to 0:02 (1 min).
-Review the two results of Lecture 6. We continue with the board, because we designed it and know its current. This lecture finds where the return current flows; Lecture 9 calculates the field.
-Then one point that students found unclear last time, if there is one.
--->
-
----
 glow: right
 class: task
 ---
@@ -137,7 +121,7 @@ Below the trace is a solid copper **ground plane**. The current must return to t
 </div>
 
 <!--
-Clock 0:02 to 0:04 (2 min): 1 to explain, 1 to sketch.
+Clock 0:01 to 0:03 (2 min): 1 to explain, 1 to sketch.
 We look at the board from above. The trace is on the top side, the plane covers the whole bottom side.
 Every current returns to its source. The circuit diagram shows only a ground symbol and does not say where.
 Tell students to keep the sketch. They compare it with the calculation in the exercise after the derivation.
@@ -180,7 +164,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:04 to 0:07 (3 min).
+Clock 0:03 to 0:06 (3 min).
 The first two rows are known from Lecture 6: ask the class for them. Only the pillbox is new.
 At a metal surface the fields below are zero. The second row then gives the surface current J_s = n x H, which we use today. The first row says that E is perpendicular to the metal.
 Do Gauss for E in detail and let them do Gauss for B. When the height goes to zero, the flux through the side vanishes and the pillbox holds no more volume charge. Only charge on the surface can remain.
@@ -243,7 +227,7 @@ Charges and boundary values determine **one** field. Images, grids and measureme
 </div>
 
 <!--
-Clock 0:07 to 0:09 (2 min).
+Clock 0:06 to 0:08 (2 min).
 Poisson's equation in words: charge bends the potential. Without charge the potential has no curvature of its own, and its shape comes only from the boundaries.
 Read the picture: the height is the potential. It behaves like a stretched membrane fixed at the frame and at the two electrodes.
 The ring and the dot show the average property. The average round the ring is equal to the value at the dot.
@@ -281,7 +265,7 @@ The image adds an **equal field** at the ground: $6.5\ \text{kV/m}$, not $3.2\ \
 </div>
 
 <!--
-Clock 0:09 to 0:11 (2 min).
+Clock 0:08 to 0:10 (2 min).
 The 400 kV line of Lecture 2 is a line charge at a height of 10 m. Its image at the same depth doubles the field at the ground.
 We may guess a solution. If it satisfies the equation and the boundary values, uniqueness says that it is the solution.
 The image is a calculation tool, not a real charge. The solution is valid only above the plane. Inside the metal the field is zero.
@@ -320,7 +304,7 @@ Only then is $\vec{H}$ **parallel** to the metal.
 </div>
 
 <!--
-Clock 0:11 to 0:13 (2 min): the video, then the poll.
+Clock 0:10 to 0:12 (2 min): the video, then the poll.
 Play once without talking. Then the poll.
 The reason: the current is moving charge. The image of a positive charge that moves to the right is a negative charge that moves to the right, which is a current to the left.
 The second check is the boundary condition: at the plane the vertical parts of H from the trace and from the image must cancel, because the normal B is zero at the metal.
@@ -380,7 +364,7 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 </div>
 
 <!--
-Clock 0:13 to 0:19 (6 min).
+Clock 0:12 to 0:18 (6 min).
 On the board (6 min): draw the plane from the side, the trace +I at height h and the image at depth h, and a point at distance x on the plane. (1) H of each current is I / (2 pi rho) with rho the square root of h squared + x squared. The vertical parts cancel and the horizontal parts add; the cosine of the angle is h / rho. (2) The surface current is n cross H. (3) Integrate from minus x0 to x0: the arctangent.
 Let students calculate the fraction for x0 = h (50 percent) and x0 = 3h (80 percent).
 Line 1 uses Ampère's law for the trace and for its image. Line 2 is the boundary condition of the metal surface.
@@ -430,7 +414,7 @@ $2 \times 3h = \mathbf{1.2\ mm}$, eight times narrower
 </div>
 
 <!--
-Clock 0:19 to 0:22 (3 min): 2 for the task, 1 together.
+Clock 0:18 to 0:21 (3 min): 2 for the task, 1 together.
 Many students draw the short path at both frequencies. Discuss why the path depends on frequency: least resistance at low frequency, least inductance at high frequency.
 Between the two cases the path changes gradually, somewhere between a few kilohertz and some hundred kilohertz for a board like this.
 Current that returns directly below the trace encloses a very small area. Lecture 9 calculates how much less this pair radiates than the trace alone.
@@ -472,7 +456,7 @@ Voltages measured by Ott across $1$ inch of the ground plane of a test board.
 </div>
 
 <!--
-Clock 0:22 to 0:24 (2 min).
+Clock 0:21 to 0:23 (2 min).
 One click per plane. Ask students for an estimate before the slot appears.
 These are measured values from Ott's test board, with a 10 MHz clock with 3 ns edges. They are not values of our board: there the voltage depends on the current. The ratio is the point. One inch is 25.4 mm.
 A row of vias or connector pins whose clearances touch each other is a slot. Leave copper between the holes.
@@ -522,7 +506,7 @@ H. W. Ott, “Partitioning and layout of a mixed-signal PCB” (2001); Texas Ins
 </div>
 
 <!--
-Clock 0:24 to 0:28 (4 min): 3 in pairs, 1 to collect the claims.
+Clock 0:23 to 0:27 (4 min): 3 in pairs, 1 to collect the claims.
 Click after about one minute. The formula is the arctangent of the derivation for x much larger than h: 1.6 / (3.14 x 20) = 2.5 percent.
 Both layouts are used in practice, and both have support in application notes and textbooks.
 If a pair is stuck: which path does the motor current take at low frequency, and which path does the clock current take?
@@ -573,7 +557,7 @@ M. J. Turner et al., *Phys. Rev. Applied* 14, 014097 (2020)
 </div>
 
 <!--
-Clock 0:28 to 0:30 (2 min).
+Clock 0:27 to 0:29 (2 min).
 The motor: a plane of 35 micrometre copper has 0.5 milliohm for each square. 2 A through one square gives 1 mV. One step of a 12-bit converter at 3.3 V is 0.8 mV.
 A gap is a possible answer when no fast trace has to cross it. This is seldom true for long, because somebody adds a trace later.
 Click for the research example. Defects in the diamond emit light that depends on the magnetic field, so a camera can see the field. The authors recognised which circuits on the chip were active.
@@ -624,7 +608,7 @@ A board of $100 \times 60\ \text{mm}$ carries a power connector, a motor driver 
 </div>
 
 <!--
-Clock 0:30 to 0:35 (5 min): 1 to explain, 4 in pairs.
+Clock 0:29 to 0:34 (5 min): 1 to explain, 4 in pairs.
 There is no single answer. Accept any design that has a calculation or a clear reason.
 Ask for the return currents in a second colour. A sketch that shows only the parts is not finished.
 Walk round and look for designs that differ. Choose three for the board: one that moves the parts, one that changes the plane, and one that uses a second board.
@@ -665,7 +649,7 @@ clicks: 2
 </div>
 
 <!--
-Clock 0:35 to 0:38 (3 min).
+Clock 0:34 to 0:37 (3 min).
 Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
 Design 1: 2 A x 0.5 milliohm x 20 mm / 60 mm = 0.33 mV, for a sensor area of 20 mm.
 Design 2: the current between two points 20 mm apart spreads like the field of two charges. At 60 mm the voltage across 20 mm is about 0.02 mV.
@@ -705,7 +689,7 @@ On a resistive sheet, a small dot is at $10\ \text{V}$ and a bar $10\ \text{cm}$
 
 </div>
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-12 mt-6 items-start">
+<div class="grid grid-cols-[1fr_1.2fr] gap-12 mt-4 items-start">
 <div>
 <div class="label">Distance from the dot</div>
 <div class="mt-3">
@@ -725,20 +709,30 @@ On a resistive sheet, a small dot is at $10\ \text{V}$ and a bar $10\ \text{cm}$
 | **Images** (infinite sheet) | $1.8\ \text{cm}$ |
 | **Grid** (real sheet with edges) | $2.3\ \text{cm}$ |
 
-The potential falls steeply near a small electrode. The image solution leaves out the **edges** of the sheet. We need methods for finite regions.
+Images leave out the **edges** of the sheet. We need methods for finite regions.
 
 </div>
 </div>
+</div>
+<div class="mt-4" text-lg>
+
+**A second sheet as the ground plane,** with $10\ \text{V}$. Voltage at the sensor:
+current passes the sensor ______ V, driver beside the connector ______ V
+
 </div>
 
 <!--
-Clock 0:38 to 0:42 (4 min).
+Clock 0:37 to 0:42 (5 min).
+Poll first (1 min). First measurement (2 min), then the second sheet (2 min).
 Poll first, then measure with a multimeter under the visualiser and move the probe until it shows 5 V.
 Kit: Velostat sheet 280 x 210 mm with a copper-tape bar and a 4 mm silver dot, bench supply at 10 V, multimeter. Have a photographed sheet with the 2, 5 and 8 V lines as a fallback.
 Current in a thin sheet obeys Laplace's equation, so the sheet is an analogue computer for this problem.
 With images: V is proportional to ln(r2/r1), and 5 V needs r2/r1 = sqrt(2d/a), about 10 for a dot radius of 2 mm.
 Click after the measurement. The image value is too small because the real sheet has edges. The grid value includes them; the next slides explain how such a grid works.
 Expected on the real sheet: 8 V at 0.5 cm, 5 V at 2.3 cm, 2 V at 6.4 cm.
+Second sheet, a test of the design task: the same material, 280 x 210 mm, as a model of the board. Three dots of copper tape, 10 mm wide, on the long centre line at 10, 200 and 250 mm from the left edge. The sensor is between two probe points at 40 and 90 mm.
+First connect 10 V to the dots at 10 and 250 mm: the current passes the sensor, expect about 1.8 V between the probes. Then connect 10 V to the dots at 200 and 250 mm, the driver beside the connector: expect about 0.04 V, forty times less, although more current flows.
+The sheet behaves as the plane does at low frequency. It does not show the return current of the clock.
 -->
 
 ---
@@ -900,6 +894,22 @@ chrome: false
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
 The board also carries a 2.4 GHz radio, and its antenna radiates only part of the power it receives. Lecture 8 looks at this antenna. Lecture 9 returns to the 30 MHz field of the board.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Emission paths of the enclosure
+
+<Routes class="mt-5" :states="['out', 'unlikely', 'now', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Lectures 7 and 9', 'Lecture 10']" />
+
+<!--
+Not part of the 50 minutes. The state of the investigation before this lecture. Show it at the start if the class needs a reminder.
+Review the two results of Lecture 6. We continue with the board, because we designed it and know its current. This lecture finds where the return current flows; Lecture 9 calculates the field.
+Then one point that students found unclear last time, if there is one.
 -->
 
 ---

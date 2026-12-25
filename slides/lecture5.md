@@ -41,9 +41,9 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the field inside the 1 mm aluminium wall of the enclosure.
-- 0:00 to 0:05  Learning outcomes, outline and introduction.
-- 0:05 to 0:13  Part 1, Propagation in lossy media: Propagation constant; attenuation in nepers and decibels.
-- 0:13 to 0:33  Part 2, Classification of media: Loss tangent; attenuation in muscle at 2.4 GHz; power for an implant; design of a link to a sensor in the body.
+- 0:00 to 0:04  Learning outcomes, outline and introduction.
+- 0:04 to 0:12  Part 1, Propagation in lossy media: Propagation constant; attenuation in nepers and decibels.
+- 0:12 to 0:33  Part 2, Classification of media: Loss tangent; attenuation in muscle at 2.4 GHz; power for an implant; design of a link to a sensor in the body.
 - 0:33 to 0:49  Part 3, Skin depth: Skin depth of a good conductor; field inside the aluminium wall.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the propagation constant, and the skin depth. The sheet "Board notes" has the lines to write.
@@ -96,7 +96,7 @@ glow: right
 class: task
 ---
 
-<div class="eyebrow">Introduction · On your own, 3 minutes</div>
+<div class="eyebrow">Introduction · On your own, 2 minutes</div>
 
 # Exercise: field inside an aluminium wall
 
@@ -118,7 +118,7 @@ The wall is $1\ \text{mm}$ of aluminium. The field is $1$ at the front surface, 
 </div>
 
 <!--
-Clock 0:01 to 0:05 (4 min): 2 to explain, 3 to sketch and compare with a neighbour.
+Clock 0:01 to 0:04 (3 min): 1 to explain, 2 to sketch and compare with a neighbour.
 Inside the enclosure there is a mains supply at 50 Hz, a motor driver that switches at 100 kHz, and a clock with a harmonic at 30 MHz.
 The amplitude is set to 1 just inside the front surface. How much of the field enters the metal at all is a question of reflection, and that is Lecture 6.
 Tell students to keep their sketch. The same three graphs come back in the third part with the calculated curves.
@@ -204,7 +204,7 @@ $$\eta_c = \sqrt{\frac{j\omega\mu}{\sigma + j\omega\varepsilon}} = |\eta_c|\,e^{
 </div>
 
 <!--
-Clock 0:05 to 0:11 (6 min).
+Clock 0:04 to 0:10 (6 min).
 On the board (6 min): write the lossless result of Lecture 4 beside the new one. (1) The curl of H with sigma. (2) gamma, with j omega epsilon replaced by sigma + j omega epsilon. (3) The wave, with alpha in one exponential and beta in the other. (4) The complex impedance, with the same replacement.
 Ask the class to do the replacement in line 4.
 There is one new idea: a conducting medium adds sigma to j omega epsilon. Every result of Lecture 4 stays valid with this replacement.
@@ -240,7 +240,7 @@ $$20\log_{10} e^{\alpha z} = 8.69\,\alpha z\ \text{ dB}$$
 </div>
 
 <!--
-Clock 0:11 to 0:13 (2 min).
+Clock 0:10 to 0:12 (2 min).
 Read the picture: the grey lines are the envelope, the black marker is at the depth 1 over alpha, so the loss up to the marker is 1 Np.
 Every distance 1/alpha gives the same loss in decibels, however weak the wave already is.
 The neper comes from the solution of the wave equation, because the solution is an exponential. The decibel comes from measurement, because receivers show it. Calculate in nepers, then multiply by 8.69.
@@ -294,7 +294,7 @@ Calculate the loss tangent first. It shows which formula applies.
 </div>
 
 <!--
-Clock 0:13 to 0:15 (2 min).
+Clock 0:12 to 0:14 (2 min).
 This is the ratio of conduction to displacement current from Lecture 3 under a new name, the loss tangent. The limits 0.01 and 100 are conventions. The error of the simple formulas is 0.5 percent at 100, and far smaller at 0.01.
 The angle of the impedance goes from 0 degrees for a good dielectric to 45 degrees for a good conductor.
 FR-4 has a loss tangent of about 0.02, just above the first limit. The simple formula is still good.
@@ -345,7 +345,7 @@ ${1/\alpha = 2.3\ \text{cm}}$
 </div>
 
 <!--
-Clock 0:15 to 0:19 (4 min): 3 in pairs, 1 together.
+Clock 0:14 to 0:18 (4 min): 3 in pairs, 1 together.
 38 dB is a factor of 80 in the field and more than 6000 in the power. The signal arrives by reflection from the walls and by diffraction round the body.
 The exact formula gives the same depth to within 1 percent, so the approximation is good even at 0.24.
 The same calculation is used for implants, such as the pacemaker of Lecture 1, and for the limits on heating of the body by a phone.
@@ -400,7 +400,7 @@ A. S. Y. Poon, S. O’Driscoll and T. H. Meng, *IEEE Trans. Antennas Propag.* 58
 </div>
 
 <!--
-Clock 0:19 to 0:23 (4 min): 3 in pairs, 1 to collect the claims.
+Clock 0:18 to 0:22 (4 min): 3 in pairs, 1 to collect the claims.
 Click after about one minute.
 The losses come from the same tissue data as the last exercise: 4.6 Np/m at 10 MHz and 31 Np/m at 1.6 GHz.
 Quantities that both leave out: the limit on heating of the body, the size of the source, the spreading of the wave, and the resistance of the small coil.
@@ -438,7 +438,7 @@ J. S. Ho et al., *PNAS* 111, 7974 (2014)
 </div>
 
 <!--
-Clock 0:23 to 0:25 (2 min).
+Clock 0:22 to 0:24 (2 min).
 Return to both statements. The question was not which effect exists, but which one is larger for this size of coil. With a large coil near the skin, a low frequency is still the usual choice, for example for charging.
 The path has 1 cm of air and 4 cm of tissue.
 Click for the open point. The wave spreads, and the coil of 2 mm is much smaller than half a wavelength in tissue (about 1.2 cm). It takes only a small part of the energy that passes. Possible changes: a larger coil, several coils, or a source that concentrates the field better.
@@ -491,7 +491,7 @@ $$\text{loss} = 8.69\,\alpha\, d$$
 </div>
 
 <!--
-Clock 0:25 to 0:30 (5 min): 1 to explain, 4 in pairs.
+Clock 0:24 to 0:29 (5 min): 1 to explain, 4 in pairs.
 There is no single answer. Accept any design that has a calculation or a clear reason.
 The values come from the Gabriel tissue data. 13.56 MHz is used by contactless cards, and 402 to 405 MHz is the band for medical implants.
 The loss contains only the attenuation in the tissue. Reflection at the skin and spreading come in addition, for every design.
@@ -532,9 +532,15 @@ clicks: 2
 **To discuss:** when would a large loss in the body be an **advantage**?
 
 </div>
+<div class="mt-3" text-lg>
+
+**Measurement:** phone and beacon, free path ______ dBm, person in the path ______ dBm.
+
+</div>
 
 <!--
-Clock 0:30 to 0:33 (3 min).
+Clock 0:29 to 0:33 (4 min).
+Last minute, on the bench: use the battery ESP32 beacon and the phone of Lecture 6, about 2 m apart. Ask a volunteer to stand close in front of the beacon. The level falls clearly, but much less than the 38 dB for each 10 cm of muscle: the signal goes round the body and arrives by reflection from the walls. This is design 4 in another form: a path that avoids the muscle. Average a few readings.
 Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
 Design 1: the wavelength in muscle is 9 cm instead of 1.7 cm. The band is only 3 MHz wide.
 Design 2: Lecture 4 showed why distance matters in the near field.

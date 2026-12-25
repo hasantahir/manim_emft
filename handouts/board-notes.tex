@@ -278,4 +278,30 @@ I_C = \frac{(251\times 10^{-6})(10)(3)}{188.5\times 1} = \SI{40}{\micro A} & \SI
 \end{blines}
 \end{board}
 \timetable
+
+% =============================================================== kit
+\clearpage\phantomsection\addcontentsline{toc}{section}{Hardware demonstrations}
+{\LARGE\sffamily\bfseries Hardware demonstrations\par}\vspace{2pt}\hrule height 0.5pt\vspace{6pt}
+Each lecture has one demonstration, and a short bench test of one design. The speaker notes have the settings and the procedure. A star marks a part that is new and has to be prepared.\par\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}@{}}
+\toprule
+ & Kit & Expected result \\
+\midrule
+1 & Pulse generator with adjustable edge and width, oscilloscope with FFT or tinySA with an attenuator & Edge from 5 to \SI{10}{ns}: high harmonics \SI{-6}{dB}. Width of \SI{33}{ns}: the line at \SI{30}{MHz} falls by \SI{24}{dB} or more \\
+2 & Coil on a clear tube, magnet, oscilloscope; sealed low-voltage transformer, one straight and one twisted lead* & Double height: peak about \SI{40}{\percent} higher, same area. Twisted lead: a tenth or less \\
+3 & Ferrite ring with ten turns*, \SI{100}{\ohm} and \SI{900}{\ohm} in one turn*, function generator, two-channel oscilloscope & Two readings with opposite signs and a ratio of nine \\
+4 & \SI{10.5}{GHz} set from Physics (warm up for 10 minutes), wire grid & Crossed horns with the grid at $45^\circ$: a quarter of the reading. Parallel horns: wires across $\Ev$ pass, wires along $\Ev$ block \\
+5 & Copper and acrylic tubes, magnet stack, slug, towel; beacon and phone of Lecture 6 & About \SI{0.45}{s} in plastic, several seconds in copper. A person in the path lowers the level \\
+6 & Aluminium box with a \SI{6}{cm} slot, copper tape, battery ESP32 beacon, phone with a scanner app & Slot of \SI{1}{cm}: \SI{16}{dB} less. Slot of \SI{6}{cm} divided into six openings: about \SI{9}{dB} less \\
+7 & Resistive sheet with bar and dot, bench supply, multimeter; second sheet with three dots* & \SI{5}{V} at \SI{2.3}{cm} from the dot. Second sheet: about \SI{1.8}{V} and \SI{0.04}{V} at the sensor \\
+8 & NanoVNA with laptop, board with \SI{200}{\ohm}, \SI{150}{pF}, \SI{1.3}{\micro H} & At \SI{10}{MHz}: 200, then $44-\je83$, then $44-\je1$ \si{\ohm} \\
+9 & NanoVNA, two \SI{30}{cm} dipoles with ferrites; kitchen foil on card, $40\times\SI{40}{cm}$* & \SI{-20}{dB} or more along the axis. Foil \SI{1}{cm} behind the transmitter: \SI{-10}{dB} or more \\
+10 & Converter board on a \SI{1}{m} USB cable, load, tinySA with whip, two clip-on ferrites (one is new*) & First ferrite: 5 to \SI{15}{dB} less. The second one adds less than the first \\
+T2 & NanoVNA with laptop, two T-pieces*, two equal \SI{1}{m} coaxial cables*, two \SI{50}{\ohm} terminations*, adaptors & Lowest $S_{11}$ near \SI{19}{MHz}, and again near \SI{79}{MHz} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{8pt}
+\textbf{Rehearse first:} Lectures 1, 3 and 6, and every bench test. Expected values without a rehearsal are calculated, not measured.\par
+\textbf{Safety:} keep magnets away from phones and cards. Do not look into the horn at close range. Do not use mains voltage. Use sealed commercial chargers and transformers only.
 \end{document}

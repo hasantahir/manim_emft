@@ -42,8 +42,8 @@ chrome: false
 <!--
 OUTLINE (50 minutes). The example of this lecture is the voltage that the motor lead induces in the sensor lead.
 - 0:00 to 0:04  Learning outcomes, outline and introduction.
-- 0:04 to 0:08  Part 1, Gauss's laws: Gauss's laws for the electric and the magnetic field; shielding of electric and magnetic fields.
-- 0:08 to 0:39  Part 2, Induction between cables: Magnetic field of a straight wire; Faraday's law; mutual inductance of two parallel leads; design of a quieter sensor lead; twisted pair.
+- 0:04 to 0:07  Part 1, Gauss's laws: Gauss's laws for the electric and the magnetic field; shielding of electric and magnetic fields.
+- 0:07 to 0:39  Part 2, Induction between cables: Magnetic field of a straight wire; Faraday's law; mutual inductance of two parallel leads; design of a quieter sensor lead; twisted pair.
 - 0:39 to 0:49  Part 3, Displacement current: Ampère's law for a charging capacitor; the source of the magnetic field in the gap.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the magnetic field of a wire, and the mutual inductance of two leads. The sheet "Board notes" has the lines to write.
@@ -257,7 +257,7 @@ A foil round the sensor lead does not stop the magnetic field of the motor curre
 </div>
 
 <!--
-Clock 0:06 to 0:08 (2 min).
+Clock 0:06 to 0:07 (1 min).
 Poll by show of hands. The two right-hand sides give the hint. The answer is for low frequency.
 The zero on the right-hand side is the whole reason: there is no magnetic charge for a line to end on.
 Example: an aluminium box blocks the electric field of a mains transformer, but its 50 Hz magnetic field passes straight through. Lecture 6 calculates this case.
@@ -339,7 +339,7 @@ $$H_\phi = \frac{I}{2\pi r}, \qquad B_\phi = \frac{\mu_0 I}{2\pi r}$$
 </div>
 
 <!--
-Clock 0:08 to 0:12 (4 min).
+Clock 0:07 to 0:11 (4 min).
 On the board (4 min): draw the wire end-on with a circle of radius r. Write the integral of H round the circle, H_phi times 2 pi r = I, then B = mu0 I / (2 pi r).
 Put in the numbers: 20 A at 5 cm gives 80 microtesla. Leave the result on the board; the mutual inductance starts from it. Click after each line, or show all lines at the end.
 Same method as Gauss: choose a path on which the unknown field is parallel and constant, take it out of the integral, then check the units.
@@ -368,7 +368,7 @@ When is the voltage largest: when the flux is largest, or when it **changes fast
 Then the loop becomes half as large.
 
 <!--
-Clock 0:12 to 0:14 (2 min).
+Clock 0:11 to 0:13 (2 min).
 Play once without talking, then ask the question again. The voltage peaks when the flux passes through zero, a quarter of a period later.
 The minus sign is Lenz's law: the induced current opposes the change in flux.
 For flux BA sin(wt) the peak voltage is wBA, so the coupling grows in proportion to frequency and to loop area.
@@ -418,12 +418,11 @@ The flux changes faster, so the peak rises. The area of the first half is $\int 
 </div>
 
 <!--
-Clock 0:14 to 0:19 (5 min).
+Clock 0:13 to 0:18 (5 min).
 Poll first (1 min). If 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. Then drop the magnet twice.
 Kit: coil of a few hundred turns on a clear tube, neodymium magnet, oscilloscope on single shot with its area measurement switched on. Magnets pinch: keep them away from phones and cards.
 The pulse has two halves of opposite sign, because the flux rises and then falls. Over the whole pulse the two areas cancel, so set the area measurement to the first half only.
 Twice the height gives a speed about 1.4 times larger, so expect the peak to rise by roughly 40 percent.
-If there is time: hold a straight pair of wires near a sealed low-voltage transformer, then a twisted pair, and watch the 50 Hz pickup fall.
 -->
 
 ---
@@ -451,7 +450,7 @@ The next slide calculates $M$ for our two leads.
 </div>
 
 <!--
-Clock 0:19 to 0:21 (2 min).
+Clock 0:18 to 0:20 (2 min).
 Follow the cursor: the current rises, the voltage is there; the current is constant, the voltage is zero; the current falls, the voltage has the other sign.
 The figure shows a question mark at the voltage. Its value is the result of the next slide.
 Compare with the magnet: a faster change gives a larger peak.
@@ -523,7 +522,7 @@ $v = 54.7\ \text{nH} \times 40\ \text{A}/\mu\text{s} =$ **2.2 V**, compared with
 </div>
 
 <!--
-Clock 0:21 to 0:29 (8 min).
+Clock 0:20 to 0:28 (8 min).
 On the board (8 min). The figure stays on the screen while you write.
 (1) Flux through one strip: B times l dr, with B from the wire on the board. (2) The integral from d to d + w, which gives the logarithm. (3) Read off M and put in the numbers: 54.7 nH. (4) v = M dI/dt = 2.2 V.
 Give students half a minute to calculate the last line before you write it. Click after each line, or show all lines at the end.
@@ -577,7 +576,7 @@ $\ell = 1.5\ \text{m}$, $w = 1\ \text{cm}$, $d = 5\ \text{cm}$, and $20\ \text{A
 </div>
 
 <!--
-Clock 0:29 to 0:34 (5 min): 1 to explain, 4 in pairs.
+Clock 0:28 to 0:33 (5 min): 1 to explain, 4 in pairs.
 There is no single answer. Accept any design that has a calculation or a clear reason.
 Moving the leads or slowing the edge gives a factor of about four each. Students soon see that one change is not enough. Let them find this themselves.
 Walk round and look for designs that differ. Choose three for the board: one that changes a quantity in the formula, one that uses cancellation, and one that has no loop.
@@ -625,7 +624,7 @@ E. Boto et al., *Nature* 555, 657 (2018)
 </div>
 
 <!--
-Clock 0:34 to 0:37 (3 min).
+Clock 0:33 to 0:36 (3 min).
 Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
 Design 3: the flux of the return current is subtracted, (3 x 10^-7)(ln 6/5 - ln 7/6) = 8.5 nH, so 0.34 V. Design 4 uses the same idea on the side of the receptor. The next slide shows how.
 Design 5: 338 mV / 4 = 85 mV, and 20 to 40 dB less for the twist.
@@ -655,11 +654,21 @@ Neighbouring half-turns see the flux in **opposite directions**.
 **$20$ to $40\ \text{dB}$ less:** ${0.2\ \text{V}}$ or less on our lead. The additional cost is very small.
 
 </div>
+<div class="mt-5">
+
+**Measurement** beside a small transformer:
+
+straight pair ______ mV
+
+twisted pair ______ mV
+
+</div>
 </div>
 </div>
 
 <!--
-Clock 0:37 to 0:39 (2 min).
+Clock 0:36 to 0:39 (3 min).
+Then the measurement (1 min). Kit: a sealed low-voltage transformer, and two leads of the same length, one straight and one twisted, each with its far end shorted, on the oscilloscope of the last experiment. Expect the 50 Hz voltage to fall by a factor of 10 or more; the ends that are not twisted decide what is left.
 First the straight pair: every part of the loop adds a voltage with the same sign. Then click to twist the wires.
 The flux still points the same way. What changes is which wire is on top, so the sign of the voltage changes from one half-turn to the next.
 Twisting also works at low frequency, where thin screens do not.

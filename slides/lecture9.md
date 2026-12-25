@@ -41,10 +41,10 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the field that the currents on our board produce at the test antenna.
-- 0:00 to 0:06  Learning outcomes, outline and introduction.
-- 0:06 to 0:15  Part 1, Radiation from a current: Radiation from a changing current; fields of a Hertzian dipole; field lines.
-- 0:15 to 0:30  Part 2, Pattern and power: Orientation of a dipole; power through a closed surface; radiation resistance and directivity; antennas designed by a program.
-- 0:30 to 0:49  Part 3, Radiation from the board: Fields of the signal and return currents; design of a quieter trace; antenna factor; emission paths of the enclosure.
+- 0:00 to 0:05  Learning outcomes, outline and introduction.
+- 0:05 to 0:14  Part 1, Radiation from a current: Radiation from a changing current; fields of a Hertzian dipole; field lines.
+- 0:14 to 0:29  Part 2, Pattern and power: Orientation of a dipole; power through a closed surface; radiation resistance and directivity; antennas designed by a program.
+- 0:29 to 0:49  Part 3, Radiation from the board: Fields of the signal and return currents; design of a quieter trace; antenna factor; emission paths of the enclosure.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the far field of a short wire, and the field of two opposite currents. The sheet "Board notes" has the lines to write.
 All currents and fields are rms values, as in the emissions limits. The one exception is marked on its slide.
@@ -130,7 +130,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Introduction · In pairs, 3 minutes</div>
+<div class="eyebrow">Introduction · In pairs, 2 minutes</div>
 
 # Exercise: field of a single trace
 
@@ -162,7 +162,7 @@ This is the field without the return current. The third part adds the return cur
 </div>
 
 <!--
-Clock 0:02 to 0:06 (4 min): 3 in pairs, 1 together.
+Clock 0:02 to 0:05 (3 min): 2 in pairs, 1 together.
 Use the formula as given for now. The next slides derive it.
 60 pi is 188.5. The wavelength at 30 MHz is 10 m.
 Go back to the poll: about 100 times the limit.
@@ -211,7 +211,7 @@ At a large distance only the $1/r$ field remains. This is the **radiated** field
 </div>
 
 <!--
-Clock 0:06 to 0:08 (2 min).
+Clock 0:05 to 0:07 (2 min).
 A long straight wire with a steady current has H proportional to 1/r (Lecture 2), but only up to distances comparable with its length, and it carries no energy away. A complete circuit with a steady current falls as 1/r cubed.
 A changing current means accelerated charges. The change travels outward at the speed of light.
 A field that falls as 1/r is the difference between coupling and radiation.
@@ -279,7 +279,7 @@ $$|E_\theta| = \frac{120\pi}{4\pi}\cdot\frac{2\pi}{\lambda}\cdot\frac{I\Delta\el
 </div>
 
 <!--
-Clock 0:08 to 0:13 (5 min).
+Clock 0:07 to 0:12 (5 min).
 Line 1 is given. Check it with the class: close to the wire, kr is small and the second term gives I dl sin(theta) / (4 pi r squared), the field of a steady current (Biot and Savart). The first term is new and falls only as 1/r. The factor e^(-jkr) is the delay r/c. A short current element with a constant current is called a Hertzian dipole.
 On the board (5 min): lines 1 and 2 are on the slide. Write only the far-field part. Keep the term 1/r: H = k I dl / (4 pi r) at 90 degrees. Multiply by eta0 for E. Put in eta0 = 120 pi and k = 2 pi / lambda, and simplify to 60 pi I dl / (lambda r).
 Leave this formula on the board; the third part of the lecture uses it again.
@@ -312,7 +312,7 @@ Near the dipole, <span class="efield">$\vec{E}$</span> lines start and end on th
 The energy in a **closed loop** does not return to the circuit.
 
 <!--
-Clock 0:13 to 0:15 (2 min).
+Clock 0:12 to 0:14 (2 min).
 The clip repeats, so talk over it. It is calculated from the exact fields of the previous slides.
 Follow one loop from the wire to the edge of the picture. Far away, neighbouring loops are half a wavelength apart.
 The H lines are circles around the wire, in phase with E far away.
@@ -376,7 +376,7 @@ $\sin^2 45° = 0.5$, so $-3\ \text{dB}$. A dipole does not radiate **along its o
 </div>
 
 <!--
-Clock 0:15 to 0:20 (5 min).
+Clock 0:14 to 0:19 (5 min).
 Poll first (1 min), then turn the transmitter in steps of 15 degrees while a student reads the numbers.
 Kit: NanoVNA as a two-port, sweep 400 to 550 MHz, marker at the resonance near 475 MHz; two 30 cm wire dipoles with ferrites on their cables, about 1 m above the bench.
 Expected: -3 to -4 dB at 45 degrees, -10 to -14 dB at 75 degrees, -20 dB or more end-on. Reflections from the walls fill part of the null.
@@ -415,7 +415,7 @@ From $3\ \text{m}$ to $10\ \text{m}$ the field falls by about $10\ \text{dB}$. T
 </div>
 
 <!--
-Clock 0:20 to 0:21 (1 min).
+Clock 0:19 to 0:20 (1 min).
 The same amount of power passes through the three patches. The area is 1, 4 and 9 times A, so the density is S, S over 4 and S over 9.
 Compare with Lecture 2: the flux of D through any closed surface round a charge is Q. Here the flux of S through any closed surface round an antenna is the radiated power. Air has no loss, so the divergence of S is zero outside the source.
 We choose a large sphere for the calculation only because the formulas are simple there. The near-field terms carry no average power.
@@ -483,7 +483,7 @@ $$R_r = \frac{2P_{\text{rad}}}{I^2} = 80\pi^2\!\left(\frac{\Delta\ell}{\lambda}\
 </div>
 
 <!--
-Clock 0:21 to 0:24 (3 min).
+Clock 0:20 to 0:23 (3 min).
 The radiation resistance does not heat anything. It stands for the power that leaves the circuit as a wave.
 In this derivation I is a peak value, as in the handout and in the textbooks. For rms values the factor 2 in line 3 disappears, and P is simply I squared R.
 The integral of sin cubed from 0 to pi is 4/3, and eta0 is 120 pi.
@@ -532,7 +532,7 @@ Which statement can you support? Write your **claim**, one **test** that you req
 </div>
 
 <!--
-Clock 0:24 to 0:28 (4 min): 3 in pairs, 1 to collect the claims.
+Clock 0:23 to 0:27 (4 min): 3 in pairs, 1 to collect the claims.
 Click after about one minute. The point of the calculation: we can reject a wrong report without understanding the shape.
 Both positions occur in engineering companies today. There is no agreed answer.
 For statement A: a design that we understand can be repaired and changed. For statement B: we already use field solvers and components whose details we do not know.
@@ -579,7 +579,7 @@ E. A. Karahan et al., *Nature Communications* 15 (2024), doi:10.1038/s41467-024-
 </div>
 
 <!--
-Clock 0:28 to 0:30 (2 min).
+Clock 0:27 to 0:29 (2 min).
 Return to both statements. The four checks do not explain the shape. They limit the risk, and each one leaves something open.
 The group is at Princeton University, with a partner at IIT Madras.
 The two remarks in the open point are from the news article of Princeton University (6 January 2025). The leader of the group also mentions pitfalls there that need human designers.
@@ -624,10 +624,17 @@ The return current is also $10\ \text{mA}$. It flows $1.6\ \text{mm}$ below the 
 </div>
 </div>
 </div>
+<div class="mt-4" text-lg>
+
+**Measurement** with the dipoles: a metal sheet near the transmitter carries the opposite current.
+Transmitter alone ______ dB, with a sheet $1\ \text{cm}$ behind it ______ dB
+
+</div>
 
 <!--
-Clock 0:30 to 0:32 (2 min).
-This explains how a board can meet the limit. Poll, then click.
+Clock 0:29 to 0:32 (3 min).
+This explains how a board can meet the limit. Poll (1 min), measure (1 min), then click.
+Measurement: the two dipoles of the last experiment, side by side. Hold a sheet of kitchen foil on card, at least 40 x 40 cm, parallel to the transmitting dipole and 1 cm behind it. The current in the foil is the image current of Lecture 7: opposite, and 2 cm away. At 475 MHz the pair gives 2 sin(k x 1 cm) = 0.2, or 14 dB less for the same current. Expect more than 10 dB. The foil also changes the impedance of the dipole, so it accepts less power. Do not touch the dipole with the foil.
 Read the figure: on the left the two currents, on the right their fields at the antenna against time. After the click the third curve is the sum, drawn to scale.
 The two fields do not cancel completely, because one current is 1.6 mm further from the antenna. The next slide calculates what is left.
 -->
