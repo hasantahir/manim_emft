@@ -12,8 +12,8 @@ lectureTag: 'ENG3023 · Lecture 6'
 parts: ['Reflection', 'Shielding effectiveness', 'Apertures and near fields']
 topics:
   - ["boundary conditions for tangential fields", "reflection and transmission coefficients"]
-  - ["reflection loss and absorption loss", "the 1 mm aluminium wall at 30 MHz", "leakage through a slot"]
-  - ["surface current around a slot", "slot resonance", "low-frequency magnetic fields", "emission paths of the enclosure"]
+  - ["reflection loss and absorption loss", "the 1 mm aluminium wall at 30 MHz", "absorption and reflection in a thin film", "leakage through a slot"]
+  - ["slot resonance", "design of a ventilation opening", "low-frequency magnetic fields", "emission paths of the enclosure"]
 board: "the reflection coefficient, and the shielding of the aluminium wall."
 highlighter: shiki
 colorSchema: auto
@@ -42,16 +42,17 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the shielding of the aluminium enclosure and its ventilation slot at 30 MHz.
-- 0:00 to 0:04  Learning outcomes, outline and introduction.
-- 0:04 to 0:17  Part 1, Reflection: Boundary conditions for tangential fields; reflection and transmission coefficients.
-- 0:17 to 0:31  Part 2, Shielding effectiveness: Reflection loss and absorption loss; the 1 mm aluminium wall at 30 MHz; leakage through a slot.
-- 0:31 to 0:49  Part 3, Apertures and near fields: Surface current around a slot; slot resonance; low-frequency magnetic fields; emission paths of the enclosure.
+- 0:00 to 0:03  Learning outcomes, outline and introduction.
+- 0:03 to 0:14  Part 1, Reflection: Boundary conditions for tangential fields; reflection and transmission coefficients.
+- 0:14 to 0:33  Part 2, Shielding effectiveness: Reflection loss and absorption loss; the 1 mm aluminium wall at 30 MHz; absorption and reflection in a thin film; leakage through a slot.
+- 0:33 to 0:49  Part 3, Apertures and near fields: Slot resonance; design of a ventilation opening; low-frequency magnetic fields; emission paths of the enclosure.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the reflection coefficient, and the shielding of the aluminium wall. The sheet "Board notes" has the lines to write.
 The product is a teaching example; say so. The numbers are calculated from the models in the course.
 Lectures 7 and 9 calculate the board, and Lecture 10 calculates the cables.
-If time runs short, shorten the glass exercise. Keep the sketching task.
-The review question and the live notebook come after the closing slide and are not part of the 50 minutes.
+Two parts of this lecture have no single answer: the discussion of the thin film, and the design of the ventilation opening. Let students speak first, and ask for the calculation behind each statement.
+If time runs short, leave the slide on low-frequency magnetic fields for the handout. Keep the discussion and the design task.
+The extra exercises, the review question and the live notebook come after the closing slide and are not part of the 50 minutes.
 -->
 
 ---
@@ -67,8 +68,8 @@ After this lecture you will be able to:
 <div class="outcomes">
 
 - Derive the reflection and transmission coefficients at normal incidence
-- Calculate the shielding effectiveness of a metal sheet
-- Estimate the shielding effectiveness of a slot
+- Calculate the shielding of a metal sheet, and use it to examine a published result
+- Design an opening for a required shielding, and state the assumptions
 - Explain why low-frequency magnetic fields are difficult to shield
 
 </div>
@@ -94,39 +95,6 @@ Within the first minutes. Name the three parts, and tell students which derivati
 -->
 
 ---
-glow: left
----
-
-<div class="eyebrow">Introduction</div>
-
-# Review of Lectures 1 to 5
-
-<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-5 items-center">
-<div>
-<img :src="'figures/lecture6/emission-scan.svg'" class="fig" style="height: 340px" alt="Emission scan from 30 MHz to 1 GHz at 3 metres. The limit line is 40 decibel microvolts per metre up to 230 MHz and 47 above. The peak at 30 MHz reaches 48, which is 8 decibels over. All other peaks are below the limit.">
-</div>
-<div>
-
-| At $30\ \text{MHz}$ | Result |
-|---|---|
-| **Field at $3\ \text{m}$** | $8\ \text{dB}$ above the limit |
-| **Source** | Third harmonic of the clock |
-| **Slower edges** | $5.5\ \text{dB}$ less |
-| **Radiated power** | $19\ \text{nW}$ |
-| **Aluminium wall** | $64$ skin depths thick |
-
-</div>
-</div>
-
-<!--
-Clock 0:01 to 0:02 (1 min).
-Ask the class what we have calculated for this product so far, then go through the table.
-8 dB is a field ratio of 2.5. The scan is calculated for teaching and is not a real measurement.
-The sensor lead of Lecture 2 is a separate topic, at a low frequency. It returns near the end of this lecture.
-Then one point that students found unclear last time, if there is one.
--->
-
----
 glow: right
 class: task
 ---
@@ -147,16 +115,18 @@ class: task
 </div>
 <div class="mt-6 muted" text-lg>
 
-This lecture calculates paths 1 and 2. Lectures 7, 9 and 10 calculate paths 3 and 4.
+**Known so far:** the field is $8\ \text{dB}$ above the limit, and the aluminium wall is $64$ skin depths thick.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:02 to 0:04 (2 min).
+Clock 0:01 to 0:03 (2 min).
+Ask first what we have calculated for this product: the third harmonic of the clock is 8 dB over the limit, slower edges give 5.5 dB, the radiated power is 19 nW, and the wall is 64 skin depths thick.
 Give a quiet minute, then collect the paths on the board: through the wall, through the slot, currents on the board, and any conductor that passes through the wall. Leave the list there. The summary slide returns to it.
-The comparison with the calculation at the end is the learning step. There is no need for a correct answer now.
+This lecture calculates paths 1 and 2; Lectures 7, 9 and 10 calculate paths 3 and 4.
+Ask students to write one reason beside their choice. The comparison with the calculation at the end is the learning step. There is no need for a correct answer now.
 -->
 
 ---
@@ -222,7 +192,7 @@ $$(H_{1t} - H_{2t})\,\Delta\ell = J_s\,\Delta\ell$$
 </div>
 
 <!--
-Clock 0:04 to 0:08 (4 min).
+Clock 0:03 to 0:07 (4 min).
 Start from the physical situation: a wave arrives at a wall. Ask which field components are the same on both sides.
 Tangential means parallel to the surface. At the surface the fields can jump, so we cannot use derivatives there. This is why we return to the integral laws of Lecture 2.
 First click: the Faraday loop becomes flat and its flux disappears. Before the second click, ask: what is still inside the Ampère loop when it is flat?
@@ -294,53 +264,13 @@ $$\tau \equiv \frac{E_{t0}}{E_{i0}} = 1 + \Gamma = \frac{2\eta_2}{\eta_1 + \eta_
 </div>
 
 <!--
-Clock 0:08 to 0:15 (7 min).
+Clock 0:07 to 0:14 (7 min).
 On the board (7 min): draw the boundary with the three waves, and mark E and H on each. (1) The two conditions at z = 0. (2) Multiply the second one by eta1 eta2, remove E_t0 and collect the terms in E_r0. (3) tau = 1 + Gamma.
 Then the two limits: equal impedances, and a perfect conductor. For the perfect conductor E is zero at the wall and H is doubled.
 Before the algebra, give the physical reason for the reflected wave. The surface allows only one value of E and one value of H, and the two media need different ratios of the two. A third wave, the reflected one, makes both possible.
 Both fields of a wave at normal incidence are parallel to the surface, so both rules of the last slide apply directly.
+Quick check before the last click: glass has eta2 = 188.5 ohm. Which share of the power does it reflect? (Gamma = -1/3, so 1/9.) The full exercise is after the closing slide.
 Go through the algebra step by step. In Lecture 4 the backward wave had the opposite sign of H. The formula depends on this minus sign.
--->
-
----
-part: 1
-glow: right
-clicks: 1
-class: task
----
-
-<div class="eyebrow">Reflection · Poll</div>
-
-# Exercise: reflection from glass
-
-<div mt-5>
-
-A plane wave in air meets glass with $\varepsilon_r = 4$, $\mu_r = 1$, at normal incidence. What fraction of its power is reflected?
-
-</div>
-
-<div class="grid grid-cols-[1fr_1.9fr] gap-10 mt-5 items-start">
-  <Predict :options="['1/3', '1/9', '4/9', '2/3']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-base>
-
-$\eta_2 = 377/\sqrt{4} = 188.5\ \Omega$, so $\Gamma = \dfrac{188.5 - 377}{188.5 + 377} = -\dfrac{1}{3}$
-
-$\Gamma$ is a ratio of **fields**. The power ratio is $|\Gamma|^2 = 1/9$, about $11\%$.
-
-**From glass to air**, $\tau = 1 + \Gamma = \tfrac43$: the field gets **larger**. Power is $E^2/\eta$, and $\eta$ doubles, so $\tfrac12\left(\tfrac43\right)^2 = \tfrac89$ is transmitted.
-
-<div class="lab mt-5">
-
-**Labs 2 and 3:** a transmission line obeys the same algebra, with $Z_0$ and $Z_L$ in place of $\eta_1$ and $\eta_2$.
-
-</div>
-</div>
-</div>
-
-<!--
-Clock 0:15 to 0:17 (2 min).
-Poll by show of hands.
-The answer 1/3 is the ratio of the fields; the question asks for power. Then ask: glass is a mismatch of two to one and reflects 11 percent. What mismatch does metal have?
 -->
 
 ---
@@ -417,7 +347,7 @@ $$SE = 20\log_{10}\!\left|\frac{E_i}{E_t}\right| = \underbrace{20\log_{10}\frac{
 
 
 <!--
-Clock 0:17 to 0:21 (4 min).
+Clock 0:14 to 0:18 (4 min).
 This is the calculation of the last slides, used twice: once at each face.
 Explain tau_2 = 2, because it is not obvious that the electric field doubles as it leaves the metal. For the wave inside the metal, the air looks like an open circuit: Gamma_2 is close to +1, so 1 + Gamma_2 is close to 2. This gives the factor 4 in R = 20 log10(eta_0 / 4 |eta_s|).
 The full expression for B is in the Lecture 6 handout.
@@ -473,11 +403,111 @@ $$\begin{aligned} R &= 20\log_{10}\frac{377}{4(2.6\times 10^{-3})} = 91\ \text{d
 </div>
 
 <!--
-Clock 0:21 to 0:25 (4 min).
-On the board (4 min): calculate this example with the class. Students calculate delta and |eta_s|; you write R, then A, then the sum. Click after each line to compare.
+Clock 0:18 to 0:21 (3 min).
+On the board (3 min): calculate this example with the class. A is known from Lecture 5; students calculate |eta_s|, and you write R and the sum. Click after each line to compare.
 650 dB is a field ratio of about 10 to the 32, far beyond any measurement range.
-Ask students to name the assumptions behind it before you read them out. The experiment on the next slide tests the assumption of no openings.
+Ask students to name the assumptions behind it before you read them out. The experiment after the discussion tests the assumption of no openings.
 If asked about the near field: the noise source is close to the wall, so the plane-wave R is not strictly right. For a magnetic source 10 cm away the wave impedance is about 24 ohm and R drops by 24 dB. The metal is still over 600 dB.
+-->
+
+---
+part: 2
+glow: left
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Shielding effectiveness · In pairs, 3 minutes</div>
+
+# Discussion: absorption and reflection in a thin film
+
+<div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-4 items-start">
+<div text-lg>
+
+A film of $\text{Ti}_3\text{C}_2\text{T}_x$, a two-dimensional material, is $45\ \mu\text{m}$ thick and has $\sigma = 4.6\times 10^5\ \text{S/m}$. Its measured shielding near $10\ \text{GHz}$ is $92\ \text{dB}$.
+
+**1.** At $10\ \text{GHz}$, $\delta = 7.4\ \mu\text{m}$ and $|\eta_s| = 0.41\ \Omega$. Calculate $R$ and $A$.
+
+<div v-click="1" class="ans">
+
+$$\begin{aligned} R &= 20\log_{10}\frac{377}{4(0.41)} = 47\ \text{dB}\\[6pt] A &= 8.686\,\frac{45}{7.4} = 53\ \text{dB} \end{aligned}$$
+
+</div>
+</div>
+<div text-lg>
+
+**2.** Two readers describe the result.
+
+**Reader A:** $A$ is larger than $R$, so the film absorbs most of the wave.
+
+**Reader B:** The film reflects most of the wave.
+
+Which statement can you support? Write your **claim**, a **calculation** that supports it, and one **assumption**.
+
+</div>
+</div>
+
+<div class="footnote mt-6">
+
+Film data: F. Shahzad et al., *Science* 353, 1137 (2016)
+
+</div>
+
+<!--
+Clock 0:21 to 0:25 (4 min): 3 in pairs, 1 to collect the claims.
+Say why this matters: papers and data sheets often give R and A, and an engineer has to know what the two numbers mean.
+First click after about one minute, when most pairs have R and A. Both readers accept these two numbers.
+Collect one argument for each statement before the next slide. Ask for the calculation, not for a vote. A useful question for both sides: "largest of what: decibels, or power?"
+Students who need a start: how much power does the film reflect? The formula for Gamma is on the board.
+The frequency range of the measurement was 8.2 to 12.4 GHz. MXene is pronounced "max-een"; T stands for the surface groups that remain after the etching.
+If you wish, lead in with your own work on two-dimensional materials.
+-->
+
+---
+part: 2
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">Shielding effectiveness · Discussion</div>
+
+# Shares of the power in the thin film
+
+<div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-center">
+<div>
+<img :src="'figures/lecture6/film-power.svg'" class="fig" style="height: 240px" alt="A film 45 micrometres thick. Of the incident power, 99.7 percent is reflected at the first face and 0.3 percent enters the film. About ten to the minus eight percent passes through.">
+<div class="footnote mt-4">
+
+On this common misreading: A. A. Isari et al., *Adv. Mater.*, 2310683 (2024)
+
+</div>
+</div>
+<div text-base>
+
+$$1 - |\Gamma|^2 \approx \frac{4\operatorname{Re}\eta_s}{\eta_0} = \frac{4(0.29)}{377} = 0.3\,\%$$
+
+The calculation supports **Reader B**. $R$ and $A$ are factors of the transmitted field in decibels. They are **not** shares of the power.
+
+<div v-click="1" class="mt-3">
+
+**For a design:** the reflected wave stays inside the enclosure. A reflecting shield does not remove its energy.
+
+</div>
+<div v-click="2" class="mt-3">
+
+**Open point:** the sheet formula gives $100\ \text{dB}$, and the measurement gave $92\ \text{dB}$. Suggest one reason, and a measurement that would test it.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:25 to 0:27 (2 min).
+Return to both statements. The numbers of Reader A are right; the step from "A is larger" to "absorbs most of the wave" is the part that the calculation does not support.
+The approximation: Gamma = (eta_s - eta_0)/(eta_s + eta_0) with |eta_s| much smaller than eta_0. Re(eta_s) = 1/(sigma delta) = 0.29 ohm.
+Isari and co-authors review the field and report that many papers make the step of Reader A.
+Open point, no single answer. The formula assumes a uniform, flat, solid sheet with the direct-current conductivity. Possible reasons: flakes and gaps in the film, uneven thickness, a lower conductivity at 10 GHz, a leak at the edge of the sample holder, or the noise floor of the analyser. Possible tests: repeat with thicker films, change the holder, measure a metal foil of known thickness.
+The paper names multiple reflections between the flakes as a second reason for the high value. The handout compares this explanation with the sheet formula, also for a film of 2.5 um.
 -->
 
 ---
@@ -517,12 +547,12 @@ $6\ \text{cm}$ open: ______ dBm
 </div>
 
 <!--
-Clock 0:25 to 0:31 (6 min).
+Clock 0:27 to 0:33 (6 min).
 Poll first (1 min). If 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. Then run the demo and have students write down the three readings.
 Kit: Hammond 1590DE diecast aluminium box with a 6 cm x 3 mm slot milled in the lid, under conductive copper tape, and the lid seam taped all round; battery ESP32 advertising over BLE inside; phone with a BLE scanner app on the visualiser. File the cut edges.
 REHEARSE THIS FIRST. Readings wander by several dB, so average a few and keep the box and the phone still. The simple estimate gives 16 dB of shielding at 1 cm and almost none at 6 cm, but the tape, the lid seam and reflections in the room all matter. If the taped box still leaks, use it for discussion: ask where else it is open.
 If the readings differ from the poll answer, discuss the possible reasons.
-The next two slides explain the result. The box and the metal are the same in all three readings; only the length of the slot changes.
+The next slide explains the result. The box and the metal are the same in all three readings; only the length of the slot changes.
 -->
 
 ---
@@ -536,41 +566,6 @@ chrome: false
 
 <!--
 Section slide, a few seconds. What the openings change, and fields close to a source.
--->
-
----
-part: 3
-glow: right
-clicks: 1
-class: task
----
-
-<div class="eyebrow">Apertures and near fields · On your own, 3 minutes</div>
-
-# Exercise: surface current around a slot
-
-<div class="mt-3">
-
-The wave drives a current up the wall. A slot now interrupts it.<br>**Copy the right-hand wall and complete the arrows.**
-
-</div>
-
-<div class="mt-3" style="height: 250px">
-<img v-if="!($nav.isPrintMode || $clicks >= 1)" :src="'figures/lecture6/slot-sketch.svg'" class="fig" style="height: 245px" alt="Two metal walls. On the left, straight current arrows run up an unbroken wall. On the right, the same wall has a horizontal slot; the arrows stop below it and a question mark sits above.">
-<img v-else :src="'figures/lecture6/slot-current.svg'" class="fig" style="height: 245px" alt="Two metal walls. On the left, straight current arrows run up an unbroken wall. On the right, the arrows bend round both ends of the slot, and short red electric field arrows cross the gap.">
-</div>
-
-<div v-click="1" class="mt-2">
-
-The current flows round the slot, and the voltage across the slot radiates.
-
-</div>
-
-<!--
-Clock 0:31 to 0:35 (4 min).
-Do not click until most people have drawn something. Walk round and look; pick two different sketches to show.
-Then click. Ask: what if the slot ran the other way, along the current? (Hardly any detour, so far less leakage. But the currents on a real box run in many directions, so we design for the worst case.)
-Ask: does it matter how wide the slot is? Much less than its length. That is why a 3 mm cut can leak.
 -->
 
 ---
@@ -588,7 +583,7 @@ vtitle: Slot radiation at resonance
 
 <div class="label">In the video</div>
 
-Compare the current with your sketch. Then watch the far side of the wall as the slot gets longer.
+The current in the wall flows **round** the slot, and the voltage across the slot radiates.
 
 <div class="label" mt-6>Resonance</div>
 
@@ -596,60 +591,108 @@ When the slot reaches **half a wavelength** it resonates, and the wall gives no 
 
 $$SE_{\text{slot}} \approx 20\log_{10}\frac{\lambda}{2\,\ell}\ \text{dB}$$
 
+**Our $10\ \text{cm}$ slot:** $34\ \text{dB}$ at $30\ \text{MHz}$, but only $3.5\ \text{dB}$ at $1\ \text{GHz}$
+
 <!--
-Clock 0:35 to 0:37 (2 min).
-Play once without talking. Then link the formula to the picture: at l = lambda/2 the logarithm is zero. It uses the longest dimension of the opening, not its area, and holds only for l below lambda/2.
+Clock 0:33 to 0:35 (2 min).
+Play once without talking. Ask students to follow the current at the two ends of the slot. Then link the formula to the picture: at l = lambda/2 the logarithm is zero. It uses the longest dimension of the opening, not its area, and holds only for l below lambda/2.
 Return to the readings: at 2.4 GHz lambda/2 is 6.25 cm, which is why the 6 cm slot leaked much more than the 1 cm slot.
 -->
 
 ---
 part: 3
 glow: right
-clicks: 2
 class: task
 ---
 
-<div class="eyebrow">Apertures and near fields · In pairs, 3 minutes</div>
+<div class="eyebrow">Apertures and near fields · Design, in pairs, 4 minutes</div>
 
-# Exercise: shielding of the 10 cm slot
+# Design task: a ventilation opening
 
-<div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-6 items-start">
+<div class="grid grid-cols-[1.08fr_1fr] gap-11 mt-4 items-start">
+<div text-lg>
+
+The slot is $10\ \text{cm}$ long and $3\ \text{mm}$ wide. It lets air through $3\ \text{cm}^2$.
+
+**Design an opening** with the same area for the air and a shielding of at least $30\ \text{dB}$ at $1\ \text{GHz}$ ($\lambda = 30\ \text{cm}$).
+
+For $n$ round holes of diameter $d$ in a wall of thickness $t$:
+
+$$SE \approx 20\log_{10}\frac{\lambda}{2d} \;-\; 10\log_{10} n \;+\; 32\,\frac{t}{d}$$
+
+</div>
 <div class="try" text-lg>
 
-**1.** Find $SE_{\text{slot}}$ at $30\ \text{MHz}$ and at $1\ \text{GHz}$.
+**Write down**
 
-**2.** The receiver read $48\ \text{dB}\mu\text{V/m}$. Assume that this field came through the slot. Find the level that the board would give **without the enclosure**.
+**1.** a sketch with dimensions
 
-</div>
-<div class="flex flex-col gap-4">
-<div v-click="1" text-lg>
+**2.** the shielding that you calculate
 
-**1.** With $SE_{\text{slot}} = 20\log_{10}(\lambda/2\ell)$:
+**3.** one disadvantage
 
-$$
-\begin{aligned}
-30\ \text{MHz},\ \lambda = 10\ \text{m}: &\quad 20\log_{10}\tfrac{10}{0.2} = \mathbf{34\ dB}\\[6pt]
-1\ \text{GHz},\ \lambda = 30\ \text{cm}: &\quad 20\log_{10}\tfrac{30}{20} = \mathbf{3.5\ dB}
-\end{aligned}
-$$
+**4.** the assumption that you would test first
 
-</div>
-<div v-click="2" text-lg>
+<div class="mt-6">
 
-**2.** $48 + 34 = 82\ \text{dB}\mu\text{V/m} = 12.6\ \text{mV/m}$, which is $126$ times the limit. A small board is unlikely to radiate this level, so the slot is probably a minor path.
+**Three ways to begin:** change one quantity in the formula, change the direction of the opening, or remove the need for it.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:37 to 0:42 (5 min): 3 in pairs, 2 together.
-At 1 GHz the wall offers far more than 650 dB and the slot 3.5 dB, so the opening sets the shielding.
-Question 2 uses the shielding figure backwards, from the outside field to the source. For you, not for the class yet: a 15 cm trace carrying 10 mA with no return path nearby gives about 80 dBuV/m at 30 MHz and 3 m. With its return current 1.6 mm below, it gives about 20. Lecture 9 derives the formula.
-Explain the limits of the estimate. lambda/2l treats the slot alone in a plane wave. Close to a source inside a small box at 30 MHz it is only a rough guide, so the conclusion is "unlikely", not "impossible".
-At 1 GHz the same slot would limit the shielding, although it does not matter at 30 MHz.
-Reading: Paul et al. Ch. 10, section 10.5; Ott (2009) section 6.10.
-Ten small holes instead of the slot are an exercise after the closing slide. Remind students to use the length of the slot, not its width or area.
+Clock 0:35 to 0:40 (5 min): 1 to explain, 4 in pairs.
+There is no single answer, and that is the point of the task. Accept any design that has a calculation or a clear reason.
+The first two terms: one hole, and n holes whose leaked power adds. The last term: a hole that is deeper than it is wide is a waveguide below cut-off, and the field decays along it, 32 dB for each diameter of depth.
+Walk round and look for designs that differ. Choose three for the board: one with many small holes, one that uses the depth, and one that needs no formula.
+If a pair is stuck: the wall is 1 mm thick. Does it have to be?
+Hints on the other two ways. Direction: a slot along the current hardly interrupts it, but on a real box the current flows in many directions. No opening: the wall itself can carry the heat.
+-->
+
+---
+part: 3
+glow: left
+clicks: 2
+---
+
+<div class="eyebrow">Apertures and near fields</div>
+
+# Comparison of designs
+
+<img :src="'figures/lecture6/openings.svg'" class="fig" style="height: 92px" alt="Four walls with the same open area, seen from the front and in section: one long slot, ten round holes, ninety-six small holes, and ten round holes with tubes behind them.">
+
+<div class="rows-ten mt-2">
+
+| | Design with $3\ \text{cm}^2$ of air | $SE$ at $1\ \text{GHz}$ | Disadvantage |
+|---|---|---|---|
+| **1** | Slot of $10\ \text{cm}$ | $3.5\ \text{dB}$ | Below $30\ \text{dB}$ |
+| **2** | Ten holes of $6.2\ \text{mm}$ | $23\ \text{dB}$ | Below $30\ \text{dB}$ |
+| **3** | $96$ holes of $2\ \text{mm}$ | $34\ \text{dB}$ | More resistance to the air, and dust |
+| **4** | Ten holes of $6.2\ \text{mm}$, $5\ \text{mm}$ deep | $44\ \text{dB}$ | A thicker part |
+| **5** | No opening, heat through the wall | No opening to leak | A larger wall or a heat sink |
+
+</div>
+
+<div v-click="1" class="mt-3" text-base>
+
+**From the formula:** with this area, a thin wall gives $18\ \text{dB}$ for any hole size. **Depth** adds the rest.
+
+</div>
+<div v-click="2" class="mt-2" text-base>
+
+**Assumption to test:** the leaked powers of the holes add. Which design would you measure first?
+
+</div>
+
+<!--
+Clock 0:40 to 0:43 (3 min).
+Start with the designs on the board, and use the table to compare them. These five are examples, not the answers.
+Design 4 has the same holes as design 2. Only the depth changes, by 4 mm, and it adds 21 dB. The honeycomb vents of shielded rooms use the same idea with deeper cells.
+First click: with n d^2 fixed, 20 log(lambda/2d) and 10 log n change by the same amount and cancel, which leaves 17.7 dB. Let students check it with two of their own designs.
+Second click: the rule is a cautious estimate for small holes. The theory of small apertures (H. A. Bethe, Phys. Rev. 66, 163, 1944) gives a leaked field that falls with the cube of the diameter. A measurement would show which is closer for this wall.
+Design 5 is the best shield and the worst answer if the product needs the air inside to move. Requirements decide, not the highest number.
+Ask for one sentence of reflection: which part of your design came from the formula, and which part did not?
 -->
 
 ---
@@ -689,7 +732,7 @@ The mismatch is small, so little is reflected. **Steel** helps, because its high
 </div>
 
 <!--
-Clock 0:42 to 0:46 (4 min).
+Clock 0:43 to 0:46 (3 min): 1 on their own, 2 together.
 Reading: Paul et al. Ch. 10, sections 10.3 and 10.4; Ott (2009) section 6.8.
 Link back to Lecture 2: magnetic field lines always close, so they cannot be made to end on a wall as electric field lines can.
 Numbers at 100 Hz, copper, r = 10 cm: delta = 6.6 mm, |eta_s| = 3.7 micro-ohm, Zw = 79 micro-ohm. R is about 15 dB, A = 0.7 dB, and re-reflection B takes back about 12 dB, leaving 3.7 dB. B needs the complex impedance Zw = j omega mu0 r; with magnitudes only, the result would be 6 to 7 dB.
@@ -709,10 +752,17 @@ class: task
 
 <Routes class="mt-4" step :clicks="$clicks" :states="['out', 'unlikely', 'open', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Lectures 7 and 9', 'Lecture 10']" />
 
+<div class="mt-4" text-lg>
+
+**Path 2:** if the measured $48\ \text{dB}\mu\text{V/m}$ came through the slot, the board alone would give $48 + 34 = 82\ \text{dB}\mu\text{V/m}$, or $126$ times the limit. This is unlikely for a small board.
+
+</div>
 
 <!--
 Clock 0:46 to 0:48 (2 min).
 One click per path. Ask for the result of the calculation before you show it, and compare it with the list on the board from the start.
+Then a minute of reflection: compare the result with the path and the reason that you wrote down at the start. Which result supports your reason, and which one changes it?
+The argument for path 2 uses the shielding backwards, from the outside field to the source. It says "unlikely", not "impossible": lambda/2l treats the slot alone in a plane wave, and close to a source inside a small box it is only a rough guide. For you, not for the class yet: the trace with its return gives about 20 dBuV/m (Lecture 9).
 Then ask how paths 3 and 4 could be measured. Good answers: probe the board with the enclosure open; disconnect a lead and measure again.
 Lecture 7 continues with the board, because we designed it and know its current.
 The slot becomes important again near 1.5 GHz, where 10 cm is half a wavelength.
@@ -737,9 +787,9 @@ glow: left
 
 | Part | Main result |
 |---|---|
-| Reflection | $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$. A metal has a very small impedance and reflects almost the whole wave. |
-| Shielding effectiveness | $SE = R + A$, reflection and absorption. Both depend on the frequency and the metal. |
-| Apertures and near fields | A slot of length $\ell$ gives $20\log_{10}(\lambda/2\ell)$. Thin copper hardly reduces a low-frequency magnetic field. |
+| Reflection | $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$. The reflected share of the power is $\lvert\Gamma\rvert^2$. |
+| Shielding effectiveness | $SE = R + A$. Both are losses in decibels, not shares of the power: a metal reflects almost the whole wave. |
+| Apertures and near fields | A slot of length $\ell$ gives $20\log_{10}(\lambda/2\ell)$. Small, deep holes shield better. Thin copper hardly reduces a low-frequency magnetic field. |
 
 </div>
 
@@ -807,35 +857,78 @@ The amplitudes are exact for a perfect conductor. In aluminium at 30 MHz the cur
 -->
 
 ---
-part: 3
-glow: left
+part: 1
+glow: right
 clicks: 1
 class: task
 ---
 
 <div class="eyebrow">After the lecture</div>
 
-# Exercise: ten holes instead of the slot
+# Exercise: reflection from glass
 
-<div class="grid grid-cols-[1fr_1.25fr] gap-10 mt-6 items-start">
-<div class="try" text-lg>
+<div mt-5>
 
-Replace the $10\ \text{cm}$ slot by a row of ten round holes of $1\ \text{cm}$. The same air passes through.
-
-Find the shielding at $1\ \text{GHz}$. For $n$ equal holes close together, subtract $10\log_{10} n$.
+A plane wave in air meets glass with $\varepsilon_r = 4$, $\mu_r = 1$, at normal incidence. What fraction of its power is reflected?
 
 </div>
-<div v-click="1" text-lg>
 
-One hole: $20\log_{10}\dfrac{30\ \text{cm}}{2\ \text{cm}} = 23.5\ \text{dB}$
+<div class="grid grid-cols-[1fr_1.9fr] gap-10 mt-5 items-start">
+  <Predict :options="['1/3', '1/9', '4/9', '2/3']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+  <div v-click="1" text-base>
 
-Ten holes: $23.5 - 10 = 13.5\ \text{dB}$, compared with $3.5\ \text{dB}$ for the slot
+$\eta_2 = 377/\sqrt{4} = 188.5\ \Omega$, so $\Gamma = \dfrac{188.5 - 377}{188.5 + 377} = -\dfrac{1}{3}$
 
+$\Gamma$ is a ratio of **fields**. The power ratio is $|\Gamma|^2 = 1/9$, about $11\%$.
+
+**From glass to air**, $\tau = 1 + \Gamma = \tfrac43$: the field gets **larger**. Power is $E^2/\eta$, and $\eta$ doubles, so $\tfrac12\left(\tfrac43\right)^2 = \tfrac89$ is transmitted.
+
+<div class="lab mt-5">
+
+**Labs 2 and 3:** a transmission line obeys the same algebra, with $Z_0$ and $Z_L$ in place of $\eta_1$ and $\eta_2$.
+
+</div>
 </div>
 </div>
 
 <!--
-Not part of the 50 minutes. For students to do after the lecture.
+Not part of the 50 minutes. For students to do after the lecture, or as a poll if there is time.
+The answer 1/3 is the ratio of the fields; the question asks for power. Then ask: glass is a mismatch of two to one and reflects 11 percent. What mismatch does metal have?
+-->
+
+---
+part: 3
+glow: right
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Exercise: surface current around a slot
+
+<div class="mt-3">
+
+The wave drives a current up the wall. A slot now interrupts it.<br>**Copy the right-hand wall and complete the arrows.**
+
+</div>
+
+<div class="mt-3" style="height: 250px">
+<img v-if="!($nav.isPrintMode || $clicks >= 1)" :src="'figures/lecture6/slot-sketch.svg'" class="fig" style="height: 245px" alt="Two metal walls. On the left, straight current arrows run up an unbroken wall. On the right, the same wall has a horizontal slot; the arrows stop below it and a question mark sits above.">
+<img v-else :src="'figures/lecture6/slot-current.svg'" class="fig" style="height: 245px" alt="Two metal walls. On the left, straight current arrows run up an unbroken wall. On the right, the arrows bend round both ends of the slot, and short red electric field arrows cross the gap.">
+</div>
+
+<div v-click="1" class="mt-2">
+
+The current flows round the slot, and the voltage across the slot radiates.
+
+</div>
+
+<!--
+Not part of the 50 minutes. For students to do after the lecture, or before the video if there is time.
+Do not click until most people have drawn something. Walk round and look; pick two different sketches to show.
+Then click. Ask: what if the slot ran the other way, along the current? (Hardly any detour, so far less leakage. But the currents on a real box run in many directions, so we design for the worst case.)
+Ask: does it matter how wide the slot is? Much less than its length. That is why a 3 mm cut can leak.
 -->
 
 ---

@@ -9,7 +9,8 @@
   \item Describe the standing wave formed by incident and reflected waves and compute its standing-wave ratio.
   \item Define shielding effectiveness and derive its three parts: reflection loss $R$, absorption loss $A$ and the re-reflection correction $B$.
   \item Explain how the wave impedance of a near-field source changes the reflection loss, and why low-frequency magnetic fields are hard to shield.
-  \item Estimate the leakage through apertures and seams, and set a maximum aperture size for a required shielding effectiveness.
+  \item Use the sheet formula to examine a published result, and separate a loss in decibels from a share of the power.
+  \item Estimate the leakage through apertures and seams, and design an opening for a required shielding effectiveness.
 \end{outcomes}
 
 \noindent A shield is a conducting barrier placed in the radiated coupling path, either to keep emissions in or to keep interference out. This handout builds the shielding effectiveness of a metal sheet from two ingredients met already: the impedance mismatch between free space and a metal, which reflects almost all of an incident wave, and the skin depth, which absorbs what gets in. It then shows why, in practice, the openings in an enclosure and not the metal set its performance.
@@ -253,6 +254,37 @@ Find the shielding effectiveness of a \SI{0.5}{mm} copper sheet for a plane wave
 \solution $\delta = \SI{66}{\micro m}$, so $t = 7.6\delta$ and $A = 8.686\times7.6 \approx \SI{66}{dB}$. From the previous example $R \approx \SI{108}{dB}$, and $B \approx 0$ because $A \gg \SI{10}{dB}$. Therefore $SE \approx 108 + 66 = \SI{174}{dB}$, a reduction of the field by a factor of about $5\times10^8$. No measurement system could even detect what gets through; the metal itself is not the weak point of a real shield.
 \end{example}
 
+\subsection{Losses in decibels and shares of the power}
+\label{sec:shares}
+
+The names of the two terms can mislead. $R$ and $A$ are factors by which the \emph{transmitted} field is smaller. They do not say how much of the incident power is reflected and how much is turned into heat. For a sheet thicker than about two skin depths, the share of the power that enters is
+\begin{equation}
+1-|\Gamma|^2 \approx \frac{4\Re\{\eta_s\}}{\eta_0},\qquad \Re\{\eta_s\} = \frac{1}{\sigma\delta},
+\label{eq:share}
+\end{equation}
+and almost all of this share becomes heat. The rest is reflected.
+
+\begin{example}{A thin film with \SI{92}{dB}}
+Shahzad et al.\ (2016) measured the shielding of a film of $\mathrm{Ti_3C_2T}_x$, a two-dimensional material of the MXene family. The film is \SI{45}{\micro m} thick, its conductivity is \SI{4.6e5}{S/m}, and its shielding is \SI{92}{dB} between \SI{8.2}{GHz} and \SI{12.4}{GHz}. Two readers describe the result. Reader~A: ``$A$ is larger than $R$, so the film absorbs most of the wave.'' Reader~B: ``The film reflects most of the wave.'' Which statement can be supported?
+
+\solution At \SI{10}{GHz}, $\delta = \SI{7.4}{\micro m}$ and $|\eta_s| = \SI{0.41}{\ohm}$. Hence $R = 20\log_{10}[377/(4\times0.41)] = \SI{47}{dB}$ and $A = 8.686\times45/7.4 = \SI{53}{dB}$. The numbers of Reader~A are right. With $\Re\{\eta_s\} = \SI{0.29}{\ohm}$, however, equation~\eqref{eq:share} gives a share of $4\times0.29/377 = 0.3\%$. The film reflects 99.7\% of the power, and the calculation supports Reader~B.
+\end{example}
+
+\textbf{Claim, evidence, assumption.} The claim is that the film is a reflector. The evidence is the small impedance of the film compared with \SI{377}{\ohm}. The assumption is that the film behaves as a uniform sheet with the stated conductivity. Isari et al.\ (2024) report that the step of Reader~A is common in published work. It matters for a design: a reflecting shield returns the wave to the enclosure, where it can find another opening. An absorber removes its energy.
+
+\textbf{An open question.} The authors give two reasons for the high value: the conductivity, and multiple reflections between the flakes of the film. Is the second reason needed? The sheet formula contains only the conductivity.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Thickness & Sheet formula at \SI{10}{GHz} & Reported \\
+\midrule
+\SI{45}{\micro m} & \SI{100}{dB} & \SI{92}{dB} \\
+\SI{2.5}{\micro m} (with $B$) & \SI{47}{dB} & above \SI{50}{dB} \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the thick film the simple model already gives more than the measurement, so the second reason is not needed to explain \SI{92}{dB}. For the thin film it gives less. A different conductivity of the thin film could explain the gap, and so could the structure of the film. The table alone does not decide. Which measurement would you make? One possibility is to measure conductivity and shielding on the \emph{same} film, for several thicknesses, and to compare each value with the formula. For a related material, $\mathrm{Ti_3CNT}_x$, Iqbal et al.\ (2020) found a clear difference from the calculated values after the film had been heated.
+
 %======================================================================
 \section{Near-field sources}
 
@@ -402,7 +434,35 @@ A = 8.686\,\frac{1000}{15.5} = \SI{560}{dB}.
 
 \par\textbf{Step 2: use the result backwards.} Suppose that the \SI{48}{dB\micro V/m} came through the slot. Without the enclosure the board would then produce $48+34 = \SI{82}{dB\micro V/m}$, which is \SI{12.6}{mV/m}, or 126 times the limit. A small board with a proper ground plane is unlikely to radiate so much. The slot is therefore \emph{probably} a minor path. The result is not certain, because the rule of thumb treats the slot as if a plane wave arrived at it, and we have not yet calculated the field of the board. Lecture~9 completes the calculation.
 
-\par\textbf{Step 3: a better opening.} Replace the slot by a row of ten round holes of \SI{1}{cm}. At \SI{1}{GHz} one hole gives $20\log_{10}(30/2) = \SI{23.5}{dB}$, and ten holes $23.5-10\log_{10}10 = \SI{13.5}{dB}$. That is \SI{10}{dB} better than the slot, at almost no cost.
+\subsection{Design task: a ventilation opening}
+
+The slot is \SI{10}{cm} long and \SI{3}{mm} wide, so it lets air through \SI{3}{cm^2}. At \SI{1}{GHz} it gives only \SI{3.5}{dB}. \textbf{Design an opening with the same area for the air and at least \SI{30}{dB} at \SI{1}{GHz}.} For $n$ round holes of diameter $d$ in a wall of thickness $t$, the two rules of Section~4 combine to
+\begin{equation}
+SE \approx 20\log_{10}\frac{\lambda}{2d} - 10\log_{10}n + 32\,\frac{t}{d}\ \text{dB}.
+\label{eq:holes}
+\end{equation}
+Write down a sketch with dimensions, the shielding, one disadvantage, and the assumption that you would test first. Then compare your design with these examples. The wall is \SI{1}{mm} thick.
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Design with \SI{3}{cm^2} of air & $SE$ at \SI{1}{GHz} & Disadvantage \\
+\midrule
+Ten holes of \SI{6.2}{mm} & $27.7-10.0+5.2 = \SI{23}{dB}$ & below \SI{30}{dB} \\
+96 holes of \SI{2}{mm} & $37.5-19.8+16.0 = \SI{34}{dB}$ & airflow, dust \\
+Ten holes of \SI{6.2}{mm}, \SI{5}{mm} deep & $27.7-10.0+25.9 = \SI{44}{dB}$ & a thicker part \\
+No opening, heat through the wall & not limited by holes & a larger wall \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\par\textbf{What the formula shows.} The open area fixes $nd^2$. The first two terms of~\eqref{eq:holes} then change by the same amount and cancel. For \SI{3}{cm^2} they always give \SI{17.7}{dB}, whatever the diameter. In this rule, smaller holes help only because the wall is deeper compared with the hole. The honeycomb vents of shielded rooms use the same idea with cells that are several times deeper than they are wide.
+
+\par\textbf{What the formula assumes.} It adds the leaked powers of the holes, and it lets the field of each hole fall in proportion to its diameter. Bethe's theory of small apertures (1944) gives a leaked field that falls with the \emph{cube} of the diameter. The rule is therefore cautious for small holes, and the 96 small holes may be better than \SI{34}{dB}. A measurement would show which description is closer for this wall. The highest number is not automatically the best design: the last row is the best shield, but it is of no use if the air inside has to be replaced.
+\end{withanswers}
+
+\subsection{Result for the two paths}
 
 \begin{center}
 \begin{tabular}{@{}llll@{}}
@@ -436,6 +496,8 @@ Path & Result & Contribution & Continued in \\
 \reflect{Why does the electric field double at the second face of the shield?}{Inside the metal the wave arrives at a medium (air) of much higher impedance, similar to an open circuit at the end of a cable. The reflected wave has the same sign as the incident one, and the two add. Energy is conserved, because the magnetic field almost vanishes there.}
 
 \reflect{The rule for a slot contains only its length. Is its width really unimportant?}{The current in the wall must flow round the slot, and the detour depends on the length across the current. A gap of \SI{0.1}{mm} in a painted seam can leak almost as much as a slot \SI{3}{mm} wide. A lid that looks closed but has only a few screws is a set of long slots.}
+
+\reflect{Which of your designs for the opening would you defend, and against which objection?}{Give the claim, the calculation and the assumption, and then the strongest objection that a colleague could make. For the deep holes: ``The calculation shows \SI{44}{dB}. I assume good contact between the tubes and the wall. You may object that the part costs more than a sheet with holes. I accept this cost, because the design still meets \SI{30}{dB} if the calculation is wrong by \SI{10}{dB}.'' A good objection usually leads to a measurement.}
 
 \reflect{Which assumptions does the slot formula contain?}{The slot formula is a rule of thumb: no shielding at $\ell = \lambda/2$ and \SI{20}{dB} for each factor of ten below that length. It neglects resonances of the enclosure itself, which can reduce the shielding at frequencies where the box is half a wavelength long.}
 
@@ -488,6 +550,13 @@ Remedies: steel or mu-metal, which has a smaller skin depth and guides the flux 
   \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~2.15 and 6.10--6.17.
   \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~7.3 and 10.3--10.4.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~8.1--8.2 (reflection at normal incidence).
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item F.~Shahzad et al., ``Electromagnetic interference shielding with 2D transition metal carbides (MXenes)'', \emph{Science} \textbf{353}, 1137--1140 (2016), doi:10.1126/science.aag2421.
+  \item A.~Iqbal et al., ``Anomalous absorption of electromagnetic waves by 2D transition metal carbonitride Ti\textsubscript{3}CNT\textsubscript{\emph{x}} (MXene)'', \emph{Science} (2020), doi:10.1126/science.aba7977.
+  \item A.~A.~Isari et al., ``Structural design for EMI shielding: from underlying mechanisms to common pitfalls'', \emph{Advanced Materials} (2024), doi:10.1002/adma.202310683.
+  \item H.~A.~Bethe, ``Theory of diffraction by small holes'', \emph{Physical Review} \textbf{66}, 163--182 (1944).
 \end{itemize}
 
 \begin{problems}
