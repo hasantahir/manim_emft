@@ -33,9 +33,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Boundary value problems</h1>
+<h1 class="cv-title">Does the return current always take the shortest path?</h1>
 
-<div class="cv-sub">Lecture 7: Laplace's equation, the method of images and return currents</div>
+<div class="cv-sub">Lecture 7: Boundary value problems</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -73,6 +73,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -786,7 +787,13 @@ glow: right
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Does the return current always take the shortest path?** No. At high frequency it flows below the trace, where the inductance is lowest.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
@@ -798,7 +805,7 @@ glow: right
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Ask: which of the three methods would you use for a trace close to the edge of a board? A grid.
 Three results to remember: E is perpendicular to metal and the surface current is n cross H; 80 percent of the return current is within three heights; Laplace's equation makes each point the average of its neighbours.
 Lecture 9 calculates the field of the signal current and its return current together.
@@ -813,9 +820,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 8: The Smith chart and matching</div>
+<div class="cv-sub">Lecture 8: Does an antenna accept all the power sent to it?</div>
 
-<div class="cv-by">Reflection coefficient on the Smith chart, and a matching network for the 2.4 GHz radio</div>
+<div class="cv-by">The Smith chart and matching</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

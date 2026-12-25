@@ -33,9 +33,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Maxwell's equations, Part 1</h1>
+<h1 class="cv-title">Are two unconnected cables independent?</h1>
 
-<div class="cv-sub">Lecture 2: the integral form, mutual inductance and displacement current</div>
+<div class="cv-sub">Lecture 2: Maxwell's equations in integral form</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -71,6 +71,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -792,19 +793,25 @@ glow: left
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Are two unconnected cables independent?** No. Their mutual inductance couples them.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
 | Gauss's laws | At low frequency, a grounded aluminium sheet stops an electric field, but not a magnetic field. |
-| Induction between cables | $B = \mu_0 I/(2\pi r)$ and $v = M\,dI/dt$. The motor lead induces $2.2\ \text{V}$ in the sensor lead, and $0.2\ \text{V}$ or less if the lead is twisted. |
+| Induction between cables | $B = \mu_0 I/(2\pi r)$ and $v = M\,dI/dt$. The motor lead induces $2.2\ \text{V}$ in the straight sensor lead, and $0.2\ \text{V}$ or less in a twisted one. |
 | Displacement current | A changing electric flux, $\partial\vec{D}/\partial t$, acts like a current in Ampère's law. |
 
 </div>
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Go back to the poll at the start and ask one student to explain the calculation in two steps: Ampère, then Faraday.
 A circuit diagram does not show the mutual inductance. Lecture 3 continues from this point.
 -->
@@ -818,9 +825,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 3: Maxwell's equations in point form</div>
+<div class="cv-sub">Lecture 3: Is a circuit diagram always sufficient?</div>
 
-<div class="cv-by">Limits of circuit theory, divergence and curl, phasors, conduction and displacement current</div>
+<div class="cv-by">Maxwell's equations in point form</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

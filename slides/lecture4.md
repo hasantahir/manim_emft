@@ -33,9 +33,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Plane waves in lossless media</h1>
+<h1 class="cv-title">Is a large power needed to exceed the emissions limit?</h1>
 
-<div class="cv-sub">Lecture 4: the wave equation, intrinsic impedance and radiated power</div>
+<div class="cv-sub">Lecture 4: Plane waves in lossless media</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -71,6 +71,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -728,19 +729,25 @@ glow: left
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Is a large power needed to exceed the emissions limit?** No. A radiated power of $3\ \text{nW}$ is sufficient to reach it.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
 | The wave equation | Two curl equations give one wave equation. The speed is $u = 1/\sqrt{\mu\varepsilon}$, or $3\times 10^8\ \text{m/s}$ in free space. |
 | Plane waves | $\vec{E}$, $\vec{H}$ and the direction of travel are at right angles. The wavelength $\lambda = u/f$ is shorter in a dielectric. |
-| Impedance and power | $E/H = \eta = \sqrt{\mu/\varepsilon}$, or $377\ \Omega$ in air, and $S = E^2/\eta$ (rms). A field at the limit corresponds to $3\ \text{nW}$, and our product radiates $19\ \text{nW}$. |
+| Impedance and power | $E/H = \eta = \sqrt{\mu/\varepsilon}$, or $377\ \Omega$ in air, and $S = E^2/\eta$ (rms). Our product radiates $19\ \text{nW}$. |
 
 </div>
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Ask one student to go from field to power in one sentence: density from E squared over eta, times the area of the sphere.
 The product has a metal enclosure. Lecture 5 calculates how a field behaves inside metal.
 -->
@@ -754,9 +761,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 5: Lossy media and skin depth</div>
+<div class="cv-sub">Lecture 5: Does an aluminium wall stop every field?</div>
 
-<div class="cv-by">Complex propagation constant, loss tangent, attenuation in decibels and skin depth</div>
+<div class="cv-by">Lossy media and skin depth</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

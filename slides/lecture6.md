@@ -34,9 +34,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Reflection and shielding</h1>
+<h1 class="cv-title">Is a metal enclosure a complete shield?</h1>
 
-<div class="cv-sub">Lecture 6: boundary conditions, shielding effectiveness and apertures</div>
+<div class="cv-sub">Lecture 6: Reflection and shielding</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -75,6 +75,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -726,19 +727,25 @@ glow: left
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Is a metal enclosure a complete shield?** No. The wall gives $650\ \text{dB}$, but the slot gives only $34\ \text{dB}$.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
 | Reflection | $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$. A metal has a very small impedance and reflects almost the whole wave. |
-| Shielding effectiveness | $SE = R + A$, reflection and absorption. The $1\ \text{mm}$ wall gives $650\ \text{dB}$ at $30\ \text{MHz}$. |
-| Apertures and near fields | The openings limit the shielding: $20\log_{10}(\lambda/2\ell)$ gives $34\ \text{dB}$ for our slot. Thin copper hardly reduces a low-frequency magnetic field. |
+| Shielding effectiveness | $SE = R + A$, reflection and absorption. Both depend on the frequency and the metal. |
+| Apertures and near fields | A slot of length $\ell$ gives $20\log_{10}(\lambda/2\ell)$. Thin copper hardly reduces a low-frequency magnetic field. |
 
 </div>
 
 <!--
 Clock 0:48 to 0:49 (1 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 -->
 
 ---
@@ -750,9 +757,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 7: Boundary value problems, after Tutorial 1</div>
+<div class="cv-sub">Lecture 7: Does the return current always take the shortest path?</div>
 
-<div class="cv-by">Laplace's equation, the method of images, return currents and finite differences</div>
+<div class="cv-by">Boundary value problems, after Tutorial 1</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

@@ -34,9 +34,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Introduction to EMC</h1>
+<h1 class="cv-title">Does a 10 MHz clock radiate only at 10 MHz?</h1>
 
-<div class="cv-sub">Lecture 1: emissions testing, coupling paths and the spectrum of a clock</div>
+<div class="cv-sub">Lecture 1: Introduction to EMC</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -73,6 +73,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:02 (2 min), including the welcome, for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -670,19 +671,25 @@ glow: right
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Does a 10 MHz clock radiate only at 10 MHz?** No. A square wave also contains odd harmonics, and the third one is at $30\ \text{MHz}$.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
 | The product and the course | The field at $30\ \text{MHz}$ is $48\ \text{dB}\mu\text{V/m}$. This is $8\ \text{dB}$ above the limit, a factor of $2.5$. |
 | Coupling paths | A disturbance needs a source, a path and a receptor. The four paths are common impedance, electric field, magnetic field and radiation. |
-| The spectrum of a clock | The third harmonic of the $10\ \text{MHz}$ clock is at $30\ \text{MHz}$. Slower edges ($5$ to $20\ \text{ns}$) reduce it by $5.5\ \text{dB}$. |
+| The spectrum of a clock | Slower edges ($5$ to $20\ \text{ns}$) reduce the third harmonic by $5.5\ \text{dB}$. |
 
 </div>
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Ask one student to explain in a sentence how a 10 MHz clock produces a field at 30 MHz.
 Changes at the source are usually the cheapest, and they help every path at once.
 The path of the 30 MHz field is not known yet. The field theory of the next lectures is needed to calculate it.
@@ -697,9 +704,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 2: Maxwell's equations in integral form</div>
+<div class="cv-sub">Lecture 2: Are two unconnected cables independent?</div>
 
-<div class="cv-by">Gauss's, Ampère's and Faraday's laws, mutual inductance and displacement current</div>
+<div class="cv-by">Maxwell's equations in integral form</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

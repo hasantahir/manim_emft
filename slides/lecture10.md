@@ -33,9 +33,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Antennas II: arrays and cables</h1>
+<h1 class="cv-title">Is the signal current the main source of cable radiation?</h1>
 
-<div class="cv-sub">Lecture 10: dipoles, arrays, common-mode current and the radio link</div>
+<div class="cv-sub">Lecture 10: Antennas II, arrays and cables</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -71,6 +71,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -703,7 +704,13 @@ glow: left
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Is the signal current the main source of cable radiation?** No. The common-mode current is, although it is $25$ times smaller than the signal current.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
@@ -715,7 +722,7 @@ glow: left
 
 <!--
 Clock 0:44 to 0:46 (2 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 The next slide is the summary of all ten lectures.
 -->
 

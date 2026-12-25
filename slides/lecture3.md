@@ -33,9 +33,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Maxwell's equations, Part 2</h1>
+<h1 class="cv-title">Is a circuit diagram always sufficient?</h1>
 
-<div class="cv-sub">Lecture 3: limits of circuit theory, the point form, and phasors</div>
+<div class="cv-sub">Lecture 3: Maxwell's equations in point form</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -72,6 +72,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -773,11 +774,17 @@ glow: left
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Is a circuit diagram always sufficient?** No. It does not show the inductance of a trace, or the change of the fields along it.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
-| Limits of circuit theory | Kirchhoff's voltage law holds for a small and slow circuit. A $15\ \text{cm}$ trace has a reactance of $7.5\ \text{m}\Omega$ at $10\ \text{kHz}$ and $23\ \Omega$ at $30\ \text{MHz}$. At $1\ \text{GHz}$ it needs the field equations. |
+| Limits of circuit theory | Kirchhoff's voltage law holds for a small and slow circuit. A $15\ \text{cm}$ trace has a reactance of $23\ \Omega$ at $30\ \text{MHz}$. |
 | Divergence and curl | $\nabla\cdot\vec{D} = \rho_v$, $\ \nabla\cdot\vec{B} = 0$, <br>$\nabla\times\vec{E} = -\partial\vec{B}/\partial t$, $\ \nabla\times\vec{H} = \vec{J} + \partial\vec{D}/\partial t$ |
 | Phasors and materials | $\nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$. A material is a conductor if $\sigma \gg \omega\varepsilon$ and a dielectric if $\sigma \ll \omega\varepsilon$. |
 
@@ -785,7 +792,7 @@ glow: left
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Return to the opening poll: only at 10 kHz is a plain line a sufficient model.
 Lecture 4 starts from the two curl equations. In them each field produces the other.
 -->
@@ -799,9 +806,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 4: Plane waves in lossless media</div>
+<div class="cv-sub">Lecture 4: Is a large power needed to exceed the emissions limit?</div>
 
-<div class="cv-by">Wave equation, intrinsic impedance, the Poynting vector and radiated power</div>
+<div class="cv-by">Plane waves in lossless media</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

@@ -33,9 +33,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Lossy media and skin depth</h1>
+<h1 class="cv-title">Does an aluminium wall stop every field?</h1>
 
-<div class="cv-sub">Lecture 5: attenuation of a plane wave in tissue, soil and metal</div>
+<div class="cv-sub">Lecture 5: Lossy media and skin depth</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -71,6 +71,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -609,7 +610,13 @@ glow: right
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Does an aluminium wall stop every field?** No. The attenuation depends on the frequency of the field.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
@@ -621,7 +628,7 @@ glow: right
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Ask one student to explain why the same wall attenuates 30 MHz strongly and 50 Hz hardly at all.
 The wall is 64 skin depths thick at 30 MHz.
 -->
@@ -635,9 +642,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 6: Reflection and shielding</div>
+<div class="cv-sub">Lecture 6: Is a metal enclosure a complete shield?</div>
 
-<div class="cv-by">Boundary conditions, reflection coefficients, shielding effectiveness and apertures</div>
+<div class="cv-by">Reflection and shielding</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

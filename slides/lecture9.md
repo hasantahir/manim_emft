@@ -33,9 +33,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">Antennas I: radiation</h1>
+<h1 class="cv-title">Does every current radiate?</h1>
 
-<div class="cv-sub">Lecture 9: the Hertzian dipole, radiated power and the field of a circuit board</div>
+<div class="cv-sub">Lecture 9: Antennas I, radiation</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -72,6 +72,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -835,7 +836,13 @@ glow: left
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Does every current radiate?** No. A steady current does not. A close return current almost cancels the field of a changing one.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
@@ -847,7 +854,7 @@ glow: left
 
 <!--
 Clock 0:48 to 0:49 (1 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 If time allows, ask one student to explain how a board with a current of 10 mA can meet the limit.
 Without a close return, 106 microamperes on this trace reach the limit.
 -->
@@ -861,9 +868,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 10: Antennas II, arrays and cables</div>
+<div class="cv-sub">Lecture 10: Is the signal current the main source of cable radiation?</div>
 
-<div class="cv-by">Half-wave dipole, two-element array, common-mode current, ferrites and the Friis equation</div>
+<div class="cv-by">Antennas II, arrays and cables</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).

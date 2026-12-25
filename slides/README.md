@@ -119,7 +119,7 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
 2. Three parts. Each starts with a **section slide** (`layout: section`, `part: N`, and the name of the part as the title):
    a full page in one of the light University colours with University Blue text. `colour: yellow | pink | cyan | green` in the frontmatter of
    the slide selects it. Each lecture uses three different colours, in an order that changes from lecture to lecture.
-3. **Summary**, one row for each part, and the closing slide with the topic of the next lecture.
+3. **Summary**, with the answer to the question in the title and one row for each part, and the closing slide with the topic of the next lecture.
 4. Slides **after the lecture**: review question, extra examples and videos. They are outside the 50 minutes.
 
 **Whiteboard.** Each lecture has two pieces of board work, marked "On the board" above the title of the slide and listed on the outline
@@ -129,8 +129,10 @@ page for each lecture with the lines, a sketch and the timetable, to take to the
 
 ## Style of the slides
 
-* **Titles name the topic** ("Mutual inductance of two parallel leads", "Exercise: antenna factor"). They are not statements,
-  slogans or rhetorical questions.
+* **The title of a lecture is a question** that can be answered with "no" (Betteridge's law of headlines), in plain words:
+  "Does an aluminium wall stop every field?" The topic is in the line below it, and the summary gives the answer with the reason.
+* **Titles of slides name the topic** ("Mutual inductance of two parallel leads", "Exercise: antenna factor"). They are not statements,
+  slogans or questions.
 * **No panels**: no cards, tiles, tinted boxes, frames or shadows round text or figures. The white background of a clip or a still is
   made transparent (`no-white` filter in `global-bottom.vue`), so it stands directly on the page.
 * **Text is aligned left** and is normal text. No slide shows a single number or sentence in the centre.

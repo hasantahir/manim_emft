@@ -833,7 +833,9 @@ html[data-text="large"] .slidev-layout .rows-ten :is(td, th) { padding-top: 0.2r
 /* What is given and what we look for, before the steps of a derivation */
 .start { margin-top: 0.3rem; margin-bottom: 0.2rem; line-height: 1.45; }
 .start p { margin: 0; }
-/* Summary: one row for each part of the lecture */
+/* Summary: the answer to the question in the title, then one row for each part of the lecture */
+.answer { margin: 0.2rem 0 0.7rem; font-size: 1.24rem; line-height: 1.45; }
+.answer p { margin: 0; }
 html[data-text="large"] .slidev-layout .recap table { font-size: 1.24rem; }
-.slidev-layout .recap td { padding-top: 0.75rem; padding-bottom: 0.75rem; line-height: 1.5; vertical-align: top; }
+.slidev-layout .recap td { padding-top: 0.6rem; padding-bottom: 0.6rem; line-height: 1.5; vertical-align: top; }
 .slidev-layout .recap td:first-child { width: 29%; font-weight: 600; padding-right: 1.4rem; }

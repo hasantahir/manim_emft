@@ -33,9 +33,9 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 Electromagnetic Compatibility</div>
 
-<h1 class="cv-title">The Smith chart and matching</h1>
+<h1 class="cv-title">Does an antenna accept all the power sent to it?</h1>
 
-<div class="cv-sub">Lecture 8: reflection coefficient, impedance on the chart and matching networks</div>
+<div class="cv-sub">Lecture 8: The Smith chart and matching</div>
 
 <div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
 
@@ -71,6 +71,7 @@ After this lecture you will be able to:
 
 <!--
 Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Start with the question in the title of the lecture: ask for a show of hands, and do not give the answer yet. The summary answers it.
 Read the outcomes aloud. The summary at the end returns to them.
 -->
 
@@ -676,19 +677,25 @@ glow: right
 
 # Summary
 
-<div class="recap mt-3">
+<div class="answer">
+
+**Does an antenna accept all the power sent to it?** No. Our antenna reflects $38\%$ of the power if there is no matching network.
+
+</div>
+
+<div class="recap">
 
 | Part | Main result |
 |---|---|
 | The Smith chart | The chart shows the reflection coefficient $\Gamma$ and the impedance $z$ together. The match is at the centre. |
 | Reading and moving | The distance from the centre is $\lvert\Gamma\rvert$. An inductor moves the point up, and a capacitor moves it down. |
-| Matching networks | The antenna reflects $38\%$ of the power at $2.4\ \text{GHz}$. A capacitor of $2\ \text{pF}$ and an inductor of $3.3\ \text{nH}$ next to the antenna remove this reflection. |
+| Matching networks | A capacitor of $2\ \text{pF}$ and an inductor of $3.3\ \text{nH}$, placed next to the antenna, remove the reflection at $2.4\ \text{GHz}$. |
 
 </div>
 
 <!--
 Clock 0:47 to 0:49 (2 min).
-Go through the three rows, then ask which learning outcome needs more practice.
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Ask one student to describe the design in two sentences: which circle first, which circle second?
 The 0 percent holds for ideal components at one frequency.
 The antenna radiates on purpose. Lecture 9 calculates the field that the board radiates without intention.
@@ -703,9 +710,9 @@ chrome: false
 
 <h1 class="cv-title">Next lecture</h1>
 
-<div class="cv-sub">Lecture 9: Antennas I, after Tutorial 2</div>
+<div class="cv-sub">Lecture 9: Does every current radiate?</div>
 
-<div class="cv-by">Vector potential, Hertzian dipole, near and far field, radiation resistance</div>
+<div class="cv-by">Antennas I, radiation, after Tutorial 2</div>
 
 <!--
 Clock 0:49 to 0:50 (1 min).
