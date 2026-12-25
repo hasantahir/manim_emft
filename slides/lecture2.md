@@ -1016,7 +1016,7 @@ Both voltages are still large compared with the $3.3\ \text{V}$ signal.
 <!--
 Not part of the 50 minutes. For students to do after the lecture: two of the designs, step by step.
 Moving the leads four times further apart does not reduce the voltage four times, but 3.7 times, because of the logarithm.
-Ask for ideas before the next slide. Two good answers: keep the return of the motor current next to its lead, or twist the wires.
+Two more designs from the lecture: keep the return of the motor current next to its lead, or twist the wires.
 With the motor return 1 cm behind the lead, the fields of the two currents nearly cancel and 2.2 V becomes 0.34 V. This is the first measure in practice, because it costs nothing.
 -->
 

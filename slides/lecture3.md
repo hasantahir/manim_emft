@@ -1009,7 +1009,7 @@ Not part of the 50 minutes. For students to answer after the video on the curl, 
 Poll first (1 min), then run the demo, then repeat the poll if opinions are divided.
 Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses. Fallback: a phone magnetometer app.
 The field of the Earth (about 50 microtesla) also acts on the needles. At 2 cm from the wire, 5 A gives the same value and 20 A gives 200 microtesla, so keep the compasses close and use a short pulse of the largest current that your supply allows.
-Do not explain in detail why it is zero; the video on the next slide shows it with a test wheel.
+The video on the curl of the field of a wire shows with a test wheel why it is zero.
 -->
 
 ---

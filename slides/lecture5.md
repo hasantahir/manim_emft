@@ -670,7 +670,7 @@ $$\eta_c = \frac{1+j}{\sigma\delta}$$
 <!--
 Clock 0:38 to 0:44 (6 min).
 On the board (6 min): (1) neglect omega epsilon in gamma. Do the square root of j in full: j is e^(j pi/2), so its root is e^(j pi/4) = (1 + j) / sqrt(2). (2) alpha is the real part, and delta is 1/alpha. (3) eta from j omega mu / gamma.
-Then the numbers for copper at 1 MHz, sigma = 5.8e7 S/m: 66 micrometres. Leave the formula for delta on the board; the next two slides use it.
+Then the numbers for copper at 1 MHz, sigma = 5.8e7 S/m: 66 micrometres. Leave the formula for delta on the board; the next slide uses it.
 Line 2 is the main result. Line 3 is the result that Lecture 6 needs: the impedance of a metal is a few milliohms or less, and this mismatch reflects the wave.
 For copper, delta is 66.1 mm divided by the square root of the frequency in hertz.
 The wavelength inside the metal is 2 pi delta. The wave has lost 55 dB after one wavelength.

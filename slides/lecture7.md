@@ -1016,13 +1016,13 @@ $$V = \frac{4V_0}{\pi}\sum_{n\ \text{odd}}\frac{1}{n}\,\sin\frac{n\pi x}{a}\,\fr
 <!--
 Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
 Show all lines at once. Explain only line 2 and the physical meaning on the left; the steps are in the handout.
-A rectangular region has flat sides, so a product of one function of x and one function of y can satisfy the boundary conditions. The images of the last slides do not help here.
+A rectangular region has flat sides, so a product of one function of x and one function of y can satisfy the boundary conditions. The method of images does not help here.
 Why a constant: change x only. The right side does not change, so the left side cannot change either.
 Why sinh and not exp: Y must be zero at the bottom, y = 0. Far below the lid the ratio of the two sinh terms behaves like exp(-n pi d / a), with d the depth below the lid.
 Uniqueness again: the sum satisfies Laplace's equation and all four boundary values, so it is the solution.
 Check: in the centre of a square channel the series gives V0/4. By symmetry this must be so, because four such problems, one for each side, add up to V0 everywhere.
 EMC use: a metal channel that is deeper than it is wide keeps fields out. Honeycomb ventilation panels use the same decay, 27 dB for each width of depth, as long as the cell is much smaller than the wavelength.
-The next slides solve the same channel on a grid.
+The video and the notebook after the closing slide solve the same channel on a grid.
 -->
 
 ---
