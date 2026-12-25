@@ -20,7 +20,7 @@ In Lectures 4 to 8 the notebook is a backup slide after the closing slide, outsi
 ## Run on your own machine
 
 ```sh
-pip install marimo numpy matplotlib
+pip install marimo uv numpy matplotlib
 marimo run notebooks/l5_lossy_wave.py      # app view, code hidden
 marimo edit notebooks/l5_lossy_wave.py     # open the code and change it
 ```

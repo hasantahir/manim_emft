@@ -10,14 +10,14 @@ DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 
 mkdir -p dist
 
 # Live notebooks embedded in L4-L8, T1 and T2. The site keeps one copy in dist/notebooks/
-# (about 40 MB) for all decks; without marimo the slides show their still images.
+# (about 40 MB) for all decks. If the export fails, the slides show their still images
+# and the rest of the site is still built.
 rm -rf dist/notebooks
-if command -v marimo > /dev/null; then
-  sh ../notebooks/build.sh
+if command -v marimo > /dev/null && sh ../notebooks/build.sh; then
   mkdir -p dist/notebooks
   cp -R public/notebooks/*.html public/notebooks/assets public/notebooks/public dist/notebooks/
 else
-  echo "warning: marimo not installed; notebook slides will show their still images only" >&2
+  echo "::warning::Notebook export failed (it needs marimo and uv). The notebook slides show still images only."
 fi
 
 for d in $DECKS; do

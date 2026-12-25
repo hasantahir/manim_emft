@@ -34,10 +34,11 @@ jobs:
           cache-dependency-path: slides/package-lock.json
       - run: npm ci
       # The live notebooks on the slides are exported with marimo (notebooks/build.sh).
+      # marimo needs uv for this export.
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install marimo==0.26.1 numpy matplotlib
+      - run: pip install marimo==0.26.1 uv numpy matplotlib
       # Optional: set repository variable VIDEO_BASE_URL (e.g. a GitHub Release
       # download URL or R2/S3 base URL) in Settings -> Actions -> Variables so
       # the deployed slides stream all 61 animations online.
