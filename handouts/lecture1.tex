@@ -498,6 +498,68 @@ R = \frac{1.72\times10^{-8}\times0.1}{10^{-3}\times35\times10^{-6}} = \SI{49}{m\
 A useful short cut is the \emph{sheet resistance} $\rho/t_c = \SI{0.49}{m\ohm}$ per square: the track is 100 squares long. A steady motor current of \SI{4}{A} produces \SI{200}{mV}, an error of 20 degrees for a sensor with \SI{10}{mV} per degree. The sensor and the motor driver both work correctly. The error is in the layout.
 
 %======================================================================
+\section{Discussion and design}
+
+\subsection{Research example: unintended emission from satellites}
+
+Starlink satellites are designed to transmit between \SI{10.7}{GHz} and \SI{12.7}{GHz}. Di Vruno et al.\ (2023) observed 68 of them with the radio telescope LOFAR, and detected emission from 47 between \SI{110}{MHz} and \SI{188}{MHz}. Its source is the electronics on board, not the transmitter. Narrow lines correspond to field strengths of \SI{24}{dB\micro V/m} to \SI{49}{dB\micro V/m} at a distance of \SI{10}{m}. For equipment in the home, CISPR~32 Class~B allows \SI{30}{dB\micro V/m} at this distance. No emission limit applies to the satellites, because the international radio regulations cover intended transmissions only.
+
+The three elements are the same as in our product: the source is the electronics, the path is radiation, and the receptor is a very sensitive receiver. One line in the data, at \SI{143.05}{MHz}, was not an emission. It was the reflection of a radar in France. A careful search for other explanations is a part of the result.
+
+\subsection{Discussion: a clock with a varying frequency}
+
+Many products vary the frequency of their clock on purpose (Hardin et al., 1994). With a variation of 1\%, the third harmonic of \SI{10}{MHz} is spread over \SI{300}{kHz}. The test receiver has a bandwidth of \SI{120}{kHz}. If the power is spread evenly, the receiver takes only the part $120/300$ of it, and the reading falls by $10\log_{10}(300/120) = \SI{4}{dB}$.
+
+Engineer~A: ``The reading is lower, so the product disturbs other equipment less.'' Engineer~B: ``The radiated power is the same, so the product disturbs as much as before.'' Which statement can you support, and for which receptor?
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Receptor & Bandwidth & Received power \\
+\midrule
+Voice radio & \SI{10}{kHz} & \SI{-15}{dB} on one channel, but on 30 channels \\
+Test receiver & \SI{120}{kHz} & \SI{-4}{dB} \\
+Wide receiver & \SI{1}{MHz} & no change \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Claim, evidence, assumption.} Engineer~A is right for a narrow receiver, and Engineer~B is right for a wide one. The evidence is the ratio of two bandwidths. The assumption is that the power is spread evenly; a real reading also depends on the detector and on the speed of the variation. A complete claim therefore names its receptor.
+
+\textbf{An open question.} The standard uses one bandwidth for every product. It comes from a time when most receptors were broadcast radios. Which receptors does it represent less well today?
+\end{withanswers}
+
+\subsection{Design task: \SI{8}{dB} less at \SI{30}{MHz}}
+
+The clock has a swing of \SI{3.3}{V}, a frequency of \SI{10}{MHz}, a duty cycle $D = 1/2$ and edges of \SI{5}{ns}. The amplitude of line $n$ follows from equation~\eqref{eq:trapcn}:
+\begin{equation}
+2|c_n| = 2VD\left|\frac{\sin(n\pi D)}{n\pi D}\right|\left|\frac{\sin(n\pi\tau_r f_0)}{n\pi\tau_r f_0}\right|.
+\label{eq:line}
+\end{equation}
+For $n=3$ this is \SI{0.67}{V}. \textbf{Change the clock so that this line falls by at least \SI{8}{dB}.} Write down the quantity that you change, the new level, one disadvantage, and what you would measure first. Then compare your design with these examples.
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Change & Line at \SI{30}{MHz} & Disadvantage \\
+\midrule
+Edges of \SI{20}{ns} & \SI{-5.6}{dB} & less time for the logic \\
+\SI{1.8}{V} instead of \SI{3.3}{V} & \SI{-5.3}{dB} & less margin against noise \\
+Both & \SI{-11}{dB} & both \\
+$D = 1/3$ & zero & new lines at 20 and \SI{40}{MHz} \\
+\SI{9.9}{MHz} & moves to \SI{29.7}{MHz} & the field is as large as before \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the formula shows.} A factor can be made small, or it can be made zero. With $D = 1/3$ the factor $\sin(3\pi D)$ vanishes. The result is sensitive: with $D = 0.34$ the reduction is \SI{24}{dB}. The wave is no longer symmetrical, so even harmonics appear. The line at \SI{40}{MHz} is then only \SI{4}{dB} below the old line at \SI{30}{MHz}.
+
+\textbf{What the formula does not show.} The radiated test starts at \SI{30}{MHz}. A \SI{9.9}{MHz} clock therefore passes, although nothing has changed for a receptor at \SI{29.7}{MHz}. The rule is met, and its purpose is not. Would you accept this design, and what would you write in the report?
+\end{withanswers}
+
+%======================================================================
 \section{Summary}
 
 \begin{keyresult}[What to remember]
@@ -521,6 +583,8 @@ Think about each question before you read the comment. A few sentences in your o
 \reflect{Which information does the scan not contain?}{It gives the frequency and the size of the field, not its path out of the product. The peak at \SI{30}{MHz} could come through the wall, through the slot, from the board or from a cable. It is useful to write down these paths before any change, and to calculate them one at a time. The course uses this method.}
 
 \reflect{Where is a change cheapest?}{At the source and at the layout stage. A slower clock edge costs almost nothing and helps every path at once. A shield or a ferrite that is added later costs money for every unit produced. Think of a product that you know: which of the four coupling paths could be reduced at the design stage?}
+
+\reflect{Which of your designs for the clock would you defend, and against which objection?}{Give the claim, the calculation and the assumption, and then the strongest objection that a colleague could make. For design~3: ``The formula gives \SI{11}{dB}. I assume that the logic still works at \SI{1.8}{V} with slow edges. You may object that the timing margin is smaller. I would measure it at the highest temperature before I decide.''}
 
 \plainsection{Exam practice}
 \examintro
@@ -579,6 +643,12 @@ The two capacitors then form a divider, so the peak is at most $3.3\times2/20 = 
   \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Chapter~1.
   \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Chapter~1.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}, Pearson: Chapter~1 for a review of phasors and complex numbers.
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item F.~Di~Vruno et al., ``Unintended electromagnetic radiation from Starlink satellites detected with LOFAR between 110 and 188 MHz'', \emph{Astronomy \& Astrophysics} \textbf{676}, A75 (2023), arXiv:2307.02316.
+  \item C.~G.~Bassa et al., ``Bright unintended electromagnetic radiation from second-generation Starlink satellites'', \emph{Astronomy \& Astrophysics} \textbf{689} (2024), arXiv:2409.11767.
+  \item K.~B.~Hardin, J.~T.~Fessler and D.~R.~Bush, ``Spread spectrum clock generation for the reduction of radiated emissions'', \emph{IEEE International Symposium on EMC}, 227--231 (1994).
 \end{itemize}
 
 \begin{problems}

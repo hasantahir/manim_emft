@@ -421,6 +421,57 @@ Always calculate $\sigma/\omega\eps$ first. The formula $\delta = 1/\sqrt{\pi f\
 \end{pitfall}
 
 %======================================================================
+\section{Discussion and design}
+
+\subsection{Discussion: the frequency for an implant}
+
+An implant lies \SI{5}{cm} deep and receives its power from outside, with a coil of only \SI{2}{mm}. Five centimetres of muscle take \SI{2}{dB} at \SI{10}{MHz} and \SI{14}{dB} at \SI{1.6}{GHz}. The voltage in the coil is $V = 2\pi f B A$. Engineer~A: ``Tissue absorbs less at a low frequency. Stay below \SI{10}{MHz}.'' Engineer~B: ``A small coil gives almost no voltage at a low frequency. Go above \SI{1}{GHz}.'' Which statement can you support? Which quantity do both engineers leave out?
+
+\begin{withanswers}
+From \SI{10}{MHz} to \SI{1.6}{GHz} the voltage rises by $20\log_{10}160 = \SI{44}{dB}$ for the same $B$, and the tissue takes \SI{12}{dB} more. This supports engineer~B, but it is not complete. The limit on heating of the body decides how strong $B$ may be, and this limit also depends on the frequency. The size of the source, the spreading of the wave and the resistance of the coil are missing too.
+
+For many years the first statement was the usual one. Poon, O'Driscoll and Meng (2010) calculated the complete fields, and found that the best frequency for a small receiving coil lies in the gigahertz range. For a large coil near the skin a low frequency is still a good choice.
+
+\textbf{In research.} Ho et al.\ (2014) sent \SI{0.5}{W} at \SI{1.6}{GHz} from a flat source of $6\times\SI{6}{cm}$. A coil of \SI{2}{mm} at the heart, \SI{5}{cm} away, received \SI{195}{\uW}, and the heating stayed below the limit for exposure. This is a loss of \SI{34}{dB}. The \SI{4}{cm} of tissue on the path account for about \SI{11}{dB}. The remainder is mainly geometry: the wave spreads, and a coil of \SI{2}{mm} takes only a small part of the energy that passes. The power is therefore limited by the size of the coil more than by the tissue. A correction to this paper was published in 2023 (\emph{PNAS} \textbf{120}, e2308664120). Read it before you use more numbers from the paper.
+\end{withanswers}
+
+\subsection{Design task: a radio link to a sensor in the body}
+
+A sensor lies \SI{10}{cm} deep in muscle and sends its data at \SI{2.4}{GHz}. The tissue takes \SI{38}{dB}. \textbf{Change the link} so that the tissue takes less than \SI{20}{dB}. The loss is $8.69\,\alpha d$, with these values of $\alpha$ from the tissue data of Gabriel et al.:
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\alpha$ in Np/m & \SI{13.6}{MHz} & \SI{403}{MHz} & \SI{2.4}{GHz} \\
+\midrule
+Muscle & 5 & 19 & 44 \\
+Fat & 1 & 3 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Change & Loss in tissue & Disadvantage \\
+\midrule
+\SI{403}{MHz}, the band for implants & \SI{17}{dB} & longer antenna, less data per second \\
+\SI{13.6}{MHz}, coupled coils & \SI{5}{dB} & near field falls quickly with distance \\
+Sensor at a depth of \SI{5}{cm} & \SI{19}{dB} & perhaps not the place that matters \\
+\SI{3}{cm} of muscle and \SI{7}{cm} of fat & \SI{17}{dB} & different for every person \\
+Thin wire to \SI{1}{cm} below the skin & \SI{4}{dB} & also an antenna for other fields \\
+Ultrasound at \SI{1}{MHz} & about \SI{10}{dB} & needs contact with the skin \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the formula shows.} In $\alpha\approx\sigma\eta/2$ the conductivity decides. From \SI{2.4}{GHz} to \SI{403}{MHz} it falls from 1.7 to \SI{0.8}{S/m}, and $\alpha$ falls with it. Reflection at the skin and spreading come in addition, for every design. The value for ultrasound uses about \SI{1}{dB} for each centimetre and megahertz, which is usual for soft tissue.
+
+\textbf{To think about.} A large loss can also be an advantage. A signal that does not leave the body disturbs no other implant, and a stranger cannot read it easily.
+\end{withanswers}
+
+%======================================================================
 \section{Summary}
 
 \begin{keyresult}[What to remember]
@@ -442,6 +493,8 @@ Always calculate $\sigma/\omega\eps$ first. The formula $\delta = 1/\sqrt{\pi f\
 \reflect{The formula gives 560 dB. How should this number be interpreted?}{Compare it with what can be measured, about \SI{100}{dB} to \SI{150}{dB}, and conclude that the transmission through the metal is negligible. A result far outside the measurable range is a reason to look at the assumptions: an infinite, continuous sheet. The assumption that holds least well sets the real result.}
 
 \reflect{Which everyday observations can be explained with this lecture?}{Three examples: a magnet falls slowly in a copper tube, although copper is not magnetic; at \SI{50}{Hz} a wave in copper moves at about \SI{3}{m/s}, the speed of a jogger; kitchen foil stops a phone signal but not the field of a transformer.}
+
+\reflect{In the discussion each engineer had a correct number. Why was that not enough?}{A correct number supports a claim only when it is the number that decides. Ask which quantity is the largest, and which quantity is missing. Then apply the same two questions to the last design decision that you made in a project.}
 
 \plainsection{Exam practice}
 \examintro
@@ -499,6 +552,12 @@ $\theta_\eta = \frac12\arctan0.628 = 16^\circ$. The magnetic field lags the elec
   \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~3.3 and 4.2.1.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~7.4--7.6 (lossy media, skin depth, current flow in a good conductor).
   \item D.~M.~Pozar, \emph{Microwave Engineering}: Section~1.7 (surface resistance and conductor loss).
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item J.~S.~Ho, A.~J.~Yeh, E.~Neofytou, S.~Kim, Y.~Tanabe, B.~Patlolla, R.~E.~Beygui and A.~S.~Y.~Poon, ``Wireless power transfer to deep-tissue microimplants'', \emph{Proceedings of the National Academy of Sciences} \textbf{111}, 7974--7979 (2014), doi:10.1073/pnas.1403002111.
+  \item A.~S.~Y.~Poon, S.~O'Driscoll and T.~H.~Meng, ``Optimal frequency for wireless power transmission into dispersive tissue'', \emph{IEEE Transactions on Antennas and Propagation} \textbf{58}, 1739--1750 (2010).
+  \item S.~Gabriel, R.~W.~Lau and C.~Gabriel, ``The dielectric properties of biological tissues: III. Parametric models for the dielectric spectrum of tissues'', \emph{Physics in Medicine and Biology} \textbf{41}, 2271--2293 (1996).
 \end{itemize}
 
 \begin{problems}

@@ -10,9 +10,9 @@ text: large
 lectureTag: 'ENG3023 · Lecture 2'
 parts: ["Gauss's laws", "Induction between cables", "Displacement current"]
 topics:
-  - ["electric field of a line charge", "shielding of electric and magnetic fields"]
-  - ["magnetic field of a straight wire", "Faraday's law", "mutual inductance of two parallel leads", "twisted pair"]
-  - ["Ampère's law for a charging capacitor"]
+  - ["Gauss's laws for the electric and the magnetic field", "shielding of electric and magnetic fields"]
+  - ["magnetic field of a straight wire", "Faraday's law", "mutual inductance of two parallel leads", "design of a quieter sensor lead", "twisted pair"]
+  - ["Ampère's law for a charging capacitor", "the source of the magnetic field in the gap"]
 board: "the magnetic field of a wire, and the mutual inductance of two leads."
 highlighter: shiki
 colorSchema: auto
@@ -41,13 +41,14 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the voltage that the motor lead induces in the sensor lead.
-- 0:00 to 0:05  Learning outcomes, outline and introduction.
-- 0:05 to 0:12  Part 1, Gauss's laws: Electric field of a line charge; shielding of electric and magnetic fields.
-- 0:12 to 0:43  Part 2, Induction between cables: Magnetic field of a straight wire; Faraday's law; mutual inductance of two parallel leads; twisted pair.
-- 0:43 to 0:49  Part 3, Displacement current: Ampère's law for a charging capacitor.
+- 0:00 to 0:04  Learning outcomes, outline and introduction.
+- 0:04 to 0:08  Part 1, Gauss's laws: Gauss's laws for the electric and the magnetic field; shielding of electric and magnetic fields.
+- 0:08 to 0:39  Part 2, Induction between cables: Magnetic field of a straight wire; Faraday's law; mutual inductance of two parallel leads; design of a quieter sensor lead; twisted pair.
+- 0:39 to 0:49  Part 3, Displacement current: Ampère's law for a charging capacitor; the source of the magnetic field in the gap.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the magnetic field of a wire, and the mutual inductance of two leads. The sheet "Board notes" has the lines to write.
-If time runs short, show only the result of the 400 kV derivation and leave the steps for reading. All steps are in the handout.
+Two parts have no single answer: the design of the sensor lead, and the discussion of the field in the gap. Let students speak first, and ask for the calculation or the evidence behind each statement.
+If time runs short, shorten the comparison of designs. The table is also in the handout.
 -->
 
 ---
@@ -62,10 +63,10 @@ After this lecture you will be able to:
 
 <div class="outcomes">
 
-- Use Gauss's law to calculate the electric field of a line charge
 - Use Ampère's law to calculate the magnetic field of a straight wire
 - Calculate the mutual inductance of two parallel leads and the induced voltage
-- Explain why Ampère's law needs the displacement current
+- Design a sensor lead for a required induced voltage, and state the assumptions
+- Explain why Ampère's law needs the displacement current, and discuss what an equation says about cause
 
 </div>
 
@@ -116,7 +117,7 @@ The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. No component 
 </div>
 
 <!--
-Clock 0:01 to 0:04 (3 min).
+Clock 0:01 to 0:03 (2 min).
 Recall from Lecture 1: this is path 3, magnetic coupling, and it is an immunity topic inside our own product.
 Poll by show of hands and write the numbers on the board. Do not click yet; the calculation on the board gives the answer.
 The two leads run side by side because they leave the enclosure at the same place. The sensor signal is 3.3 V.
@@ -151,7 +152,7 @@ The example uses Ampère's law and Faraday's law.
 </div>
 
 <!--
-Clock 0:04 to 0:05 (1 min).
+Clock 0:03 to 0:04 (1 min).
 Do not go through the table line by line. They met these laws in second year.
 Point to the two laws that the example needs: the motor current makes a magnetic field (Ampère), and the changing flux makes a voltage (Faraday).
 Colours are the same in every lecture: electric field red, magnetic field blue.
@@ -195,77 +196,11 @@ With enough symmetry, we can solve for the field.
 </div>
 
 <!--
-Clock 0:05 to 0:07 (2 min).
+Clock 0:04 to 0:06 (2 min).
 The clip loops, so talk over it. The law is always true, whatever the shape of the surface. It helps us to find E only when the charge has enough symmetry to make |D| constant on the surface we choose.
 Charges outside send as many lines in as out, so they add no net flux.
+The field of a line charge, with every step, is after the closing slide and in the handout.
 Reading: Paul et al. (3rd ed.) App. B, sections B.2.1 to B.2.3, pp. 701 to 718.
--->
-
----
-part: 1
-glow: left
-clicks: 4
----
-
-<div class="eyebrow">Gauss's laws · A 400 kV line, 10 m above the ground</div>
-
-# Example: electric field of a line charge
-
-<div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
-<div>
-<img :src="'figures/lecture2/line-charge.svg'" class="fig" style="height: 235px" alt="An infinite horizontal line charge rho_l at height d = 10 m above ground, surrounded by a coaxial teal Gaussian cylinder of length L and radius r with radial red E vectors.">
-</div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
-
-$$\vec{E} = \hat{r}\,E_r(r)$$
-
-</div>
-<div class="dwhy">
-
-**1. Symmetry:** the field is radial, and equal on a cylinder
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$\varepsilon_0 E_r\,(2\pi r L) = \rho_l L$$
-
-</div>
-<div class="dwhy">
-
-**2. Gauss:** only the curved wall counts, and $L$ cancels
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$E_r = \frac{\rho_l}{2\pi\varepsilon_0 r}$$
-
-</div>
-<div class="dwhy">
-
-**3. Solve:** the unit is $\text{V/m}$
-
-</div>
-</div>
-</div>
-</div>
-
-<div v-click="4" class="dcheck mt-3">
-
-**Below the line:** with $\rho_l = 1.8\ \mu\text{C/m}$, $E = 3.2\ \text{kV/m}$. The ground doubles this value (Lecture 7).
-
-</div>
-
-<!--
-Clock 0:07 to 0:10 (3 min).
-Two habits to point out. First, L was our own choice, so it must cancel; if it does not, check the algebra. Second, we ignored the ground, and we said so. Lecture 7 adds it with an image charge and the field doubles to about 6.5 kV/m.
-On the end caps E is parallel to the surface, so no flux passes through them.
-For comparison, the ICNIRP reference level for the public at 50 Hz is 5 kV/m. Real lines have three phases whose fields partly cancel, so the measured field is lower than this single-phase estimate.
 -->
 
 ---
@@ -322,7 +257,7 @@ A foil round the sensor lead does not stop the magnetic field of the motor curre
 </div>
 
 <!--
-Clock 0:10 to 0:12 (2 min).
+Clock 0:06 to 0:08 (2 min).
 Poll by show of hands. The two right-hand sides give the hint. The answer is for low frequency.
 The zero on the right-hand side is the whole reason: there is no magnetic charge for a line to end on.
 Example: an aluminium box blocks the electric field of a mains transformer, but its 50 Hz magnetic field passes straight through. Lecture 6 calculates this case.
@@ -404,46 +339,11 @@ $$H_\phi = \frac{I}{2\pi r}, \qquad B_\phi = \frac{\mu_0 I}{2\pi r}$$
 </div>
 
 <!--
-Clock 0:12 to 0:16 (4 min).
+Clock 0:08 to 0:12 (4 min).
 On the board (4 min): draw the wire end-on with a circle of radius r. Write the integral of H round the circle, H_phi times 2 pi r = I, then B = mu0 I / (2 pi r).
 Put in the numbers: 20 A at 5 cm gives 80 microtesla. Leave the result on the board; the mutual inductance starts from it. Click after each line, or show all lines at the end.
 Same method as Gauss: choose a path on which the unknown field is parallel and constant, take it out of the integral, then check the units.
 The path in the clip changes its shape and its angle, and the circulation of H stays equal to I. The next slide explains why.
--->
-
----
-part: 2
-glow: right
----
-
-<div class="eyebrow">Induction between cables</div>
-
-# Closed paths around a wire
-
-<div class="mt-1">
-<img :src="'figures/lecture2/closed-paths.svg'" class="fig" style="height: 215px" alt="View along a wire that carries current I towards the viewer, with blue circular lines of the magnetic field. Three dashed closed paths. A circle round the wire: the integral of H is I. An irregular path round the wire: the integral is also I. An irregular path beside the wire that does not enclose it: the integral is zero.">
-</div>
-
-<div class="grid grid-cols-2 gap-11 mt-4">
-<div>
-
-$$\vec{H}\cdot d\vec{l} = \frac{I}{2\pi r}\,r\,d\phi = \frac{I}{2\pi}\,d\phi$$
-
-The distance cancels. Only the **angle round the wire** counts.
-
-</div>
-<div>
-
-**In the laboratory:** a clamp-on current probe measures the total current of a cable, wherever the cable lies in the ring.
-
-</div>
-</div>
-
-<!--
-Clock 0:16 to 0:18 (2 min).
-Point to the three paths in turn. In the third one, the part of the path near the wire is short and in a strong field, the part further away is long and in a weak field, and the two contributions have opposite signs. A result of zero does not mean that H is zero on the path.
-Ask: what does the integral give round a pair of wires with currents I and minus I? Zero, although H is not zero between the wires. This is why a probe round a whole cable measures only the common-mode current (Lecture 10).
-A real probe is a ferrite ring with a winding.
 -->
 
 ---
@@ -468,7 +368,7 @@ When is the voltage largest: when the flux is largest, or when it **changes fast
 Then the loop becomes half as large.
 
 <!--
-Clock 0:18 to 0:20 (2 min).
+Clock 0:12 to 0:14 (2 min).
 Play once without talking, then ask the question again. The voltage peaks when the flux passes through zero, a quarter of a period later.
 The minus sign is Lenz's law: the induced current opposes the change in flux.
 For flux BA sin(wt) the peak voltage is wBA, so the coupling grows in proportion to frequency and to loop area.
@@ -518,7 +418,7 @@ The flux changes faster, so the peak rises. The area of the first half is $\int 
 </div>
 
 <!--
-Clock 0:20 to 0:26 (6 min).
+Clock 0:14 to 0:19 (5 min).
 Poll first (1 min). If 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. Then drop the magnet twice.
 Kit: coil of a few hundred turns on a clear tube, neodymium magnet, oscilloscope on single shot with its area measurement switched on. Magnets pinch: keep them away from phones and cards.
 The pulse has two halves of opposite sign, because the flux rises and then falls. Over the whole pulse the two areas cancel, so set the area measurement to the first half only.
@@ -551,7 +451,7 @@ The next slide calculates $M$ for our two leads.
 </div>
 
 <!--
-Clock 0:26 to 0:28 (2 min).
+Clock 0:19 to 0:21 (2 min).
 Follow the cursor: the current rises, the voltage is there; the current is constant, the voltage is zero; the current falls, the voltage has the other sign.
 The figure shows a question mark at the voltage. Its value is the result of the next slide.
 Compare with the magnet: a faster change gives a larger peak.
@@ -623,8 +523,8 @@ $v = 54.7\ \text{nH} \times 40\ \text{A}/\mu\text{s} =$ **2.2 V**, compared with
 </div>
 
 <!--
-Clock 0:28 to 0:37 (9 min).
-On the board (9 min). The figure stays on the screen while you write.
+Clock 0:21 to 0:29 (8 min).
+On the board (8 min). The figure stays on the screen while you write.
 (1) Flux through one strip: B times l dr, with B from the wire on the board. (2) The integral from d to d + w, which gives the logarithm. (3) Read off M and put in the numbers: 54.7 nH. (4) v = M dI/dt = 2.2 V.
 Give students half a minute to calculate the last line before you write it. Click after each line, or show all lines at the end.
 This is the main calculation of the lecture, so take it step by step.
@@ -636,49 +536,102 @@ Go back to the poll: the answer is volts, because 40 amperes per microsecond is 
 
 ---
 part: 2
-glow: right
-clicks: 1
+glow: left
 class: task
 ---
 
-<div class="eyebrow">Induction between cables · In pairs, 3 minutes</div>
+<div class="eyebrow">Induction between cables · Design, in pairs, 4 minutes</div>
 
-# Exercise: reducing the induced voltage
+# Design task: a quieter sensor lead
 
-<div class="grid grid-cols-[1fr_1.3fr] gap-10 mt-4 items-start">
-<div class="try" text-lg>
+<div class="grid grid-cols-[1.12fr_1fr] gap-11 mt-4 items-start">
+<div text-lg>
+
+The motor lead induces $2.2\ \text{V}$ in the sensor lead. The sensor resolves $10\ \text{mV}$.
+
+**Change the installation** so that the induced voltage is below $10\ \text{mV}$. This is a factor of $220$, or $47\ \text{dB}$.
 
 $$|v| = \frac{\mu_0\ell}{2\pi}\ln\!\left(1+\frac{w}{d}\right)\frac{dI}{dt}$$
 
-**Find the new voltage** when we
-
-**1.** move the leads from $5$ to $20\ \text{cm}$ apart
-
-**2.** slow the edge from $0.5$ to $2\ \mu\text{s}$
-
-Name one disadvantage of each change.
+$\ell = 1.5\ \text{m}$, $w = 1\ \text{cm}$, $d = 5\ \text{cm}$, and $20\ \text{A}$ switch in $0.5\ \mu\text{s}$.
 
 </div>
-<div v-click="1">
+<div class="try" text-lg>
 
-| | New voltage | Disadvantage |
-|---|---|---|
-| **Spacing** | ${2.2 \times \dfrac{\ln 1.05}{\ln 1.2} = 0.59\ \text{V}}$ | More space |
-| **Edge** | ${2.2 \times \dfrac{0.5}{2} = 0.55\ \text{V}}$ | More heat in the driver |
+**Write down**
 
-<div class="mt-5">
+**1.** a sketch of the leads
 
-Both voltages are still large compared with the $3.3\ \text{V}$ signal.
+**2.** the voltage that you calculate
+
+**3.** one disadvantage
+
+**4.** the assumption that you would test first
+
+<div class="mt-6">
+
+**Three ways to begin:** change one quantity in the formula, add a second field that cancels the first, or remove the loop.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:37 to 0:41 (4 min): 3 in pairs, 1 together.
-Moving the leads four times further apart does not reduce the voltage four times, but 3.7 times, because of the logarithm.
-Ask for ideas before the next slide. Two good answers: keep the return of the motor current next to its lead, or twist the wires.
-With the motor return 1 cm behind the lead, the fields of the two currents nearly cancel and 2.2 V becomes 0.34 V. This is the first measure in practice, because it costs nothing.
+Clock 0:29 to 0:34 (5 min): 1 to explain, 4 in pairs.
+There is no single answer. Accept any design that has a calculation or a clear reason.
+Moving the leads or slowing the edge gives a factor of about four each. Students soon see that one change is not enough. Let them find this themselves.
+Walk round and look for designs that differ. Choose three for the board: one that changes a quantity in the formula, one that uses cancellation, and one that has no loop.
+If a pair is stuck: where does the motor current return? Can this current help?
+-->
+
+---
+part: 2
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">Induction between cables</div>
+
+# Comparison of designs
+
+<div class="rows-ten mt-3">
+
+| | Change | Induced voltage | Disadvantage |
+|---|---|---|---|
+| **1** | $20\ \text{cm}$ between the leads instead of $5\ \text{cm}$ | $590\ \text{mV}$ | More space |
+| **2** | Edge of $2\ \mu\text{s}$ instead of $0.5\ \mu\text{s}$ | $550\ \text{mV}$ | More heat in the driver |
+| **3** | Motor return $1\ \text{cm}$ behind its supply lead | $340\ \text{mV}$ | A different cable |
+| **4** | Sensor lead twisted | $22$ to $220\ \text{mV}$ | Depends on the quality of the twist |
+| **5** | Designs 2, 3 and 4 together | $1$ to $8\ \text{mV}$ | More heat in the driver |
+| **6** | Digital signal on an optical fibre | No loop | A converter at the sensor |
+
+</div>
+
+<div v-click="1" class="mt-3" text-lg>
+
+**From the formula:** the factors multiply. No single change gives $220$, but three changes together do.
+
+</div>
+<div v-click="2" class="mt-2" text-lg>
+
+**In research:** a brain scanner that can be worn uses cancellation. Coils beside the person make an opposite field, and $22\ \text{nT}$ in the room become $0.44\ \text{nT}$.
+
+</div>
+
+<div class="footnote mt-2">
+
+E. Boto et al., *Nature* 555, 657 (2018)
+
+</div>
+
+<!--
+Clock 0:34 to 0:37 (3 min).
+Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
+Design 3: the flux of the return current is subtracted, (3 x 10^-7)(ln 6/5 - ln 7/6) = 8.5 nH, so 0.34 V. Design 4 uses the same idea on the side of the receptor. The next slide shows how.
+Design 5: 338 mV / 4 = 85 mV, and 20 to 40 dB less for the twist.
+Second click: the scanner measures fields of the brain, which are about a hundred million times smaller than the field of the Earth. A shielded room does most of the work. Four sensors near the head measure the field that remains, and a controller sets the current in the coils so that they make an equal and opposite field, a factor of 50. The person can move, drink and play a ball game during the measurement. The group is at the University of Nottingham and University College London.
+Compare: design 3 cancels with the current that is already there, and the scanner cancels with a measured, controlled current. When does the second method fail? When the disturbance changes faster than the controller.
+Ask for one sentence of reflection: which part of your design came from the formula, and which part did not?
 -->
 
 ---
@@ -706,7 +659,7 @@ Neighbouring half-turns see the flux in **opposite directions**.
 </div>
 
 <!--
-Clock 0:41 to 0:43 (2 min).
+Clock 0:37 to 0:39 (2 min).
 First the straight pair: every part of the loop adds a voltage with the same sign. Then click to twist the wires.
 The flux still points the same way. What changes is which wire is on top, so the sign of the voltage changes from one half-turn to the next.
 Twisting also works at low frequency, where thin screens do not.
@@ -781,10 +734,95 @@ $$\oint_C \vec{H}\cdot d\vec{l} = \int_S \left(\vec{J} + \frac{\partial\vec{D}}{
 </div>
 
 <!--
-Clock 0:43 to 0:47 (4 min).
+Clock 0:39 to 0:42 (3 min).
 Relevance to EMC: a cable that ends in the air still carries current at high frequency, because the displacement current completes the circuit. That is how the USB cable radiates in Lecture 10.
 Units: C per square metre per second is A per square metre.
 History: Maxwell added this term in 1861 and 1862, from a mechanical model of the medium, before any experiment showed it. The argument on the slide is the modern one. Hertz demonstrated the waves in 1887 and 1888.
+-->
+
+---
+part: 3
+glow: right
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Displacement current · In pairs, 3 minutes</div>
+
+# Discussion: the magnetic field in the gap
+
+<div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-start">
+<div>
+<img :src="'figures/lecture2/gap-field.svg'" class="fig" style="height: 188px" alt="A charging capacitor with two round plates of radius 10 centimetres. A current of 1 ampere flows in the wire. In the gap the electric flux density changes, and a closed path C of radius 5 centimetres lies between the plates.">
+<div class="mt-3" text-lg>
+
+**1.** The flux of $\vec{D}$ is spread evenly between the plates. Calculate $B$ on the path $C$.
+
+<div v-click="1" class="ans">
+
+$$B = \frac{\mu_0\,(I/4)}{2\pi(0.05\ \text{m})} = 1\ \mu\text{T}$$
+
+</div>
+</div>
+</div>
+<div text-lg>
+
+**2.** No charge crosses the gap, but there is a magnetic field. Two physicists explain it.
+
+**Physicist A:** The changing electric field in the gap produces the magnetic field.
+
+**Physicist B:** The currents in the wires and in the plates produce it. The Biot–Savart law for these currents gives the same $1\ \mu\text{T}$.
+
+Which statement can you support? Write your **claim**, the **evidence**, and an **experiment** that could decide.
+
+</div>
+</div>
+
+<div class="footnote mt-2">
+
+A. P. French and J. R. Tessman, *Am. J. Phys.* 31, 201 (1963)
+
+</div>
+
+<!--
+Clock 0:42 to 0:46 (4 min): 3 in pairs, 1 to collect the claims.
+Click after about one minute. A quarter of the plate area lies inside C, so a quarter of the current: 0.25 A.
+Collect one argument for each statement before the next slide. Ask for the evidence, not for a vote. A useful question for both sides: "what would you measure?"
+Students who need a start: do the two calculations predict different numbers?
+The Biot-Savart result holds while the field changes slowly, so that the delay across the capacitor does not matter.
+-->
+
+---
+part: 3
+glow: left
+clicks: 1
+---
+
+<div class="eyebrow">Displacement current · Discussion</div>
+
+# What the equation says about cause
+
+<div class="mt-5" text-lg>
+
+$$\oint_C \vec{H}\cdot d\vec{l} \;=\; \int_S\left(\vec{J} + \frac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$$
+
+Both calculations give the same field, so **no measurement of this field can decide** between the two statements.
+
+The equation says that the two sides are **equal at the same time**. It does not say which side is the cause. Both physicists can use it, and both predict the correct number.
+
+<div v-click="1" class="mt-5">
+
+**Open point:** engineers still say that the changing field “produces” the other field, and the word is useful for a wave far from any current. When does a choice of words matter in engineering, and when does it not?
+
+</div>
+</div>
+
+<!--
+Clock 0:46 to 0:48 (2 min).
+Return to both statements. The calculation supports both predictions. The difference is in the word "produces", and this is a question about language and cause, not about the number.
+The debate is real. It has run in the physics teaching journals since the 1960s, and new papers still appear (arXiv:2311.15877 reviews it).
+A further argument for Physicist B: the general solution of Maxwell's equations contains only charges and currents as sources, at an earlier time. A further argument for Physicist A: far from its source a wave continues when the source is off, and the local equations are all that a receiver can know.
+For our work, the term is needed in the equation whatever we call it. Lecture 4 uses it to find the wave.
 -->
 
 ---
@@ -807,13 +845,13 @@ glow: left
 | Part | Main result |
 |---|---|
 | Gauss's laws | At low frequency, a grounded aluminium sheet stops an electric field, but not a magnetic field. |
-| Induction between cables | $B = \mu_0 I/(2\pi r)$ and $v = M\,dI/dt$. The motor lead induces $2.2\ \text{V}$ in the straight sensor lead, and $0.2\ \text{V}$ or less in a twisted one. |
-| Displacement current | A changing electric flux, $\partial\vec{D}/\partial t$, acts like a current in Ampère's law. |
+| Induction between cables | $B = \mu_0 I/(2\pi r)$ and $v = M\,dI/dt$. The motor lead induces $2.2\ \text{V}$ in the sensor lead. Three changes together reduce it below $10\ \text{mV}$. |
+| Displacement current | A changing electric flux, $\partial\vec{D}/\partial t$, is needed in Ampère's law beside the current. The law is an equality, not a statement about cause. |
 
 </div>
 
 <!--
-Clock 0:47 to 0:49 (2 min).
+Clock 0:48 to 0:49 (1 min).
 Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 Go back to the poll at the start and ask one student to explain the calculation in two steps: Ampère, then Faraday.
 A circuit diagram does not show the mutual inductance. Lecture 3 continues from this point.
@@ -835,6 +873,151 @@ chrome: false
 <!--
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+glow: left
+clicks: 4
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Example: electric field of a line charge
+
+<div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
+<div>
+<img :src="'figures/lecture2/line-charge.svg'" class="fig" style="height: 235px" alt="An infinite horizontal line charge rho_l at height d = 10 m above ground, surrounded by a coaxial teal Gaussian cylinder of length L and radius r with radial red E vectors.">
+</div>
+<div class="deriv stack">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\vec{E} = \hat{r}\,E_r(r)$$
+
+</div>
+<div class="dwhy">
+
+**1. Symmetry:** the field is radial, and equal on a cylinder
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\varepsilon_0 E_r\,(2\pi r L) = \rho_l L$$
+
+</div>
+<div class="dwhy">
+
+**2. Gauss:** only the curved wall counts, and $L$ cancels
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$E_r = \frac{\rho_l}{2\pi\varepsilon_0 r}$$
+
+</div>
+<div class="dwhy">
+
+**3. Solve:** the unit is $\text{V/m}$
+
+</div>
+</div>
+</div>
+</div>
+
+<div v-click="4" class="dcheck mt-3">
+
+**Below the line:** with $\rho_l = 1.8\ \mu\text{C/m}$, $E = 3.2\ \text{kV/m}$. The ground doubles this value (Lecture 7).
+
+</div>
+
+<!--
+Not part of the 50 minutes. For students to do after the lecture. The handout has the same steps.
+Two habits to point out. First, L was our own choice, so it must cancel; if it does not, check the algebra. Second, we ignored the ground, and we said so. Lecture 7 adds it with an image charge and the field doubles to about 6.5 kV/m.
+On the end caps E is parallel to the surface, so no flux passes through them.
+For comparison, the ICNIRP reference level for the public at 50 Hz is 5 kV/m. Real lines have three phases whose fields partly cancel, so the measured field is lower than this single-phase estimate.
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Closed paths around a wire
+
+<div class="mt-1">
+<img :src="'figures/lecture2/closed-paths.svg'" class="fig" style="height: 215px" alt="View along a wire that carries current I towards the viewer, with blue circular lines of the magnetic field. Three dashed closed paths. A circle round the wire: the integral of H is I. An irregular path round the wire: the integral is also I. An irregular path beside the wire that does not enclose it: the integral is zero.">
+</div>
+
+<div class="grid grid-cols-2 gap-11 mt-4">
+<div>
+
+$$\vec{H}\cdot d\vec{l} = \frac{I}{2\pi r}\,r\,d\phi = \frac{I}{2\pi}\,d\phi$$
+
+The distance cancels. Only the **angle round the wire** counts.
+
+</div>
+<div>
+
+**In the laboratory:** a clamp-on current probe measures the total current of a cable, wherever the cable lies in the ring.
+
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. For students to read. Lecture 10 uses the current probe.
+Point to the three paths in turn. In the third one, the part of the path near the wire is short and in a strong field, the part further away is long and in a weak field, and the two contributions have opposite signs. A result of zero does not mean that H is zero on the path.
+Ask: what does the integral give round a pair of wires with currents I and minus I? Zero, although H is not zero between the wires. This is why a probe round a whole cable measures only the common-mode current (Lecture 10).
+A real probe is a ferrite ring with a winding.
+-->
+
+---
+glow: right
+clicks: 1
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Exercise: reducing the induced voltage
+
+<div class="grid grid-cols-[1fr_1.3fr] gap-10 mt-4 items-start">
+<div class="try" text-lg>
+
+$$|v| = \frac{\mu_0\ell}{2\pi}\ln\!\left(1+\frac{w}{d}\right)\frac{dI}{dt}$$
+
+**Find the new voltage** when we
+
+**1.** move the leads from $5$ to $20\ \text{cm}$ apart
+
+**2.** slow the edge from $0.5$ to $2\ \mu\text{s}$
+
+Name one disadvantage of each change.
+
+</div>
+<div v-click="1">
+
+| | New voltage | Disadvantage |
+|---|---|---|
+| **Spacing** | ${2.2 \times \dfrac{\ln 1.05}{\ln 1.2} = 0.59\ \text{V}}$ | More space |
+| **Edge** | ${2.2 \times \dfrac{0.5}{2} = 0.55\ \text{V}}$ | More heat in the driver |
+
+<div class="mt-5">
+
+Both voltages are still large compared with the $3.3\ \text{V}$ signal.
+
+</div>
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. For students to do after the lecture: two of the designs, step by step.
+Moving the leads four times further apart does not reduce the voltage four times, but 3.7 times, because of the logarithm.
+Ask for ideas before the next slide. Two good answers: keep the return of the motor current next to its lead, or twist the wires.
+With the motor return 1 cm behind the lead, the fields of the two currents nearly cancel and 2.2 V becomes 0.34 V. This is the first measure in practice, because it costs nothing.
 -->
 
 ---

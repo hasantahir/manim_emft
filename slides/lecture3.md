@@ -10,9 +10,9 @@ text: large
 lectureTag: 'ENG3023 · Lecture 3'
 parts: ['Limits of circuit theory', 'Divergence and curl', 'Phasors and materials']
 topics:
-  - ["Kirchhoff's voltage law from Faraday's law", "impedance of a ground trace", "parasitic inductance of a capacitor"]
+  - ["Kirchhoff's voltage law from Faraday's law", "impedance of a ground trace", "design of a quieter ground", "two voltmeters on the same two points"]
   - ["physical meaning of divergence and curl", "Stokes' theorem and the divergence theorem", "Maxwell's equations in point form"]
-  - ["phasors for time-harmonic fields", "conduction and displacement current", "classification of materials"]
+  - ["phasors for time-harmonic fields", "conduction and displacement current"]
 board: "Kirchhoff's voltage law from Faraday's law, and the ratio of conduction to displacement current."
 highlighter: shiki
 colorSchema: auto
@@ -41,13 +41,14 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The lecture starts from the limits of circuit theory and then introduces the point form of the laws.
-- 0:00 to 0:05  Learning outcomes, outline and introduction.
-- 0:05 to 0:19  Part 1, Limits of circuit theory: Kirchhoff's voltage law from Faraday's law; impedance of a ground trace; parasitic inductance of a capacitor.
-- 0:19 to 0:37  Part 2, Divergence and curl: Physical meaning of divergence and curl; Stokes' theorem and the divergence theorem; Maxwell's equations in point form.
-- 0:37 to 0:49  Part 3, Phasors and materials: Phasors for time-harmonic fields; conduction and displacement current; classification of materials.
+- 0:00 to 0:04  Learning outcomes, outline and introduction.
+- 0:04 to 0:31  Part 1, Limits of circuit theory: Kirchhoff's voltage law from Faraday's law; impedance of a ground trace; design of a quieter ground; two voltmeters on the same two points.
+- 0:31 to 0:41  Part 2, Divergence and curl: Physical meaning of divergence and curl; Stokes' theorem and the divergence theorem; Maxwell's equations in point form.
+- 0:41 to 0:49  Part 3, Phasors and materials: Phasors for time-harmonic fields; conduction and displacement current.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: Kirchhoff's voltage law from Faraday's law, and the ratio of conduction to displacement current. The sheet "Board notes" has the lines to write.
 Kirchhoff's law needs only the integral form of Lecture 2, so it comes first. Divergence and curl follow when they are needed.
+Two parts have no single answer: the design of the ground connection, and the discussion of the two voltmeters. Let students speak first, and ask for the calculation behind each statement.
 If time runs short, show the two integral theorems without the derivation that follows; the steps are in the handout.
 -->
 
@@ -63,10 +64,10 @@ After this lecture you will be able to:
 
 <div class="outcomes">
 
-- State the two conditions under which Kirchhoff's voltage law holds
-- Calculate the impedance of a ground trace and of a real capacitor
+- State when Kirchhoff's voltage law holds, and discuss what a voltmeter measures
+- Calculate the impedance of a ground trace, and design a connection with a lower voltage
 - Write Maxwell's equations in point form, and explain divergence and curl
-- Classify a material as a conductor or a dielectric at a given frequency
+- Decide if a material is a conductor or a dielectric at a given frequency
 
 </div>
 
@@ -88,37 +89,6 @@ glow: right
 
 <!--
 Within the first minutes. Name the three parts, and tell students which derivations are written on the board, so that they have paper ready.
--->
-
----
-glow: left
----
-
-<div class="eyebrow">Introduction</div>
-
-# Review: induced voltage in the sensor lead
-
-<div class="grid grid-cols-[1.4fr_1fr] gap-10 mt-5 items-center">
-<div>
-<img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 285px" alt="The motor lead, carrying a current that changes by 20 A in 0.5 microseconds, runs parallel to the sensor lead for 1.5 m at a distance of 5 cm. The sensor lead and its return form a loop 1 cm wide. Blue crosses show the magnetic flux passing into the loop.">
-</div>
-<div>
-
-The motor current of Lecture 2 induces $2.2\ \text{V}$ in the sensor lead.
-
-- **Origin:** a mutual inductance of $55\ \text{nH}$
-- **On the circuit diagram:** two separate wires
-
-This lecture shows which effects a circuit diagram leaves out, and at which frequencies they become important.
-
-</div>
-</div>
-
-<!--
-Clock 0:01 to 0:02 (1 min).
-Ask what the circuit diagram shows for the two leads: no connection between them.
-Slower clock edges gave 5.5 dB of the 8 dB that we need (Lecture 1). Later lectures return to this.
-Then one point that students found unclear last time, if there is one.
 -->
 
 ---
@@ -146,7 +116,8 @@ A circuit diagram shows this trace as a line: one voltage, no impedance.
 </div>
 
 <!--
-Clock 0:02 to 0:05 (3 min).
+Clock 0:01 to 0:04 (3 min).
+Say first what we have: the motor lead induces 2.2 V in the sensor lead (Lecture 2), and the circuit diagram shows two separate wires.
 Poll by show of hands, write the three numbers on the board, and go on without a click. We return to the poll in the exercise on the ground trace.
 Many people choose the first two, because the figure shows almost no change along the trace at 30 MHz.
 Read the figure: the wavelengths are to scale. The time is slowed by a different factor in each row, so that all three move at the same speed on the screen.
@@ -227,7 +198,7 @@ $$\ell \ll \lambda \ \text{ and }\ L_s\frac{di}{dt} \approx 0 \;\implies\; \sum 
 </div>
 
 <!--
-Clock 0:05 to 0:11 (6 min).
+Clock 0:04 to 0:10 (6 min).
 On the board (6 min): draw the loop with source, resistor and capacitor, and shade the area inside it. The figure on the screen shows the same loop.
 (1) Faraday's law round the loop. (2) Replace each side: minus V, plus V_R, plus V_C on the left, minus Ls di/dt on the right. (3) Ask when the right-hand side can be neglected, and write the two conditions: small and slow.
 Circuit theory is the result of Maxwell's equations for a small, slow circuit.
@@ -271,7 +242,7 @@ Our $15\ \text{cm}$ trace is the **ground return** of a chip. It has $8\ \text{n
 </div>
 
 <!--
-Clock 0:11 to 0:16 (5 min): 3 in pairs, 1 together.
+Clock 0:10 to 0:14 (4 min): 3 in pairs, 1 together.
 Now go back to the poll. At 10 kHz a line is a good model: the reactance is 7.5 milliohm, and the resistance of the copper (about 70 milliohm for a trace 1 mm wide) is also small. At 30 MHz the trace must be drawn as an inductor. At 1 GHz no single component describes it.
 In EMC, "ground" means a low-impedance path for current back to the source.
 The inductance per centimetre is a working value for a trace far from its return. With a ground plane close below it is several times smaller; Lecture 7 explains why.
@@ -282,40 +253,232 @@ Reading: Ott (2009) section 3.1.7 and sections 5.1 to 5.5; Paul et al. (3rd ed.)
 ---
 part: 1
 glow: left
-clicks: 1
+class: task
 ---
 
-<div class="eyebrow">Limits of circuit theory</div>
+<div class="eyebrow">Limits of circuit theory · Design, in pairs, 4 minutes</div>
 
-# Parasitic inductance of a capacitor
+# Design task: a quieter ground connection
 
-<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
-<div>
-<img :src="'figures/lecture3/capacitor.svg'" class="fig" style="height: 335px" alt="Impedance of a 100 nF capacitor against frequency. An ideal capacitor falls steadily. The real one, with 2 nH of inductance, reaches a minimum at 11 MHz and then rises. At 30 MHz it is 0.32 ohm instead of 0.05 ohm.">
-</div>
+<div class="grid grid-cols-[1.12fr_1fr] gap-11 mt-4 items-start">
 <div text-lg>
 
-A $100\ \text{nF}$ capacitor supplies a chip with fast current. Its connections add about $2\ \text{nH}$.
+The ground trace of the chip carries $10\ \text{mA}$ at $30\ \text{MHz}$, and $0.23\ \text{V}$ appears along it.
 
-$$f_0 = \frac{1}{2\pi\sqrt{LC}} = 11\ \text{MHz}$$
+**Change the board** so that this voltage is below $10\ \text{mV}$. This is a factor of $23$.
 
-Compare this with a $1\ \mu\text{F}$ capacitor at $30\ \text{MHz}$.
+$$v = 2\pi f\,L'\ell\,I$$
 
-<div v-click="1" class="dcheck mt-3">
+$f = 30\ \text{MHz}$, $L' = 8\ \text{nH/cm}$, $\ell = 15\ \text{cm}$ and $I = 10\ \text{mA}$.
 
-Above $f_0$ the impedance depends on $L$ and hardly on $C$. **Shorter connections** reduce it; a larger capacitance does not.
+</div>
+<div class="try" text-lg>
+
+**Write down**
+
+**1.** a sketch of the connection
+
+**2.** the voltage that you calculate
+
+**3.** one disadvantage
+
+**4.** the assumption that you would test first
+
+<div class="mt-6">
+
+**Three ways to begin:** change one quantity in the formula, give the current another path, or make the voltage unimportant.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:16 to 0:19 (3 min).
-Ask for the comparison and give students time before the click.
-At 30 MHz the real impedance is 0.32 ohm. The diagram suggests 0.05 ohm, six times less.
-2 nH is a good 0402 or 0603 ceramic part with its vias. A leaded capacitor has 8 to 15 nH, so it resonates below 6 MHz.
-Resistors and inductors have hidden parts as well; the reading for the previous slide covers them.
-At 30 MHz our circuit diagram is valid only if we add the inductances that it leaves out. The rest of the lecture is about higher frequencies, where we need the field equations.
+Clock 0:14 to 0:19 (5 min): 1 to explain, 4 in pairs.
+There is no single answer. Accept any design that has a calculation or a clear reason.
+Walk round and look for designs that differ. Choose three for the board: one with a shorter trace, one that changes the path of the current, and one that accepts the voltage.
+If a pair is stuck: does the fast current have to travel the whole 15 cm? Where could the chip get this current from?
+For a pair that wants to use a capacitor: a small ceramic part with its connections has about 2 nH.
+-->
+
+---
+part: 1
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">Limits of circuit theory</div>
+
+# Comparison of designs
+
+<div class="rows-ten mt-3">
+
+| | Change | Voltage | Disadvantage |
+|---|---|---|---|
+| **1** | Trace ten times wider | $140\ \text{mV}$ | Falls slowly with the width |
+| **2** | Trace of $3\ \text{cm}$ instead of $15\ \text{cm}$ | $45\ \text{mV}$ | The chip has to move |
+| **3** | $100\ \text{nF}$ at the chip, $2\ \text{nH}$ of connection | $3\ \text{mV}$ | One more part |
+| **4** | The same, with $10\ \text{nH}$ of connection | $17\ \text{mV}$ | Above $10\ \text{mV}$ |
+| **5** | Two signal wires, receiver takes the difference | Not important | A different receiver |
+
+</div>
+
+<div v-click="1" class="mt-3" text-lg>
+
+**From the formula:** the largest change is in $I$. The fast current takes the path with the lower impedance, so the capacitor needs **short connections**.
+
+</div>
+<div v-click="2" class="mt-2" text-lg>
+
+**In research:** power converters with gallium nitride place the return on the next layer of the board. The loop then has only about $0.4\ \text{nH}$.
+
+</div>
+
+<div class="footnote mt-2">
+
+D. Reusch and J. Strydom, *IEEE Trans. Power Electron.* 29, 2008 (2014)
+
+</div>
+
+<!--
+Clock 0:19 to 0:22 (3 min).
+Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
+Design 3: at 30 MHz the capacitor with 2 nH has 0.32 ohm, and the trace has 23 ohm. The current divides, and 10 mA through 0.32 ohm gives 3 mV. The slide on the parasitic inductance of a capacitor is after the closing slide.
+Design 4: the same capacitor with 10 nH has 1.8 ohm. The inductance decides, not the capacitance.
+Design 5 does not remove the voltage. Both wires carry it, and the receiver takes the difference. USB and Ethernet work in this way.
+Second click: these transistors switch in about a nanosecond. With 10 A in 1 ns, 1 nH already gives 10 V. Lecture 7 shows why a return on the next layer reduces the inductance.
+Ask for one sentence of reflection: which part of your design came from the formula, and which part did not?
+-->
+
+---
+part: 1
+glow: left
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Limits of circuit theory · Poll</div>
+
+# Experiment: two voltmeters on the same two points
+
+<div class="grid grid-cols-[1.1fr_1fr] gap-10 mt-4 items-center">
+<div>
+<img v-if="!($nav.isPrintMode || $clicks >= 1)" :src="'figures/lecture3/two-voltmeters-q.svg'" class="fig" style="height: 262px" alt="A loop of a 100 ohm and a 900 ohm resistor surrounds a changing magnetic flux. Two voltmeters, one on the left and one on the right, are connected to the same two points P and Q. Their readings are not shown.">
+<img v-else :src="'figures/lecture3/two-voltmeters.svg'" class="fig" style="height: 262px" alt="The same circuit with its readings. The current is 1 milliampere. The meter on the left reads minus 0.1 volts, and the one on the right plus 0.9 volts.">
+</div>
+<div text-lg>
+
+A changing flux passes through a loop of $100\ \Omega$ and $900\ \Omega$ and induces $1\ \text{V}$. Both voltmeters are connected to $P$ and $Q$.
+
+The two readings are
+
+<Predict class="mt-3" :mono="false" :options="['equal', 'different', 'both zero']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+
+<div v-click="1" class="ans mt-4">
+
+$I = 1\ \text{V}/1000\ \Omega = 1\ \text{mA}$. One meter reads $-0.1\ \text{V}$ and the other $+0.9\ \text{V}$. Both work correctly.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:22 to 0:25 (3 min).
+Poll by show of hands (1 min). Then show the measurement and click.
+Kit: a ferrite ring with ten turns, driven by a function generator at about 100 kHz; one turn made of the two resistors in series through the ring; an oscilloscope with two channels. Connect both ground clips to Q and both tips to P. Lead one pair of wires past the ring on the inner side and the other on the outer side. Do not use mains voltage.
+REHEARSE THIS FIRST. With 10 V peak to peak at the generator, expect a little less than 1 V round the loop. The two traces have opposite signs and a ratio of nine.
+Then move the wires of one channel to the other side of the ring, with P and Q unchanged. The reading changes to the other value. This is the strongest part of the experiment.
+-->
+
+---
+part: 1
+glow: right
+class: task
+---
+
+<div class="eyebrow">Limits of circuit theory · In pairs, 3 minutes</div>
+
+# Discussion: Kirchhoff's voltage law and the two meters
+
+<div class="mt-4" text-lg>
+
+The two readings differ by $1\ \text{V}$, which is the voltage that the flux induces. Two engineers explain this.
+
+**Engineer A:** Kirchhoff's voltage law does not hold here. There is no single voltage between $P$ and $Q$. Each meter measures the integral of $\vec{E}$ along its own leads.
+
+**Engineer B:** Kirchhoff's voltage law holds, but the diagram is incomplete. Draw the flux as a source of $1\ \text{V}$ in the loop, and the circuit predicts both readings.
+
+Which statement can you support? Write your **claim**, a **calculation** that supports it, and the **condition** under which it holds.
+
+</div>
+
+<div class="footnote mt-6">
+
+R. H. Romer, *Am. J. Phys.* 50, 1089 (1982); K. T. McDonald, *Lewin's Circuit Paradox*, Princeton University
+
+</div>
+
+<!--
+Clock 0:25 to 0:29 (4 min): 3 in pairs, 1 to collect the claims.
+Both statements are in the literature. Romer analyses the experiment with the integral of E. McDonald shows that circuit analysis still works when the flux is included correctly.
+Collect one argument for each statement before the next slide. Ask for the calculation, not for a vote. A useful question for both sides: "what do you have to know before you can draw the source?"
+Students who need a start: write the loop equation for the left meter with the 100 ohm resistor. Does this loop enclose flux?
+-->
+
+---
+part: 1
+glow: left
+clicks: 1
+---
+
+<div class="eyebrow">Limits of circuit theory · Discussion</div>
+
+# Two descriptions with the same prediction
+
+<div class="grid grid-cols-2 gap-11 mt-4 items-start">
+<div text-lg>
+
+**With the field**
+
+$$\oint_C \vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt}$$
+
+This is always valid. The voltage depends on the path of the leads.
+
+</div>
+<div text-lg>
+
+**With the circuit**
+
+$$0.1\ \text{V} + 0.9\ \text{V} - 1\ \text{V} = 0$$
+
+This is valid when we know where the flux is, and can draw it as a component.
+
+</div>
+</div>
+
+<div class="mt-4" text-lg>
+
+Both give the same two readings. **At the bench,** an oscilloscope also reads the flux through its own ground lead.
+
+<div v-click="1" class="mt-4">
+
+**Open point:** in 2020 a paper in *Nature* reported a new kind of inductance in a magnet, from a voltage that is $90^\circ$ out of phase with the current. In 2024 other measurements explained it by heating. What would you measure to decide?
+
+</div>
+</div>
+
+<div class="footnote mt-3">
+
+T. Yokouchi et al., *Nature* 586, 232 (2020); S. Furuta et al., arXiv:2407.00309 (2024)
+
+</div>
+
+<!--
+Clock 0:29 to 0:31 (2 min).
+Return to both statements. This is the usual result of a good discussion of models: they agree on every measurement and differ in what they need to know. Use the circuit when every flux can be drawn, and the field when it cannot.
+In our product we do not know all the fluxes. This is why the rest of the lecture is about the field equations.
+At the bench: move the ground lead of the probe. If the ringing on the screen changes, a part of the reading is magnetic pickup and not the signal.
+Open point, no single answer. The material is a magnet in which the spins form spirals. The reported inductance grows when the device gets thinner, the opposite of a coil. The second paper shows that a current also warms the sample, that the resistance follows the temperature with a delay, and that this delay looks like an inductance. One author, F. Kagawa, worked on both papers. The first group has replied (arXiv:2407.15682).
+Possible tests: change the frequency, the cooling, or the sign of the change of resistance with temperature.
 -->
 
 ---
@@ -342,7 +505,7 @@ glow: left
 
 <div class="mb-1">
 
-At $1\ \text{GHz}$ the fields change from point to point, so we need laws that hold at each point.
+A complete description needs laws that hold at each point, not only for a loop.
 
 </div>
 
@@ -378,64 +541,10 @@ $$(\nabla\times\vec{F})\cdot\hat{n} = \lim_{\Delta S\to 0}\frac{1}{\Delta S}\oin
 </div>
 
 <!--
-Clock 0:19 to 0:21 (2 min).
+Clock 0:31 to 0:33 (2 min).
 This opens the second half. Until now the laws were about whole loops and surfaces of any size. Now we let them shrink to a point.
 Give the physical definition before the partial derivatives. Divergence asks whether flux starts or ends at this point. Curl asks whether a tiny paddle wheel placed at this point would turn.
 The Cartesian forms with partial derivatives are in the handout and on the formula sheet.
--->
-
----
-part: 2
-glow: right
-clicks: 1
-class: task
----
-
-<div class="eyebrow">Divergence and curl · Poll</div>
-
-# Experiment: curl of H outside a wire
-
-<div mt-5>
-
-A ring of compasses surrounds a wire that carries a few amperes. The needles form a circle.
-
-</div>
-
-<div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-7 items-start">
-<div>
-<div class="label">
-
-What is the curl of $\vec{H}$ outside the wire?
-
-</div>
-<div class="mt-3">
-<Predict :mono="false" :options="['Not zero: the lines are circles', 'Zero', 'It depends on the distance']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-</div>
-</div>
-<div text-lg>
-<div class="try">
-
-**Sketch the needles**
-
-with the current flowing up: ______
-
-with the current reversed: ______
-
-</div>
-<div v-click="1" class="mt-5">
-
-Curl is **local** rotation. Outside the wire $\vec{J} = 0$, so $\nabla\times\vec{H} = 0$, although the lines are curved.
-
-</div>
-</div>
-</div>
-
-<!--
-Clock 0:21 to 0:26 (5 min).
-Poll first (1 min), then run the demo, then repeat the poll if opinions are divided.
-Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses. Fallback: a phone magnetometer app.
-The field of the Earth (about 50 microtesla) also acts on the needles. At 2 cm from the wire, 5 A gives the same value and 20 A gives 200 microtesla, so keep the compasses close and use a short pulse of the largest current that your supply allows.
-Do not explain in detail why it is zero; the video on the next slide shows it with a test wheel.
 -->
 
 ---
@@ -460,7 +569,7 @@ A small paddle wheel moves through the field of a wire. **Outside** the wire it 
 $\nabla\times\vec{H} = \vec{J}$ holds at **each point**. The curl shows exactly where the current is.
 
 <!--
-Clock 0:26 to 0:28 (2 min).
+Clock 0:33 to 0:35 (2 min).
 Play once without talking. Curved field lines do not automatically mean a curl that is not zero.
 -->
 
@@ -497,7 +606,7 @@ The same argument with small boxes: flux through **shared walls** cancels.
 </div>
 
 <!--
-Clock 0:28 to 0:31 (3 min).
+Clock 0:35 to 0:38 (3 min).
 Click 1: divide the surface into small loops, all with the same direction. Point to one shared edge and ask what happens there. Click 2: the two arrows cancel, and only the outer edge remains.
 This is also why the capacitor of Lecture 2 allowed two surfaces with the same edge.
 Reading: Paul et al. App. A, pp. 683 to 692.
@@ -559,53 +668,9 @@ $$\oint_S \vec{D}\cdot d\vec{S} = \int_V \rho_v\,dV \;\;\Longrightarrow\;\; \nab
 </div>
 
 <!--
-Clock 0:31 to 0:34 (3 min).
+Clock 0:38 to 0:41 (3 min).
 These are the same four laws, not new ones. The key step is that S and V are arbitrary, so the integrands must be equal at every point.
 Ask the class to do the step for Ampère: the curl of H equals J plus the change of D with time.
--->
-
----
-part: 2
-glow: right
-clicks: 1
-class: task
----
-
-<div class="eyebrow">Divergence and curl · In pairs, 2 minutes</div>
-
-# Exercise: Maxwell's equations in point form
-
-<div class="grid grid-cols-[1fr_1.3fr] gap-10 mt-4 items-center">
-<div class="try" text-lg>
-
-Match each effect to one law.
-
-**A** &nbsp;The motor current puts $2.2\ \text{V}$ into the sensor lead.
-
-**B** &nbsp;A clock signal passes through the gap of a capacitor.
-
-**C** &nbsp;The field lines of a charged pin end on the enclosure.
-
-**D** &nbsp;Every line of $\vec{B}$ that enters a box leaves it again.
-
-</div>
-<div>
-
-| Law | Point form | Effect |
-|---|---|---|
-| **Gauss (electric)** | $\nabla\cdot\vec{D} = \rho_v$ | <span v-click="1">**C**</span> |
-| **Gauss (magnetic)** | $\nabla\cdot\vec{B} = 0$ | <span v-click="1">**D**</span> |
-| **Faraday** | $\nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$ | <span v-click="1">**A**</span> |
-| **Maxwell–Ampère** | $\nabla\times\vec{H} = \vec{J} + \dfrac{\partial\vec{D}}{\partial t}$ | <span v-click="1">**B**</span> |
-
-</div>
-</div>
-
-<!--
-Clock 0:34 to 0:37 (3 min): 2 in pairs, 1 together.
-Read each law in words: D starts and ends on charge. B never starts or ends. A changing B produces a curl of E. Both kinds of current produce a curl of H.
-Faraday and Maxwell-Ampère each contain both fields. If nothing changes with time, the link between them disappears and we are back to electrostatics and magnetostatics.
-Reading: Paul et al. App. B, sections B.1 to B.4, pp. 694 to 725.
 -->
 
 ---
@@ -652,7 +717,7 @@ A clock is a sum of sinusoids, so we solve for **one frequency at a time**. Here
 </div>
 
 <!--
-Clock 0:37 to 0:39 (2 min).
+Clock 0:41 to 0:43 (2 min).
 This should be revision from circuit theory. The new point is that a field phasor also depends on position.
 The sum of sinusoids is the Fourier series of Lecture 1.
 A second derivative in time becomes minus omega squared; Lecture 4 uses this.
@@ -719,7 +784,7 @@ $$\frac{|\tilde{\vec{J}}_c|}{|\tilde{\vec{J}}_d|} = \frac{\sigma}{\omega\varepsi
 </div>
 
 <!--
-Clock 0:39 to 0:44 (5 min).
+Clock 0:43 to 0:48 (5 min).
 On the board (5 min): (1) the curl of H in phasor form. (2) Replace J by sigma E, and mark the two terms as conduction and displacement. (3) Take the ratio of the magnitudes, sigma/(omega epsilon), and write it as fx/f.
 Let students calculate fx for seawater before the last click: 4 / (2 pi x 81 x 8.854e-12) = 890 MHz.
 Lectures 4 and 5 both start from line 2. Lecture 4 sets sigma to zero, Lecture 5 keeps it.
@@ -730,12 +795,140 @@ At 10 GHz seawater still absorbs strongly, because the polar water molecules can
 
 ---
 part: 3
-glow: right
-clicks: 1
-class: task
+glow: left
 ---
 
-<div class="eyebrow">Phasors and materials · On your own, 2 minutes</div>
+<div class="eyebrow">Lecture 3</div>
+
+# Summary
+
+<div class="answer">
+
+**Is a circuit diagram always sufficient?** No. It does not show the inductance of a trace, or the change of the fields along it.
+
+</div>
+
+<div class="recap">
+
+| Part | Main result |
+|---|---|
+| Limits of circuit theory | A circuit describes a small and slow system if every flux is drawn. A $15\ \text{cm}$ trace has $23\ \Omega$ at $30\ \text{MHz}$. |
+| Divergence and curl | $\nabla\cdot\vec{D} = \rho_v$, $\ \nabla\cdot\vec{B} = 0$, <br>$\nabla\times\vec{E} = -\partial\vec{B}/\partial t$, $\ \nabla\times\vec{H} = \vec{J} + \partial\vec{D}/\partial t$ |
+| Phasors and materials | $\nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$. A material is a conductor if $\sigma \gg \omega\varepsilon$ and a dielectric if $\sigma \ll \omega\varepsilon$. |
+
+</div>
+
+<!--
+Clock 0:48 to 0:49 (1 min).
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
+Return to the opening poll: only at 10 kHz is a plain line a sufficient model.
+Lecture 4 starts from the two curl equations. In them each field produces the other.
+-->
+
+---
+layout: end
+chrome: false
+---
+
+<div class="cv-kicker">ENG3023 · Lecture 3</div>
+
+<h1 class="cv-title">Next lecture</h1>
+
+<div class="cv-sub">Lecture 4: Is a large power needed to exceed the emissions limit?</div>
+
+<div class="cv-by">Plane waves in lossless media</div>
+
+<!--
+Clock 0:49 to 0:50 (1 min).
+Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+glow: left
+clicks: 1
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Parasitic inductance of a capacitor
+
+<div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-4 items-center">
+<div>
+<img :src="'figures/lecture3/capacitor.svg'" class="fig" style="height: 335px" alt="Impedance of a 100 nF capacitor against frequency. An ideal capacitor falls steadily. The real one, with 2 nH of inductance, reaches a minimum at 11 MHz and then rises. At 30 MHz it is 0.32 ohm instead of 0.05 ohm.">
+</div>
+<div text-lg>
+
+A $100\ \text{nF}$ capacitor supplies a chip with fast current. Its connections add about $2\ \text{nH}$.
+
+$$f_0 = \frac{1}{2\pi\sqrt{LC}} = 11\ \text{MHz}$$
+
+Compare this with a $1\ \mu\text{F}$ capacitor at $30\ \text{MHz}$.
+
+<div v-click="1" class="dcheck mt-3">
+
+Above $f_0$ the impedance depends on $L$ and hardly on $C$. **Shorter connections** reduce it; a larger capacitance does not.
+
+</div>
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. For students to read. The design task of this lecture uses the result.
+Ask for the comparison and give students time before the click.
+At 30 MHz the real impedance is 0.32 ohm. The diagram suggests 0.05 ohm, six times less.
+2 nH is a good 0402 or 0603 ceramic part with its vias. A leaded capacitor has 8 to 15 nH, so it resonates below 6 MHz.
+Resistors and inductors have hidden parts as well; the reading for the previous slide covers them.
+At 30 MHz our circuit diagram is valid only if we add the inductances that it leaves out. The rest of the lecture is about higher frequencies, where we need the field equations.
+-->
+
+---
+glow: right
+clicks: 1
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Exercise: Maxwell's equations in point form
+
+<div class="grid grid-cols-[1fr_1.3fr] gap-10 mt-4 items-center">
+<div class="try" text-lg>
+
+Match each effect to one law.
+
+**A** &nbsp;The motor current puts $2.2\ \text{V}$ into the sensor lead.
+
+**B** &nbsp;A clock signal passes through the gap of a capacitor.
+
+**C** &nbsp;The field lines of a charged pin end on the enclosure.
+
+**D** &nbsp;Every line of $\vec{B}$ that enters a box leaves it again.
+
+</div>
+<div>
+
+| Law | Point form | Effect |
+|---|---|---|
+| **Gauss (electric)** | $\nabla\cdot\vec{D} = \rho_v$ | <span v-click="1">**C**</span> |
+| **Gauss (magnetic)** | $\nabla\cdot\vec{B} = 0$ | <span v-click="1">**D**</span> |
+| **Faraday** | $\nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$ | <span v-click="1">**A**</span> |
+| **Maxwell–Ampère** | $\nabla\times\vec{H} = \vec{J} + \dfrac{\partial\vec{D}}{\partial t}$ | <span v-click="1">**B**</span> |
+
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. For students to do after the lecture.
+Read each law in words: D starts and ends on charge. B never starts or ends. A changing B produces a curl of E. Both kinds of current produce a curl of H.
+Faraday and Maxwell-Ampère each contain both fields. If nothing changes with time, the link between them disappears and we are back to electrostatics and magnetostatics.
+Reading: Paul et al. App. B, sections B.1 to B.4, pp. 694 to 725.
+-->
+
+---
+glow: right
+clicks: 1
+---
+
+<div class="eyebrow">After the lecture</div>
 
 # Exercise: classification of materials at 30 MHz
 
@@ -762,104 +955,61 @@ Our enclosure is a good conductor at **every** test frequency: $f_x \approx 6\ti
 </div>
 
 <!--
-Clock 0:44 to 0:47 (3 min): 2 on their own, 1 together.
+Not part of the 50 minutes. For students to do after the lecture. Lecture 5 continues from this table.
 The FR-4 conductivity is an effective value at 30 MHz: it represents the loss tangent of 0.02, which comes from the molecules and not from free charge.
 The model of a constant sigma does not really hold at 6e17 Hz. The point is only that metals are good conductors through the whole radio range.
 -->
 
 ---
-part: 3
-glow: left
----
-
-<div class="eyebrow">Lecture 3</div>
-
-# Summary
-
-<div class="answer">
-
-**Is a circuit diagram always sufficient?** No. It does not show the inductance of a trace, or the change of the fields along it.
-
-</div>
-
-<div class="recap">
-
-| Part | Main result |
-|---|---|
-| Limits of circuit theory | Kirchhoff's voltage law holds for a small and slow circuit. A $15\ \text{cm}$ trace has a reactance of $23\ \Omega$ at $30\ \text{MHz}$. |
-| Divergence and curl | $\nabla\cdot\vec{D} = \rho_v$, $\ \nabla\cdot\vec{B} = 0$, <br>$\nabla\times\vec{E} = -\partial\vec{B}/\partial t$, $\ \nabla\times\vec{H} = \vec{J} + \partial\vec{D}/\partial t$ |
-| Phasors and materials | $\nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$. A material is a conductor if $\sigma \gg \omega\varepsilon$ and a dielectric if $\sigma \ll \omega\varepsilon$. |
-
-</div>
-
-<!--
-Clock 0:47 to 0:49 (2 min).
-Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
-Return to the opening poll: only at 10 kHz is a plain line a sufficient model.
-Lecture 4 starts from the two curl equations. In them each field produces the other.
--->
-
----
-layout: end
-chrome: false
----
-
-<div class="cv-kicker">ENG3023 · Lecture 3</div>
-
-<h1 class="cv-title">Next lecture</h1>
-
-<div class="cv-sub">Lecture 4: Is a large power needed to exceed the emissions limit?</div>
-
-<div class="cv-by">Plane waves in lossless media</div>
-
-<!--
-Clock 0:49 to 0:50 (1 min).
-Leave this slide on the screen while students leave, and take questions here.
--->
-
----
-part: 1
 glow: right
+clicks: 1
 ---
 
 <div class="eyebrow">After the lecture</div>
 
-# Voltage and the integration path
+# Experiment: curl of H outside a wire
 
-<div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-4 items-center">
+<div mt-5>
+
+A ring of compasses surrounds a wire that carries a few amperes. The needles form a circle.
+
+</div>
+
+<div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-7 items-start">
 <div>
-<img :src="'figures/lecture3/two-voltmeters.svg'" class="fig" style="height: 250px" alt="A circuit of a 100 ohm and a 900 ohm resistor surrounds a changing magnetic flux and carries 1 milliampere. Two voltmeters are connected to the same two points A and B. The one on the left reads minus 0.1 volts, the one on the right plus 0.9 volts.">
-<div text-base mt-3>
+<div class="label">
 
-$$V_{AB} = \int_A^B \vec{E}\cdot d\vec{l}, \qquad \oint_C \vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt}$$
+What is the curl of $\vec{H}$ outside the wire?
 
 </div>
+<div class="mt-3">
+<Predict :mono="false" :options="['Not zero: the lines are circles', 'Zero', 'It depends on the distance']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
-<div class="math">
+</div>
+<div text-lg>
+<div class="try">
 
-<div class="label">Static fields</div>
+**Sketch the needles**
 
-Every path from $A$ to $B$ gives the **same** voltage.
+with the current flowing up: ______
 
-<div class="label" mt-4>Changing flux</div>
+with the current reversed: ______
 
-The flux induces $1\ \text{V}$ in the loop. The two meters differ by exactly this $1\ \text{V}$.
+</div>
+<div v-click="1" class="mt-5">
 
-<div class="label" mt-4>At the bench</div>
+Curl is **local** rotation. Outside the wire $\vec{J} = 0$, so $\nabla\times\vec{H} = 0$, although the lines are curved.
 
-An oscilloscope also reads the flux through its **probe and ground lead**. Keep this loop small.
-
+</div>
 </div>
 </div>
 
 <!--
-Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
-Ask before you explain: which meter shows the correct voltage? Both do.
-Work through the numbers: the electromotive force is 1 V, the total resistance is 1000 ohm, so the current is 1 mA. It flows from B to A through the 100 ohm resistor and from A to B through the 900 ohm resistor.
-Each meter measures the integral of E along its own leads. The paths on the left and on the right enclose a changing flux between them.
-In Lecture 2 the path round a current did not change the result. Here it does.
-At the bench: move the ground lead of the probe. If the ringing on the screen changes, part of the reading is magnetic pickup and not the signal.
-Reading: R. H. Romer, "What do 'voltmeters' measure?", Am. J. Physics 50 (12), 1089 to 1093, 1982.
+Not part of the 50 minutes. For students to answer after the video on the curl, or as a demonstration if there is time.
+Poll first (1 min), then run the demo, then repeat the poll if opinions are divided.
+Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses. Fallback: a phone magnetometer app.
+The field of the Earth (about 50 microtesla) also acts on the needles. At 2 cm from the wire, 5 A gives the same value and 20 A gives 200 microtesla, so keep the compasses close and use a short pulse of the largest current that your supply allows.
+Do not explain in detail why it is zero; the video on the next slide shows it with a test wheel.
 -->
 
 ---

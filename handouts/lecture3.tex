@@ -482,7 +482,7 @@ The \SI{15}{cm} trace is the ground return of a chip and carries \SI{10}{mA} at 
 
 \subsection{Voltage depends on the path}
 
-Two resistors, \SI{100}{\ohm} and \SI{900}{\ohm}, form a loop (Figure~\ref{fig:twometers}) round a changing flux that induces \SI{1}{V}. The current is $1/1000 = \SI{1}{mA}$. Two voltmeters are connected to the \emph{same} two points $A$ and $B$, one with its leads on the left side of the loop and one with its leads on the right.
+Two resistors, \SI{100}{\ohm} and \SI{900}{\ohm}, form a loop (Figure~\ref{fig:twometers}) round a changing flux that induces \SI{1}{V}. The current is $1/1000 = \SI{1}{mA}$. Two voltmeters are connected to the \emph{same} two points $P$ and $Q$, one with its leads on the left side of the loop and one with its leads on the right.
 
 \begin{figure}[ht]
 \centering
@@ -490,7 +490,7 @@ Two resistors, \SI{100}{\ohm} and \SI{900}{\ohm}, form a loop (Figure~\ref{fig:t
   \draw (0,0) to[R, l={\SI{100}{\ohm}}] (0,3) -- (3.4,3) to[R, l={\SI{900}{\ohm}}] (3.4,0) -- (0,0);
   \fill[hfield!12, draw=hfield, line width=0.8pt] (1.7,1.5) circle (0.62);
   \node[font=\small, text=hfield, align=center] at (1.7,1.5) {flux\\[-2pt]changes};
-  \draw (1.7,3) node[circ]{} node[below, yshift=-1pt] {$A$} (1.7,0) node[circ]{} node[above, yshift=1pt] {$B$};
+  \draw (1.7,3) node[circ]{} node[below, yshift=-1pt] {$P$} (1.7,0) node[circ]{} node[above, yshift=1pt] {$Q$};
   \draw (1.7,3) -- (1.7,3.7) -- (-2.2,3.7) to[rmeter, t=V, l_={\SI{-0.1}{V}}] (-2.2,-0.7) -- (1.7,-0.7) -- (1.7,0);
   \draw (1.7,3.7) -- (5.6,3.7) to[rmeter, t=V, l={$+\SI{0.9}{V}$}] (5.6,-0.7) -- (1.7,-0.7);
 \end{circuitikz}
@@ -499,9 +499,9 @@ Two resistors, \SI{100}{\ohm} and \SI{900}{\ohm}, form a loop (Figure~\ref{fig:t
 \end{figure}
 
 
-Apply Faraday's law to the small loop formed by the left meter and the \SI{100}{\ohm} resistor. This loop contains no changing flux, so the meter reads the voltage of the resistor, \SI{0.1}{V}. In the same way, the right meter reads the voltage of the \SI{900}{\ohm} resistor, \SI{0.9}{V}. The current passes the two resistors in opposite directions between $A$ and $B$, so the readings are \SI{-0.1}{V} and $+\SI{0.9}{V}$. They differ by \SI{1}{V}, exactly the induced voltage, because the leads of the two meters together enclose the flux.
+Apply Faraday's law to the small loop formed by the left meter and the \SI{100}{\ohm} resistor. This loop contains no changing flux, so the meter reads the voltage of the resistor, \SI{0.1}{V}. In the same way, the right meter reads the voltage of the \SI{900}{\ohm} resistor, \SI{0.9}{V}. The current passes the two resistors in opposite directions between $P$ and $Q$, so the readings are \SI{-0.1}{V} and $+\SI{0.9}{V}$. They differ by \SI{1}{V}, exactly the induced voltage, because the leads of the two meters together enclose the flux.
 
-Both meters are correct. When the flux changes, ``the voltage between $A$ and $B$'' has no meaning without the path. At the bench the same effect makes the reading of an oscilloscope depend on the position of its ground lead.
+Both meters are correct. When the flux changes, ``the voltage between $P$ and $Q$'' has no meaning without the path. At the bench the same effect makes the reading of an oscilloscope depend on the position of its ground lead.
 
 \subsection{Real components}
 
@@ -533,6 +533,47 @@ Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:re
 \end{figure}
 
 %======================================================================
+\section{Discussion and design}
+
+\subsection{Design task: a quieter ground connection}
+
+The ground trace of a chip carries \SI{10}{mA} at \SI{30}{MHz}. With \SI{8}{nH/cm} and a length of \SI{15}{cm}, a voltage of \SI{0.23}{V} appears along it. \textbf{Change the board so that this voltage is below \SI{10}{mV}}, a factor of 23. The formula is $v = 2\pi f\,L'\ell\,I$. Write down a sketch, the voltage, one disadvantage, and the assumption that you would test first. Then compare your design with these examples.
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Change & Voltage & Disadvantage \\
+\midrule
+Trace ten times wider & \SI{140}{mV} & falls slowly with the width \\
+Trace of \SI{3}{cm} & \SI{45}{mV} & the chip has to move \\
+\SI{100}{nF} at the chip, \SI{2}{nH} of connection & \SI{3}{mV} & one more part \\
+The same, \SI{10}{nH} of connection & \SI{17}{mV} & above \SI{10}{mV} \\
+Two signal wires and a differential receiver & not important & a different receiver \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the formula shows.} The largest change is in $I$. A capacitor beside the chip supplies the fast current. At \SI{30}{MHz} it has $|2\pi fL - 1/(2\pi fC)| = \SI{0.32}{\ohm}$, and the long trace has \SI{23}{\ohm}. Almost all of the current takes the short path, and the voltage is $\SI{10}{mA}\times\SI{0.32}{\ohm} = \SI{3}{mV}$. With \SI{10}{nH} of connection the same part has \SI{1.8}{\ohm} and misses the requirement. The connection decides, not the capacitance.
+
+\textbf{The same idea in research.} Transistors of gallium nitride switch in about a nanosecond. A change of \SI{10}{A} in \SI{1}{ns} gives \SI{10}{V} across only \SI{1}{nH}. Reusch and Strydom (2014) compared board layouts for such converters. Their best layout places the return current on the next layer below the supply current, and the loop has only about \SI{0.4}{nH}. Lecture~7 explains why a return on the next layer reduces the inductance.
+\end{withanswers}
+
+\subsection{Discussion: Kirchhoff's voltage law and the two meters}
+
+In the experiment a changing flux induces \SI{1}{V} in a loop of \SI{100}{\ohm} and \SI{900}{\ohm}. Two voltmeters on opposite sides of the flux are connected to the same two points. One reads \SI{-0.1}{V}, the other \SI{+0.9}{V}.
+
+Engineer~A: ``Kirchhoff's voltage law does not hold here. There is no single voltage between the two points. Each meter measures the integral of $\Ev$ along its own leads.'' Engineer~B: ``Kirchhoff's voltage law holds, but the diagram is incomplete. Draw the flux as a source of \SI{1}{V} in the loop, and the circuit predicts both readings.'' Which statement can you support, and under which condition?
+
+\begin{withanswers}
+Both statements are in the literature. Romer (1982) analyses the experiment with the integral of $\Ev$. McDonald shows that circuit analysis works when the flux is included correctly: $0.1 + 0.9 - 1 = 0$. The two descriptions predict the same two readings.
+
+They differ in what they need to know. The field description is always valid. The circuit description needs the position of the flux, so that it can be drawn as a component. It is the better tool when this is known, and it cannot be used when it is not. In a product with a clock, a motor driver and three cables we do not know all the fluxes. At the bench, the ground lead of an oscilloscope probe is one of the two meters: it adds the flux through its own loop to the reading.
+
+\textbf{An open question from current research.} Yokouchi et al.\ (2020) reported a new kind of inductance. In a magnet whose spins form spirals, they measured a voltage that is \ang{90} out of phase with the current, and it became larger when the device was thinner. An ordinary coil behaves in the opposite way. Furuta et al.\ (2024) offer a different explanation: the current warms the sample, the resistance follows the temperature with a delay, and the delay looks like an inductance. One author worked on both papers, and the first group has replied. A voltage that is out of phase with the current is therefore not yet a proof of an inductance. Which measurement would you make: a different frequency, better cooling, or a sample whose resistance falls when it is warmed?
+\end{withanswers}
+
+%======================================================================
 \section{Summary}
 
 \begin{keyresult}[What to remember]
@@ -554,6 +595,8 @@ Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:re
 \reflect{The field lines round a wire are circles. Why is the curl zero outside the wire?}{Curl measures local rotation, not the shape of the lines. A small paddle wheel outside the wire feels a stronger field on the inner side over a shorter path and a weaker field on the outer side over a longer path, and the two effects are equal. The integral form (circulation equals enclosed current) and the point form (curl equals current density at this point) answer different questions.}
 
 \reflect{When do you prefer the integral form, and when the point form?}{Use the integral form when symmetry gives you a surface or path on which the field is constant. Use the point form to derive an equation for the unknown field, such as the wave equation, and to write a numerical solver. Neither contains more physics than the other.}
+
+\reflect{When two models agree on every measurement, how do you choose between them?}{Ask what each model needs to know, and what it costs to use. The circuit needs a complete list of components, and it gives an answer in one line. The field needs the geometry, and it gives an answer everywhere. For a design that you know, write down the first quantity that is missing on its circuit diagram.}
 
 \plainsection{Exam practice}
 \examintro
@@ -610,6 +653,14 @@ With $\divg\Dv = \rho_v$: $\divg\Jv = -\partial\rho_v/\partial t$. A net current
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~3 (vector analysis) and Sections~6.7--6.10 (continuity, charge relaxation, phasor form).
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~1 for an exceptionally clear treatment of vector calculus.
   \item D.~K.~Cheng, \emph{Field and Wave Electromagnetics}: Section~7.7 (time-harmonic fields).
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item R.~H.~Romer, ``What do `voltmeters' measure? Faraday's law in a multiply connected region'', \emph{American Journal of Physics} \textbf{50}, 1089--1093 (1982).
+  \item K.~T.~McDonald, ``Lewin's circuit paradox'', Princeton University, kirkmcd.princeton.edu/examples/lewin.pdf.
+  \item D.~Reusch and J.~Strydom, ``Understanding the effect of PCB layout on circuit performance in a high-frequency gallium-nitride-based point of load converter'', \emph{IEEE Transactions on Power Electronics} \textbf{29}, 2008--2015 (2014).
+  \item T.~Yokouchi et al., ``Emergent electromagnetic induction in a helical-spin magnet'', \emph{Nature} \textbf{586}, 232--236 (2020), doi:10.1038/s41586-020-2775-x.
+  \item S.~Furuta et al., ``Reconsidering the nonlinear emergent inductance: time-varying Joule heating and its impact on the AC electrical response'', arXiv:2407.00309 (2024). Reply of the first group: arXiv:2407.15682.
 \end{itemize}
 
 \begin{problems}

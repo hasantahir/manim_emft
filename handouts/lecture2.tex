@@ -489,6 +489,37 @@ Twisted sensor wires & loop area & close to zero & almost none \\
 A grounded screen round the sensor lead is not in the table. It stops the \emph{electric} field, whose lines can end on the charge of the screen. Magnetic field lines have no ends, so at low frequency they pass through a screen that is grounded at one end only.
 
 %======================================================================
+\section{Discussion and design}
+
+\subsection{Design task: a quieter sensor lead}
+
+The motor lead induces \SI{2.2}{V} in the sensor lead, and the sensor resolves \SI{10}{mV}. \textbf{Change the installation so that the induced voltage is below \SI{10}{mV}.} This is a factor of 220, or \SI{47}{dB}. Write down a sketch, the voltage, one disadvantage, and the assumption that you would test first. Then compare your design with these examples.
+
+\begin{withanswers}
+Table~\ref{tab:fix2} shows that no single change to the leads gives a factor of 220. The factors multiply, however. A slower edge, a motor return beside its supply lead and a twisted sensor lead give together
+\[
+\SI{2.2}{V}\times\frac{8.5}{54.7}\times\frac14\times(0.1\ \text{to}\ 0.01) = \SI{8}{mV}\ \text{to}\ \SI{1}{mV}.
+\]
+The range in the last factor, \SI{20}{dB} to \SI{40}{dB}, is the assumption to test first: it depends on how regular the twist is, and on the untwisted part at the connector. A different idea removes the loop completely. The sensor sends a digital signal on an optical fibre. This needs a converter and a supply at the sensor.
+
+\textbf{Cancellation in research.} Boto et al.\ (2018) built a brain scanner that a person can wear. The fields of the brain are about a hundred million times smaller than the field of the Earth. The scanner stands in a shielded room, where \SI{22}{nT} remain. Coils beside the person make an equal and opposite field, controlled by four sensors near the head, and the remaining field becomes \SI{0.44}{nT}, a factor of 50. A twisted pair and this scanner use the same principle: two contributions of opposite sign. The pair needs no control, because the disturbance itself supplies both. The scanner needs a measurement, and it works only when the disturbance is slower than the controller.
+\end{withanswers}
+
+\subsection{Discussion: the magnetic field in the gap}
+
+A capacitor has round plates with a radius of \SI{10}{cm} and is charged with \SI{1}{A}. A circle of radius \SI{5}{cm} in the gap encloses a quarter of the flux of $\Dv$. Hence $B = \mu_0(I/4)/(2\pi\times\SI{0.05}{m}) = \SI{1}{\micro T}$, although no charge crosses the gap.
+
+Physicist~A: ``The changing electric field in the gap produces the magnetic field.'' Physicist~B: ``The currents in the wires and in the plates produce it. The Biot--Savart law for these currents gives the same \SI{1}{\micro T}.'' Which statement can you support, and which experiment could decide?
+
+\begin{withanswers}
+French and Tessman (1963) showed that both calculations give the same field while the field changes slowly. No measurement of $\Bv$ in the gap can therefore decide between the statements. The Maxwell--Amp\`ere law states that two quantities are \emph{equal at the same time}. It does not say which one is the cause.
+
+\textbf{Further arguments.} For Physicist~B: the general solution of Maxwell's equations has only charges and currents as sources, at an earlier time. For Physicist~A: a wave far from its source continues after the source is switched off, and at that place only the local equation is available. The debate has continued in the teaching journals for more than sixty years.
+
+\textbf{What it means for an engineer.} The term $\partial\Dv/\partial t$ is needed in the calculation, whatever word is used. A discussion about causes can be interesting and useful. It should not be confused with a disagreement about a prediction.
+\end{withanswers}
+
+%======================================================================
 \section{Summary}
 
 \begin{keyresult}[What to remember]
@@ -510,6 +541,8 @@ A grounded screen round the sensor lead is not in the table. It stops the \emph{
 \reflect{A result of zero for a closed-path integral: does it mean that there is no field?}{No. Round a pair of wires with currents $I$ and $-I$ the circulation of $\Hv$ is zero, but the field between the wires is not. The integral tells us about the enclosed current. This is why a current clamp around a whole cable measures only the common-mode current, a fact that Lecture~10 uses.}
 
 \reflect{Which assumption in this lecture would you check first in a real product?}{The infinite straight wire is good here, because \SI{1.5}{m} is much longer than \SI{5}{cm}. The model has no return current, so this is the assumption to check first. In a real installation the current comes back somewhere, and its position decides whether the answer is \SI{2.2}{V} or \SI{0.3}{V}.}
+
+\reflect{How do you recognise a discussion that no experiment can settle?}{Ask both sides for a number. If they predict the same value for every measurement, they agree about the physics and differ in the description. In your own project, look for a disagreement of this kind. Which words would you replace with a prediction?}
 
 \plainsection{Exam practice}
 \examintro
@@ -573,6 +606,11 @@ With a complete return in the screen the field outside is zero. Only the part of
   \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~3.2 and 8.6.1.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~4 (electrostatics, Gauss's law), Chapter~5 (magnetostatics, Ampère's law) and Chapter~6 (Faraday's law, displacement current).
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}, 4th ed.: Sections~2.2, 5.3 and 7.1--7.3 for a careful physical treatment.
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item E.~Boto et al., ``Moving magnetoencephalography towards real-world applications with a wearable system'', \emph{Nature} \textbf{555}, 657--661 (2018), doi:10.1038/nature26147.
+  \item A.~P.~French and J.~R.~Tessman, ``Displacement currents and magnetic fields'', \emph{American Journal of Physics} \textbf{31}, 201--204 (1963). A recent review of the debate: arXiv:2311.15877.
 \end{itemize}
 
 \begin{problems}

@@ -11,8 +11,8 @@ lectureTag: 'ENG3023 · Lecture 5'
 parts: ['Propagation in lossy media', 'Classification of media', 'Skin depth']
 topics:
   - ["propagation constant", "attenuation in nepers and decibels"]
-  - ["loss tangent", "attenuation in muscle at 2.4 GHz"]
-  - ["skin depth of a good conductor", "field inside the aluminium wall", "metal thickness in skin depths"]
+  - ["loss tangent", "attenuation in muscle at 2.4 GHz", "power for an implant", "design of a link to a sensor in the body"]
+  - ["skin depth of a good conductor", "field inside the aluminium wall"]
 board: "the propagation constant, and the skin depth."
 highlighter: shiki
 colorSchema: auto
@@ -41,13 +41,14 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the field inside the 1 mm aluminium wall of the enclosure.
-- 0:00 to 0:06  Learning outcomes, outline and introduction.
-- 0:06 to 0:17  Part 1, Propagation in lossy media: Propagation constant; attenuation in nepers and decibels.
-- 0:17 to 0:25  Part 2, Classification of media: Loss tangent; attenuation in muscle at 2.4 GHz.
-- 0:25 to 0:49  Part 3, Skin depth: Skin depth of a good conductor; field inside the aluminium wall; metal thickness in skin depths.
+- 0:00 to 0:05  Learning outcomes, outline and introduction.
+- 0:05 to 0:13  Part 1, Propagation in lossy media: Propagation constant; attenuation in nepers and decibels.
+- 0:13 to 0:33  Part 2, Classification of media: Loss tangent; attenuation in muscle at 2.4 GHz; power for an implant; design of a link to a sensor in the body.
+- 0:33 to 0:49  Part 3, Skin depth: Skin depth of a good conductor; field inside the aluminium wall.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the propagation constant, and the skin depth. The sheet "Board notes" has the lines to write.
-If time runs short, leave the table of metal thickness for students to read.
+Two parts have no single answer: the discussion of the frequency for an implant, and the design of the radio link. Let students speak first, and ask for the calculation behind each statement.
+If time runs short, shorten the comparison of designs. The table is also in the handout.
 -->
 
 ---
@@ -65,6 +66,7 @@ After this lecture you will be able to:
 - Derive the propagation constant of a lossy medium
 - Convert an attenuation between nepers and decibels
 - Use the loss tangent to choose the correct approximation
+- Design a link through the body, and calculate its loss in the tissue
 - Calculate the skin depth and the attenuation of a metal wall
 
 </div>
@@ -116,7 +118,7 @@ The wall is $1\ \text{mm}$ of aluminium. The field is $1$ at the front surface, 
 </div>
 
 <!--
-Clock 0:01 to 0:06 (5 min): 2 to explain, 3 to sketch and compare with a neighbour.
+Clock 0:01 to 0:05 (4 min): 2 to explain, 3 to sketch and compare with a neighbour.
 Inside the enclosure there is a mains supply at 50 Hz, a motor driver that switches at 100 kHz, and a clock with a harmonic at 30 MHz.
 The amplitude is set to 1 just inside the front surface. How much of the field enters the metal at all is a question of reflection, and that is Lecture 6.
 Tell students to keep their sketch. The same three graphs come back in the third part with the calculated curves.
@@ -202,41 +204,13 @@ $$\eta_c = \sqrt{\frac{j\omega\mu}{\sigma + j\omega\varepsilon}} = |\eta_c|\,e^{
 </div>
 
 <!--
-Clock 0:06 to 0:12 (6 min).
+Clock 0:05 to 0:11 (6 min).
 On the board (6 min): write the lossless result of Lecture 4 beside the new one. (1) The curl of H with sigma. (2) gamma, with j omega epsilon replaced by sigma + j omega epsilon. (3) The wave, with alpha in one exponential and beta in the other. (4) The complex impedance, with the same replacement.
 Ask the class to do the replacement in line 4.
 There is one new idea: a conducting medium adds sigma to j omega epsilon. Every result of Lecture 4 stays valid with this replacement.
 Take the square root with the positive real part, because the wave must become smaller in the direction of travel.
 Check with sigma = 0: alpha is zero, beta is omega times the square root of mu epsilon, and eta is real again.
 Reading: Paul et al. App. B, section B.6.2, pp. 734 to 737.
--->
-
----
-layout: video
-part: 1
-video: /videos/part3/P3-25-PropagationSpiral-Blender.mp4
-vtitle: Complex propagation constant as a helix
----
-
-<div class="eyebrow">Propagation in lossy media</div>
-
-# Attenuation and phase factors
-
-::right::
-
-<div class="label">In the video</div>
-
-$e^{-j\beta z}$ turns the phasor once in every wavelength. $e^{-\alpha z}$ makes it shorter.
-
-<div class="label" mt-4>Measured field</div>
-
-$$E_0\,e^{-\alpha z}\cos(\omega t - \beta z)$$
-
-The lost energy becomes **heat**.
-
-<!--
-Clock 0:12 to 0:14 (2 min).
-Play once without talking. The projection of the helix on the vertical axis is the field that we measure.
 -->
 
 ---
@@ -266,7 +240,7 @@ $$20\log_{10} e^{\alpha z} = 8.69\,\alpha z\ \text{ dB}$$
 </div>
 
 <!--
-Clock 0:14 to 0:17 (3 min).
+Clock 0:11 to 0:13 (2 min).
 Read the picture: the grey lines are the envelope, the black marker is at the depth 1 over alpha, so the loss up to the marker is 1 Np.
 Every distance 1/alpha gives the same loss in decibels, however weak the wave already is.
 The neper comes from the solution of the wave equation, because the solution is an exponential. The decibel comes from measurement, because receivers show it. Calculate in nepers, then multiply by 8.69.
@@ -320,7 +294,7 @@ Calculate the loss tangent first. It shows which formula applies.
 </div>
 
 <!--
-Clock 0:17 to 0:20 (3 min).
+Clock 0:13 to 0:15 (2 min).
 This is the ratio of conduction to displacement current from Lecture 3 under a new name, the loss tangent. The limits 0.01 and 100 are conventions. The error of the simple formulas is 0.5 percent at 100, and far smaller at 0.01.
 The angle of the impedance goes from 0 degrees for a good dielectric to 45 degrees for a good conductor.
 FR-4 has a loss tangent of about 0.02, just above the first limit. The simple formula is still good.
@@ -371,11 +345,203 @@ ${1/\alpha = 2.3\ \text{cm}}$
 </div>
 
 <!--
-Clock 0:20 to 0:25 (5 min): 3 in pairs, 1 together.
+Clock 0:15 to 0:19 (4 min): 3 in pairs, 1 together.
 38 dB is a factor of 80 in the field and more than 6000 in the power. The signal arrives by reflection from the walls and by diffraction round the body.
 The exact formula gives the same depth to within 1 percent, so the approximation is good even at 0.24.
 The same calculation is used for implants, such as the pacemaker of Lecture 1, and for the limits on heating of the body by a phone.
 Tissue values: Gabriel database (IFAC, Florence): muscle at 2.45 GHz, relative permittivity 52.7, conductivity 1.74 S/m.
+-->
+
+---
+part: 2
+glow: left
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Classification of media · In pairs, 3 minutes</div>
+
+# Discussion: the frequency for an implant
+
+<div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-start">
+<div text-lg>
+
+An implant $5\ \text{cm}$ deep receives its power from outside, with a coil of only $2\ \text{mm}$.
+
+| | $10\ \text{MHz}$ | $1.6\ \text{GHz}$ |
+|---|---|---|
+| Loss in $5\ \text{cm}$ of muscle | $2\ \text{dB}$ | $14\ \text{dB}$ |
+
+**1.** The coil gives $V = 2\pi f B A$. By how many decibels does $V$ rise from $10\ \text{MHz}$ to $1.6\ \text{GHz}$, for the same $B$?
+
+<div v-click="1" class="ans">
+
+$20\log_{10}(160) =$ $44\ \text{dB}$
+
+</div>
+</div>
+<div text-lg>
+
+**2.** Two engineers choose the frequency.
+
+**Engineer A:** tissue absorbs less at a low frequency. Stay below $10\ \text{MHz}$.
+
+**Engineer B:** a small coil gives almost no voltage at a low frequency. Go above $1\ \text{GHz}$.
+
+Which statement can you support? Write your **claim**, a **calculation**, and one **quantity that both engineers leave out**.
+
+</div>
+</div>
+
+<div class="footnote mt-4">
+
+A. S. Y. Poon, S. O’Driscoll and T. H. Meng, *IEEE Trans. Antennas Propag.* 58, 1739 (2010)
+
+</div>
+
+<!--
+Clock 0:19 to 0:23 (4 min): 3 in pairs, 1 to collect the claims.
+Click after about one minute.
+The losses come from the same tissue data as the last exercise: 4.6 Np/m at 10 MHz and 31 Np/m at 1.6 GHz.
+Quantities that both leave out: the limit on heating of the body, the size of the source, the spreading of the wave, and the resistance of the small coil.
+For many years the first statement was the usual one. The paper calculated the complete fields for a small receiving coil, and found the best frequency in the gigahertz range.
+Collect one argument for each statement before the next slide.
+-->
+
+---
+part: 2
+glow: right
+clicks: 1
+---
+
+<div class="eyebrow">Classification of media · Discussion</div>
+
+# Power for a small implant at 1.6 GHz
+
+<div class="mt-4" text-lg>
+
+Each engineer used one line of the calculation. For the same $B$, the coil gains $44\ \text{dB}$ and the tissue takes $12\ \text{dB}$ more. The complete answer also contains the **heating of the tissue**, which limits how strong $B$ may be.
+
+**In research:** Ho and co-workers sent $0.5\ \text{W}$ at $1.6\ \text{GHz}$ from a flat source of $6 \times 6\ \text{cm}$. A coil of $2\ \text{mm}$ at the heart, $5\ \text{cm}$ away, received $195\ \mu\text{W}$. The heating stayed below the limit for exposure.
+
+</div>
+<div v-click="1" class="mt-5" text-lg>
+
+**Open point:** from $500\ \text{mW}$ to $195\ \mu\text{W}$ is a loss of $34\ \text{dB}$. The $4\ \text{cm}$ of tissue on this path account for about $11\ \text{dB}$. Where does the remainder go, and which change would recover some of it?
+
+</div>
+
+<div class="footnote mt-6">
+
+J. S. Ho et al., *PNAS* 111, 7974 (2014)
+
+</div>
+
+<!--
+Clock 0:23 to 0:25 (2 min).
+Return to both statements. The question was not which effect exists, but which one is larger for this size of coil. With a large coil near the skin, a low frequency is still the usual choice, for example for charging.
+The path has 1 cm of air and 4 cm of tissue.
+Click for the open point. The wave spreads, and the coil of 2 mm is much smaller than half a wavelength in tissue (about 1.2 cm). It takes only a small part of the energy that passes. Possible changes: a larger coil, several coils, or a source that concentrates the field better.
+A correction to this paper appeared in 2023 (PNAS 120, e2308664120). Its text could not be opened when these notes were written; read it before you use further numbers from the paper.
+-->
+
+---
+part: 2
+glow: left
+class: task
+---
+
+<div class="eyebrow">Classification of media · Design, in pairs, 4 minutes</div>
+
+# Design task: a radio link to a sensor in the body
+
+<div class="grid grid-cols-[1.12fr_1fr] gap-11 mt-3 items-start">
+<div text-lg>
+
+A sensor lies $10\ \text{cm}$ deep in muscle and sends its data at $2.4\ \text{GHz}$. The tissue takes $38\ \text{dB}$.
+
+**Change the link** so that the tissue takes less than $20\ \text{dB}$.
+
+$$\text{loss} = 8.69\,\alpha\, d$$
+
+| $\alpha$ in Np/m | $13.6\ \text{MHz}$ | $403\ \text{MHz}$ | $2.4\ \text{GHz}$ |
+|---|---|---|---|
+| Muscle | $5$ | $19$ | $44$ |
+| Fat | $1$ | $3$ | $8$ |
+
+</div>
+<div class="try" text-lg>
+
+**Write down**
+
+**1.** a sketch of the path
+
+**2.** the new loss in decibels
+
+**3.** one disadvantage
+
+**4.** the assumption that you would test first
+
+<div class="mt-6">
+
+**Three ways to begin:** change the frequency, change the path, or use something that is not a radio wave.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:25 to 0:30 (5 min): 1 to explain, 4 in pairs.
+There is no single answer. Accept any design that has a calculation or a clear reason.
+The values come from the Gabriel tissue data. 13.56 MHz is used by contactless cards, and 402 to 405 MHz is the band for medical implants.
+The loss contains only the attenuation in the tissue. Reflection at the skin and spreading come in addition, for every design.
+Walk round and look for designs that differ. Choose three for the board: one that changes alpha, one that changes d, and one without a radio wave.
+If a pair is stuck: does the signal have to take the shortest path to the skin, and does the receiver have to be in front of the body?
+-->
+
+---
+part: 2
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">Classification of media</div>
+
+# Comparison of designs
+
+<div class="rows-ten mt-3">
+
+| | Change | Loss in tissue | Disadvantage |
+|---|---|---|---|
+| **1** | $403\ \text{MHz}$, the band for implants | $17\ \text{dB}$ | A longer antenna, and less data per second |
+| **2** | $13.6\ \text{MHz}$, coupled coils | $5\ \text{dB}$ | The near field falls quickly with distance |
+| **3** | Sensor at a depth of $5\ \text{cm}$ | $19\ \text{dB}$ | Perhaps not the place that matters |
+| **4** | A path with $3\ \text{cm}$ of muscle and $7\ \text{cm}$ of fat | $17\ \text{dB}$ | Different for every person |
+| **5** | A thin wire to $1\ \text{cm}$ below the skin | $4\ \text{dB}$ | The wire is also an antenna for other fields |
+| **6** | Ultrasound at $1\ \text{MHz}$ | About $10\ \text{dB}$ | Needs contact with the skin |
+
+</div>
+
+<div v-click="1" class="mt-3" text-lg>
+
+**From the formula:** $\alpha \approx \sigma\eta/2$. From $2.4\ \text{GHz}$ to $403\ \text{MHz}$ the conductivity of muscle falls from $1.7$ to $0.8\ \text{S/m}$, and $\alpha$ follows.
+
+</div>
+<div v-click="2" class="mt-2" text-lg>
+
+**To discuss:** when would a large loss in the body be an **advantage**?
+
+</div>
+
+<!--
+Clock 0:30 to 0:33 (3 min).
+Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
+Design 1: the wavelength in muscle is 9 cm instead of 1.7 cm. The band is only 3 MHz wide.
+Design 2: Lecture 4 showed why distance matters in the near field.
+Design 5 is the pacemaker lead of Lecture 1. It solves the loss and creates a new receptor.
+Design 6: a usual value for soft tissue is about 1 dB for each centimetre and megahertz.
+To discuss: a signal that does not leave the body disturbs no other implant and is difficult to read for a stranger.
+Ask for one sentence of reflection: which part of your design came from the formula, and which part did not?
 -->
 
 ---
@@ -434,7 +600,7 @@ The moving magnet induces **eddy currents**. Their field opposes the change.
 </div>
 
 <!--
-Clock 0:25 to 0:31 (6 min).
+Clock 0:33 to 0:38 (5 min).
 Poll first (1 min). If 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then drop a non-magnetic slug and the magnet through both tubes.
 Then the link: a wave that enters metal induces the same kind of current. Its field opposes the incident field, so the total field decreases with depth, and only a thin layer at the surface carries current.
 Kit: 1 m copper and acrylic tubes, a taped stack of six 12 x 3 mm N42 discs, a non-magnetic slug of the same size, a towel to catch them. An aluminium tube from the workshop makes a good third case: faster than copper, because its conductivity is lower.
@@ -502,8 +668,8 @@ $$\eta_c = \frac{1+j}{\sigma\delta}$$
 </div>
 
 <!--
-Clock 0:31 to 0:38 (7 min).
-On the board (7 min): (1) neglect omega epsilon in gamma. Do the square root of j in full: j is e^(j pi/2), so its root is e^(j pi/4) = (1 + j) / sqrt(2). (2) alpha is the real part, and delta is 1/alpha. (3) eta from j omega mu / gamma.
+Clock 0:38 to 0:44 (6 min).
+On the board (6 min): (1) neglect omega epsilon in gamma. Do the square root of j in full: j is e^(j pi/2), so its root is e^(j pi/4) = (1 + j) / sqrt(2). (2) alpha is the real part, and delta is 1/alpha. (3) eta from j omega mu / gamma.
 Then the numbers for copper at 1 MHz, sigma = 5.8e7 S/m: 66 micrometres. Leave the formula for delta on the board; the next two slides use it.
 Line 2 is the main result. Line 3 is the result that Lecture 6 needs: the impedance of a metal is a few milliohms or less, and this mismatch reflects the wave.
 For copper, delta is 66.1 mm divided by the square root of the frequency in hertz.
@@ -527,22 +693,97 @@ clicks: 3
 </div>
 
 <!--
-Clock 0:38 to 0:42 (4 min).
+Clock 0:44 to 0:48 (4 min).
 One click per frequency. Ask for the sketches first, then show the curve. At 50 Hz the curve is much flatter than most people expect.
 For aluminium delta is 85 mm divided by the square root of the frequency in hertz: 12 mm, 0.27 mm and 15.5 micrometres.
-In decibels: 0.7, 32 and 560.
+In decibels: 0.7, 32 and 560. Do the last one on the board: 1000 / 15.5 = 64 skin depths, times 8.69 dB. The best receivers measure over 100 to 150 dB, so 560 dB means that nothing measurable passes.
 At 50 Hz this simple formula ignores reflections inside the thin wall. The conclusion is correct: 1 mm of aluminium does not stop a mains magnetic field.
 The dashed line is the lower envelope. The red line is the field at one moment.
 -->
 
 ---
 part: 3
-glow: left
-clicks: 1
-class: task
+glow: right
 ---
 
-<div class="eyebrow">Skin depth · On your own, 1 minute</div>
+<div class="eyebrow">Lecture 5</div>
+
+# Summary
+
+<div class="answer">
+
+**Does an aluminium wall stop every field?** No. The attenuation depends on the frequency of the field.
+
+</div>
+
+<div class="recap">
+
+| Part | Main result |
+|---|---|
+| Propagation in lossy media | $\gamma = \alpha + j\beta$. The field falls as $e^{-\alpha z}$, which is $8.69\ \text{dB}$ for each distance $1/\alpha$. |
+| Classification of media | The loss tangent $\sigma/(\omega\varepsilon)$ shows which approximation for $\alpha$ is valid. In $10\ \text{cm}$ of muscle a wave loses $38\ \text{dB}$ at $2.4\ \text{GHz}$ and $17\ \text{dB}$ at $403\ \text{MHz}$. |
+| Skin depth | $\delta = 1/\sqrt{\pi f\mu\sigma}$ in a good conductor. The $1\ \text{mm}$ aluminium wall attenuates a wave by $560\ \text{dB}$ at $30\ \text{MHz}$, but only by $0.7\ \text{dB}$ at $50\ \text{Hz}$. |
+
+</div>
+
+<!--
+Clock 0:48 to 0:49 (1 min).
+Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
+Ask one student to explain why the same wall attenuates 30 MHz strongly and 50 Hz hardly at all.
+The wall is 64 skin depths thick at 30 MHz.
+-->
+
+---
+layout: end
+chrome: false
+---
+
+<div class="cv-kicker">ENG3023 · Lecture 5</div>
+
+<h1 class="cv-title">Next lecture</h1>
+
+<div class="cv-sub">Lecture 6: Is a metal enclosure a complete shield?</div>
+
+<div class="cv-by">Reflection and shielding</div>
+
+<!--
+Clock 0:49 to 0:50 (1 min).
+Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+layout: video
+video: /videos/part3/P3-25-PropagationSpiral-Blender.mp4
+vtitle: Complex propagation constant as a helix
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Attenuation and phase factors
+
+::right::
+
+<div class="label">In the video</div>
+
+$e^{-j\beta z}$ turns the phasor once in every wavelength. $e^{-\alpha z}$ makes it shorter.
+
+<div class="label" mt-4>Measured field</div>
+
+$$E_0\,e^{-\alpha z}\cos(\omega t - \beta z)$$
+
+The lost energy becomes **heat**.
+
+<!--
+Not part of the 50 minutes. For students to watch at home, or for a lecture that ends early.
+Play once without talking. The projection of the helix on the vertical axis is the field that we measure.
+-->
+
+---
+glow: left
+clicks: 1
+---
+
+<div class="eyebrow">After the lecture</div>
 
 # Exercise: attenuation of the wall at 30 MHz
 
@@ -568,17 +809,16 @@ The field that passes through the metal itself is negligible at $30\ \text{MHz}$
 </div>
 
 <!--
-Clock 0:42 to 0:45 (3 min): 1 alone, 1 together.
+Not part of the 50 minutes. For students to do after the lecture: the calculation behind the third graph.
 The best receivers measure over a range of 100 to 150 dB, so 560 dB cannot be measured. It means that the transmission through the metal is negligible.
 The field outside the product must therefore take another path. Lecture 6 continues with the openings of the enclosure.
 -->
 
 ---
-part: 3
 glow: left
 ---
 
-<div class="eyebrow">Skin depth</div>
+<div class="eyebrow">After the lecture</div>
 
 # Metal thickness in skin depths
 
@@ -600,61 +840,11 @@ glow: left
 </div>
 
 <!--
-Clock 0:45 to 0:47 (2 min).
+Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
 Read the table down one column. The same piece of metal is transparent at the top and opaque at the bottom.
 Foil at 100 kHz still reflects an electric field well; the table shows only what happens inside the metal. At 30 MHz the foil is one skin depth thick, and most of its shielding is reflection (Lecture 6).
 Mild steel has a relative permeability of about 500. Mu-metal reaches about 30 000 at 50 Hz, but the value falls above a few kilohertz, in strong fields, and after a mechanical shock.
 Reading: Ott (2009) sections 6.4 and 6.8; Sevgi (2017) section 3.3.
--->
-
----
-part: 3
-glow: right
----
-
-<div class="eyebrow">Lecture 5</div>
-
-# Summary
-
-<div class="answer">
-
-**Does an aluminium wall stop every field?** No. The attenuation depends on the frequency of the field.
-
-</div>
-
-<div class="recap">
-
-| Part | Main result |
-|---|---|
-| Propagation in lossy media | $\gamma = \alpha + j\beta$. The field falls as $e^{-\alpha z}$, which is $8.69\ \text{dB}$ for each distance $1/\alpha$. |
-| Classification of media | The loss tangent $\sigma/(\omega\varepsilon)$ shows which approximation for $\alpha$ is valid. |
-| Skin depth | $\delta = 1/\sqrt{\pi f\mu\sigma}$ in a good conductor. The $1\ \text{mm}$ aluminium wall attenuates a wave by $560\ \text{dB}$ at $30\ \text{MHz}$, but only by $0.7\ \text{dB}$ at $50\ \text{Hz}$. |
-
-</div>
-
-<!--
-Clock 0:47 to 0:49 (2 min).
-Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
-Ask one student to explain why the same wall attenuates 30 MHz strongly and 50 Hz hardly at all.
-The wall is 64 skin depths thick at 30 MHz.
--->
-
----
-layout: end
-chrome: false
----
-
-<div class="cv-kicker">ENG3023 · Lecture 5</div>
-
-<h1 class="cv-title">Next lecture</h1>
-
-<div class="cv-sub">Lecture 6: Is a metal enclosure a complete shield?</div>
-
-<div class="cv-by">Reflection and shielding</div>
-
-<!--
-Clock 0:49 to 0:50 (1 min).
-Leave this slide on the screen while students leave, and take questions here.
 -->
 
 ---

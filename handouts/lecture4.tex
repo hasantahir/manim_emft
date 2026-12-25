@@ -369,6 +369,49 @@ The argument used in class is short. For a wave that depends only on $z$ and $t$
 so $E_z$ cannot change with time. A wave that oscillates has $E_z = 0$. Faraday's law gives $H_z = 0$ in the same way. The transverse nature of the wave follows from the two curl equations alone.
 
 %======================================================================
+\section{Discussion and design}
+
+\subsection{Discussion: the beginning of the far field}
+
+Two engineers judge the test at \SI{3}{m} and \SI{30}{MHz}, where $\lambda = \SI{10}{m}$. Engineer~A: ``\SI{3}{m} is more than $\lambda/2\pi = \SI{1.6}{m}$. This is the far field.'' Engineer~B: ``\SI{3}{m} is only $0.3\,\lambda$. This is not the far field.'' Which statement can you support? For a short wire, with $x = 2\pi r/\lambda$, the exact field perpendicular to the wire is
+\[
+\frac{E}{E_{\text{far}}} = \sqrt{1 - \frac1{x^2} + \frac1{x^4}} .
+\]
+
+\begin{withanswers}
+At \SI{1}{m} the ratio is \SI{+6.9}{dB}, at \SI{3}{m} it is \SI{-1.0}{dB}, and at \SI{10}{m} it is \SI{-0.1}{dB}. Both engineers read the distance correctly. A model has no sharp border. It has an error, and we decide which error we accept. For a product that is \SI{8}{dB} above the limit, \SI{1}{dB} does not change the conclusion. For a product that passes by \SI{0.5}{dB}, it does. Capps (2001) collected the definitions that are used in different fields of engineering. They differ by more than a factor of ten, because each field accepts a different error.
+
+\textbf{A near field in research.} Kurs et al.\ (2007) sent \SI{60}{W} over \SI{2}{m} without wires, with an efficiency of about \SI{40}{\percent}. Two coils with a radius of \SI{30}{cm} resonate at \SI{9.9}{MHz}, where $\lambda/2\pi$ is \SI{4.8}{m}. At \SI{20}{cm} from the coil the paper gives $E = \SI{1.4}{kV/m}$ and $H = \SI{8}{A/m}$. The ratio is \SI{175}{\ohm}, not \SI{377}{\ohm}. The product is \SI{11}{kW/m^2}, but the power density is only \SI{2}{kW/m^2}, and only about \SI{5}{W} are radiated. In the near field $\Ev$ and $\Hv$ are largely out of phase. Most of the energy moves out and returns in every cycle, and the second coil can take energy from it. The formula $S = E^2/\eta$ does not apply here.
+\end{withanswers}
+
+\subsection{Design task: a coated window for phone signals}
+
+A thin silver coating on a window reflects heat ($\lambda\approx\SI{10}{\um}$). It also weakens a phone signal at \SI{3.5}{GHz} ($\lambda = \SI{86}{mm}$) by about \SI{30}{dB}. \textbf{Change the coating} so that the signal loses less than \SI{3}{dB}, and at most \SI{5}{\percent} of the coating is removed. For square patches of period $p$ with gaps $g$, the share of the power that passes at normal incidence is approximately
+\[
+T = \frac1{1+(B/2)^2}, \qquad B = \frac{4p}{\lambda}\ln\frac1{\sin(\pi g/2p)} .
+\]
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Pattern in the coating & Loss & Removed & Remark \\
+\midrule
+Patches of \SI{3}{mm}, gaps of \SI{30}{\um} & \SI{0.4}{dB} & \SI{2}{\percent} & needs a laser \\
+Patches of \SI{10}{mm}, gaps of \SI{30}{\um} & \SI{4}{dB} & \SI{0.6}{\percent} & loss above \SI{3}{dB} \\
+Patches of \SI{3}{mm}, gaps of \SI{0.3}{mm} & \SI{0.1}{dB} & \SI{19}{\percent} & too much heat passes \\
+Lines in one direction only & depends on $\Ev$ & \SI{1}{\percent} & one polarisation passes \\
+A small antenna on each side of the glass & none & none & needs a cable and power \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the formula shows.} The patch must be small compared with \SI{86}{mm}, and the gap must remove little area. The two requirements concern different wavelengths, so both can be met. The design with lines is the wire grid of the experiment. Test one assumption first: the formula contains no glass and no angle of incidence, and a real window has both.
+
+\textbf{In research.} Burnier et al.\ (2017) cut such a pattern into the coating of large energy-saving windows with a laser, and report up to \SI{29}{dB} less attenuation. Nobody planned the coating as a shield. This is a question of compatibility between two useful functions of one surface.
+\end{withanswers}
+
+%======================================================================
 \section{Summary}
 
 \begin{keyresult}[What to remember]
@@ -390,6 +433,8 @@ so $E_z$ cannot change with time. A wave that oscillates has $E_z = 0$. Faraday'
 \reflect{Two products each radiate 40 dBµV/m at the same frequency. What does the antenna read with both present?}{It depends on the phase. In phase, the fields add to \SI{46}{dB\micro V/m}. In opposite phase they cancel. If the two are not synchronised, their powers add on average, and the reading is \SI{43}{dB\micro V/m}. You cannot add decibels, and you must say which case you assume.}
 
 \reflect{Which step of the derivation of the wave equation changes inside a resistor?}{The step $\Jv = 0$. With $\Jv = \sigma\Ev$ a first derivative in time appears, and the wave loses energy. Lecture~5 follows this path.}
+
+\reflect{Which error would you accept in a formula, and who decides?}{Compare the error with the margin of the decision. An error of \SI{1}{dB} is small beside \SI{8}{dB} and large beside \SI{0.5}{dB}. Look for one formula in your laboratory reports whose range of validity you did not state, and add it.}
 
 \plainsection{Exam practice}
 \examintro
@@ -441,6 +486,12 @@ The product does not radiate more. The floor redistributes the power: where the 
   \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~5.5.
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~7 (plane-wave propagation), Sections~7.1--7.3 and 7.7.
   \item D.~K.~Cheng, \emph{Field and Wave Electromagnetics}: Sections~8.2 and 8.5 (plane waves, Poynting's theorem).
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item A.~Kurs, A.~Karalis, R.~Moffatt, J.~D.~Joannopoulos, P.~Fisher and M.~Solja\v{c}i\'c, ``Wireless power transfer via strongly coupled magnetic resonances'', \emph{Science} \textbf{317}, 83--86 (2007), doi:10.1126/science.1143254.
+  \item C.~Capps, ``Near field or far field?'', \emph{EDN}, 16 August 2001.
+  \item L.~Burnier et al., energy-saving windows with a laser-cut coating for mobile communication, \emph{IET Microwaves, Antennas \& Propagation} (2017), doi:10.1049/iet-map.2016.0685.
 \end{itemize}
 
 \begin{problems}
