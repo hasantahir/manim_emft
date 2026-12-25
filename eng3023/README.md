@@ -133,6 +133,12 @@ or along the path. The slides use the Blender versions (table below); `t4_usb_wi
 | T4-3 | A poor connector bond drives the cable shield | `t4_usb_wifi.py` | `ConnectorLeak` |
 | T4-4 | A higher noise floor shortens the range | `t4_usb_wifi.py` | `RangeLoss` |
 
+## Tutorial 6: case study, satellites and radio astronomy
+
+Core concept: an emission limit protects only the receptor it was written for. The four videos exist only as
+Blender versions (table below). `satellites/constellation.py` reproduces the numbers on the slides, and
+`satellites/after_effects.py` calculates the two simulated telescope images.
+
 ## Blender 3D layer
 
 The 3D videos also have a Blender version: lit, solid geometry rendered with Cycles, with a projector-friendly

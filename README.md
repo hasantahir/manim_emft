@@ -60,6 +60,7 @@ labs, and design work.
 | **Lecture 10** | Antennas II: Dipoles to Cables | Half-wave dipole, gain, arrays, DM/CM cable radiation, Friis | [Open deck](https://hasantahir.github.io/manim_emft/lecture10/) |
 | **Tutorial 4** | USB 3.0 Meets Wi-Fi | Case study: data spectrum, noise floor, connector bonding, range ([Intel 327216](https://www.usb.org/sites/default/files/327216.pdf)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial4/) |
 | **Tutorial 5** | One Circuit, Three Boards | An introduction to circuit boards: the return current, loop area, ground plane gaps and automatic design checks, on real KiCad boards | [Open deck](https://hasantahir.github.io/manim_emft/tutorial5/) |
+| **Tutorial 6** | Satellites and Radio Astronomy | Case study: unintended radiation from satellites, one satellite against 4,408, effect on the data, and what the rules cover ([Di Vruno et al. 2023](https://arxiv.org/abs/2307.02316)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial6/) |
 
 ---
 
@@ -127,12 +128,12 @@ make setup                 # install Python (uv) and Slidev (npm) dependencies
 make lecture1              # render videos + build figures + compile Lecture 1 slides
 make dev-lecture1          # present Lecture 1 live at http://localhost:3030
 make pdf-lecture1          # export tagged accessible PDF for Moodle (slides/lecture1.pdf)
-make site                  # build the 15 published decks, landing page & handouts into slides/dist/
+make site                  # build the 16 published decks, landing page & handouts into slides/dist/
 make help                  # list every target and option
 ```
 
-Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial5`, `revision1`, `revision2`)
-or short alias (`l1`–`l10`, `t1`–`t5`, `r1`, `r2`). Run `make list` to see
+Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial6`, `revision1`, `revision2`)
+or short alias (`l1`–`l10`, `t1`–`t6`, `r1`, `r2`). Run `make list` to see
 all 17 decks with their video and figure counts.
 
 ```bash

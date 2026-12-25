@@ -1,12 +1,12 @@
 #!/bin/sh
 # Build the complete ENG3023 static course portal into slides/dist/:
-#   - all 10 lectures and 5 tutorials (each with --base ./); the revision decks are not published yet
+#   - all 10 lectures and 6 tutorials (each with --base ./); the revision decks are not published yet
 #   - the landing page (site/index.html)
 #   - printable handouts and animation transcripts (public/handouts/)
 set -e
 cd "$(dirname "$0")/.."
 
-DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4 tutorial5"
+DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4 tutorial5 tutorial6"
 mkdir -p dist
 
 # Live notebooks embedded in L4-L8, T1 and T2. The site keeps one copy in dist/notebooks/

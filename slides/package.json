@@ -59,7 +59,7 @@
     "build:r2": "slidev build revision2.md --out dist/revision2 --base ./",
     "export:r2": "sh scripts/export-accessible-pdf.sh revision2",
     "build:site": "sh scripts/build-site.sh",
-    "export:all": "for d in lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4 tutorial5 revision1 revision2; do sh scripts/export-accessible-pdf.sh $d; done",
+    "export:all": "for d in lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4 tutorial5 tutorial6 revision1 revision2; do sh scripts/export-accessible-pdf.sh $d; done",
     "figures": "sh figures/build.sh",
     "collect:videos": "sh scripts/collect-videos.sh",
     "captions": "python3 scripts/extract-captions.py",
