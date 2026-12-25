@@ -361,6 +361,53 @@ Solution 2 & $\Delta b = +0.5$ & $\Delta x = -1$ & \SI{1.59}{pF}, \SI{3.18}{pF} 
 At \SI{2.4}{GHz} the values are so small that the pads and vias on the board matter: \SI{1}{mm} of trace has about \SI{0.5}{nH}. Engineers therefore leave places for three components in the feed line and choose the final values with a network analyser. Solution~1 is a low-pass structure and also reduces the harmonics of the transmitter, which is an advantage for EMC. Solution~2 stops direct current.
 
 %======================================================================
+\section{Discussion and design}
+
+\subsection{Design task: a match that also filters}
+
+Another antenna has $60+j30\,\si{\ohm}$ at \SI{2.4}{GHz}. The usual network is \SI{1.1}{pF} in parallel with the antenna and \SI{2.3}{nH} in series. It matches, but it takes only \SI{3}{dB} from the harmonic at \SI{4.8}{GHz}. \textbf{Design a network} that matches at \SI{2.4}{GHz} and attenuates \SI{4.8}{GHz} by at least \SI{15}{dB}. An open stub of length $\lambda/8$ has $b = \SI{50}{\ohm}/Z_{\text{stub}}$, and an open stub of length $\lambda/4$ is a short circuit at its input.
+
+\begin{withanswers}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Network, beginning at the antenna & At \SI{4.8}{GHz} & Disadvantage \\
+\midrule
+\SI{1.1}{pF} parallel, \SI{2.3}{nH} series & \SI{3}{dB} & not sufficient \\
+\SI{24}{nH} parallel, \SI{1.9}{pF} series & \SI{1}{dB} & passes harmonics \\
+\SI{1.9}{pF} parallel, \SI{3.8}{nH} series, \SI{1.6}{pF} parallel & \SI{18}{dB} & narrower band \\
+\SI{0.8}{pF} with \SI{1.4}{nH} as one parallel branch, \SI{2.3}{nH} series & about \SI{25}{dB} & needs exact values \\
+Open stub of \SI{62}{\ohm} and \SI{8.5}{mm}, \SI{2.3}{nH} series & about \SI{25}{dB} & space on the board \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The first network, step by step.} $z = 1.2+j0.6$ gives $y = 0.667-j0.333$. The circle $g = 0.667$ meets $r = 1$ at $z = 1\mp j0.707$, where $y = 0.667\pm j0.471$. For the low-pass solution $\Delta b = 0.471+0.333 = 0.805$, so $C = 0.805/\omega Z_0 = \SI{1.07}{pF}$. Then $\Delta x = 0.707$, so $L = 0.707\,Z_0/\omega = \SI{2.34}{nH}$.
+
+\textbf{A capacitor that is a short circuit at the harmonic.} Put a small inductor in series with a smaller capacitor, so that they resonate at \SI{4.8}{GHz}: $L_tC_t = 1/(2\omega)^2$. At \SI{2.4}{GHz} this branch has the susceptance $\omega C_t/(1-\frac14)$. It equals that of \SI{1.07}{pF} when $C_t = \SI{0.80}{pF}$, and then $L_t = \SI{1.37}{nH}$. The open stub uses the same idea without components: it is $\lambda/8$ long at \SI{2.4}{GHz} and $\lambda/4$ long at \SI{4.8}{GHz}. With exact values and no losses these two networks stop the harmonic completely. The value of \SI{25}{dB} is typical for an error of 3 to \SI{5}{\percent} in the values.
+
+\textbf{What the chart does not show.} All five networks end at the centre at \SI{2.4}{GHz}. The chart shows one frequency. The harmonic is a second design question, and it needs a second degree of freedom.
+\end{withanswers}
+
+\subsection{Discussion: the bandwidth of a matching network}
+
+A match is exact at one frequency only. For a load with a resonance of quality factor $Q$ and any passive network, Bode and Fano derived the limit
+\[
+\frac{\Delta f}{f_0}\le\frac{\pi}{Q\,\ln(1/|\Gamma|)} .
+\]
+A small antenna at \SI{30}{MHz} has $Q = 100$, and we accept $|\Gamma| = 0.32$ (\SI{-10}{dB}). Find $\Delta f$. We need \SI{8}{MHz}. Engineer~A: ``The limit is a proof. No network can do this, so we need a larger antenna.'' Engineer~B: ``The proof assumes a passive network that does not change with time. An active or a switched network does not have to obey it.'' Which statement can you support, and what is the price of the solution?
+
+\begin{withanswers}
+With $\ln(1/0.316) = 1.15$ the limit is $\pi/115 = 0.027$, or \SI{0.8}{MHz}. Both statements are correct within their conditions. Engineer~A changes the antenna and keeps the assumptions. Engineer~B keeps the antenna and gives up one assumption.
+
+\textbf{Without the assumption ``passive''.} Transistors can act as a negative capacitor, which cancels the reactance of the antenna over a wide band. Sussman-Fort and Rudish (2009) built such networks. The price is noise, power, and the possibility of oscillation.
+
+\textbf{Without the assumption ``constant in time''.} Li, Mekawy and Al\`u (2019) calculated a network that changes periodically. For a small loop antenna the bandwidth is \SI{11.3}{MHz}, and \SI{2.7}{MHz} with a passive network. The price is a second signal source. A component that changes at one frequency mixes with the signal and produces new frequencies.
+
+\textbf{An open point.} The second paper contains calculations and simulations, and no value for the noise. For an EMC engineer the new frequencies are emissions. Good first measurements are the noise of a receiver with and without the network, the spectrum around the signal, and the stability with a real antenna near a person.
+\end{withanswers}
+
+%======================================================================
 \section{Summary}
 
 \begin{keyresult}[What to remember]
@@ -382,6 +429,8 @@ At \SI{2.4}{GHz} the values are so small that the pads and vias on the board mat
 \reflect{A datasheet states ``VSWR below 2''. How is this value interpreted?}{A VSWR of 2 means $|\Gamma| = 1/3$, 11\% of the power reflected and a loss of \SI{0.5}{dB}. For a small antenna this is normally accepted. For an immunity test amplifier the reflected power may be hundreds of watts, and the same value can be a problem. The meaning of the number depends on the application.}
 
 \reflect{The match is perfect at one frequency. What happens elsewhere?}{The emission limits apply from \SI{30}{MHz} to several gigahertz, not only in the band of the radio. A matching network can be a good match for a harmonic of the clock. A filter and a matching network are the same type of circuit, and both must be examined over the whole range.}
+
+\reflect{Which assumption of a proof could you give up?}{A proof is as strong as its assumptions. Take one limit from your degree, such as the limit of Bode and Fano here or the sampling theorem, and write down its assumptions. For each one, ask what a device without this assumption would need, and what it would cost.}
 
 \plainsection{Exam practice}
 \examintro
@@ -462,6 +511,12 @@ Then $y = 1+\je0.82$. A shunt $b = -0.82$ is an inductor $L = 50/(0.82\,\omega) 
   \item D.~M.~Pozar, \emph{Microwave Engineering}: Sections~2.4 (the Smith chart) and 5.1--5.2 (L-networks and single-stub matching).
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~2.9--2.11.
   \item C.~Bowick, \emph{RF Circuit Design}, Newnes: Chapter~4 (impedance matching), very practical.
+\end{itemize}
+\noindent Research papers used in this lecture:
+\begin{itemize}
+  \item H.~Li, A.~Mekawy and A.~Al\`u, ``Beyond Chu's limit with Floquet impedance matching'', \emph{Physical Review Letters} \textbf{123}, 164102 (2019), doi:10.1103/PhysRevLett.123.164102.
+  \item S.~E.~Sussman-Fort and R.~M.~Rudish, ``Non-Foster impedance matching of electrically-small antennas'', \emph{IEEE Transactions on Antennas and Propagation} \textbf{57}, 2230--2241 (2009).
+  \item R.~M.~Fano, ``Theoretical limitations on the broadband matching of arbitrary impedances'', \emph{Journal of the Franklin Institute} \textbf{249}, 57--83 and 139--154 (1950).
 \end{itemize}
 
 \begin{problems}
