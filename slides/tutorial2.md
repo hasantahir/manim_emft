@@ -8,6 +8,11 @@ info: |
 block: 5
 lectureTag: 'ENG3023 · Tutorial 2'
 parts: ['Reading the chart', 'Shunt first', 'Series first', 'Other matches']
+topics:
+  - ["Problem 1: a capacitive load", "Problem 2: a dipole on a 50 Ω cable"]
+  - ["Problem 3: both solutions for 60 + j30 Ω at 1 GHz"]
+  - ["Problem 4: a small antenna at 2.4 GHz"]
+  - ["Problem 5: a quarter-wave transformer"]
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -67,6 +72,18 @@ $L = \dfrac{xZ_0}{\omega}$, $C = \dfrac{1}{\omega|x|Z_0}$ (series); $C = \dfrac{
 
 <!--
 Clock 0:01 to 0:02. Z0 = 50 ohm throughout.
+-->
+
+---
+layout: section
+part: 1
+glow: left
+---
+
+# Reading the chart
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---
@@ -141,6 +158,18 @@ VSWR slightly above 2: in practice the dipole is shortened a little to make it r
 
 <!--
 Clock 0:06 to 0:12. Links forward to the antennas lectures.
+-->
+
+---
+layout: section
+part: 2
+glow: right
+---
+
+# Shunt first
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---
@@ -228,6 +257,18 @@ Click into the notebook to use it; PageDown/PageUp still change slides, Escape r
 -->
 
 ---
+layout: section
+part: 3
+glow: left
+---
+
+# Series first
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
 part: 3
 glow: right
 clicks: 1
@@ -267,6 +308,18 @@ Check one on the chart: each path is two arcs, the first on the Z grid, the seco
 
 <!--
 Clock 0:27 to 0:40. omega = 2 pi 2.4e9 = 1.51e10 rad/s.
+-->
+
+---
+layout: section
+part: 4
+glow: right
+---
+
+# Other matches
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---

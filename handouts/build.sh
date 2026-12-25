@@ -12,6 +12,7 @@ for n in 1 2 3 4 5 6 7 8 9 10; do
   latexmk -pdf -interaction=nonstopmode -halt-on-error -jobname="lecture$n-questions" \
     -usepretex='\def\noanswers{}' "lecture$n.tex" >/dev/null 2>&1 && echo "built lecture$n-questions.pdf"
 done
+latexmk -pdf -interaction=nonstopmode -halt-on-error board-notes.tex >/dev/null 2>&1 && echo "built board-notes.pdf"
 if command -v pdfunite >/dev/null; then
   pdfunite "$@" eng3023-handouts.pdf && echo "merged into eng3023-handouts.pdf"
 fi

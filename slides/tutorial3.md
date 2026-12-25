@@ -9,6 +9,11 @@ info: |
 block: 4
 lectureTag: 'ENG3023 · Tutorial 3'
 parts: ['Cavity resonance', 'Differential coupling', 'Coupling map', 'Coupling strength']
+topics:
+  - ["Problem 1: resonances of the empty box", "Problem 2: resonance of the box with a chip"]
+  - ["position of a qubit in the box", "Problem 3: from the field to the coupling"]
+  - ["Problem 4: comparison with the full simulation"]
+  - ["Problem 5: coupling from the avoided crossing"]
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -111,6 +116,18 @@ $$V = \int_{\text{pad 1}}^{\text{pad 2}} \vec{E}\cdot d\vec{l}$$
 
 <!--
 Clock 0:03 to 0:05. Frequencies quoted as g mean g/2pi throughout, in MHz.
+-->
+
+---
+layout: section
+part: 1
+glow: left
+---
+
+# Cavity resonance
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---
@@ -221,6 +238,18 @@ Clock 0:11 to 0:16. Ask why series and not parallel: the field crosses the layer
 -->
 
 ---
+layout: section
+part: 2
+glow: right
+---
+
+# Differential coupling
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
 part: 2
 glow: right
 clicks: 1
@@ -321,6 +350,18 @@ Clock 0:21 to 0:28. Ask what happens to a qubit whose pads are stacked along y i
 -->
 
 ---
+layout: section
+part: 3
+glow: left
+---
+
+# Coupling map
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
 layout: video
 part: 3
 video: /videos/tutorial3/T3-3-CouplingMap.mp4
@@ -388,6 +429,18 @@ The paper's full simulation gives 2.42 MHz for qubit (0,0). The coupling is larg
 
 <!--
 Clock 0:30 to 0:38. The sign of g flips between the left and right halves; only the magnitude matters for crosstalk, but the sign matters when two paths add.
+-->
+
+---
+layout: section
+part: 4
+glow: right
+---
+
+# Coupling strength
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---

@@ -9,6 +9,11 @@ block: 4
 text: large
 lectureTag: 'ENG3023 · Lecture 7'
 parts: ['Boundary conditions', "Laplace's equation and images", 'Finite regions']
+topics:
+  - ["tangential and normal fields", "dielectric and conducting boundaries"]
+  - ["Poisson's and Laplace's equations", "method of images", "return current density", "slot in a ground plane"]
+  - ["potential on a resistive sheet", "separation of variables", "finite-difference method"]
+board: "the return current density under a trace, and the finite-difference formula."
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -36,20 +41,53 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the return current in the ground plane of our board: first for a solid plane, then for a plane with a slot.
-
-- 0:00 to 0:01  Review of the emission paths.
-- 0:01 to 0:04  Exercise: students sketch the return current at two frequencies.
-- 0:04 to 0:09  Boundary conditions: the normal components, dielectrics and metals.
-- 0:09 to 0:18  Laplace's equation, images, and a poll on the image of a current.
-- 0:18 to 0:26  The return current density; students compare it with their sketch and calculate a four-layer board.
-- 0:26 to 0:29  A slot in the ground plane.
-- 0:29 to 0:34  Experiment with a resistive sheet: images are not exact here.
-- 0:34 to 0:46  Separation of variables, finite differences, a grid with one point, animation.
-- 0:46 to 0:50  Summary and the topic of Lecture 8.
-
+- 0:00 to 0:05  Learning outcomes, outline and introduction.
+- 0:05 to 0:10  Part 1, Boundary conditions: Tangential and normal fields; dielectric and conducting boundaries.
+- 0:10 to 0:33  Part 2, Laplace's equation and images: Poisson's and Laplace's equations; method of images; return current density; slot in a ground plane.
+- 0:33 to 0:49  Part 3, Finite regions: Potential on a resistive sheet; separation of variables; finite-difference method.
+- 0:49 to 0:50  Next lecture, and questions.
+On the board: the return current density under a trace, and the finite-difference formula. The sheet "Board notes" has the lines to write.
 The tangential boundary conditions were derived in Lecture 6.
 The capacitance of a coaxial cable is a worked example after the closing slide, for students to do at home. Revision 1 uses it.
-If time runs short, show only the result of the separation of variables.
+The separation of variables is shown as a result; the steps are in the handout.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Learning outcomes
+
+After this lecture you will be able to:
+
+<div class="outcomes">
+
+- Apply the boundary conditions for tangential and normal fields
+- Use the method of images to calculate the return current in a ground plane
+- Explain how frequency and a slot change the path of the return current
+- Choose a method for a static field, and use finite differences on a small grid
+
+</div>
+
+<!--
+Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Read the outcomes aloud. The summary at the end returns to them.
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Outline
+
+<Outline />
+
+<!--
+Within the first minutes. Name the three parts, and tell students which derivations are written on the board, so that they have paper ready.
 -->
 
 ---
@@ -63,7 +101,7 @@ glow: left
 <Routes class="mt-5" :states="['out', 'unlikely', 'now', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Lectures 7 and 9', 'Lecture 10']" />
 
 <!--
-Clock 0:00 to 0:01 (1 min).
+Clock 0:01 to 0:02 (1 min).
 Review the two results of Lecture 6. We continue with the board, because we designed it and know its current. This lecture finds where the return current flows; Lecture 9 calculates the field.
 Then one point that students found unclear last time, if there is one.
 -->
@@ -96,11 +134,23 @@ Below the trace is a solid copper **ground plane**. The current must return to t
 </div>
 
 <!--
-Clock 0:01 to 0:04 (3 min): 1 to explain, 2 to sketch.
+Clock 0:02 to 0:05 (3 min): 1 to explain, 2 to sketch.
 We look at the board from above. The trace is on the top side, the plane covers the whole bottom side.
 Every current returns to its source. The circuit diagram shows only a ground symbol and does not say where.
-Tell students to keep the sketch. They compare it with the calculation at minute 22.
+Tell students to keep the sketch. They compare it with the calculation in the exercise after the derivation.
 The calculation needs two tools: the boundary conditions at a metal surface, and the method of images.
+-->
+
+---
+layout: section
+part: 1
+glow: left
+---
+
+# Boundary conditions
+
+<!--
+Section slide, a few seconds. What the fields do at a surface.
 -->
 
 ---
@@ -126,7 +176,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:04 to 0:07 (3 min).
+Clock 0:05 to 0:08 (3 min).
 The first two rows are known from Lecture 6: ask the class for them. Only the pillbox is new.
 Do Gauss for E in detail and let them do Gauss for B. When the height goes to zero, the flux through the side vanishes and the pillbox holds no more volume charge. Only charge on the surface can remain.
 The normal D jumps by the surface charge. The normal B never jumps, because there is no magnetic charge.
@@ -180,11 +230,23 @@ The surface current is $\vec{J}_s = \hat{n}\times\vec{H}$.
 </div>
 
 <!--
-Clock 0:07 to 0:09 (2 min).
+Clock 0:08 to 0:10 (2 min).
 The left-hand case is the board material. Show the result; the review question practises it.
 The right-hand case is the one we need today. If we know H at the surface of the ground plane, we know the current in it.
 It is also the wall current of Lecture 6: a slot radiates when it lies across this current.
 Our copper plane at 30 MHz is about three skin depths thick, so treating it as a perfect conductor is a good approximation.
+-->
+
+---
+layout: section
+part: 2
+glow: right
+---
+
+# Laplace's equation and images
+
+<!--
+Section slide, a few seconds. How to replace a metal plane by an image, and where the return current flows.
 -->
 
 ---
@@ -229,7 +291,7 @@ Charges and boundary values determine **one** field. Images, grids and measureme
 </div>
 
 <!--
-Clock 0:09 to 0:12 (3 min).
+Clock 0:10 to 0:13 (3 min).
 Poisson's equation in words: charge bends the potential. Without charge the potential has no curvature of its own, and its shape comes only from the boundaries.
 Read the picture: the height is the potential. It behaves like a stretched membrane fixed at the frame and at the two electrodes.
 The ring and the dot show the average property. The average round the ring is equal to the value at the dot.
@@ -267,7 +329,7 @@ The image adds an **equal field** at the ground: $6.4\ \text{kV/m}$, not $3.2\ \
 </div>
 
 <!--
-Clock 0:12 to 0:15 (3 min).
+Clock 0:13 to 0:16 (3 min).
 The 400 kV line of Lecture 2 is a line charge at a height of 10 m. Its image at the same depth doubles the field at the ground.
 We may guess a solution. If it satisfies the equation and the boundary values, uniqueness says that it is the solution.
 The image is a calculation tool, not a real charge. The solution is valid only above the plane. Inside the metal the field is zero.
@@ -306,7 +368,7 @@ Only then is $\vec{H}$ **parallel** to the metal.
 </div>
 
 <!--
-Clock 0:15 to 0:18 (3 min): 1 for the video, 1 for the poll, 1 for the answer.
+Clock 0:16 to 0:19 (3 min): 1 for the video, 1 for the poll, 1 for the answer.
 Play once without talking. Then the poll.
 The reason: the current is moving charge. The image of a positive charge that moves to the right is a negative charge that moves to the right, which is a current to the left.
 The second check is the boundary condition: at the plane the vertical parts of H from the trace and from the image must cancel, because the normal B is zero at the metal.
@@ -318,7 +380,7 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Laplace's equation and images</div>
+<div class="eyebrow">Laplace's equation and images · On the board</div>
 
 # Return current density
 
@@ -366,7 +428,9 @@ $$J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2}, \qquad f(|x|\le x_0) = \frac{2}{\p
 </div>
 
 <!--
-Clock 0:18 to 0:22 (4 min).
+Clock 0:19 to 0:26 (7 min).
+On the board (7 min): draw the plane from the side, the trace +I at height h and the image at depth h, and a point at distance x on the plane. (1) H of each current is I / (2 pi rho) with rho the square root of h squared + x squared. The vertical parts cancel and the horizontal parts add; the cosine of the angle is h / rho. (2) The surface current is n cross H. (3) Integrate from minus x0 to x0: the arctangent.
+Let students calculate the fraction for x0 = h (50 percent) and x0 = 3h (80 percent).
 Line 1 uses Ampère's law for the trace and for its image. Line 2 is the boundary condition of the metal surface.
 This holds at high frequency, when the current takes the path of least inductance. At low frequency it takes the path of least resistance and spreads out.
 For Lab 1: far from the trace, J(x)/J(0) is close to (h/x) squared (Ott, section 10.6.1).
@@ -414,7 +478,7 @@ $2 \times 3h = \mathbf{1.2\ mm}$, eight times narrower
 </div>
 
 <!--
-Clock 0:22 to 0:26 (4 min): 3 for the task, 1 together.
+Clock 0:26 to 0:30 (4 min): 3 for the task, 1 together.
 Many students draw the short path at both frequencies. Discuss why the path depends on frequency: least resistance at low frequency, least inductance at high frequency.
 Between the two cases the path changes gradually, somewhere between a few kilohertz and some hundred kilohertz for a board like this.
 Current that returns directly below the trace encloses a very small area. Lecture 9 calculates how much less this pair radiates than the trace alone.
@@ -457,13 +521,25 @@ A plane with a slot has no simple image, so its field needs a method for finite 
 </div>
 
 <!--
-Clock 0:26 to 0:29 (3 min).
+Clock 0:30 to 0:33 (3 min).
 One click per plane. Ask students for an estimate before the slot appears.
 These are measured values from Ott's test board, with a 10 MHz clock with 3 ns edges. They are not values of our board: there the voltage depends on the current. The ratio is the point. One inch is 25.4 mm.
 A row of vias or connector pins whose clearances touch each other is a slot. Leave copper between the holes.
 Lecture 10 uses the 75 mV again as a source of current on a cable.
 Reading: Ott (2009) sections 16.1 to 16.3, Table 16-1; Sevgi (2017) section 10.6.
 Images need an infinite plane. Real boards have edges, slots and connectors.
+-->
+
+---
+layout: section
+part: 3
+glow: left
+---
+
+# Finite regions
+
+<!--
+Section slide, a few seconds. Two methods for regions with walls on all sides.
 -->
 
 ---
@@ -510,7 +586,7 @@ The potential falls steeply near a small electrode. The image solution leaves ou
 </div>
 
 <!--
-Clock 0:29 to 0:34 (5 min).
+Clock 0:33 to 0:38 (5 min).
 Poll first, then measure with a multimeter under the visualiser and move the probe until it shows 5 V.
 Kit: Velostat sheet 280 x 210 mm with a copper-tape bar and a 4 mm silver dot, bench supply at 10 V, multimeter. Have a photographed sheet with the 2, 5 and 8 V lines as a fallback.
 Current in a thin sheet obeys Laplace's equation, so the sheet is an analogue computer for this problem.
@@ -578,7 +654,8 @@ $$V = \frac{4V_0}{\pi}\sum_{n\ \text{odd}}\frac{1}{n}\,\sin\frac{n\pi x}{a}\,\fr
 </div>
 
 <!--
-Clock 0:34 to 0:38 (4 min).
+Clock 0:38 to 0:40 (2 min).
+Show all lines at once. Explain only line 2 and the physical meaning on the left; the steps are in the handout.
 A rectangular region has flat sides, so a product of one function of x and one function of y can satisfy the boundary conditions. The images of the last slides do not help here.
 Why a constant: change x only. The right side does not change, so the left side cannot change either.
 Why sinh and not exp: Y must be zero at the bottom, y = 0. Far below the lid the ratio of the two sinh terms behaves like exp(-n pi d / a), with d the depth below the lid.
@@ -594,7 +671,7 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Finite regions</div>
+<div class="eyebrow">Finite regions · On the board</div>
 
 # Finite-difference method
 
@@ -648,7 +725,9 @@ $$\frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} = 0 \;\i
 </div>
 
 <!--
-Clock 0:38 to 0:42 (4 min).
+Clock 0:40 to 0:45 (5 min).
+On the board (5 min): draw the five points of the stencil. (1) The two Taylor series, one below the other. (2) Add them, and solve for the second derivative. (3) The same in y, then set the sum to zero: V is the average of its four neighbours.
+Leave the last line on the board for the exercise on the next slide.
 Images and series work only for simple shapes. For a real board with slots and components we need a grid.
 Delta is the distance between grid points.
 Ask: what does the error do if we halve the grid spacing? It falls to a quarter, but the number of points in two dimensions is four times larger.
@@ -687,41 +766,12 @@ Halfway to the lid, $3 \times 3$ points give $5.27\ \text{V}$. The exact value i
 </div>
 
 <!--
-Clock 0:42 to 0:44 (2 min): 1 alone, 1 together.
+Clock 0:45 to 0:47 (2 min): 1 alone, 1 together.
 The second point is halfway from the centre to the lid. A grid of 7 by 7 points gives 5.36 V there.
 Everyone can do this calculation: it is the average of four numbers.
 Why is one point exact in the centre? Add four such channels, each with a different side at 10 V. Together all sides are at 10 V, so the potential is 10 V everywhere, and each channel gives a quarter. Uniqueness again.
 Elsewhere the grid is only an approximation. Close to the lid the field changes quickly, so we need more points there.
--->
-
----
-layout: video
-part: 3
-video: /videos/part4/P4-36-LaplaceRelaxation.mp4
-vtitle: Iterative solution on a finite-difference grid
----
-
-<div class="eyebrow">Finite regions</div>
-
-# Iterative solution
-
-::right::
-
-<div class="label">In the video</div>
-
-Every point starts at zero and becomes the average of its neighbours, again and again, until it reaches the **series solution**.
-
-<div class="label" mt-4>Field solvers in industry</div>
-
-They solve Maxwell's equations on a grid or mesh in the same way (CST, Ansys HFSS, FEKO).
-
-<!--
-Clock 0:44 to 0:46 (2 min).
-Play once without talking. Any starting values lead to the same result, because the solution is unique.
-A plane with a slot at 30 MHz needs Maxwell's equations on the grid, not Laplace's equation, but the principle is the same.
-Always compare a field solver with a case that you can calculate, such as the return current of today.
-CST uses finite differences, HFSS finite elements, and FEKO currents on surfaces.
-Reading: Paul et al. Ch. 7, section 7.8.
+A field solver repeats this calculation for every point until the values no longer change. The video of this process is after the closing slide.
 -->
 
 ---
@@ -729,41 +779,24 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Finite regions</div>
+<div class="eyebrow">Lecture 7</div>
 
 # Summary
 
-<div class="grid grid-cols-[1.25fr_1fr] gap-12 mt-3 items-start">
-<div>
+<div class="recap mt-3">
 
-| Return current | Result |
+| Part | Main result |
 |---|---|
-| At $30\ \text{MHz}$ | $80\%$ within three heights of the trace |
-| At $1\ \text{kHz}$ | Path of least resistance |
-| Plane with a slot | Five times the voltage, on Ott's test board |
-
-</div>
-<div>
-
-| Region | Method |
-|---|---|
-| Infinite plane | Method of images |
-| Rectangular boundary | Separation of variables |
-| Any shape | Finite differences |
-
-</div>
-</div>
-
-<div class="mt-8">
-
-**Learning outcome:** predict the path of a return current, and choose a method to calculate a static field.
+| Boundary conditions | At a metal surface $\vec{E}$ is perpendicular to the surface, and the surface current is $\vec{J}_s = \hat{n}\times\vec{H}$. |
+| Laplace's equation and images | At $30\ \text{MHz}$, $80\%$ of the return current flows within three heights of the trace. At $1\ \text{kHz}$ it takes the path of least resistance. |
+| Finite regions | Without charge, the potential at each point is the average of its neighbours. Use separation of variables for a rectangular boundary, and finite differences for any shape. |
 
 </div>
 
 <!--
-Clock 0:46 to 0:49 (3 min).
+Clock 0:47 to 0:49 (2 min).
+Go through the three rows, then ask which learning outcome needs more practice.
 Ask: which of the three methods would you use for a trace close to the edge of a board? A grid.
-The voltages are Ott's measured values with fast clock edges. They show the ratio; on our board the values depend on the current.
 Three results to remember: E is perpendicular to metal and the surface current is n cross H; 80 percent of the return current is within three heights; Laplace's equation makes each point the average of its neighbours.
 Lecture 9 calculates the field of the signal current and its return current together.
 -->
@@ -785,6 +818,36 @@ chrome: false
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
 The board also carries a 2.4 GHz radio, and its antenna radiates only part of the power it receives. Lecture 8 looks at this antenna. Lecture 9 returns to the 30 MHz field of the board.
+-->
+
+---
+layout: video
+part: 3
+video: /videos/part4/P4-36-LaplaceRelaxation.mp4
+vtitle: Iterative solution on a finite-difference grid
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Iterative solution
+
+::right::
+
+<div class="label">In the video</div>
+
+Every point starts at zero and becomes the average of its neighbours, again and again, until it reaches the **series solution**.
+
+<div class="label" mt-4>Field solvers in industry</div>
+
+They solve Maxwell's equations on a grid or mesh in the same way (CST, Ansys HFSS, FEKO).
+
+<!--
+Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
+Play once without talking. Any starting values lead to the same result, because the solution is unique.
+A plane with a slot at 30 MHz needs Maxwell's equations on the grid, not Laplace's equation, but the principle is the same.
+Always compare a field solver with a case that you can calculate, such as the return current of today.
+CST uses finite differences, HFSS finite elements, and FEKO currents on surfaces.
+Reading: Paul et al. Ch. 7, section 7.8.
 -->
 
 ---

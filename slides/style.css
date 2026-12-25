@@ -807,3 +807,24 @@ html[data-text="large"] .slidev-layout.default:not(.exam) h1 { margin-bottom: 0.
 html[data-text="large"] .slidev-layout .rows-ten table { font-size: 1.02rem; }
 html[data-text="large"] .slidev-layout .rows-ten th { font-size: 1rem; }
 html[data-text="large"] .slidev-layout .rows-ten :is(td, th) { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+
+/* ---- Learning outcomes, outline, section slides, summary ---- */
+.outcomes ul { margin-top: 1.1rem; }
+.slidev-layout p:has(+ .outcomes) { margin-top: 1.2rem; font-size: 1.3rem; }
+.outcomes li { margin: 0.95rem 0; font-size: 1.3rem; line-height: 1.4; }
+.slidev-layout ol.lecture-outline { margin-top: 0.9rem; }
+.lecture-outline li { margin: 1.05rem 0; font-size: 1.22rem; line-height: 1.45; }
+.lecture-outline li::marker { font-weight: 700; }
+.lecture-outline li b { font-size: 1.32rem; }
+.slidev-layout .lecture-board { margin-top: 1.6rem; font-size: 1.22rem; line-height: 1.45; }
+.section-layout { padding: 150px 3.2rem 2.6rem !important; }
+.section-layout .eyebrow { font-size: 17px !important; }
+.section-layout h1 { font-size: 2.7rem !important; margin-bottom: 1.4rem; }
+.section-topics li { font-size: 1.32rem; margin: 0.6rem 0; }
+/* What is given and what we look for, before the steps of a derivation */
+.start { margin-top: 0.3rem; margin-bottom: 0.2rem; line-height: 1.45; }
+.start p { margin: 0; }
+/* Summary: one row for each part of the lecture */
+html[data-text="large"] .slidev-layout .recap table { font-size: 1.24rem; }
+.slidev-layout .recap td { padding-top: 0.75rem; padding-bottom: 0.75rem; line-height: 1.5; vertical-align: top; }
+.slidev-layout .recap td:first-child { width: 29%; font-weight: 600; padding-right: 1.4rem; }

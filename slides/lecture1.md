@@ -10,6 +10,11 @@ block: 1
 text: large
 lectureTag: 'ENG3023 · Lecture 1'
 parts: ['The product and the course', 'Coupling paths', 'The spectrum of a clock']
+topics:
+  - ["radiated emissions test", "example product: a motor controller", "comparison with the emissions limit", "course and assessment"]
+  - ["source, path and receptor", "emission and immunity requirements", "electric-field and magnetic-field coupling", "common-impedance coupling"]
+  - ["harmonics of a square wave", "rise time and spectral envelope"]
+board: "field levels in decibels, and the spectral envelope of a clock."
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -37,15 +42,52 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). One example product is introduced today and used in every lecture. Today we calculate how a 10 MHz clock produces a field at 30 MHz.
-
-- 0:00 to 0:11  What EMC is, the radiated emissions test, the product and its measured field.
-- 0:11 to 0:15  The course and the assessment.
-- 0:15 to 0:32  Source, path and receptor; four coupling paths; exercise on a shared ground.
-- 0:32 to 0:46  Why a 10 MHz clock contains 30 MHz; experiment on rise time; what slower edges can do.
-- 0:46 to 0:50  Summary and the topic of Lecture 2.
-
+- 0:00 to 0:04  Learning outcomes, outline and introduction.
+- 0:04 to 0:16  Part 1, The product and the course: Radiated emissions test; example product: a motor controller; comparison with the emissions limit; course and assessment.
+- 0:16 to 0:33  Part 2, Coupling paths: Source, path and receptor; emission and immunity requirements; electric-field and magnetic-field coupling; common-impedance coupling.
+- 0:33 to 0:49  Part 3, The spectrum of a clock: Harmonics of a square wave; rise time and spectral envelope.
+- 0:49 to 0:50  Next lecture, and questions.
+On the board: field levels in decibels, and the spectral envelope of a clock. The sheet "Board notes" has the lines to write.
 The product is a teaching example; say so. Its numbers are calculated from the models in the course.
 If time runs short, leave the slide on emission and immunity for students to read.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Learning outcomes
+
+After this lecture you will be able to:
+
+<div class="outcomes">
+
+- Define electromagnetic compatibility, emission and immunity
+- Convert a field level between $\text{dB}\mu\text{V/m}$ and $\mu\text{V/m}$, and compare it with a limit
+- Identify the source, the receptor and the coupling path of a disturbance
+- Estimate the effect of the rise time on the spectrum of a clock
+
+</div>
+
+<!--
+Clock 0:00 to 0:02 (2 min), including the welcome, for this slide and the next one.
+Read the outcomes aloud. The summary at the end returns to them.
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Outline
+
+<Outline />
+
+<!--
+Within the first minutes. Name the three parts, and tell students which derivations are written on the board, so that they have paper ready.
 -->
 
 ---
@@ -73,10 +115,22 @@ glow: right
 </div>
 
 <!--
-Clock 0:00 to 0:03 (3 min), including the welcome.
+Clock 0:02 to 0:04 (2 min).
 Start with the definition, then ask students for the reason behind each example: flight mode, the pacemaker advice, and the notice about phones at the pump.
 Petrol stations: the restriction is real, but no fire has been confirmed as caused by a phone's radio (IEEE Spectrum, "Cellphones pose no gas station hazard"). Sparks from static charge on people have started fires. Static discharge is also part of EMC.
 Pacemakers: the British Heart Foundation advises 15 cm (6 inches). The magnets inside a phone matter as well as its radio.
+-->
+
+---
+layout: section
+part: 1
+glow: left
+---
+
+# The product and the course
+
+<!--
+Section slide, a few seconds. What EMC is about, with one product as the example.
 -->
 
 ---
@@ -106,7 +160,7 @@ $$20\log_{10}\frac{E}{1\ \mu\text{V/m}}$$
 </div>
 
 <!--
-Clock 0:03 to 0:05 (2 min).
+Clock 0:04 to 0:06 (2 min).
 The product is tested in normal operation with its cables connected. The room is lined with absorber so that the antenna receives the direct field and the floor reflection only.
 The table turns and the antenna moves in height, because the two waves add with a phase that depends on position. The largest reading counts.
 The limit protects radio receivers nearby. UK and EU products must meet the EMC Regulations or the EMC Directive before sale, and meeting these limits is the usual way to show it.
@@ -143,7 +197,7 @@ This is an example made for teaching. Its numbers are calculated in this course.
 </div>
 
 <!--
-Clock 0:05 to 0:07 (2 min).
+Clock 0:06 to 0:08 (2 min).
 Point to each part and name what it does: the clock and the driver switch, the radio transmits on purpose, and three cables pass through the wall.
 Ask, without answering: which of these parts could radiate? Write the suggestions on the board and keep them. Lecture 6 comes back to this list.
 -->
@@ -179,7 +233,8 @@ $10^{8/20} = 2.5$. The clock runs at $10\ \text{MHz}$, and this peak is at $30\ 
 </div>
 
 <!--
-Clock 0:07 to 0:11 (4 min).
+Clock 0:08 to 0:12 (4 min).
+On the board (1 min of these 4), after the poll: write E = 10^(48/20) = 251 microvolts per metre and 10^(40/20) = 100, then the ratio 10^(8/20) = 2.5.
 Poll by show of hands. 6.3 is the ratio of powers, 10 to the 8/10. The limit is on the field, so use 20 log.
 The field is 251 microvolts per metre where 100 is allowed. Limit: CISPR 32 Class B (residential) at 3 m.
 All other peaks are below the limit.
@@ -214,7 +269,7 @@ glow: right
 </div>
 
 <!--
-Clock 0:11 to 0:13 (2 min).
+Clock 0:12 to 0:14 (2 min).
 The course builds on second-year electromagnetics: each lecture takes one part of the theory and applies it to this product. Go through two or three rows, not all ten.
 Tutorial 1 follows Lecture 6 and Tutorial 2 follows Lecture 8. Two revision sessions close the course.
 -->
@@ -244,10 +299,22 @@ Each lecture ends with a practice question in the style of the examination.
 </div>
 
 <!--
-Clock 0:13 to 0:15 (2 min).
+Clock 0:14 to 0:16 (2 min).
 All three labs run at the same time. The report answers the questions printed in bold italic in the lab sheet.
 The full specification is in the Course Catalogue: gla.ac.uk/coursecatalogue/course/?code=ENG3023.
 The books are on a slide after the end of this lecture. The course textbook is Paul, Scully and Steffka, 3rd edition.
+-->
+
+---
+layout: section
+part: 2
+glow: right
+---
+
+# Coupling paths
+
+<!--
+Section slide, a few seconds. How a disturbance travels from its source to a receptor.
 -->
 
 ---
@@ -268,7 +335,7 @@ Interference needs all three. It is reduced when any one of them is reduced.
 </div>
 
 <!--
-Clock 0:15 to 0:17 (2 min).
+Clock 0:16 to 0:18 (2 min).
 Some devices belong in more than one column: a mobile phone is a source and a receptor. Ask where our motor controller sits. (All three: its clock is a source, its sensor input is a receptor, and its cables are paths.)
 -->
 
@@ -290,7 +357,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:17 to 0:19 (2 min).
+Clock 0:18 to 0:20 (2 min).
 A radio altimeter measures height above ground during landing. The mast stays inside its own band, but the altimeter's receiver was not designed to reject a strong signal just below 4.2 GHz.
 Since 2022 the operators in the USA have accepted limits on power and emissions near airports. The FAA rule signed on 24 July 2026 sets immunity requirements for the altimeters and gives airlines until 30 December 2030.
 EMC therefore covers emission at the source and immunity at the receptor.
@@ -329,7 +396,7 @@ class: task
 </div>
 
 <!--
-Clock 0:19 to 0:21 (2 min).
+Clock 0:20 to 0:22 (2 min).
 Poll by show of hands, then click. The voltage that the motor induces in the sensor lead (Lecture 2) is an immunity topic.
 The rules: the EMC Directive 2014/30/EU, the UK EMC Regulations and the US FCC rules.
 Why 30 MHz? Below it the wavelength is over 10 m and most products are too small to radiate well, so the standards limit the noise on the cable instead.
@@ -355,7 +422,7 @@ The test antenna at $3\ \text{m}$ measures the radiated field, path 4.
 </div>
 
 <!--
-Clock 0:21 to 0:23 (2 min).
+Clock 0:22 to 0:24 (2 min).
 Path 1 is conducted and needs a shared conductor. In paths 2 and 3 the circuits are close together and one field dominates: E when a voltage changes quickly, H when a current changes quickly. In path 4 the two fields travel together as a wave.
 The first three decide which currents end up on which conductor.
 -->
@@ -387,7 +454,7 @@ $$i_2 = C_{12}\,\frac{dv_1}{dt}$$
 </div>
 
 <!--
-Clock 0:23 to 0:25 (2 min).
+Clock 0:24 to 0:26 (2 min).
 Play once without talking. Then ask which two changes would reduce the current: slow the edge, or move the conductors apart. A grounded screen between them also works, because it collects the field lines.
 -->
 
@@ -418,7 +485,7 @@ $$v_2 = M\,\frac{di_1}{dt}$$
 </div>
 
 <!--
-Clock 0:25 to 0:27 (2 min).
+Clock 0:26 to 0:28 (2 min).
 The clip loops, so talk over it. Blue lines are the magnetic field; the thicker ones pass through the second loop. The dark arrows show the source current and, a quarter of a period later, the induced current.
 A grounded screen does not stop this path at low frequency, because magnetic field lines close on themselves. Twisting the wires reduces the loop area.
 -->
@@ -458,11 +525,23 @@ The motor driver and the sensor share one ground track of $50\ \text{m}\Omega$. 
 </div>
 
 <!--
-Clock 0:27 to 0:32 (5 min): 3 in pairs, 1 together.
+Clock 0:28 to 0:33 (5 min): 3 in pairs, 1 together.
 The track is 10 cm long and 1 mm wide: 35 um copper has a sheet resistance of 0.49 milliohm per square, and 100 squares give 49 milliohm.
 Students may also mention magnetic coupling from the switching current. This is correct, and Lecture 2 calculates it.
 At high frequency the inductance of the track matters more than its resistance. Lecture 3 calculates it.
 A product must also be compatible with itself. This is the third part of the definition of EMC in the textbook: it does not disturb others, it is not disturbed by others, and it does not disturb itself.
+-->
+
+---
+layout: section
+part: 3
+glow: left
+---
+
+# The spectrum of a clock
+
+<!--
+Section slide, a few seconds. Why a 10 MHz clock produces a field at 30 MHz.
 -->
 
 ---
@@ -483,7 +562,7 @@ The third harmonic of a $10\ \text{MHz}$ clock is at $30\ \text{MHz}$. Its ampli
 </div>
 
 <!--
-Clock 0:32 to 0:35 (3 min).
+Clock 0:33 to 0:36 (3 min).
 From Fourier series: a square wave of amplitude 1 V has odd harmonics of amplitude 4/(n pi), so 1.27 V, 0.42 V, 0.25 V and so on.
 Physical meaning: the average product of two sinusoids of different frequency is zero, so a receiver tuned to one harmonic does not respond to the others. Each harmonic can be measured, calculated and reduced separately.
 The harmonics continue far beyond the clock frequency, and higher harmonics radiate better from small objects. A slow clock can therefore produce measurable fields at high frequencies.
@@ -533,7 +612,7 @@ At high frequencies the amplitude is proportional to $1/\tau_r$. Twice the rise 
 </div>
 
 <!--
-Clock 0:35 to 0:41 (6 min).
+Clock 0:36 to 0:42 (6 min).
 Poll first (1 min). If 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then run the demo and have students write down the levels.
 Kit: microcontroller or signal generator, oscilloscope with FFT or a tinySA, switchable RC low-pass (1 kOhm with 100 pF or 1 nF).
 REHEARSE THIS FIRST, and choose the filter so that the rise time really doubles.
@@ -546,7 +625,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">The spectrum of a clock</div>
+<div class="eyebrow">The spectrum of a clock · On the board</div>
 
 # Rise time and spectral envelope
 
@@ -569,8 +648,10 @@ At $300\ \text{MHz}$ the same change gives $12\ \text{dB}$. At $30\ \text{MHz}$ 
 </div>
 
 <!--
-Clock 0:41 to 0:44 (3 min).
-Click to slow the edge from 5 to 20 ns. Watch the second corner move down past 30 MHz.
+Clock 0:42 to 0:47 (5 min).
+On the board (3 min of these 5): draw level in dB against log f. A flat line up to f1 = 1/(pi tau) = 6.4 MHz, then 20 dB per decade, then 40 dB per decade above f2 = 1/(pi tau_r).
+Mark f2 for 5 ns (64 MHz) and for 20 ns (16 MHz), and read the difference at 30 MHz: 20 log(30/15.9) = 5.5 dB. Then click to compare with the figure.
+The click slows the edge from 5 to 20 ns. Watch the second corner move down past 30 MHz.
 The pulse width sets the first corner, 1/(pi x 50 ns) = 6.4 MHz. The rise time sets the second: 64 MHz for 5 ns, 16 MHz for 20 ns.
 At 30 MHz the two envelopes differ by 20 log(30/15.9) = 5.5 dB. This is why the 30 MHz line hardly moved in the experiment.
 Design rule: do not use a faster edge than the circuit needs. A series resistor or a lower drive strength on the output pin is often enough.
@@ -579,10 +660,55 @@ Reading: Paul et al. Ch. 3, section 3.2, pp. 93 to 111. The full derivation is i
 
 ---
 part: 3
+glow: right
+---
+
+<div class="eyebrow">Lecture 1</div>
+
+# Summary
+
+<div class="recap mt-3">
+
+| Part | Main result |
+|---|---|
+| The product and the course | The field at $30\ \text{MHz}$ is $48\ \text{dB}\mu\text{V/m}$. This is $8\ \text{dB}$ above the limit, a factor of $2.5$. |
+| Coupling paths | A disturbance needs a source, a path and a receptor. The four paths are common impedance, electric field, magnetic field and radiation. |
+| The spectrum of a clock | The third harmonic of the $10\ \text{MHz}$ clock is at $30\ \text{MHz}$. Slower edges ($5$ to $20\ \text{ns}$) reduce it by $5.5\ \text{dB}$. |
+
+</div>
+
+<!--
+Clock 0:47 to 0:49 (2 min).
+Go through the three rows, then ask which learning outcome needs more practice.
+Ask one student to explain in a sentence how a 10 MHz clock produces a field at 30 MHz.
+Changes at the source are usually the cheapest, and they help every path at once.
+The path of the 30 MHz field is not known yet. The field theory of the next lectures is needed to calculate it.
+-->
+
+---
+layout: end
+chrome: false
+---
+
+<div class="cv-kicker">ENG3023 · Lecture 1</div>
+
+<h1 class="cv-title">Next lecture</h1>
+
+<div class="cv-sub">Lecture 2: Maxwell's equations in integral form</div>
+
+<div class="cv-by">Gauss's, Ampère's and Faraday's laws, mutual inductance and displacement current</div>
+
+<!--
+Clock 0:49 to 0:50 (1 min).
+Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+part: 3
 glow: left
 ---
 
-<div class="eyebrow">The spectrum of a clock</div>
+<div class="eyebrow">After the lecture</div>
 
 # Limits on the rise time
 
@@ -604,62 +730,11 @@ glow: left
 </div>
 
 <!--
-Clock 0:44 to 0:46 (2 min).
+Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
 Signal integrity asks if the signal arrives with the correct shape and at the correct time. EMC asks what the same signal does to everything else. Both depend on the rise time.
 Numbers: 3.3 V logic with V_IL = 0.8 V and V_IH = 2.0 V. The share of the edge between them is 1.2/3.3 = 36 percent, so 7.3 ns of 20 ns. The clock has 50 ns in each half-period, so 20 ns is still possible here, but not at 50 MHz.
 Lab 3 measures the ringing. Lectures 6 and 8 calculate reflections.
 Design guideline: use the slowest edge that still meets the timing requirement.
--->
-
----
-part: 3
-glow: right
----
-
-<div class="eyebrow">The spectrum of a clock</div>
-
-# Summary
-
-<div class="mt-3">
-
-| Quantity | Result |
-|---|---|
-| Field at $3\ \text{m}$ and $30\ \text{MHz}$ | $48\ \text{dB}\mu\text{V/m}$, $8\ \text{dB}$ above the limit, a factor of $2.5$ |
-| Source | Third harmonic of the $10\ \text{MHz}$ clock |
-| Coupling paths | Common impedance, electric field, magnetic field, radiation |
-| Effect of a slower edge ($5$ to $20\ \text{ns}$) | $5.5\ \text{dB}$ less at $30\ \text{MHz}$ |
-
-</div>
-
-<div class="mt-7">
-
-**Learning outcome:** convert field levels, identify the coupling path, and estimate the effect of the rise time on the spectrum.
-
-</div>
-
-<!--
-Clock 0:46 to 0:48 (2 min).
-Ask one student to explain in a sentence how a 10 MHz clock produces a field at 30 MHz.
-Changes at the source are usually the cheapest, and they help every path at once.
-The path of the 30 MHz field is not known yet. The field theory of the next lectures is needed to calculate it.
--->
-
----
-layout: end
-chrome: false
----
-
-<div class="cv-kicker">ENG3023 · Lecture 1</div>
-
-<h1 class="cv-title">Next lecture</h1>
-
-<div class="cv-sub">Lecture 2: Maxwell's equations in integral form</div>
-
-<div class="cv-by">Gauss's, Ampère's and Faraday's laws, mutual inductance and displacement current</div>
-
-<!--
-Clock 0:48 to 0:50 (2 min).
-Leave this slide on the screen while students leave, and take questions here.
 -->
 
 ---

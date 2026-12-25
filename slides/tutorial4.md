@@ -10,6 +10,11 @@ info: |
 block: 6
 lectureTag: 'ENG3023 · Tutorial 4'
 parts: ['The source', 'The noise floor', 'The path', 'The range']
+topics:
+  - ["spectrum of USB 3.0 data", "Problem 1: data power in the Wi-Fi bands"]
+  - ["options for improving the link", "Problem 2: coupling that raises the noise floor by 20 dB"]
+  - ["bonding of the connector to the chassis", "Problem 3: shielding of the connector"]
+  - ["Problem 4: noise floor and data rate", "Problem 5: comparison with Intel's measurement"]
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -116,6 +121,18 @@ Clock 0:03 to 0:05. The random-data spectrum is the continuous version of the Le
 -->
 
 ---
+layout: section
+part: 1
+glow: left
+---
+
+# The source
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
 layout: video
 part: 1
 video: /videos/tutorial4/T4-1-DataSpectrum-Blender.mp4
@@ -179,6 +196,18 @@ The data rate alone puts strong noise at 2.4 GHz. At 5.5 GHz it is 17 dB weaker,
 
 <!--
 Clock 0:07 to 0:12. The edges matter little here: with 60 ps edges the second corner 1/(pi tau_r) is 5.3 GHz, above the band. Slowing the edges enough to help at 2.4 GHz would destroy the data.
+-->
+
+---
+layout: section
+part: 2
+glow: right
+---
+
+# The noise floor
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---
@@ -282,6 +311,18 @@ Clock 0:17 to 0:22. 2.5 mW is a swing of plus or minus 0.5 V across 100 ohms. Th
 -->
 
 ---
+layout: section
+part: 3
+glow: left
+---
+
+# The path
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
 layout: video
 part: 3
 video: /videos/tutorial4/T4-3-ConnectorLeak-Blender.mp4
@@ -349,6 +390,18 @@ The transmission through the metal is negligible. Three extra contacts gain 12 d
 
 <!--
 Clock 0:24 to 0:29. The seam formula treats the longest opening only, as in Lecture 6. The match with Intel's figure (Section 4.2) shows the right order of magnitude; their connector geometry was different.
+-->
+
+---
+layout: section
+part: 4
+glow: right
+---
+
+# The range
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---

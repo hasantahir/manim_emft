@@ -9,6 +9,11 @@ block: 2
 text: large
 lectureTag: 'ENG3023 · Lecture 2'
 parts: ["Gauss's laws", "Induction between cables", "Displacement current"]
+topics:
+  - ["electric field of a line charge", "shielding of electric and magnetic fields"]
+  - ["magnetic field of a straight wire", "Faraday's law", "mutual inductance of two parallel leads", "twisted pair"]
+  - ["Ampère's law for a charging capacitor"]
+board: "the magnetic field of a wire, and the mutual inductance of two leads."
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -36,15 +41,51 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the voltage that the motor lead induces in the sensor lead.
-
-- 0:00 to 0:05  The example, a poll, and the four laws.
-- 0:05 to 0:13  Gauss's laws: field of a power line; what a grounded foil can and cannot do.
-- 0:13 to 0:26  Ampère, closed-path integrals and Faraday; experiment with a falling magnet.
-- 0:26 to 0:40  The voltage in the sensor lead: 2.2 V; exercise on reducing it.
-- 0:40 to 0:47  Displacement current.
-- 0:47 to 0:50  Summary and the topic of Lecture 3.
-
+- 0:00 to 0:05  Learning outcomes, outline and introduction.
+- 0:05 to 0:12  Part 1, Gauss's laws: Electric field of a line charge; shielding of electric and magnetic fields.
+- 0:12 to 0:43  Part 2, Induction between cables: Magnetic field of a straight wire; Faraday's law; mutual inductance of two parallel leads; twisted pair.
+- 0:43 to 0:49  Part 3, Displacement current: Ampère's law for a charging capacitor.
+- 0:49 to 0:50  Next lecture, and questions.
+On the board: the magnetic field of a wire, and the mutual inductance of two leads. The sheet "Board notes" has the lines to write.
 If time runs short, show only the result of the 400 kV derivation and leave the steps for reading. All steps are in the handout.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Learning outcomes
+
+After this lecture you will be able to:
+
+<div class="outcomes">
+
+- Use Gauss's law to calculate the electric field of a line charge
+- Use Ampère's law to calculate the magnetic field of a straight wire
+- Calculate the mutual inductance of two parallel leads and the induced voltage
+- Explain why Ampère's law needs the displacement current
+
+</div>
+
+<!--
+Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Read the outcomes aloud. The summary at the end returns to them.
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Outline
+
+<Outline />
+
+<!--
+Within the first minutes. Name the three parts, and tell students which derivations are written on the board, so that they have paper ready.
 -->
 
 ---
@@ -74,9 +115,9 @@ The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. No component 
 </div>
 
 <!--
-Clock 0:00 to 0:03 (3 min).
+Clock 0:01 to 0:04 (3 min).
 Recall from Lecture 1: this is path 3, magnetic coupling, and it is an immunity topic inside our own product.
-Poll by show of hands and write the numbers on the board. Do not click yet; the calculation at minute 28 gives the answer.
+Poll by show of hands and write the numbers on the board. Do not click yet; the calculation on the board gives the answer.
 The two leads run side by side because they leave the enclosure at the same place. The sensor signal is 3.3 V.
 -->
 
@@ -108,10 +149,22 @@ The example uses Ampère's law and Faraday's law.
 </div>
 
 <!--
-Clock 0:03 to 0:05 (2 min).
+Clock 0:04 to 0:05 (1 min).
 Do not go through the table line by line. They met these laws in second year.
 Point to the two laws that the example needs: the motor current makes a magnetic field (Ampère), and the changing flux makes a voltage (Faraday).
 Colours are the same in every lecture: electric field red, magnetic field blue.
+-->
+
+---
+layout: section
+part: 1
+glow: left
+---
+
+# Gauss's laws
+
+<!--
+Section slide, a few seconds. Electric fields from charge, and what a metal sheet can shield.
 -->
 
 ---
@@ -206,7 +259,7 @@ $$E_r = \frac{\rho_l}{2\pi\varepsilon_0 r}$$
 </div>
 
 <!--
-Clock 0:07 to 0:11 (4 min).
+Clock 0:07 to 0:10 (3 min).
 Two habits to point out. First, L was our own choice, so it must cancel; if it does not, check the algebra. Second, we ignored the ground, and we said so. Lecture 7 adds it with an image charge and the field doubles to about 6.4 kV/m.
 On the end caps E is parallel to the surface, so no flux passes through them.
 For comparison, the ICNIRP reference level for the public at 50 Hz is 5 kV/m. Real lines have three phases whose fields partly cancel, so the measured field is lower than this single-phase estimate.
@@ -266,7 +319,7 @@ A foil round the sensor lead does not stop the magnetic field of the motor curre
 </div>
 
 <!--
-Clock 0:11 to 0:13 (2 min).
+Clock 0:10 to 0:12 (2 min).
 Poll by show of hands. The two right-hand sides give the hint. The answer is for low frequency.
 The zero on the right-hand side is the whole reason: there is no magnetic charge for a line to end on.
 Example: an aluminium box blocks the electric field of a mains transformer, but its 50 Hz magnetic field passes straight through. Lecture 6 calculates this case.
@@ -275,12 +328,24 @@ A screen does help with magnetic coupling when it is connected at both ends, bec
 -->
 
 ---
+layout: section
+part: 2
+glow: right
+---
+
+# Induction between cables
+
+<!--
+Section slide, a few seconds. The main part: from the current in one cable to the voltage in another.
+-->
+
+---
 part: 2
 glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Induction between cables</div>
+<div class="eyebrow">Induction between cables · On the board</div>
 
 # Ampère's law: field of a straight wire
 
@@ -335,7 +400,9 @@ $$H_\phi = \frac{I}{2\pi r}, \qquad B_\phi = \frac{\mu_0 I}{2\pi r}$$
 </div>
 
 <!--
-Clock 0:13 to 0:16 (3 min).
+Clock 0:12 to 0:16 (4 min).
+On the board (4 min): draw the wire end-on with a circle of radius r. Write the integral of H round the circle, H_phi times 2 pi r = I, then B = mu0 I / (2 pi r).
+Put in the numbers: 20 A at 5 cm gives 80 microtesla. Leave the result on the board; the mutual inductance starts from it. Click after each line, or show all lines at the end.
 Same method as Gauss: choose a path on which the unknown field is parallel and constant, take it out of the integral, then check the units.
 The path in the clip changes its shape and its angle, and the circulation of H stays equal to I. The next slide explains why.
 -->
@@ -491,16 +558,16 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Induction between cables</div>
+<div class="eyebrow">Induction between cables · On the board</div>
 
 # Mutual inductance of two parallel leads
 
 <div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
 <div>
 <img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 215px" alt="Motor-drive cable carrying 20 A parallel to a sensor loop of length 1.5 m, width 1 cm, at distance 5 cm, showing integration strip dS = l dr at radial distance r.">
-<div class="muted mt-2" text-base>
+<div class="mt-3" text-base>
 
-The field falls as $1/r$ across the loop, so we add up thin strips.
+**Find:** the voltage $v$. The field falls as $1/r$ across the loop, so we add up thin strips.
 
 </div>
 </div>
@@ -551,7 +618,10 @@ $v = 54.7\ \text{nH} \times 40\ \text{A}/\mu\text{s} =$ **2.2 V**, compared with
 </div>
 
 <!--
-Clock 0:28 to 0:34 (6 min).
+Clock 0:28 to 0:37 (9 min).
+On the board (9 min). The figure stays on the screen while you write.
+(1) Flux through one strip: B times l dr, with B from the wire on the board. (2) The integral from d to d + w, which gives the logarithm. (3) Read off M and put in the numbers: 54.7 nH. (4) v = M dI/dt = 2.2 V.
+Give students half a minute to calculate the last line before you write it. Click after each line, or show all lines at the end.
 This is the main calculation of the lecture, so take it step by step.
 Ask why B times A is only an approximation before showing the integral. For a narrow, distant loop the logarithm becomes w/d and we recover B(d) times the area: 60 nH, ten percent too much.
 The logarithm is where the M of circuit theory comes from.
@@ -600,7 +670,7 @@ Both voltages are still large compared with the $3.3\ \text{V}$ signal.
 </div>
 
 <!--
-Clock 0:34 to 0:38 (4 min): 3 in pairs, 1 together.
+Clock 0:37 to 0:41 (4 min): 3 in pairs, 1 together.
 Moving the leads four times further apart does not reduce the voltage four times, but 3.7 times, because of the logarithm.
 Ask for ideas before the next slide. Somebody usually says "twist them".
 -->
@@ -630,11 +700,23 @@ Neighbouring half-turns see the flux in **opposite directions**.
 </div>
 
 <!--
-Clock 0:38 to 0:40 (2 min).
+Clock 0:41 to 0:43 (2 min).
 First the straight pair: every part of the loop adds a voltage with the same sign. Then click to twist the wires.
 The flux still points the same way. What changes is which wire is on top, so the sign of the voltage changes from one half-turn to the next.
 Twisting also works at low frequency, where thin screens do not.
 Reading: Paul et al. (3rd ed.) Ch. 9, section 9.6, pp. 529 to 549; Ott (2009) section 2.12.
+-->
+
+---
+layout: section
+part: 3
+glow: left
+---
+
+# Displacement current
+
+<!--
+Section slide, a few seconds. The term that Maxwell added, which makes waves possible.
 -->
 
 ---
@@ -692,38 +774,10 @@ $$\oint_C \vec{H}\cdot d\vec{l} = \int_S \left(\vec{J} + \frac{\partial\vec{D}}{
 </div>
 
 <!--
-Clock 0:40 to 0:44 (4 min).
+Clock 0:43 to 0:47 (4 min).
 Relevance to EMC: a cable that ends in the air still carries current at high frequency, because the displacement current completes the circuit. That is how the USB cable radiates in Lecture 10.
 Units: C per square metre per second is A per square metre.
 Maxwell found this term from an inconsistency in the mathematics, not from an experiment.
--->
-
----
-layout: video
-part: 3
-video: /videos/part2/P2-13-DisplacementCurrent-Blender.mp4
-vtitle: Displacement current
----
-
-<div class="eyebrow">Displacement current</div>
-
-# Displacement current in 3D
-
-::right::
-
-<div class="label">In the video</div>
-
-On the flat disc the current $\vec{J}$ crosses the surface. In the gap $\vec{J}$ is zero, and <span class="efield">$\partial\vec{D}/\partial t$</span> takes its place.
-
-<div class="label" mt-4>Consequence</div>
-
-A changing <span class="efield">electric field</span> produces a <span class="hfield">magnetic field</span>, and a changing <span class="hfield">magnetic field</span> produces an <span class="efield">electric field</span>. Together they form a wave that leaves the circuit (Lecture 4).
-
-<!--
-Clock 0:44 to 0:47 (3 min).
-Play once without talking. The ring stays still; only the surface moves.
-The total current has no divergence, so every surface with the same edge carries the same total current. The circulation of H can have only one value.
-In static fields E and H are independent, and their energy stays near the source. Without displacement current there would be no radio and no radiated emissions. Lecture 4 combines the two laws and finds the speed of the wave.
 -->
 
 ---
@@ -731,30 +785,23 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Displacement current</div>
+<div class="eyebrow">Lecture 2</div>
 
 # Summary
 
-<div class="mt-3">
+<div class="recap mt-3">
 
-| Topic | Result |
+| Part | Main result |
 |---|---|
-| Ampère's law, straight wire | $B = \mu_0 I/(2\pi r)$ |
-| Faraday's law, two circuits | $v = M\,dI/dt$ |
-| Mutual inductance of the two leads | $54.7\ \text{nH}$ |
-| Voltage in a straight sensor lead | $2.2\ \text{V}$ for $20\ \text{A}$ in $0.5\ \mu\text{s}$ |
-| Voltage in a twisted sensor lead | $0.2\ \text{V}$ or less |
-
-</div>
-
-<div class="mt-7">
-
-**Learning outcome:** use Ampère's and Faraday's laws to calculate the voltage that one cable induces in another.
+| Gauss's laws | At low frequency, a grounded aluminium sheet stops an electric field, but not a magnetic field. |
+| Induction between cables | $B = \mu_0 I/(2\pi r)$ and $v = M\,dI/dt$. The motor lead induces $2.2\ \text{V}$ in the sensor lead, and $0.2\ \text{V}$ or less if the lead is twisted. |
+| Displacement current | A changing electric flux, $\partial\vec{D}/\partial t$, acts like a current in Ampère's law. |
 
 </div>
 
 <!--
 Clock 0:47 to 0:49 (2 min).
+Go through the three rows, then ask which learning outcome needs more practice.
 Go back to the poll at the start and ask one student to explain the calculation in two steps: Ampère, then Faraday.
 A circuit diagram does not show the mutual inductance. Lecture 3 continues from this point.
 -->
@@ -775,6 +822,34 @@ chrome: false
 <!--
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+layout: video
+part: 3
+video: /videos/part2/P2-13-DisplacementCurrent-Blender.mp4
+vtitle: Displacement current
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Displacement current in 3D
+
+::right::
+
+<div class="label">In the video</div>
+
+On the flat disc the current $\vec{J}$ crosses the surface. In the gap $\vec{J}$ is zero, and <span class="efield">$\partial\vec{D}/\partial t$</span> takes its place.
+
+<div class="label" mt-4>Consequence</div>
+
+A changing <span class="efield">electric field</span> produces a <span class="hfield">magnetic field</span>, and a changing <span class="hfield">magnetic field</span> produces an <span class="efield">electric field</span>. Together they form a wave that leaves the circuit (Lecture 4).
+
+<!--
+Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
+Play once without talking. The ring stays still; only the surface moves.
+The total current has no divergence, so every surface with the same edge carries the same total current. The circulation of H can have only one value.
+In static fields E and H are independent, and their energy stays near the source. Without displacement current there would be no radio and no radiated emissions. Lecture 4 combines the two laws and finds the speed of the wave.
 -->
 
 ---

@@ -1,0 +1,281 @@
+% Board notes for the lecturer: one page for each lecture.
+% The timetable comes from board-times.tex (slides/scripts/lecture-times.py).
+\documentclass[12pt]{article}
+\usepackage{eng3023-handout}
+\geometry{a4paper,top=20mm,bottom=16mm,left=18mm,right=18mm,headsep=5mm,footskip=8mm}
+\input{board-times}
+\setlength{\headwidth}{\textwidth}
+\renewcommand{\lecturetag}{Board notes}
+\renewcommand{\lecturetitle}{}
+\setlength{\parskip}{3pt}
+\newcolumntype{M}{>{$\displaystyle}l<{$}}
+% \lecturepage{number}{title}
+\newcommand{\lecturepage}[2]{\clearpage\gdef\lecno{#1}\phantomsection\addcontentsline{toc}{section}{Lecture #1}%
+  {\LARGE\sffamily\bfseries Lecture #1: #2\par}\vspace{2pt}\hrule height 0.5pt\vspace{4pt}}
+% \begin{board}{slide title}{minutes} ... \end{board}
+\newenvironment{board}[2]{\par\addvspace{10pt}{\large\sffamily\bfseries #1}\hfill{\sffamily #2}\par\nobreak\vspace{1pt}}{\par}
+\newcommand{\drawing}[1]{\textbf{Draw:} #1\par\vspace{3pt}}
+\newenvironment{blines}{\renewcommand{\arraystretch}{1.0}\setlength{\extrarowheight}{6pt}\begin{tabular}{@{}M@{\hspace{1.2em}}l@{}}}{\end{tabular}\par}
+\newcommand{\gap}{\\[10pt]}
+\newcommand{\timetable}{\par\vfill\hrule height 0.5pt\vspace{4pt}{\small\renewcommand{\arraystretch}{0.96}%
+  \begin{tabular}{@{}r@{\hspace{0.8em}}l@{}}\csname times\lecno\endcsname\end{tabular}\par}}
+\newcommand{\side}[2]{\begin{minipage}[t]{0.71\linewidth}\vspace{0pt}#1\end{minipage}\hfill\begin{minipage}[t]{0.28\linewidth}\vspace{0pt}\centering#2\end{minipage}\par}
+\tikzset{sk/.style={line width=0.8pt,font=\footnotesize,>={Stealth[length=5pt]}}}
+
+\begin{document}
+
+% =============================================================== 1
+\lecturepage{1}{Introduction to EMC}
+\begin{board}{1. Comparison with the emissions limit}{1 minute, after the poll}
+\begin{blines}
+E = 10^{48/20}\ \si{\micro V/m} = \SI{251}{\micro V/m} & reading, \SI{48}{dB\micro V/m} \gap
+E = 10^{40/20}\ \si{\micro V/m} = \SI{100}{\micro V/m} & limit, \SI{40}{dB\micro V/m} \gap
+10^{(48-40)/20} = 10^{8/20} = 2.5 & ratio of the fields (ratio of the powers: $10^{8/10} = 6.3$)
+\end{blines}
+\end{board}
+\begin{board}{2. Rise time and spectral envelope}{3 minutes, then click}
+\side{\drawing{level in dB against $\log f$, with two corners.}
+\begin{blines}
+f_1 = \frac{1}{\pi\tau} = \frac{1}{\pi\,\SI{50}{ns}} = \SI{6.4}{MHz} & pulse width \gap
+f_2 = \frac{1}{\pi\tau_r} = \SI{64}{MHz} & for \SI{5}{ns} \gap
+f_2 = \frac{1}{\pi\tau_r} = \SI{16}{MHz} & for \SI{20}{ns} \gap
+20\log_{10}\frac{30}{15.9} = \SI{5.5}{dB} & less at \SI{30}{MHz} \gap
+20\log_{10}\frac{20}{5} = \SI{12}{dB} & less at \SI{300}{MHz}
+\end{blines}}{\begin{tikzpicture}[sk]
+\draw[->] (0,0)--(4.7,0) node[below left] {$\log f$}; \draw[->] (0,0)--(0,3.1) node[above] {dB};
+\draw[thick] (0,2.8)--(1,2.8)--(2.9,1.85)--(4.3,0.45); \draw[thick,dashed] (1.9,2.35)--(4.1,0.15);
+\draw[densely dotted] (1,0)--(1,2.8) (1.9,0)--(1.9,2.35) (2.9,0)--(2.9,1.85);
+\node[below] at (1,0) {6.4}; \node[below] at (1.9,0) {16}; \node[below] at (2.9,0) {64};
+\node[right] at (1.5,2.75) {$-20$ dB/dec}; \node[right] at (3.55,1.5) {$-40$};
+\end{tikzpicture}}
+\end{board}
+\timetable
+
+% =============================================================== 2
+\lecturepage{2}{Maxwell's equations in integral form}
+\begin{board}{1. Ampère's law: field of a straight wire}{4 minutes}
+\side{\begin{blines}
+\oint_C \Hv\cdot\dd\vec{l} = H_\phi\,(2\pi r) = I & circle of radius $r$ \gap
+B_\phi = \mu_0 H_\phi = \frac{\mu_0 I}{2\pi r} & leave this on the board \gap
+B = \frac{(2\times 10^{-7})(20)}{0.05} = \SI{80}{\micro T} & \SI{20}{A} at \SI{5}{cm}
+\end{blines}}{\begin{tikzpicture}[sk]
+\draw (0,0) circle (0.12); \fill (0,0) circle (0.04); \draw[dashed,midarrow=0.2] (0,0) circle (1.0); \draw[->] (0,0)--(30:1.0) node[midway,above left=-2pt] {$r$};
+\node[left] at (-0.1,-0.2) {$I$}; \node[right] at (1.05,0.1) {$\Hv$};
+\end{tikzpicture}}
+\end{board}
+\begin{board}{2. Mutual inductance of two parallel leads}{9 minutes}
+\side{\drawing{motor lead, sensor loop, one strip of width $\dd r$.}
+\begin{blines}
+\dd\Phi = B\,\ell\,\dd r = \frac{\mu_0 I}{2\pi r}\,\ell\,\dd r & one strip \gap
+\Phi = \frac{\mu_0 I\ell}{2\pi}\int_d^{d+w}\frac{\dd r}{r} = \frac{\mu_0 I\ell}{2\pi}\ln\frac{d+w}{d} & all strips \gap
+M = \frac{\Phi}{I} = \frac{\mu_0\ell}{2\pi}\ln\!\left(1+\frac{w}{d}\right) & only lengths and $\mu_0$ \gap
+M = (2\times 10^{-7})(1.5)\ln 1.2 = \SI{54.7}{nH} & $\ln 1.2 = 0.182$ \gap
+v = M\diff{I}{t} = \SI{54.7}{nH}\times\SI{40}{A/\micro s} = \SI{2.2}{V} & \SI{20}{A} in \SI{0.5}{\micro s}
+\end{blines}}{\begin{tikzpicture}[sk]
+\draw[thick,->] (0,2.6)--(3.9,2.6) node[above left] {$I$}; \draw (0.4,0.6) rectangle (3.5,1.7);
+\fill[black!15] (0.4,1.05) rectangle (3.5,1.2); \node[right] at (3.5,1.13) {$\dd r$};
+\draw[<->] (0.9,1.7)--(0.9,2.6) node[midway,right] {$d$}; \draw[<->] (0.15,0.6)--(0.15,1.7) node[midway,left] {$w$}; \draw[<->] (0.4,0.35)--(3.5,0.35) node[midway,below] {$\ell$};
+\draw[<->] (2.4,1.2)--(2.4,2.6) node[midway,right] {$r$};
+\end{tikzpicture}}
+\end{board}
+\timetable
+
+% =============================================================== 3
+\lecturepage{3}{Maxwell's equations in differential form}
+\begin{board}{1. Kirchhoff's voltage law from Faraday's law}{6 minutes}
+\side{\drawing{the loop, and shade the area inside it.}
+\begin{blines}
+\oint_C \Ev\cdot\dd\vec{l} = -\diff{\Phi_m}{t} & Faraday's law round the loop \gap
+-V + V_R + V_C = -L_s\diff{i}{t} & $\Phi_m = L_s i$, flux of its own current \gap
+L_s\diff{i}{t}\approx 0 \;\implies\; \sum v = 0 & if the circuit is slow \gap
+\ell \ll \lambda & and small: a tenth of $\lambda$ or less
+\end{blines}}{\begin{tikzpicture}[sk]
+\fill[black!8] (0,0) rectangle (3.2,1.9); \draw (0,0) rectangle (3.2,1.9);
+\filldraw[fill=white] (0,0.95) circle (0.32); \node at (0,0.95) {$V$}; \filldraw[fill=white] (1.1,1.78) rectangle (2.1,2.02); \node[above] at (1.6,2.02) {$R$};
+\fill[white] (3.05,0.85) rectangle (3.35,1.05); \draw (2.9,0.85)--(3.5,0.85) (2.9,1.05)--(3.5,1.05); \node[right] at (3.5,0.95) {$C$};
+\node at (1.6,0.95) {$\Phi_m$}; \draw[->] (0.3,1.65)--(0.9,1.65) node[below] {$i$};
+\end{tikzpicture}}
+\end{board}
+\begin{board}{2. Conduction and displacement current}{5 minutes}
+\begin{blines}
+\curl\tilde{\vec{H}} = \tilde{\vec{J}} + \je\omega\eps\tilde{\vec{E}} & Ampère's law in phasor form \gap
+\curl\tilde{\vec{H}} = \sigma\tilde{\vec{E}} + \je\omega\eps\tilde{\vec{E}} & conduction and displacement current, \SI{90}{\degree} apart \gap
+\frac{|\tilde{\vec{J}}_c|}{|\tilde{\vec{J}}_d|} = \frac{\sigma}{\omega\eps} = \frac{f_x}{f},\qquad f_x = \frac{\sigma}{2\pi\eps} & below $f_x$ a conductor, above it a dielectric \gap
+f_x = \frac{4}{2\pi(81)(8.854\times 10^{-12})} = \SI{890}{MHz} & seawater, \SI{4}{S/m}
+\end{blines}
+\end{board}
+\timetable
+
+% =============================================================== 4
+\lecturepage{4}{Plane waves in lossless media}
+\begin{board}{1. Derivation of the wave equation}{7 minutes}
+\begin{blines}
+\curl\Ev = -\mu\pdiff{\Hv}{t},\qquad \curl\Hv = \eps\pdiff{\Ev}{t} & leave these two at the top \gap
+\curl(\curl\Ev) = -\mu\pdiff{}{t}(\curl\Hv) & curl of Faraday's law \gap
+\curl(\curl\Ev) = -\mu\eps\frac{\partial^2\Ev}{\partial t^2} & substitute the curl of $\Hv$ \gap
+\nabla(\underbrace{\divg\Ev}_{=\,0}) - \nabla^2\Ev = -\mu\eps\frac{\partial^2\Ev}{\partial t^2} & vector identity; no charge \gap
+\nabla^2\Ev = \mu\eps\,\frac{\partial^2\Ev}{\partial t^2}\;\implies\; u = \frac{1}{\sqrt{\mu\eps}} & compare with $\nabla^2 F = \frac{1}{u^2}\,\partial^2 F/\partial t^2$
+\end{blines}
+\end{board}
+\begin{board}{2. Intrinsic impedance}{5 minutes}
+\side{\begin{blines}
+\diff{\tilde{E}_x}{z} = -\je\omega\mu\tilde{H}_y & Faraday's law \gap
+-\je\beta\tilde{E}_x = -\je\omega\mu\tilde{H}_y & forward wave, $\e^{-\je\beta z}$ \gap
+\frac{\tilde{E}_x}{\tilde{H}_y} = \frac{\omega\mu}{\beta} = \sqrt{\frac{\mu}{\eps}} = \eta & $\beta = \omega\sqrt{\mu\eps}$ \gap
+\tilde{H}_y^- = -\tilde{E}_x^-/\eta & backward wave, $\e^{+\je\beta z}$ \gap
+\eta_0 = \SI{377}{\ohm},\quad 377/\sqrt{4.4} = \SI{180}{\ohm} & air and FR-4
+\end{blines}}{\begin{tikzpicture}[sk]
+\draw[->] (0,0)--(2.6,0) node[right] {$z$}; \draw[->,efield] (0,0)--(0,1.5) node[left] {$\Ev$}; \draw[->,hfield] (0,0)--(-0.8,-0.75) node[left] {$\Hv$};
+\node[right] at (0.1,1.35) {$x$}; \node[below right] at (-0.8,-0.65) {$y$}; \node[align=center] at (1.6,-0.75) {$\Ev\times\Hv$ along $z$};
+\end{tikzpicture}}
+\end{board}
+\timetable
+
+% =============================================================== 5
+\lecturepage{5}{Lossy media and skin depth}
+\begin{board}{1. Propagation constant of a lossy medium}{6 minutes}
+\begin{blines}
+\gamma = \sqrt{\je\omega\mu\cdot\je\omega\eps} = \je\omega\sqrt{\mu\eps} & lossless medium, Lecture 4 \gap
+\curl\tilde{\vec{H}} = (\sigma + \je\omega\eps)\,\tilde{\vec{E}} & new: $\je\omega\eps$ becomes $\sigma + \je\omega\eps$ \gap
+\gamma = \sqrt{\je\omega\mu(\sigma + \je\omega\eps)} = \alpha + \je\beta & root with the positive real part \gap
+\tilde{E}_x = E_0\,\e^{-\alpha z}\,\e^{-\je\beta z} & attenuation and phase \gap
+\eta_c = \sqrt{\frac{\je\omega\mu}{\sigma + \je\omega\eps}} = |\eta_c|\,\e^{\je\theta_\eta} & ask the class for this line
+\end{blines}
+\end{board}
+\begin{board}{2. Skin depth of a good conductor}{7 minutes}
+\begin{blines}
+\sigma\gg\omega\eps:\quad \gamma \approx \sqrt{\je\omega\mu\sigma} & neglect the displacement current \gap
+\sqrt{\je} = \e^{\je\pi/4} = \frac{1+\je}{\sqrt{2}} & because $\je = \e^{\je\pi/2}$ \gap
+\gamma = (1+\je)\sqrt{\frac{\omega\mu\sigma}{2}} = (1+\je)\sqrt{\pi f\mu\sigma} & so $\alpha = \beta$ \gap
+\delta = \frac{1}{\alpha} = \frac{1}{\sqrt{\pi f\mu\sigma}} & leave this on the board \gap
+\eta_c = \frac{\je\omega\mu}{\gamma} = \frac{1+\je}{\sigma\delta} & very small in a metal \gap
+\delta = \frac{1}{\sqrt{\pi(10^6)(4\pi\times 10^{-7})(5.8\times 10^7)}} = \SI{66}{\micro m} & copper at \SI{1}{MHz}
+\end{blines}
+\end{board}
+\timetable
+
+% =============================================================== 6
+\lecturepage{6}{Reflection and shielding}
+\begin{board}{1. Reflection and transmission coefficients}{7 minutes}
+\side{\drawing{three waves, with $\Ev$ and $\Hv$ on each.}
+\begin{blines}
+E_{i0} + E_{r0} = E_{t0} & $E$ at $z = 0$ \gap
+\frac{E_{i0} - E_{r0}}{\eta_1} = \frac{E_{t0}}{\eta_2} & $H$ at $z = 0$ \gap
+\eta_2(E_{i0} - E_{r0}) = \eta_1(E_{i0} + E_{r0}) & remove $E_{t0}$ \gap
+(\eta_2 - \eta_1)\,E_{i0} = (\eta_2 + \eta_1)\,E_{r0} & collect the terms \gap
+\Gamma = \frac{E_{r0}}{E_{i0}} = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1},\qquad \tau = 1 + \Gamma = \frac{2\eta_2}{\eta_1+\eta_2}
+\end{blines}
+\vspace{4pt}
+\textbf{Limits:} $\eta_2 = \eta_1$: $\Gamma = 0$. Perfect conductor, $\eta_2\to 0$: $\Gamma = -1$, so $E = 0$ and $H = 2H_i$ at the wall.}{\begin{tikzpicture}[sk]
+\fill[black!8] (2.2,0) rectangle (4.2,2.7); \draw (2.2,0)--(2.2,2.7); \node at (0.7,-0.25) {$\eta_1$}; \node at (3.3,-0.25) {$\eta_2$}; \node[above] at (2.2,2.7) {$z=0$};
+\draw[->] (0.3,2.0)--(1.9,2.0) node[midway,above] {$E_i$}; \draw[->] (1.9,0.8)--(0.3,0.8) node[midway,above] {$E_r$}; \draw[->] (2.5,1.4)--(4.0,1.4) node[midway,above] {$E_t$};
+\end{tikzpicture}}
+\end{board}
+\begin{board}{2. Worked example: 1 mm of aluminium at 30 MHz}{4 minutes, with the class}
+\begin{blines}
+\delta = \frac{1}{\sqrt{\pi(3\times 10^7)(4\pi\times 10^{-7})(3.5\times 10^7)}} = \SI{15.5}{\micro m} & $\displaystyle|\eta_s| = \frac{\sqrt{2}}{\sigma\delta} = \SI{2.6}{m\ohm}$ \gap
+R = 20\log_{10}\frac{377}{4(2.6\times 10^{-3})} = \SI{91}{dB} & reflection \gap
+A = 8.686\times\frac{1000}{15.5} = \SI{560}{dB} & absorption \gap
+SE = R + A = \SI{650}{dB} & no openings, plane wave
+\end{blines}
+\end{board}
+\timetable
+
+% =============================================================== 7
+\lecturepage{7}{Boundary value problems}
+\begin{board}{1. Return current density}{7 minutes}
+\side{\drawing{trace, plane and image, with one point on the plane.}
+\begin{blines}
+H = \frac{I}{2\pi\rho},\qquad \rho = \sqrt{h^2+x^2} & each current \gap
+H_x = 2\cdot\frac{I}{2\pi\rho}\cdot\frac{h}{\rho} = \frac{I}{\pi}\,\frac{h}{h^2+x^2} & vertical parts cancel \gap
+J_s(x) = -\frac{I}{\pi}\,\frac{h}{h^2+x^2} & $\Jv_s = \uvec{n}\times\Hv$ \gap
+f = \frac{1}{I}\int_{-x_0}^{x_0}|J_s|\,\dd x = \frac{2}{\pi}\arctan\frac{x_0}{h} & fraction of $I$ \gap
+x_0 = h:\ \SI{50}{\percent},\qquad x_0 = 3h:\ \SI{80}{\percent} & let students calculate
+\end{blines}}{\begin{tikzpicture}[sk]
+\draw[thick] (0,0)--(4.2,0); \fill[pattern=north east lines] (0,-0.12) rectangle (4.2,0);
+\draw (1.3,1.2) circle (0.12); \fill (1.3,1.2) circle (0.04) node[above left] {$+I$}; \draw (1.3,-1.2) circle (0.12); \draw (1.22,-1.28)--(1.38,-1.12) (1.22,-1.12)--(1.38,-1.28); \node[below left] at (1.3,-1.2) {$-I$};
+\draw[<->] (0.95,0)--(0.95,1.2) node[midway,left] {$h$}; \draw (1.3,1.1)--(3.2,0) node[midway,above right=-2pt] {$\rho$}; \draw[dashed] (1.3,-1.1)--(3.2,0);
+\fill (3.2,0) circle (0.05); \draw[<->] (1.3,0.18)--(3.05,0.18) node[pos=0.35,above] {$x$};
+\end{tikzpicture}}
+\end{board}
+\begin{board}{2. Finite-difference method}{5 minutes}
+\begin{blines}
+V(x+\Delta) = V + \Delta V' + \tfrac{1}{2}\Delta^2 V'' + \tfrac{1}{6}\Delta^3 V''' + O(\Delta^4) & \gap
+V(x-\Delta) = V - \Delta V' + \tfrac{1}{2}\Delta^2 V'' - \tfrac{1}{6}\Delta^3 V''' + O(\Delta^4) & add the two lines \gap
+V'' = \frac{V(x+\Delta) - 2V(x) + V(x-\Delta)}{\Delta^2} + O(\Delta^2) & the same in $y$ \gap
+V_{i,j} = \tfrac{1}{4}\left(V_{i+1,j} + V_{i-1,j} + V_{i,j+1} + V_{i,j-1}\right) & from $\nabla^2 V = 0$; used in the exercise
+\end{blines}
+\end{board}
+\timetable
+
+% =============================================================== 8
+\lecturepage{8}{The Smith chart and matching}
+\begin{board}{1. Circles of constant resistance}{6 minutes, lines 1 and 2 are on the slide}
+\side{\begin{blines}
+r\left[(1-u)^2 + v^2\right] = 1 - u^2 - v^2 & from line 2 \gap
+(1+r)\,u^2 - 2ru + (1+r)\,v^2 = 1 - r & collect the terms \gap
+u^2 - \frac{2r}{1+r}\,u + v^2 = \frac{1-r}{1+r} & divide by $1+r$ \gap
+\left(u - \frac{r}{1+r}\right)^2 + v^2 = \left(\frac{1}{1+r}\right)^2 & add $\left(\frac{r}{1+r}\right)^2$ \gap
+r = 1:\ \text{centre } 0.5,\ \text{radius } 0.5 & passes through $\Gamma = 0$
+\end{blines}}{\begin{tikzpicture}[sk]
+\draw (0,0) circle (1.4); \draw[thick] (0.7,0) circle (0.7); \draw[->] (-1.7,0)--(1.8,0) node[below] {$u$}; \draw[->] (0,-1.6)--(0,1.7) node[left] {$v$}; \fill (0,0) circle (0.05) (0.7,0) circle (0.04); \node at (0.75,-0.98) {$r=1$};
+\end{tikzpicture}}
+\end{board}
+\begin{board}{2. Matching network: first solution}{7 minutes, the chart is on the screen}
+\begin{blines}
+y_L = \frac{1}{0.4+\je 0.8} = \frac{0.4 - \je 0.8}{0.8} = 0.5 - \je 1 & $|z_L|^2 = 0.16 + 0.64 = 0.8$ \gap
+y = 0.5 + \je 0.5\;\Leftrightarrow\; z = 1 - \je 1 & where $g = 0.5$ meets $r = 1$ \gap
+\Delta b = 0.5 - (-1) = 1.5 & capacitor in parallel \gap
+C = \frac{1.5}{\omega Z_0} = \frac{1.5}{(1.51\times 10^{10})(50)} = \SI{1.99}{pF} & $\omega = 2\pi(\SI{2.4}{GHz})$ \gap
+\Delta x = 0 - (-1) = 1,\qquad L = \frac{Z_0}{\omega} = \SI{3.32}{nH} & inductor in series
+\end{blines}
+\end{board}
+\timetable
+
+% =============================================================== 9
+\lecturepage{9}{Antennas I: radiation}
+\begin{board}{1. Fields of a Hertzian dipole: the far field}{5 minutes, lines 1 and 2 are on the slide}
+\begin{blines}
+|H_\phi| = \frac{k I\Delta\ell}{4\pi r} & only the $1/r$ term, at $\theta = \SI{90}{\degree}$ \gap
+|E_\theta| = \eta_0 |H_\phi| = 120\pi\cdot\frac{2\pi}{\lambda}\cdot\frac{I\Delta\ell}{4\pi r} & $\eta_0 = 120\pi$, $k = 2\pi/\lambda$ \gap
+|E_\theta| = \frac{60\pi\,I\Delta\ell}{\lambda r} & leave this on the board \gap
+\frac{188.5\times 0.010\times 0.15}{10\times 3} = \SI{9.4}{mV/m} = \SI{79.5}{dB\micro V/m} & the trace of the exercise
+\end{blines}
+\end{board}
+\begin{board}{2. Field of the signal and return pair}{4 minutes}
+\side{\drawing{two opposite currents, a distance $s$ apart, and the antenna far to the right.}
+\begin{blines}
+E_{\text{pair}} = E - E\,\e^{-\je ks} & opposite current, $s$ further away \gap
+|1 - \e^{-\je ks}| = 2\sin\frac{ks}{2} \approx ks & for $s\ll\lambda$ \gap
+ks = \frac{2\pi(1.6\times 10^{-3})}{10} = 0.001 & \SI{-60}{dB} \gap
+79.5 - 60 = \SI{19.5}{dB\micro V/m} & \SI{20}{dB} below the limit
+\end{blines}}{\begin{tikzpicture}[sk]
+\draw[thick,->] (0.6,0)--(0.6,1.4) node[above] {$I$}; \draw[thick,->] (0.1,1.4)--(0.1,0) node[below] {$-I$}; \draw[<->] (0.1,0.7)--(0.6,0.7) node[midway,above] {$s$};
+\draw[->] (0.9,0.7)--(3.3,0.7) node[midway,above] {$r$}; \draw[thick] (3.6,0.2)--(3.6,1.2); \node[below] at (3.5,0.2) {antenna};
+\end{tikzpicture}}
+\end{board}
+\timetable
+
+% =============================================================== 10
+\lecturepage{10}{Antennas II: arrays and cables}
+\begin{board}{1. Array of two elements}{6 minutes}
+\side{\drawing{two elements, two parallel rays, the path difference.}
+\begin{blines}
+R_{1,2} \approx r \mp \frac{d}{2}\cos\theta & far away \gap
+E = \frac{E_0\e^{-\je kr}}{r}\left(\e^{+\je\psi/2} + \e^{-\je\psi/2}\right) & $\psi = kd\cos\theta + \alpha$ \gap
+E = E_{\text{single}}\times 2\cos\frac{\psi}{2} & array factor, 0 to 2 \gap
+\theta = \SI{90}{\degree}:\quad \alpha = 0\to 2,\qquad \alpha = \pi\to 0 & two checks
+\end{blines}}{\begin{tikzpicture}[sk]
+\draw[thin] (0,-0.9)--(0,1.9); \fill (0,0.8) circle (0.07) (0,-0.5) circle (0.07); \draw[<->] (-0.3,-0.5)--(-0.3,0.8) node[midway,left] {$d$};
+\draw[->] (0,0.8)--++(35:2.6) node[pos=0.8,above left=-2pt] {$R_1$}; \draw[->] (0,-0.5)--++(35:3.4) node[pos=0.8,below right=-2pt] {$R_2$};
+\draw[dashed] (0,0.8)--($(0,-0.5)+(35:0.746)$); \node[right] at (0.45,-0.5) {$d\cos\theta$}; \draw (0,1.5) arc (90:35:0.7); \node at (0.42,1.6) {$\theta$};
+\end{tikzpicture}}
+\end{board}
+\begin{board}{2. Exercise: common-mode current on the cable}{2 minutes, after the pair work}
+\begin{blines}
+E = \frac{60\pi\,I_C\,\ell}{\lambda r}\;\implies\; I_C = \frac{E\,\lambda r}{60\pi\,\ell} & both wires together \gap
+I_C = \frac{(251\times 10^{-6})(10)(3)}{188.5\times 1} = \SI{40}{\micro A} & \SI{20}{\micro A} on each wire
+\end{blines}
+\end{board}
+\timetable
+\end{document}

@@ -8,6 +8,11 @@ info: |
 block: 3
 lectureTag: 'ENG3023 · Tutorial 1'
 parts: ['Lossless media', 'Lossy media', 'Reflection', 'Shielding']
+topics:
+  - ["Problem 1: board and chip materials at 1 GHz", "Problem 2: phasor and time-domain forms", "Problem 3: a backward wave in Teflon"]
+  - ["Problem 4: copper and seawater at 1 MHz", "Problem 5: aluminium wall at three frequencies", "Problem 6: water at 3 GHz"]
+  - ["Problem 7: 1 MHz wave on seawater"]
+  - ["Problem 8: an aluminium enclosure", "Problem 9: enclosure with a ventilation slot"]
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -78,6 +83,18 @@ $$SE_{\text{slot}} \approx 20\log_{10}\frac{\lambda}{2l}$$
 
 <!--
 Clock 0:01 to 0:02. Use c = 3e8 m/s and 120 pi ohm throughout.
+-->
+
+---
+layout: section
+part: 1
+glow: left
+---
+
+# Lossless media
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---
@@ -193,6 +210,18 @@ The minus sign on $H_y$ makes $\vec{E}\times\vec{H}$ point along $-z$.
 
 <!--
 Clock 0:09 to 0:14. Check the sign of H with the right hand.
+-->
+
+---
+layout: section
+part: 2
+glow: right
+---
+
+# Lossy media
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---
@@ -324,6 +353,18 @@ Clock 0:23 to 0:27. Data from the standard table of dielectric constants and los
 -->
 
 ---
+layout: section
+part: 3
+glow: left
+---
+
+# Reflection
+
+<!--
+Section slide, a few seconds.
+-->
+
+---
 part: 3
 glow: left
 clicks: 1
@@ -361,6 +402,18 @@ Power entering: $1 - |\Gamma|^2 \approx 1\%$
 
 <!--
 Clock 0:27 to 0:35. Combine with the 80 dB depth table from Lecture 5: about 1 percent of the power enters, and then decays within a few metres.
+-->
+
+---
+layout: section
+part: 4
+glow: right
+---
+
+# Shielding
+
+<!--
+Section slide, a few seconds.
 -->
 
 ---

@@ -1,40 +1,21 @@
 <script setup lang="ts">
-// Part divider: a large outlined number and the part title. `no` comes from slide frontmatter.
-defineProps<{ no?: string | number }>()
+import { computed } from 'vue'
+import { configs } from '@slidev/client'
+
+// Section slide: the number and the name of the part, and the topics in it.
+// The markdown holds only the title. `part` comes from the frontmatter of the slide,
+// and the topics come from `topics` in the headmatter of the deck, as on the outline slide.
+const props = defineProps<{ part?: string | number }>()
+const parts = computed<string[]>(() => (configs as any).parts ?? [])
+const topics = computed<string[]>(() => ((configs as any).topics ?? [])[Number(props.part) - 1] ?? [])
 </script>
 
 <template>
-  <div class="slidev-layout lec-dark section-layout">
-    <div class="sec-no" aria-hidden="true">{{ String(no ?? '').padStart(2, '0') }}</div>
-    <div class="sec-body">
-      <slot />
-    </div>
+  <div class="slidev-layout section-layout">
+    <div class="eyebrow">Part {{ part }} of {{ parts.length }}</div>
+    <slot />
+    <ul class="section-topics">
+      <li v-for="t in topics" :key="t">{{ (t.charAt(0).toUpperCase() + t.slice(1)).replace(/'/g, '’') }}</li>
+    </ul>
   </div>
 </template>
-
-<style scoped>
-.section-layout {
-  display: flex;
-  align-items: center;
-  padding: 0 5% !important;
-}
-
-.sec-no {
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 300px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 3px rgb(255 255 255 / 22%);
-}
-
-.sec-body {
-  position: relative;
-  z-index: 1;
-  max-width: 64%;
-}
-</style>

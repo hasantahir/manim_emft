@@ -9,6 +9,11 @@ block: 2
 text: large
 lectureTag: 'ENG3023 · Lecture 3'
 parts: ['Limits of circuit theory', 'Divergence and curl', 'Phasors and materials']
+topics:
+  - ["Kirchhoff's voltage law from Faraday's law", "impedance of a ground trace", "parasitic inductance of a capacitor"]
+  - ["physical meaning of divergence and curl", "Stokes' theorem and the divergence theorem", "Maxwell's equations in point form"]
+  - ["phasors for time-harmonic fields", "conduction and displacement current", "classification of materials"]
+board: "Kirchhoff's voltage law from Faraday's law, and the ratio of conduction to displacement current."
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -36,16 +41,52 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The lecture starts from the limits of circuit theory and then introduces the point form of the laws.
-
-- 0:00 to 0:02  Review: a circuit diagram does not show the mutual inductance of Lecture 2.
-- 0:02 to 0:05  One trace at three frequencies, with a poll.
-- 0:05 to 0:19  Kirchhoff's voltage law from Faraday's law; two voltmeters; the trace and the capacitor at 30 MHz.
-- 0:19 to 0:38  At high frequencies we need the fields at each point: divergence, curl, experiment with compasses, the four laws. Students match them to effects in the product.
-- 0:38 to 0:47  Phasors; two kinds of current; which materials conduct at 30 MHz.
-- 0:47 to 0:50  Summary and the topic of Lecture 4.
-
+- 0:00 to 0:05  Learning outcomes, outline and introduction.
+- 0:05 to 0:19  Part 1, Limits of circuit theory: Kirchhoff's voltage law from Faraday's law; impedance of a ground trace; parasitic inductance of a capacitor.
+- 0:19 to 0:37  Part 2, Divergence and curl: Physical meaning of divergence and curl; Stokes' theorem and the divergence theorem; Maxwell's equations in point form.
+- 0:37 to 0:49  Part 3, Phasors and materials: Phasors for time-harmonic fields; conduction and displacement current; classification of materials.
+- 0:49 to 0:50  Next lecture, and questions.
+On the board: Kirchhoff's voltage law from Faraday's law, and the ratio of conduction to displacement current. The sheet "Board notes" has the lines to write.
 Kirchhoff's law needs only the integral form of Lecture 2, so it comes first. Divergence and curl follow when they are needed.
 If time runs short, show the two integral theorems without the derivation that follows; the steps are in the handout.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Learning outcomes
+
+After this lecture you will be able to:
+
+<div class="outcomes">
+
+- State the two conditions under which Kirchhoff's voltage law holds
+- Calculate the impedance of a ground trace and of a real capacitor
+- Write Maxwell's equations in point form, and explain divergence and curl
+- Classify a material as a conductor or a dielectric at a given frequency
+
+</div>
+
+<!--
+Clock 0:00 to 0:01 (1 min), for this slide and the next one.
+Read the outcomes aloud. The summary at the end returns to them.
+-->
+
+---
+glow: right
+---
+
+<div class="eyebrow">Introduction</div>
+
+# Outline
+
+<Outline />
+
+<!--
+Within the first minutes. Name the three parts, and tell students which derivations are written on the board, so that they have paper ready.
 -->
 
 ---
@@ -73,7 +114,7 @@ This lecture shows which effects a circuit diagram leaves out, and at which freq
 </div>
 
 <!--
-Clock 0:00 to 0:02 (2 min).
+Clock 0:01 to 0:02 (1 min).
 Ask what the circuit diagram shows for the two leads: no connection between them.
 Slower clock edges gave 5.5 dB of the 8 dB that we need (Lecture 1). Later lectures return to this.
 Then one point that students found unclear last time, if there is one.
@@ -105,7 +146,7 @@ A circuit diagram shows this trace as a line: one voltage, no impedance.
 
 <!--
 Clock 0:02 to 0:05 (3 min).
-Poll by show of hands, write the three numbers on the board, and go on without a click. We return to the poll at minute 14.
+Poll by show of hands, write the three numbers on the board, and go on without a click. We return to the poll in the exercise on the ground trace.
 Many people choose the first two, because the figure shows almost no change along the trace at 30 MHz.
 Read the figure: the wavelengths are to scale. The time is slowed by a different factor in each row, so that all three move at the same speed on the screen.
 At 1 GHz the trace is about 0.9 wavelengths long on the board, so one voltage cannot describe it.
@@ -114,12 +155,24 @@ The wavelengths use an effective permittivity of 3.2 for a trace on FR-4.
 -->
 
 ---
+layout: section
+part: 1
+glow: left
+---
+
+# Limits of circuit theory
+
+<!--
+Section slide, a few seconds. When a circuit diagram is sufficient, and what to add when it is not.
+-->
+
+---
 part: 1
 glow: left
 clicks: 3
 ---
 
-<div class="eyebrow">Limits of circuit theory</div>
+<div class="eyebrow">Limits of circuit theory · On the board</div>
 
 # Kirchhoff's voltage law from Faraday's law
 
@@ -172,56 +225,13 @@ $$\ell \ll \lambda \ \text{ and }\ L_s\frac{di}{dt} \approx 0 \;\implies\; \sum 
 </div>
 
 <!--
-Clock 0:05 to 0:09 (4 min).
+Clock 0:05 to 0:11 (6 min).
+On the board (6 min): draw the loop with source, resistor and capacitor, and shade the area inside it. The figure on the screen shows the same loop.
+(1) Faraday's law round the loop. (2) Replace each side: minus V, plus V_R, plus V_C on the left, minus Ls di/dt on the right. (3) Ask when the right-hand side can be neglected, and write the two conditions: small and slow.
 Circuit theory is the result of Maxwell's equations for a small, slow circuit.
 Click 1: walk round the loop with the current. Click 2: the current makes flux through the loop, and the flux changes.
 Ls stands for the stray inductance of the loop. It is on no diagram, exactly like the mutual inductance of the two leads.
 A common working rule for the length is one tenth of a wavelength.
--->
-
----
-part: 1
-glow: right
----
-
-<div class="eyebrow">Limits of circuit theory</div>
-
-# Voltage and the integration path
-
-<div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-4 items-center">
-<div>
-<img :src="'figures/lecture3/two-voltmeters.svg'" class="fig" style="height: 250px" alt="A circuit of a 100 ohm and a 900 ohm resistor surrounds a changing magnetic flux and carries 1 milliampere. Two voltmeters are connected to the same two points A and B. The one on the left reads minus 0.1 volts, the one on the right plus 0.9 volts.">
-<div text-base mt-3>
-
-$$V_{AB} = \int_A^B \vec{E}\cdot d\vec{l}, \qquad \oint_C \vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt}$$
-
-</div>
-</div>
-<div class="math">
-
-<div class="label">Static fields</div>
-
-Every path from $A$ to $B$ gives the **same** voltage.
-
-<div class="label" mt-4>Changing flux</div>
-
-The flux induces $1\ \text{V}$ in the loop. The two meters differ by exactly this $1\ \text{V}$.
-
-<div class="label" mt-4>At the bench</div>
-
-An oscilloscope also reads the flux through its **probe and ground lead**. Keep this loop small.
-
-</div>
-</div>
-
-<!--
-Clock 0:09 to 0:11 (2 min).
-Ask before you explain: which meter shows the correct voltage? Both do.
-Work through the numbers: the electromotive force is 1 V, the total resistance is 1000 ohm, so the current is 1 mA. It flows from B to A through the 100 ohm resistor and from A to B through the 900 ohm resistor.
-Each meter measures the integral of E along its own leads. The paths on the left and on the right enclose a changing flux between them.
-In Lecture 2 the path round a current did not change the result. Here it does.
-At the bench: move the ground lead of the probe. If the ringing on the screen changes, part of the reading is magnetic pickup and not the signal.
-Reading: R. H. Romer, "What do 'voltmeters' measure?", Am. J. Physics 50 (12), 1089 to 1093, 1982.
 -->
 
 ---
@@ -307,6 +317,18 @@ At 30 MHz our circuit diagram is valid only if we add the inductances that it le
 -->
 
 ---
+layout: section
+part: 2
+glow: right
+---
+
+# Divergence and curl
+
+<!--
+Section slide, a few seconds. The four laws again, now at one point.
+-->
+
+---
 part: 2
 glow: left
 ---
@@ -353,7 +375,7 @@ $$(\nabla\times\vec{F})\cdot\hat{n} = \lim_{\Delta S\to 0}\frac{1}{\Delta S}\oin
 </div>
 
 <!--
-Clock 0:19 to 0:22 (3 min).
+Clock 0:19 to 0:21 (2 min).
 This opens the second half. Until now the laws were about whole loops and surfaces of any size. Now we let them shrink to a point.
 Give the physical definition before the partial derivatives. Divergence asks whether flux starts or ends at this point. Curl asks whether a tiny paddle wheel placed at this point would turn.
 The Cartesian forms with partial derivatives are in the handout and on the formula sheet.
@@ -406,7 +428,7 @@ Curl is **local** rotation. Outside the wire $\vec{J} = 0$, so $\nabla\times\vec
 </div>
 
 <!--
-Clock 0:22 to 0:27 (5 min).
+Clock 0:21 to 0:26 (5 min).
 Poll first (1 min), then run the demo, then repeat the poll if opinions are divided.
 Kit: thick vertical wire through a card, current-limited bench supply (pulse it, the wire heats), 6 to 8 small compasses. Fallback: a phone magnetometer app.
 Do not explain in detail why it is zero; the video on the next slide shows it with a test wheel.
@@ -434,7 +456,7 @@ A small paddle wheel moves through the field of a wire. **Outside** the wire it 
 $\nabla\times\vec{H} = \vec{J}$ holds at **each point**. The curl shows exactly where the current is.
 
 <!--
-Clock 0:27 to 0:29 (2 min).
+Clock 0:26 to 0:28 (2 min).
 Play once without talking. Curved field lines do not automatically mean a curl that is not zero.
 -->
 
@@ -471,7 +493,7 @@ The same argument with small boxes: flux through **shared walls** cancels.
 </div>
 
 <!--
-Clock 0:29 to 0:32 (3 min).
+Clock 0:28 to 0:31 (3 min).
 Click 1: divide the surface into small loops, all with the same direction. Point to one shared edge and ask what happens there. Click 2: the two arrows cancel, and only the outer edge remains.
 This is also why the capacitor of Lecture 2 allowed two surfaces with the same edge.
 Reading: Paul et al. App. A, pp. 683 to 692.
@@ -533,7 +555,7 @@ $$\oint_S \vec{D}\cdot d\vec{S} = \int_V \rho_v\,dV \;\;\Longrightarrow\;\; \nab
 </div>
 
 <!--
-Clock 0:32 to 0:35 (3 min).
+Clock 0:31 to 0:34 (3 min).
 These are the same four laws, not new ones. The key step is that S and V are arbitrary, so the integrands must be equal at every point.
 Ask the class to do the step for Ampère: the curl of H equals J plus the change of D with time.
 -->
@@ -576,10 +598,22 @@ Match each effect to one law.
 </div>
 
 <!--
-Clock 0:35 to 0:38 (3 min): 2 in pairs, 1 together.
+Clock 0:34 to 0:37 (3 min): 2 in pairs, 1 together.
 Read each law in words: D starts and ends on charge. B never starts or ends. A changing B produces a curl of E. Both kinds of current produce a curl of H.
 Faraday and Maxwell-Ampère each contain both fields. If nothing changes with time, the link between them disappears and we are back to electrostatics and magnetostatics.
 Reading: Paul et al. App. B, sections B.1 to B.4, pp. 694 to 725.
+-->
+
+---
+layout: section
+part: 3
+glow: left
+---
+
+# Phasors and materials
+
+<!--
+Section slide, a few seconds. Fields that vary as a sinusoid, and what a material does to them.
 -->
 
 ---
@@ -613,7 +647,7 @@ A clock is a sum of sinusoids, so we solve for **one frequency at a time**. Here
 </div>
 
 <!--
-Clock 0:38 to 0:40 (2 min).
+Clock 0:37 to 0:39 (2 min).
 This should be revision from circuit theory. The new point is that a field phasor also depends on position.
 The sum of sinusoids is the Fourier series of Lecture 1.
 A second derivative in time becomes minus omega squared; Lecture 4 uses this.
@@ -625,10 +659,15 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Phasors and materials</div>
+<div class="eyebrow">Phasors and materials · On the board</div>
 
 # Conduction and displacement current
 
+<div class="start">
+
+**Given:** a material with $\sigma$ and $\varepsilon$, and fields of angular frequency $\omega$. **Find:** the ratio of the two currents.
+
+</div>
 <div class="deriv">
 <div v-click="1" class="dstep">
 <div class="dmath">
@@ -675,7 +714,9 @@ $$\frac{|\tilde{\vec{J}}_c|}{|\tilde{\vec{J}}_d|} = \frac{\sigma}{\omega\varepsi
 </div>
 
 <!--
-Clock 0:40 to 0:44 (4 min).
+Clock 0:39 to 0:44 (5 min).
+On the board (5 min): (1) the curl of H in phasor form. (2) Replace J by sigma E, and mark the two terms as conduction and displacement. (3) Take the ratio of the magnitudes, sigma/(omega epsilon), and write it as fx/f.
+Let students calculate fx for seawater before the last click: 4 / (2 pi x 81 x 8.854e-12) = 890 MHz.
 Lectures 4 and 5 both start from line 2. Lecture 4 sets sigma to zero, Lecture 5 keeps it.
 Shortcut for the exam: sigma/(w eps) equals fx/f, so one calculation of fx is enough for every frequency.
 The words "conductor" and "dielectric" depend on the frequency. Submarines receive at about 20 kHz, where seawater is a good conductor.
@@ -725,38 +766,25 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Phasors and materials</div>
+<div class="eyebrow">Lecture 3</div>
 
-# Summary: validity of the circuit model
+# Summary
 
-<div class="mt-3">
+<div class="recap mt-3">
 
-| Frequency | $15\ \text{cm}$ trace on the board | Suitable model |
-|---|---|---|
-| $10\ \text{kHz}$ | Reactance $7.5\ \text{m}\Omega$ | Ideal connection |
-| $30\ \text{MHz}$ | Reactance $23\ \Omega$ | Inductor |
-| $1\ \text{GHz}$ | Length $0.9\,\lambda$ | Field equations |
-
-</div>
-
-<div class="mt-6">
-
-**Field equations in phasor form,** the starting point of Lecture 4:
-
-$$\nabla\times\tilde{\vec{E}} = -j\omega\mu\tilde{\vec{H}}, \qquad \nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$$
-
-</div>
-
-<div class="mt-5">
-
-**Learning outcome:** decide when a circuit diagram is sufficient, and what to add when it is not.
+| Part | Main result |
+|---|---|
+| Limits of circuit theory | Kirchhoff's voltage law holds for a small and slow circuit. A $15\ \text{cm}$ trace has a reactance of $7.5\ \text{m}\Omega$ at $10\ \text{kHz}$ and $23\ \Omega$ at $30\ \text{MHz}$. At $1\ \text{GHz}$ it needs the field equations. |
+| Divergence and curl | $\nabla\cdot\vec{D} = \rho_v$, $\ \nabla\cdot\vec{B} = 0$, <br>$\nabla\times\vec{E} = -\partial\vec{B}/\partial t$, $\ \nabla\times\vec{H} = \vec{J} + \partial\vec{D}/\partial t$ |
+| Phasors and materials | $\nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$. A material is a conductor if $\sigma \gg \omega\varepsilon$ and a dielectric if $\sigma \ll \omega\varepsilon$. |
 
 </div>
 
 <!--
 Clock 0:47 to 0:49 (2 min).
+Go through the three rows, then ask which learning outcome needs more practice.
 Return to the opening poll: only at 10 kHz is a plain line a sufficient model.
-In the two equations each field produces the other. Lecture 4 combines them.
+Lecture 4 starts from the two curl equations. In them each field produces the other.
 -->
 
 ---
@@ -775,6 +803,51 @@ chrome: false
 <!--
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+part: 1
+glow: right
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Voltage and the integration path
+
+<div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-4 items-center">
+<div>
+<img :src="'figures/lecture3/two-voltmeters.svg'" class="fig" style="height: 250px" alt="A circuit of a 100 ohm and a 900 ohm resistor surrounds a changing magnetic flux and carries 1 milliampere. Two voltmeters are connected to the same two points A and B. The one on the left reads minus 0.1 volts, the one on the right plus 0.9 volts.">
+<div text-base mt-3>
+
+$$V_{AB} = \int_A^B \vec{E}\cdot d\vec{l}, \qquad \oint_C \vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt}$$
+
+</div>
+</div>
+<div class="math">
+
+<div class="label">Static fields</div>
+
+Every path from $A$ to $B$ gives the **same** voltage.
+
+<div class="label" mt-4>Changing flux</div>
+
+The flux induces $1\ \text{V}$ in the loop. The two meters differ by exactly this $1\ \text{V}$.
+
+<div class="label" mt-4>At the bench</div>
+
+An oscilloscope also reads the flux through its **probe and ground lead**. Keep this loop small.
+
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. For students to read at home, or for a lecture that ends early.
+Ask before you explain: which meter shows the correct voltage? Both do.
+Work through the numbers: the electromotive force is 1 V, the total resistance is 1000 ohm, so the current is 1 mA. It flows from B to A through the 100 ohm resistor and from A to B through the 900 ohm resistor.
+Each meter measures the integral of E along its own leads. The paths on the left and on the right enclose a changing flux between them.
+In Lecture 2 the path round a current did not change the result. Here it does.
+At the bench: move the ground lead of the probe. If the ringing on the screen changes, part of the reading is magnetic pickup and not the signal.
+Reading: R. H. Romer, "What do 'voltmeters' measure?", Am. J. Physics 50 (12), 1089 to 1093, 1982.
 -->
 
 ---

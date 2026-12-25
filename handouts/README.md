@@ -31,6 +31,11 @@ Every lecture handout has the same parts:
 | `lecture9.tex` | Antennas I: from current to radiation |
 | `lecture10.tex` | Antennas II: half-wave dipole, arrays, cable emissions, Friis |
 
+## Board notes
+
+`board-notes.tex` is for the lecturer: one A4 page for each lecture, with the lines to write on the board, a sketch, the minutes and the
+timetable of the slides. The timetable (`board-times.tex`) is written by `python3 slides/scripts/lecture-times.py` from the speaker notes.
+
 ## Build
 
 ```sh

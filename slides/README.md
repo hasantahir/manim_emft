@@ -7,20 +7,20 @@ Manim and Blender animations of this repository.
 
 | Deck | File | Slides | Videos | Script suffix |
 |---|---|---|---|---|
-| Lecture 1: Introduction to EMC | `lecture1.md` | 22 | 2 | `l1` |
-| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 19 | 4 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 19 | 1 | `l3` |
-| Lecture 4: Plane waves in lossless media | `lecture4.md` | 19 | 2 | `l4` |
-| Lecture 5: Lossy media and skin depth | `lecture5.md` | 17 | 1 | `l5` |
-| Lecture 6: Reflection and shielding | `lecture6.md` | 18 | 2 | `l6` |
-| Tutorial 1: Plane waves and shielding | `tutorial1.md` | 14 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 21 | 2 | `l7` |
-| Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 17 | 4 | `t3` |
-| Lecture 8: Smith chart and matching | `lecture8.md` | 18 | 2 | `l8` |
-| Tutorial 2: Smith chart | `tutorial2.md` | 11 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 21 | 2 | `l9` |
-| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 20 | 2 | `l10` |
-| Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 18 | 4 | `t4` |
+| Lecture 1: Introduction to EMC | `lecture1.md` | 27 | 2 | `l1` |
+| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 24 | 4 | `l2` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 24 | 1 | `l3` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 24 | 2 | `l4` |
+| Lecture 5: Lossy media and skin depth | `lecture5.md` | 22 | 1 | `l5` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 25 | 2 | `l6` |
+| Tutorial 1: Plane waves and shielding | `tutorial1.md` | 18 | 0 | `t1` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 26 | 2 | `l7` |
+| Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
+| Lecture 8: Smith chart and matching | `lecture8.md` | 23 | 2 | `l8` |
+| Tutorial 2: Smith chart | `tutorial2.md` | 15 | 1 | `t2` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 26 | 2 | `l9` |
+| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 26 | 2 | `l10` |
+| Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
 | Revision 2: mock exam | `revision2.md` | 12 | 0 | `r2` |
 
@@ -39,6 +39,7 @@ make help           # full target list (l1..l10, t1..t4, r1, r2, QUALITY=l, BLEN
 Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).
 
 Every slide's speaker notes begin with its clock window; the windows of a lecture add up to 50 minutes.
+After a change of timing, run `python3 scripts/lecture-times.py`: it checks the windows and updates the timetable in `../handouts/board-notes.tex`.
 
 ## University theme
 
@@ -64,7 +65,8 @@ Its colours, font, logo and wording follow the University.
 ## Layout
 
 * `lecture1.md` ... `lecture10.md`, `tutorial1.md` ... `tutorial4.md`, `revision1.md`, `revision2.md`: one file per deck.
-  The headmatter sets the footer: `lectureTag` and `parts` (the four-step map).
+  The headmatter sets the footer: `lectureTag` and `parts`.
+  `topics` (one list for each part) and `board` fill the outline slide and the section slides, so a topic is changed in one place.
 * `figures/emc-style.tex`: shared TikZ look (navy ink, field colours: electric RED `#C62828`,
   magnetic BLUE `#1565C0`; other accents teal and gold so they never read as fields).
   `figures/lectureN/*.tex` and `figures/tutorial1/*.tex` build to `public/figures/` with `figures/build.sh`.
@@ -111,6 +113,18 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
   **exam practice** question.
 * **Backup** (Lectures 4 to 8, after the closing slide): the live notebook of the lecture.
 
+## Structure of a lecture
+
+1. **Learning outcomes** and **outline** (`<Outline />`), together 1 minute, 2 in Lecture 1.
+2. Three parts. Each starts with a **section slide** (`layout: section`, `part: N`, and the name of the part as the title).
+3. **Summary**, one row for each part, and the closing slide with the topic of the next lecture.
+4. Slides **after the lecture**: review question, extra examples and videos. They are outside the 50 minutes.
+
+**Whiteboard.** Each lecture has two pieces of board work, marked "On the board" above the title of the slide and listed on the outline
+slide. Their minutes allow for writing by hand. The slide shows the figure or the given values first, and one line of the solution with
+each click, so the complete solution is also in the PDF. The speaker notes say what to write, and `handouts/board-notes.tex` has one A4
+page for each lecture with the lines, a sketch and the timetable, to take to the board.
+
 ## Style of the slides
 
 * **Titles name the topic** ("Mutual inductance of two parallel leads", "Exercise: antenna factor"). They are not statements,
@@ -118,14 +132,14 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
 * **No panels**: no cards, tiles, tinted boxes, frames or shadows round text or figures. The white background of a clip or a still is
   made transparent (`no-white` filter in `global-bottom.vue`), so it stands directly on the page.
 * **Text is aligned left** and is normal text. No slide shows a single number or sentence in the centre.
-* **Results are tables** or sentences next to the calculation. The last slide of a lecture is a table and one learning outcome.
+* **Results are tables** or sentences next to the calculation. The summary has one row for each part of the lecture.
 * **Neutral wording**: describe what is calculated and what the result is. A level is "8 dB above the limit"; a path is "negligible" or
   "small". Do not write about failure, blame or mistakes, and do not tell the lecture as a detective story.
 
 ## Adding a lecture
 
 1. Copy the headmatter of `lecture1.md` into `lectureN.md`; change `title`, `lectureTag`,
-   `parts` and `exportFilename`.
+   `parts`, `topics`, `board` and `exportFilename`.
 2. Put figures in `figures/lectureN/` and run `sh figures/build.sh lectureN`.
 3. Copy videos into `public/videos/lectureN/` (or add them to `scripts/collect-videos.sh`
    and `scripts/extract-captions.py`) and generate posters (`--posters`) and captions.
