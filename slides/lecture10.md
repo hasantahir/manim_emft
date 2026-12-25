@@ -11,7 +11,7 @@ lectureTag: 'ENG3023 · Lecture 10'
 parts: ['Dipoles and arrays', 'Radiation from cables', 'Radio link and course summary']
 topics:
   - ["half-wave dipole", "directivity, gain and effective area", "array of two elements"]
-  - ["differential-mode and common-mode current", "common-mode current of the USB cable", "connection of the cable shield", "ferrite on the cable"]
+  - ["differential-mode and common-mode current", "common-mode current of the USB cable", "connection of the cable shield", "ferrite on the cable", "evidence for a source", "design at the lowest cost"]
   - ["Friis equation", "summary of the course"]
 board: "the array factor of two elements, and the common-mode current of the cable."
 highlighter: shiki
@@ -41,13 +41,14 @@ chrome: false
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the current on the USB cable: the field that it produces, and two methods that reduce it to 6 dB below the limit.
-- 0:00 to 0:04  Learning outcomes, outline and introduction.
-- 0:04 to 0:14  Part 1, Dipoles and arrays: Half-wave dipole; directivity, gain and effective area; array of two elements.
-- 0:14 to 0:40  Part 2, Radiation from cables: Differential-mode and common-mode current; common-mode current of the USB cable; connection of the cable shield; ferrite on the cable.
-- 0:40 to 0:49  Part 3, Radio link and course summary: Friis equation; summary of the course.
+- 0:00 to 0:03  Learning outcomes, outline and introduction.
+- 0:03 to 0:09  Part 1, Dipoles and arrays: Half-wave dipole; directivity, gain and effective area; array of two elements.
+- 0:09 to 0:43  Part 2, Radiation from cables: Differential-mode and common-mode current; common-mode current of the USB cable; connection of the cable shield; ferrite on the cable; evidence for a source; design at the lowest cost.
+- 0:43 to 0:49  Part 3, Radio link and course summary: Friis equation; summary of the course.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the array factor of two elements, and the common-mode current of the cable. The sheet "Board notes" has the lines to write.
 All currents and fields are rms values. If time runs short, show the slide on directivity, gain and effective area together with the Friis equation.
+Two parts have no single answer: the discussion of the cable and the board, and the design at the lowest cost. Let students speak first, and ask for the calculation behind each statement.
 -->
 
 ---
@@ -63,9 +64,10 @@ After this lecture you will be able to:
 <div class="outcomes">
 
 - Define directivity, gain and effective area, and use them in the Friis equation
-- Derive the array factor of two elements
+- Explain the array factor of two elements
 - Distinguish differential-mode from common-mode current, and calculate the field of each
 - Calculate the effect of a ferrite on the common-mode current
+- Choose a change to a product from evidence, reduction and cost
 
 </div>
 
@@ -132,7 +134,7 @@ A USB cable, $1\ \text{m}$ long, leaves the enclosure.
 </div>
 
 <!--
-Clock 0:02 to 0:04 (2 min).
+Clock 0:02 to 0:03 (1 min).
 Poll by show of hands and write the numbers on the board. Do not click yet; the class calculates the current in the second part.
 Lecture 9 gives the method: 60 pi I l over lambda r.
 48 dB microvolts per metre is 251 microvolts per metre, 2.5 times the limit. The target is 6 dB below the limit, at 34.
@@ -180,7 +182,7 @@ A cable of $1\ \text{m}$ is half a wavelength long at $150\ \text{MHz}$, where i
 </div>
 
 <!--
-Clock 0:04 to 0:06 (2 min).
+Clock 0:03 to 0:05 (2 min).
 The current is zero at the open ends, I0 cos kz. The fields of all short elements add up to cos(pi/2 cos theta) / sin theta. The integral is in the handout.
 Input impedance 73 + j42.5 ohm; a slightly shorter dipole, about 0.48 wavelengths, has no reactance. Directivity 1.64, or 2.15 dBi; a short dipole has 1.5.
 A cable is not designed as an antenna, but at some frequency it has the right length to be one.
@@ -237,7 +239,7 @@ $$A_e = \frac{\lambda^2}{4\pi}\,G$$
 </div>
 
 <!--
-Clock 0:06 to 0:08 (2 min).
+Clock 0:05 to 0:06 (1 min).
 An antenna is passive. A high gain sends more of the same power in one direction, and less in the others.
 The effective area is used in the Friis equation at the end of the lecture. The relation between gain and effective area holds for every antenna, large or small.
 -->
@@ -298,8 +300,8 @@ $$E = E_{\text{single}} \times 2\cos\!\left(\frac{kd\cos\theta + \alpha}{2}\righ
 </div>
 
 <!--
-Clock 0:08 to 0:14 (6 min).
-On the board (6 min): draw the two elements a distance d apart and two parallel rays at the angle theta. Mark the path difference d cos(theta). (1) The sum of the two fields. (2) R1 and R2 far away. (3) Take out the common factor; the sum of the two exponentials is 2 cos.
+Clock 0:06 to 0:09 (3 min).
+On the board (3 min): draw the two elements a distance d apart and two parallel rays at the angle theta. Mark the path difference d cos(theta). Lines 1 and 2 are on the slide. Write only line 3: the sum of the two exponentials is 2 cos. The full derivation is in the handout.
 Then two checks at theta = 90 degrees: alpha = 0 gives 2, alpha = pi gives 0. The video on beam steering is after the closing slide.
 Stop at line 2. The difference between R1 and R2 is far too small to change the amplitude, but half a wavelength changes the sign of the field. That is why it stays in the phase.
 Line 3 is general: a pattern is the pattern of one element times the array factor.
@@ -342,7 +344,7 @@ The second factor is $0.0006$ at $30\ \text{MHz}$.
 </div>
 
 <!--
-Clock 0:14 to 0:16 (2 min).
+Clock 0:09 to 0:11 (2 min).
 This is Lecture 9 again, with a cable instead of a trace: alpha is pi, and only the phase difference ks is left.
 Follow the dots: the two currents run in opposite directions.
 -->
@@ -379,7 +381,7 @@ $I_C$ is the **total** current. There is no small factor.
 </div>
 
 <!--
-Clock 0:16 to 0:19 (3 min).
+Clock 0:11 to 0:13 (2 min).
 Poll, then click. Now alpha is zero and the array factor is 2.
 Ask where this current returns. Not in the cable: it returns through the capacitance to the surroundings (displacement current, Lecture 2).
 A ferrite ring clamped round the cable measures the total current (Ampère, Lecture 2). It does not see the signal.
@@ -421,7 +423,7 @@ This is $25$ times smaller than the signal current.
 </div>
 
 <!--
-Clock 0:19 to 0:24 (5 min): 3 in pairs, 1 together.
+Clock 0:13 to 0:17 (4 min): 3 in pairs, 1 together.
 On the board (the last 2 min): solve question 2 with the class. Write E = 60 pi I l / (lambda r), solve for I, and put in 251 microvolts per metre: 40 microamperes.
 The signal in the cable is 28 dB below the limit. The common-mode current alone explains the measurement.
 Go back to the poll: 40 microamperes, 20 on each wire. The radiated field depends on the current and on the distance to its return, not on the current alone.
@@ -457,7 +459,7 @@ $$40\ \mu\text{A} \times 150\ \Omega = 6\ \text{mV}$$
 </div>
 
 <!--
-Clock 0:24 to 0:26 (2 min).
+Clock 0:17 to 0:19 (2 min).
 This slide uses results of five earlier lectures: the clock (1), the displacement current (2), the inductance of the ground (3), the return current (7) and the radiation of a wire (9).
 The values of Ott are from his own test board with a fast pulse, not from our product (Ott, section 16.3). They show that a few millivolts are a typical value.
 150 ohm is a typical value for a cable above a floor. The immunity standard IEC 61000-4-6 uses the same number.
@@ -487,7 +489,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:26 to 0:28 (2 min).
+Clock 0:19 to 0:21 (2 min).
 At 30 MHz a wire of 20 nH has a reactance of 3.8 ohm, so it is not a good ground connection.
 This reduces the common-mode current at its source, and it costs little if it is planned early: a USB connector with a metal shell that touches the enclosure on all sides.
 It works because of the skin effect (Lecture 5): at 30 MHz the current on the inner side of the metal and the current on the outer side are separate.
@@ -529,7 +531,7 @@ The ferrite adds $150\ \Omega$. With $N$ turns it adds $N^2$ times as much. **Fi
 </div>
 
 <!--
-Clock 0:28 to 0:32 (4 min): 2 alone, 2 together.
+Clock 0:21 to 0:24 (3 min): 2 alone, 1 together.
 Levels are in dB microvolts per metre at 3 m. Half the current is 6 dB less; a fifth is 14 dB less.
 The signal is not changed: its two currents are opposite and their magnetic fields cancel in the core.
 Above 20 MHz the core is mainly a resistance. It converts the noise into heat.
@@ -583,12 +585,172 @@ One ferrite reduces the current, but does not remove it.
 </div>
 
 <!--
-Clock 0:32 to 0:38 (6 min).
+Clock 0:24 to 0:29 (5 min).
 Poll first (1 min), then measure without and with the ferrite.
 Kit: Adafruit 4683 converter board (3.3 V output) on a 1 m USB cable from a sealed commercial charger, load of three 200 ohm resistors in parallel; tinySA with its whip parallel to the cable; Würth 74271111 clip-on ferrite.
 Settings: 30 to 300 MHz, RBW 100 kHz, maximum hold for 10 s. Store the first trace, clip the ferrite about 5 cm from the converter, clear and measure again.
 Expected: the broad peaks fall by 5 to 15 dB. In the middle of the cable the ferrite usually helps less, because the current is not the same everywhere on the cable.
 This is also the fastest test in a laboratory: if a ferrite on one cable changes the result, that cable radiates.
+-->
+
+---
+part: 2
+glow: left
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Radiation from cables · In pairs, 3 minutes</div>
+
+# Discussion: the cable or the board
+
+<div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-start">
+<div text-lg>
+
+**1.** On another product, a ferrite with one turn halves the current on the cable. The reading falls only from $48$ to $47\ \text{dB}\mu\text{V/m}$. Assume that two fields add in phase:
+
+$$\begin{aligned}E_{\text{cable}} + E_{\text{other}} &= 251\ \mu\text{V/m}\\ \tfrac12 E_{\text{cable}} + E_{\text{other}} &= 224\ \mu\text{V/m}\end{aligned}$$
+
+Which part is larger?
+
+<div v-click="1" class="ans">
+
+$E_{\text{cable}} = 54$ and $E_{\text{other}} = 197\ \mu\text{V/m}$
+
+</div>
+</div>
+<div text-lg>
+
+**2.** On **our** product the ferrite helps as expected.
+
+**Engineer A:** keep the ferrite. The product passes this week, and the cost is known.
+
+**Engineer B:** the source is the noise voltage on the board. Repair the board, or the next cable will radiate again.
+
+Which statement can you support? Write your **claim**, the **evidence** that you have, and the evidence that is still missing.
+
+</div>
+</div>
+
+<!--
+Clock 0:29 to 0:33 (4 min): 3 in pairs, 1 to collect the claims.
+Click after about one minute. Here the cable is not the main source, although the ferrite works. A repair without this test would have been the wrong repair.
+Both statements are common in industry. A is often right for a product that is already in production, B for the next version.
+Students who need a start: who chooses the cable after the product is sold?
+Evidence that is still missing on our product: a measurement with another cable, with the cable removed, and with a different clock frequency.
+Collect one argument for each statement before the next slide.
+-->
+
+---
+part: 2
+glow: right
+clicks: 1
+---
+
+<div class="eyebrow">Radiation from cables · Discussion</div>
+
+# Evidence for the source of a signal
+
+<div class="mt-3" text-lg>
+
+**In research:** the Parkes radio telescope in Australia recorded short signals that looked like pulses from space, but came from the ground. Petroff and co-workers found the source.
+
+</div>
+<div class="rows-ten mt-3">
+
+| Step | Result |
+|---|---|
+| **Observe:** a second receiver near the telescope | Emission near $2.4\ \text{GHz}$ at the same times |
+| **Test 1:** cook with a microwave oven, and wait until the oven has finished | No signal |
+| **Test 2:** open the door while the oven runs | Signals in about half of the attempts |
+
+</div>
+<div v-click="1" class="mt-4" text-lg>
+
+The oven was the source. The second test is important: the authors could **switch the signal on**. A ferrite does the same for a cable: it is a test before it is a repair.
+
+**Open point:** the test shows **one** source. What would show that it is the **only** one?
+
+</div>
+
+<div class="footnote mt-3">
+
+E. Petroff et al., *Mon. Not. R. Astron. Soc.* 451, 3933 (2015)
+
+</div>
+
+<!--
+Clock 0:33 to 0:35 (2 min).
+These signals were called perytons. The telescope observed at 1.4 GHz, and the emission at this frequency appeared when the magnetron was shut down by the open door.
+The test on 17 March 2015 gave three signals, and six more with a second oven.
+Click for the conclusion. Then return to both statements of the discussion: which test on our product switches the emission on and off?
+Open point: in general a test cannot show this. It can only show that no signal remains when the known source is absent, for a time that is long enough. The authors also calculated that the ovens on the site could not have caused one well-known burst from 2001. That signal therefore needed another explanation.
+-->
+
+---
+part: 2
+glow: left
+class: task
+---
+
+<div class="eyebrow">Radiation from cables · Design, in pairs, 4 minutes</div>
+
+# Design task: 14 dB at the lowest cost
+
+<div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-start">
+<div>
+<div class="rows-ten">
+
+| Change | Effect | Per unit | Once |
+|---|---|---|---|
+| Ferrite, one turn | $+150\ \Omega$ | £0.60 | – |
+| Ferrite, two turns | $+600\ \Omega$ | £0.80 | – |
+| Choke at the connector | $+90\ \Omega$ | £0.10 | £4000 |
+| Slower clock edges | $-5.5\ \text{dB}$ | £0.01 | £4000 |
+| Shield clamped to the wall | $-15\ \text{dB}$ | £0.20 | £15 000 |
+
+</div>
+<div class="mt-3" text-lg>
+
+The cable circuit has $150\ \Omega$. Choke and slower edges need **one** new board, £4000 together.
+
+**Lower the field by $14\ \text{dB}$ at the lowest cost per unit,** for $1000$ and for $100\,000$ units.
+
+</div>
+</div>
+<div class="try" text-lg>
+
+**Write down**
+
+**1.** your change or combination
+
+**2.** the reduction in decibels
+
+**3.** the cost per unit for both numbers
+
+**4.** the value in the table that you would check first
+
+<div class="mt-6">
+
+**Three ways to begin:** one large change, several small changes, or a product without this cable.
+
+</div>
+</div>
+</div>
+
+<div class="footnote mt-3">
+
+All prices, and the effect of the clamped shield, are assumed for this exercise.
+
+</div>
+
+<!--
+Clock 0:35 to 0:40 (5 min): 1 to explain, 4 in pairs.
+There is no single answer. Accept any design that has a calculation or a clear reason.
+Say clearly that the prices are assumed. Real prices depend on the supplier and on the quantity.
+Impedances add first, and then we take decibels: 20 log((150 + added)/150).
+Walk round and look for designs that differ. Choose three for the board: one for a small series, one for a large series, and one combination.
+If a pair is stuck: calculate the cost of the clamped shield for 1000 units, and then for 100 000.
 -->
 
 ---
@@ -599,31 +761,39 @@ clicks: 2
 
 <div class="eyebrow">Radiation from cables</div>
 
-# Field level with a ferrite
+# Comparison of designs
 
-<div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-3 items-center">
-<div>
-<LevelBars step :clicks="$clicks + 1" :items="[{ name: 'Cable without a ferrite', level: 48 }, { name: 'One turn', level: 42 }, { name: 'Two turns', level: 34 }]" />
-<div class="muted mt-1" text-base>
+<div class="rows-ten mt-3">
 
-Levels in $\text{dB}\mu\text{V/m}$ at $30\ \text{MHz}$ and $3\ \text{m}$
-
-</div>
-</div>
-<div>
-
-With two turns the calculated level is $34\ \text{dB}\mu\text{V/m}$. This is $6\ \text{dB}$ below the limit.
-
-A new measurement must confirm the calculation. A USB connector that is clamped to the enclosure would be the next step in the design.
+| | Change | Reduction | $1000$ units | $100\,000$ units |
+|---|---|---|---|---|
+| **1** | Ferrite, two turns | $14\ \text{dB}$ | **£0.80** | £0.80 |
+| **2** | Shield clamped to the wall | $15\ \text{dB}$ | £15.20 | **£0.35** |
+| **3** | Slower edges, choke, ferrite with one turn | $14\ \text{dB}$ | £4.71 | £0.75 |
+| **4** | Slower edges and choke | $10\ \text{dB}$ | £4.11 | £0.15 |
+| **5** | A radio link and a battery, no cable | All of it | Higher | Higher |
 
 </div>
+
+<div v-click="1" class="mt-3" text-lg>
+
+**From the calculation:** above $25\,000$ units the clamped shield costs less than the ferrite. For $100\,000$ units design 4 costs least, but it misses the requirement by $4\ \text{dB}$. Would you accept a smaller margin?
+
+</div>
+<div v-click="2" class="mt-2" text-lg>
+
+**To discuss:** which costs are **not** in the table?
+
 </div>
 
 <!--
-Clock 0:38 to 0:40 (2 min).
-The limit is 40, so the margin is 6 dB, as in Lecture 1.
-More shielding on the board would not change the result: the board gives 19.5 and the signal in the cable 12.
-Slower clock edges (Lecture 1) give up to 5.5 dB more at almost no cost, if the circuit allows them.
+Clock 0:40 to 0:43 (3 min).
+Start with the designs on the board, and use the table to compare them. These are examples, not the answers.
+Break-even of designs 1 and 2: 15 000 / (0.80 - 0.20) = 25 000 units.
+Design 3: the choke and one turn give 150 + 90 + 150 = 390 ohm, 8.3 dB, and the slower edges 5.5 dB, together 13.8 dB. The separate values, 4.1 and 6 dB, do not add, because both are in the same circuit.
+Design 4: 5.5 + 4.1 = 9.6 dB. The level is 38.4, which is below the limit with a margin of 1.6 dB. Lecture 1 explains why we want 6 dB.
+Costs that are not in the table: a customer who removes the ferrite or uses another cable, a second test, the time until the sale, the material and its recycling, and a product that disturbs a neighbour.
+Ask for one sentence of reflection: which part of your design came from the calculation, and which part did not?
 -->
 
 ---
@@ -688,7 +858,7 @@ $$P_r = P_t + G_t + G_r - 20\log_{10}\frac{4\pi r}{\lambda}$$
 </div>
 
 <!--
-Clock 0:40 to 0:44 (4 min).
+Clock 0:43 to 0:46 (3 min).
 The same equation gives the wanted signal of a radio and the interference from a transmitter.
 Without the matching network of Lecture 8, 38% of the power is reflected, which costs 2.1 dB more. The full equation has a factor 1 minus |Gamma| squared for each antenna.
 Twice the distance costs 6 dB. Walls and people cost 3 to 20 dB more, so the free-space value is the best case.
@@ -721,7 +891,7 @@ glow: left
 </div>
 
 <!--
-Clock 0:44 to 0:46 (2 min).
+Clock 0:46 to 0:47 (1 min).
 Return to the question in the title of the lecture and ask for the answer. Go through the three rows, then ask which learning outcome needs more practice.
 The next slide is the summary of all ten lectures.
 -->
@@ -753,7 +923,7 @@ glow: right
 </div>
 
 <!--
-Clock 0:46 to 0:49 (3 min).
+Clock 0:47 to 0:49 (2 min).
 Do not read the table aloud. Ask which two rows together explain the measured field (1 and 10), and which rows show that the other paths are small (5, 6 and 9).
 Then one minute with a neighbour: choose one topic to review before the revision sessions.
 The method is the same in every project: estimate each path in decibels, work on the largest one, and confirm by measurement.
@@ -773,6 +943,40 @@ chrome: false
 <!--
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen and take questions. Tell the students where the tutorials, the handouts and the past papers are, and when the two revision sessions take place.
+-->
+
+---
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Field level with a ferrite
+
+<div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-3 items-center">
+<div>
+<LevelBars step :clicks="$clicks + 1" :items="[{ name: 'Cable without a ferrite', level: 48 }, { name: 'One turn', level: 42 }, { name: 'Two turns', level: 34 }]" />
+<div class="muted mt-1" text-base>
+
+Levels in $\text{dB}\mu\text{V/m}$ at $30\ \text{MHz}$ and $3\ \text{m}$
+
+</div>
+</div>
+<div>
+
+With two turns the calculated level is $34\ \text{dB}\mu\text{V/m}$. This is $6\ \text{dB}$ below the limit.
+
+A new measurement must confirm the calculation. A USB connector that is clamped to the enclosure would be the next step in the design.
+
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. For students to read at home: the numbers of the ferrite exercise as levels.
+The limit is 40, so the margin is 6 dB, as in Lecture 1.
+More shielding on the board would not change the result: the board gives 19.5 and the signal in the cable 12.
+Slower clock edges (Lecture 1) give up to 5.5 dB more at almost no cost, if the circuit allows them.
 -->
 
 ---
