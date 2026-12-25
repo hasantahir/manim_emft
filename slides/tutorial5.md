@@ -43,7 +43,7 @@ chrome: false
 <!--
 OUTLINE (50 minutes). No experience of circuit boards is needed. One idea runs through the tutorial: every current returns to its source, and the loop it makes should be small.
 
-- 0:00 to 0:04  The problem: three boards, one fails.
+- 0:00 to 0:04  The problem: three boards, one above the limit.
 - 0:04 to 0:12  What a board is made of, and the return current.
 - 0:12 to 0:26  Loop area, the fields, and the emission of the three boards.
 - 0:26 to 0:35  A gap in the ground plane and how to repair the layout.
