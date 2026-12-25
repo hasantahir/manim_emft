@@ -104,6 +104,10 @@ MANIFEST=(
   "tutorial4|T4-2-NoiseFloor-Blender|t4_usb_wifi|NoiseFloor|1"
   "tutorial4|T4-3-ConnectorLeak-Blender|t4_usb_wifi|ConnectorLeak|1"
   "tutorial4|T4-4-RangeLoss-Blender|t4_usb_wifi|RangeLoss|1"
+  "tutorial6|T6-1-SatelliteCable-Blender|t6_overlays|SatelliteCable|1"
+  "tutorial6|T6-2-ConstellationSum-Blender|t6_overlays|ConstellationSum|1"
+  "tutorial6|T6-3-BeamCrossing-Blender|t6_overlays|BeamCrossing|1"
+  "tutorial6|T6-4-DataLoss-Blender|t6_overlays|DataLoss|1"
 )
 
 copied=0

@@ -1,0 +1,13 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}
+  % local wavelength is 0.35(1+0.6x) cm: it grows 9.4 times from left to right
+  \draw[efl, line width=1.5pt, domain=0:14, samples=1400, smooth, variable=\x]
+    plot ({\x},{0.75*sin(1714.3*ln(1+0.6*\x))});
+  \draw[flow, line width=1.3pt] (0,-1.25) -- (14,-1.25);
+  \node[lbl, anchor=north west] at (0,-1.35) {emitted: 21 cm, 1420 MHz};
+  \node[lbl, anchor=north] at (7,-1.35) {13 billion years of expansion};
+  \node[lbl, anchor=north east] at (14,-1.35) {received: 2 m, 151 MHz};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.800
+A radio telescope is a very directional antenna: this is the gain of a 25 m dish at 150 MHz.
+
+00:00:05.900 --> 00:00:12.200
+A satellite passes. It needs about 7 seconds to cross the beam (shown 4 times faster).
+
+00:00:12.300 --> 00:00:16.400
+In the beam, the telescope receives 1000 times more power from it than from the side.
+
+00:00:16.500 --> 00:00:23.000
+More satellites follow, and each crossing spoils the reading again.
+
+00:00:23.100 --> 00:00:27.600
+The spoiled readings are deleted. The more satellites there are, the less time is left.

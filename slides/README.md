@@ -22,6 +22,7 @@ Manim and Blender animations of this repository.
 | Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 30 | 2 | `l10` |
 | Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 | Tutorial 5: one circuit, three boards (circuit boards and design tools) | `tutorial5.md` | 22 | 0 | `t5` |
+| Tutorial 6: Satellites and radio astronomy (case study) | `tutorial6.md` | 25 | 4 | `t6` |
 | Revision 1: worked problems | `revision1.md` | 11 | 0 | `r1` |
 | Revision 2: mock exam | `revision2.md` | 12 | 0 | `r2` |
 
@@ -33,8 +34,8 @@ From the **repository root**, use the [`Makefile`](../Makefile) to build videos,
 make l1             # render Lecture 1 videos + build figures + compile slides
 make dev-l1         # present Lecture 1 live at http://localhost:3030 (o = overview); notes at http://localhost:3030/#/presenter/
 make pdf-l1         # export tagged accessible PDF slides/lecture1.pdf
-make site           # build the 15 published decks + landing page + handouts into slides/dist/
-make help           # full target list (l1..l10, t1..t5, r1, r2, QUALITY=l, BLENDER=1, etc.)
+make site           # build the 16 published decks + landing page + handouts into slides/dist/
+make help           # full target list (l1..l10, t1..t6, r1, r2, QUALITY=l, BLENDER=1, etc.)
 ```
 
 Or run Slidev directly inside `slides/` (`npm run dev:l1`, `npm run build:l1`, `npm run export:l1`, `npm run check:contrast`).
@@ -67,7 +68,7 @@ Its colours, font, logo and wording follow the University.
 
 ## Layout
 
-* `lecture1.md` ... `lecture10.md`, `tutorial1.md` ... `tutorial5.md`, `revision1.md`, `revision2.md`: one file per deck.
+* `lecture1.md` ... `lecture10.md`, `tutorial1.md` ... `tutorial6.md`, `revision1.md`, `revision2.md`: one file per deck.
   The headmatter sets the footer: `lectureTag` and `parts`.
   `topics` (one list for each part) and `board` fill the outline slide and the section slides, so a topic is changed in one place.
 * `figures/emc-style.tex`: shared TikZ look (navy ink, field colours: electric RED `#C62828`,
