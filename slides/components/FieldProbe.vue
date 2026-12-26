@@ -39,7 +39,7 @@ const { canvas, on, live, isDark, isPrintMode, stage } = useLiveStage({
 const still = computed(() => {
   const set = stills[props.scene], done = props.scene === 'curl' ? props.scan : props.reveal
   const state = isPrintMode.value || done ? set.length - 1 : 0
-  return set[state][isDark.value && !isPrintMode.value ? 1 : 0]
+  return set[state][isDark.value ? 1 : 0]
 })
 
 const fmt = (v: number) => Math.abs(v) < 0.05 ? '0' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}`

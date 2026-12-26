@@ -71,7 +71,7 @@ const { canvas, on, live, isDark, isPrintMode, stage } = useLiveStage({
   stop() { cancelAnimationFrame(raf) },
 })
 // The eight small loops say more on paper than the loop that has become a point.
-const still = computed(() => stills.loop[isPrintMode.value ? 1 : Math.min(3, props.step)][isDark.value && !isPrintMode.value ? 1 : 0])
+const still = computed(() => stills.loop[isPrintMode.value ? 1 : Math.min(3, props.step)][isDark.value ? 1 : 0])
 
 function run() {
   cancelAnimationFrame(raf)
