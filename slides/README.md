@@ -47,7 +47,7 @@ After a change of timing, run `python3 scripts/lecture-times.py`: it checks the 
 
 ## University theme
 
-The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, soft glow, blurred reveals. The colour bar and the lecture map of that talk are not used.
+The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, soft glow, blurred reveals, gradient bar and lecture map.
 Its colours, font, logo and wording follow the University.
 
 * **Colours**: four palette colours per deck, tinted where needed: University Blue for text, the cover and the
@@ -57,11 +57,12 @@ Its colours, font, logo and wording follow the University.
   strength (0.18 by default). It is also in the PDF export.
 * **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
   `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
-  recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue. `figures-dark.py` gives the rendered
-  pictures inside the SVG figures the same filter, or one for gold colour scales. No figure may stand as a bright panel on a dark slide.
+  recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
 * **Logo**: official boxed artwork on the cover.
 * **Text size**: `text: large` in the headmatter sets body text to about 18 pt on a 13.33 inch slide. Use it when a
   deck is rebuilt; older decks need shorter text first. Slides for home study (`class: exam`) keep the normal size.
+* **Pictures on dark slides**: no figure may stand as a bright panel on a dark slide. `figures-dark.py` gives the rendered pictures
+  inside the SVG figures the `uog-dark` filter, or one for gold colour scales, in which the largest value is the brightest.
 * **Gauge**: `node scripts/gauge.mjs dist/lecture6` runs axe-core (WCAG 2.2 A and AA) on every slide and counts titles,
   alt texts, words, text size, figures, motion, steps and student tasks. It counts; a person must still judge.
 * **Language**: `python3 scripts/house-style.py` applies the University language guide to titles and labels.
