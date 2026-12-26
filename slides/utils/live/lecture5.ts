@@ -44,28 +44,30 @@ const lossy: Figure = {
   },
 }
 
-const neper: Figure = {
-  stills: [
-    ['figures3d/lecture5/neper-0.webp', 'figures3d/lecture5/neper-0-dark.webp'],
-    ['figures3d/lecture5/neper-1.webp', 'figures3d/lecture5/neper-1-dark.webp'],
-  ],
-  tiles: [plate(10.4, 3.0)], view: { tilt: 0.34, head: 3.4 }, seconds: [0.1], t0: 0.3, paper: 1,
-  dial: { min: 0, max: 10, step: 0.05, at: [100 / medium(F, ER, MUSCLE).alpha, 10], seconds: 5, name: 'Depth', pick: false, text: v => { const n = medium(F, ER, MUSCLE).alpha * v / 100; return `${v.toFixed(1)} cm: ${n.toFixed(1)} Np = ${(8.686 * n).toFixed(0)} dB` } },
+/** A wave that enters a lossy medium (alpha and beta in 1/m), with a frame at the depth of the dial, in cm. `ask`: the text gives the depth and the loss only after the first click. */
+export const depth = ({ alpha, beta, far, at, stills, ask = false }: { alpha: number, beta: number, far: number, at: number[], stills: [string, string][], ask?: boolean }): Figure => ({
+  stills, tiles: [plate(10.4, 3.0)], view: { tilt: 0.34, head: 3.4 }, seconds: [0.1], t0: 0.3, paper: 1,
+  dial: { min: 0, max: far, step: 0.05, at, seconds: 5, name: 'Depth', pick: false, text: (v, step) => { const n = alpha * v / 100; return ask && !step ? 'At which depth?' : `${v.toFixed(1)} cm: ${n.toFixed(1)} Np = ${(8.686 * n).toFixed(0)} dB` } },
   make(s, c) {
-    const m = medium(F, ER, MUSCLE), k = kit(s), x0 = -4.7, cm = 0.94, zc = 1.45, A = 1.3, a = m.alpha / 100 / cm, b = m.beta / 100 / cm, wave = planeWave(s, c, { n: 90, x0, len: 9.4, z: zc, h: false, r: 0.028 })
+    const k = kit(s), x0 = -4.7, cm = 9.4 / far, zc = 1.45, A = 1.3, a = alpha / 100 / cm, b = beta / 100 / cm, wave = planeWave(s, c, { n: 90, x0, len: 9.4, z: zc, h: false, r: 0.028 })
     k.glass(9.4, 2.4, 2.75, c.glass, 0, 0, 1.42, 0.12)
     for (const q of [-1, 1]) k.wire(60, c.ink, 0.022)(Array.from({ length: 61 }, (_, j): P3 => { const x = 9.4 * j / 60; return [x0 + x, 0, zc + q * A * Math.exp(-a * x)] }))
     const pane = k.glass(0.04, 2.4, 2.75, c.current, 0, 0, 1.42, 0.45), bar = k.box(0.16, 0.16, 1, c.current, 0, -1.2, 0)
     return ({ t, dial }) => {
       wave(x => A * Math.exp(-a * (x - x0)) * Math.cos(b * (x - x0) - TAU * t / 4.5))
-      const x = x0 + dial * cm, h = Math.max(0.02, 2.6 * Math.exp(-a * (x - x0)))
+      const x = x0 + dial * cm, h = Math.max(0.02, 2.6 * Math.exp(-a * (x - x0))), left = 100 * Math.exp(-a * (x - x0))
       pane.position.x = x; bar.position.set(x, -1.2, h / 2 + 0.03); bar.scale.z = h
       const { L, put } = k.labels()
-      put(Math.max(-3.6, Math.min(3.4, x)), 0, 3.35, `${(100 * Math.exp(-a * (x - x0))).toFixed(dial > 6 ? 1 : 0)}% of the field`, 1, { big: true })
+      put(Math.max(-3.6, Math.min(3.4, x)), 0, 3.35, `${left.toFixed(left < 9.95 ? 1 : 0)}% of the field`, 1, { big: true })
       return L
     }
   },
-}
+})
+const muscle = medium(F, ER, MUSCLE)
+const neper: Figure = depth({ alpha: muscle.alpha, beta: muscle.beta, far: 10, at: [100 / muscle.alpha, 10], stills: [
+  ['figures3d/lecture5/neper-0.webp', 'figures3d/lecture5/neper-0-dark.webp'],
+  ['figures3d/lecture5/neper-1.webp', 'figures3d/lecture5/neper-1-dark.webp'],
+] })
 
 const tangent: Figure = {
   stills: [
@@ -126,36 +128,37 @@ const tube: Figure = {
 }
 
 const AL = 3.5e7, THICK = 1                                             // S/m, mm
-/** Skin depth of aluminium in mm. */
-export const skinDepth = (f: number) => 1000 / Math.sqrt(Math.PI * f * MU0 * AL)
-const mm = (d: number) => d >= 1 ? `${d.toFixed(0)} mm` : d >= 0.095 ? `${d.toFixed(2)} mm` : `${(1000 * d).toFixed(0)} μm`
-const skin: Figure = {
-  stills: [
-    ['figures3d/lecture5/skin-0.webp', 'figures3d/lecture5/skin-0-dark.webp'],
-    ['figures3d/lecture5/skin-1.webp', 'figures3d/lecture5/skin-1-dark.webp'],
-    ['figures3d/lecture5/skin-2.webp', 'figures3d/lecture5/skin-2-dark.webp'],
-    ['figures3d/lecture5/skin-3.webp', 'figures3d/lecture5/skin-3-dark.webp'],
-    ['figures3d/lecture5/skin-4.webp', 'figures3d/lecture5/skin-4-dark.webp'],
-  ],
-  tiles: [space(10, 3.2)], view: { tilt: 0.42, turn: 0.3, head: 2.1, foot: -1.6 }, seconds: [0.1, 0.4, 0.1, 0.1], t0: 0.25, paper: 2,
-  dial: { min: Math.log10(50), max: Math.log10(3e7), step: 0.01, at: [Math.log10(50), Math.log10(50), 5, 5, Math.log10(3e7)], seconds: 5, name: 'Frequency', text: v => { const d = skinDepth(10 ** v), b = 100 * Math.exp(-THICK / d); return `${hertz(10 ** v)}: δ = ${mm(d)}, ${b >= 9.95 ? b.toFixed(0) : b >= 0.05 ? b.toFixed(1) : '0'}% at the back` } },
+/** Skin depth in mm, for aluminium if no other conductivity (S/m) is given. */
+export const skinDepth = (f: number, sigma = AL) => 1000 / Math.sqrt(Math.PI * f * MU0 * sigma)
+const mm = (d: number) => d >= 1 ? `${d.toFixed(d < 9.95 ? 1 : 0).replace('.0', '')} mm` : d >= 0.095 ? `${d.toFixed(2)} mm` : `${(1000 * d).toFixed(0)} μm`
+/** The current in 1 mm of metal. `at` holds the frequencies in Hz. `ask`: at step 0 the metal has no current yet, and the text gives no result. */
+export const sheet = ({ sigma = AL, at, seconds, paper, stills, ask = false }: { sigma?: number, at: number[], seconds: number[], paper: number, stills: [string, string][], ask?: boolean }): Figure => ({
+  stills, tiles: [space(10, 3.2)], view: { tilt: 0.42, turn: 0.3, head: 2.1, foot: -1.6 }, seconds, t0: 0.25, paper,
+  dial: { min: Math.log10(50), max: Math.log10(3e7), step: 0.01, at: at.map(Math.log10), seconds: 5, name: 'Frequency', text: (v, step) => { const d = skinDepth(10 ** v, sigma), b = 100 * Math.exp(-THICK / d); return ask && !step ? hertz(10 ** v) : `${hertz(10 ** v)}: δ = ${mm(d)}, ${b >= 9.95 ? b.toFixed(0) : b >= 0.05 ? b.toFixed(1) : '0'}% at the back` } },
   make(s, c) {
     const k = kit(s), x0 = -4, len = 8, n = 72, J = [-0.85, 0, 0.85].map(() => s.arrows(n, c.current, 0.036, s.scene)), tip = k.wire(120, c.current, 0.03), mark = k.wire(4, c.ink, 0.04)
     k.glass(len, 2.7, 3.0, c.h, 0, 0, 0, 0.13)
     return ({ p, t, dial }) => {
-      const d = skinDepth(10 ** dial) / THICK * len, f = (x: number) => 1.35 * Math.exp(-(x - x0) / d) * Math.cos((x - x0) / d - TAU * t / 4)
+      const on = ask ? p[0] : 1, d = skinDepth(10 ** dial, sigma) / THICK * len, f = (x: number) => 1.35 * on * Math.exp(-(x - x0) / d) * Math.cos((x - x0) / d - TAU * t / 4)
       J.forEach((a, r) => {
         for (let i = 0; i < n; i++) { const u = i / (n - 1), x = x0 + 0.03 + (len - 0.06) * u * (0.25 + 0.75 * u), v = f(x); a.set(i, x, -0.85 + 0.85 * r, v / 2, 0, 0, sign(v), Math.abs(v)) }
         a.done()
       })
-      tip(Array.from({ length: 121 }, (_, i): P3 => { const u = i / 120, x = x0 + len * u * (0.15 + 0.85 * u); return [x, -0.85, f(x)] }))
-      const on = p[1] > 0.5 && d < len * 0.97, x = x0 + d
-      mark(on ? [[x, 1.35, -1.5], [x, -1.35, -1.5], [x, -1.35, 1.5], [x, 1.35, 1.5], [x, 1.35, -1.5]] : [])
+      tip(on > 0.02 ? Array.from({ length: 121 }, (_, i): P3 => { const u = i / 120, x = x0 + len * u * (0.15 + 0.85 * u); return [x, -0.85, f(x)] }) : [])
+      const seen = (ask ? p[0] : p[1]) > 0.5 && d < len * 0.97, x = x0 + d
+      mark(seen ? [[x, 1.35, -1.5], [x, -1.35, -1.5], [x, -1.35, 1.5], [x, 1.35, 1.5], [x, 1.35, -1.5]] : [])
       const { L, put } = k.labels()
-      put(Math.max(x, x0 + 0.5), 0, 2.15, 'δ: 37%', on ? 1 : 0); put(0, -1.35, -1.95, '1 mm of aluminium', 1); put(x0 - 0.55, -0.85, 0.75, 'J', 1, { big: true, c: 'var(--current)' })
+      put(Math.max(x, x0 + 0.5), 0, 2.15, 'δ: 37%', seen ? 1 : 0); put(0, -1.35, -1.95, '1 mm of aluminium', 1); put(x0 - 0.55, -0.85, 0.75, ask && !on ? '?' : 'J', 1, { big: true, c: 'var(--current)' })
       return L
     }
   },
-}
+})
+const skin: Figure = sheet({ at: [50, 50, 1e5, 1e5, 3e7], seconds: [0.1, 0.4, 0.1, 0.1], paper: 2, stills: [
+  ['figures3d/lecture5/skin-0.webp', 'figures3d/lecture5/skin-0-dark.webp'],
+  ['figures3d/lecture5/skin-1.webp', 'figures3d/lecture5/skin-1-dark.webp'],
+  ['figures3d/lecture5/skin-2.webp', 'figures3d/lecture5/skin-2-dark.webp'],
+  ['figures3d/lecture5/skin-3.webp', 'figures3d/lecture5/skin-3-dark.webp'],
+  ['figures3d/lecture5/skin-4.webp', 'figures3d/lecture5/skin-4-dark.webp'],
+] })
 
 export const figures: Record<string, Figure> = { lossy, neper, tangent, tube, skin }

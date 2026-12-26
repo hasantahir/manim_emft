@@ -162,34 +162,34 @@ class: task
 
 # Data power in the Wi-Fi bands
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[520px_minmax(0,1fr)] gap-8 mt-2 items-start">
+<LiveT4 name="spectrum" :step="$clicks" :height="350" alt="The spectrum of random data as a surface, over frequency from 0 to 7 gigahertz and over the data rate. A bold line marks 5 gigabits per second. Two transparent slabs mark the Wi-Fi bands at 2.4 and 5 gigahertz. After the click the levels are given: minus 3.7 decibels at 2.45 gigahertz and minus 21 decibels at 5.5 gigahertz." />
 <div>
 
 A USB 3.0 lane sends 5 Gbit/s.
 
-1. Find the level of its spectrum at 2.45 GHz, in dB relative to the low-frequency level.
-2. Repeat at 5.5 GHz, in the middle of the 5 GHz Wi-Fi band.
-3. Where is the first corner $1/\pi T_b$ of the Lecture 1 envelope, and what does that envelope give at 2.45 GHz?
+1. Find the level of its spectrum at 2.45 GHz, in dB relative to low frequencies.
+2. Repeat at 5.5 GHz.
+3. Where is the first corner $1/\pi T_b$ of the Lecture 1 envelope? What does the envelope give at 2.45 GHz?
 
-</div>
-<div v-click="1" class="mt-5">
+<div v-click="1" class="mt-3 text-[15px]">
 
-$$fT_b = 0.49:\quad 20\log_{10}\frac{\sin 0.49\pi}{0.49\pi} = -3.7\ \text{dB}$$
+**1.** $20\log_{10}\dfrac{\sin 0.49\pi}{0.49\pi} = -3.7$ dB
 
-$$fT_b = 1.1:\quad 20\log_{10}\left|\frac{\sin 1.1\pi}{1.1\pi}\right| = -21\ \text{dB}$$
+**2.** $20\log_{10}\left|\dfrac{\sin 1.1\pi}{1.1\pi}\right| = -21$ dB
 
-$$\frac{1}{\pi T_b} = 1.59\ \text{GHz},\qquad 20\log_{10}\frac{1.59}{2.45} = -3.7\ \text{dB}$$
+**3.** $1.59$ GHz; $20\log_{10}\dfrac{1.59}{2.45} = -3.7$ dB
 
-<div class="say small">
-
-The data rate alone puts strong noise at 2.4 GHz. At 5.5 GHz it is 17 dB weaker, so changing Wi-Fi band helps.
+At 5.5 GHz the noise is 17 dB weaker, so changing the Wi-Fi band helps.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:07 to 0:12. The edges matter little here: with 60 ps edges the second corner 1/(pi tau_r) is 5.3 GHz, above the band. Slowing the edges enough to help at 2.4 GHz would destroy the data.
+Clock 0:07 to 0:12. Step 0: the bold line is the spectrum of this lane; both bands cut it. Ask which band has more of the power before anyone calculates.
+Click: the levels. With the slider: at 480 Mbit/s (USB 2.0) both bands are far down the side lobes. Leave 10 Gbit/s for the discussion near the end.
+The scale ends at -30 dB; the nulls go lower. The edges matter little here: with 60 ps edges the second corner 1/(pi tau_r) is 5.3 GHz, above the band. Slowing the edges enough to help at 2.4 GHz would destroy the data.
 -->
 
 ---
@@ -208,31 +208,34 @@ Section slide, a few seconds.
 ---
 part: 2
 glow: right
-clicks: 1
+clicks: 3
 class: task
 ---
 
 # Options for improving the link
 
-<div class="say small" mt-4 mr-32>
+<div class="grid grid-cols-[500px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT4 name="options" :step="$clicks" :height="385" alt="The channel of a Wi-Fi receiver. The signal is a transparent block over a moving surface of noise, 15 decibels above it. The first click adds a sharper filter: the noise beside the channel goes, and the distance stays 15 decibels. The second click adds gain: both rise, and the distance stays 15 decibels. The third click moves the drive away: only the noise falls, and the distance grows to 35 decibels." />
+<div>
 
 A USB 3.0 drive has raised the noise at a Wi-Fi receiver by 20 dB. Which change restores the link?
 
+<div class="mt-4">
+<Predict :mono="false" :options="['Sharper receiver filter', 'More receiver gain', 'More distance']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 3" />
 </div>
+<div v-click="3" class="mt-5">
 
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['A sharper filter in the receiver', 'More gain in the receiver', 'Moving the drive further away']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-**Move the drive.** The noise covers the same frequencies as the Wi-Fi channel, so a filter that passes the signal also passes the noise, and gain raises both equally.
+**Move the drive.** A filter that passes the signal also passes the noise in the channel, and gain raises both equally.
 
 Only a change before the antenna improves the ratio.
 
 </div>
 </div>
+</div>
 
 <!--
-Clock 0:12 to 0:15. Poll first; if 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Reveal after the video if you prefer.
+Clock 0:12 to 0:15. Poll first; if 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then test the three options in this order, one click each: the filter, the gain, the distance. Before each click ask what happens to the arrow between signal and noise. The answer is marked with the third click.
+The numbers are those of Problem 4: a signal of -60 dBm over noise of -75 dBm; without the drive the noise is at -95 dBm.
 -->
 
 ---
@@ -342,7 +345,7 @@ Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field s
 ---
 part: 3
 glow: right
-clicks: 1
+clicks: 2
 class: task
 ---
 
@@ -350,10 +353,9 @@ class: task
 
 # Shielding of the connector
 
-<div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-3">
+<div class="grid grid-cols-[500px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT4 name="seam" :step="$clicks" :height="350" alt="A copper connector shell above the chassis, with a seam of 12 millimetres between them. Red arcs of E bulge out of the seam. After the second click three contacts divide the seam into four openings of 3 millimetres, and the arcs are four times smaller. The shielding rises from 14 to 26 decibels." />
 <div>
-
-<img :src="'figures/tutorial4/shell-seam.svg'" class="fig" style="height: 200px" alt="Top: a connector shell meets the chassis along a 12 millimetre seam, bonded only at its two ends. Bottom: the same seam with a contact every 3 millimetres.">
 
 At 2.45 GHz a connector shell is 0.1 mm of copper ($\delta = 1.33\ \mu$m). Find
 
@@ -361,25 +363,26 @@ At 2.45 GHz a connector shell is 0.1 mm of copper ($\delta = 1.33\ \mu$m). Find
 2. the shielding with a 12 mm open seam,
 3. the shielding with contacts every 3 mm.
 
+<div v-click="1" class="mt-3">
+
+**1.** $A = 8.7\times 100/1.33 \approx 650$ dB
+
+**2.** $\lambda = 122$ mm: $20\log_{10}\dfrac{122}{24} = 14$ dB
+
 </div>
-<div v-click="1" class="mt-8">
+<div v-click="2" class="mt-3">
 
-$$A = 8.7\times\frac{100}{1.33} \approx 650\ \text{dB}$$
+**3.** $20\log_{10}\dfrac{122}{6} = 26$ dB
 
-$$\lambda = 122\ \text{mm}:\quad SE_{12} = 20\log_{10}\frac{122}{24} = 14\ \text{dB}$$
-
-$$SE_{3} = 20\log_{10}\frac{122}{6} = 26\ \text{dB}$$
-
-<div class="say small">
-
-The transmission through the metal is negligible. Three extra contacts gain 12 dB. Intel measured at least 10 dB from better chassis contact and a back shield.
+Three contacts gain 12 dB. Intel measured at least 10 dB.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:24 to 0:29. The seam formula treats the longest opening only, as in Lecture 6. The match with Intel's figure (Section 4.2) shows the right order of magnitude; their connector geometry was different.
+Clock 0:24 to 0:29. The figure shows the field that leaves the seam. In an opening E is largest in the middle and zero at the contacts, where the metal short-circuits it. Before the second click, ask what three contacts do. With the slider: twice as many openings of half the length give 6 dB more.
+Intel's 10 dB came from better chassis contact and a back shield. The reach of the arcs is drawn in proportion to the length of the opening. The seam formula treats the longest opening only, as in Lecture 6. The match with Intel's figure (Section 4.2) shows the right order of magnitude; their connector geometry was different.
 -->
 
 ---
@@ -472,38 +475,34 @@ class: task
 
 # Comparison with Intel's measurement
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[500px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT4 name="range" :step="$clicks" :height="340" alt="The signal of a mouse as a hill over the floor, highest at the receiver, with marks at 2, 3, 6 and 8 feet. A horizontal layer shows the level that the receiver needs; it cuts the hill between 2 and 3 feet. After the click the noise is 10 decibels lower, the layer sinks, and it cuts the hill between 6.3 and 9.5 feet." />
 <div>
 
-Intel tested a mouse with its receiver directly above a USB 3.0 flash drive. With a **shielded drive** alone, the mouse worked at 2 feet and lagged at 3 feet.
+Intel tested a mouse with its receiver above a USB 3.0 flash drive. With a **shielded drive** alone, it worked at 2 feet and lagged at 3 feet.
 
 An **improved notebook connector** removes at least 10 dB more noise.
 
 1. By what factor should the range grow?
 2. Between which distances should the mouse now stop working?
 
-</div>
-<div v-click="1" class="compact mt-5">
+<div v-click="1" class="compact mt-3 text-[14.5px]">
 
-$$10^{10/20} = 3.2:\quad \text{limit from 6.3 to 9.5 feet, or more}$$
+$$10^{10/20} = 3.2:\quad \text{from 6.3 to 9.5 feet, or more}$$
 
 | Fixes | 2 ft | 3 ft | 6 ft | 8 ft |
 |---|---|---|---|---|
-| None | no | no | no | no |
 | Shielded drive | yes | lag | no | no |
-| Better connector | yes | some lag | lag | no |
 | Both | yes | yes | yes | yes |
-
-<div class="say small mt-3">
-
-The mouse worked at every distance tested, up to 8 feet: consistent with the prediction. Both changes were needed to reach this distance.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:34 to 0:39. Data: Intel 327216, Table 5-1; yes = normal response, lag = delayed, no = no response. Two open paths add up: closing one leaves the other, as with the weakest opening in Lecture 6.
+Clock 0:34 to 0:39. The hill is the signal of the mouse, which nothing changes. The layer is the level that the receiver needs: the noise plus a fixed margin. It is thick because the test gives only 2 feet (works) and 3 feet (lags). Less noise lowers the layer, and it cuts the hill further out.
+Result: with both changes the mouse worked at every distance tested, up to 8 feet, which agrees with the prediction. With neither change it did not work at any of these distances. Both changes were needed: the better connector alone gave some lag at 3 feet, a lag at 6 feet and no response at 8 feet.
+Data: Intel 327216, Table 5-1; yes = normal response, lag = delayed, no = no response. Two open paths add up: closing one leaves the other, as with the weakest opening in Lecture 6.
 -->
 
 ---
@@ -548,38 +547,29 @@ clicks: 1
 
 # Effect of a higher data rate
 
-<div class="grid grid-cols-2 gap-10 mt-5">
+<div class="grid grid-cols-[520px_minmax(0,1fr)] gap-8 mt-2 items-start">
+<LiveT4 name="rate" :step="$clicks" :height="350" alt="The spectrum of random data over frequency and data rate, with the two Wi-Fi bands. At 5 gigabits per second the levels are minus 3.7 and minus 21 decibels. After the click the line moves to 10 gigabits per second, and the levels are minus 0.9 and minus 4.9 decibels." />
 <div>
 
-A common piece of advice is: **“Use 5 GHz Wi-Fi instead.”** Beside a 5 Gbit/s port, Problem 1 found 17 dB less noise at 5.5 GHz than at 2.45 GHz.
+A common piece of advice is: **“Use 5 GHz Wi-Fi instead.”** Beside a 5 Gbit/s port, the noise at 5.5 GHz is 17 dB lower than at 2.45 GHz.
 
 <div class="try mt-4" text-base>
 
 Newer USB ports run at **10 Gbit/s**. How much of that 17 dB is left?
 
 </div>
+<div v-click="1" class="mt-4">
 
-</div>
-<div v-click="1">
+Now $fT_b = 0.245$ and $0.55$, which give $-0.9$ dB and $-4.9$ dB. **Only 4 dB is left.**
 
-Now $T_b = 0.1$ ns, so $fT_b = 0.245$ and $0.55$:
-
-$$20\log_{10}\frac{\sin 0.245\pi}{0.245\pi} = -0.9\ \text{dB}$$
-
-$$20\log_{10}\frac{\sin 0.55\pi}{0.55\pi} = -4.9\ \text{dB}$$
-
-**Only 4 dB is left.** The null has moved to 10 GHz, and both Wi-Fi bands lie inside the main lobe.
-
-<div class="say small">
-
-Choosing a quieter frequency lasts only until the data rate changes. A well-bonded connector helps at every rate.
+The null has moved to 10 GHz, and both bands lie inside the main lobe. A well-bonded connector helps at every rate.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:44 to 0:47. The first video showed the main lobe spreading over both bands; this puts a number on it. For the same voltage swing the peak density at 10 Gbit/s is 3 dB lower, because the power spreads over twice the band; the level at 5.5 GHz is still about 13 dB higher than from a 5 Gbit/s lane.
+Clock 0:44 to 0:47. The same figure as in Problem 1. The click moves the line from 5 to 10 Gbit/s; follow the null, which goes from 5 GHz out of the picture. Calculation: 20 log(sin(0.245 pi) / 0.245 pi) = -0.9 dB and 20 log(sin(0.55 pi) / 0.55 pi) = -4.9 dB. For the same voltage swing the peak density at 10 Gbit/s is 3 dB lower, because the power spreads over twice the band; the level at 5.5 GHz is still about 13 dB higher than from a 5 Gbit/s lane.
 -->
 
 ---

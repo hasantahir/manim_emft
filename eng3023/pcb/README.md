@@ -15,6 +15,8 @@ One clock circuit laid out six times in KiCad 10, to show what a design rule che
 - `boards.py OUT` writes the boards and `return_path.py BOARD` checks the ground under the clock track. Both need the
   Python that ships with KiCad 10.
 - `return_current.py` calculates the return current and the loop inductance (needs numpy). The cut adds 7 nH.
+- `gap_current.py` calculates the return current for gaps of 0 to 55 mm and writes the numbers of the live figure in
+  Tutorial 5, `slides/utils/live/gapCurrent.ts` (about a minute, needs contourpy).
 - `geometry.py` (KiCad's Python) and `figures.py` draw the boards from above as TikZ.
 - `current_lines.py` traces the return current (needs contourpy) for the 3D pictures, which
   `eng3023/blender/t5_pictures.py` renders with Blender. `eng3023/blender/pcb_models.py` holds the parts, the board

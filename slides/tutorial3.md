@@ -40,11 +40,12 @@ chrome: false
 <!--
 THE PLAN (50 minutes). Students work in pairs; each problem has a timer, then the answer is revealed with a click.
 Today's problem and toolkit, 0:00 to 0:05.
-Part 1, the box is a cavity, 0:05 to 0:16 (video T3-1, Problems 1 and 2).
-Part 2, differential pickup, the core concept, 0:16 to 0:28 (predict, video T3-2, Problem 3).
-Part 3, the coupling map, 0:28 to 0:38 (video T3-3, Problem 4).
-Part 4, measuring the coupling, 0:38 to 0:46 (video T3-4, Problem 5, critical reading).
+Part 1, the box is a cavity, 0:05 to 0:16 (live figures, Problems 1 and 2).
+Part 2, differential pickup, the core concept, 0:16 to 0:28 (predict, live figure, Problem 3).
+Part 3, the coupling map, 0:28 to 0:38 (live figures, Problem 4).
+Part 4, measuring the coupling, 0:38 to 0:46 (live figure, Problem 5, critical reading).
 Close, 0:46 to 0:50.
+The four videos are after the closing slide.
 Source: R. Molavi et al., "Extracting Electromagnetic Bare Mode Couplings in Large Superconducting Quantum Processors", arXiv:2609.22442. Students need only Sections I and IV.
 -->
 
@@ -127,32 +128,49 @@ Section slide, a few seconds.
 -->
 
 ---
-layout: video
 part: 1
-video: /videos/tutorial3/T3-1-BoxMode.mp4
-vtitle: The lowest resonance of the package
+glow: left
+clicks: 1
 ---
 
 # Lowest resonance of the package
 
-::right::
+<div class="grid grid-cols-[520px_1fr] gap-9 mt-2 items-center">
+<LiveT3 name="mode" :step="$clicks" :height="385" alt="The metal box from above, 30 by 30 millimetres, with its height drawn larger. Red arrows of E stand between the floor and the lid, longest in the centre and zero at the walls. After the click blue arrows of H run in circles round the centre. E and H are largest a quarter of a period apart." />
+<div>
 
 <div class="label">Idea</div>
 
-The box's lowest resonance is a standing wave of vertical <span class="efield">$\vec{E}$</span>, zero at every wall, with <span class="hfield">$\vec{H}$</span> circling the centre a quarter period later. Its frequency is set by the box size; the chip pulls it down to about 6.5 GHz, inside the qubits' band.
+The lowest resonance of the box is a standing wave of vertical <span class="efield">$\vec{E}$</span>, zero at every wall.
 
-<div class="label">Learning outcome</div>
+<div v-click="1" class="mt-3">
+
+<span class="hfield">$\vec{H}$</span> circles the centre a quarter period later. The energy goes from one field to the other and back.
+
+</div>
+<div v-click="1" class="mt-3">
+
+The size of the box sets the frequency. The chip lowers it to about 6.5 GHz, into the band of the qubits.
+
+</div>
+<div class="label mt-5">Learning outcome</div>
 
 Predict an enclosure's lowest resonance and judge whether it falls in an operating band.
 
+</div>
+</div>
+
 <!--
 Clock 0:05 to 0:07 (2 min).
+Step 0: ask why E is zero at the walls. It is parallel to them, and tangential E is zero at a metal (Lecture 6). The simplest field that fits is one half sine wave in each direction.
+Click: H runs round the changing E, as in the capacitor of Lecture 2. When E is zero everywhere, H is largest. Stop the motion with the button to show one moment.
+The height of the box is 3 mm; it is drawn about two times larger.
 -->
 
 ---
 part: 1
 glow: right
-clicks: 1
+clicks: 3
 class: task
 ---
 
@@ -160,40 +178,44 @@ class: task
 
 # Resonances of the empty box
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[480px_1fr] gap-9 mt-1 items-start">
+<LiveT3 name="size" :step="$clicks" :height="365" alt="The empty box with the field of its lowest mode. After the first click its frequency is given, 7.07 gigahertz. After the second click the next mode is shown, with two halves of opposite sign, at 11.2 gigahertz. After the third click the box is smaller, 21.2 millimetres, and its lowest mode is at 10 gigahertz." />
 <div>
 
-For the empty $30 \times 30 \times 3$ mm box, find
+For the empty $30 \times 30 \times 3$ mm box, find:
 
-1. the frequency of the lowest mode, TM$_{110}$,
-2. the frequency of the next mode, TM$_{210}$,
-3. the largest square box whose lowest mode stays above 10 GHz.
+1. the resonance of the lowest mode, $\text{TM}_{110}$
+2. the resonance of the next mode, $\text{TM}_{210}$
+3. the largest square box whose lowest mode stays above 10 GHz
 
-</div>
 <div v-click="1">
 
 $$f_{110} = \frac{3\times10^8}{2}\sqrt{\frac{2}{(0.03)^2}} = 7.07\ \text{GHz}$$
 
+</div>
+<div v-click="2">
+
 $$f_{210} = \frac{3\times10^8}{2}\sqrt{\frac{5}{(0.03)^2}} = 11.2\ \text{GHz}$$
 
+</div>
+<div v-click="3">
+
 $$a < \frac{c}{\sqrt{2}\times10^{10}} = 21.2\ \text{mm}$$
-
-<div class="say small">
-
-A $10\times10$ array at 3 mm pitch needs 27 mm. A box of this size has a resonance below 10 GHz.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:07 to 0:11. The 3 mm height does not enter: with d much smaller than a and b, the lowest modes have no variation along z.
+Clock 0:07 to 0:11. One click for each answer. Before the second click, ask how the field of the next mode looks: two halves with opposite signs, so half a wavelength fits twice into one side.
+With the slider: a smaller box has a higher resonance. A box that is large enough for the array, 27 mm, has its lowest resonance at 7.9 GHz, below 10 GHz.
+The 3 mm height does not enter: with d much smaller than a and b, the lowest modes have no variation along z.
 -->
 
 ---
 part: 1
 glow: left
-clicks: 1
+clicks: 2
 class: task
 ---
 
@@ -201,34 +223,38 @@ class: task
 
 # Resonance of the box with a chip
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[490px_minmax(0,1fr)] gap-8 mt-3 items-start">
+<LiveT3 name="layers" :step="$clicks" :height="355" alt="A cut through the box, with half a millimetre of silicon on its floor. Red arrows of E are 11.9 times shorter in the silicon than in the vacuum above it. A frequency scale beside the box has a mark for the qubits near 6.5 gigahertz. After the first click the resonance of the box moves from 7.07 down to 6.51 gigahertz, to the qubits. After the second click the whole box is filled, and the resonance is at 2.05 gigahertz." />
 <div>
 
-The chip is 0.5 mm of silicon ($\varepsilon_r = 11.9$) on the floor of the 3 mm box; the rest is vacuum.
+The chip is 0.5 mm of silicon ($\varepsilon_r = 11.9$) on the floor of the 3 mm box.
 
-1. Estimate the lowest resonance with the chip in place.
-2. What would it be if the whole box were filled with silicon?
+1. Estimate the lowest resonance with the chip.
+2. Find it for a box full of silicon.
 3. The full-wave simulation in the paper gives 6.49 GHz. How good is your estimate?
 
+<div v-click="1" class="mt-2 text-[15px]">
+
+**1.** $E_z$ is normal to the layers: capacitors in series
+
+$$\varepsilon_{\text{eff}} = \frac{3}{2.5 + 0.5/11.9} = 1.18$$
+
+$$f \approx 7.07/\sqrt{1.18} = 6.51\ \text{GHz}$$
+
 </div>
-<div v-click="1">
+<div v-click="2" class="mt-2 text-[15px]">
 
-$E_z$ is normal to the layers, so they act as capacitors in series:
-
-$$\varepsilon_{\text{eff}} = \frac{3}{2.5 + 0.5/11.9} = 1.18,\qquad f \approx \frac{7.07}{\sqrt{1.18}} = 6.51\ \text{GHz}$$
-
-Completely filled: $7.07/\sqrt{11.9} = 2.05$ GHz, a lower bound.
-
-<div class="say small">
-
-Within 0.3% of the simulation. The thin layer of high permittivity moves the mode into the frequency band of the qubits.
+**2.** $7.07/\sqrt{11.9} = 2.05$ GHz, a lower bound<br>**3.** Within 0.3% of the simulation
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:11 to 0:16. Ask why series and not parallel: the field crosses the layers one after the other, like D through stacked capacitor plates.
+Clock 0:11 to 0:16.
+The figure: D is the same in both layers, so E in the silicon is 11.9 times smaller. Ask before the click: does the frequency rise or fall? The gold mark then moves from the empty box to 6.51 GHz, next to the qubits. The thin layer of high permittivity moves the mode into their band.
+With the slider: the first half millimetre changes little, and the last one changes most, because the remaining vacuum gap has the smallest capacitance of the series.
+Ask why series and not parallel: the field crosses the layers one after the other, like D through stacked capacitor plates.
 -->
 
 ---
@@ -253,50 +279,64 @@ class: task
 
 # Position of a qubit in the box
 
-<div class="say small" mt-4 mr-32>
+<div class="grid grid-cols-[470px_1fr] gap-9 mt-1 items-start">
+<LiveT3 name="poll" :step="$clicks" bare :height="380" alt="The field of the box mode drawn as a hill over the floor of the box, highest in the centre. A qubit with two pads side by side stands near the wall. After the click it moves to the centre, where the field is the same at both pads and the difference is zero." />
+<div>
 
-Each qubit has two pads side by side along $x$. Where in the box should a qubit sit so that the box mode cannot couple to it?
+Each qubit has two pads, side by side along the <span class="whitespace-nowrap">$x$ axis</span>. Where should a qubit sit so that the box mode cannot couple to it?
+
+<div class="mt-3">
+<Predict :mono="false" :options="['Near a side wall', 'At the centre', 'Nowhere']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+</div>
+<div v-click="1" class="mt-4">
+
+The field is strongest at the centre, but there it is **flat**: both pads see the same field, so the junction sees no difference.
+
+By the left and right walls the field is weak but changes fastest. The coupling is largest there.
 
 </div>
-
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Near the middle of a side wall, where Ez is weak', 'At the centre, where Ez is strongest', 'Nowhere: the box couples to every qubit equally']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-At the **centre**. The field is at its peak there, so it is **flat**: both pads see the same field and the junction sees no difference.
-
-Near the middle of the left and right walls the field is weak but changes fastest, and the coupling is largest.
-
 </div>
 </div>
 
 <!--
-Clock 0:16 to 0:19. Poll first; if 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. Reveal after the video if you prefer.
+Clock 0:16 to 0:19. Poll first; if 30 to 70 percent choose B, give a minute with a neighbour and repeat the poll. The picture shows the field as a height over the floor of the box; half of the hill is cut away, so that the line through the middle can be seen. Ask the class to imagine the two pads as two feet on the hill. The click moves the qubit to the centre and shows the difference.
 -->
 
 ---
-layout: video
 part: 2
-video: /videos/tutorial3/T3-2-DifferentialPickup.mp4
-vtitle: Two pads pick up the difference of the mode field
+glow: right
+clicks: 1
 ---
 
 # Voltage between the two pads
 
-::right::
+<div class="grid grid-cols-[520px_1fr] gap-9 mt-2 items-center">
+<LiveT3 name="pads" :step="$clicks" :height="365" alt="The two pads of a qubit stand on the hill of the field, with a vertical line from each pad to the field above it. In the centre both lines have the same length. Near the wall one is much longer than the other, and a bar shows the difference." />
+<div>
 
 <div class="label">Idea</div>
 
-Each pad takes on a potential set by the local <span class="efield">$E_z$</span>; the junction feels only the difference. Sliding the qubit across the box traces the slope of the mode: zero at the centre, largest near the walls.
+Each pad takes on a potential set by the local <span class="efield">$E_z$</span>. The junction feels only the difference, so it measures the **slope** of the mode.
+
+<div v-click="1">
 
 $$\Delta V \approx s\,\frac{\partial E_z}{\partial x}\ \Rightarrow\ g \propto \cos\frac{\pi x}{a}$$
 
-<div class="label">Learning outcome</div>
+Zero at the centre, largest near the walls.
+
+</div>
+<div class="label mt-5">Learning outcome</div>
 
 Explain why a two-terminal circuit couples to the gradient of a field.
 
+</div>
+</div>
+
 <!--
-Clock 0:19 to 0:21. Link to Lecture 1: a balanced pair rejects what is common to both conductors (common mode) and responds to the difference (differential mode). The paper's induced-EMF method is exactly this: integrate the mode's in-plane E across the junction gap.
+Clock 0:19 to 0:21.
+Let a student move the slider from wall to wall, and let the class say when the bar is largest. The bar is the difference of the two heights. It follows the slope of the red line, not its height.
+The distance between the pads is drawn larger than it is, so that the difference can be seen.
+Link to Lecture 1: a balanced pair rejects what is common to both conductors (common mode) and responds to the difference (differential mode). The paper's induced-EMF method is exactly this: integrate the mode's in-plane E across the junction gap.
 -->
 
 ---
@@ -354,28 +394,38 @@ Section slide, a few seconds.
 -->
 
 ---
-layout: video
 part: 3
-video: /videos/tutorial3/T3-3-CouplingMap.mp4
-vtitle: Coupling map across the 10 by 10 qubit array
+glow: left
+clicks: 1
 ---
 
 # Coupling across the qubit array
 
-::right::
+<div class="grid grid-cols-[520px_1fr] gap-9 mt-2 items-center">
+<LiveT3 name="array" :step="$clicks" :height="365" alt="The floor of the box with 10 by 10 qubits. The height of a bar is the coupling of the qubit below it. With pads along x the bars are high along the left and right walls and low down the middle. After the click the pads point along y, and the bars are high along the front and back walls." />
+<div>
 
 <div class="label">Idea</div>
 
-Over the whole array the coupling follows the $x$-derivative of the mode: a quiet band down the middle and strong coupling by the left and right walls. Turn the qubits by $90^\circ$ and the map turns with them.
+Over the whole array the coupling follows the $x$-derivative of the mode: weak down the middle, strong by the left and right walls.
 
 $$g = A\cos\frac{\pi x}{a}\,\sin\frac{\pi y}{b},\quad \frac{A}{2\pi} = 15.6\ \text{MHz}$$
 
-<div class="label">Learning outcome</div>
+<div v-click="1">
+
+Turn the qubits by $90^\circ$, and the map turns with them.
+
+</div>
+<div class="label mt-5">Learning outcome</div>
 
 Use the solution of a boundary value problem to predict where coupling is strong or zero.
 
+</div>
+</div>
+
 <!--
-Clock 0:28 to 0:30. A = 15.6 MHz is the value fitted to the paper's simulations (Eq. 14).
+Clock 0:28 to 0:30. Before the click, ask what changes when all qubits are turned by 90 degrees. The two dots over each bar show the direction of the pads. With the slider at 45 degrees two opposite corners are strong and the other two are weak: the difference then follows the slope along the diagonal.
+A = 15.6 MHz is the value fitted to the paper's simulations (Eq. 14).
 -->
 
 ---
@@ -389,36 +439,31 @@ class: task
 
 # Comparison with the full simulation
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[440px_1fr] gap-8 mt-1 items-start">
+<LiveT3 name="few" :step="$clicks" :height="370" alt="The array of qubits from above, with three of them marked: (0,0) in the corner, (1,1), and (0,4) by the middle of the left wall. After the click all couplings appear as bars, with the values 2.41, 6.31 and 15.2 megahertz for the three." />
 <div>
 
-Qubit $(i, j)$ sits at $x = (i + \tfrac12)\cdot 3$ mm, $y = (j + \tfrac12)\cdot 3$ mm, with pads along $x$. Using $g = A\cos(\pi x/a)\sin(\pi y/b)$ and $A = 15.6$ MHz, find $g$ for
+Qubit $(i, j)$ sits at $x = (i + \tfrac12)\cdot 3$ mm, $y = (j + \tfrac12)\cdot 3$ mm, with pads along $x$. With $A = 15.6$ MHz, find $g$ for the three qubits. Which position in the array has the largest coupling?
 
-1. qubit $(0,0)$ in the corner,
-2. qubit $(1,1)$,
-3. qubit $(0,4)$, by the middle of the left wall.
-
-Which position in the array has the largest coupling?
-
-</div>
-<div v-click="1" class="compact mt-2">
+<div class="compact mt-3 text-[15px]">
 
 | Qubit | $x$, $y$ (mm) | $\cos\frac{\pi x}{a}\sin\frac{\pi y}{b}$ | $g$ (MHz) |
 |---|---|---|---|
-| (0,0) | 1.5, 1.5 | 0.155 | 2.41 |
-| (1,1) | 4.5, 4.5 | 0.405 | 6.31 |
-| (0,4) | 1.5, 13.5 | 0.976 | 15.2 |
+| (0,0) | <span v-click="1">1.5, 1.5</span> | <span v-click="1">0.155</span> | <span v-click="1">2.41</span> |
+| (1,1) | <span v-click="1">4.5, 4.5</span> | <span v-click="1">0.405</span> | <span v-click="1">6.31</span> |
+| (0,4) | <span v-click="1">1.5, 13.5</span> | <span v-click="1">0.976</span> | <span v-click="1">15.2</span> |
 
-<div class="say small mt-4">
+</div>
+<div v-click="1" class="say small mt-3">
 
-The paper's full simulation gives 2.42 MHz for qubit (0,0). The coupling is largest for qubits (0,4), (0,5), (9,4) and (9,5), halfway along the left and right walls. It is small in the corners because $E_z$ vanishes at the walls.
+The paper's full simulation gives 2.42 MHz for qubit (0,0). The largest coupling is halfway along the left and right walls. In the corners it is small, because $E_z$ vanishes at the walls.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:30 to 0:38. The sign of g flips between the left and right halves; only the magnitude matters for crosstalk, but the sign matters when two paths add.
+Clock 0:30 to 0:38. The figure marks the three qubits first and shows all values after the click. The largest values belong to qubits (0,4), (0,5), (9,4) and (9,5). The sign of g flips between the left and right halves; only the magnitude matters for crosstalk, but the sign matters when two paths add.
 -->
 
 ---
@@ -435,26 +480,36 @@ Section slide, a few seconds.
 -->
 
 ---
-layout: video
 part: 4
-video: /videos/tutorial3/T3-4-AvoidedCrossing.mp4
-vtitle: Avoided crossing of the qubit and the box mode
+glow: right
+clicks: 1
 ---
 
 # Avoided crossing of two resonators
 
-::right::
+<div class="grid grid-cols-[530px_1fr] gap-9 mt-2 items-center">
+<LiveT3 name="crossing" :step="$clicks" :height="365" alt="The two resonances of a qubit and a box mode, drawn against the tuning of the qubit. Without coupling the two lines cross. After the click the coupling is 10 megahertz: the two lines bend away from each other, and the smallest gap between them is 20 megahertz. Two transparent surfaces show the lines for every coupling." />
+<div>
 
 <div class="label">Idea</div>
 
-Tune the qubit through the box mode. Without coupling the two lines would cross; with coupling they repel, and the smallest gap between the branches is $2g$. The same happens with any two coupled LC tanks.
+Tune the qubit through the box mode. Without coupling the two lines cross.
 
-<div class="label">Learning outcome</div>
+<div v-click="1">
+
+With coupling they repel, and the smallest gap between them is $2g$. The same happens with any two coupled LC resonators.
+
+</div>
+<div class="label mt-5">Learning outcome</div>
 
 Extract a coupling strength from an avoided crossing.
 
+</div>
+</div>
+
 <!--
-Clock 0:38 to 0:40. In the paper the qubit is tuned by sweeping the junction inductance in the simulation.
+Clock 0:38 to 0:40. The bold lines are a slice through the two surfaces at the coupling of the slider. Follow the upper line from left to right: it starts as the box mode and ends as the qubit. At the smallest gap both resonators swing together, in phase on one line and in opposite phase on the other.
+In the paper the qubit is tuned by sweeping the junction inductance in the simulation.
 -->
 
 ---
@@ -609,3 +664,67 @@ chrome: false
 <div class="cv-sub">Reading: Molavi et al., arXiv:2609.22442, Sections I and IV</div>
 
 <div class="cv-by cv-contact">hasan.abbas@glasgow.ac.uk</div>
+
+---
+layout: video
+video: /videos/tutorial3/T3-1-BoxMode.mp4
+vtitle: The lowest resonance of the package
+---
+
+# Example: field of the box mode
+
+::right::
+
+The box from above, with <span class="hfield">$\vec{H}$</span> in circles round the centre and the formula for the frequency.
+
+<!--
+Not part of the 50 minutes. A video of 30 seconds for revision, or a replacement for the live figure.
+-->
+
+---
+layout: video
+video: /videos/tutorial3/T3-2-DifferentialPickup.mp4
+vtitle: Two pads pick up the difference of the mode field
+---
+
+# Example: a qubit that moves across the box
+
+::right::
+
+The voltage between the pads, recorded while the qubit moves from one wall to the other.
+
+<!--
+Not part of the 50 minutes. A video of 30 seconds for revision, or a replacement for the live figure.
+-->
+
+---
+layout: video
+video: /videos/tutorial3/T3-3-CouplingMap.mp4
+vtitle: Coupling map across the 10 by 10 qubit array
+---
+
+# Example: from the mode to the coupling map
+
+::right::
+
+The derivative of the mode gives the map, here for pads along $y$.
+
+<!--
+Not part of the 50 minutes. A video of 30 seconds for revision, or a replacement for the live figure.
+-->
+
+---
+layout: video
+video: /videos/tutorial3/T3-4-AvoidedCrossing.mp4
+vtitle: Avoided crossing of the qubit and the box mode
+---
+
+# Example: tuning a qubit through the box mode
+
+::right::
+
+The gap of 12.6 MHz of qubit (1,1), as in Problem 5.
+
+<!--
+Not part of the 50 minutes. A video of 30 seconds for revision, or a replacement for the live figure.
+-->

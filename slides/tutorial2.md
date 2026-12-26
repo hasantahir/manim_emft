@@ -95,7 +95,8 @@ class: task
 
 # A capacitive load
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[520px_1fr] gap-8 mt-2 items-start">
+<LiveT2 name="load" :step="$clicks" :height="335" alt="The voltage along a 50 ohm line with a capacitive load at its end. At first only the wave to the load is drawn. After the click the reflected wave is added: the sum has a fixed envelope with a maximum of 1.62 and a minimum of 0.38." />
 <div>
 
 $Z_L = 25 - j50\ \Omega$ on a $50\ \Omega$ system.
@@ -104,28 +105,28 @@ $Z_L = 25 - j50\ \Omega$ on a $50\ \Omega$ system.
 2. Read $|\Gamma|$ and its angle.
 3. Find VSWR, return loss and the fraction of power delivered.
 
+<div v-click="1" class="mt-4">
+
+**1.** $z_L = 0.5 - j1$, in the lower (capacitive) half; $\ y_L = 1/z_L = 0.4 + j0.8$, diametrically opposite
+
+**2.** $\Gamma = 0.62\angle{-82.9^\circ}$
+
+**3.** VSWR $= 1.62/0.38 = 4.27$, <span class="whitespace-nowrap">$RL = 4.1$ dB,</span> delivered: $1 - |\Gamma|^2 = 62\%$
+
 </div>
-<div v-click="1">
-
-$z_L = 0.5 - j1$, in the lower (capacitive) half
-
-$y_L = 1/z_L = 0.4 + j0.8$, diametrically opposite
-
-$\Gamma = 0.62\angle{-82.9^\circ}$
-
-VSWR $= 4.27$, $RL = 4.1$ dB, power delivered $1 - |\Gamma|^2 = 62\%$
-
 </div>
 </div>
 
 <!--
 Clock 0:02 to 0:06.
+The figure shows what the numbers mean on the line. Before the click: only the wave that travels to the load. After it: the reflected wave with 62 percent of the amplitude is added. Where both are in phase the voltage is 1 + 0.62, and a quarter wavelength further it is 1 - 0.62. The ratio of the two is the VSWR. A slotted line measures exactly this envelope.
+With the slider, change the reactance: the VSWR is smallest at X = 0, where 25 ohm on a 50 ohm line gives 2. The resistance still does not fit.
 -->
 
 ---
 part: 1
 glow: right
-clicks: 1
+clicks: 2
 class: task
 ---
 
@@ -133,7 +134,8 @@ class: task
 
 # A dipole on a 50 Ω cable
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[520px_1fr] gap-8 mt-2 items-start">
+<LiveT2 name="dipole" :step="$clicks" :height="335" alt="The voltage along a 50 ohm cable with a half-wave dipole at its end. After the first click the envelope has a maximum of 1.37 and a minimum of 0.63. After the second click the dipole is resonant, and the envelope is flatter, from 1.17 to 0.83." />
 <div>
 
 A thin half-wave dipole has an input impedance of about $73 + j42.5\ \Omega$ (Lecture 10).
@@ -142,20 +144,23 @@ A thin half-wave dipole has an input impedance of about $73 + j42.5\ \Omega$ (Le
 2. What fraction of the transmitter power is radiated (ignoring losses)?
 3. Would you match it?
 
+<div v-click="1" class="mt-4">
+
+**1.** $z = 1.46 + j0.85$, $\ \Gamma = 0.37\angle42.5^\circ$, VSWR $= 2.18$
+
+**2.** $1 - |\Gamma|^2 = 86\%$; the rest is reflected.
+
 </div>
-<div v-click="1">
+<div v-click="2" class="mt-3">
 
-$z = 1.46 + j0.85$, $\Gamma = 0.37\angle42.5^\circ$, VSWR $= 2.18$
+**3.** In practice the dipole is made a little shorter until it is resonant ($x = 0$, $Z \approx 70\ \Omega$, VSWR $\approx 1.4$), and a balun is fitted.
 
-Delivered $1 - |\Gamma|^2 = 86\%$; the rest is reflected back towards the transmitter.
-
-VSWR slightly above 2: in practice the dipole is shortened a little to make it resonant ($x = 0$, $Z \approx 70\ \Omega$, VSWR $\approx 1.4$), and a balun fitted.
-
+</div>
 </div>
 </div>
 
 <!--
-Clock 0:06 to 0:10. Links forward to the antennas lectures.
+Clock 0:06 to 0:10. The first click adds the reflected wave. The second click removes the reactance, as a shorter dipole does: the envelope becomes flatter, and 97 percent of the power is delivered. The slider shows every value in between. Links forward to the antennas lectures.
 -->
 
 ---
@@ -197,7 +202,7 @@ Clock 0:10 to 0:12. Pause the video at each move and let students do it on paper
 ---
 part: 2
 glow: left
-clicks: 1
+clicks: 2
 class: task
 ---
 
@@ -205,7 +210,8 @@ class: task
 
 # Both solutions for $60 + j30\ \Omega$
 
-<div class="grid grid-cols-[0.75fr_1.5fr] gap-8 mt-4">
+<div class="grid grid-cols-[450px_1fr] gap-7 mt-1 items-start">
+<LiveT2 name="shunt" :step="$clicks" :height="365" alt="The Smith chart as a funnel: the height is the size of the reflection coefficient, and the match is the lowest point in the centre. The load is at a height of 0.28. After the first click a shunt capacitor moves the point along its circle of constant conductance up to the circle r = 1, and a series inductor moves it down to the centre. The second click shows the other network, with a shunt inductor and a series capacitor." />
 <div>
 
 Match $Z_L = 60 + j30\ \Omega$ to $50\ \Omega$ at 1 GHz.
@@ -214,19 +220,22 @@ Match $Z_L = 60 + j30\ \Omega$ to $50\ \Omega$ at 1 GHz.
 2. Find where the $g_L$ circle intersects $r = 1$.
 3. Give both networks with component values.
 
-</div>
-<div v-click="1">
+<div v-click="1" class="mt-3">
 
 $y_L = 0.667 - j0.333$: $g_L < 1$, so shunt first. The $g = 0.667$ circle intersects $r = 1$ at $y = 0.667 \pm j0.471$.
 
-| | Shunt ($\Delta b$) | Then $z$ | Series ($\Delta x$) |
-|---|---|---|---|
-| 1 | $+0.805$: C, $2.56$ pF | $1 - j0.707$ | $+0.707$: L, $5.63$ nH |
-| 2 | $-0.138$: L, $57.6$ nH | $1 + j0.707$ | $-0.707$: C, $4.50$ pF |
+</div>
+<div class="compact mt-3 text-[15px]">
 
-<div class="say small">
+| | Shunt ($\Delta b$) | Series ($\Delta x$) |
+|---|---|---|
+| 1 | <span v-click="1">$+0.805$: C, $2.56$ pF</span> | <span v-click="1">$+0.707$: L, $5.63$ nH</span> |
+| 2 | <span v-click="2">$-0.138$: L, $57.6$ nH</span> | <span v-click="2">$-0.707$: C, $4.50$ pF</span> |
 
-Solution 1 is the one in the video. Solution 2 needs a large inductor, which at 1 GHz would be hard to build with a high self-resonant frequency.
+</div>
+<div v-click="2" class="say small mt-3">
+
+Solution 1 is the one in the video. An inductor of 58 nH is hard to build for 1 GHz.
 
 </div>
 </div>
@@ -234,6 +243,10 @@ Solution 1 is the one in the video. Solution 2 needs a large inductor, which at 
 
 <!--
 Clock 0:12 to 0:21.
+The figure: the chart is a funnel. The height is |Gamma|, so the match is the lowest point, and the colour is the share of the power that the load accepts. Each part moves the point along one circle.
+First click: solution 1. Ask what the capacitor alone does. It makes the reflection larger, from 0.28 to 0.33; its purpose is to reach the circle r = 1. Then the inductor brings the point down to the centre. After the shunt part z = 1 - j0.707.
+Second click: solution 2, on the other side. After the shunt part z = 1 + j0.707.
+Slider: the middle is the load without a network, to the right are the parts of solution 1, to the left those of solution 2. Stop on the way: a wrong value ends beside the centre.
 -->
 
 ---
@@ -267,7 +280,7 @@ Section slide, a few seconds.
 ---
 part: 3
 glow: right
-clicks: 1
+clicks: 2
 class: task
 ---
 
@@ -275,35 +288,40 @@ class: task
 
 # A small antenna at 2.4 GHz
 
-<div class="grid grid-cols-[0.75fr_1.5fr] gap-8 mt-4">
+<div class="grid grid-cols-[450px_1fr] gap-7 mt-1 items-start">
+<LiveT2 name="series" :step="$clicks" :height="365" alt="The Smith chart as a funnel, with the load on its left side at a height of 0.45. After the first click a series inductor moves the point along its circle of constant resistance to the circle g = 1, and a shunt capacitor moves it down to the centre. The second click shows the other network, with a series capacitor and a shunt inductor." />
 <div>
 
 A small printed antenna measures $Z_L = 20 - j10\ \Omega$ at 2.4 GHz. Match it to $50\ \Omega$.
 
 1. Which element goes next to the load?
-2. Find where the $r_L$ circle intersects the $g = 1$ circle.
+2. Find where the $r_L$ circle intersects $g = 1$.
 3. Give both networks with component values.
 
-</div>
-<div v-click="1">
+<div v-click="1" class="mt-3">
 
 $z_L = 0.4 - j0.2$, $y_L = 2 + j1$: $g_L > 1$ but $r_L < 1$, so series first. The $r = 0.4$ circle intersects $g = 1$ at $z = 0.4 \pm j0.490$.
 
-| | Series ($\Delta x$) | Then $y$ | Shunt ($\Delta b$) |
-|---|---|---|---|
-| A | $+0.690$: L, $2.29$ nH | $1 - j1.22$ | $+1.22$: C, $1.62$ pF |
-| B | $-0.290$: C, $4.58$ pF | $1 + j1.22$ | $-1.22$: L, $2.71$ nH |
+</div>
+<div class="compact mt-3 text-[15px]">
 
-<div class="say small">
+| | Series ($\Delta x$) | Shunt ($\Delta b$) |
+|---|---|---|
+| A | <span v-click="1">$+0.690$: L, $2.29$ nH</span> | <span v-click="1">$+1.22$: C, $1.62$ pF</span> |
+| B | <span v-click="2">$-0.290$: C, $4.58$ pF</span> | <span v-click="2">$-1.22$: L, $2.71$ nH</span> |
 
-Check one on the chart: each path is two arcs, the first on the Z grid, the second on the Y grid.
+</div>
+<div v-click="2" class="say small mt-3">
+
+Check one on the chart: the first arc is on the Z grid, the second on the Y grid.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:21 to 0:30. omega = 2 pi 2.4e9 = 1.51e10 rad/s.
+Clock 0:21 to 0:30. The same figure as in Problem 3, with the order changed: the series part comes first, because the load is outside the circle g = 1 only in the r direction. After the series part y = 1 - j1.22 in network A and 1 + j1.22 in network B. Ask before the second click where the other path will run.
+ omega = 2 pi 2.4e9 = 1.51e10 rad/s.
 -->
 
 ---
@@ -330,7 +348,8 @@ class: task
 
 # A quarter-wave transformer
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[500px_1fr] gap-8 mt-1 items-start">
+<LiveT2 name="quarter" :step="$clicks" :height="365" alt="A 50 ohm line, a line of 70.7 ohms and a load of 100 ohms. Three waves run back to the source: the one reflected at the input of the 70.7 ohm line, the one reflected at the load, and their sum. Without the line both add. After the click the line is a quarter of a wavelength long, the two waves have opposite signs, and their sum is zero." />
 <div>
 
 A $100\ \Omega$ resistive load must be matched to $50\ \Omega$ at 1 GHz using a length of line.
@@ -339,22 +358,23 @@ A $100\ \Omega$ resistive load must be matched to $50\ \Omega$ at 1 GHz using a 
 2. Show the move on the chart.
 3. Why does this only work for real loads?
 
+<div v-click="1" class="mt-3 text-[15.5px]">
+
+**1.** $Z_1 = \sqrt{50 \times 100} = 70.7\ \Omega$. On FR4 $\lambda = 14.3$ cm, so $\ell = \lambda/4 = 3.6$ cm.
+
+**2.** Normalised to $70.7\ \Omega$: $z_L = 1.41$. Half a turn gives $1/1.41 = 0.707$, which is $50\ \Omega$.
+
+**3.** Half a turn of a real $z_L$ is real again. A complex load first needs a line or a part that makes it real.
+
 </div>
-<div v-click="1">
-
-$Z_1 = \sqrt{50 \times 100} = 70.7\ \Omega$
-
-$\lambda = \dfrac{c}{f\sqrt{\varepsilon_r}} = \dfrac{0.3}{2.10} = 14.3$ cm, so $\ell = \lambda/4 = 3.6$ cm (ignoring the fringing in a real microstrip)
-
-On a chart normalised to $70.7\ \Omega$: $z_L = 1.41$; a half-turn gives $z_{in} = 1/1.41 = 0.707$, which is $50\ \Omega$.
-
-Only a real $Z_{in}$ comes out of the half-turn of a real $z_L$; a complex load first needs a line section or a part to make it real.
-
 </div>
 </div>
 
 <!--
 Clock 0:30 to 0:35.
+The figure gives the physical reason. There are two steps of the impedance, 50 to 70.7 and 70.7 to 100 ohm, and each reflects 17 percent of the voltage. The wave from the second step travels the line twice. After a quarter wavelength each way it is half a period late, so it cancels the first one. An anti-reflection coating on glasses works in the same way.
+With the slider: at 0.5 wavelengths the reflection is back at 11 percent, as without the line. So the match holds at one frequency only.
+The wavelength is c / (f sqrt(4.4)) = 14.3 cm. The lengths ignore the fringing field of a real microstrip. The waves that come back are drawn 3 times larger than the incident wave.
 -->
 
 ---
