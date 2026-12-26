@@ -98,22 +98,6 @@ Its colours, font, logo and wording follow the University.
   `brocade/`, `scripts/`: shared theme, auto-pausing
   `Video.vue`, and PDF/UA + WCAG AA verification scripts.
 
-## Live 3D fields (Lecture 3)
-
-`components/FieldProbe.vue` shows a calculated field on a plate, with a small box (net outflow, divergence) or a paddle wheel
-(circulation, curl) in it. With `drag` the lecturer moves the probe with the mouse, by a click on the plate, or with the arrow keys.
-`CurlScan.vue` adds a graph on the same axis, and `LoopToPoint.vue` shrinks a loop to a point. The scenes, with their exact fields, are in
-`utils/fieldScenes.ts`; the drawing code, on three.js, is in `utils/field3d.ts`. After a change to a
-scene, build the deck, serve it, and run `node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3`: it makes a still
-image of every state, for light and for dark slides.
-
-A phone has little graphics memory, and shows a white box when a page asks for too much. `utils/liveStage.ts` therefore starts only the
-figure of the open slide, and removes it when the slide closes. The still image stands behind it: it shows until the figure is ready, in the
-PDF, in a browser without WebGL, and after the browser has taken the memory back. Test a change at phone size and in dark mode.
-
-`utils/textZoom.ts` (started in `setup/main.ts`, for all decks) removes the text enlargement of Android apps. They multiply every font size by
-the font size of the phone settings, and the text then no longer fits the slide.
-
 ## Videos on the course site
 
 The MP4s for the course site are on the branch `course-videos`, in `videos/<folder>/<name>.mp4`, so that `main` stays small.
@@ -226,3 +210,19 @@ The slides that gave the time for this are after the closing slide, and all of i
    and `scripts/extract-captions.py`) and generate posters (`--posters`) and captions.
 4. Add `dev:lN`, `build:lN` and `export:lN` scripts to `package.json`, and link the deck in
    `site/index.html`.
+
+## Live 3D fields (Lecture 3)
+
+`components/FieldProbe.vue` shows a calculated field on a plate, with a small box (net outflow, divergence) or a paddle wheel
+(circulation, curl) in it. With `drag` the lecturer moves the probe with the mouse, by a click on the plate, or with the arrow keys.
+`CurlScan.vue` adds a graph on the same axis, and `LoopToPoint.vue` shrinks a loop to a point. The scenes, with their exact fields, are in
+`utils/fieldScenes.ts`; the drawing code, on three.js, is in `utils/field3d.ts`. After a change to a
+scene, build the deck, serve it, and run `node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3`: it makes a still
+image of every state, for light and for dark slides.
+
+A phone has little graphics memory, and shows a white box when a page asks for too much. `utils/liveStage.ts` therefore starts only the
+figure of the open slide, and removes it when the slide closes. The still image stands behind it: it shows until the figure is ready, in the
+PDF, in a browser without WebGL, and after the browser has taken the memory back. Test a change at phone size and in dark mode.
+
+`utils/textZoom.ts` (started in `setup/main.ts`, for all decks) removes the text enlargement of Android apps. They multiply every font size by
+the font size of the phone settings, and the text then no longer fits the slide.
