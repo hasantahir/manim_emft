@@ -15,7 +15,7 @@ Manim and Blender animations of this repository.
 | Lecture 6: Reflection and shielding | `lecture6.md` | 28 | 2 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 18 | 0 | `t1` |
 | Lecture 7: Boundary value problems | `lecture7.md` | 32 | 2 | `l7` |
-| Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
+| Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 25 | 4 | `t3` |
 | Lecture 8: Smith chart and matching | `lecture8.md` | 27 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 16 | 1 | `t2` |
 | Lecture 9: Antennas I, current to radiation | `lecture9.md` | 30 | 2 | `l9` |
@@ -254,7 +254,8 @@ The slides that gave the time for this are after the closing slide, and all of i
 scene, build the deck, serve it, and run `node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3`: it makes a still
 image of every state, for light and for dark slides. Names after the folder (`... lecture3 meters helix`) make only those.
 
-`components/LiveFigure.vue` shows all other figures. Each lecture has its own set in `utils/live/lectureN.ts` and its own component, so
+`components/LiveFigure.vue` shows all other figures. Each lecture has its own set in `utils/live/lectureN.ts` and its own component, and
+each tutorial has `utils/live/tutorialN.ts` and `LiveT1.vue` to `LiveT6.vue`, so
 `<Live4 name="fronts" :step="$clicks" :height="365" alt="..." />` shows the figure `fronts` of Lecture 4 in the state of the current click.
 An entry has a view, a `make` function that draws the figure from the formula, and in most cases a dial: `step` sets the dial with the
 clicks of the slide, and the slider below the figure lets the lecturer set any value. `utils/live/kit.ts` has the parts (wires, arrows, boxes,
@@ -266,6 +267,7 @@ Rules for a new figure:
 - The question comes first: `step` 0 and the text of the dial must not show the answer of a poll.
 - List the still images of each state in the entry, with the full path in one string: `scripts/prune_media.py` deletes a picture whose
   path is not in the code. `paper` is the state for print. Then make the images with `scripts/field-stills.mjs`.
+- Use `calm(c)` of the kit for large gold areas: the gold of the lines is too bright for them on a dark slide.
 - No `fetch`, no web worker, no script or font from a web address: students also open the slides from a folder, without internet.
 - Put the longer algebra on a slide "Derivation: ..." after the closing slide, and only the result on the slide with the figure.
 

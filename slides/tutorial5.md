@@ -246,7 +246,7 @@ Both boards are to the same scale. The lines are calculated for thin conductors,
 ---
 part: 1
 glow: left
-clicks: 1
+clicks: 2
 class: task
 ---
 
@@ -254,31 +254,27 @@ class: task
 
 # Emission of the three boards
 
-<div class="grid grid-cols-[1fr_1.35fr] gap-10 mt-4 items-start">
+<div class="grid grid-cols-[500px_minmax(0,1fr)] gap-8 mt-3 items-start">
+<LiveT5 name="loop" :step="$clicks" :height="345" alt="A track and its return current, side by side, with opposite currents and blue arrows of H around them. A bar shows the emission against the limit of 40 decibel microvolts per metre. At 10 millimetres the arrows are long and the bar is above the limit, at 50. At 1.6 millimetres most of the arrows are gone and the bar is at 34. At 0.2 millimetres the bar is at 16." />
 <div>
 
-The field is proportional to the distance between the track and its return.
+The field is proportional to the distance between the track and its return:
 
-| Distance | Field in dB |
-|---|---|
-| 2 times smaller | 6 dB lower |
-| 6 times smaller | 16 dB lower |
-| 8 times smaller | 18 dB lower |
+- 6 times closer: 16 dB lower
+- 8 times closer: 18 dB lower
 
-The limit is **40 dB$\mu$V/m**, which is a field of 100 $\mu$V/m measured 3 m away (Lecture&nbsp;1).
+**Complete the other two rows.** The limit is 40 dBµV/m at a distance of 3 m.
+
+<div class="text-[15px] mt-3">
+
+| Board | Distance | <span style="white-space: nowrap">dB$\mu$V/m</span> | Limit |
+|---|---|---|---|
+| <span style="white-space: nowrap">1 layer</span> | <span style="white-space: nowrap">10 mm</span> | 50 | <span style="white-space: nowrap">10 above</span> |
+| <span style="white-space: nowrap">2 layers</span> | <span style="white-space: nowrap">1.6 mm</span> | <span v-click="1" style="white-space: nowrap">50 − 16 = 34</span> | <span v-click="1" style="white-space: nowrap">6 below</span> |
+| <span style="white-space: nowrap">4 layers</span> | <span style="white-space: nowrap">0.2 mm</span> | <span v-click="2" style="white-space: nowrap">34 − 18 = 16</span> | <span v-click="2" style="white-space: nowrap">24 below</span> |
 
 </div>
-<div>
-
-The first row is done. **Complete the other two rows.**
-
-| Board | Distance | <span style="white-space: nowrap">Field, dB$\mu$V/m</span> | <span style="white-space: nowrap">Against the limit</span> |
-|---|---|---|---|
-| One layer | 10 mm | 50 | 10 dB above |
-| Two layers | 1.6 mm | <span v-click="1">50 − 16 = 34</span> | <span v-click="1">6 dB below</span> |
-| Four layers | 0.2 mm | <span v-click="1">34 − 18 = 16</span> | <span v-click="1">24 dB below</span> |
-
-<div v-click="1" class="say small" mt-4>
+<div v-click="2" class="say small" mt-3>
 
 The circuit and its current did not change. **Only the way back moved closer.**
 
@@ -287,7 +283,9 @@ The circuit and its current did not change. **Only the way back moved closer.**
 </div>
 
 <!--
-Clock 0:19 to 0:26. Two minutes on the table, one with a neighbour, then reveal. dB in one line: every 6 dB is a factor of 2 in the field, every 20 dB is a factor of 10.
+Clock 0:19 to 0:26. Two minutes on the table, one with a neighbour, then reveal one row with each click.
+The figure: the blue arrows are the magnetic field of the two opposite currents, seen along the track. Before the first click ask what happens to the arrows when the return moves closer. The two fields then cancel almost everywhere. The bar is the emission at 3 m. The figure draws the return beside the track, as on the one-layer board; on the other two boards it is below the track, which makes no difference to the cancellation.
+The limit of 40 dBuV/m is a field of 100 microvolts per metre (Lecture 1). dB in one line: every 6 dB is a factor of 2 in the field, every 20 dB is a factor of 10.
 10/1.6 is 6.25, which is 15.9 dB; 1.6/0.2 is 8, which is 18.1 dB.
 Where 50 comes from, for a student who asks: the 15 cm trace of Lecture 9 gives 90 dBuV/m with 10 mA at 100 MHz. The harmonic here is 5 mA, half as much, so 84 dBuV/m. The return current multiplies the field by ks = 2 pi s / lambda, which is 0.021 for s = 10 mm, or 34 dB lower.
 The limit is CISPR 32 Class B, 40 dBuV/m at 3 m from 30 to 230 MHz, as in the lectures.
@@ -310,11 +308,12 @@ Section slide, a few seconds.
 ---
 part: 2
 glow: right
-clicks: 1
+clicks: 2
 ---
 
 # A gap in the ground plane
 
+<div v-if="$nav.isPrintMode || $clicks < 2">
 <div class="relative mt-1" style="height: 285px">
 <div v-click.hide="1" class="absolute inset-0">
 
@@ -340,12 +339,25 @@ It flows around the gap, like traffic around a closed road, and the loop becomes
 
 </div>
 </div>
+</div>
+<div v-else class="grid grid-cols-[560px_minmax(0,1fr)] gap-9 mt-1 items-center">
+<LiveT5 name="gap" :step="0" :height="385" alt="Part of the board from above: the clock track, and ten lines of return current in the ground plane below it. The slider sets the length of a gap in the plane from 0 to 55 millimetres. The lines go around both ends of the gap, and the longer the gap, the longer the detour." />
+<div>
+
+**How long may the gap be?** Move the slider and follow the lines.
+
+The detour leaves a small voltage between the two halves of the plane. The halves act as the two arms of an antenna, and an attached cable makes one arm longer.
+
+A short gap, such as the hole around a via, does little harm. **A long gap below a fast track does.**
+
+</div>
+</div>
 
 <!--
 Clock 0:26 to 0:30. Let students draw the path in the air or on paper before the click. The track crosses the gap on the top layer without any trouble; only the way back is broken. Lecture 7 calls the gap a slot.
 The pictures show the return current calculated for the KiCad boards of this tutorial at 100 MHz. Each line carries one tenth of the current; the board is drawn only at its two ends, and its thickness is exaggerated.
 Experiment: Britt, Hockanson, Sha, Drewniak, Hubing and Van Doren, IEEE EMC Symposium 1997: about 31 dB more common-mode current on a cable joined to the board, 5 to 50 MHz. The two halves of the plane act as the two arms of an antenna, and the cable makes one arm longer (Lecture 10).
-If asked for a number: the gap adds about 7 nH to the way back, so 5 mA at 100 MHz leaves 22 mV between the two halves.
+Second click: the same calculation with a slider for the length of the gap. Each line carries one tenth of the current. At 5 mm only the lines beside the track move, and the voltage is 1 mV. At 55 mm the gap reaches almost across the board, and the voltage is 22 mV: the gap adds about 7 nH to the way back, and the current is 5 mA at 100 MHz.
 -->
 
 ---

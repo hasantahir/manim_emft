@@ -216,7 +216,8 @@ class: task
 
 # Clock frequency from the harmonics
 
-<div class="grid grid-cols-2 gap-10 mt-6">
+<div class="grid grid-cols-[510px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT6 name="comb" :step="$clicks" :height="345" alt="A frequency axis from 0 to 200 megahertz with three transparent walls at 125, 150 and 175 megahertz. A row of bars shows the harmonics of a clock at 40 megahertz; none of them stands on a wall. After the click the clock is at 25 megahertz, and its harmonics 5, 6 and 7 stand on the three walls." />
 <div>
 
 Three of the narrow lines were seen at **125, 150 and 175 MHz**.
@@ -225,22 +226,21 @@ Three of the narrow lines were seen at **125, 150 and 175 MHz**.
 2. Which harmonic is the 150 MHz line?
 3. What would you measure next, to test your answer?
 
+<div v-click="1" class="mt-4">
+
+**1.** The lines are 25 MHz apart, and each is a multiple of 25: a **25 MHz clock** fits.
+
+**2.** $150 = 6\times 25$: the **6th harmonic**
+
+**3.** Look for the other harmonics, such as 50, 75 and 100 MHz.
+
 </div>
-<div v-click="1">
-
-The lines are 25 MHz apart:
-
-$$125 = 5\times 25,\quad 150 = 6\times 25,\quad 175 = 7\times 25$$
-
-A **25 MHz clock** fits, and 150 MHz is its **6th harmonic**.
-
-**Test:** look for the other harmonics, such as 50, 75 and 100 MHz.
-
 </div>
 </div>
 
 <!--
-Clock 0:08 to 0:11. The 2023 paper proposes the 25 MHz clock. It is still a hypothesis: in 2024 nothing was found at 50 or 75 MHz above 10 Jy, and 25 MHz itself could not be tested because of interference on the ground. The sixth harmonic is even, so the waveform would not be an exact square wave.
+Clock 0:08 to 0:11. The bars are the harmonics of one clock, and the lines on the floor show where each harmonic goes when the clock changes. Let a student move the slider until all three walls are hit. Clocks at 12.5 MHz and other fractions of 25 MHz hit them too, so the question asks for the highest one. The heights of the bars have no meaning.
+The 2023 paper proposes the 25 MHz clock. It is still a hypothesis: in 2024 nothing was found at 50 or 75 MHz above 10 Jy, and 25 MHz itself could not be tested because of interference on the ground. The sixth harmonic is even, so the waveform would not be an exact square wave.
 If asked about the other two lines: 143.05 MHz is a French radar reflected by the satellites, and 135 MHz is unexplained.
 -->
 
@@ -291,40 +291,31 @@ class: task
 
 # Field of one satellite at the telescope
 
-<div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-3">
+<div class="grid grid-cols-[510px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT6 name="distance" :step="$clicks" :height="345" alt="A ramp that falls by 20 decibels for each factor of ten in distance. A satellite stands at its upper end, 10 metres and 30 decibel microvolts per metre. After the click it has moved down to 550 kilometres and minus 65, just below a horizontal plane at minus 62, the limit of the telescope." />
 <div>
-
-<img :src="'figures/tutorial6/two-distances.svg'" class="fig" style="height: 165px" alt="Left: an emissions test, with an antenna 10 metres from a product and a limit of 30 decibel microvolts per metre in 120 kilohertz. Right: the same emission from a satellite 550 kilometres above a radio telescope, 55,000 times further away.">
 
 Suppose a satellite just meets the household limit: 30 dBµV/m at 10 m.
 
 1. It orbits 550 km up. By how many dB is its field weaker at the telescope than at 10 m?
-2. What is its field at the telescope, in dBµV/m?
-3. Is that below the telescope's $-62$ dBµV/m?
+2. What is its field at the telescope?
+3. Is that below the telescope's limit of $-62$ dBµV/m?
 
-</div>
-<div v-click="1" class="mt-6">
+<div v-click="1" class="mt-3">
 
-**1.** Rule 1, for 10 m to 550 000 m:
+**1.** $20\log_{10}\dfrac{550\,000}{10} = 95$ dB
 
-$$20\log_{10}\frac{550\,000}{10} = 95\ \text{dB}$$
+**2.** $30 - 95 = -65$ dB$\mu$V/m
 
-**2.** Subtract:
-
-$$30 - 95 = -65\ \text{dB}\mu\text{V/m}$$
-
-**3.** Yes, by about 2 dB.
-
-<div class="say small">
-
-One satellite that meets the household limit does no harm.
+**3.** Yes, by about 2 dB. One satellite that meets the household limit does no harm.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:13 to 0:18. Unrounded: 94.8 dB, -64.8 dB(uV/m), and 2.4 dB below the threshold of -62.4. Assumptions: the satellite radiates equally in all directions and its emission is steady. In the astronomers' unit it gives 0.73 Jy against 1.26 Jy.
+Clock 0:13 to 0:18. The ramp: each factor of ten in distance is one step of 20 dB. From 10 m to 100 km there are four such steps, 80 dB; the last part, from 100 to 550 km, adds 15 dB. The satellite passes below the plane at about 420 km.
+Unrounded: 94.8 dB, -64.8 dB(uV/m), and 2.4 dB below the threshold of -62.4. Assumptions: the satellite radiates equally in all directions and its emission is steady. In the astronomers' unit it gives 0.73 Jy against 1.26 Jy.
 Extension for a fast pair: the same product 10 m from the telescope would be 30 + 62 = 92 dB too strong. In free space it would have to be about 400 km away. On the ground, hills and the curve of the Earth block the path long before that; a satellite always has a clear path from above. Near the SKA-Low antennas some equipment must radiate over 100 dB less than commercial limits allow (Bassa et al. 2024).
 -->
 
@@ -350,15 +341,16 @@ class: task
 
 # Total level of 4,408 satellites
 
-<div class="say small" mt-4 mr-32>
+<div class="grid grid-cols-[450px_minmax(0,1fr)] gap-10 mt-2 items-start">
+<LiveT6 name="sky" :step="$clicks" :height="400" alt="The Earth with 4,408 satellites round it and a telescope at the top. After the click a small disc shows the horizon of the telescope, and only the satellites above it, about 175, are gold." />
+<div>
 
 A constellation has 4,408 satellites. Each one, when overhead, is about 2 dB **below** the telescope's limit. Where is the total?
 
+<div class="mt-4">
+<Predict :mono="false" :options="['Below the limit', 'About 11 dB above', 'About 34 dB above']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
-
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['Below it: every satellite passes', 'About 11 dB above it', 'About 34 dB above it']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
+<div v-click="1" class="mt-5">
 
 **About 11 dB above.** The powers add, but not 4,408 times: most satellites are below the horizon, and those near the horizon are far away.
 
@@ -366,9 +358,11 @@ A test on one product cannot show this.
 
 </div>
 </div>
+</div>
 
 <!--
-Clock 0:18 to 0:20. The third option is 10 log10(4408) = 36 dB, less the 2.4 dB margin: it assumes every satellite is overhead at once. The next two slides find the answer. 4,408 is the size of the first phase of Starlink, the case simulated in the 2023 paper.
+Clock 0:18 to 0:20. The Earth and the orbits are to scale; the satellites are enlarged and move 95 times faster than in reality. After the click the number above the horizon is counted live. It changes by about 13 up and down; the mean is 175.
+The third option is 10 log10(4408) = 36 dB, less the 2.4 dB margin: it assumes every satellite is overhead at once. The next two slides find the answer. 4,408 is the size of the first phase of Starlink, the case simulated in the 2023 paper.
 -->
 
 ---
@@ -401,23 +395,24 @@ glow: right
 
 # Satellites above the horizon
 
-<img :src="'figures/tutorial6/visible-cap.svg'" class="fig mt-1" style="height: 175px" alt="Drawn to scale: the curved Earth with a telescope at the top and satellites in orbit 550 kilometres above it. The overhead satellite is 550 kilometres away and those on the horizon are 2,700 kilometres away. Others are below the horizon.">
-
-<div class="grid grid-cols-2 gap-10 mt-4">
+<div class="grid grid-cols-[600px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT6 name="cap" :step="0" :height="385" alt="The sky over the telescope, to scale. Satellites move 550 kilometres above the curved ground. Thin lines join the telescope to every satellite above its horizon, which is 2,700 kilometres away. The slider sets the number of satellites; for 4,408 there are 175 in view, which give the same power as 24 overhead, 11 decibels above the limit." />
 <div>
 
 **Most are below the horizon.** Only about 4% are in view at any time: **175 of 4,408**.
 
-</div>
-<div>
-
 **Most of those are far away.** Near the horizon a satellite is 2,700 km away, not 550 km. Together, the 175 give the same power as **24 directly overhead**.
 
+<div class="try mt-5" text-base>
+
+**Move the slider:** how many satellites may there be before the total passes the limit?
+
+</div>
 </div>
 </div>
 
 <!--
-Clock 0:21 to 0:23. The figure is to scale. For those who want the calculation: the fraction in view is the area of a spherical cap divided by the area of the sphere, h/(2(R+h)) = 4%. Weighting each satellite by 1/d^2 gives N h^2 ln[((R+h)^2 - R^2)/h^2] / (4R(R+h)) = 24.1.
+Clock 0:21 to 0:23. The figure is to scale; only the satellites are enlarged, and the near ones are drawn larger because they give more power. The label compares the mean total with the limit. Answer to the question: about 320 satellites. Ten times more satellites always add 10 dB. For those who want the calculation: the fraction in view is the area of a spherical cap divided by the area of the sphere, h/(2(R+h)) = 4%. Weighting each satellite by 1/d^2 gives N h^2 ln[((R+h)^2 - R^2)/h^2] / (4R(R+h)) = 24.1.
 Real orbits are not spread evenly. An inclination of 53 degrees crowds the satellites near 53 degrees latitude, close to Glasgow (56 N); for a telescope there the total is 2 dB higher.
 -->
 

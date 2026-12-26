@@ -106,7 +106,8 @@ class: task
 
 # Board and chip materials at 1 GHz
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[460px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="materials" :step="$clicks" :height="350" alt="A 1 GHz wave in air, with a wavelength of 30 centimetres. After the click the same wave runs through a block of glass-epoxy, where its wavelength is 13.8 centimetres, and through a block of silicon, where it is 8.7 centimetres." />
 <div>
 
 Find $\eta$, $\beta$, $u_p$ and $\lambda$ for a uniform plane wave at 1 GHz in
@@ -114,24 +115,29 @@ Find $\eta$, $\beta$, $u_p$ and $\lambda$ for a uniform plane wave at 1 GHz in
 1. glass-epoxy ($\varepsilon_r = 4.7$, $\mu_r = 1$), used for printed circuit boards,
 2. silicon ($\varepsilon_r = 12$, $\mu_r = 1$), used for integrated circuits.
 
+<div v-click="1" class="compact mt-4">
+
+| | Glass-epoxy | Silicon |
+|---|---|---|
+| $\eta$ | $173.9\ \Omega$ | $109\ \Omega$ |
+| $\beta$ | $45.41$ rad/m | $72.55$ rad/m |
+| $u_p$ | $1.38\times10^8$ m/s | $8.66\times10^7$ m/s |
+| $\lambda$ | $13.8$ cm | $8.66$ cm |
+
+<div class="say small mt-3">
+
+$\eta$, $u_p$ and $\lambda$ divide by $\sqrt{\varepsilon_r}$, and $\beta$ multiplies by it.
+
 </div>
-<div v-click="1" class="compact mt-8">
-
-| | $\eta$ ($\Omega$) | $\beta$ (rad/m) | $u_p$ (m/s) | $\lambda$ |
-|---|---|---|---|---|
-| Glass-epoxy | 173.9 | 45.41 | $1.38\times10^8$ | 13.8 cm |
-| Silicon | 109 | 72.55 | $8.66\times10^7$ | 8.66 cm |
-
-<div class="say small mt-4">
-
-Each quantity scales with $\sqrt{\varepsilon_r}$: $\eta$ and $u_p$ divide by it, $\beta$ multiplies by it. A 1 GHz signal on a board has a wavelength of only 14 cm.
-
 </div>
 </div>
 </div>
 
 <!--
 Clock 0:02 to 0:06.
+The figure: before the click only the wave in air runs. Ask in which block the wave will be shorter, and by how much. The click sends the same frequency through both blocks. All three lanes have the same scale, 30 cm from end to end.
+With the slider: at 2.5 GHz the wavelength in silicon is 3.5 cm, the size of a large chip package.
+A 1 GHz signal on a board has a wavelength of only 14 cm.
 -->
 
 ---
@@ -145,30 +151,35 @@ class: task
 
 # Phasor and time-domain forms
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[480px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="forward" :step="$clicks" :height="335" alt="A wave travels along z in silicon, with red arrows of E along x. After the click blue arrows of H along y appear, in phase with E, and two larger arrows compare the field at z = 0 with the field at a distance z. At a quarter of a wavelength, 2.2 centimetres, it is 90 degrees behind." />
 <div>
 
-Write the phasor and time-domain forms of <span class="efield">$\vec{E}$</span> and <span class="hfield">$\vec{H}$</span> for a 1 GHz uniform plane wave travelling in the $+z$ direction in a large block of silicon, with $\vec{E}$ along $x$ and amplitude $E_m^+$.
+A 1 GHz uniform plane wave travels in the $+z$ direction in a large block of silicon, with <span class="efield">$\vec{E}$</span> along $x$ and amplitude $E_m^+$.
 
-</div>
-<div v-click="1">
+Write the phasor and time-domain forms of <span class="efield">$\vec{E}$</span> and <span class="hfield">$\vec{H}$</span>.
 
-$$\tilde{E}_x = E_m^+\,e^{-j72.55z}\ \text{V/m},\qquad \tilde{H}_y = \frac{E_m^+}{109}\,e^{-j72.55z}\ \text{A/m}$$
+<div v-click="1" class="mt-3 text-[15px]">
 
-$$E_x = E_m^+\cos(6.28\times10^9\,t - 72.55z)\ \text{V/m}$$
+$$\tilde{E}_x = E_m^+\,e^{-j72.55z},\qquad \tilde{H}_y = \frac{E_m^+}{109}\,e^{-j72.55z}$$
 
-$$H_y = \frac{E_m^+}{109}\cos(6.28\times10^9\,t - 72.55z)\ \text{A/m}$$
+$$E_x = E_m^+\cos(6.28\times10^9\,t - 72.55z)$$
+
+$$H_y = \frac{E_m^+}{109}\cos(6.28\times10^9\,t - 72.55z)$$
 
 <div class="say small">
 
-$\vec{E}\times\vec{H}$ is along $\hat{x}\times\hat{y} = \hat{z}$, the direction of travel.
+$\vec{E}\times\vec{H}$ is along $\hat{x}\times\hat{y} = \hat{z}$, the direction of travel. Units: V/m and A/m.
 
+</div>
 </div>
 </div>
 </div>
 
 <!--
 Clock 0:06 to 0:09.
+Before the click, ask for the direction of H: let every student hold up the right hand, turn the fingers from E to H, and point the thumb along z.
+After the click the two large arrows compare E at z = 0 and at the distance z of the slider. Move it: the phase is 72.55 z, a quarter period after 2.2 cm. This is what e^(-j72.55z) says.
 -->
 
 ---
@@ -182,21 +193,21 @@ class: task
 
 # A backward wave in Teflon
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[480px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="backward" :step="$clicks" :height="335" alt="A wave travels along minus z, with red arrows of E along x. After the click blue arrows of H appear. They point along minus y when E points along plus x, so that E cross H points along minus z. At 104 metres the field is 90 degrees ahead of the field at z = 0." />
 <div>
 
 A 500 kHz uniform plane wave travels in Teflon ($\varepsilon_r = 2.1$, $\mu_r = 1$). <span class="efield">$\vec{E}$</span> is along $x$, but the wave travels in the **$-z$** direction.
 
 Find $\eta$, $\beta$, $u_p$ and $\lambda$, and write $E_x$ and $H_y$ in the time domain.
 
-</div>
-<div v-click="1">
+<div v-click="1" class="mt-3 text-[15px]">
 
-$\eta = 260\ \Omega$, $\beta = 1.52\times10^{-2}$ rad/m, $u_p = 2.07\times10^8$ m/s, $\lambda = 414$ m
+$\eta = 260\ \Omega$, $\ \beta = 0.0152$ rad/m,<br>$u_p = 2.07\times10^8$ m/s, $\ \lambda = 414$ m
 
-$$E_x = E_m^-\cos(3.14\times10^6\,t + 1.52\times10^{-2}z)\ \text{V/m}$$
+$$E_x = E_m^-\cos(3.14\times10^6\,t + 0.0152z)$$
 
-$$H_y = -\frac{E_m^-}{260}\cos(3.14\times10^6\,t + 1.52\times10^{-2}z)\ \text{A/m}$$
+$$H_y = -\frac{E_m^-}{260}\cos(3.14\times10^6\,t + 0.0152z)$$
 
 <div class="say small">
 
@@ -205,9 +216,11 @@ The minus sign on $H_y$ makes $\vec{E}\times\vec{H}$ point along $-z$.
 </div>
 </div>
 </div>
+</div>
 
 <!--
-Clock 0:09 to 0:14. Check the sign of H with the right hand.
+Clock 0:09 to 0:14. Check the sign of H with the right hand, before the click.
+Compare with the last slide: E is the same, the direction of travel is reversed, so H is reversed. With the slider, the field at z is now ahead of the field at z = 0, hence the plus sign in cos(wt + beta z). The wave arrives at z first.
 -->
 
 ---
@@ -226,7 +239,7 @@ Section slide, a few seconds.
 ---
 part: 2
 glow: right
-clicks: 1
+clicks: 2
 class: task
 ---
 
@@ -234,43 +247,45 @@ class: task
 
 # Copper and seawater at 1 MHz
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[480px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="conductor" :step="$clicks" :height="335" alt="A wave enters a good conductor. E and H become smaller so fast that almost nothing is left after half a wavelength, and H is 45 degrees behind E. A marker shows the skin depth. After the first click the wavelength for copper is shown, 0.42 millimetres. After the second click it is 1.58 metres for seawater, and the picture has not changed." />
 <div>
 
-Find the intrinsic impedance, the velocity of propagation and the wavelength at 1 MHz in
+Find $\eta$, $u_p$ and $\lambda$ at 1 MHz in
 
-1. copper ($\sigma = 5.8\times10^7$ S/m, $\varepsilon_r = 1$, $\mu_r = 1$),
-2. seawater ($\sigma = 4$ S/m, $\varepsilon_r = 81$, $\mu_r = 1$).
+1. copper ($\sigma = 5.8\times10^7$ S/m, $\varepsilon_r = 1$),
+2. seawater ($\sigma = 4$ S/m, $\varepsilon_r = 81$).
 
-Check the class of each medium first.
+Both have $\mu_r = 1$. First check the class of medium.
+
+<div v-click="1" class="mt-3">
+
+**Copper:** $\sigma/\omega\varepsilon \approx 10^{12}$, a good conductor.<br>$\eta = 3.69\times10^{-4}\angle45^\circ\ \Omega$, $u_p = 415$ m/s, <span class="whitespace-nowrap">$\lambda = 0.415$ mm</span>
 
 </div>
-<div v-click="1">
+<div v-click="2" class="mt-3">
 
-Copper: $\sigma/\omega\varepsilon \approx 10^{12}$, a good conductor.
+**Seawater:** $\sigma/\omega\varepsilon \approx 890$, a good conductor too.<br>$\eta = 1.4\angle45^\circ\ \Omega$, $u_p = 1.58\times10^6$ m/s, <span class="whitespace-nowrap">$\lambda = 1.58$ m</span>
 
-$\eta = 3.69\times10^{-4}\angle45^\circ\ \Omega$, $u_p = 416$ m/s, $\lambda = 4.16\times10^{-4}$ m
+<div class="say small mt-2">
 
-Seawater: $\sigma/\omega\varepsilon \approx 890$, also a good conductor.
+Measured in skin depths, both waves are the same.
 
-$\eta = 1.4\angle45^\circ\ \Omega$, $u_p = 1.58\times10^6$ m/s, $\lambda = 1.58$ m
-
-<div class="say small">
-
-For comparison, the speed in air is $3\times10^8$ m/s. The wave is much slower inside a conductor.
-
+</div>
 </div>
 </div>
 </div>
 
 <!--
 Clock 0:14 to 0:19.
+The figure: the first click gives the values for copper, the second those for seawater. The length of the wave changes by a factor of 3800 and the picture stays the same, because in every good conductor gamma = (1 + j)/delta: lambda = 2 pi delta, and H is 45 degrees behind E.
+Ask before the second click: what will change in the picture? Only the scale.
 -->
 
 ---
 part: 2
 glow: left
-clicks: 1
+clicks: 3
 class: task
 ---
 
@@ -278,25 +293,22 @@ class: task
 
 # Aluminium wall at three frequencies
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[500px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="wall" :step="$clicks" :height="335" alt="A block of 1 millimetre of aluminium. After each click gold arrows show the current in it: at 50 Hz it fills the whole thickness, at 1 kHz it falls to two thirds at the back, and at 1 MHz it flows only in a thin layer at the front." />
 <div>
 
-An enclosure wall is 1 mm of aluminium ($\sigma = 3.82\times10^7$ S/m, $\mu_r = 1$). Find the skin depth and the absorption loss $A$ at
+An enclosure wall is 1 mm of aluminium, with $\sigma = 3.82\times10^7$ S/m and $\mu_r = 1$. Find the skin depth and the absorption loss $A$ at three frequencies.
 
-1. 50 Hz,
-2. 1 kHz,
-3. 1 MHz.
-
-</div>
-<div v-click="1" class="compact mt-8">
+<div class="compact mt-6">
 
 | $f$ | $\delta$ | $t/\delta$ | $A$ (dB) |
 |---|---|---|---|
-| 50 Hz | 11.5 mm | 0.087 | 0.75 |
-| 1 kHz | 2.58 mm | 0.39 | 3.4 |
-| 1 MHz | 81.5 $\mu$m | 12.3 | 107 |
+| 50 Hz | <span v-click="1">11.5 mm</span> | <span v-click="1">0.087</span> | <span v-click="1">0.75</span> |
+| 1 kHz | <span v-click="2">2.58 mm</span> | <span v-click="2">0.39</span> | <span v-click="2">3.4</span> |
+| 1 MHz | <span v-click="3">81.5 $\mu$m</span> | <span v-click="3">12.3</span> | <span v-click="3">107</span> |
 
-<div class="say small mt-4">
+</div>
+<div v-click="3" class="say small mt-4">
 
 The same wall is transparent to mains-frequency fields and nearly opaque at 1 MHz. Compare the thickness of a wall with the skin depth.
 
@@ -306,6 +318,7 @@ The same wall is transparent to mains-frequency fields and nearly opaque at 1 MH
 
 <!--
 Clock 0:19 to 0:23.
+One click for each frequency. Ask for a sketch of the current in the wall before each click. This is the figure of Lecture 5, with the conductivity of this tutorial.
 -->
 
 ---
@@ -319,7 +332,8 @@ class: task
 
 # Water at 3 GHz
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[480px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="water" :step="$clicks" :height="335" alt="A wave at 3 GHz enters water and becomes smaller with depth. A gold frame stands where 37 percent of the field is left. After the click its depth is given: 2.3 centimetres, a loss of 1 neper or 9 decibels." />
 <div>
 
 Distilled water at 3 GHz has $\varepsilon_r = 76.7$ and $\tan\theta = 0.157$.
@@ -328,27 +342,25 @@ Distilled water at 3 GHz has $\varepsilon_r = 76.7$ and $\tan\theta = 0.157$.
 2. Estimate $\alpha$ using $\alpha \approx \tfrac{1}{2}\beta\tan\theta$.
 3. Over what distance does the field fall to $1/e$? How many dB per centimetre is that?
 
+<div v-click="1" class="mt-3">
+
+**1.** $0.01 < 0.157 < 100$: a lossy medium.
+
+**2.** $\beta = 551$ rad/m, so $\alpha \approx \tfrac{1}{2}(551)(0.157) = 43$ Np/m, within $0.5\%$ of the exact value
+
+**3.** $1/\alpha = 2.3$ cm, and $8.686\,\alpha = 3.7$ dB/cm
+
+<div class="say small mt-2">
+
+A microwave oven, at 2.45 GHz, heats the outer few centimetres of food.
+
 </div>
-<div v-click="1">
-
-$0.01 < 0.157 < 100$: a lossy medium, though still dielectric-like.
-
-$\beta = \omega\sqrt{\mu_0\varepsilon} = 551$ rad/m, so $\alpha \approx \tfrac{1}{2}(551)(0.157) = 43$ Np/m
-
-The exact formula gives $43.1$ Np/m: the estimate is within $0.5\%$.
-
-$1/\alpha = 2.3$ cm, and $8.686\,\alpha = 3.7$ dB/cm
-
-<div class="say small">
-
-This is why microwave ovens, at a nearby 2.45 GHz, heat the outer few centimetres of food.
-
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:23 to 0:27. Data from the standard table of dielectric constants and loss tangents (distilled water, 3 GHz).
+Clock 0:23 to 0:27. The gold frame stands where 37 percent of the field is left; its depth is the answer to question 3. After the click, move it with the slider: every further 2.3 cm multiplies the field by 0.37 again, and each centimetre costs 3.7 dB. The exact formula gives 43.1 Np/m. Data from the standard table of dielectric constants and loss tangents (distilled water, 3 GHz).
 -->
 
 ---
@@ -375,7 +387,8 @@ class: task
 
 # 1 MHz wave on seawater
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[470px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="sea" :step="$clicks" :height="350" alt="A wave in air travels down to the surface of the sea. After the click the reflected wave is shown, as large as the incident one, with the opposite sign at the surface: 99 percent of the power. One percent enters the sea, where the field is so small that it is drawn 100 times larger. It falls to 1/e in 25 centimetres." />
 <div>
 
 A 1 MHz plane wave in air strikes a calm sea at normal incidence. Using $\eta_{\text{sea}} = 1.4\angle45^\circ\ \Omega$ from Problem 4, find
@@ -383,8 +396,7 @@ A 1 MHz plane wave in air strikes a calm sea at normal incidence. Using $\eta_{\
 1. $\Gamma$ and $\tau$,
 2. the fraction of the incident power that enters the sea.
 
-</div>
-<div v-click="1">
+<div v-click="1" class="mt-2">
 
 $$\Gamma = \frac{1.4\angle45^\circ - 377}{1.4\angle45^\circ + 377} = 0.995\angle179.7^\circ$$
 
@@ -392,16 +404,19 @@ $\tau = 1 + \Gamma \approx 7.4\times10^{-3}\angle45^\circ$
 
 Power entering: $1 - |\Gamma|^2 \approx 1\%$
 
-<div class="lab">
+<div class="say small mt-2">
 
-<b>Labs 2 and 3 connection:</b> the exact same algebra $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$ governs a near short circuit on a transmission line: total reflection with a $180^\circ$ phase reversal.
+**Labs 2 and 3:** the same algebra, $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, describes a line with a near short circuit.
 
+</div>
 </div>
 </div>
 </div>
 
 <!--
 Clock 0:27 to 0:35. Combine with the 80 dB depth table from Lecture 5: about 1 percent of the power enters, and then decays within a few metres.
+The figure: above the surface the arrows are to scale with each other; the wavelength is not (300 m in air). Below it the depth is to scale, 1 m is a little less than half of the drawn water, and E is drawn 100 times larger. At the surface the incident and the reflected E cancel almost completely.
+With the slider, ask what a submarine should use. At 10 kHz only 0.1 percent enters, but the skin depth is 2.5 m; at 100 MHz 10 percent enters and is gone after a few centimetres. Low frequencies are used, because the loss in the water counts for every metre and the loss at the surface only once.
 -->
 
 ---
@@ -428,18 +443,16 @@ class: task
 
 # An aluminium enclosure
 
-<div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2">
+<div class="grid grid-cols-[490px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="solid" :step="$clicks" :height="335" alt="A closed box of 1 millimetre of aluminium. A wave with red arrows of E meets its front wall. After the click the level inside is given: 213 decibels below the level outside." />
 <div>
-
-<img :src="'figures/tutorial1/enclosure.svg'" class="fig" style="height: 160px" alt="A box of 1 mm aluminium with a 10 cm slot in its front face, illuminated by a plane wave between 1 MHz and 1 GHz.">
 
 For the 1 mm aluminium wall of Problem 5, at 1 MHz and with a plane wave, find
 
 1. $|\eta_s|$ and $R$,
 2. $SE$ of the solid wall.
 
-</div>
-<div v-click="1">
+<div v-click="1" class="mt-4">
 
 $|\eta_s| = \sqrt{\omega\mu_0/\sigma} = 4.55\times10^{-4}\ \Omega$
 
@@ -449,22 +462,24 @@ $A = 107$ dB (Problem 5), $B \approx 0$
 
 $SE \approx 213$ dB
 
-<div class="say small">
+<div class="say small mt-3">
 
 This value is beyond the range of any instrument. It assumes a wall without openings.
 
 </div>
 </div>
 </div>
+</div>
 
 <!--
 Clock 0:35 to 0:40.
+Before the click, let them guess the order of magnitude: 20, 100 or 200 dB? With the slider: R falls and A grows with the frequency; both are about 107 dB at 1 MHz.
 -->
 
 ---
 part: 4
 glow: left
-clicks: 1
+clicks: 2
 class: task
 ---
 
@@ -472,7 +487,8 @@ class: task
 
 # Enclosure with a ventilation slot
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[490px_1fr] gap-8 mt-2 items-start">
+<LiveT1 name="slot" :step="$clicks" :height="335" alt="The same box with a horizontal slot of 10 centimetres in its front wall, and a wave at 1 GHz. After the first click a wave with 67 percent of the field continues inside the box. After the second click the slot is 1.5 centimetres long and 10 percent of the field is left inside." />
 <div>
 
 The enclosure has a 10 cm ventilation slot.
@@ -481,25 +497,30 @@ The enclosure has a 10 cm ventilation slot.
 2. How long may the slot be for 20 dB at 1 GHz?
 3. Suggest how to keep the airflow.
 
+<div v-click="1" class="mt-3">
+
+**1.** $SE \approx 20\log_{10}\dfrac{30\ \text{cm}}{2(10\ \text{cm})} = 3.5$ dB
+
 </div>
-<div v-click="1">
+<div v-click="2" class="mt-3">
 
-$\lambda = 30$ cm: $SE \approx 20\log_{10}\dfrac{30}{2(10)} = 3.5$ dB
+**2.** For 20 dB: $\lambda/2l = 10$, so $l = 1.5$ cm
 
-For 20 dB: $\lambda/2l = 10$, so $l = 1.5$ cm
+**3.** Many small holes, each under 1.5 cm across. They reduce the $SE$ far less than one long slot.
 
-Replace the slot with an array of small holes, each under 1.5 cm across; many holes reduce the $SE$ somewhat, but far less than one long slot.
+<div class="say small mt-2">
 
-<div class="say small">
+The solid wall gives over 213 dB. The opening sets the shielding.
 
-The solid wall gives 213 dB at 1 MHz and even more at 1 GHz. The slot gives 3.5 dB at 1 GHz, so the opening sets the shielding.
-
+</div>
 </div>
 </div>
 </div>
 
 <!--
 Clock 0:40 to 0:48.
+The box and the wave have the same scale: a wavelength of 30 cm and a slot of 10 cm. E is vertical and the slot horizontal, the worst case. First click: 3.5 dB means that 67 percent of the field is inside. Second click: the slot of question 2. The slider shows every length between 0.5 and 15 cm. At 15 cm, half a wavelength, the wall gives no shielding (Lecture 6).
+The wave inside is drawn without the reflections from the other walls. With them the box has resonances (Lecture 7 and Tutorial 3).
 -->
 
 ---
