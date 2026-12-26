@@ -26,6 +26,13 @@ jobs:
         working-directory: slides
     steps:
       - uses: actions/checkout@v4
+      # The lecture videos (about 200 MB) are on their own branch, so that main stays small.
+      # If this step fails, the site is still built, with still images instead of videos.
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: course-videos
+          path: course-videos
       - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
@@ -38,9 +45,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install marimo==0.26.1 uv numpy matplotlib
-      # Optional: set repository variable VIDEO_BASE_URL (e.g. a GitHub Release
-      # download URL or R2/S3 base URL) in Settings -> Actions -> Variables so
-      # the deployed slides stream all 61 animations online.
+      # Optional: the repository variable VIDEO_BASE_URL (Settings -> Actions -> Variables)
+      # makes the slides stream the videos from another host instead of the course site.
       - run: npm run build:site
         env:
           VITE_VIDEO_BASE_URL: ${{ vars.VIDEO_BASE_URL }}

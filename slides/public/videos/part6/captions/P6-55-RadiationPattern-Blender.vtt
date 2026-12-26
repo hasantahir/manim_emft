@@ -1,13 +1,13 @@
 WEBVTT
 
 00:00:00.500 --> 00:00:04.000
-A short dipole along z: in its E-plane the pattern is sin^2θ, zero along the axis.
+A short dipole along z: in its E-plane the pattern is sin²θ, zero along the axis.
 
 00:00:04.400 --> 00:00:07.900
 In the H-plane, around the axis, it is the same in every direction: a circle.
 
 00:00:08.300 --> 00:00:12.800
-Sweep the E-plane cut round the axis and it fills a doughnut, U ∝ sin^2θ.
+Sweep the E-plane cut round the axis and it fills a doughnut, U ∝ sin²θ.
 
 00:00:13.200 --> 00:00:17.700
 On a decibel polar plot the nulls deepen and the half-power beamwidth reads 90°.

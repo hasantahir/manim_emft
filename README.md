@@ -32,10 +32,10 @@ labs, and design work.
   beside you while working through problems, and print a few copies of the
   [Blank Smith Chart](https://hasantahir.github.io/manim_emft/handouts/smith-chart-blank.pdf)
   with a compass and ruler for Lecture 8 and Tutorial 2.
-- **Revise with the summaries and the transcripts.** Every lecture ends with a
-  summary table and an exam practice question. To search
-  across all 61 animations without replaying videos, open the
-  [Animation Transcripts](https://hasantahir.github.io/manim_emft/handouts/video-transcripts.html).
+- **Revise with the summaries and the videos.** Every lecture ends with a
+  summary table and an exam practice question. All
+  74 videos, each with its transcript, are on the page
+  [Course Videos and Transcripts](https://hasantahir.github.io/manim_emft/handouts/video-transcripts.html).
 - **One colour rule everywhere:** **Red** is always the electric field
   (**E** / **D**); **blue** is always the magnetic field (**B** / **H**).
 

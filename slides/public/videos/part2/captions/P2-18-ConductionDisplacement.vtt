@@ -10,7 +10,7 @@ The conduction term is flat in frequency; the displacement term grows with ω.
 The loss tangent compares them: at low frequency seawater behaves as a conductor.
 
 00:00:10.700 --> 00:00:15.200
-They are equal where omegaε = σ.
+They are equal where ωε = σ.
 
 00:00:15.600 --> 00:00:20.100
 Above that, displacement current dominates and seawater behaves as a lossy dielectric.

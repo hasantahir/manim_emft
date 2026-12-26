@@ -1,16 +1,16 @@
 WEBVTT
 
 00:00:00.500 --> 00:00:03.500
-Lines of D cross an interface at theta_1 = 35° from the normal.
+Lines of D cross an interface at θ_1 = 35° from the normal.
 
 00:00:03.900 --> 00:00:06.900
 Split E into tangential and normal parts at the boundary.
 
 00:00:07.300 --> 00:00:10.300
-The tangential part is kept; the normal part is scaled by varepsilon_1/varepsilon_2.
+The tangential part is kept; the normal part is scaled by ε_1/ε_2.
 
 00:00:10.700 --> 00:00:15.200
-Raise varepsilon_2: the lines bend away from the normal inside the denser medium.
+Raise ε_2: the lines bend away from the normal inside the denser medium.
 
 00:00:15.600 --> 00:00:20.100
-The refraction law for field lines: tantheta_1/ tantheta_2 = varepsilon_1/varepsilon_2.
+The refraction law for field lines: tanθ_1/ tanθ_2 = ε_1/ε_2.
