@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 2
 text: large
-lectureTag: 'ENG3023 · Lecture 2'
 parts: ["Gauss's laws", "Induction between cables", "Displacement current"]
 topics:
   - ["Gauss's laws for the electric and the magnetic field", "shielding of electric and magnetic fields"]
@@ -55,8 +54,6 @@ If time runs short, shorten the comparison of designs. The table is also in the 
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -80,8 +77,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -96,17 +91,13 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Introduction · Poll</div>
-
 # Example: voltage induced in a sensor lead
 
-<div class="grid grid-cols-[1.3fr_1fr] gap-9 mt-4 items-center">
-<div>
-<img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 295px" alt="The motor lead, carrying a current that changes by 20 A in 0.5 microseconds, runs parallel to the sensor lead for 1.5 m at a distance of 5 cm. The sensor lead and its return form a loop 1 cm wide. Blue crosses show the magnetic flux passing into the loop.">
-</div>
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-2 items-center">
+<Live2 name="leads" :step="0" :print="0" bare :height="370" alt="The motor lead carries a current pulse of 20 amperes. The sensor lead and its return form a long narrow loop beside it. Blue arrows show the magnetic field of the motor lead, which passes through the loop. The voltage at the end of the sensor lead is not given." />
 <div>
 
-The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. No component connects the two leads.
+The two leads run side by side for $1.5\ \text{m}$, $5\ \text{cm}$ apart. The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. No component connects the leads.
 
 **Estimate the voltage in the sensor lead: a few**
 
@@ -120,15 +111,14 @@ The motor current changes by $20\ \text{A}$ in $0.5\ \mu\text{s}$. No component 
 Clock 0:01 to 0:03 (2 min).
 Recall from Lecture 1: this is path 3, magnetic coupling, and it is an immunity topic inside our own product.
 Poll by show of hands and write the numbers on the board. Do not click yet; the calculation on the board gives the answer.
-The two leads run side by side because they leave the enclosure at the same place. The sensor signal is 3.3 V.
+The two leads run side by side because they leave the enclosure at the same place. The sensor loop is 1 cm wide, and the sensor signal is 3.3 V.
+In the figure the current pulse repeats slowly. Point at the field in the loop: it is there only while the current flows, and the voltage only while the current changes.
 State the assumption: the motor current returns through the frame of the machine, far from the sensor lead, so only the lead itself counts.
 -->
 
 ---
 glow: left
 ---
-
-<div class="eyebrow">Introduction</div>
 
 # Maxwell's equations in integral form
 
@@ -174,31 +164,35 @@ Section slide, a few seconds. Electric fields from charge, and what a metal shee
 ---
 part: 1
 glow: right
+clicks: 2
 ---
-
-<div class="eyebrow">Gauss's laws</div>
 
 # Gauss's law
 
-<div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-3 items-center">
-<div>
-  <Loop3D src="videos3d/lecture2/gauss-law.mp4" :height="325" alt="A looping 3D view of a positive point charge inside a closed surface drawn as a grey cage. Red electric flux density lines point radially outward and each crosses the surface once, marked by a dot. The surface slowly bends from a sphere into a lumpy shape and back; teal arrows show the outward surface elements dS tilting with it. The flux through it stays Q." />
-</div>
+<div class="grid grid-cols-[540px_1fr] gap-9 mt-1 items-center">
+<Live2 name="gauss" :step="$clicks" :height="350" alt="A positive charge inside a closed spherical surface. Red arrows on the surface show the electric flux density. When the charge moves towards one side of the surface, the arrows near it grow and the others shrink. When the charge is outside, the arrows point in on the near side and out on the other side." />
 <div class="math">
 
 $$\oint_S \vec{D}\cdot d\vec{S} = Q_{\text{enc}}$$
 
-The field falls as $1/r^2$ and the area grows as $r^2$. Their product is the same for **every closed surface** round the charge.
+<div v-click="1" class="mt-4">
 
-With enough symmetry, we can solve for the field.
+**Charge not in the centre:** the field is stronger on one side and weaker on the other. The sum is still $Q$.
 
+</div>
+<div v-click="2" class="mt-4">
+
+**Charge outside:** every line that enters also leaves. The sum is **zero**.
+
+</div>
 </div>
 </div>
 
 <!--
 Clock 0:04 to 0:06 (2 min).
-The clip loops, so talk over it. The law is always true, whatever the shape of the surface. It helps us to find E only when the charge has enough symmetry to make |D| constant on the surface we choose.
-Charges outside send as many lines in as out, so they add no net flux.
+Before each click, ask: is the sum over the surface larger, smaller or the same? The dial writes the sum, calculated from the arrows. Pull the slider slowly through the surface and let them see where the sum changes.
+Physical meaning: the field falls as 1/r squared and the area that a bundle of lines crosses grows as r squared. Their product does not depend on the distance, so neither the form of the surface nor the place of the charge inside it matters.
+The law is always true. It helps us to find E only when the charge has enough symmetry to make |D| constant on the surface we choose.
 The field of a line charge, with every step, is after the closing slide and in the handout.
 Reading: Paul et al. (3rd ed.) App. B, sections B.2.1 to B.2.3, pp. 701 to 718.
 -->
@@ -209,8 +203,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Gauss's laws · Poll</div>
 
 # Shielding of electric and magnetic fields
 
@@ -284,55 +276,35 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Induction between cables · On the board</div>
-
 # Ampère's law: field of a straight wire
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-8 mt-2 items-center">
-<div>
-  <Loop3D src="videos3d/lecture2/ampere-law.mp4" :height="265" alt="A looping 3D view of a vertical copper wire carrying current I upward. Blue circles of magnetic field H surround it in two horizontal planes, anticlockwise seen from above, with arrowheads that move round more slowly further out. A dashed closed path C with teal elements dl wobbles and tilts around the wire while still linking it once." />
-</div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
+<div class="grid grid-cols-[520px_1fr] gap-8 mt-1 items-start">
+<Live2 name="ampere" :step="$clicks" :height="325" alt="A copper wire carries the current I upwards through a plate, with blue circles of magnetic field round it. A closed path round the wire is first a circle and then has an irregular form: the sum of H along the path stays I. When the path is moved beside the wire, the sum is zero." />
+<div class="math">
 
-$$\vec{H} = \hat{\phi}\,H_\phi(r)$$
+$$\oint_C \vec{H}\cdot d\vec{l} = I$$
 
-</div>
-<div class="dwhy">
+<div v-click="1" class="mt-2">
 
-**1. Symmetry:** circles round the wire
+**Any path round the wire:** further away, $H$ is weaker, but the same angle needs a longer piece of path. Each piece adds only the **angle** that it covers.
 
 </div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
+<div v-click="2" class="mt-2">
 
-$$\oint_C \vec{H}\cdot d\vec{l} = H_\phi\,(2\pi r) = I$$
+**A path beside the wire** covers no angle in total. The sum is zero.
 
 </div>
-<div class="dwhy">
+<div v-click="3" class="mt-2">
 
-**2. Ampère** on a circle of radius $r$
+**On a circle** $H$ is constant:
 
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$H_\phi = \frac{I}{2\pi r}, \qquad B_\phi = \frac{\mu_0 I}{2\pi r}$$
-
-</div>
-<div class="dwhy">
-
-**3. Solve:** the field falls as $1/r$
+$$H_\phi\,(2\pi r) = I, \qquad B_\phi = \frac{\mu_0 I}{2\pi r}$$
 
 </div>
 </div>
 </div>
-</div>
 
-<div v-click="4" class="dcheck mt-3">
+<div v-click="4" class="dcheck mt-1">
 
 **At the sensor lead:** $20\ \text{A}$ at $5\ \text{cm}$ gives $80\ \mu\text{T}$. The field of the Earth is about $50\ \mu\text{T}$.
 
@@ -340,10 +312,12 @@ $$H_\phi = \frac{I}{2\pi r}, \qquad B_\phi = \frac{\mu_0 I}{2\pi r}$$
 
 <!--
 Clock 0:07 to 0:11 (4 min).
-On the board (4 min): draw the wire end-on with a circle of radius r. Write the integral of H round the circle, H_phi times 2 pi r = I, then B = mu0 I / (2 pi r).
-Put in the numbers: 20 A at 5 cm gives 80 microtesla. Leave the result on the board; the mutual inductance starts from it. Click after each line, or show all lines at the end.
+Clicks 1 and 2 (1 min): the path changes its form, then moves beside the wire. The dial writes the sum of H along the path. You can pull the path with the pointer: the sum changes only when the path crosses the wire.
+Physical meaning: H is I / (2 pi r) and a piece of path that covers the angle d phi is r d phi long. The distance r cancels, so each piece adds I d phi / (2 pi). One turn round the wire is the angle 2 pi, and the sum is I. This is why the path of a closed integral does not change the answer.
+On the board (3 min): draw the wire end-on with a circle of radius r. Write the integral of H round the circle, H_phi times 2 pi r = I, then B = mu0 I / (2 pi r).
+Put in the numbers: 20 A at 5 cm gives 80 microtesla. Leave the result on the board; the mutual inductance starts from it.
 Same method as Gauss: choose a path on which the unknown field is parallel and constant, take it out of the integral, then check the units.
-The path in the clip changes its shape and its angle, and the circulation of H stays equal to I. The next slide explains why.
+More on closed paths is after the closing slide.
 -->
 
 ---
@@ -352,8 +326,6 @@ part: 2
 video: /videos/part2/P2-12-FaradayLaw-Blender.mp4
 vtitle: Faraday's law and loop area
 ---
-
-<div class="eyebrow">Induction between cables</div>
 
 # Faraday's law
 
@@ -381,8 +353,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Induction between cables · Poll</div>
 
 # Experiment: magnet falling through a coil
 
@@ -430,8 +400,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Induction between cables</div>
-
 # Induced voltage from a current pulse
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
@@ -459,77 +427,50 @@ Compare with the magnet: a faster change gives a larger peak.
 ---
 part: 2
 glow: left
-clicks: 4
+clicks: 3
 ---
-
-<div class="eyebrow">Induction between cables · On the board</div>
 
 # Mutual inductance of two parallel leads
 
-<div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
-<div>
-<img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 215px" alt="Motor-drive cable carrying 20 A parallel to a sensor loop of length 1.5 m, width 1 cm, at distance 5 cm, showing integration strip dS = l dr at radial distance r.">
-<div class="mt-3" text-base>
+<div class="grid grid-cols-[540px_1fr] gap-8 mt-1 items-start">
+<Live2 name="leads" :step="Math.max(0, $clicks - 1)" :height="345" alt="The motor lead with a current pulse of 20 amperes, and the sensor loop beside it. The magnetic field of the motor lead passes through the loop. While the current changes, the voltage at the end of the sensor lead reaches 2.2 volts at a distance of 5 centimetres, and about half of it at 9.5 centimetres." />
+<div class="math">
 
-**Find:** the voltage $v$. The motor current returns far away. The field falls as $1/r$, so we add up thin strips.
-
-</div>
-</div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
+The field falls as $1/r$, so we add up thin strips of the loop:
 
 $$\Phi = \int_d^{d+w} \frac{\mu_0 I}{2\pi r}\,\ell\,dr$$
 
-</div>
-<div class="dwhy">
+<div v-click="1">
 
-**1. Flux** through strips of area $\ell\,dr$
+$$M = \frac{\Phi}{I} = \frac{\mu_0 \ell}{2\pi}\ln\!\left(1 + \frac{w}{d}\right)$$
 
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$\Phi = \underbrace{\frac{\mu_0 \ell}{2\pi}\ln\!\left(1 + \frac{w}{d}\right)}_{M}\,I$$
+Only lengths: $M = 54.7\ \text{nH}$.
 
 </div>
-<div class="dwhy">
+<div v-click="2" class="dcheck mt-3">
 
-**2. Integrate:** only lengths and $\mu_0$ are left
+$v = M\,\dfrac{dI}{dt} = 54.7\ \text{nH} \times 40\ \text{A}/\mu\text{s} =$ **2.2 V**
 
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$M = (2\times 10^{-7})(1.5)\ln\tfrac{6}{5} = 54.7\ \text{nH}$$
+The signal has $3.3\ \text{V}$.
 
 </div>
-<div class="dwhy">
+<div v-click="3" class="mt-3">
 
-**3. Our leads:** $1.5\ \text{m}$ long, $5\ \text{cm}$ apart, loop $1\ \text{cm}$ wide
+At **$9.5\ \text{cm}$** about half of it is left.
 
 </div>
 </div>
-</div>
-</div>
-
-<div v-click="4" class="dcheck mt-3">
-
-$v = 54.7\ \text{nH} \times 40\ \text{A}/\mu\text{s} =$ **2.2 V**, compared with a signal of $3.3\ \text{V}$. A circuit diagram does not show $M$.
-
 </div>
 
 <!--
 Clock 0:20 to 0:28 (8 min).
-On the board (8 min). The figure stays on the screen while you write.
-(1) Flux through one strip: B times l dr, with B from the wire on the board. (2) The integral from d to d + w, which gives the logarithm. (3) Read off M and put in the numbers: 54.7 nH. (4) v = M dI/dt = 2.2 V.
-Give students half a minute to calculate the last line before you write it. Click after each line, or show all lines at the end.
-This is the main calculation of the lecture, so take it step by step.
+On the board (7 min). The figure stays on the screen while you write.
+(1) Flux through one strip: B times l dr, with B from the wire on the board. (2) The integral from d to d + w, which gives the logarithm. (3) Read off M and put in the numbers: 1.5 m long, 5 cm apart, loop 1 cm wide: 54.7 nH. (4) v = M dI/dt = 2.2 V.
+Give students half a minute to calculate the last line before you write it. Click after M, and after the voltage. Every line is on a slide after the closing slide.
+Click 2: the meter shows the voltage. It has one sign while the current rises and the other sign while it falls, and it is zero while the current is constant.
+Click 3 (1 min): the sensor lead moves away. Let the class set the distance with the slider: which distance would be needed for a tenth of the voltage? The slider ends at 9.5 cm, and the logarithm falls only as 1/d. This leads to the design task.
 Ask why B times A is only an approximation before showing the integral. For a narrow, distant loop the logarithm becomes w/d and we recover B(d) times the area: 60 nH, ten percent too much.
-The logarithm is where the M of circuit theory comes from.
-Let them calculate the last line: 54.7 times 40 is 2188 millivolts.
+The logarithm is where the M of circuit theory comes from. A circuit diagram does not show it.
 Go back to the poll: the answer is volts, because 40 amperes per microsecond is a very fast change.
 -->
 
@@ -539,7 +480,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Induction between cables · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: a quieter sensor lead
 
@@ -589,8 +530,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Induction between cables</div>
-
 # Comparison of designs
 
 <div class="rows-ten mt-3">
@@ -639,12 +578,10 @@ glow: left
 clicks: 1
 ---
 
-<div class="eyebrow">Induction between cables</div>
-
 # Twisted pair
 
-<div class="grid grid-cols-[1.45fr_1fr] gap-9 mt-3 items-center">
-<TwistCancel :twist="$clicks >= 1" />
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live2 name="twist" :step="$clicks" :height="350" alt="The sensor lead beside the motor lead, in its magnetic field. Without a twist the whole loop adds one voltage. When the two wires are twisted, neighbouring half-turns have voltages of opposite sign, and their sum is zero." />
 <div>
 
 Neighbouring half-turns see the flux in **opposite directions**.
@@ -669,7 +606,7 @@ twisted pair ______ mV
 <!--
 Clock 0:36 to 0:39 (3 min).
 Then the measurement (1 min). Kit: a sealed low-voltage transformer, and two leads of the same length, one straight and one twisted, each with its far end shorted, on the oscilloscope of the last experiment. Expect the 50 Hz voltage to fall by a factor of 10 or more; the ends that are not twisted decide what is left.
-First the straight pair: every part of the loop adds a voltage with the same sign. Then click to twist the wires.
+First the straight pair: every part of the loop adds a voltage with the same sign. Then click to twist the wires. With the slider, compare an even and an odd number of half-turns: with an odd number one half-turn is left over, so many short turns are better than a few long ones.
 The flux still points the same way. What changes is which wire is on top, so the sign of the voltage changes from one half-turn to the next.
 Twisting also works at low frequency, where thin screens do not.
 Reading: Paul et al. (3rd ed.) Ch. 9, section 9.6, pp. 529 to 549; Ott (2009) section 2.12.
@@ -694,56 +631,41 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Displacement current</div>
-
 # Displacement current in a capacitor
 
-<div class="grid grid-cols-[0.95fr_1.35fr] gap-8 mt-2 items-center">
-<div>
-<img :src="'figures/lecture2/displacement.svg'" class="fig" style="height: 245px" alt="A charging parallel-plate capacitor with a blue circular contour C around the wire. A flat surface S1 is pierced by wire current I; a bulging dashed surface S2 passes through the dielectric gap crossed only by changing electric flux density D.">
-</div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
+<div class="grid grid-cols-[540px_1fr] gap-8 mt-1 items-start">
+<Live2 name="capacitor" :step="Math.min(2, $clicks)" :height="350" alt="A capacitor with two round plates and a wire on each side, and a circular path C round the wire. A flat surface with the edge C is crossed by the current of the wire. The surface then bulges out until it passes between the plates: no current crosses it, but the electric field between the plates, which grows." />
+<div class="math">
 
-$$S_1:\ \oint_C \vec{H}\cdot d\vec{l} = I \quad\ S_2:\ \oint_C \vec{H}\cdot d\vec{l} = 0\ ?$$
+Every surface with the edge $C$ must give the same $\oint_C \vec{H}\cdot d\vec{l}$.
 
-</div>
-<div class="dwhy">
+**Through the wire:** the current $I$.
 
-**1. Ampère's law without the new term:** two surfaces with the same edge $C$ give different results
+<div v-click="1" class="mt-3">
+
+**Between the plates:** no charge crosses. Is the sum zero?
 
 </div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
+<div v-click="2" class="mt-3">
 
-$$I = \frac{dQ}{dt} = \int_{S_2} \frac{\partial\vec{D}}{\partial t}\cdot d\vec{S}$$
+The field between the plates **grows**, and
 
-</div>
-<div class="dwhy">
-
-**2. Gauss on the plate:** the changing flux through $S_2$ is equal to the current
+$$\int_S \frac{\partial\vec{D}}{\partial t}\cdot d\vec{S} = \frac{dQ}{dt} = I$$
 
 </div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
+<div v-click="3" class="dcheck mt-3">
 
 $$\oint_C \vec{H}\cdot d\vec{l} = \int_S \left(\vec{J} + \frac{\partial\vec{D}}{\partial t}\right)\cdot d\vec{S}$$
 
-</div>
-<div class="dwhy">
-
-**3. Maxwell's term:** now $S_1$ and $S_2$ agree
-
-</div>
 </div>
 </div>
 </div>
 
 <!--
 Clock 0:39 to 0:42 (3 min).
+Click 1: the surface moves from the wire into the gap, and its edge C does not move. The slider does the same. Ask before the next click: Ampère's law in its old form would now give zero for the same path. What crosses this surface?
+Click 2: the charge on the plate grows, so D between the plates grows. By Gauss's law the flux of D from the plate is Q, so its rate of change is the current.
+Click 3: Maxwell's term. With it, both surfaces give I.
 Relevance to EMC: a cable that ends in the air still carries current at high frequency, because the displacement current completes the circuit. That is how the USB cable radiates in Lecture 10.
 Units: C per square metre per second is A per square metre.
 History: Maxwell added this term in 1861 and 1862, from a mechanical model of the medium, before any experiment showed it. The argument on the slide is the modern one. Hertz demonstrated the waves in 1887 and 1888.
@@ -756,7 +678,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Displacement current · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: the magnetic field in the gap
 
@@ -807,8 +729,6 @@ glow: left
 clicks: 1
 ---
 
-<div class="eyebrow">Displacement current · Discussion</div>
-
 # What the equation says about cause
 
 <div class="mt-5" text-lg>
@@ -838,8 +758,6 @@ For our work, the term is needed in the equation whatever we call it. Lecture 4 
 part: 3
 glow: left
 ---
-
-<div class="eyebrow">Lecture 2</div>
 
 # Summary
 
@@ -871,8 +789,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 2</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 3: Is a circuit diagram always sufficient?</div>
@@ -888,8 +804,6 @@ Leave this slide on the screen while students leave, and take questions here.
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Example: electric field of a line charge
 
@@ -954,8 +868,6 @@ For comparison, the ICNIRP reference level for the public at 50 Hz is 5 kV/m. Re
 glow: right
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Closed paths around a wire
 
 <div class="mt-1">
@@ -985,11 +897,76 @@ A real probe is a ferrite ring with a winding.
 -->
 
 ---
+clicks: 4
+glow: right
+---
+
+# Derivation: mutual inductance of two parallel leads
+
+<div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
+<div>
+<img :src="'figures/lecture2/motor-sensor-loop.svg'" class="fig" style="height: 215px" alt="Motor-drive cable carrying 20 A parallel to a sensor loop of length 1.5 m, width 1 cm, at distance 5 cm, showing integration strip dS = l dr at radial distance r.">
+<div class="mt-3" text-base>
+
+**Find:** the voltage $v$. The motor current returns far away. The field falls as $1/r$, so we add up thin strips.
+
+</div>
+</div>
+<div class="deriv stack">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\Phi = \int_d^{d+w} \frac{\mu_0 I}{2\pi r}\,\ell\,dr$$
+
+</div>
+<div class="dwhy">
+
+**1. Flux** through strips of area $\ell\,dr$
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\Phi = \underbrace{\frac{\mu_0 \ell}{2\pi}\ln\!\left(1 + \frac{w}{d}\right)}_{M}\,I$$
+
+</div>
+<div class="dwhy">
+
+**2. Integrate:** only lengths and $\mu_0$ are left
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$M = (2\times 10^{-7})(1.5)\ln\tfrac{6}{5} = 54.7\ \text{nH}$$
+
+</div>
+<div class="dwhy">
+
+**3. Our leads:** $1.5\ \text{m}$ long, $5\ \text{cm}$ apart, loop $1\ \text{cm}$ wide
+
+</div>
+</div>
+</div>
+</div>
+
+<div v-click="4" class="dcheck mt-3">
+
+$v = 54.7\ \text{nH} \times 40\ \text{A}/\mu\text{s} =$ **2.2 V**, compared with a signal of $3.3\ \text{V}$. A circuit diagram does not show $M$.
+
+</div>
+
+<!--
+Backup: every line of the calculation, for a question or for revision. The steps are also in the handout.
+(1) B times l dr is the flux through one strip. (2) The integral of 1/r from d to d + w is the logarithm. (3) The numbers of our leads. (4) 40 amperes per microsecond.
+-->
+
+---
 glow: right
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Exercise: reducing the induced voltage
 
@@ -1036,8 +1013,6 @@ video: /videos/part2/P2-13-DisplacementCurrent-Blender.mp4
 vtitle: Displacement current
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Displacement current in 3D
 
 ::right::
@@ -1064,7 +1039,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section B, 10 marks</div>
+<div class="task-note">Exam practice, Section B, 10 marks</div>
 
 # Review question: inductance
 

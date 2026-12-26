@@ -3,8 +3,7 @@ import { computed, watchEffect } from 'vue'
 import { configs, useNav } from '@slidev/client'
 import GlowLayer from './components/GlowLayer.vue'
 
-// Footer for content slides: a thin gradient bar, the lecture tag, a four-step
-// map of the lecture that lights the current part, and the slide number.
+// Content slides have the slide number in the corner and nothing else round the content.
 // Slides opt out with `chrome: false` and choose a background glow with
 // `glow: left | center | right`. The filter below turns white-background clips
 // into University Blue ones in dark mode without changing which colours mean E and H.
@@ -12,19 +11,12 @@ const { currentSlideRoute, currentPage, total, isPrintMode } = useNav()
 
 const fm = computed<Record<string, any>>(() => currentSlideRoute.value?.meta?.slide?.frontmatter ?? {})
 const showChrome = computed(() => fm.value.chrome !== false)
-const part = computed<number>(() => Number(fm.value.part ?? 0))
-
-// The lecture tag and the part names come from the deck's headmatter:
-//   lectureTag: 'ENG3023 · Lecture 1'
-//   parts: [Course, What Is EMC, Coupling, Spectra]
-const parts = computed<string[]>(() => (configs as any).parts ?? [])
 // Course block, read by style.css: it sets the colour of the glow and of the accents.
 if (typeof document !== 'undefined') {
   document.documentElement.dataset.block = String((configs as any).block ?? '')
   document.documentElement.dataset.text = String((configs as any).text ?? '')   // `text: large` for rebuilt decks
 }
 if (typeof document !== 'undefined') watchEffect(() => document.documentElement.toggleAttribute('data-still', isPrintMode.value))   // final states only
-const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 </script>
 
 <template>
@@ -41,26 +33,19 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
   <Transition name="chrome">
     <GlowLayer v-if="showChrome" />
   </Transition>
-  <div class="lec-chrome" aria-hidden="true">
-    <Transition name="chrome">
-      <div v-if="showChrome" class="lec-footer">
-        <div class="lec-tag">{{ tag }}</div>
-        <div v-if="part" class="lec-map">
-          <span v-for="(p, i) in parts" :key="p" class="lec-step" :class="{ on: part === i + 1, done: part > i + 1 }">
-            <i>{{ i + 1 }}</i>{{ p }}
-          </span>
-        </div>
-        <div class="lec-page">{{ currentPage }} / {{ total }}</div>
-      </div>
-    </Transition>
-    <div v-if="showChrome" class="lec-bar" />
-  </div>
+  <Transition name="chrome">
+    <div v-if="showChrome" class="lec-page" aria-hidden="true">{{ currentPage }} / {{ total }}</div>
+  </Transition>
 </template>
 
 <style scoped>
-.lec-chrome {
+.lec-page {
   position: absolute;
-  inset: 0;
+  right: 3.2rem;
+  bottom: 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgb(var(--ink-rgb) / 80%);
   pointer-events: none;
 }
 
@@ -72,79 +57,5 @@ const tag = computed<string>(() => (configs as any).lectureTag ?? '')
 .chrome-enter-from,
 .chrome-leave-to {
   opacity: 0;
-}
-
-.lec-footer {
-  position: absolute;
-  left: 3.2rem;
-  right: 3.2rem;
-  bottom: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: rgb(var(--ink-rgb) / 80%);
-}
-
-.lec-badge {
-  display: inline-block;
-  margin-left: 12px;
-  padding: 1px 9px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-}
-
-.lec-badge.ass { background: #CFE5E5; border: 1.5px solid var(--accent-text); }
-.lec-badge.pre { background: #F6E3B4; border: 1.5px dashed #8A6410; }
-
-.lec-map {
-  display: flex;
-  gap: 14px;
-}
-
-.lec-step {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: rgb(var(--ink-rgb) / 80%);
-  transition: color 300ms ease;
-}
-
-.lec-step i {
-  font-style: normal;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 9.5px;
-  font-weight: 700;
-}
-
-.lec-step.done {
-  color: rgb(var(--ink-rgb) / 80%);
-}
-
-.lec-step.on {
-  color: var(--ink);
-}
-
-.lec-step.on i {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-
-.lec-bar {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 4px;
-  background: var(--footer);
 }
 </style>

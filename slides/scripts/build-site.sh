@@ -14,14 +14,14 @@ mkdir -p dist
 export VITE_UOG_LOGO=0
 
 # Live notebooks embedded in L4-L8, T1 and T2. The site keeps one copy in dist/notebooks/
-# (about 40 MB) for all decks; without marimo the slides show their still images.
+# (about 40 MB) for all decks. If the export fails, the slides show their still images
+# and the rest of the site is still built.
 rm -rf dist/notebooks
-if command -v marimo > /dev/null; then
-  sh ../notebooks/build.sh
+if command -v marimo > /dev/null && sh ../notebooks/build.sh; then
   mkdir -p dist/notebooks
   cp -R public/notebooks/*.html public/notebooks/assets public/notebooks/public dist/notebooks/
 else
-  echo "warning: marimo not installed; notebook slides will show their still images only" >&2
+  echo "::warning::Notebook export failed (it needs marimo and uv). The notebook slides show still images only."
 fi
 
 # Lecture videos: the MP4s are not on main. GitHub checks out the branch course-videos into ../course-videos;

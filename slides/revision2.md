@@ -7,7 +7,6 @@ info: |
   Section B: 3 multi-part design problems, attempt 2, 50 marks).
   Hasan T Abbas, University of Glasgow.
 block: 6
-lectureTag: 'ENG3023 · Revision 2'
 parts: ['Exam strategy', 'Section A (50m)', 'Section B (50m)']
 highlighter: shiki
 colorSchema: auto
@@ -41,8 +40,6 @@ Revision Session 2 (50 minutes): works through a complete representative ENG3023
 part: 1
 glow: right
 ---
-
-<div class="eyebrow">Exam format and strategy</div>
 
 # How the ENG3023 examination is structured
 
@@ -78,7 +75,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">Section A · Block 1 (coupling and clock spectra) · 10 marks</div>
+<div class="task-note">Section A · 10 marks</div>
 
 # Q1: Shared ground track and rise-time reduction
 
@@ -127,7 +124,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">Section A · Blocks 2–3 (Maxwell, phasors and skin depth) · 10 marks</div>
+<div class="task-note">Section A · 10 marks</div>
 
 # Q2: Phasor curl laws and submarine VLF penetration
 
@@ -176,7 +173,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">Section A · Block 3 (normal-incidence reflection) · 10 marks</div>
+<div class="task-note">Section A · 10 marks</div>
 
 # Q3: Plane wave striking a dielectric radome
 
@@ -225,7 +222,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">Section A · Block 4 (boundary conditions and images) · 10 marks</div>
+<div class="task-note">Section A · 10 marks</div>
 
 # Q4: Perfect conductor rules and image planes
 
@@ -274,7 +271,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">Section A · Blocks 5–6 (Smith chart and dipoles) · 10 marks</div>
+<div class="task-note">Section A · 10 marks</div>
 
 # Q5: Mismatch metrics and dipole radiation resistance
 
@@ -323,7 +320,7 @@ clicks: 4
 class: exam
 ---
 
-<div class="eyebrow">Section B · Aerospace and shielding design · 25 marks</div>
+<div class="task-note">Section B · 25 marks</div>
 
 # Choice 1: Avionics and CFRP shield
 
@@ -384,7 +381,7 @@ clicks: 4
 class: exam
 ---
 
-<div class="eyebrow">Section B · Smith chart and matching design · 25 marks</div>
+<div class="task-note">Section B · 25 marks</div>
 
 # Choice 2: 2.4 GHz matching
 
@@ -445,7 +442,7 @@ clicks: 4
 class: exam
 ---
 
-<div class="eyebrow">Section B · Robotics cable emissions and wireless link · 25 marks</div>
+<div class="task-note">Section B · 25 marks</div>
 
 # Choice 3: Tether and 5 GHz link
 
@@ -504,8 +501,6 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Final preparation</div>
-
 # Exam-day checklist
 
 <div class="steps mt-4">
@@ -522,8 +517,6 @@ glow: left
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Revision 2</div>
 
 <h1 class="cv-title">End of Revision 2</h1>
 

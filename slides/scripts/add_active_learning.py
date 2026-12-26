@@ -31,8 +31,6 @@ clicks: 1
 
 <div class="cues"><span class="cue">Warm-up · no notes</span><Countdown :seconds="120" label="recall" /></div>
 
-<div class="eyebrow">Warm-up</div>
-
 # Two Questions from Last Time
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-6">
@@ -80,8 +78,6 @@ def problem(title, body, note):
 glow: left
 ---
 
-<div class="eyebrow">Today's Problem</div>
-
 # {title}
 
 <div class="say" mt-8>
@@ -103,8 +99,6 @@ def back(title, body, note):
     return f"""---
 glow: right
 ---
-
-<div class="eyebrow">Back to the Problem</div>
 
 # {title}
 
@@ -132,8 +126,6 @@ clicks: 1
 ---
 
 <div class="cues"><span class="cue live">Live demo · vote</span><Countdown :seconds="{seconds}" label="predict" /></div>
-
-<div class="eyebrow">Demo · {eyebrow} · Predict</div>
 
 # {title}
 

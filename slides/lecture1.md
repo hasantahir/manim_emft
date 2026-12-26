@@ -8,7 +8,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 1
 text: large
-lectureTag: 'ENG3023 · Lecture 1'
 parts: ['The product and the course', 'Coupling paths', 'The spectrum of a clock']
 topics:
   - ["radiated emissions test", "example product: a motor controller", "comparison with the emissions limit", "assessment"]
@@ -57,8 +56,6 @@ If time runs short, shorten the comparison of designs. The table is also in the 
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -82,8 +79,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -95,8 +90,6 @@ Within the first minutes. Name the three parts, and tell students which derivati
 ---
 glow: right
 ---
-
-<div class="eyebrow">Introduction</div>
 
 # Electromagnetic compatibility
 
@@ -141,8 +134,6 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">The product and the course</div>
-
 # Radiated emissions test
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-9 mt-2 items-center">
@@ -175,8 +166,6 @@ Reading: Paul et al. (3rd ed.) Ch. 1, section 1.3.
 part: 1
 glow: right
 ---
-
-<div class="eyebrow">The product and the course</div>
 
 # Example product: a motor controller
 
@@ -211,8 +200,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">The product and the course · Poll</div>
 
 # Comparison with the emissions limit
 
@@ -249,8 +236,6 @@ The third part of this lecture explains why a 10 MHz clock has a component at 30
 part: 1
 glow: left
 ---
-
-<div class="eyebrow">The product and the course</div>
 
 # Assessment
 
@@ -294,8 +279,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Coupling paths</div>
-
 # Source, path and receptor
 
 <img :src="'figures/lecture1/three-elements.svg'" class="fig mt-3" style="height: 325px" alt="Block diagram showing Source (emitter) connected by a broad Coupling path arrow (conduction or radiation) to Receptor (affected device), with real-world examples listed cleanly under each column.">
@@ -318,7 +301,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Coupling paths · On your own, 1 minute</div>
+<div class="task-note">On your own, 1 minute</div>
 
 # Research example: unintended emission from satellites
 
@@ -361,8 +344,6 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Coupling paths</div>
-
 # Four coupling paths
 
 <img :src="'figures/lecture1/coupling-mechanisms.svg'" class="fig mt-2" style="height: 340px" alt="Four labelled mechanisms: 1 Common impedance via shared return Z_c; 2 Electric field (capacitive) i = C12 dv/dt; 3 Magnetic field (inductive) v = M di/dt; 4 Radiated far field where E is perpendicular to H at distances much larger than lambda over 2 pi.">
@@ -386,8 +367,6 @@ video: /videos3d/lecture1/capacitive-coupling.mp4
 vtitle: Electric field lines from a trace with a changing voltage v1. Some end on a second trace beside it. Two graphs show v1 and the current i2, which flows only while v1 changes and is three times larger during the fast rise than during the slow fall.
 loop: true
 ---
-
-<div class="eyebrow">Coupling paths · Path 2</div>
 
 # Electric-field coupling
 
@@ -417,8 +396,6 @@ video: /videos3d/lecture1/magnetic-coupling.mp4
 vtitle: Magnetic-field (inductive) coupling, in 3D
 loop: true
 ---
-
-<div class="eyebrow">Coupling paths · Path 3</div>
 
 # Magnetic-field coupling
 
@@ -458,22 +435,39 @@ Section slide, a few seconds. Why a 10 MHz clock produces a field at 30 MHz.
 ---
 part: 3
 glow: right
+clicks: 2
 ---
-
-<div class="eyebrow">The spectrum of a clock</div>
 
 # Harmonics of a square wave
 
-<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-3" style="height: 275px" alt="Left: two periods of a 10 MHz square wave with its fundamental and the sum of harmonics 1 to 15. Right: the amplitudes of the odd harmonics at 10, 30, 50 MHz and so on, falling as 1/f, with the third harmonic at 30 MHz marked.">
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<Live1 name="harmonics" :step="$clicks" :height="370" alt="A 10 MHz square wave in 3D. After the first click its harmonics stand behind it, one behind the other, at 10, 30, 50 MHz and so on, and their sum builds the square wave again. After the second click the view turns to the side, and the heights of the harmonics form the spectrum: 1.27 volts at 10 MHz, 0.42 volts at 30 MHz, and so on." />
+<div text-lg>
 
-<div class="mt-5">
+A clock of $10\ \text{MHz}$ switches between $-1$ and $+1\ \text{V}$.
 
-The third harmonic of a $10\ \text{MHz}$ clock is at $30\ \text{MHz}$. Its amplitude is one third of the fundamental.
+<div v-click="1" class="mt-4">
 
+It is a sum of sinusoids at $10, 30, 50 \dots\ \text{MHz}$. These are its **harmonics**.
+
+</div>
+<div v-click="2" class="mt-4">
+
+Seen from the side, their amplitudes are the **spectrum**:
+
+$$A_n = \frac{4}{n\pi}, \qquad n = 1, 3, 5 \dots$$
+
+The third harmonic is at **$30\ \text{MHz}$**, with one third of the first amplitude.
+
+</div>
+</div>
 </div>
 
 <!--
 Clock 0:21 to 0:24 (3 min).
+Before the first click, ask: does a 10 MHz clock contain anything at 30 MHz?
+Click 1: the harmonics come out of the clock, one behind the other. The slider adds them up one at a time: with one harmonic the sum is a sinusoid, and with each further one the edges become steeper. Fast edges need high harmonics; this is the topic of the next two slides.
+Click 2: the view turns. From the front we see the signal against time, and from the side the same signal against frequency. An oscilloscope shows the first view, a spectrum analyser the second.
 From Fourier series: a square wave of amplitude 1 V has odd harmonics of amplitude 4/(n pi), so 1.27 V, 0.42 V, 0.25 V and so on.
 Physical meaning: the average product of two sinusoids of different frequency is zero, so a receiver tuned to one harmonic does not respond to the others. Each harmonic can be measured, calculated and reduced separately.
 The harmonics continue far beyond the clock frequency, and higher harmonics radiate better from small objects. A slow clock can therefore produce measurable fields at high frequencies.
@@ -486,8 +480,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">The spectrum of a clock · Poll</div>
 
 # Experiment: rise time and spectrum
 
@@ -538,8 +530,6 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">The spectrum of a clock · On the board</div>
-
 # Rise time and spectral envelope
 
 <div class="grid grid-cols-[1.4fr_1fr] gap-9 mt-3 items-center">
@@ -564,7 +554,7 @@ From $5$ to $20\ \text{ns}$ the envelope falls by $12\ \text{dB}$ at $300\ \text
 Clock 0:29 to 0:33 (4 min).
 On the board (3 min of these 4): draw level in dB against log f. A flat line up to f1 = 1/(pi tau) = 6.4 MHz, then 20 dB per decade, then 40 dB per decade above f2 = 1/(pi tau_r).
 Mark f2 for 5 ns (64 MHz) and for 20 ns (16 MHz), and read the difference at 30 MHz: 20 log(30/15.9) = 5.5 dB. Then click to compare with the figure.
-The click slows the edge from 5 to 20 ns. Watch the second corner move down past 30 MHz.
+The click slows the edge from 5 to 20 ns. Watch the second corner move down past 30 MHz. With the slider, let the class find the rise time that gives the full 8 dB at 30 MHz: about 27 ns.
 The pulse width sets the first corner, 1/(pi x 50 ns) = 6.4 MHz. The rise time sets the second: 64 MHz for 5 ns, 16 MHz for 20 ns.
 At 30 MHz the two envelopes differ by 20 log(30/15.9) = 5.5 dB. In the experiment the second corner moved only from 64 to 32 MHz. It stayed above 30 MHz, so the 30 MHz line hardly moved.
 The rise time here is the full time of a straight edge, from 0 to 100 percent. An oscilloscope shows 10 to 90 percent, which is 0.8 of it.
@@ -580,7 +570,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The spectrum of a clock · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: a clock with a varying frequency
 
@@ -630,8 +620,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">The spectrum of a clock · Discussion</div>
-
 # Receptors with different bandwidths
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-10 mt-2 items-center">
@@ -671,7 +659,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">The spectrum of a clock · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: 8 dB less at 30 MHz
 
@@ -722,8 +710,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">The spectrum of a clock</div>
-
 # Comparison of designs
 
 <div class="rows-ten mt-4">
@@ -769,8 +755,6 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Lecture 1</div>
-
 # Summary
 
 <div class="answer">
@@ -802,8 +786,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 1</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 2: Are two unconnected cables independent?</div>
@@ -818,8 +800,6 @@ Leave this slide on the screen while students leave, and take questions here.
 ---
 glow: right
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Course overview
 
@@ -850,8 +830,6 @@ Tutorial 1 follows Lecture 6 and Tutorial 2 follows Lecture 8. Two revision sess
 glow: right
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Emission and immunity requirements
 
@@ -890,8 +868,6 @@ A change at the layout stage costs very little. The same change after the test m
 glow: left
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Example: 5G and radio altimeters
 
 <img :src="'figures/lecture1/emi-scenario.svg'" class="fig mt-3" style="height: 305px" alt="A 5G cellular tower (3.7 to 3.98 GHz) radiates red electric-field wavefronts across an airport approach corridor toward a landing commercial aircraft using its 4.2 to 4.4 GHz radio altimeter. Underneath: Source (emission), Path (air, radiation), Receptor (immunity).">
@@ -913,8 +889,6 @@ EMC therefore covers emission at the source and immunity at the receptor.
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Exercise: common-impedance coupling
 
@@ -954,8 +928,6 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Limits on the rise time
 
 <div class="text-center">
@@ -989,8 +961,6 @@ glow: right
 clicks: 3
 class: exam
 ---
-
-<div class="eyebrow">After the lecture · Self-check</div>
 
 # Review question: drone compass
 
@@ -1041,8 +1011,6 @@ Size: one wire with 30 A makes B = mu0 I / (2 pi r) = 200 microtesla at 3 cm. Th
 part: 1
 glow: left
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Laboratories and books
 
