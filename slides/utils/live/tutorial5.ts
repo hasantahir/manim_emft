@@ -16,7 +16,7 @@ const loop: Figure = {
     ['figures3d/tutorial5/loop-1.webp', 'figures3d/tutorial5/loop-1-dark.webp'],
     ['figures3d/tutorial5/loop-2.webp', 'figures3d/tutorial5/loop-2-dark.webp'],
   ],
-  tiles: [space(10.6, 4.4, 0.5)], view: { tilt: 0.36, turn: 0.2, head: 2.6, foot: -2.5 }, seconds: [0.1, 0.1], t0: 0.3, paper: 2,
+  tiles: [space(10.6, 4.4, 0.5)], view: { tilt: 0.36, turn: 0.2, head: 2.6, foot: -2.5 }, seconds: [0.1, 0.1], t0: 0.3, paper: 1,
   dial: { min: Math.log10(0.2), max: 1, step: 0.005, at: [1, Math.log10(1.6), Math.log10(0.2)], seconds: 3.5, name: 'Distance to the return current', text: (q, step) => { const s = 10 ** q; return `${mm(s)}: ${step || s > 9.9 ? `${emission(s).toFixed(0)} dBµV/m` : '?'}` } },
   make(s, c) {
     // 0.36 units for 1 mm. The arrows are the exact field of two thin straight currents; the longest ones are cut off.

@@ -46,7 +46,7 @@ const materials: Figure = {
 // ---- A travelling wave with the direction of H ----------------------------------------------------------------------
 /** E = E0 cos(wt - dir beta z) along x. H is along dir y, so that E x H points along dir z. The dial is a distance z, up to `far` metres. */
 const travel = (dir: 1 | -1, lam: number, far: number, at: number, stills: [string, string][]): Figure => ({
-  stills, tiles: [space(10.2, 3.8)], view: { tilt: 0.5, turn: 0.3, head: 1.7, foot: -1.4 }, seconds: [0.9], t0: 0.5, paper: 1,
+  stills, tiles: [space(10.6, 3.8, -0.1)], view: { tilt: 0.5, turn: 0.3, head: 1.7, foot: -1.4 }, seconds: [0.9], t0: 0.5, paper: 1,
   dial: { min: 0, max: far, step: far / 200, at: [0, at], seconds: 3, name: 'Distance from z = 0', text: (z, step) => `z = ${length(z)}${step ? `: E is ${(360 * z / lam).toFixed(0)}° ${dir > 0 ? 'behind' : 'ahead'}` : ': E at z = 0'}` },
   make(s, c) {
     const k = kit(s), x0 = -4.4, u = 5.6 / lam, wave = planeWave(s, c, { n: 52, x0, len: 8.8, r: 0.03 }), E = s.arrows(2, c.e, 0.085, s.scene), H = s.arrows(2, c.h, 0.085, s.scene), S = s.arrows(1, c.current, 0.1, s.scene), axis = k.wire(1, c.plateSide, 0.03)
@@ -124,7 +124,7 @@ const sea: Figure = {
     ['figures3d/tutorial1/sea-0.webp', 'figures3d/tutorial1/sea-0-dark.webp'],
     ['figures3d/tutorial1/sea-1.webp', 'figures3d/tutorial1/sea-1-dark.webp'],
   ],
-  tiles: [space(9.4, 4.0)], view: { tilt: 0.22, turn: 0.16, head: 3.7, foot: -2.5 }, seconds: [1.0], t0: 0.3, paper: 1,
+  tiles: [space(9.4, 4.0)], view: { tilt: 0.22, turn: 0.16, head: 3.85, foot: -2.5 }, seconds: [1.0], t0: 0.3, paper: 1,
   dial: { min: 4, max: 8, step: 0.01, at: [6, 6], seconds: 3, name: 'Frequency', text: (v, step) => { const q = enters(10 ** v); return `${hertz(10 ** v)}${step ? `: ${(100 * q.share).toFixed(q.share < 0.0095 ? 2 : q.share < 0.095 ? 1 : 0).replace('.0', '')}% enters, 1/e after ${length(q.delta)}` : ''}` } },
   make(s, c) {
     const k = kit(s), n = 26, m = 30, top = 3.6, deep = 2.3, xs = [-2.9, 0.1], I = s.arrows(n, c.e, 0.04, s.scene), R = s.arrows(n, c.e, 0.04, s.scene), W = s.arrows(m, c.e, 0.04, s.scene), way = s.arrows(3, c.current, 0.1, s.scene)

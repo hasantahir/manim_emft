@@ -313,7 +313,7 @@ clicks: 2
 
 # A gap in the ground plane
 
-<div v-if="$nav.isPrintMode || $clicks < 2">
+<UntilClick :at="2">
 <div class="relative mt-1" style="height: 285px">
 <div v-click.hide="1" class="absolute inset-0">
 
@@ -339,8 +339,8 @@ It flows around the gap, like traffic around a closed road, and the loop becomes
 
 </div>
 </div>
-</div>
-<div v-else class="grid grid-cols-[560px_minmax(0,1fr)] gap-9 mt-1 items-center">
+<template #live>
+<div class="grid grid-cols-[560px_minmax(0,1fr)] gap-9 mt-1 items-center">
 <LiveT5 name="gap" :step="0" :height="385" alt="Part of the board from above: the clock track, and ten lines of return current in the ground plane below it. The slider sets the length of a gap in the plane from 0 to 55 millimetres. The lines go around both ends of the gap, and the longer the gap, the longer the detour." />
 <div>
 
@@ -352,6 +352,8 @@ A short gap, such as the hole around a via, does little harm. **A long gap below
 
 </div>
 </div>
+</template>
+</UntilClick>
 
 <!--
 Clock 0:26 to 0:30. Let students draw the path in the air or on paper before the click. The track crosses the gap on the top layer without any trouble; only the way back is broken. Lecture 7 calls the gap a slot.

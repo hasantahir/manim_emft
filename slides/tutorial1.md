@@ -294,7 +294,7 @@ class: task
 # Aluminium wall at three frequencies
 
 <div class="grid grid-cols-[500px_1fr] gap-8 mt-2 items-start">
-<LiveT1 name="wall" :step="$clicks" :height="335" alt="A block of 1 millimetre of aluminium. After each click gold arrows show the current in it: at 50 Hz it fills the whole thickness, at 1 kHz it falls to two thirds at the back, and at 1 MHz it flows only in a thin layer at the front." />
+<LiveT1 name="wall" :step="$clicks" :print="3" :height="335" alt="A block of 1 millimetre of aluminium. After each click gold arrows show the current in it: at 50 Hz it fills the whole thickness, at 1 kHz it falls to two thirds at the back, and at 1 MHz it flows only in a thin layer at the front." />
 <div>
 
 An enclosure wall is 1 mm of aluminium, with $\sigma = 3.82\times10^7$ S/m and $\mu_r = 1$. Find the skin depth and the absorption loss $A$ at three frequencies.

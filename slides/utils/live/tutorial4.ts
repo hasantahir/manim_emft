@@ -12,7 +12,7 @@ const PI = Math.PI, minus = (v: number, d = 1) => `${v < -0.04 ? '−' : ''}${Ma
 /** Level in dB at f (GHz) for a data rate in Gbit/s. */
 export const level = (f: number, rate: number) => { const a = PI * f / rate; return a < 1e-6 ? 0 : 20 * Math.log10(Math.max(1e-9, Math.abs(Math.sin(a) / a))) }
 const spectrumOf = (seconds: number[], at: number[], ask: boolean, stills: [string, string][]): Figure => ({
-  stills, tiles: [space(11, 5.6, 0.2)], view: { tilt: 0.42, turn: 0.2, head: 3.2 }, seconds, paper: 1,
+  stills, tiles: [space(11.6, 5.6, -0.25)], view: { tilt: 0.42, turn: 0.2, head: 3.2 }, seconds, paper: 1,
   dial: { min: Math.log10(0.48), max: Math.log10(20), step: 0.005, at: at.map(Math.log10), seconds: 3.5, name: 'Data rate', text: q => { const r = 10 ** q; return `${r < 0.995 ? `${(1000 * r).toFixed(0)} Mbit/s` : `${r.toFixed(r < 9.95 ? 1 : 0).replace('.0', '')} Gbit/s`}` } },
   make(s, c) {
     const k = kit(s), nx = 351, ny = 36, LO = -30, H = 3, q0 = Math.log10(0.48), q1 = Math.log10(20), X = (f: number) => -4.9 + 1.4 * f, Y = (q: number) => -2.4 + 4.8 * (q - q0) / (q1 - q0), Z = (dB: number) => 0.04 + H * (Math.max(LO, dB) - LO) / -LO
