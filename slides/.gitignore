@@ -15,3 +15,5 @@ public/videos/**/*.mp4
 # marimo notebooks: built by notebooks/build.sh; only the still images are tracked
 public/notebooks/*
 !public/notebooks/posters/
+# University logo: never in this public repository or on the course site (see README.md, "Logo")
+public/assets/UoG_*

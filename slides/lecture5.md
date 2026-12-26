@@ -37,7 +37,7 @@ chrome: false
 
 <div class="cv-sub">Lecture 5: Lossy media and skin depth</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering, University of Glasgow<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the field inside the 1 mm aluminium wall of the enclosure.

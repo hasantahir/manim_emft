@@ -31,7 +31,7 @@ chrome: false
 
 <div class="cv-sub">Full Section A and Section B walkthrough with mark-scheme guidance</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | hasan.abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> | hasan.abbas@glasgow.ac.uk · James Watt School of Engineering, University of Glasgow</div>
 
 <!--
 Revision Session 2 (50 minutes): works through a complete representative ENG3023 exam paper: five 10-mark Section A questions plus all three 25-mark Section B design questions (students pick 2 of 3 in the real exam).
@@ -525,6 +525,6 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Revision 2</div>
 
-<h1 class="cv-title">End of Revision 2</h1>
+<h1 class="cv-title">End of revision 2</h1>
 
 <div class="cv-sub">Office hours and Moodle forum remain open throughout the revision period</div>

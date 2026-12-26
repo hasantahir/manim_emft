@@ -35,7 +35,7 @@ chrome: false
 
 <div class="cv-sub">Matching networks, worked on the chart</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering, University of Glasgow</div>
 
 <!--
 THE PLAN (50 minutes). Hand out printed Smith charts; students work in pairs with a compass.

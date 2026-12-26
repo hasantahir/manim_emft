@@ -48,7 +48,7 @@ After a change of timing, run `python3 scripts/lecture-times.py`: it checks the 
 ## University theme
 
 The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, soft glow, blurred reveals, gradient bar and lecture map.
-Its colours, font, logo and wording follow the University.
+Its colours, font and wording follow the University.
 
 * **Colours**: four palette colours per deck, tinted where needed: University Blue for text, the cover and the
   closing slide, light yellow for half of the glow, and one dark and one light colour for the course block, chosen by
@@ -58,7 +58,10 @@ Its colours, font, logo and wording follow the University.
 * **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
   `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
   recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
-* **Logo**: official boxed artwork on the cover.
+* **Logo**: the course site and this repository are public and not on a University server, so they do not contain the University logo.
+  Only a copy for the University's own servers may have it. Put `UoG_logo_boxed.svg` in `public/assets/` (git ignores it):
+  `build-moodle.py` then puts it on the cover, and `VITE_UOG_LOGO=1` does the same for `npm run dev:l1` and `npm run export:l1`.
+  `build-site.sh` always leaves it out.
 * **Text size**: `text: large` in the headmatter sets body text to about 18 pt on a 13.33 inch slide. Use it when a
   deck is rebuilt; older decks need shorter text first. Slides for home study (`class: exam`) keep the normal size.
 * **Gauge**: `node scripts/gauge.mjs dist/lecture6` runs axe-core (WCAG 2.2 A and AA) on every slide and counts titles,

@@ -4,12 +4,14 @@
 Builds the deck, keeps only the media that this deck uses, puts its MP4s, posters and captions
 inside, copies the tagged PDF next to it, and adds a SCORM 1.2 manifest. The same zip works as a
 Moodle "SCORM package", or unzipped as a "File" resource with index.html as the main file.
+The cover has the University logo if public/assets/UoG_logo_boxed.svg is there (not in git, see README.md).
 """
-import html, pathlib, re, shutil, subprocess, sys, zipfile
+import html, os, pathlib, re, shutil, subprocess, sys, zipfile
 from prune_media import deck_code, prune
 deck=sys.argv[1]; root=pathlib.Path(__file__).resolve().parent.parent; out=root/'dist'/f'moodle-{deck}'
 shutil.rmtree(out,ignore_errors=True)
-subprocess.run(['npx','slidev','build',f'{deck}.md','--out',str(out),'--base','./','--without-notes'],cwd=root,check=True,stdout=subprocess.DEVNULL)
+logo=(root/'public/assets/UoG_logo_boxed.svg').exists()
+subprocess.run(['npx','slidev','build',f'{deck}.md','--out',str(out),'--base','./','--without-notes'],cwd=root,env={**os.environ,'VITE_UOG_LOGO':'1' if logo else '0'},check=True,stdout=subprocess.DEVNULL)
 kept,drop=prune(out); code=deck_code(out)
 for f in ('_redirects','404.html'): (out/f).unlink(missing_ok=True)
 ix=out/'index.html'; s=ix.read_text('utf8')
@@ -28,4 +30,4 @@ with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as a:
     for p in sorted(out.rglob('*')):
         if p.is_file(): a.write(p,p.relative_to(out).as_posix())
 need=sorted({m for m in re.findall(r'videos/[\w/.-]+\.mp4',code)}); miss=[m for m in need if not (out/m).exists()]
-print(f'{z.name}: {z.stat().st_size/1e6:.1f} MB; media kept {kept/1e6:.1f} MB, unused media removed {drop/1e6:.1f} MB; clips inside: {len(need)-len(miss)} of {len(need)}'+(f'; MISSING {miss}' if miss else ''))
+print(f'{z.name}: {z.stat().st_size/1e6:.1f} MB; media kept {kept/1e6:.1f} MB, unused media removed {drop/1e6:.1f} MB; clips inside: {len(need)-len(miss)} of {len(need)}'+(f'; MISSING {miss}' if miss else '')+('' if logo else '; no University logo on the cover'))

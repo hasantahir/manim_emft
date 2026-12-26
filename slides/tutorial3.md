@@ -36,7 +36,7 @@ chrome: false
 
 <div class="cv-sub">A research case study for Lectures 1, 6 and 7</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering, University of Glasgow</div>
 
 <!--
 THE PLAN (50 minutes). Students work in pairs; each problem has a timer, then the answer is revealed with a click.

@@ -38,7 +38,7 @@ chrome: false
 
 <div class="cv-sub">Where does the current return on a circuit board?</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering, University of Glasgow</div>
 
 <!--
 OUTLINE (50 minutes). No experience of circuit boards is needed. One idea runs through the tutorial: every current returns to its source, and the loop it makes should be small.
