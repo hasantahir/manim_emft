@@ -308,7 +308,7 @@ Nothing changes along $x$ and $y$.
 
 <div v-click="1" class="mt-3">
 
-The curl then has no $z$ component, so nothing can drive a field along $z$: **$E_z = 0$ and $H_z = 0$**.
+The curl then has no $z$ component, so nothing can drive a field along $z$. **$E_z$ and $H_z$ are zero.**
 
 </div>
 <div v-click="2" class="mt-3">

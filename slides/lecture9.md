@@ -325,14 +325,14 @@ class: task
 Two equal dipoles stand $1\ \text{m}$ apart. We turn the transmitter until its axis points at the receiver. **The received signal**
 
 <div class="mt-2">
-<Predict :mono="false" :options="['rises', 'stays the same', 'almost disappears']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict :mono="false" :options="['rises', 'stays the same', 'nearly vanishes']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
-<div v-click="1" class="mt-3">
+<div v-click="1" class="mt-2">
 
 $\sin^2 45° = 0.5$, so $-3\ \text{dB}$.
 
 </div>
-<div v-click="2" class="mt-3">
+<div v-click="2" class="mt-2">
 
 A dipole does not radiate **along its own axis**.
 

@@ -119,7 +119,7 @@ const tube: Figure = {
       rings.forEach((m) => { const h = (m.position.z - z[1]) / 0.75, i = Math.abs(h) / (1 + h * h) ** 2.5 / 0.286 * moves; m.visible = i > 0.06; m.scale.set(1, 1, 0.3 + 1.6 * i); (m.material as any).opacity = Math.min(1, i * 1.4); (m.material as any).transparent = true })
       ;[1, -1].forEach((q, i) => { const h = z[1] + q * 0.62; way.set(i, X[1], -R - 0.12, h, q, 0, 0, moves && Math.abs(h) < 2.3 ? 0.75 : 0) }); way.done()
       const { L, put } = k.labels()
-      put(X[0], 0, 2.75, 'plastic', 1); put(X[1], 0, 2.75, 'copper', 1); put(X[1] - 1.45, 0, z[1], 'eddy currents', moves, { c: 'var(--current)' })
+      put(X[0], 0, 2.75, 'plastic', 1); put(X[1], 0, 2.75, 'copper', 1); put(X[1] - 1.75, 0, z[1], 'eddy currents', moves, { c: 'var(--current)' })
       return L
     }
   },

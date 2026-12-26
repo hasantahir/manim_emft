@@ -16,7 +16,7 @@ import MotionButton from './MotionButton.vue'
 
 const props = withDefaults(defineProps<{ set: Record<string, Figure>, name: string, alt: string, step?: number, height?: number, bare?: boolean, small?: boolean, print?: number }>(), { step: 0, height: 330, bare: false, small: false })
 const asked = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('state')      // scripts/field-stills.mjs sets the state in the address
-const now = computed(() => asked === null ? props.step : +asked)
+const state = computed(() => asked === null ? props.step : +asked)
 const def = props.set[props.name], d = def.dial
 const place = (step: number) => d ? d.at[Math.min(step, d.at.length - 1)] : 0
 const dial = defineModel<number>('dial', { default: 0 })
@@ -24,16 +24,16 @@ const calm = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-m
 const wanted = ref(!calm)
 const labels = ref<Label[]>([])
 let draw: ReturnType<typeof def.make> | null = null, raf = 0, t = def.t0 ?? 0, p: number[] = [], from = 0, way = 1, held = false
-const goal = () => def.seconds.map((_, i) => now.value > i ? 1 : 0)
+const goal = () => def.seconds.map((_, i) => state.value > i ? 1 : 0)
 
 const { canvas, on, live, isDark, isPrintMode, stage } = useLiveStage({
   build: (el, light) => fieldStage(el, def.tiles, def.view, isDark.value ? DARK : LIGHT, light),
-  ready(s) { draw = def.make(s, isDark.value ? DARK : LIGHT); p = goal(); way = 1; dial.value = place(now.value); show(s); loop() },
+  ready(s) { draw = def.make(s, isDark.value ? DARK : LIGHT); p = goal(); way = 1; dial.value = place(state.value); show(s); loop() },
   resize: show,
   stop() { cancelAnimationFrame(raf); draw = null; held = false },
 })
-const still = computed(() => { const set = def.stills; return set[isPrintMode.value ? props.print ?? def.paper : Math.min(set.length - 1, now.value)][isDark.value ? 1 : 0] })
-if (d) dial.value = place(isPrintMode.value ? props.print ?? def.paper : now.value)
+const still = computed(() => { const set = def.stills; return set[isPrintMode.value ? props.print ?? def.paper : Math.min(set.length - 1, state.value)][isDark.value ? 1 : 0] })
+if (d) dial.value = place(isPrintMode.value ? props.print ?? def.paper : state.value)
 
 function show(s: Stage) { if (draw) { labels.value = draw({ p, t, dial: dial.value }); s.render() } }
 function loop() {
@@ -45,14 +45,14 @@ function loop() {
     last = now
     if (wanted.value) t += dt
     p = p.map((v, i) => calm || g[i] < v ? g[i] : Math.min(g[i], v + dt / def.seconds[i]))
-    if (d && way < 1 && !held) { way = calm ? 1 : Math.min(1, way + dt / d.seconds); dial.value = from + (place(now.value) - from) * way * way * (3 - 2 * way) }
+    if (d && way < 1 && !held) { way = calm ? 1 : Math.min(1, way + dt / d.seconds); dial.value = from + (place(state.value) - from) * way * way * (3 - 2 * way) }
     show(s)
     raf = requestAnimationFrame(step)
   }
   raf = requestAnimationFrame(step)
 }
 defineExpose({ set: move })
-watch(now, (step, old) => { if (d && place(step) !== place(old)) { from = dial.value; way = 0; if (!live.value) dial.value = place(step) } })
+watch(state, (step, old) => { if (d && place(step) !== place(old)) { from = dial.value; way = 0; if (!live.value) dial.value = place(step) } })
 function move(v: number) { if (d) { way = 1; dial.value = Math.max(d.min, Math.min(d.max, v)) } }
 function pull(e: PointerEvent) {
   const s = stage()
@@ -77,7 +77,7 @@ function toggle(e: MouseEvent) { if (e.detail > 0) (e.currentTarget as HTMLEleme
         </template>
       </template>
     </div>
-    <label v-if="d && !bare && !isPrintMode" class="lf-dial" :class="{ off: !live, text: d.text }"><span>{{ d.text ? d.text(dial, now) : d.name }}</span>
+    <label v-if="d && !bare && !isPrintMode" class="lf-dial" :class="{ off: !live, text: d.text }"><span>{{ d.text ? d.text(dial, state) : d.name }}</span>
       <input type="range" :aria-label="d.name" :min="d.min" :max="d.max" :step="d.step" :value="dial" @input="move(+($event.target as HTMLInputElement).value)" @pointerup="($event.target as HTMLElement).blur()" @keydown.stop>
     </label>
   </div>
