@@ -1,13 +1,13 @@
 WEBVTT
 
 00:00:00.500 --> 00:00:05.000
-The field of a short dipole has three terms, falling as 1/r^3, 1/r^2 and 1/r.
+The field of a short dipole has three terms, falling as 1/r³, 1/r² and 1/r.
 
 00:00:05.400 --> 00:00:09.400
 All three are equal at kr = 1, a distance of λ/2π.
 
 00:00:09.800 --> 00:00:13.800
-Closer in, 1/r^3 dominates: the near field, which mostly stores energy.
+Closer in, 1/r³ dominates: the near field, which mostly stores energy.
 
 00:00:14.200 --> 00:00:18.200
 Further out only 1/r survives: the radiated far field.

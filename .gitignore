@@ -28,3 +28,6 @@ dist/
 .DS_Store
 .vscode/
 .idea/
+
+# Checkout of the branch course-videos (site build)
+/course-videos/

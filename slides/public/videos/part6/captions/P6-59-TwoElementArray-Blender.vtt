@@ -4,7 +4,7 @@ WEBVTT
 Two equal sources half a wavelength apart, seen from a distant point in direction φ.
 
 00:00:03.900 --> 00:00:08.400
-Each contributes a phasor; their phases differ by ψ = kdcosφ + α.
+Each contributes a phasor; their phases differ by ψ = kd cosφ + α.
 
 00:00:08.800 --> 00:00:11.800
 The length of the sum traces the array factor: broadside beams, nulls along the axis.

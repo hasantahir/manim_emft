@@ -4,7 +4,7 @@ WEBVTT
 The power flow is S = E×H: with x×y = z it points along +z.
 
 00:00:05.400 --> 00:00:09.900
-At a fixed point S pulses between 0 and E_0^2/η twice per cycle.
+At a fixed point S pulses between 0 and E_0²/η twice per cycle.
 
 00:00:10.300 --> 00:00:14.800
-Its running average settles at half the peak: the average power density E_0^2/2η.
+Its running average settles at half the peak: the average power density E_0²/2η.

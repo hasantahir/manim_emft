@@ -7,8 +7,8 @@ Usage:
 
 Reads every scene's `self.say(...)` calls (and Lecture 1's `S.caption(...)`
 calls) in `eng3023/`, converts LaTeX math into clean Unicode text, and writes:
-  - slides/public/videos/<part>/captions/<VideoStem>.vtt  (61 WebVTT files)
-  - slides/public/handouts/video-transcripts.html         (student reference)
+  - slides/public/videos/<part>/captions/<VideoStem>.vtt  (one WebVTT file per video)
+  - slides/public/handouts/video-transcripts.html         (every video with its transcript)
 """
 
 from __future__ import annotations
@@ -53,6 +53,7 @@ MANIFEST = [
     ("part3", "P3-26-LossTangent", "l3_lossy.py", "LossTangent", "Loss tangent and frequency"),
     ("part3", "P3-27-SkinDepth", "l3_lossy.py", "SkinDepth", "Skin depth in copper"),
     ("part3", "P3-28-ReflectionBoundary", "l3_shielding.py", "ReflectionBoundary", "Reflection at a boundary"),
+    ("part3", "P3-28-ReflectionWall-Blender", "l3_overlays.py", "ReflectionWallOverlay", "Reflection at a metal wall"),
     ("part3", "P3-29-ReflectionLoss", "l3_shielding.py", "ReflectionLoss", "Reflection loss of a copper sheet"),
     ("part3", "P3-30-AbsorptionLoss", "l3_shielding.py", "AbsorptionLoss", "Absorption loss in decibels"),
     ("part3", "P3-31-ShieldingEffectiveness", "l3_shielding.py", "ShieldingEffectiveness", "Shielding effectiveness SE = R + A + B"),
@@ -94,17 +95,35 @@ MANIFEST = [
     ("tutorial4", "T4-2-NoiseFloor-Blender", "t4_overlays.py", "NoiseFloorOverlay", "In-band noise cannot be filtered out"),
     ("tutorial4", "T4-3-ConnectorLeak-Blender", "t4_overlays.py", "ConnectorLeakOverlay", "A poor connector bond drives the cable shield"),
     ("tutorial4", "T4-4-RangeLoss-Blender", "t4_overlays.py", "RangeLossOverlay", "A higher noise floor shortens the range"),
+    ("tutorial6", "T6-1-SatelliteCable-Blender", "t6_overlays.py", "SatelliteCableOverlay", "A cable on a satellite radiates at 150 MHz"),
+    ("tutorial6", "T6-2-ConstellationSum-Blender", "t6_overlays.py", "ConstellationSumOverlay", "The noise of 4,408 satellites adds up at a telescope"),
+    ("tutorial6", "T6-3-BeamCrossing-Blender", "t6_overlays.py", "BeamCrossingOverlay", "Satellites cross the main beam of a radio telescope"),
+    ("tutorial6", "T6-4-DataLoss-Blender", "t6_overlays.py", "DataLossOverlay", "What satellites leave in a telescope's data"),
 ]
 
-# Videos whose captions start at the times in a shared Blender timeline module: stem -> (module, class)
+# Videos whose captions start at the times in a shared Blender timeline module: stem -> (module, class),
+# or (module, None) when the module holds the times of one video
 TIMELINES = {
+    "P3-28-ReflectionWall-Blender": ("tl_reflection", None),
     "T4-1-DataSpectrum-Blender": ("tl_t4", "Spectrum"),
     "T4-2-NoiseFloor-Blender": ("tl_t4", "Noise"),
     "T4-3-ConnectorLeak-Blender": ("tl_t4", "Leak"),
     "T4-4-RangeLoss-Blender": ("tl_t4", "Range"),
+    "T6-1-SatelliteCable-Blender": ("tl_t6", "Cable"),
+    "T6-2-ConstellationSum-Blender": ("tl_t6", "Sky"),
+    "T6-3-BeamCrossing-Blender": ("tl_t6", "Beam"),
+    "T6-4-DataLoss-Blender": ("tl_t6", "Data"),
+}
+
+# Numbers that a scene calculates and writes into its captions, in order, as they are shown in the video.
+VALUES = {
+    "P2-09-LineChargeGauss-Blender": ["180"],
+    "P3-27-SkinDepth": ["0.11", "15"],
+    "P3-31-ShieldingEffectiveness": ["6"],
 }
 
 TEX_MAP = [
+    (r"\\tfrac12", "½ "),
     (r"\\nabla\s*\\cdot", "∇·"),
     (r"\\nabla\s*\\times", "∇×"),
     (r"\\nabla\^2", "∇²"),
@@ -116,46 +135,46 @@ TEX_MAP = [
     (r"\\cdot", "·"),
     (r"\\approx", "≈"),
     (r"\\propto", "∝"),
-    (r"\\le\b", "≤"),
-    (r"\\ge\b", "≥"),
-    (r"\\ll\b", "≪"),
-    (r"\\gg\b", "≫"),
-    (r"\\ne\b", "≠"),
-    (r"\\pm\b", "±"),
-    (r"\\to\b", "→"),
+    (r"\\le(?![A-Za-z])", "≤"),
+    (r"\\ge(?![A-Za-z])", "≥"),
+    (r"\\ll(?![A-Za-z])", "≪"),
+    (r"\\gg(?![A-Za-z])", "≫"),
+    (r"\\ne(?![A-Za-z])", "≠"),
+    (r"\\pm(?![A-Za-z])", "±"),
+    (r"\\to(?![A-Za-z])", "→"),
     (r"\\Rightarrow", "⇒"),
     (r"\\perp", "⊥"),
     (r"\\infty", "∞"),
     (r"\\angle", "∠"),
-    (r"\\alpha\b", "α"),
-    (r"\\beta\b", "β"),
-    (r"\\gamma\b", "γ"),
-    (r"\\Gamma\b", "Γ"),
-    (r"\\delta\b", "δ"),
-    (r"\\Delta\b", "Δ"),
-    (r"\\varepsilon\b", "ε"),
-    (r"\\epsilon\b", "ε"),
-    (r"\\eta\b", "η"),
-    (r"\\theta\b", "θ"),
-    (r"\\lambda\b", "λ"),
-    (r"\\mu\b", "μ"),
-    (r"\\pi\b", "π"),
-    (r"\\rho\b", "ρ"),
-    (r"\\sigma\b", "σ"),
-    (r"\\tau\b", "τ"),
-    (r"\\phi\b", "φ"),
-    (r"\\Phi\b", "Φ"),
-    (r"\\psi\b", "ψ"),
-    (r"\\omega\b", "ω"),
+    (r"\\alpha(?![A-Za-z])", "α"),
+    (r"\\beta(?![A-Za-z])", "β"),
+    (r"\\gamma(?![A-Za-z])", "γ"),
+    (r"\\Gamma(?![A-Za-z])", "Γ"),
+    (r"\\delta(?![A-Za-z])", "δ"),
+    (r"\\Delta(?![A-Za-z])", "Δ"),
+    (r"\\varepsilon(?![A-Za-z])", "ε"),
+    (r"\\epsilon(?![A-Za-z])", "ε"),
+    (r"\\eta(?![A-Za-z])", "η"),
+    (r"\\theta(?![A-Za-z])", "θ"),
+    (r"\\lambda(?![A-Za-z])", "λ"),
+    (r"\\mu(?![A-Za-z])", "μ"),
+    (r"\\pi(?![A-Za-z])", "π"),
+    (r"\\rho(?![A-Za-z])", "ρ"),
+    (r"\\sigma(?![A-Za-z])", "σ"),
+    (r"\\tau(?![A-Za-z])", "τ"),
+    (r"\\phi(?![A-Za-z])", "φ"),
+    (r"\\Phi(?![A-Za-z])", "Φ"),
+    (r"\\psi(?![A-Za-z])", "ψ"),
+    (r"\\omega(?![A-Za-z])", "ω"),
     (r"\\`e", "è"),
     (r"\\'e", "é"),
     (r"\\\{", "{"),
     (r"\\\}", "}"),
     (r"--", "–"),
-    (r"\\Omega\b", "Ω"),
-    (r"\\ell\b", "l"),
-    (r"\\circ\b", "°"),
-    (r"\\(sin|cos|tan|cot|log|ln|exp|Re|Im)\b", r" \1"),
+    (r"\\Omega(?![A-Za-z])", "Ω"),
+    (r"\\ell(?![A-Za-z])", "l"),
+    (r"\\circ(?![A-Za-z])", "°"),
+    (r"\\(sin|cos|tan|cot|log|ln|exp|Re|Im)(?![A-Za-z])", r" \1"),
     (r"\\%", "%"),
     (r"\\left|\\right", ""),
     (r"\\lvert|\\rvert", "|"),
@@ -172,13 +191,14 @@ def clean_tex(raw: str) -> str:
         s = re.sub(r"\\(?:mbox|text|textbf|mathrm|hat|vec|tilde|bar|operatorname)\{([^{}]*)\}", r"\1", s)
         s = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", s)
         s = re.sub(r"\\sqrt\{([^{}]*)\}", r"√(\1)", s)
-    s = re.sub(r"\\log_\{10\}", "log10", s)
+    s = re.sub(r"\\log_\{10\}", "log₁₀ ", s)
     s = s.replace(r"\{", "(").replace(r"\}", ")")
     for pat, rep in TEX_MAP:
         s = re.sub(pat, rep, s)
     s = s.replace("$", "")
     s = s.replace("{", "").replace("}", "")
     s = s.replace("^°", "°")
+    s = re.sub(r"\^([23])(?!\d)", lambda m: "²³"[int(m[1]) - 2], s)
     s = re.sub(r"\\([a-zA-Z]+)", r"\1", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
@@ -256,7 +276,9 @@ def write_vtt_timed(out_path: Path, texts: list[str], stem: str) -> None:
     """Exact cue times: each caption runs until the next one starts."""
     sys.path.insert(0, str(ENG_DIR / "blender"))
     module, cls = TIMELINES[stem]
-    tl = getattr(importlib.import_module(module), cls)
+    tl = importlib.import_module(module)
+    if cls:
+        tl = getattr(tl, cls)
     starts = [t + 0.5 for t in tl.CAPS]
     assert len(starts) == len(texts), f"{stem}: {len(texts)} captions but {len(starts)} start times"
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -273,6 +295,10 @@ def main() -> None:
         cues = extract_scene_captions(ENG_DIR / py_file, scene)
         if not cues:
             cues = [(5.0, title)]
+        for value in VALUES.get(stem, []):
+            i = next(k for k, (_, text) in enumerate(cues) if "…" in text)
+            cues[i] = (cues[i][0], cues[i][1].replace("…", value, 1))
+        assert not any("…" in text for _, text in cues), f"{stem}: add the calculated numbers to VALUES"
         vtt_path = SLIDES_DIR / "public" / "videos" / folder / "captions" / f"{stem}.vtt"
         if stem in TIMELINES:
             write_vtt_timed(vtt_path, [c for _, c in cues], stem)
@@ -290,6 +316,7 @@ def main() -> None:
         "part6": "Part 6 · Antennas and Radiation",
         "tutorial3": "Tutorial 3 · EMC Inside a Quantum Processor",
         "tutorial4": "Tutorial 4 · USB 3.0 Meets Wi-Fi",
+        "tutorial6": "Tutorial 6 · Satellites and Radio Astronomy",
     }
 
     body_parts = []
@@ -297,9 +324,13 @@ def main() -> None:
         cards = []
         for stem, title, texts in items:
             lis = "".join(f"<li>{html.escape(t)}</li>" for t in texts)
+            name, base = html.escape(title), f"../videos/{folder}"
             cards.append(
-                f'<article class="card"><h3>{html.escape(title)} <code>{html.escape(stem)}</code></h3>'
-                f"<ol>{lis}</ol></article>"
+                f'<article class="card"><h3>{name} <code>{html.escape(stem)}</code></h3><div class="pair">'
+                f'<video controls playsinline preload="none" src="{base}/{stem}.mp4" '
+                f'data-poster="{base}/posters/{stem}.jpg" aria-label="Video: {name}">'
+                f'<track kind="captions" src="{base}/captions/{stem}.vtt" srclang="en" label="Captions"></video>'
+                f"<ol>{lis}</ol></div></article>"
             )
         body_parts.append(
             f'<section id="{folder}"><h2>{html.escape(part_titles.get(folder, folder))}</h2>'
@@ -314,7 +345,7 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ENG3023 Animation Captions &amp; Transcripts</title>
+<title>ENG3023 Course Videos &amp; Transcripts</title>
 <style>
   :root {{ --ink: #093867; --paper: #fffcee; --teal: #19595b; --gold: #e0a82e; --line: #d9dfe8; }}
   * {{ box-sizing: border-box; }}
@@ -330,19 +361,36 @@ def main() -> None:
   .card {{ background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; }}
   .card h3 {{ margin: 0 0 8px; font-size: 17px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }}
   .card code {{ font-size: 12px; color: var(--teal); font-weight: 600; }}
+  .pair {{ display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; }}
+  .pair video {{ display: block; width: 100%; aspect-ratio: 16 / 9; background: #fff; border: 1px solid var(--line); }}
+  .pair.text-only {{ grid-template-columns: 1fr; }}
+  @media (max-width: 720px) {{ .pair {{ grid-template-columns: 1fr; }} }}
   .card ol {{ margin: 0; padding-left: 1.3rem; }}
   .card li {{ margin: 4px 0; }}
 </style>
 </head>
 <body>
 <header>
-  <h1>ENG3023 Animation Captions &amp; Transcripts</h1>
-  <p>Text captions extracted directly from all Manim and Blender lecture animations for accessible study and quick revision.</p>
+  <h1>ENG3023 Course Videos &amp; Transcripts</h1>
+  <p>All {written} videos of the course, about 30 seconds each and without sound. Each video has its transcript.</p>
 </header>
 <main>
   <nav>{"".join(f'<a href="#{k}">{html.escape(v)}</a>' for k, v in part_titles.items())}</nav>
   {"".join(body_parts)}
 </main>
+<script>
+  // Stills load as the reader scrolls to them. Only one video plays at a time, and if a video file is
+  // missing, its transcript stays.
+  const videos = [...document.querySelectorAll('video')]
+  const near = new IntersectionObserver((entries) => entries.forEach((e) => {{
+    if (e.isIntersecting) {{ e.target.poster = e.target.dataset.poster; near.unobserve(e.target) }}
+  }}), {{ rootMargin: '600px' }})
+  for (const v of videos) {{
+    near.observe(v)
+    v.addEventListener('play', () => videos.forEach((o) => {{ if (o !== v) o.pause() }}))
+    v.addEventListener('error', () => {{ v.parentElement.classList.add('text-only'); v.remove() }})
+  }}
+</script>
 </body>
 </html>
 """,

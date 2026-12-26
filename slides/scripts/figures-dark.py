@@ -27,15 +27,21 @@ def fit(rgb):
     return hx(WHITE+t*(h(l)-WHITE)), hx(BG+max(t,0)*(h(d)-BG))
 n=0
 SCALE={'skin-wires'}  # the gradients of these figures are the colour scale of a rendered picture: keep them as they are
+# These figures are pictures of circuit boards. Only the text and lines beside the board change (eng3023/pcb/figures.py).
+BOARDS='tutorial5/board-'; BESIDE={'#093868':('#011451','#FFFFFF'),'#8A5A01':('#8A5A00','#F2D25C')}
+def beside(c):
+    return next((v for k,v in BESIDE.items() if np.abs(parse(c)-h(k)).max()<0.6),None)
 for f in sys.argv[1:]:
-    s=open(f,encoding='utf8').read()
+    s=open(f,encoding='utf8').read(); board=BOARDS in f
     kinds=('fill|stroke' if f.rsplit('/',1)[-1][:-4] in SCALE else 'fill|stroke|stop-color')
     s=re.sub(r'<style id="theme">.*?</style>','',s,flags=re.S)
     L,D=[],[]
     for a,q,c in sorted(set(re.findall(r'\b('+kinds+r')=(["\'])(#[0-9a-fA-F]{6}|rgb\([^)]*\))\2',s))):
-        l,d=fit(parse(c)); L.append(f'[{a}="{c}"]{{{a}:{l}}}'); D.append(f'[{a}="{c}"]{{{a}:{d}}}')
+        if board and not beside(c): continue
+        l,d=beside(c) if board else fit(parse(c)); L.append(f'[{a}="{c}"]{{{a}:{l}}}'); D.append(f'[{a}="{c}"]{{{a}:{d}}}')
     for a,c in sorted(set(re.findall(r'\b('+kinds+r')\s*:\s*(#[0-9a-fA-F]{6}|rgb\([^)]*\))',s))):
-        l,d=fit(parse(c)); L.append(f'[style*="{a}:{c}"]{{{a}:{l}!important}}'); D.append(f'[style*="{a}:{c}"]{{{a}:{d}!important}}')
+        if board and not beside(c): continue
+        l,d=beside(c) if board else fit(parse(c)); L.append(f'[style*="{a}:{c}"]{{{a}:{l}!important}}'); D.append(f'[style*="{a}:{c}"]{{{a}:{d}!important}}')
     st='<style id="theme">'+''.join(L)+'@media (prefers-color-scheme:dark){svg{color:#fff}'+''.join(D)+'}</style>'
     s=re.sub(r'(<svg\b[^>]*>)',lambda m:m.group(1)+st,s,count=1,flags=re.S)
     open(f,'w',encoding='utf8').write(s); n+=1

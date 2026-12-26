@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{emc-style}
+\begin{document}
+\begin{tikzpicture}[x=0.25cm, y=1cm, lbl/.append style={font=\sffamily\large}]
+  \draw[->] (4,0) -- (46,0);
+  \node[lbl, anchor=north] at (25,-0.75) {field at 10 m (dB$\mu$V/m)};
+  \foreach \v in {10,20,30,40} {\draw (\v,0) -- (\v,-0.12) node[below, lbl] {\v};}
+  \draw[teal, line width=2.2pt] (11.7,0) -- (11.7,2.3) node[above, lbl, text=teal] {needed\\11.7};
+  \draw[line width=2.2pt] (30,0) -- (30,2.3) node[above, lbl] {household limit\\30};
+  \fill[goldL!75] (21,0.55) rectangle (39,1.15);
+  \node[lbl] at (25.4,0.85) {measured};
+  \node[lbl] at (35,0.85) {21 to 39};
+  \draw[line width=2.2pt] (30,0) -- (30,2.3);
+\end{tikzpicture}
+\end{document}

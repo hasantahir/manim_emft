@@ -4,13 +4,13 @@ WEBVTT
 A plane wave in air meets a copper sheet. Copper's intrinsic impedance is tiny.
 
 00:00:04.900 --> 00:00:09.400
-At the first face Γ = (eta_s - eta_0)/(eta_s + eta_0) ≈ -1: nearly everything reflects.
+At the first face Γ = (η_s - η_0)/(η_s + η_0) ≈ -1: nearly everything reflects.
 
 00:00:09.800 --> 00:00:14.300
-Only tau_1 ≈ 2eta_s/eta_0 of the field enters the metal (bar magnified).
+Only τ_1 ≈ 2η_s/η_0 of the field enters the metal (bar magnified).
 
 00:00:14.700 --> 00:00:18.700
-At the second face, metal to air, the field doubles: tau_2 ≈ 2.
+At the second face, metal to air, the field doubles: τ_2 ≈ 2.
 
 00:00:19.100 --> 00:00:25.100
-Together the two faces pass 4eta_s/eta_0: the reflection loss R of the shield.
+Together the two faces pass 4η_s/η_0: the reflection loss R of the shield.

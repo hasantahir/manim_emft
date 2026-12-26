@@ -4,7 +4,7 @@ WEBVTT
 A USB 3.0 lane sends 5 billion random-looking bits each second.
 
 00:00:06.500 --> 00:00:12.600
-The power of random data spreads over a sinc^2 spectrum, first null at 1/T_b = 5 GHz.
+The power of random data spreads over a sinc² spectrum, first null at 1/T_b = 5 GHz.
 
 00:00:12.700 --> 00:00:18.000
 The 2.4 GHz radio band lies inside the main lobe, only 3.7 dB below the peak.

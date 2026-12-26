@@ -421,6 +421,7 @@ class Video:
     KEY = 1700.0
     RIM = 800.0
     DENOISE = False  # Open Image Denoise: lets opaque studio scenes render at 6 to 10 samples
+    DENOISE_QUALITY = None  # e.g. ("BALANCED", "FAST"), about 2.5 times faster than the default; use "ACCURATE" with glass
 
     def __init__(self):
         self.setup()
@@ -550,6 +551,8 @@ class Video:
         if self.DENOISE:
             sc.cycles.denoiser = "OPENIMAGEDENOISE"
             sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+            if self.DENOISE_QUALITY:
+                sc.cycles.denoising_quality, sc.cycles.denoising_prefilter = self.DENOISE_QUALITY
         sc.cycles.max_bounces = 4
         sc.cycles.diffuse_bounces = 1
         sc.cycles.glossy_bounces = 1
@@ -576,11 +579,12 @@ class Video:
     def render(self, outdir, frames=None, samples=None):
         self.configure(samples or self.SAMPLES)
         os.makedirs(outdir, exist_ok=True)
-        n = int(round(self.END * self.FPS))
+        fps = float(os.environ.get("RENDER_FPS", self.FPS))
+        n = int(round(self.END * fps))
         a, b = frames if frames else (0, n - 1)
         prev, prev_path = object(), None
         for f in range(a, b + 1):
-            t = f / self.FPS
+            t = f / fps
             path = os.path.join(outdir, f"{f:04d}.png")
             st = self.state(t)
             if st is not None and st == prev and prev_path:

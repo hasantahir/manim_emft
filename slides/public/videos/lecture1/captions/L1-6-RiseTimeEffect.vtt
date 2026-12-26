@@ -7,4 +7,4 @@ Envelope at 1 GHz for a rise time t_r = 0.5 ns.
 Increase t_r from 0.5 to 2 ns: f_2 = 1/(π t_r) moves down in frequency.
 
 00:00:10.300 --> 00:00:14.800
-Above f_2 the envelope falls as 1/(t_r f^2), so it scales with 1/t_r: 20log104 ≈ 12 dB.
+Above f_2 the envelope falls as 1/(t_r f²), so it scales with 1/t_r: 20log₁₀ 4 ≈ 12 dB.

@@ -6,18 +6,11 @@ inside, copies the tagged PDF next to it, and adds a SCORM 1.2 manifest. The sam
 Moodle "SCORM package", or unzipped as a "File" resource with index.html as the main file.
 """
 import html, pathlib, re, shutil, subprocess, sys, zipfile
+from prune_media import deck_code, prune
 deck=sys.argv[1]; root=pathlib.Path(__file__).resolve().parent.parent; out=root/'dist'/f'moodle-{deck}'
 shutil.rmtree(out,ignore_errors=True)
-subprocess.run(['npx','slidev','build',f'{deck}.md','--out',str(out),'--base','./'],cwd=root,check=True,stdout=subprocess.DEVNULL)
-code=''.join(p.read_text('utf8','ignore') for p in [*out.glob('assets/*.js'),*out.glob('assets/slidev/*.js'),*out.glob('assets/*.css'),out/'index.html'])
-pub=root/'public'; kept=drop=0
-for f in list(out.rglob('*')):
-    if not f.is_file(): continue
-    rel=f.relative_to(out)
-    if not (pub/rel).exists(): continue                     # built by Vite, always needed
-    r=rel.as_posix(); stem=re.sub(r'/(posters|captions)/','/',r); stem=stem[:stem.rfind('.')]
-    if r in code or stem+'.mp4' in code: kept+=f.stat().st_size
-    else: drop+=f.stat().st_size; f.unlink()
+subprocess.run(['npx','slidev','build',f'{deck}.md','--out',str(out),'--base','./','--without-notes'],cwd=root,check=True,stdout=subprocess.DEVNULL)
+kept,drop=prune(out); code=deck_code(out)
 for f in ('_redirects','404.html'): (out/f).unlink(missing_ok=True)
 ix=out/'index.html'; s=ix.read_text('utf8')
 s=re.sub(r'<link rel="icon"[^>]*>','',s).replace('<html lang="en">','<html lang="en-GB">').replace(' - Slidev</title>','</title>'); ix.write_text(s,'utf8')

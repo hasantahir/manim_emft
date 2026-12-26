@@ -4,13 +4,13 @@ WEBVTT
 A wave meets a boundary between two media with the same η: nothing reflects.
 
 00:00:05.400 --> 00:00:09.900
-Make medium 2 a dielectric with varepsilon_r = 4: eta_2 halves and part of the wave reflects.
+Make medium 2 a dielectric with ε_r = 4: η_2 halves and part of the wave reflects.
 
 00:00:10.300 --> 00:00:14.800
 Incident plus reflected: the total no longer travels cleanly, it has a standing-wave envelope.
 
 00:00:15.200 --> 00:00:19.700
-A perfect conductor, eta_2 = 0: Γ = -1, nothing enters and the wave fully stands.
+A perfect conductor, η_2 = 0: Γ = -1, nothing enters and the wave fully stands.
 
 00:00:20.100 --> 00:00:24.600
 Same algebra as a line: Γ = (Z_L - Z_0)/(Z_L + Z_0) in Labs 2 and 3.

@@ -4,7 +4,7 @@ WEBVTT
 A transmitter spreads its power over an expanding sphere, concentrated by its gain G_t.
 
 00:00:03.900 --> 00:00:06.900
-At distance r the power density has fallen to S = P_t G_t/4π r^2.
+At distance r the power density has fallen to S = P_t G_t/4π r².
 
 00:00:07.300 --> 00:00:10.300
 A receiving antenna collects the power falling on its effective area A_e.
