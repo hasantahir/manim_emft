@@ -447,6 +447,6 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Revision 1</div>
 
-<h1 class="cv-title">End of revision 1</h1>
+<h1 class="cv-title">End of Revision 1</h1>
 
 <div class="cv-sub">Next: Revision 2, a mock examination with Section A and Section B</div>

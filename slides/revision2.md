@@ -525,6 +525,6 @@ chrome: false
 
 <div class="cv-kicker">ENG3023 · Revision 2</div>
 
-<h1 class="cv-title">End of revision 2</h1>
+<h1 class="cv-title">End of Revision 2</h1>
 
 <div class="cv-sub">Office hours and Moodle forum remain open throughout the revision period</div>
