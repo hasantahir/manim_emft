@@ -7,7 +7,7 @@
 // dashed placeholder frame.
 import { computed, ref, watch } from 'vue'
 import { useIsSlideActive, useNav } from '@slidev/client'
-import { asset, videoAsset } from '../utils/asset'
+import { asset, offline, videoAsset } from '../utils/asset'
 
 const props = withDefaults(defineProps<{
   src?: string
@@ -70,7 +70,7 @@ watch(isActive, (active) => {
     <div v-else-if="posterUrl" class="vid-fallback" role="img" :aria-label="`Still from the video: ${title}`">
       <img :src="posterUrl" :alt="`Still from the video: ${title}`" class="vid-media">
       <div class="vid-badge" aria-hidden="true">
-        <span>▶ Video available in lecture / Moodle</span>
+        <span>{{ offline ? '▶ To play the video, extract the whole download and keep this page next to its videos folder' : '▶ Video available in lecture / Moodle' }}</span>
       </div>
     </div>
     <div v-else class="vid-ph" role="img" :aria-label="`Video placeholder: ${title}`">

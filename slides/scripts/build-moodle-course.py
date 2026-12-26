@@ -5,18 +5,19 @@
     python3 scripts/build-moodle-course.py lecture6 tutorial1    # only these sessions
 
 Writes to dist/moodle/:
-  ENG3023-course.mbz            a Moodle course backup with all sessions, one section for each
-  sessions/06-lecture6.mbz ...  the same, one backup for each session (smaller uploads)
+  sessions/06-lecture6.mbz ...  one Moodle course backup for each session: restore it to share that session
+  ENG3023-course.mbz            all sessions, one section for each, hidden: "Show" on a section shares it
   files/06-lecture6/...         the same items as zips and PDFs, to add or replace one by hand
 
 A .mbz goes in with "Course reuse > Restore" in Moodle 4.5 or later. Nothing is deleted from the course.
 Each section holds the interactive slides, their PDF, the handout (with and without answers), the videos
-with transcripts, and the live notebook. Files with answers are hidden from students until the lecturer shows them.
+with transcripts, the live notebook, and a folder that students download to work without the internet.
+Files with answers are hidden from students until the lecturer shows them, and are not in the folder.
 
 Build these first (`make moodle` does it all): the PDFs of the decks, the handouts, the notebooks and the videos.
 A missing part stops the script; --partial leaves it out and lists it.
 """
-import argparse, hashlib, html, importlib.util, mimetypes, pathlib, re, shutil, subprocess, sys, time, zipfile
+import argparse, hashlib, html, importlib.util, json, mimetypes, pathlib, re, shutil, subprocess, sys, time, zipfile
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
@@ -53,10 +54,10 @@ missing = []
 
 @dataclass
 class Item:
-    """One "File" resource: a page made of many files with a main file, or one PDF."""
+    """One "File" resource: a page made of many files with a main file, or one PDF. Without a main file, a "Folder"."""
     name: str
     files: dict                 # path inside the resource -> pathlib.Path or bytes
-    main: str
+    main: str = ''
     intro: str = ''
     visible: bool = True
 
@@ -119,6 +120,48 @@ def pdf_item(name, path, download, visible=True):
     return Item(name, {download: path}, download, visible=visible) if need(path, 'PDF') else None
 
 
+README = """ENG3023 Electromagnetic Compatibility
+{title}
+
+These files work without the internet.
+
+iPad or phone
+  Open the PDF files and the videos in the Files app. You can write on the PDFs with Apple Pencil.
+  The interactive slides do not run in the Files app. Use the slides PDF instead.
+
+Computer (Windows, Mac or Linux)
+  1. Extract the whole zip file first. On Windows: right-click it, then "Extract All".
+  2. Double-click the file "interactive slides". It opens in your browser.
+     Use the arrow keys to move. Press o to see all slides.
+{notes}"""
+
+
+def offline_item(label, title, deck, built, slides_pdf, handout, clips):
+    """A folder to download: the PDFs and videos for a tablet, and the slides as one page for a computer."""
+    file = f'ENG3023 {label}'
+    # videos/part2/P2-07-FluxIntegral-Blender.mp4 -> videos/P2-07 Flux Integral.mp4, the number used in the handouts
+    names = {}
+    for rel in clips:
+        code, stem = re.fullmatch(r'(\w+-\d+)-(\w+?)(?:-Blender)?', pathlib.PurePath(rel).stem).groups()
+        names[rel] = f'videos/{code} {re.sub(r"(?<=[a-z])(?=[A-Z])", " ", stem)}.mp4'
+    work = SLIDES / 'dist' / 'moodle' / 'offline'; work.mkdir(parents=True, exist_ok=True)
+    page, places = work / f'{deck}.html', work / f'{deck}-videos.json'
+    places.write_text(json.dumps(names), 'utf8')
+    subprocess.run(['node', 'scripts/build-offline.mjs', str(built), str(page), str(places)], cwd=SLIDES, check=True, stdout=subprocess.DEVNULL)
+    notes = [
+        'Keep the interactive slides next to the folder "videos", or the videos in the slides do not play.' if clips else '',
+        'The live notebook at the end of the slides needs the internet. Open it on Moodle.' if '<Notebook ' in (SLIDES / f'{deck}.md').read_text('utf8') else '',
+    ]
+    readme = README.format(title=title, notes=''.join(f'  {n}\n' for n in notes if n)) + ('\nThe handout has no answers. They are given separately on Moodle.\n' if handout else '')
+    files = {f'{file} interactive slides (for a computer).html': page, 'Read me first.txt': readme.replace('\n', '\r\n').encode()}
+    if slides_pdf: files[f'{file} slides.pdf'] = slides_pdf.files[slides_pdf.main]
+    if handout: files[f'{file} handout.pdf'] = handout.files[handout.main]
+    files |= {names[rel]: src for rel, src in clips.items()}
+    parts = ['slides', *(['handout'] if handout else []), *(['videos'] if clips else [])]
+    what = ' and '.join(filter(None, [', '.join(parts[:-1]), parts[-1]]))
+    return Item(f'{label} for offline use', files, intro=f'The {what} to keep on an iPad or a computer. Open the folder to download all of it, or one file.')
+
+
 def session(number, deck, cap, transcripts, reuse=False):
     head = (SLIDES / f'{deck}.md').read_text('utf8').split('\n---', 1)[0]
     title = re.search(r'''^title: (['"])(.*)\1$''', head, re.M)[2].split(', ', 1)[1]       # "Lecture 6: Reflection and shielding"
@@ -139,12 +182,17 @@ def session(number, deck, cap, transcripts, reuse=False):
         handouts = [pdf_item(f'{label} worked solutions (PDF)', HANDOUTS / f'{deck}.pdf', f'{file}-worked-solutions.pdf', visible=False)]
     else:
         handouts = []
+    videos = videos_item(label, SESSIONS[deck], cap, transcripts) if SESSIONS[deck] else None
+    slides_pdf = pdf_item(f'{label} slides (PDF)', SLIDES / f'{deck}.pdf', f'{file}-slides.pdf')
+    # The videos of the session, and those of other sessions that the slides show.
+    clips = {r: p for part in (slides, videos.files if videos else {}) for r, p in part.items() if r.startswith('videos/') and r.endswith('.mp4')}
     sec.items = [
         Item(f'{label} slides', slides, 'index.html', 'The slides open in a new tab. Use the arrow keys to move, and press o to see all slides.'),
-        pdf_item(f'{label} slides (PDF)', SLIDES / f'{deck}.pdf', f'{file}-slides.pdf'),
+        slides_pdf,
         *handouts,
-        videos_item(label, SESSIONS[deck], cap, transcripts) if SESSIONS[deck] else None,
+        videos,
         notebook_item(label, *NOTEBOOKS[deck]) if deck in NOTEBOOKS else None,
+        offline_item(label, title, deck, built, slides_pdf, handouts[0] if deck.startswith('lecture') else None, dict(sorted(clips.items()))),
     ]
     sec.items = [i for i in sec.items if i]
     return sec
@@ -190,7 +238,8 @@ def xml(tag, **values):
     return f'<{tag}>' + ''.join(f'<{k}>{NULL if v is None else escape(str(v))}</{k}>' for k, v in values.items()) + f'</{tag}>'
 
 
-def write_mbz(path, sections, now):
+def write_mbz(path, sections, now, hidden=False):
+    """Write the backup. If hidden, students see a session only after the lecturer shows its section."""
     path.parent.mkdir(parents=True, exist_ok=True)
     name, stored = path.name, set()
     course_id, course_context = 1, 1
@@ -210,6 +259,7 @@ def write_mbz(path, sections, now):
         for sid, sec in enumerate(sections, 1):
             ids = []
             for item in sec.items:
+                mod = 'resource' if item.main else 'folder'
                 cm += 1; ids.append(cm); context = 1000 + cm; refs = []
                 folders = {'/'} | {'/' + '/'.join(r.split('/')[:n]) + '/' for r in item.files for n in range(1, r.count('/') + 1)}
                 entries = [(f, '.', b'', None) for f in sorted(folders)] + [
@@ -218,28 +268,30 @@ def write_mbz(path, sections, now):
                     file_id += 1; refs.append(file_id)
                     data = src if isinstance(src, bytes) else src.read_bytes()
                     file_rows.append(f'<file id="{file_id}">' + xml('x', contenthash=content(data, pathlib.PurePath(fname).suffix.lower()),
-                        contextid=context, component='mod_resource', filearea='content', itemid=0, filepath=folder, filename=fname, userid=None,
+                        contextid=context, component=f'mod_{mod}', filearea='content', itemid=0, filepath=folder, filename=fname, userid=None,
                         filesize=len(data), mimetype=mime, status=0, timecreated=now, timemodified=now, source=None, author=None, license=None,
                         sortorder=int(folder.strip('/') + fname == item.main), repositorytype=None, repositoryid=None, reference=None)[3:-4] + '</file>')
-                where = f'activities/resource_{cm}'
-                put(f'{where}/module.xml', f'<module id="{cm}" version="2024100700">' + xml('x', modulename='resource', sectionid=sid,
-                    sectionnumber=sec.number, idnumber='', added=now, score=0, indent=0, visible=int(item.visible), visibleoncoursepage=1,
-                    visibleold=int(item.visible), groupmode=0, groupingid=0, completion=0, completiongradeitemnumber=None, completionpassgrade=0,
+                where = f'activities/{mod}_{cm}'
+                put(f'{where}/module.xml', f'<module id="{cm}" version="2024100700">' + xml('x', modulename=mod, sectionid=sid,
+                    sectionnumber=sec.number, idnumber='', added=now, score=0, indent=0, visible=int(item.visible and not (hidden and sec.number)), visibleoncoursepage=1,
+                    visibleold=int(item.visible),      # Moodle gives an item this state when its section is shown
+                    groupmode=0, groupingid=0, completion=0, completiongradeitemnumber=None, completionpassgrade=0,
                     completionview=0, completionexpected=0, availability=None, showdescription=int(bool(item.intro)), downloadcontent=1,
                     lang=None)[3:-4] + '<tags></tags></module>')
                 intro = f'<p>{html.escape(item.intro)}</p>' if item.intro else ''
-                options = 'a:0:{}' if item.is_page else 'a:1:{s:10:"printintro";i:1;}'
-                put(f'{where}/resource.xml', f'<activity id="{cm}" moduleid="{cm}" modulename="resource" contextid="{context}"><resource id="{cm}">'
-                    + xml('x', name=item.name, intro=intro, introformat=1, tobemigrated=0, legacyfiles=0, legacyfileslast=None,
-                          display=NEW_WINDOW if item.is_page else EMBED, displayoptions=options, filterfiles=0, revision=1, timemodified=now)[3:-4]
-                    + '</resource></activity>')
+                # A folder opens on its own page with the button "Download folder"; its files download instead of opening.
+                own = dict(revision=1, timemodified=now, display=0, showexpanded=1, showdownloadfolder=1, forcedownload=1) if mod == 'folder' else dict(
+                    tobemigrated=0, legacyfiles=0, legacyfileslast=None, display=NEW_WINDOW if item.is_page else EMBED,
+                    displayoptions='a:0:{}' if item.is_page else 'a:1:{s:10:"printintro";i:1;}', filterfiles=0, revision=1, timemodified=now)
+                put(f'{where}/{mod}.xml', f'<activity id="{cm}" moduleid="{cm}" modulename="{mod}" contextid="{context}"><{mod} id="{cm}">'
+                    + xml('x', name=item.name, intro=intro, introformat=1, **own)[3:-4] + f'</{mod}></activity>')
                 put(f'{where}/inforef.xml', '<inforef><fileref>' + ''.join(f'<file><id>{i}</id></file>' for i in refs) + '</fileref></inforef>')
                 for part, body in EMPTY_MODULE.items(): put(f'{where}/{part}.xml', body)
-                activities.append(xml('activity', moduleid=cm, sectionid=sid, modulename='resource', title=item.name, directory=where, insubsection=''))
-                settings += [('activity', f'resource_{cm}', 'included', 1), ('activity', f'resource_{cm}', 'userinfo', 0)]
+                activities.append(xml('activity', moduleid=cm, sectionid=sid, modulename=mod, title=item.name, directory=where, insubsection=''))
+                settings += [('activity', f'{mod}_{cm}', 'included', 1), ('activity', f'{mod}_{cm}', 'userinfo', 0)]
             where = f'sections/section_{sid}'
             put(f'{where}/section.xml', f'<section id="{sid}">' + xml('x', number=sec.number, name=sec.title or None,
-                summary=f'<p>{html.escape(sec.summary)}</p>' if sec.summary else '', summaryformat=1, sequence=','.join(map(str, ids)), visible=1,
+                summary=f'<p>{html.escape(sec.summary)}</p>' if sec.summary else '', summaryformat=1, sequence=','.join(map(str, ids)), visible=int(not (hidden and sec.number)),
                 availabilityjson=None, component=None, itemid=None, timemodified=now)[3:-4] + '</section>')
             put(f'{where}/inforef.xml', '<inforef></inforef>')
             section_rows.append(xml('section', sectionid=sid, title=sec.title or sec.number, directory=where, parentcmid='', modname=''))
@@ -272,10 +324,11 @@ def write_mbz(path, sections, now):
 
 
 def write_files(folder, sec):
-    """The items of a section as files: a page as a zip (upload, unzip, set index.html as the main file), a PDF as it is."""
+    """The items of a section as files: a page as a zip (upload, unzip, set index.html as the main file), a PDF as it is,
+    a folder as a zip (upload it as a "File", or unzip it in a "Folder")."""
     folder.mkdir(parents=True, exist_ok=True)
     for item in sec.items:
-        if not item.is_page:
+        if item.main and not item.is_page:
             shutil.copy(item.files[item.main], folder / item.main); continue
         kind = re.sub(r'^\w+ \d+ ', '', item.name).split(':')[0].replace(' ', '-')
         with zipfile.ZipFile(folder / f'ENG3023-{sec.title.split(":")[0].replace(" ", "-")}-{kind}.zip', 'w', zipfile.ZIP_DEFLATED) as z:
@@ -308,7 +361,7 @@ def main():
         write_files(out / 'files' / stem, sec)
         print(f'{stem}.mbz: {len(sec.items)} items, {size / 1e6:.1f} MB')
     if not args.decks:
-        size = write_mbz(out / 'ENG3023-course.mbz', [general, *sections], now)
+        size = write_mbz(out / 'ENG3023-course.mbz', [general, *sections], now, hidden=True)
         print(f'ENG3023-course.mbz: {len(sections)} sessions, {size / 1e6:.1f} MB')
 
 
