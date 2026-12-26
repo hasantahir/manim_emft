@@ -288,9 +288,22 @@ def write_vtt_timed(out_path: Path, texts: list[str], stem: str) -> None:
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def main() -> None:
+PART_TITLES = {
+    "lecture1": "Part 1 · Introduction to EMC",
+    "part2": "Part 2 · Maxwell's Equations",
+    "part3": "Part 3 · Plane Waves, Loss and Shielding",
+    "part4": "Part 4 · Boundary Value Problems",
+    "part5": "Part 5 · Smith Chart and Matching",
+    "part6": "Part 6 · Antennas and Radiation",
+    "tutorial3": "Tutorial 3 · EMC Inside a Quantum Processor",
+    "tutorial4": "Tutorial 4 · USB 3.0 Meets Wi-Fi",
+    "tutorial6": "Tutorial 6 · Satellites and Radio Astronomy",
+}
+
+
+def collect(write: bool = True) -> dict[str, list[tuple[str, str, list[str]]]]:
+    """Return folder -> [(stem, title, transcript)] for every video; with `write`, also write its WebVTT file."""
     sections: dict[str, list[tuple[str, str, list[str]]]] = {}
-    written = 0
     for folder, stem, py_file, scene, title in MANIFEST:
         cues = extract_scene_captions(ENG_DIR / py_file, scene)
         if not cues:
@@ -299,32 +312,27 @@ def main() -> None:
             i = next(k for k, (_, text) in enumerate(cues) if "…" in text)
             cues[i] = (cues[i][0], cues[i][1].replace("…", value, 1))
         assert not any("…" in text for _, text in cues), f"{stem}: add the calculated numbers to VALUES"
+        sections.setdefault(folder, []).append((stem, title, [c for _, c in cues]))
+        if not write:
+            continue
         vtt_path = SLIDES_DIR / "public" / "videos" / folder / "captions" / f"{stem}.vtt"
         if stem in TIMELINES:
             write_vtt_timed(vtt_path, [c for _, c in cues], stem)
         else:
             write_vtt(vtt_path, cues)
-        written += 1
-        sections.setdefault(folder, []).append((stem, title, [c for _, c in cues]))
+    return sections
 
-    part_titles = {
-        "lecture1": "Part 1 · Introduction to EMC",
-        "part2": "Part 2 · Maxwell's Equations",
-        "part3": "Part 3 · Plane Waves, Loss and Shielding",
-        "part4": "Part 4 · Boundary Value Problems",
-        "part5": "Part 5 · Smith Chart and Matching",
-        "part6": "Part 6 · Antennas and Radiation",
-        "tutorial3": "Tutorial 3 · EMC Inside a Quantum Processor",
-        "tutorial4": "Tutorial 4 · USB 3.0 Meets Wi-Fi",
-        "tutorial6": "Tutorial 6 · Satellites and Radio Astronomy",
-    }
 
+def page(sections: dict[str, list[tuple[str, str, list[str]]]], title: str, intro: str, videos: str) -> str:
+    """The HTML page with a player and a transcript for each video; `videos` is the path to the folder of the MP4s.
+    A page with one section has no menu and no section heading."""
+    menu = len(sections) > 1
     body_parts = []
     for folder, items in sections.items():
         cards = []
-        for stem, title, texts in items:
+        for stem, name, texts in items:
             lis = "".join(f"<li>{html.escape(t)}</li>" for t in texts)
-            name, base = html.escape(title), f"../videos/{folder}"
+            name, base = html.escape(name), f"{videos}/{folder}"
             cards.append(
                 f'<article class="card"><h3>{name} <code>{html.escape(stem)}</code></h3><div class="pair">'
                 f'<video controls playsinline preload="none" src="{base}/{stem}.mp4" '
@@ -333,19 +341,18 @@ def main() -> None:
                 f"<ol>{lis}</ol></div></article>"
             )
         body_parts.append(
-            f'<section id="{folder}"><h2>{html.escape(part_titles.get(folder, folder))}</h2>'
-            f'{"".join(cards)}</section>'
+            f'<section id="{folder}">'
+            + (f"<h2>{html.escape(PART_TITLES.get(folder, folder))}</h2>" if menu else "")
+            + f'{"".join(cards)}</section>'
         )
 
-    out_html = SLIDES_DIR / "public" / "handouts" / "video-transcripts.html"
-    out_html.parent.mkdir(parents=True, exist_ok=True)
-    out_html.write_text(
-        f"""<!DOCTYPE html>
+    nav = "".join(f'<a href="#{k}">{html.escape(PART_TITLES[k])}</a>' for k in sections) if menu else ""
+    return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ENG3023 Course Videos &amp; Transcripts</title>
+<title>{html.escape(title)}</title>
 <style>
   :root {{ --ink: #093867; --paper: #fffcee; --teal: #19595b; --gold: #e0a82e; --line: #d9dfe8; }}
   * {{ box-sizing: border-box; }}
@@ -371,11 +378,11 @@ def main() -> None:
 </head>
 <body>
 <header>
-  <h1>ENG3023 Course Videos &amp; Transcripts</h1>
-  <p>All {written} videos of the course, about 30 seconds each and without sound. Each video has its transcript.</p>
+  <h1>{html.escape(title)}</h1>
+  <p>{html.escape(intro)}</p>
 </header>
 <main>
-  <nav>{"".join(f'<a href="#{k}">{html.escape(v)}</a>' for k, v in part_titles.items())}</nav>
+  {f"<nav>{nav}</nav>" if nav else ""}
   {"".join(body_parts)}
 </main>
 <script>
@@ -393,7 +400,21 @@ def main() -> None:
 </script>
 </body>
 </html>
-""",
+"""
+
+
+def main() -> None:
+    sections = collect()
+    written = sum(len(items) for items in sections.values())
+    out_html = SLIDES_DIR / "public" / "handouts" / "video-transcripts.html"
+    out_html.parent.mkdir(parents=True, exist_ok=True)
+    out_html.write_text(
+        page(
+            sections,
+            "ENG3023 Course Videos & Transcripts",
+            f"All {written} videos of the course, about 30 seconds each and without sound. Each video has its transcript.",
+            "../videos",
+        ),
         encoding="utf-8",
     )
     print(f"Wrote {written} WebVTT caption files and {out_html.relative_to(REPO_DIR)}")

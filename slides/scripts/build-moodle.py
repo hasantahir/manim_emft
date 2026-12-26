@@ -8,11 +8,28 @@ The cover has the University logo if public/assets/UoG_logo_boxed.svg is there (
 """
 import html, os, pathlib, re, shutil, subprocess, sys, zipfile
 from prune_media import deck_code, prune
+
+
+def add_notebooks(deck, out):
+    """Put the live notebooks that the deck embeds, with their stills, in out/notebooks/ (Notebook.vue builds these paths at run time, so prune() can't see them)."""
+    src = root / 'public' / 'notebooks'
+    for name in sorted(set(re.findall(r'<Notebook\s[^>]*name="(\w+)"', (root / f'{deck}.md').read_text('utf8')))):
+        nb = out / 'notebooks'; (nb / 'posters').mkdir(parents=True, exist_ok=True)
+        for p in (src / 'posters').glob(f'{name}*.png'): shutil.copy(p, nb / 'posters')
+        if not (src / f'{name}.html').exists():
+            print(f'warning: {name} is not built (run notebooks/build.sh); the slide shows its still image', file=sys.stderr); continue
+        shutil.copy(src / f'{name}.html', nb)
+        shutil.copytree(src / 'assets', nb / 'assets', dirs_exist_ok=True)
+        frames = src / 'public' / name.split('_')[0]
+        if frames.is_dir(): shutil.copytree(frames, nb / 'public' / frames.name, dirs_exist_ok=True)
+
+
 deck=sys.argv[1]; root=pathlib.Path(__file__).resolve().parent.parent; out=root/'dist'/f'moodle-{deck}'
 shutil.rmtree(out,ignore_errors=True)
 logo=(root/'public/assets/UoG_logo_boxed.svg').exists()
 subprocess.run(['npx','slidev','build',f'{deck}.md','--out',str(out),'--base','./','--without-notes'],cwd=root,env={**os.environ,'VITE_UOG_LOGO':'1' if logo else '0'},check=True,stdout=subprocess.DEVNULL)
 kept,drop=prune(out); code=deck_code(out)
+add_notebooks(deck,out)
 for f in ('_redirects','404.html'): (out/f).unlink(missing_ok=True)
 ix=out/'index.html'; s=ix.read_text('utf8')
 s=re.sub(r'<link rel="icon"[^>]*>','',s).replace('<html lang="en">','<html lang="en-GB">').replace(' - Slidev</title>','</title>'); ix.write_text(s,'utf8')

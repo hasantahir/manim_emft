@@ -67,7 +67,8 @@ Its colours, font and wording follow the University.
 * **Gauge**: `node scripts/gauge.mjs dist/lecture6` runs axe-core (WCAG 2.2 A and AA) on every slide and counts titles,
   alt texts, words, text size, figures, motion, steps and student tasks. It counts; a person must still judge.
 * **Language**: `python3 scripts/house-style.py` applies the University language guide to titles and labels.
-* **Moodle**: `python3 scripts/build-moodle.py lecture2` makes one self-contained zip.
+* **Moodle**: `make moodle` packs the whole course (see "The course on Moodle"); `python3 scripts/build-moodle.py lecture2`
+  makes one self-contained zip of a deck.
 
 ## Layout
 
@@ -99,6 +100,27 @@ Its colours, font and wording follow the University.
 * `layouts/`, `components/`, `style.css`, `uno.config.ts`, `setup/`, `global-bottom.vue`,
   `brocade/`, `scripts/`: shared theme, auto-pausing
   `Video.vue`, and PDF/UA + WCAG AA verification scripts.
+
+## The course on Moodle
+
+`make moodle` builds everything that the students need and packs it as Moodle course backups in `dist/moodle/`:
+
+* `ENG3023-course.mbz`: all 16 sessions, one section for each, and the formula sheet, reading guide and Smith chart under "General".
+* `sessions/06-lecture6.mbz` and so on: the same for one session, for a trial or for a small upload limit.
+* `files/06-lecture6/` and so on: the same items as zips and PDFs, to add or replace one by hand. Upload a zip to a "File"
+  resource, unzip it, and set `index.html` as the main file.
+
+**To put a backup into a course**: More → Course reuse → Restore, upload the `.mbz`, choose "Restore into this course" and
+"Merge the backup course into this course", and continue to the end. Merging deletes nothing. The items go into the section with
+the same number; a section that has a name keeps it. A second restore adds every item a second time, so replace a changed deck by
+hand from `files/`.
+
+The handouts with answers and the worked solutions of Tutorials 1 and 2 are hidden from students until the lecturer shows them. Speaker
+notes, board notes, third-party clips and the two revision decks are left out. `python3 scripts/build-moodle-course.py lecture6` packs only the
+sessions that you name; `--reuse` packs the decks as they were last built.
+
+The format is that of a Moodle 4.5 backup without users, tested by restoring it into Moodle 4.5.17 and 5.2.6. The live
+notebooks load Python from cdn.jsdelivr.net, wasm.marimo.app and files.pythonhosted.org.
 
 ## Videos on the course site
 
