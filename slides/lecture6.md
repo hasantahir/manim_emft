@@ -197,71 +197,61 @@ Reading: Paul et al. App. B, section B.3, pp. 720 to 724.
 ---
 part: 1
 glow: left
-clicks: 4
+clicks: 5
 ---
 
 # Reflection and transmission coefficients
 
-<div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
-<div>
-<img :src="'figures/lecture6/reflection.svg'" class="fig" style="height: 215px" alt="Normal-incidence plane wave at z = 0 between medium 1 (eta_1) and medium 2 (eta_2), showing incident, reflected (inverted H), and transmitted waves.">
-<div v-click="4" class="dcheck mt-2.5">
+<div class="grid grid-cols-[540px_1fr] gap-8 mt-1 items-start">
+<Live6 name="reflect" :step="Math.max(0, [0, 0, 1, 1, 2, 3][$clicks] ?? 3)" :height="340" alt="An incident wave meets the surface of a second medium. With equal impedances there is no reflected wave. For a circuit board the reflected wave has about one third of the amplitude, and the transmitted wave is shorter. For a metal, the reflected wave is as large as the incident one with the opposite sign. Together they form a standing wave, with no field at the metal." />
+<div class="math">
 
-**Limiting checks:**
-- Matched, $\eta_2 = \eta_1$: $\Gamma = 0$
-- Perfect conductor, $\eta_2 \to 0$: $\Gamma = -1$
-- Power: $|\Gamma|^2 + \frac{\eta_1}{\eta_2}|\tau|^2 = 1$
+**Both fields match at $z = 0$:**
+
+$$E_{i0} + E_{r0} = E_{t0}$$
+
+<div v-click="1">
+
+$$\frac{E_{i0} - E_{r0}}{\eta_1} = \frac{E_{t0}}{\eta_2}$$
+
+</div>
+<div v-click="2" class="dcheck mt-2">
+
+$$\Gamma \equiv \frac{E_{r0}}{E_{i0}} = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1}$$
+
+</div>
+<div v-click="3" class="mt-2">
+
+$$\tau \equiv \frac{E_{t0}}{E_{i0}} = 1 + \Gamma$$
+
+The reflected share of the **power** is $|\Gamma|^2$.
 
 </div>
 </div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
+</div>
 
-$$E_{i0} + E_{r0} = E_{t0}, \qquad \frac{E_{i0} - E_{r0}}{\eta_1} = \frac{E_{t0}}{\eta_2}$$
+<div class="grid grid-cols-2 gap-9 mt-1">
+<div v-click="4">
+
+**Metal,** $\eta_2 \to 0$: $\Gamma = -1$. All of the wave is reflected.
 
 </div>
-<div class="dwhy">
+<div v-click="5">
 
-**1. Both fields match at $z = 0$:** the reflected wave travels in $-\hat{z}$, hence the minus sign
+**Both waves together** stand still. At the metal, $E = 0$.
 
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$\eta_2(E_{i0} - E_{r0}) = \eta_1(E_{i0} + E_{r0}) \;\implies\; \Gamma \equiv \frac{E_{r0}}{E_{i0}} = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1}$$
-
-</div>
-<div class="dwhy">
-
-**2. Eliminate $E_{t0}$:** the reflection coefficient $\Gamma$
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$\tau \equiv \frac{E_{t0}}{E_{i0}} = 1 + \Gamma = \frac{2\eta_2}{\eta_1 + \eta_2}$$
-
-</div>
-<div class="dwhy">
-
-**3. Substitute back:** the reflected share of the power is $|\Gamma|^2$
-
-</div>
-</div>
 </div>
 </div>
 
 <!--
 Clock 0:06 to 0:13 (7 min).
-On the board (7 min): draw the boundary with the three waves, and mark E and H on each. (1) The two conditions at z = 0. (2) Multiply the second one by eta1 eta2, remove E_t0 and collect the terms in E_r0. (3) tau = 1 + Gamma.
-Then the two limits: equal impedances, and a perfect conductor. For the perfect conductor E is zero at the wall and H is doubled.
 Before the algebra, give the physical reason for the reflected wave. The surface allows only one value of E and one value of H, and the two media need different ratios of the two. A third wave, the reflected one, makes both possible.
+On the board (5 min): draw the boundary with the three waves, and mark E and H on each. (1) The two conditions at z = 0. The backward wave has the opposite sign of H (Lecture 4), hence the minus sign. (2) Multiply the second one by eta1 eta2, remove E_t0 and collect the terms in E_r0. (3) tau = 1 + Gamma. Every line is on a slide after the closing slide.
 Both fields of a wave at normal incidence are parallel to the surface, so both rules of the last slide apply directly.
-Quick check before the last click: glass has eta2 = 188.5 ohm. Which share of the power does it reflect? (Gamma = -1/3, so 1/9.) The full exercise is after the closing slide.
-Go through the algebra step by step. In Lecture 4 the backward wave had the opposite sign of H. The formula depends on this minus sign.
+The figure (2 min). Step 0: equal impedances, no reflected wave. Click 2: a circuit board, the ratio is 0.48. Click 4: a metal. Click 5: the incident and the reflected wave in one place: a standing wave. E is zero at the metal, and H is doubled there.
+With the slider: when is the reflected wave upside down? For every ratio below 1. Above 1 it has the same sign as the incident wave.
+Quick check before click 4: glass has eta2 = 188.5 ohm. Which share of the power does it reflect? (Gamma = -1/3, so 1/9.) The full exercise is after the closing slide.
+Check of the power: |Gamma| squared + (eta1/eta2) |tau| squared = 1.
 -->
 
 ---
@@ -280,66 +270,46 @@ Section slide, a few seconds. Reflection and absorption together, for a wall wit
 ---
 part: 2
 glow: left
-clicks: 4
+clicks: 3
 ---
 
 # Shielding effectiveness of a metal sheet
 
-<div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
-<div>
-<img :src="'figures/lecture6/shield.svg'" class="fig" style="height: 200px" alt="Metal shield of thickness t and impedance eta_s in air showing reflection at entry face (R), exponential absorption across thickness (A), and internal re-reflections (B).">
-<div v-click="4" class="dcheck mt-2">
+<div class="grid grid-cols-[540px_1fr] gap-8 mt-1 items-start">
+<Live6 name="shield" :step="Math.min(2, $clicks)" :height="345" alt="The level of the electric field in decibels as a red line that runs through a block of 1 millimetre of aluminium. At the first face the level drops by the reflection loss R. Inside the metal it falls further by the absorption loss A. At 1 megahertz R is 106 decibels and A is 102 decibels." />
+<div class="math">
 
-**Neglected term:** multiple reflections inside the wall add a third term $B$, so $SE = R + A + B$. Once $A$ exceeds about $10\ \text{dB}$, $B \approx 0$.
+**How much of the field passes?**
 
-</div>
-</div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
+<div v-click="1" class="mt-2">
 
-$$\tau_1 = \frac{2\eta_s}{\eta_0 + \eta_s} \approx \frac{2\eta_s}{\eta_0}, \qquad \tau_2 = \frac{2\eta_0}{\eta_0 + \eta_s} \approx 2$$
+**Reflection:** $|\eta_s| \ll \eta_0$, so almost nothing enters the metal.
+
+$$R = 20\log_{10}\frac{\eta_0}{4\,|\eta_s|}$$
 
 </div>
-<div class="dwhy">
+<div v-click="2" class="mt-2">
 
-**1. Two faces ($|\eta_s| \ll \eta_0$):** a very small fraction enters at face 1; the field **doubles** at exit face 2
+**Absorption:** inside, the field falls as $e^{-t/\delta}$.
 
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$\frac{E_t}{E_i} \approx \tau_1\tau_2\,e^{-t/\delta} \approx \frac{4\eta_s}{\eta_0}\,e^{-t/\delta}$$
+$$A = 8.686\,\frac{t}{\delta}$$
 
 </div>
-<div class="dwhy">
+<div v-click="3" class="dcheck mt-3">
 
-**2. Multiply both faces + internal decay** (for thickness $t \gtrsim \delta$)
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$SE = 20\log_{10}\!\left|\frac{E_i}{E_t}\right| = \underbrace{20\log_{10}\frac{\eta_0}{4|\eta_s|}}_{R\ (\text{reflection})} + \underbrace{8.686\,\frac{t}{\delta}}_{A\ (\text{absorption})}$$
-
-</div>
-<div class="dwhy">
-
-**3. Convert to decibels:** reflection and absorption become two terms that add
+**$SE = R + A$.** Two factors of the field become two terms in decibels.
 
 </div>
 </div>
 </div>
-</div>
-
 
 <!--
 Clock 0:13 to 0:17 (4 min).
-This is the calculation of the last slides, used twice: once at each face.
-Explain tau_2 = 2, because it is not obvious that the electric field doubles as it leaves the metal. For the wave inside the metal, the air looks like an open circuit: Gamma_2 is close to +1, so 1 + Gamma_2 is close to 2. This gives the factor 4 in R = 20 log10(eta_0 / 4 |eta_s|).
-The full expression for B is in the Lecture 6 handout.
+This is the calculation of the last slides, used twice: once at each face. Every line is on a slide after the closing slide.
+Click 1: the drop at the face. The factor 4 comes from both faces: tau_1 is about 2 eta_s / eta_0, and tau_2 is about 2. It is not obvious that the electric field doubles as it leaves the metal. For the wave inside the metal, the air looks like an open circuit: Gamma_2 is close to +1, so 1 + Gamma_2 is close to 2. The figure shows both drops together at the first face.
+Click 2: the slope inside is 8.686 dB for each skin depth.
+With the slider: at which frequency are both losses equal? About 1 MHz for this sheet. Below it R is larger, and above it A is larger. R falls slowly with the frequency, and A grows with its square root.
+Neglected term: multiple reflections inside the wall add a third term B, so SE = R + A + B. Once A exceeds about 10 dB, B is about 0. The full expression for B is in the Lecture 6 handout. At 100 Hz, A is below 1 dB, and the sum in the figure is therefore too large; a later slide returns to low frequencies.
 -->
 
 ---
@@ -350,13 +320,16 @@ clicks: 3
 
 # Worked example: 1 mm of aluminium at 30 MHz
 
-<div class="muted" text-base mt-1>
+<div class="grid grid-cols-[430px_1fr] gap-9 mt-1 items-start">
+<Live6 name="shield" :step="$clicks >= 2 ? 3 : 0" bare small :height="335" alt="The level of the field on its way through the sheet at 30 megahertz: a drop of 91 decibels at the face, and a further 559 decibels inside the metal." />
+<div>
+
+<div class="muted" text-base>
 
 Aluminium, $t = 1\ \text{mm}$, $\sigma = 3.5\times 10^7\ \text{S/m}$, $\mu_r = 1$
 
 </div>
-
-<div class="deriv">
+<div class="deriv stack mt-2">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
@@ -377,13 +350,15 @@ $$\begin{aligned} R &= 20\log_{10}\frac{377}{4(2.6\times 10^{-3})} = 91\ \text{d
 </div>
 <div class="dwhy">
 
-**2. Losses:** $A \gg 10\ \text{dB}$, so $B \approx 0$
+**2. Losses**
 
 </div>
 </div>
 </div>
+</div>
+</div>
 
-<div v-click="3" class="dcheck mt-4">
+<div v-click="3" class="dcheck mt-2">
 
 **Total:** $SE = R + A =$ $650\ \text{dB}$. This result assumes an infinite flat sheet without openings and an incident plane wave.
 
@@ -552,31 +527,39 @@ Section slide, a few seconds. What the openings change, and fields close to a so
 -->
 
 ---
-layout: video
 part: 3
-video: /videos/part3/P3-32-SlotLeakage-Blender.mp4
-vtitle: Slot radiation at resonance
+glow: right
+clicks: 2
 ---
 
 # Slot resonance
 
-::right::
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<Live6 name="slot" :step="$clicks" :height="365" alt="A metal wall with a slot across the direction of the current, at 1 GHz. Round a slot of 1 centimetre the current hardly changes. Round a slot of 10 centimetres the current flows past both ends, where it is concentrated, and red arrows show an electric field across the slot. At 15 centimetres, half a wavelength, the wall gives no shielding." />
+<div class="math">
 
-<div class="label">In the video</div>
-
-The current in the wall flows **round** the slot, and the voltage across the slot radiates.
-
-<div class="label" mt-6>Resonance</div>
-
-When the slot reaches **half a wavelength** it resonates, and the wall gives no shielding.
+The current in the wall flows **round** the slot. The voltage across the slot radiates.
 
 $$SE_{\text{slot}} \approx 20\log_{10}\frac{\lambda}{2\,\ell}\ \text{dB}$$
 
-**Our $10\ \text{cm}$ slot:** $34\ \text{dB}$ at $30\ \text{MHz}$, but only $3.5\ \text{dB}$ at $1\ \text{GHz}$
+<div v-click="1" class="mt-4">
+
+**Our $10\ \text{cm}$ slot:** $34\ \text{dB}$ at $30\ \text{MHz}$, but only $3.5\ \text{dB}$ at $1\ \text{GHz}$.
+
+</div>
+<div v-click="2" class="mt-4">
+
+**Resonance:** a slot of **half a wavelength** gives no shielding at all.
+
+</div>
+</div>
+</div>
 
 <!--
 Clock 0:32 to 0:34 (2 min).
-Play once without talking. Ask students to follow the current at the two ends of the slot. Then link the formula to the picture: at l = lambda/2 the logarithm is zero. It uses the longest dimension of the opening, not its area, and holds only for l below lambda/2.
+Ask students to follow the current at the two ends of the slot. The width of the slot hardly matters: the current has to go round its length.
+The figure shows a frequency of 1 GHz, with a wavelength of 30 cm. The slider sets the length of the slot. The current is calculated for a slot that is short compared with the wavelength; its size near resonance is only a sketch.
+Then link the formula to the picture: at l = lambda/2 the logarithm is zero. It uses the longest dimension of the opening, not its area, and holds only for l below lambda/2.
 Return to the readings: at 2.4 GHz lambda/2 is 6.25 cm, which is why the 6 cm slot leaked much more than the 1 cm slot.
 -->
 
@@ -829,6 +812,70 @@ The amplitudes are exact for a perfect conductor. In aluminium at 30 MHz the cur
 -->
 
 ---
+glow: left
+clicks: 4
+---
+
+# Derivation: reflection and transmission coefficients
+
+<div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
+<div>
+<img :src="'figures/lecture6/reflection.svg'" class="fig" style="height: 215px" alt="Normal-incidence plane wave at z = 0 between medium 1 (eta_1) and medium 2 (eta_2), showing incident, reflected (inverted H), and transmitted waves.">
+<div v-click="4" class="dcheck mt-2.5">
+
+**Limiting checks:**
+- Matched, $\eta_2 = \eta_1$: $\Gamma = 0$
+- Perfect conductor, $\eta_2 \to 0$: $\Gamma = -1$
+- Power: $|\Gamma|^2 + \frac{\eta_1}{\eta_2}|\tau|^2 = 1$
+
+</div>
+</div>
+<div class="deriv stack">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$E_{i0} + E_{r0} = E_{t0}, \qquad \frac{E_{i0} - E_{r0}}{\eta_1} = \frac{E_{t0}}{\eta_2}$$
+
+</div>
+<div class="dwhy">
+
+**1. Both fields match at $z = 0$:** the reflected wave travels in $-\hat{z}$, hence the minus sign
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\eta_2(E_{i0} - E_{r0}) = \eta_1(E_{i0} + E_{r0}) \;\implies\; \Gamma \equiv \frac{E_{r0}}{E_{i0}} = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1}$$
+
+</div>
+<div class="dwhy">
+
+**2. Eliminate $E_{t0}$:** the reflection coefficient $\Gamma$
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$\tau \equiv \frac{E_{t0}}{E_{i0}} = 1 + \Gamma = \frac{2\eta_2}{\eta_1 + \eta_2}$$
+
+</div>
+<div class="dwhy">
+
+**3. Substitute back:** the reflected share of the power is $|\Gamma|^2$
+
+</div>
+</div>
+</div>
+</div>
+
+<!--
+Backup: every line of the board, for a question or for revision.
+Line 1: E and H are parallel to the surface, so both are continuous. Line 2: multiply the second condition by eta1 eta2, and use the first one to remove E_t0. Line 3: put Gamma into the first condition.
+-->
+
+---
 part: 1
 glow: right
 clicks: 1
@@ -864,6 +911,67 @@ $\Gamma$ is a ratio of **fields**. The power ratio is $|\Gamma|^2 = 1/9$, about 
 <!--
 Not part of the 50 minutes. For students to do after the lecture, or as a poll if there is time.
 The answer 1/3 is the ratio of the fields; the question asks for power. Then ask: glass is a mismatch of two to one and reflects 11 percent. What mismatch does metal have?
+-->
+
+---
+glow: left
+clicks: 4
+---
+
+# Derivation: shielding effectiveness of a metal sheet
+
+<div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
+<div>
+<img :src="'figures/lecture6/shield.svg'" class="fig" style="height: 200px" alt="Metal shield of thickness t and impedance eta_s in air showing reflection at entry face (R), exponential absorption across thickness (A), and internal re-reflections (B).">
+<div v-click="4" class="dcheck mt-2">
+
+**Neglected term:** multiple reflections inside the wall add a third term $B$, so $SE = R + A + B$. Once $A$ exceeds about $10\ \text{dB}$, $B \approx 0$.
+
+</div>
+</div>
+<div class="deriv stack">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\tau_1 = \frac{2\eta_s}{\eta_0 + \eta_s} \approx \frac{2\eta_s}{\eta_0}, \qquad \tau_2 = \frac{2\eta_0}{\eta_0 + \eta_s} \approx 2$$
+
+</div>
+<div class="dwhy">
+
+**1. Two faces ($|\eta_s| \ll \eta_0$):** a very small fraction enters at face 1; the field **doubles** at exit face 2
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\frac{E_t}{E_i} \approx \tau_1\tau_2\,e^{-t/\delta} \approx \frac{4\eta_s}{\eta_0}\,e^{-t/\delta}$$
+
+</div>
+<div class="dwhy">
+
+**2. Multiply both faces + internal decay** (for thickness $t \gtrsim \delta$)
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$SE = 20\log_{10}\!\left|\frac{E_i}{E_t}\right| = \underbrace{20\log_{10}\frac{\eta_0}{4|\eta_s|}}_{R\ (\text{reflection})} + \underbrace{8.686\,\frac{t}{\delta}}_{A\ (\text{absorption})}$$
+
+</div>
+<div class="dwhy">
+
+**3. Convert to decibels:** reflection and absorption become two terms that add
+
+</div>
+</div>
+</div>
+</div>
+
+<!--
+Backup: the two losses from the transmission coefficients of the two faces.
+Line 1 uses the result for tau twice. Line 2 multiplies the two factors and the decay inside the metal. Line 3 takes the logarithm.
 -->
 
 ---

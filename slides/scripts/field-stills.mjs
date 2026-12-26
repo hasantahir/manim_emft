@@ -2,14 +2,15 @@
 // the moment before the live picture is ready.
 // Usage: serve a built deck, then   node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3
 // Files: <scene>-<state>.webp and <scene>-<state>-dark.webp, with transparent background. State n is the picture after
-// n clicks. Add a new scene to `stills` in utils/fieldScenes.ts, and to `states` here if it does not have two states.
+// n clicks. LiveFigure.vue says how many states a figure has. For the other fields, add a new scene to `stills` in
+// utils/fieldScenes.ts, and to `states` here if it does not have two states. A figure on two slides is taken at its largest size.
 // Names after the folder make only these figures:   ... public/figures3d/lecture3 meters trace
 // Set CHROME=/path/to/chrome if Playwright's own Chromium is not installed.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright-chromium'
 
 const [url = 'http://localhost:4173/', out = 'public/figures3d/lecture3', ...only] = process.argv.slice(2)
-const states = { partials: 1, laws: 1, loop: 4, meters: 3, circuit: 4, trace: 3 }
+const states = { partials: 1, laws: 1, loop: 4 }
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 for (const scheme of ['light', 'dark']) {
@@ -17,11 +18,11 @@ for (const scheme of ['light', 'dark']) {
   await page.goto(`${url}?print=true#/1`)                     // here all slides are in one document
   await page.locator('[data-still]').first().waitFor({ state: 'attached' })
   await page.waitForTimeout(1500)
-  const slides = await page.evaluate(() => [...document.querySelectorAll('[data-slidev-no]')].flatMap((s) => { const f = s.querySelector('div[data-still]'); return f ? [[s.dataset.slidevNo, f.dataset.still]] : [] }))
-  const seen = new Set()                                      // a figure on two slides: the first one has the clicks
+  const slides = await page.evaluate(() => [...document.querySelectorAll('[data-slidev-no]')].flatMap((s) => { const f = s.querySelector('div[data-still]'); return f ? [[s.dataset.slidevNo, f.dataset.still, f.dataset.states, f.offsetWidth * f.offsetHeight]] : [] }))
+  const largest = slides.filter(([n, name, , size]) => !slides.some(([m, same, , other]) => same === name && (other > size || (other === size && +m < +n))))
   if (!slides.length) throw new Error('no slide with a live field found')
-  for (const [n, name] of slides.filter(([, name]) => (!only.length || only.includes(name)) && !seen.has(name) && seen.add(name))) for (let k = 0; k < (states[name] ?? 2); k++) {
-    await page.goto(`${url}?still=${name}${k}#/${n}?clicks=${k}`)
+  for (const [n, name, count] of largest.filter(([, name]) => !only.length || only.includes(name))) for (let k = 0; k < (count ?? states[name] ?? 2); k++) {
+    await page.goto(`${url}?still=${name}&state=${k}#/${n}?clicks=${k}`)
     const box = page.locator(`[data-slidev-no="${n}"] [data-still][data-live]`)
     await box.waitFor()
     if (name === 'curl' && k) await box.locator('input').first().evaluate((e) => { e.value = '0.6'; e.dispatchEvent(new Event('input', { bubbles: true })) })      // the wheel stands inside the wire

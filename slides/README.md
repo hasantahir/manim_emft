@@ -8,18 +8,18 @@ Manim and Blender animations of this repository.
 | Deck | File | Slides | Videos | Script suffix |
 |---|---|---|---|---|
 | Lecture 1: Introduction to EMC | `lecture1.md` | 32 | 2 | `l1` |
-| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 28 | 4 | `l2` |
+| Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 29 | 4 | `l2` |
 | Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 35 | 1 | `l3` |
-| Lecture 4: Plane waves in lossless media | `lecture4.md` | 27 | 2 | `l4` |
+| Lecture 4: Plane waves in lossless media | `lecture4.md` | 28 | 2 | `l4` |
 | Lecture 5: Lossy media and skin depth | `lecture5.md` | 26 | 1 | `l5` |
-| Lecture 6: Reflection and shielding | `lecture6.md` | 26 | 2 | `l6` |
+| Lecture 6: Reflection and shielding | `lecture6.md` | 28 | 2 | `l6` |
 | Tutorial 1: Plane waves and shielding | `tutorial1.md` | 18 | 0 | `t1` |
-| Lecture 7: Boundary value problems | `lecture7.md` | 29 | 2 | `l7` |
+| Lecture 7: Boundary value problems | `lecture7.md` | 32 | 2 | `l7` |
 | Tutorial 3: EMC inside a quantum processor (case study) | `tutorial3.md` | 21 | 4 | `t3` |
 | Lecture 8: Smith chart and matching | `lecture8.md` | 27 | 2 | `l8` |
 | Tutorial 2: Smith chart | `tutorial2.md` | 16 | 1 | `t2` |
-| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 29 | 2 | `l9` |
-| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 30 | 2 | `l10` |
+| Lecture 9: Antennas I, current to radiation | `lecture9.md` | 30 | 2 | `l9` |
+| Lecture 10: Antennas II, dipoles to cables | `lecture10.md` | 31 | 2 | `l10` |
 | Tutorial 4: Interference from USB 3.0 to Wi-Fi (case study) | `tutorial4.md` | 22 | 4 | `t4` |
 | Tutorial 5: one circuit, three boards (circuit boards and design tools) | `tutorial5.md` | 22 | 0 | `t5` |
 | Tutorial 6: Satellites and radio astronomy (case study) | `tutorial6.md` | 25 | 4 | `t6` |
@@ -131,7 +131,7 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
   the `task-note`, and the front matter says `class: task` or `class: exam`.
 * **Summary**: a table of results and one learning outcome, the topics of the next lecture, then an
   **exam practice** question.
-* **Backup** (Lectures 4 to 8, after the closing slide): the live notebook of the lecture.
+* **Backup** (after the closing slide): the derivations of the lecture line by line, and in Lectures 4 to 8 the live notebook.
 
 ## Structure of a lecture
 
@@ -211,7 +211,7 @@ The slides that gave the time for this are after the closing slide, and all of i
 4. Add `dev:lN`, `build:lN` and `export:lN` scripts to `package.json`, and link the deck in
    `site/index.html`.
 
-## Live 3D fields (Lecture 3)
+## Live 3D figures
 
 `components/FieldProbe.vue` shows a calculated field on a plate, with a small box (net outflow, divergence) or a paddle wheel
 (circulation, curl) in it. With `drag` the lecturer moves the probe with the mouse, by a click on the plate, or with the arrow keys.
@@ -220,11 +220,20 @@ The slides that gave the time for this are after the closing slide, and all of i
 scene, build the deck, serve it, and run `node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3`: it makes a still
 image of every state, for light and for dark slides. Names after the folder (`... lecture3 meters helix`) make only those.
 
-`components/LiveFigure.vue` shows the figures that are not a field on a plate: the two voltmeters, the circuit with its own flux, the trace
-with its standing wave, the phasor, and the currents in seawater (inside `SeaDial.vue`, which adds the graph). Each one is an entry in
-`utils/liveFigures.ts` with a view, a `make` function that draws it from the formula, and a dial: `step` sets the dial with the clicks of
-the slide, and the slider below the figure lets the lecturer set any value. A new figure needs an entry there, its still images in
-`utils/fieldScenes.ts`, and its states in `scripts/field-stills.mjs`.
+`components/LiveFigure.vue` shows all other figures. Each lecture has its own set in `utils/live/lectureN.ts` and its own component, so
+`<Live4 name="fronts" :step="$clicks" :height="365" alt="..." />` shows the figure `fronts` of Lecture 4 in the state of the current click.
+An entry has a view, a `make` function that draws the figure from the formula, and in most cases a dial: `step` sets the dial with the
+clicks of the slide, and the slider below the figure lets the lecturer set any value. `utils/live/kit.ts` has the parts (wires, arrows, boxes,
+surfaces, a plane wave, labels) and the types. E is red, H is blue, and current, power and positive charge are gold.
+
+Rules for a new figure:
+
+- Calculate it from the formula on the slide, and write the formula or the source in a comment.
+- The question comes first: `step` 0 and the text of the dial must not show the answer of a poll.
+- List the still images of each state in the entry, with the full path in one string: `scripts/prune_media.py` deletes a picture whose
+  path is not in the code. `paper` is the state for print. Then make the images with `scripts/field-stills.mjs`.
+- No `fetch`, no web worker, no script or font from a web address: students also open the slides from a folder, without internet.
+- Put the longer algebra on a slide "Derivation: ..." after the closing slide, and only the result on the slide with the figure.
 
 A phone has little graphics memory, and shows a white box when a page asks for too much. `utils/liveStage.ts` therefore starts only the
 figure of the open slide, and removes it when the slide closes. The still image stands behind it: it shows until the figure is ready, in the

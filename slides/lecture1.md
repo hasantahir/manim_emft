@@ -435,20 +435,39 @@ Section slide, a few seconds. Why a 10 MHz clock produces a field at 30 MHz.
 ---
 part: 3
 glow: right
+clicks: 2
 ---
 
 # Harmonics of a square wave
 
-<img :src="'figures/lecture1/square-spectrum.svg'" class="fig mt-3" style="height: 275px" alt="Left: two periods of a 10 MHz square wave with its fundamental and the sum of harmonics 1 to 15. Right: the amplitudes of the odd harmonics at 10, 30, 50 MHz and so on, falling as 1/f, with the third harmonic at 30 MHz marked.">
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<Live1 name="harmonics" :step="$clicks" :height="370" alt="A 10 MHz square wave in 3D. After the first click its harmonics stand behind it, one behind the other, at 10, 30, 50 MHz and so on, and their sum builds the square wave again. After the second click the view turns to the side, and the heights of the harmonics form the spectrum: 1.27 volts at 10 MHz, 0.42 volts at 30 MHz, and so on." />
+<div text-lg>
 
-<div class="mt-5">
+A clock of $10\ \text{MHz}$ switches between $-1$ and $+1\ \text{V}$.
 
-The third harmonic of a $10\ \text{MHz}$ clock is at $30\ \text{MHz}$. Its amplitude is one third of the fundamental.
+<div v-click="1" class="mt-4">
 
+It is a sum of sinusoids at $10, 30, 50 \dots\ \text{MHz}$. These are its **harmonics**.
+
+</div>
+<div v-click="2" class="mt-4">
+
+Seen from the side, their amplitudes are the **spectrum**:
+
+$$A_n = \frac{4}{n\pi}, \qquad n = 1, 3, 5 \dots$$
+
+The third harmonic is at **$30\ \text{MHz}$**, with one third of the first amplitude.
+
+</div>
+</div>
 </div>
 
 <!--
 Clock 0:21 to 0:24 (3 min).
+Before the first click, ask: does a 10 MHz clock contain anything at 30 MHz?
+Click 1: the harmonics come out of the clock, one behind the other. The slider adds them up one at a time: with one harmonic the sum is a sinusoid, and with each further one the edges become steeper. Fast edges need high harmonics; this is the topic of the next two slides.
+Click 2: the view turns. From the front we see the signal against time, and from the side the same signal against frequency. An oscilloscope shows the first view, a spectrum analyser the second.
 From Fourier series: a square wave of amplitude 1 V has odd harmonics of amplitude 4/(n pi), so 1.27 V, 0.42 V, 0.25 V and so on.
 Physical meaning: the average product of two sinusoids of different frequency is zero, so a receiver tuned to one harmonic does not respond to the others. Each harmonic can be measured, calculated and reduced separately.
 The harmonics continue far beyond the clock frequency, and higher harmonics radiate better from small objects. A slow clock can therefore produce measurable fields at high frequencies.
@@ -535,7 +554,7 @@ From $5$ to $20\ \text{ns}$ the envelope falls by $12\ \text{dB}$ at $300\ \text
 Clock 0:29 to 0:33 (4 min).
 On the board (3 min of these 4): draw level in dB against log f. A flat line up to f1 = 1/(pi tau) = 6.4 MHz, then 20 dB per decade, then 40 dB per decade above f2 = 1/(pi tau_r).
 Mark f2 for 5 ns (64 MHz) and for 20 ns (16 MHz), and read the difference at 30 MHz: 20 log(30/15.9) = 5.5 dB. Then click to compare with the figure.
-The click slows the edge from 5 to 20 ns. Watch the second corner move down past 30 MHz.
+The click slows the edge from 5 to 20 ns. Watch the second corner move down past 30 MHz. With the slider, let the class find the rise time that gives the full 8 dB at 30 MHz: about 27 ns.
 The pulse width sets the first corner, 1/(pi x 50 ns) = 6.4 MHz. The rise time sets the second: 64 MHz for 5 ns, 16 MHz for 20 ns.
 At 30 MHz the two envelopes differ by 20 log(30/15.9) = 5.5 dB. In the experiment the second corner moved only from 64 to 32 MHz. It stayed above 30 MHz, so the 30 MHz line hardly moved.
 The rise time here is the full time of a straight edge, from 0 to 100 percent. An oscilloscope shows 10 to 90 percent, which is 0.8 of it.

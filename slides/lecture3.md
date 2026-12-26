@@ -95,7 +95,7 @@ class: task
 # Experiment: two voltmeters on the same two points
 
 <div class="grid grid-cols-[560px_1fr] gap-7 mt-1 items-start">
-<LiveFigure name="meters" :step="$clicks" :height="350" alt="A rectangular loop of a 100 ohm and a 900 ohm resistor lies on a plate, round a region with magnetic flux that grows. Two voltmeters are connected to the same two points P and Q. The leads of the first one pass on the left of the flux, and those of the second one on the right. They read minus 0.1 and plus 0.9 volts. When the leads of the second meter move across the flux, its reading falls to minus 0.1 volts." />
+<Live3 name="meters" :step="$clicks" :height="350" alt="A rectangular loop of a 100 ohm and a 900 ohm resistor lies on a plate, round a region with magnetic flux that grows. Two voltmeters are connected to the same two points P and Q. The leads of the first one pass on the left of the flux, and those of the second one on the right. They read minus 0.1 and plus 0.9 volts. When the leads of the second meter move across the flux, its reading falls to minus 0.1 volts." />
 <div text-lg>
 
 A changing flux induces $1\ \text{V}$ in this loop. Both meters are connected to $P$ and $Q$.
@@ -153,7 +153,7 @@ class: task
 # Discussion: Kirchhoff's voltage law and the two meters
 
 <div class="grid grid-cols-[400px_1fr] gap-9 mt-3 items-start">
-<LiveFigure name="meters" :step="1" bare small :height="256" alt="The loop with the two meters again. The left meter reads minus 0.1 volts and the right one plus 0.9 volts." />
+<Live3 name="meters" :step="1" bare small :height="256" alt="The loop with the two meters again. The left meter reads minus 0.1 volts and the right one plus 0.9 volts." />
 <div text-lg>
 
 **Engineer A:** Kirchhoff's voltage law does not hold here. Each meter measures the integral of $\vec{E}$ along its own leads.
@@ -242,7 +242,7 @@ clicks: 3
 # Kirchhoff's voltage law from Faraday's law
 
 <div class="grid grid-cols-[480px_1fr] gap-8 mt-1 items-start">
-<LiveFigure name="circuit" :step="$clicks" :height="300" alt="A circuit loop on a plate: a source, a resistor and a capacitor on the wire at the back, and a return wire at the front. The alternating current of the loop makes magnetic flux through the loop. When the return wire moves close to the other wire, almost no flux is left." />
+<Live3 name="circuit" :step="$clicks" :height="300" alt="A circuit loop on a plate: a source, a resistor and a capacitor on the wire at the back, and a return wire at the front. The alternating current of the loop makes magnetic flux through the loop. When the return wire moves close to the other wire, almost no flux is left." />
 <div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
@@ -310,7 +310,7 @@ class: task
 # Voltage along a board trace
 
 <div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
-<LiveFigure name="trace" :step="$clicks" :height="300" alt="A trace of 15 centimetres above a ground plane, and the electric field between them. At 10 kilohertz and at 30 megahertz all arrows grow and shrink together. At 1 gigahertz the field is a travelling wave, with almost one wavelength on the trace, and points up and down at the same time." />
+<Live3 name="trace" :step="$clicks" :height="300" alt="A trace of 15 centimetres above a ground plane, and the electric field between them. At 10 kilohertz and at 30 megahertz all arrows grow and shrink together. At 1 gigahertz the field is a travelling wave, with almost one wavelength on the trace, and points up and down at the same time." />
 <div text-lg>
 
 The arrows are $\vec{E}$. Their length shows the voltage at each place.
@@ -848,7 +848,7 @@ clicks: 1
 # Phasors for time-harmonic fields
 
 <div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
-<LiveFigure name="helix" :step="$clicks" :height="370" alt="An arrow turns on a circle and draws a helix along the time axis. The projection of the helix on the plate below is a cosine. A second arrow, 90 degrees ahead, is the derivative, and its projection is also a sinusoid." />
+<Live3 name="helix" :step="$clicks" :height="370" alt="An arrow turns on a circle and draws a helix along the time axis. The projection of the helix on the plate below is a cosine. A second arrow, 90 degrees ahead, is the derivative, and its projection is also a sinusoid." />
 <div text-lg>
 
 A clock is a sum of sinusoids, so we solve for **one frequency at a time**.

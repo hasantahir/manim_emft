@@ -131,81 +131,87 @@ Section slide, a few seconds. From the two curl equations of Lecture 3 to one eq
 -->
 
 ---
-layout: video
 part: 1
-video: /videos/part3/P3-20-LeapfrogWave-Blender.mp4
-vtitle: Coupling of E and H in a wave
+glow: left
+clicks: 2
 ---
 
 # Coupling of E and H
 
-::right::
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<Live4 name="coupling" :step="$clicks" :height="350" alt="A travelling wave with red arrows of E up and down and blue arrows of H at right angles. After the first click a small upright loop stands in the wave: E is larger on one of its sides than on the other, and H in the loop grows. After the second click a flat loop lies in the wave: H is different on its two sides, and E in the loop grows." />
+<div class="math">
 
-<div class="label">In the video</div>
+Without a current, the two curl equations have the same form:
 
-Where <span class="hfield">$\vec{H}$</span> changes along $z$, <span class="efield">$\vec{E}$</span> changes in time. Where <span class="efield">$\vec{E}$</span> changes along $z$, <span class="hfield">$\vec{H}$</span> changes in time.
+$$\nabla\times\vec{E} = -\mu\frac{\partial\vec{H}}{\partial t}$$
 
-<div class="label" mt-4>Example</div>
+$$\nabla\times\vec{H} = \varepsilon\frac{\partial\vec{E}}{\partial t}$$
 
-A fast clock edge produces both fields, and they leave the board **together**.
+<div v-click="1" class="mt-2">
+
+**Upright loop:** <span class="efield">$\vec{E}$</span> is not equal on the two sides, so <span class="hfield">$\vec{H}$</span> in the loop changes.
+
+</div>
+<div v-click="2" class="mt-2">
+
+**Flat loop:** <span class="hfield">$\vec{H}$</span> is not equal on the two sides, so <span class="efield">$\vec{E}$</span> in the loop changes.
+
+</div>
+</div>
+</div>
+
+<div v-click="2" class="dcheck mt-1">
+
+Each field drives the other, and the wave moves on **without a wire**.
+
+</div>
 
 <!--
 Clock 0:03 to 0:05 (2 min).
-Play once without talking. These are the two curl equations at the end of Lecture 3, with sigma set to zero, solved in small steps.
-The step-by-step update is the Yee scheme (finite-difference time domain, FDTD). The time-domain solver of CST Studio Suite uses the finite integration technique, which is closely related.
+These are the two curl equations at the end of Lecture 3, with sigma set to zero. The loops are the small loops of that lecture.
+Click 1: go round the upright loop. The two vertical sides see different values of E, so the circulation is not zero, and H through the loop must change. Click 2: the same for H round the flat loop.
+Move the loops with the slider, or pull them. At a crest both sides see almost the same field, so there the field in the loop does not change at this moment.
+A fast clock edge produces both fields, and they leave the board together.
+The time-domain solver of CST Studio Suite uses the same step by step on a grid of small loops (finite integration technique, closely related to the Yee scheme, FDTD). The live notebook after the closing slide shows it.
 -->
 
 ---
 part: 1
 glow: right
-clicks: 5
+clicks: 4
 ---
 
-# Derivation of the wave equation
+# The wave equation and the wave speed
 
-<div class="start">
-
-**Given:** $\nabla\times\vec{E} = -\mu\,\partial\vec{H}/\partial t$ and $\nabla\times\vec{H} = \varepsilon\,\partial\vec{E}/\partial t$, no charge. **Find:** one equation for $\vec{E}$.
-
-</div>
-<div class="deriv">
+<div class="grid grid-cols-[500px_1fr] gap-8 mt-1 items-start">
+<Live4 name="bend" :step="$clicks >= 3 ? 1 : 0" :height="340" alt="A pulse of the electric field travels along z. Arrows on the pulse show the acceleration of the field: it points down where the curve is bent downwards, near the top, and up on the two sides, where the curve is bent upwards. With a larger permittivity the pulse travels more slowly." />
+<div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$\nabla\times\nabla\times\vec{E} = -\mu\frac{\partial}{\partial t}(\nabla\times\vec{H})$$
+$$\nabla\times(\nabla\times\vec{E}) = -\mu\frac{\partial}{\partial t}(\nabla\times\vec{H}) = -\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}$$
 
 </div>
 <div class="dwhy">
 
-**1. Take the curl of Faraday's law**, to remove $\vec{H}$
+**1. Curl of Faraday’s law,** then replace $\nabla\times\vec{H}$
 
 </div>
 </div>
 <div v-click="2" class="dstep">
 <div class="dmath">
 
-$$\nabla\times\nabla\times\vec{E} = -\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}$$
+$$\nabla\times(\nabla\times\vec{E}) = -\nabla^2\vec{E}$$
 
 </div>
 <div class="dwhy">
 
-**2. Substitute** $\nabla\times\vec{H} = \varepsilon\,\partial\vec{E}/\partial t$
+**2. No charge:** $\nabla\cdot\vec{E} = 0$ in the vector identity
 
 </div>
 </div>
 <div v-click="3" class="dstep">
-<div class="dmath">
-
-$$\nabla(\underbrace{\nabla\cdot\vec{E}}_{=\,0}) - \nabla^2\vec{E} = -\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}$$
-
-</div>
-<div class="dwhy">
-
-**3. Vector identity:** there is no charge, so $\nabla\cdot\vec{E} = 0$
-
-</div>
-</div>
-<div v-click="4" class="dstep">
 <div class="dmath">
 
 $$\nabla^2\vec{E} = \mu\varepsilon\,\frac{\partial^2\vec{E}}{\partial t^2}$$
@@ -213,25 +219,26 @@ $$\nabla^2\vec{E} = \mu\varepsilon\,\frac{\partial^2\vec{E}}{\partial t^2}$$
 </div>
 <div class="dwhy">
 
-**4. The wave equation:** the same equation holds for $\vec{H}$
+**3. The wave equation:** where the curve is bent downwards, the field accelerates downwards
 
 </div>
 </div>
 </div>
+</div>
 
-<div v-click="5" class="dcheck mt-2">
+<div v-click="4" class="dcheck mt-2">
 
-**Compare** with the standard wave equation, $\nabla^2 F = \dfrac{1}{u^2}\dfrac{\partial^2 F}{\partial t^2}$: the speed is $u = 1/\sqrt{\mu\varepsilon}$, in free space $3.00\times 10^8\ \text{m/s}$.
+**Speed:** $u = 1/\sqrt{\mu\varepsilon}$. In free space this is $3.00\times 10^8\ \text{m/s}$, the speed of light.
 
 </div>
 
 <!--
 Clock 0:05 to 0:12 (7 min).
-On the board (7 min): write the two curl equations first and leave them at the top. Then the four lines of the slide. Underline the term that becomes zero in line 3.
-Ask the class for the substitution in line 2. Click after each line, or show all lines at the end.
-Go slowly. Ask at line 1 why we take the curl: we want an equation with E alone.
-At line 3, point out where the assumption of no charge is used.
-The price for separating E and H is a second derivative.
+On the board (6 min): write the two curl equations first and leave them at the top. Then: (1) take the curl of Faraday's law. (2) Substitute curl H. (3) The vector identity, with the divergence of E equal to zero. (4) The wave equation. Every line is on a slide after the closing slide. Underline the term that becomes zero in line 3.
+Ask the class for the substitution. Ask at line 1 why we take the curl: we want an equation with E alone. At line 3, point out where the assumption of no charge is used. The price for separating E and H is a second derivative.
+Click 3 (1 min): read the equation in the figure. The left side is the curvature of the curve in space, and the right side is the acceleration in time. The arrows show the acceleration: down at the top of the pulse, up on both sides. So the front side rises, the top falls, and the pulse moves on without a change of its form.
+Click 4: a larger epsilon gives a smaller acceleration for the same curvature, so the wave is slower. Show it with the slider.
+Compare with the standard form, Laplacian of F = (1/u squared) times the second derivative of F in time.
 In phasor form: the Laplacian of E plus beta squared E is zero, with beta = omega times the square root of mu epsilon.
 Reading: Paul et al. App. B, sections B.5 and B.6.1.
 -->
@@ -252,21 +259,25 @@ Section slide, a few seconds. The simplest solution of the wave equation.
 ---
 part: 2
 glow: left
+clicks: 1
 ---
 
 # The uniform plane wave
 
-<div class="grid grid-cols-[1.1fr_1fr] gap-9 mt-3 items-center">
-<div>
-<img :src="'figures3d/lecture4/plane-spherical-3d.webp'" class="fig" style="height: 340px" alt="A 3D view of spherical wavefronts spreading from a point source, drawn as grey caps one wavelength apart. Near the source they are strongly curved; far away they are almost flat. On the outer wavefronts a red E arrow, a blue H arrow and a dark arrow for the direction of travel are at right angles.">
-</div>
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live4 name="fronts" :step="$clicks" :height="365" alt="Wavefronts with red arrows of E and blue arrows of H. One wavelength from the source the wavefronts are strongly curved and the arrows point in different directions. 24 wavelengths from the source the wavefronts are flat, all E arrows are parallel, and all H arrows are parallel." />
 <div>
 
-A real source radiates **spherical** waves. A small patch of a large sphere is almost flat.
+A real source radiates **spherical** waves. Near the source the wavefronts are curved.
+
+<div v-click="1" class="mt-4">
+
+Far away, a small patch of a large sphere is **almost flat**, and all its arrows are parallel.
 
 The **uniform plane wave** is the model for this patch. It depends only on $z$ and $t$.
 
-<div class="dcheck mt-5">
+</div>
+<div v-click="1" class="dcheck mt-5">
 
 $3\ \text{m}$ from a $2.4\ \text{GHz}$ router is $24$ wavelengths away.
 
@@ -276,64 +287,42 @@ $3\ \text{m}$ from a $2.4\ \text{GHz}$ router is $24$ wavelengths away.
 
 <!--
 Clock 0:12 to 0:13 (1 min).
+The window of the figure always has the same size, in wavelengths. The slider moves it away from the source.
 No real source makes an infinite plane wave. The model describes what a receiver sees locally.
-At 30 MHz and 3 m we are only 0.3 wavelengths away. The model is then rougher; we return to this in the near-field slide.
+At 30 MHz and 3 m we are only 0.3 wavelengths away. The model is then rougher; we return to this in the discussion of the far field.
 -->
 
 ---
 part: 2
 glow: right
-clicks: 4
+clicks: 3
 ---
 
 # Transverse fields and the travelling-wave solution
 
-<div class="deriv">
-<div v-click="1" class="dstep">
-<div class="dmath">
+<div class="grid grid-cols-[520px_1fr] gap-8 mt-1 items-start">
+<Live4 name="impedance" :step="$clicks >= 3 ? 4 : 0" :print="4" bare :height="350" alt="A plane wave travels along z. The arrows of E and of H are at right angles to z and to each other. After the last click the wave travels in the direction of minus z." />
+<div class="math">
 
-$$\nabla\times\vec{H} \;\longrightarrow\; \hat{z}\times\frac{\partial\vec{H}}{\partial z}$$
+Nothing changes along $x$ and $y$.
 
-</div>
-<div class="dwhy">
+<div v-click="1" class="mt-3">
 
-**1. Only $z$ counts:** nothing changes along $x$ and $y$
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$0 = \varepsilon\,\frac{\partial E_z}{\partial t} \;\implies\; E_z = 0, \quad H_z = 0$$
+The curl then has no $z$ component, so nothing can drive a field along $z$: **$E_z = 0$ and $H_z = 0$**.
 
 </div>
-<div class="dwhy">
+<div v-click="2" class="mt-3">
 
-**2. The $z$ component:** $\hat{z}\times$ anything is at right angles to $\hat{z}$
+With $\vec{E}$ along $\hat{x}$, one equation is left:
 
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$\frac{d^2\tilde{E}_x}{dz^2} + \beta^2\tilde{E}_x = 0, \qquad \beta = \omega\sqrt{\mu\varepsilon}$$
+$$\frac{d^2\tilde{E}_x}{dz^2} + \beta^2\tilde{E}_x = 0, \quad \beta = \omega\sqrt{\mu\varepsilon}$$
 
 </div>
-<div class="dwhy">
+<div v-click="3" class="mt-3">
 
-**3. Choose $\vec{E}$ along $\hat{x}$:** one simple equation is left
-
-</div>
-</div>
-<div v-click="4" class="dstep">
-<div class="dmath">
+It has **two** solutions:
 
 $$\tilde{E}_x = \underbrace{E_0^+ e^{-j\beta z}}_{\text{forward}} + \underbrace{E_0^- e^{+j\beta z}}_{\text{backward}}$$
-
-</div>
-<div class="dwhy">
-
-**4. Two waves:** in time, $\cos(\omega t - \beta z)$ moves forward
 
 </div>
 </div>
@@ -341,27 +330,32 @@ $$\tilde{E}_x = \underbrace{E_0^+ e^{-j\beta z}}_{\text{forward}} + \underbrace{
 
 <!--
 Clock 0:13 to 0:16 (3 min).
-Line 2 is the proof that the wave is transverse (TEM). A field that oscillates cannot have a part that never changes, so that part is zero.
-Line 3 is an ordinary differential equation that they solved in second year.
+Click 1: only derivatives along z are left, and z cross anything is at right angles to z. So epsilon times the derivative of E_z in time is zero. A field that oscillates cannot have a part that never changes, so that part is zero. This is the proof that the wave is transverse (TEM).
+Click 2: an ordinary differential equation that they solved in second year.
+Click 3: the figure shows the backward wave. In time, cos(omega t - beta z) moves forward and cos(omega t + beta z) moves backward. Follow one crest. Compare the direction of H before and after the click: it has changed its sign. The next part explains why.
 Reading: Paul et al. App. B, section B.6.1.
 -->
 
 ---
 part: 2
 glow: left
+clicks: 1
 ---
 
 # Wave speed and wavelength in a dielectric
 
-<div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
-<WaveRun />
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live4 name="medium" :step="$clicks" :height="350" alt="Two waves of the same frequency side by side, one in air and one in a dielectric. In air the wavelength is 12.5 centimetres. In the dielectric with a relative permittivity of 4.4 it is 6.0 centimetres, and the wave travels more slowly." />
 <div>
 
 $$u = \frac{c}{\sqrt{\varepsilon_r}}, \qquad \lambda = \frac{u}{f}$$
 
+<div v-click="1">
+
 At $2.4\ \text{GHz}$ in FR-4 ($\varepsilon_r = 4.4$) the wave needs twice the time.
 
-<div class="dcheck mt-5">
+</div>
+<div v-click="1" class="dcheck mt-5">
 
 A $3\ \text{cm}$ trace inside the board is already $\lambda/2$ long. At $30\ \text{MHz}$ in air, $\lambda = 10\ \text{m}$.
 
@@ -371,7 +365,7 @@ A $3\ \text{cm}$ trace inside the board is already $\lambda/2$ long. At $30\ \te
 
 <!--
 Clock 0:16 to 0:18 (2 min).
-Follow the two dots: each sits on a crest. Both waves have the same frequency, so both dots make one wavelength in the same time.
+Follow the two dots: each sits on a crest. Both waves have the same frequency, so both dots make one wavelength in the same time. Before the click the block has the permittivity of air; the click sets it to 4.4. With the slider, find the permittivity that halves the wavelength: 4.
 A point of constant phase, omega t minus beta z, moves at omega over beta.
 A trace on a board has air on one side, so its effective permittivity is lower, about 3.2; Lecture 3 used that value.
 Lab 2: they measure a wavelength on a cable and see the same slowing.
@@ -386,41 +380,32 @@ class: task
 
 # Experiment: polarisation and a wire grid
 
-<div class="mt-2">
-
-The two horns are crossed, and the meter reads zero. We add a wire grid at 45° between them.
-
-</div>
-
-<div class="grid grid-cols-[1fr_1.45fr] gap-6 mt-3 items-center">
+<div class="grid grid-cols-[540px_1fr] gap-8 mt-1 items-start">
+<Live4 name="grid" :step="$clicks" :height="345" alt="A transmitting horn sends a wave with a vertical electric field to a grid of wires at 45 degrees. The receiving horn behind the grid is turned by 90 degrees and receives only a horizontal field. After the click, the field behind the grid is perpendicular to the wires, and the receiver gets 50 percent of the field." />
 <div>
-<div class="label">The meter shows</div>
+
+The two horns are crossed, and the meter reads zero. We add a wire grid at $45°$ between them. **The meter shows**
+
 <div class="mt-2">
 <Predict :mono="false" :options="['still zero', 'a signal', 'the full signal']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
+<div v-click="1" class="mt-3">
+
+The grid passes only the part of $\vec{E}$ **perpendicular to its wires**: $E\cos 45°$. The receiver takes $\cos 45°$ of it: **half the field**.
+
 </div>
-<div class="relative" style="height: 212px">
-<img :src="'figures/lecture4/wire-grid-question.svg'" v-show="!($nav.isPrintMode || $clicks >= 1)" class="fig" style="height: 212px" alt="A transmitting horn sends a wave with vertical electric field to a grid of wires at 45 degrees. The receiving horn behind the grid is turned by 90 degrees and receives only a horizontal electric field.">
-<img :src="'figures/lecture4/wire-grid-answer.svg'" v-show="$nav.isPrintMode || $clicks >= 1" class="fig" style="height: 212px" alt="The same horns and grid. Behind the grid the electric field is perpendicular to the wires, at 45 degrees, with the amplitude E cos 45 degrees. It has a component in the direction that the receiver accepts.">
 </div>
 </div>
 
-<div class="grid grid-cols-[1.12fr_1fr] gap-9 mt-3 items-start">
-<div class="try" text-base>
+<div class="try mt-2" text-base>
 
-**Meter:** parallel ____ crossed ____ grid ____
+**Meter:** &nbsp; parallel ______ &nbsp;&nbsp; crossed ______ &nbsp;&nbsp; with the grid ______
 
-</div>
-<div v-click="1" text-base>
-
-The grid passes $E\cos 45°$, and the receiver takes $\cos 45°$ of it: **half the field**.
-
-</div>
 </div>
 
 <!--
 Clock 0:18 to 0:23 (5 min).
-Poll first, then run the demo. Then turn the wires vertical and horizontal: both give zero.
+Poll first, then run the demo. Then turn the wires vertical and horizontal: both give zero. The slider of the figure does the same, for every angle in between: the field at the receiver is sin(angle) times cos(angle).
 The grid passes only the part of E perpendicular to its wires.
 In an emissions test the antenna measures both polarisations for the same reason.
 Kit: 10.5 GHz microwave set from Physics (warm it up for 10 minutes), horns 50 to 60 cm apart, wire grid half way. A square-law meter shows about one quarter of the parallel reading (half the field, 6 dB less power). Keep metal 50 cm away from the beam, and do not look into the horn at close range.
@@ -447,60 +432,42 @@ clicks: 4
 
 # Intrinsic impedance
 
-<div class="start">
+<div class="grid grid-cols-[520px_1fr] gap-8 mt-1 items-start">
+<Live4 name="impedance" :step="$clicks" :height="345" alt="A plane wave with E and H in phase. In air the ratio of E to H is 377 ohms. In a dielectric with a relative permittivity of 4.4 the wave is shorter, H is larger for the same E, and the ratio is 180 ohms. In a backward wave H points in the opposite direction." />
+<div class="math">
 
-**Given:** a forward wave $\tilde{E}_x = E_0^+ e^{-j\beta z}$. **Find:** the ratio of $\tilde{E}_x$ to $\tilde{H}_y$.
+Forward wave $\tilde{E}_x = E_0^+ e^{-j\beta z}$. **How large is $\vec{H}$?**
 
-</div>
-<div class="deriv">
-<div v-click="1" class="dstep">
-<div class="dmath">
+<div v-click="1" class="mt-2">
 
-$$\frac{d\tilde{E}_x}{dz} = -j\beta\,\tilde{E}_x = -j\omega\mu\,\tilde{H}_y$$
-
-</div>
-<div class="dwhy">
-
-**1. Faraday's law** for the forward wave $e^{-j\beta z}$
+Faraday’s law: $\ -j\beta\,\tilde{E}_x = -j\omega\mu\,\tilde{H}_y$
 
 </div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
+<div v-click="2" class="mt-2">
 
 $$\frac{\tilde{E}_x}{\tilde{H}_y} = \frac{\omega\mu}{\beta} = \sqrt{\frac{\mu}{\varepsilon}} \equiv \eta$$
 
-</div>
-<div class="dwhy">
-
-**2. A fixed ratio**, and both fields are in phase
+A fixed ratio, and both fields are in phase.
 
 </div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
+<div v-click="3" class="dcheck mt-3">
 
-$$\tilde{H}_y^- = -\frac{\tilde{E}_x^-}{\eta}$$
+$\eta_0 = \sqrt{\mu_0/\varepsilon_0} = 377\ \Omega$ in air, and $377/\sqrt{4.4} = 180\ \Omega$ in FR-4.
 
 </div>
-<div class="dwhy">
+<div v-click="4" class="mt-3">
 
-**3. Backward wave:** $+j\beta$ changes the sign of $\vec{H}$
+**Backward wave:** $+j\beta$ changes the sign of $\vec{H}$: $\ \tilde{H}_y^- = -\tilde{E}_x^-/\eta$.
 
 </div>
 </div>
-</div>
-
-<div v-click="4" class="dcheck mt-4">
-
-**Two values:** $\eta_0 = \sqrt{\mu_0/\varepsilon_0} = 377\ \Omega$ in air, and $377/\sqrt{4.4} = 180\ \Omega$ in FR-4.
-
 </div>
 
 <!--
 Clock 0:23 to 0:27 (4 min).
 On the board (4 min): (1) the derivative of the forward wave, minus j beta E, and Faraday's law for the same component. (2) Divide, and simplify omega mu / beta to the square root of mu over epsilon. (3) Repeat line 1 with plus j beta: the sign of H changes.
 Draw x, y and z and check both directions with the right hand: E cross H points along the direction of travel. The poll on this is after the closing slide.
+Click 3: the figure keeps E and changes the medium. H grows, because the same E now drives a larger displacement current. Click 4: E keeps its direction, the wave turns round, and H changes its sign.
 377 ohms is not a resistance: nothing heats up. It is the ratio of E to H in a wave, in the same way that voltage and current have a ratio in a circuit. 120 pi is a good approximation.
 If we measure E in the far field, we also know H. This is why an emissions test measures only one of them.
 Lecture 6 uses the minus sign of the backward wave to calculate reflection.
@@ -508,29 +475,37 @@ Reading: Paul et al. App. B, section B.6.1; Ott (2009) section 6.1.
 -->
 
 ---
-layout: video
 part: 3
-video: /videos/part3/P3-24-PoyntingVector-Blender.mp4
-vtitle: The Poynting vector
+glow: right
+clicks: 1
 ---
 
 # The Poynting vector
 
-::right::
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live4 name="poynting" :step="$clicks" :height="365" alt="A plane wave with red arrows of E and blue arrows of H. After the click, gold arrows along the axis show the Poynting vector. They are longest where both fields are largest, zero where both fields are zero, and always point in the direction of travel." />
+<div class="math">
 
 $$\vec{S} = \vec{E}\times\vec{H} \quad\left[\text{W/m}^2\right]$$
 
-<div class="label" mt-4>In the video</div>
+$\vec{E}$ and $\vec{H}$ change their sign together. **Does the power flow forward and back?**
 
-$\vec{E}$ and $\vec{H}$ change sign together, so $\vec{S}$ does **not** change its direction.
+<div v-click="1" class="mt-4">
 
-<div class="label" mt-4>For rms values</div>
+No. The product keeps its sign, so $\vec{S}$ always points in the **direction of travel**. It comes in two pulses for each wavelength.
 
-$$S = \frac{E^2}{\eta}$$
+</div>
+<div v-click="1" class="dcheck mt-4">
+
+For rms values: $\ S = \dfrac{E^2}{\eta}$
+
+</div>
+</div>
+</div>
 
 <!--
 Clock 0:27 to 0:29 (2 min).
-Play once without talking.
+Let the class answer the question before the click. Use the right hand at a crest and at a trough: E cross H points the same way.
 With a peak value E0 there is a factor 2: E0 squared over 2 eta. Compare with the power in a resistor. Emissions limits are given in rms.
 Fields add, powers do not: two equal fields in phase give twice the field and four times the power density, 6 dB. In the emissions chamber the wave reflected by the floor can do this.
 -->
@@ -831,6 +806,80 @@ chrome: false
 <!--
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+glow: right
+clicks: 5
+---
+
+# Derivation of the wave equation
+
+<div class="start">
+
+**Given:** $\nabla\times\vec{E} = -\mu\,\partial\vec{H}/\partial t$ and $\nabla\times\vec{H} = \varepsilon\,\partial\vec{E}/\partial t$, no charge. **Find:** one equation for $\vec{E}$.
+
+</div>
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\nabla\times\nabla\times\vec{E} = -\mu\frac{\partial}{\partial t}(\nabla\times\vec{H})$$
+
+</div>
+<div class="dwhy">
+
+**1. Take the curl of Faraday's law**, to remove $\vec{H}$
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\nabla\times\nabla\times\vec{E} = -\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}$$
+
+</div>
+<div class="dwhy">
+
+**2. Substitute** $\nabla\times\vec{H} = \varepsilon\,\partial\vec{E}/\partial t$
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$\nabla(\underbrace{\nabla\cdot\vec{E}}_{=\,0}) - \nabla^2\vec{E} = -\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}$$
+
+</div>
+<div class="dwhy">
+
+**3. Vector identity:** there is no charge, so $\nabla\cdot\vec{E} = 0$
+
+</div>
+</div>
+<div v-click="4" class="dstep">
+<div class="dmath">
+
+$$\nabla^2\vec{E} = \mu\varepsilon\,\frac{\partial^2\vec{E}}{\partial t^2}$$
+
+</div>
+<div class="dwhy">
+
+**4. The wave equation:** the same equation holds for $\vec{H}$
+
+</div>
+</div>
+</div>
+
+<div v-click="5" class="dcheck mt-2">
+
+**Compare** with the standard wave equation, $\nabla^2 F = \dfrac{1}{u^2}\dfrac{\partial^2 F}{\partial t^2}$: the speed is $u = 1/\sqrt{\mu\varepsilon}$, in free space $3.00\times 10^8\ \text{m/s}$.
+
+</div>
+
+<!--
+Backup: every line of the board, for a question or for revision.
+Line 1: we want an equation with E alone, so we take the curl of Faraday's law. Line 2: Ampère's law without a current. Line 3: the identity curl curl E = grad div E minus the Laplacian of E. This is where the assumption of no charge is used. Line 4: the same steps, started from Ampère's law, give the equation for H.
 -->
 
 ---

@@ -3,7 +3,8 @@
 // Below: their size against frequency, on logarithmic axes. The slider lies on the frequency axis.
 import { useNav } from '@slidev/client'
 import { computed, ref } from 'vue'
-import { EPS, FX, SIGMA, figures, hertz } from '../utils/liveFigures'
+import { EPS, FX, SIGMA, figures } from '../utils/live/lecture3'
+import { hertz } from '../utils/live/kit'
 import LiveFigure from './LiveFigure.vue'
 withDefaults(defineProps<{ step?: number, alt: string }>(), { step: 0 })
 const { isPrintMode } = useNav()
@@ -18,7 +19,7 @@ const ratio = computed(() => { const q = FX / 10 ** dial.value; return q >= 9.5 
 <template>
   <div class="sd">
     <div class="heads"><span>Conduction current <i>σE</i></span><span>Displacement current <i>∂D/∂t</i></span></div>
-    <LiveFigure ref="fig" v-model:dial="dial" name="currents" bare :step="step" :height="196" :alt="alt" />
+    <LiveFigure ref="fig" :set="figures" v-model:dial="dial" name="currents" bare :step="step" :height="196" :alt="alt" />
     <div class="now"><b>{{ hertz(10 ** dial) }}</b> {{ ratio }}</div>
     <svg :viewBox="`0 0 ${W} 100`" role="img" aria-label="Graph on logarithmic axes, for a field of 1 volt per metre. The conduction current does not depend on the frequency. The displacement current grows in proportion to it. The lines cross at 890 megahertz.">
       <path :d="`M${X(Math.log10(FX))} 12V92`" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4" />

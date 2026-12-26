@@ -140,65 +140,47 @@ clicks: 4
 
 # Propagation constant of a lossy medium
 
-<div class="start">
+<div class="grid grid-cols-[520px_1fr] gap-8 mt-1 items-start">
+<Live5 name="lossy" :step="$clicks" :height="325" alt="A plane wave at 2.4 GHz enters a medium. Without conductivity its amplitude stays the same. With the conductivity of muscle, 1.7 siemens per metre, the arrows of E and H become shorter with depth. After the third click the envelope is drawn, with a marker at the depth where 37 percent of the amplitude is left. H reaches its maximum a little later than E." />
+<div class="math">
 
-**Given:** the lossless medium of Lecture 4, with $\gamma = j\omega\sqrt{\mu\varepsilon}$. **Find:** $\gamma$ for a medium that also conducts.
+**Lossless medium:** $\gamma = j\omega\sqrt{\mu\varepsilon}$
 
-</div>
-<div class="deriv">
-<div v-click="1" class="dstep">
-<div class="dmath">
+<div v-click="1" class="mt-2">
+
+**One new term,** the conduction current:
 
 $$\nabla\times\tilde{\vec{H}} = (\sigma + j\omega\varepsilon)\,\tilde{\vec{E}}$$
 
 </div>
-<div class="dwhy">
+<div v-click="2" class="mt-2">
 
-**1. One new term:** the conduction current $\sigma\vec{E}$
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
+Replace $j\omega\varepsilon$ by $\sigma + j\omega\varepsilon$:
 
 $$\gamma = \sqrt{j\omega\mu\,(\sigma + j\omega\varepsilon)} = \alpha + j\beta$$
 
 </div>
-<div class="dwhy">
-
-**2. Replace** $j\omega\varepsilon$ by $\sigma + j\omega\varepsilon$ in Lecture 4
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
+<div v-click="3" class="mt-2">
 
 $$\tilde{E}_x = E_0\, e^{-\alpha z}\, e^{-j\beta z}$$
 
-</div>
-<div class="dwhy">
-
-**3. The wave:** $\alpha$ makes it smaller, $\beta$ delays it
+$\alpha$: smaller. $\ \beta$: delayed.
 
 </div>
 </div>
-<div v-click="4" class="dstep">
-<div class="dmath">
-
-$$\eta_c = \sqrt{\frac{j\omega\mu}{\sigma + j\omega\varepsilon}} = |\eta_c|\,e^{j\theta_\eta}$$
-
 </div>
-<div class="dwhy">
 
-**4. The impedance is complex:** $\vec{H}$ lags $\vec{E}$ by up to $45°$
+<div v-click="4" class="dcheck mt-0">
 
-</div>
-</div>
+**The impedance is complex:** $\ \eta_c = \sqrt{\dfrac{j\omega\mu}{\sigma + j\omega\varepsilon}} = |\eta_c|\,e^{j\theta_\eta}$, so $\vec{H}$ lags $\vec{E}$ by up to $45°$.
+
 </div>
 
 <!--
 Clock 0:04 to 0:10 (6 min).
 On the board (6 min): write the lossless result of Lecture 4 beside the new one. (1) The curl of H with sigma. (2) gamma, with j omega epsilon replaced by sigma + j omega epsilon. (3) The wave, with alpha in one exponential and beta in the other. (4) The complex impedance, with the same replacement.
+The figure stays on the screen. Click 1: the conductivity goes from zero to that of muscle, and the wave loses its amplitude on the way. Click 3: the envelope, and the depth 1/alpha. Click 4: compare the zeros of E and H, the blue curve is a little behind the red one.
+The slider sets the conductivity. Ask first: does the wavelength change as well? It becomes a little shorter, because sigma is also in beta.
 Ask the class to do the replacement in line 4.
 There is one new idea: a conducting medium adds sigma to j omega epsilon. Every result of Lecture 4 stays valid with this replacement.
 Take the square root with the positive real part, because the wave must become smaller in the direction of travel.
@@ -209,35 +191,34 @@ Reading: Paul et al. App. B, section B.6.2, pp. 734 to 737.
 ---
 part: 1
 glow: left
+clicks: 1
 ---
 
 # Attenuation in nepers and decibels
 
-<div class="mt-1">
-<img :src="'figures3d/lecture5/lossy-wave-3d.webp'" class="fig" style="height: 225px" alt="A 3D view of a plane wave entering a lossy medium through a framed entry face, over two wavelengths. Red electric field arrows and blue magnetic field arrows become shorter with depth between grey envelope curves. The magnetic field lags the electric field slightly. A black marker shows the depth where the amplitude has fallen to 1/e.">
-</div>
-
-<div class="grid grid-cols-[1.1fr_1fr] gap-11 mt-3 items-center">
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live5 name="neper" :step="$clicks" :height="360" alt="A wave at 2.4 GHz in muscle, with its envelope. A gold frame at a depth that the slider sets shows the amplitude that is left. At 2.3 centimetres it is 37 percent: 1 neper, or 9 decibels. At 10 centimetres it is about 1 percent: 4.4 nepers, or 38 decibels." />
 <div>
 
-After the distance $1/\alpha$ the amplitude is $e^{-1} = 37\%$. This is a loss of $1\ \text{Np}$ (neper).
-
-</div>
-<div>
+After the distance $1/\alpha$ the amplitude is $e^{-1} = 37\%$. This is a loss of **$1\ \text{Np}$** (neper).
 
 $$20\log_{10} e^{\alpha z} = 8.69\,\alpha z\ \text{ dB}$$
 
+<div v-click="1" class="dcheck mt-5">
+
+**Every further $1/\alpha$** multiplies the amplitude by $37\%$ again, and adds the same number of decibels.
+
+</div>
 </div>
 </div>
 
 <!--
 Clock 0:10 to 0:12 (2 min).
-Read the picture: the grey lines are the envelope, the black marker is at the depth 1 over alpha, so the loss up to the marker is 1 Np.
+The wave is the 2.4 GHz signal in muscle; the class calculates its attenuation constant in the next exercise. The frame stands first at the depth 1 over alpha, so the loss up to there is 1 Np. The click moves it to 10 cm. With the slider, let them find the depth at which half of the amplitude is left: 1.6 cm, a loss of 6 dB. Then ask for a quarter: twice this depth.
 Every distance 1/alpha gives the same loss in decibels, however weak the wave already is.
 The neper comes from the solution of the wave equation, because the solution is an exponential. The decibel comes from measurement, because receivers show it. Calculate in nepers, then multiply by 8.69.
 8.69 is 20 log10(e). It is worth deriving once, because the whole shielding calculation of Lecture 6 uses it.
 Quick check: a field that falls by a factor of 10 000 has lost 80 dB, or 9.2 Np.
-The picture is drawn for a loss tangent of 0.3.
 -->
 
 ---
@@ -256,35 +237,45 @@ Section slide, a few seconds. Which formula to use for which material.
 ---
 part: 2
 glow: right
+clicks: 2
 ---
 
 # Loss tangent
 
-<div class="mt-2" text-lg>
+<div class="grid grid-cols-[470px_1fr] gap-9 mt-1 items-start">
+<Live5 name="tangent" :step="$clicks" :height="360" alt="Two gold arrows at right angles: the conduction current along the electric field, and the displacement current 90 degrees ahead. The angle delta lies between the displacement current and the sum of the two. It is almost zero in a good dielectric, 13 degrees in muscle at 2.4 GHz, and almost 90 degrees in a good conductor." />
+<div>
 
-$$\frac{\sigma}{\omega\varepsilon} = \frac{\text{conduction current}}{\text{displacement current}}$$
+$$\tan\delta = \frac{\sigma}{\omega\varepsilon} = \frac{\text{conduction current}}{\text{displacement current}}$$
 
-</div>
+<div class="mt-4">
 
-<div class="mt-5">
-
-| Medium | $\sigma/(\omega\varepsilon)$ | Attenuation constant | Examples |
-|---|---|---|---|
-| **Good dielectric** | below $0.01$ | $\alpha \approx \sigma\eta/2$ | Air, PTFE |
-| **General lossy medium** | $0.01$ to $100$ | $\alpha = \operatorname{Re}\gamma$ | Body tissue, seawater, wet soil |
-| **Good conductor** | above $100$ | $\alpha \approx \beta \approx \sqrt{\pi f\mu\sigma}$ | Copper, aluminium |
+**Good dielectric,** below $0.01$: $\ \alpha \approx \sigma\eta/2$<br>Air, PTFE
 
 </div>
+<div v-click="1" class="mt-4">
 
-<div class="mt-6">
+**General lossy medium,** $0.01$ to $100$: $\ \alpha = \operatorname{Re}\gamma$<br>Body tissue, seawater, wet soil
+
+</div>
+<div v-click="2" class="mt-4">
+
+**Good conductor,** above $100$: copper, aluminium<br>$\alpha \approx \beta \approx \sqrt{\pi f\mu\sigma}$
+
+</div>
+<div v-click="2" class="dcheck mt-4">
 
 Calculate the loss tangent first. It shows which formula applies.
 
+</div>
+</div>
 </div>
 
 <!--
 Clock 0:12 to 0:14 (2 min).
 This is the ratio of conduction to displacement current from Lecture 3 under a new name, the loss tangent. The limits 0.01 and 100 are conventions. The error of the simple formulas is 0.5 percent at 100, and far smaller at 0.01.
+The two arrows are phasors. The conduction current is in phase with E, and the displacement current is 90 degrees ahead (Lecture 3). The angle between the displacement current and the total current is the loss angle delta. This is the reason for the name loss tangent.
+With the slider, stop at 1: both currents are equal, and delta is 45 degrees.
 The angle of the impedance goes from 0 degrees for a good dielectric to 45 degrees for a good conductor.
 FR-4 has a loss tangent of about 0.02, just above the first limit. The simple formula is still good.
 Energy is also lost when molecules align with a changing field. The effective conductivity combines both.
@@ -557,30 +548,21 @@ class: task
 
 # Experiment: magnet falling through a copper tube
 
-<div class="mt-4">
+<div class="grid grid-cols-[430px_1fr] gap-10 mt-1 items-start">
+<Live5 name="tube" :step="$clicks" :height="400" alt="A plastic tube and a copper tube, with a magnet at the top of each. After the click, the magnet in the plastic tube has already left it. The magnet in the copper tube is still falling slowly, with rings of current in the copper above and below it, which flow in opposite directions." />
+<div text-lg>
 
-We drop the same magnet through a plastic tube and through a copper tube. Copper is not magnetic.
+We drop the same magnet through a plastic tube and through a copper tube. Copper is not magnetic. **In the copper tube the magnet falls**
 
-</div>
-
-<div class="grid grid-cols-[1.1fr_1fr] gap-12 mt-6 items-start">
-<div>
-<div class="label">In the copper tube the magnet falls</div>
 <div class="mt-3">
 <Predict :mono="false" :options="['in the same time', 'slower: it sticks', 'slower: currents flow']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
-</div>
-<div text-lg>
-<div class="try">
+<div class="try mt-5">
 
-**Write down the time**
-
-plastic: ______ s
-
-copper: ______ s
+**Write down the time:** &nbsp; plastic ______ s &nbsp;&nbsp; copper ______ s
 
 </div>
-<div v-click="1" class="mt-4">
+<div v-click="1" class="mt-5">
 
 The moving magnet induces **eddy currents**. Their field opposes the change.
 
@@ -591,6 +573,7 @@ The moving magnet induces **eddy currents**. Their field opposes the change.
 <!--
 Clock 0:33 to 0:38 (5 min).
 Poll first (1 min). If 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then drop a non-magnetic slug and the magnet through both tubes.
+Then click: the figure shows the currents that nobody can see in the experiment. The ring above the magnet and the ring below it flow in opposite directions: the flux decreases above and increases below. One pulls the magnet back, the other pushes against it.
 Then the link: a wave that enters metal induces the same kind of current. Its field opposes the incident field, so the total field decreases with depth, and only a thin layer at the surface carries current.
 Kit: 1 m copper and acrylic tubes, a taped stack of six 12 x 3 mm N42 discs, a non-magnetic slug of the same size, a towel to catch them. An aluminium tube from the workshop makes a good third case: faster than copper, because its conductivity is lower.
 Expect about 0.45 s in plastic and several seconds in copper; time both in rehearsal. Keep magnets away from phones and cards.
@@ -604,10 +587,8 @@ clicks: 4
 
 # Skin depth of a good conductor
 
-<div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
-<div>
-<img :src="'figures/lecture5/skin-depth.svg'" class="fig" style="height: 245px" alt="Field magnitude inside a conductor decaying exponentially as E_0 e to the minus z over delta, reaching 37% at delta, 14% at 2 delta, and 5% at 3 delta.">
-</div>
+<div class="grid grid-cols-[500px_1fr] gap-8 mt-1 items-start">
+<Live5 name="skin" :step="Math.min(3, $clicks)" :print="3" bare :height="345" alt="A block of 1 millimetre of aluminium with gold arrows of the current inside it. At a low frequency the current fills the whole thickness. At a higher frequency it is large only near the surface where the wave enters. A marker shows the skin depth, where 37 percent is left." />
 <div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
@@ -648,7 +629,7 @@ $$\eta_c = \frac{1+j}{\sigma\delta}$$
 </div>
 </div>
 
-<div v-click="4" class="dcheck mt-3">
+<div v-click="4" class="dcheck mt-2">
 
 **Copper at $1\ \text{MHz}$:** $\delta = 66\ \mu\text{m}$ and $|\eta_c| = 0.37\ \text{m}\Omega$. In air it is $377\ \Omega$.
 
@@ -658,6 +639,7 @@ $$\eta_c = \frac{1+j}{\sigma\delta}$$
 Clock 0:38 to 0:44 (6 min).
 On the board (6 min): (1) neglect omega epsilon in gamma. Do the square root of j in full: j is e^(j pi/2), so its root is e^(j pi/4) = (1 + j) / sqrt(2). (2) alpha is the real part, and delta is 1/alpha. (3) eta from j omega mu / gamma.
 Then the numbers for copper at 1 MHz, sigma = 5.8e7 S/m: 66 micrometres. Leave the formula for delta on the board; the next slide uses it.
+The figure stays on the screen while you write. Click 2: the frequency rises from 50 Hz to 100 kHz, and the current moves to the surface. The arrows also change their direction with depth: the wave inside the metal is delayed by 1 radian for each skin depth.
 Line 2 is the main result. Line 3 is the result that Lecture 6 needs: the impedance of a metal is a few milliohms or less, and this mismatch reflects the wave.
 For copper, delta is 66.1 mm divided by the square root of the frequency in hertz.
 The wavelength inside the metal is 2 pi delta. The wave has lost 55 dB after one wavelength.
@@ -668,21 +650,32 @@ Reading: Ott (2009) section 6.4; Paul et al. Ch. 5, section 5.1.1.
 ---
 part: 3
 glow: right
-clicks: 3
+clicks: 4
 ---
 
 # Calculated field inside the aluminium wall
 
-<div class="mt-4">
+<div v-if="$nav.isPrintMode || $clicks < 4" class="mt-4">
 <WallWave :clicks="$clicks" />
+</div>
+<div v-else class="grid grid-cols-[600px_1fr] gap-8 mt-1 items-center">
+<Live5 name="skin" :step="3" :print="3" :height="375" alt="The current in 1 millimetre of aluminium at a frequency that the slider sets, from 50 Hz to 30 MHz, with the skin depth and the part of the field that is left at the back." />
+<div text-lg>
+
+**From which frequency** does the wall attenuate a field by $40\ \text{dB}$?
+
+Move the slider until $1\%$ is left at the back.
+
+</div>
 </div>
 
 <!--
 Clock 0:44 to 0:48 (4 min).
-One click per frequency. Ask for the sketches first, then show the curve. At 50 Hz the curve is much flatter than most people expect.
+One click per frequency, then one more for the slider. Ask for the sketches first, then show the curve. At 50 Hz the curve is much flatter than most people expect.
 For aluminium delta is 85 mm divided by the square root of the frequency in hertz: 12 mm, 0.27 mm and 15.5 micrometres.
 In decibels: 0.7, 32 and 560. Do the last one on the board: 1000 / 15.5 = 64 skin depths, times 8.69 dB. The best receivers measure over 100 to 150 dB, so 560 dB means that nothing measurable passes.
 At 50 Hz this simple formula ignores reflections inside the thin wall. The conclusion is correct: 1 mm of aluminium does not stop a mains magnetic field.
+Last click: 40 dB is 4.6 skin depths, so delta must be 0.22 mm, and the frequency is about 150 kHz.
 The dashed line is the lower envelope. The red line is the field at one moment.
 -->
 

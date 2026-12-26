@@ -30,6 +30,7 @@ export interface Tile {
   probes: Probe[]
   regions?: { type: 'round' | 'band', x?: number, y?: number, r: number, look: 'plus' | 'minus' | 'copper' | 'blue' }[]
   posts?: { x: number, y: number, look: 'copper' | 'blue', len?: number }[]   // arrows out of the plate
+  bare?: boolean                                                              // no plate: only the space that the picture needs
 }
 
 const TAU = 2 * Math.PI
@@ -65,8 +66,9 @@ export const DARK: Palette = { e: '#FF7F7C', h: '#7FBAFF', f: '#8FD3D6', ink: '#
 
 const SPEED = 1.5                 // tile units per second for |F| = 1
 
-export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view: { tilt?: number, turn?: number, head?: number, fov?: number }, colours: Palette, light = false) {
+export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], look: { tilt?: number, turn?: number, head?: number, foot?: number, fov?: number }, colours: Palette, light = false) {
   const T: typeof THREE_NS = await import('three')
+  const view = { ...look }
   const renderer = new T.WebGLRenderer({ canvas, antialias: !light, alpha: true })
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
@@ -139,7 +141,7 @@ export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view:
     }
     const plate = new T.Mesh(geo, mat(colours.plate, { roughness: 0.95 }))
     plate.receiveShadow = true
-    g.add(plate)
+    if (!t.bare) g.add(plate)
     // charge or current, drawn as a coloured part of the plate
     for (const r of t.regions ?? []) {
       const c = r.look === 'copper' ? colours.copper : r.look === 'blue' ? colours.h : r.look === 'plus' ? colours.plus : colours.minus
@@ -289,6 +291,10 @@ export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view:
     renderer.setPixelRatio(Math.max(1, Math.min(light ? 1 : phone ? 2 : 3, (window.devicePixelRatio || 1) * shown)))
     renderer.setSize(w, h, false)
     camera.aspect = w / h
+    aim()
+  }
+  function aim() {
+    const w = canvas.clientWidth, h = canvas.clientHeight
     camera.clearViewOffset()
     const tilt = view.tilt ?? 0.95, turn = view.turn ?? 0      // height of the eye, and its angle to the right
     // The smallest distance at which every plate, and what stands on it, is inside the picture.
@@ -299,7 +305,7 @@ export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view:
       camera.lookAt(0, 0, 0)
       camera.updateProjectionMatrix()
       camera.updateMatrixWorld()
-      for (const t of tiles) for (const i of [-1, 1]) for (const j of [-1, 1]) for (const z of [-0.16, view.head ?? 0.7]) {
+      for (const t of tiles) for (const i of [-1, 1]) for (const j of [-1, 1]) for (const z of [view.foot ?? -0.16, view.head ?? 0.7]) {
         const v = new T.Vector3(t.cx + i * t.w / 2, (t.cy ?? 0) + j * (t.h ?? t.w) / 2, z).project(camera)
         top = Math.max(top, v.y); bot = Math.min(bot, v.y); left = Math.min(left, v.x); right = Math.max(right, v.x)
       }
@@ -325,6 +331,8 @@ export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view:
   const ray = new T.Raycaster(), ground = new T.Plane(new T.Vector3(0, 0, 1), 0), hit = new T.Vector3()
   return {
     three: T, scene, camera, renderer, probes, arrows, mat, frame, setReveal,
+    /** Turns the eye: `tilt` is its height and `turn` its angle to the right. */
+    look(tilt: number, turn: number) { if (Math.abs(tilt - (view.tilt ?? 0.95)) + Math.abs(turn - (view.turn ?? 0)) > 1e-4) { view.tilt = tilt; view.turn = turn; aim() } },
     setTurning(v: boolean) { turning = v },
     render(dt = 0, moving = false) { for (const u of updates) u(dt, moving); renderer.render(scene, camera) },
     /** Pixel position in the canvas of a point in the world. */

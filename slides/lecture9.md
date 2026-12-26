@@ -179,23 +179,30 @@ Section slide, a few seconds. Where the formula for the field of a trace comes f
 ---
 part: 1
 glow: left
+clicks: 2
 ---
 
 # Radiation from a changing current
 
-<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-4 items-center">
-<Rings />
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<Live9 name="charge" :step="$clicks" :height="390" alt="A positive charge with red field lines in all directions. At rest the lines are straight. With a constant speed the lines are still straight and move with the charge. When the speed changes, the lines bend, and the bends travel outwards as a wave." />
 <div>
 
-| Source | Field falls as |
-|---|---|
-| Charge at rest | $1/r^2$ |
-| Short piece of steady current | $1/r^2$ |
-| **Changing current** | $\mathbf{1/r}$ |
+**Charge at rest:** straight lines. The field falls as $1/r^2$.
 
-<div class="mt-5">
+<div v-click="1" class="mt-4">
 
-At a large distance only the $1/r$ field remains. This is the **radiated** field.
+**Constant speed** (a steady current): the lines move with the charge and stay straight. Still $1/r^2$.
+
+</div>
+<div v-click="2" class="mt-4">
+
+**The speed changes:** far away, the field still belongs to the old motion. Between the two the lines **bend**, and the bend travels outwards at the speed $c$.
+
+</div>
+<div v-click="2" class="dcheck mt-4">
+
+The bend falls only as **$1/r$**. Far away, only this part is left. It is the **radiated** field.
 
 </div>
 </div>
@@ -203,65 +210,49 @@ At a large distance only the $1/r$ field remains. This is the **radiated** field
 
 <!--
 Clock 0:05 to 0:07 (2 min).
+Before the second click, ask: the charge moves to the left now. When does the field at 3 m know about it? After 10 ns, the time of the light. At 30 MHz that is about a third of a period.
+Click 2: follow one bend on its way out. Inside the bend the lines point away from the new place of the charge, and outside it from the old one. Lines cannot break where there is no charge, so they have to bend.
+Look at the two directions: the bends are largest at right angles to the motion, and along the line of the motion there is no bend. The experiment in the next part measures this.
+The figure is calculated for speeds much smaller than c. The motion is drawn much larger than it is.
 A long straight wire with a steady current has H proportional to 1/r (Lecture 2), but only up to distances comparable with its length, and it carries no energy away. A complete circuit with a steady current falls as 1/r cubed.
-A changing current means accelerated charges. The change travels outward at the speed of light.
-A field that falls as 1/r is the difference between coupling and radiation.
-The delay at 3 m is 10 ns. At 30 MHz that is about a third of a period.
+A changing current means accelerated charges. A field that falls as 1/r is the difference between coupling and radiation.
 -->
 
 ---
 part: 1
-glow: left
+glow: right
 clicks: 4
 ---
 
 # Fields of a Hertzian dipole
 
-<div class="grid grid-cols-[0.85fr_1.35fr] gap-8 mt-2 items-center">
-<div>
-<img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 235px" alt="Short current element I dl along z at the origin, with x towards the reader and y to the right. At the point P, at distance r and angle theta from z, E_theta points down and outwards, H_phi points away from the reader along a circle round z, and the Poynting vector S points radially outwards.">
-</div>
-<div class="deriv stack">
-<div v-click="1" class="dstep">
-<div class="dmath">
+<div class="grid grid-cols-[530px_1fr] gap-7 mt-1 items-start">
+<Live9 name="dipole" :step="Math.min(2, $clicks)" :height="320" alt="Red arrows of the electric field in a plane through a short current element, and three bars with the shares of the three terms of the field at the edge of the picture. For a picture that ends at 0.1 wavelengths the term 1 over r cubed is the largest, and the arrows have the form of a static dipole. At 2 wavelengths the term 1 over r is 92 percent, and the arrows form a wave that travels outwards." />
+<div class="math">
 
-$$H_\phi = \frac{jk I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr}\right)e^{-jkr}$$
+$$E_\theta \propto \frac{\sin\theta}{r}\left(1 + \frac{1}{jkr} - \frac{1}{(kr)^2}\right)$$
 
-</div>
-<div class="dwhy">
+**Close to the wire,** $1/r^3$ is the largest term: the field of two charges.
 
-**1. Magnetic field, given:** the second term is Biot–Savart
+<div v-click="1" class="mt-2">
+
+At $r = \lambda/2\pi$ the three terms are equal. Beyond it, $1/r$ is the largest.
 
 </div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
+<div v-click="2" class="mt-2">
 
-$$E_\theta = \frac{j\eta_0 k I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr} - \frac{1}{(kr)^2}\right)e^{-jkr}$$
+**Far away** only $1/r$ is left: a wave.
 
 </div>
-<div class="dwhy">
+<div v-click="3" class="dcheck mt-2">
 
-**2. Ampère’s law, $\vec{E} = \frac{1}{j\omega\varepsilon_0}\nabla\times\vec{H}$:** three terms
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$|E_\theta| = \frac{120\pi}{4\pi}\cdot\frac{2\pi}{\lambda}\cdot\frac{I\Delta\ell}{r} = \frac{60\pi\,I\Delta\ell}{\lambda r}$$
-
-</div>
-<div class="dwhy">
-
-**3. Far away, at $\theta = 90°$:** the formula of our estimate
+$$|E_\theta| = \frac{60\pi\,I\Delta\ell}{\lambda r} \quad (\theta = 90°)$$
 
 </div>
 </div>
 </div>
-</div>
 
-<div v-click="4" class="dcheck mt-2">
+<div v-click="4" class="dcheck mt-1">
 
 **Check:** $E_\theta / H_\phi = \eta_0 = 377\ \Omega$ and both are in phase. Far away this is the plane wave of Lecture 4.
 
@@ -269,13 +260,13 @@ $$|E_\theta| = \frac{120\pi}{4\pi}\cdot\frac{2\pi}{\lambda}\cdot\frac{I\Delta\el
 
 <!--
 Clock 0:07 to 0:12 (5 min).
-Line 1 is given. Check it with the class: close to the wire, kr is small and the second term gives I dl sin(theta) / (4 pi r squared), the field of a steady current (Biot and Savart). The first term is new and falls only as 1/r. The factor e^(-jkr) is the delay r/c. A short current element with a constant current is called a Hertzian dipole.
-On the board (5 min): lines 1 and 2 are on the slide. Write only the far-field part. Keep the term 1/r: H = k I dl / (4 pi r) at 90 degrees. Multiply by eta0 for E. Put in eta0 = 120 pi and k = 2 pi / lambda, and simplify to 60 pi I dl / (lambda r).
+The magnetic field of the element is given in the handout and on a slide after the closing slide, with the calculation of E from Ampère's law. A short current element with a constant current is called a Hertzian dipole.
+The figure (2 min): the picture always has the same size on the screen, but its edge is at a distance that the slider sets. The bars show the shares of the three terms at the white point. Each arrow is drawn relative to the largest field at its distance, because the field falls too quickly for one scale.
+Step 0: 1/r cubed is the static dipole, 1/r squared is the field of a steady current (Biot and Savart), and 1/r is new. The factor e^(-jkr) is the delay r/c.
+With the slider, let them find the distance at which the three terms are equal: r = 0.16 lambda, which is 1.6 m at 30 MHz. The test antenna at 3 m is not far beyond it (discussion in Lecture 4).
+On the board (3 min): write only the far-field part. Keep the term 1/r: H = k I dl / (4 pi r) at 90 degrees. Multiply by eta0 for E. Put in eta0 = 120 pi and k = 2 pi / lambda, and simplify to 60 pi I dl / (lambda r).
 Leave this formula on the board; the third part of the lecture uses it again.
-Do not differentiate every term on the board. Show where each power of 1/r comes from: every derivative of 1/r gives one more power.
-The first two terms are known: 1/r cubed is the static dipole, 1/r squared is the field of a steady current, 1/r is new.
-Line 3 is the important one. Let them find the numbers: eta0 is 120 pi and k is 2 pi over lambda.
-There is also a radial E, which falls as 1/r squared and faster.
+There is also a radial E, which falls as 1/r squared and faster. It is in the figure.
 -->
 
 ---
@@ -321,43 +312,38 @@ Section slide, a few seconds. In which direction a short wire radiates, and how 
 ---
 part: 2
 glow: left
-clicks: 1
+clicks: 2
 class: task
 ---
 
 # Experiment: orientation of a dipole
 
-<div class="mt-4">
-
-Two equal dipoles stand side by side, $1\ \text{m}$ apart. We rotate the transmitter until its axis points at the receiver.
-
-</div>
-
-<div class="grid grid-cols-[1fr_1.15fr] gap-12 mt-6 items-start">
+<div class="grid grid-cols-[500px_1fr] gap-8 mt-1 items-start">
+<Live9 name="turned" :step="$clicks" :height="318" alt="A transmitting dipole and a receiving dipole side by side, with a wave between them. After the clicks the transmitter turns, and a surface shows its power in each direction: a ring with no power along the axis. At 45 degrees the signal has fallen by 3 decibels. When the axis points at the receiver there is no signal." />
 <div>
-<div class="label">The received signal</div>
-<div class="mt-3">
+
+Two equal dipoles stand $1\ \text{m}$ apart. We turn the transmitter until its axis points at the receiver. **The received signal**
+
+<div class="mt-2">
 <Predict :mono="false" :options="['rises', 'stays the same', 'almost disappears']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
-</div>
-<div text-lg>
-<div class="try">
+<div v-click="1" class="mt-3">
 
-**Write down the change in dB**
-
-side by side: 0 dB
-
-rotated by 45°: ______ dB
-
-axis towards the receiver: ______ dB
+$\sin^2 45° = 0.5$, so $-3\ \text{dB}$.
 
 </div>
-<div v-click="1" class="mt-4" text-lg>
+<div v-click="2" class="mt-3">
 
-$\sin^2 45° = 0.5$, so $-3\ \text{dB}$. A dipole does not radiate **along its own axis**.
+A dipole does not radiate **along its own axis**.
 
 </div>
 </div>
+</div>
+
+<div class="try mt-1" text-base>
+
+**Write down:** &nbsp; side by side 0 dB &nbsp;&nbsp; turned by 45° _____ dB &nbsp;&nbsp; axis to the receiver _____ dB
+
 </div>
 
 <!--
@@ -365,6 +351,7 @@ Clock 0:14 to 0:19 (5 min).
 Poll first (1 min), then turn the transmitter in steps of 15 degrees while a student reads the numbers.
 Kit: NanoVNA as a two-port, sweep 400 to 550 MHz, marker at the resonance near 475 MHz; two 30 cm wire dipoles with ferrites on their cables, about 1 m above the bench.
 Expected: -3 to -4 dB at 45 degrees, -10 to -14 dB at 75 degrees, -20 dB or more end-on. Reflections from the walls fill part of the null.
+The clicks show the same turn in the figure, with the power in each direction. Follow the direction to the receiver: it first meets the thick part of the ring and at the end the hole.
 Then turn the receiver by 90 degrees about the line between them: the signal falls again, because the polarisations are crossed (Lecture 4).
 -->
 
@@ -413,10 +400,8 @@ clicks: 4
 
 # Radiation resistance and directivity
 
-<div class="grid grid-cols-[0.9fr_1.35fr] gap-8 mt-2 items-center">
-<div>
-<img :src="'figures/lecture9/pattern.svg'" class="fig" style="height: 225px" alt="Left: E-plane figure-eight sin^2(theta) pattern with 90-degree half-power beamwidth. Right: circular H-plane pattern.">
-</div>
+<div class="grid grid-cols-[440px_1fr] gap-8 mt-1 items-center">
+<Live9 name="average" :step="$clicks >= 3 ? 2 : Math.min(1, $clicks)" :height="350" alt="A short dipole. After the first click, half of a ring-shaped surface shows its power density in each direction: largest at right angles to the wire and zero along it. After the third click a sphere shows the same total power, equal in all directions. The ring reaches 1.5 times as far as the sphere." />
 <div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
@@ -465,6 +450,7 @@ $$R_r = \frac{2P_{\text{rad}}}{I^2} = 80\pi^2\!\left(\frac{\Delta\ell}{\lambda}\
 
 <!--
 Clock 0:20 to 0:23 (3 min).
+The figure: click 1 shows S in each direction, cut open so that the inside is visible. Click 3 adds a sphere with the same total power. The ring reaches 1.5 times as far: this is the directivity.
 The radiation resistance does not heat anything. It stands for the power that leaves the circuit as a wave.
 In this derivation I is a peak value, as in the handout and in the textbooks. For rms values the factor 2 in line 3 disappears, and P is simply I squared R.
 The integral of sin cubed from 0 to pi is 4/3, and eta0 is 120 pi.
@@ -582,29 +568,31 @@ Section slide, a few seconds. The same trace again, now with its return current.
 ---
 part: 3
 glow: right
-clicks: 1
+clicks: 2
 class: task
 ---
 
 # Fields of the signal and return currents
 
-<div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-4 items-center">
-<PairField :pair="$clicks >= 1" />
-<div text-lg>
+<div class="grid grid-cols-[500px_1fr] gap-8 mt-1 items-start">
+<Live9 name="pair" :step="$clicks + 1" :height="320" alt="The currents of a trace and of its return, with opposite directions, and the waves that they send to the antenna, drawn side by side. After the first click a third line shows the sum: with a distance of 1.6 millimetres it is 1000 times smaller than one wave. After the second click the distance is 5 metres, half a wavelength, and the sum is twice as large as one wave." />
+<div>
 
-The return current is also $10\ \text{mA}$. It flows $1.6\ \text{mm}$ below the trace, in the **opposite** direction.
+The return current is also $10\ \text{mA}$. It flows $1.6\ \text{mm}$ below the trace, in the **opposite** direction. **The field at the antenna**
 
-**The field at the antenna**
-
-<div class="mt-4">
+<div class="mt-2">
 <Predict :mono="false" :options="['doubles', 'stays the same', 'nearly vanishes']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
 </div>
-</div>
-</div>
-<div class="mt-4" text-lg>
+<div v-click="2" class="mt-3">
 
-**Measurement** with the dipoles: a metal sheet near the transmitter carries the opposite current.
-Transmitter alone ______ dB, with a sheet $1\ \text{cm}$ behind it ______ dB
+**Opposite currents do not always cancel.** Half a wavelength apart, their waves add.
+
+</div>
+</div>
+</div>
+<div class="try mt-1" text-base>
+
+**Measurement:** &nbsp; transmitting dipole alone _____ dB &nbsp;&nbsp; with a metal sheet $1\ \text{cm}$ behind it _____ dB
 
 </div>
 
@@ -612,7 +600,8 @@ Transmitter alone ______ dB, with a sheet $1\ \text{cm}$ behind it ______ dB
 Clock 0:29 to 0:32 (3 min).
 This explains how a board can meet the limit. Poll (1 min), measure (1 min), then click.
 Measurement: the two dipoles of the last experiment, side by side. Hold a sheet of kitchen foil on card, at least 40 x 40 cm, parallel to the transmitting dipole and 1 cm behind it. The current in the foil is the image current of Lecture 7: opposite, and 2 cm away. At 475 MHz the pair gives 2 sin(k x 1 cm) = 0.2, or 14 dB less for the same current. Expect more than 10 dB. The foil also changes the impedance of the dipole, so it accepts less power. Do not touch the dipole with the foil.
-Read the figure: on the left the two currents, on the right their fields at the antenna against time. After the click the third curve is the sum, drawn to scale.
+Read the figure: on the left the two currents, on the right their waves on the way to the antenna. The two waves are in the same place; they are drawn side by side. After the click the third line is the sum, drawn to scale.
+Second click: the distance grows to 5 m, half a wavelength at 30 MHz. The second wave is then half a period late, and the two add. Go back with the slider: at which distance is the sum as large as one wave? At one sixth of a wavelength, 1.7 m.
 The two fields do not cancel completely, because one current is 1.6 mm further from the antenna. The next slide calculates what is left.
 -->
 
@@ -895,6 +884,68 @@ chrome: false
 <!--
 Clock 0:49 to 0:50 (1 min).
 Leave this slide on the screen while students leave, and take questions here.
+-->
+
+---
+glow: left
+clicks: 4
+---
+
+# Derivation: fields of a Hertzian dipole
+
+<div class="grid grid-cols-[0.85fr_1.35fr] gap-8 mt-2 items-center">
+<div>
+<img :src="'figures/lecture9/dipole-geometry.svg'" class="fig" style="height: 235px" alt="Short current element I dl along z at the origin, with x towards the reader and y to the right. At the point P, at distance r and angle theta from z, E_theta points down and outwards, H_phi points away from the reader along a circle round z, and the Poynting vector S points radially outwards.">
+</div>
+<div class="deriv stack">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$H_\phi = \frac{jk I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr}\right)e^{-jkr}$$
+
+</div>
+<div class="dwhy">
+
+**1. Magnetic field, given:** the second term is Biot–Savart
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$E_\theta = \frac{j\eta_0 k I\Delta\ell\sin\theta}{4\pi r}\!\left(1 + \frac{1}{jkr} - \frac{1}{(kr)^2}\right)e^{-jkr}$$
+
+</div>
+<div class="dwhy">
+
+**2. Ampère’s law, $\vec{E} = \frac{1}{j\omega\varepsilon_0}\nabla\times\vec{H}$:** three terms
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$|E_\theta| = \frac{120\pi}{4\pi}\cdot\frac{2\pi}{\lambda}\cdot\frac{I\Delta\ell}{r} = \frac{60\pi\,I\Delta\ell}{\lambda r}$$
+
+</div>
+<div class="dwhy">
+
+**3. Far away, at $\theta = 90°$:** the formula of our estimate
+
+</div>
+</div>
+</div>
+</div>
+
+<div v-click="4" class="dcheck mt-2">
+
+**Check:** $E_\theta / H_\phi = \eta_0 = 377\ \Omega$ and both are in phase. Far away this is the plane wave of Lecture 4.
+
+</div>
+
+<!--
+Backup: every line, for a question or for revision.
+Line 1 is given. Check it: close to the wire, kr is small and the second term gives I dl sin(theta) / (4 pi r squared), the field of a steady current. Line 2: every derivative of 1/r gives one more power of 1/r, so E has three terms. Line 3: eta0 is 120 pi and k is 2 pi over lambda.
 -->
 
 ---

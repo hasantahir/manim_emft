@@ -133,33 +133,43 @@ Section slide, a few seconds. Antennas longer than the short wire of Lecture 9, 
 ---
 part: 1
 glow: left
+clicks: 2
 ---
 
 # The half-wave dipole
 
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<Live10 name="cable" :step="$clicks" :height="375" alt="A straight cable of 1 metre with its current, and beside it the power that it radiates in each direction. At 30 megahertz the cable is a tenth of a wavelength, and the pattern is a ring. At 150 megahertz it is half a wavelength: the current is largest in the middle and zero at the ends, and the ring is a little narrower. At 450 megahertz, 1.5 wavelengths, the pattern has several lobes in different directions." />
 <div>
-<img :src="'figures/lecture10/halfwave.svg'" class="fig" style="height: 192px" alt="Left: a half-wave dipole, fed at the centre. The current is largest at the feed and zero at the ends. Right: its power pattern has a half-power beamwidth of 78 degrees, compared with 90 degrees for a short dipole.">
+
+A cable of $1\ \text{m}$ in three cases.
+
+**$30\ \text{MHz}$:** short compared with the wavelength. $R_r = 2\ \Omega$. For the $15\ \text{cm}$ trace of Lecture 9 it was $0.18\ \Omega$.
+
+<div v-click="1" class="mt-4">
+
+**$150\ \text{MHz}$:** a **half-wave dipole**. The current is zero at the ends and largest in the middle.
+
+$$R_r = 73\ \Omega, \qquad D = 1.64$$
+
+The cable radiates efficiently.
+
 </div>
+<div v-click="2" class="mt-4">
 
-<div class="mt-4">
-
-| Antenna | Radiation resistance |
-|---|---|
-| Trace of $15\ \text{cm}$ at $30\ \text{MHz}$ (Lecture 9) | $0.18\ \Omega$ |
-| Half-wave dipole | $73\ \Omega$ |
+**$450\ \text{MHz}$:** the parts of the cable add in some directions and cancel in others.
 
 </div>
-
-<div class="mt-4">
-
-A cable of $1\ \text{m}$ is half a wavelength long at $150\ \text{MHz}$, where it can radiate efficiently.
-
+</div>
 </div>
 
 <!--
 Clock 0:02 to 0:04 (2 min).
+The slider sets the frequency. Compare the current on the left with the pattern on the right.
 The current is zero at the open ends, I0 cos kz. The fields of all short elements add up to cos(pi/2 cos theta) / sin theta. The integral is in the handout.
 Input impedance 73 + j42.5 ohm; a slightly shorter dipole, about 0.48 wavelengths, has no reactance. Directivity 1.64, or 2.15 dBi; a short dipole has 1.5.
+In the emissions test the antenna is moved up and down and the product is turned, because nobody knows the direction of the largest lobe.
+The current is a sinusoid (thin wire, fed in the middle); the radiation resistance is that at the feed.
 A cable is not designed as an antenna, but at some frequency it has the right length to be one.
 If time allows, show it on the network analyser: 1 cm less on each arm moves the minimum of S11 from about 475 to 510 MHz.
 -->
@@ -225,46 +235,27 @@ clicks: 3
 
 # Array of two elements
 
-<div class="mt-1">
+<div class="grid grid-cols-[540px_1fr] gap-8 mt-1 items-start">
+<Live10 name="array" :step="Math.min(2, $clicks)" :height="380" alt="Waves on a surface from one source: circles, and a gold circle for the power in each direction. With a second source half a wavelength away and equal phase, the waves add at right angles to the line of the sources and cancel along it. With a phase difference of 180 degrees it is the other way round." />
+<div class="math">
 
-Two equal elements, a distance $d$ apart. Their currents differ in phase by $\alpha$. **Find:** the total field far away.
+**One source:** the same power in all directions round it.
 
-</div>
+<div v-click="1" class="mt-3">
 
-<div class="deriv mt-1">
-<div v-click="1" class="dstep">
-<div class="dmath">
-
-$$E = E_0\!\left(\frac{e^{-jkR_1}}{R_1}\,e^{+j\alpha/2} + \frac{e^{-jkR_2}}{R_2}\,e^{-j\alpha/2}\right)$$
+**Two sources, $\lambda/2$ apart:** across the pair both waves arrive together. Twice the field, **four times** the power. Along the pair they cancel.
 
 </div>
-<div class="dwhy">
+<div v-click="2" class="mt-3">
 
-**1. Superposition** of the two far fields
-
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
-
-$$R_{1,2} \approx r \mp \frac{d}{2}\cos\theta$$
+**Opposite phase:** now they add along the pair.
 
 </div>
-<div class="dwhy">
-
-**2. Far away** the path difference matters only in the phase
-
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
+<div v-click="3" class="dcheck mt-3">
 
 $$E = E_{\text{single}} \times 2\cos\!\left(\frac{kd\cos\theta + \alpha}{2}\right)$$
 
-</div>
-<div class="dwhy">
-
-**3. Array factor:** between $0$ and $2$
+The **array factor:** from $0$ to $2$
 
 </div>
 </div>
@@ -272,10 +263,10 @@ $$E = E_{\text{single}} \times 2\cos\!\left(\frac{kd\cos\theta + \alpha}{2}\righ
 
 <!--
 Clock 0:05 to 0:08 (3 min).
-On the board (3 min): draw the two elements a distance d apart and two parallel rays at the angle theta. Mark the path difference d cos(theta). Lines 1 and 2 are on the slide. Write only line 3: the sum of the two exponentials is 2 cos. The full derivation is in the handout.
+The figure (1 min): the surface shows the field at one moment. The gold line shows the power in each direction, far away. Click 1: the second source appears. Ask where a receiver gets nothing: along the line of the pair, because one wave has half a wavelength further to go. Click 2: one current is reversed, and the pattern turns. The slider sets any phase in between: the beam moves without a movement of the antenna.
+On the board (2 min): draw the two elements a distance d apart and two parallel rays at the angle theta. Mark the path difference d cos(theta). Half of it, with half of alpha, is the phase of each element, and the sum of the two exponentials is 2 cos. Every line is on a slide after the closing slide.
 Then two checks at theta = 90 degrees: alpha = 0 gives 2, alpha = pi gives 0. The video on beam steering is after the closing slide.
-Stop at line 2. The difference between R1 and R2 is far too small to change the amplitude, but half a wavelength changes the sign of the field. That is why it stays in the phase.
-Line 3 is general: a pattern is the pattern of one element times the array factor.
+A pattern is the pattern of one element times the array factor.
 Ask: which alpha makes the two fields cancel when the elements are very close? Alpha equal to pi. That is the pair of currents from Lecture 9.
 -->
 
@@ -299,8 +290,8 @@ glow: right
 
 # Signal current, or differential mode
 
-<div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
-<CableModes />
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live10 name="signal" :step="1" :height="370" alt="Two wires of a cable with currents in opposite directions, and the waves that they send to the antenna. The two waves have opposite signs, and their sum is about 1600 times smaller than one of them." />
 <div>
 
 The signal goes out on one wire and returns on the other, $1\ \text{mm}$ away.
@@ -315,7 +306,7 @@ The second factor is $0.0006$ at $30\ \text{MHz}$.
 <!--
 Clock 0:08 to 0:10 (2 min).
 This is Lecture 9 again, with a cable instead of a trace: alpha is pi, and only the phase difference ks is left.
-Follow the dots: the two currents run in opposite directions.
+The two currents run in opposite directions, so their waves have opposite signs. The slider pulls the wires apart: even at 10 cm the sum is still 16 times smaller than one wave.
 -->
 
 ---
@@ -327,8 +318,8 @@ class: task
 
 # Common-mode current
 
-<div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
-<CableModes common :ask="$clicks < 1" />
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live10 name="common" :step="$clicks" :height="370" alt="Two wires of a cable with currents in the same direction. After the click the waves of the two wires are shown: they are equal, and their sum is twice as large as one of them." />
 <div>
 
 Now both wires carry current in the same direction. **Compared with one wire, the field at the antenna is**
@@ -349,7 +340,7 @@ $I_C$ is the **total** current. There is no small factor.
 
 <!--
 Clock 0:10 to 0:12 (2 min).
-Poll, then click. Now alpha is zero and the array factor is 2.
+Poll, then click. The waves of the two wires now have the same sign, and the distance between the wires does not matter. Now alpha is zero and the array factor is 2.
 Ask where this current returns. Not in the cable: it returns through the capacitance to the surroundings (displacement current, Lecture 2).
 A ferrite ring clamped round the cable measures the total current (Ampère, Lecture 2). It does not see the signal.
 Paul et al. write the formula with the current of one wire. Then the constant is twice as large.
@@ -777,10 +768,8 @@ clicks: 3
 
 # The Friis equation
 
-<div class="grid grid-cols-[0.95fr_1.3fr] gap-9 mt-2 items-center">
-<div>
-<img :src="'figures/lecture10/friis.svg'" class="fig" style="height: 205px" alt="A transmitting antenna with power P t and gain G t, and a receiving antenna at the distance r with gain G r and effective area A e.">
-</div>
+<div class="grid grid-cols-[520px_1fr] gap-8 mt-1 items-center">
+<Live10 name="link" :step="Math.min(2, $clicks)" :height="345" alt="A transmitter on the left sends its power through a growing square. At 5 metres the square has the size of the effective area of the receiving antenna. At 10 metres it is 4 times as large, and at 20 metres 16 times, but the antenna still takes only one small square of it. The received power falls from minus 44 to minus 56 dBm." />
 <div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
@@ -819,6 +808,7 @@ $$P_r = P_t + G_t + G_r - 20\log_{10}\frac{4\pi r}{\lambda}$$
 Clock 0:43 to 0:46 (3 min).
 The same equation gives the wanted signal of a radio and the interference from a transmitter.
 Without the matching network of Lecture 8, 38% of the power is reflected, which costs 2.1 dB more. The full equation has a factor 1 minus |Gamma| squared for each antenna.
+The figure: the same power passes through a larger and larger area, and the antenna always takes one square of the size A_e. The squares are not to scale. Move the slider from 10 to 20 m: a quarter of the power is left.
 Twice the distance costs 6 dB. Walls and people cost 3 to 20 dB more, so the free-space value is the best case.
 Try it: read the signal strength on a phone at 1, 2, 4 and 8 m from an access point.
 -->
@@ -941,6 +931,63 @@ glow: left
 Not part of the 50 minutes. The state of the investigation before this lecture. Show it at the start if the class needs a reminder.
 Review the three results.
 Since Lecture 9 the slot can also be neglected: the board gives only 19.5 dB microvolts per metre even without an enclosure, so 48 cannot come through a slot.
+-->
+
+---
+glow: left
+clicks: 3
+---
+
+# Derivation: array factor of two elements
+
+<div class="mt-1">
+
+Two equal elements, a distance $d$ apart. Their currents differ in phase by $\alpha$. **Find:** the total field far away.
+
+</div>
+
+<div class="deriv mt-1">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$E = E_0\!\left(\frac{e^{-jkR_1}}{R_1}\,e^{+j\alpha/2} + \frac{e^{-jkR_2}}{R_2}\,e^{-j\alpha/2}\right)$$
+
+</div>
+<div class="dwhy">
+
+**1. Superposition** of the two far fields
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$R_{1,2} \approx r \mp \frac{d}{2}\cos\theta$$
+
+</div>
+<div class="dwhy">
+
+**2. Far away** the path difference matters only in the phase
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$E = E_{\text{single}} \times 2\cos\!\left(\frac{kd\cos\theta + \alpha}{2}\right)$$
+
+</div>
+<div class="dwhy">
+
+**3. Array factor:** between $0$ and $2$
+
+</div>
+</div>
+</div>
+
+<!--
+Backup: every line, for a question or for revision.
+Line 2: the difference between R1 and R2 is far too small to change the amplitude, but half a wavelength changes the sign of the field. That is why it stays in the phase. Line 3: the sum of the two exponentials is 2 cos.
 -->
 
 ---

@@ -9,7 +9,7 @@ block: 5
 text: large
 parts: ['The Smith chart', 'Reading and moving', 'Matching networks']
 topics:
-  - ["circles of constant resistance and reactance", "mapping of the impedance plane"]
+  - ["mapping of the impedance plane", "circles of constant resistance and reactance"]
   - ["reading a load of 60 + j30 Ω", "effect of series and parallel components"]
   - ["two solutions for the antenna", "response at the harmonics", "impedance along a transmission line", "matching with a line and a stub", "design of a network that filters", "limit of the bandwidth"]
 board: "the circles of constant resistance, and the component values of the network."
@@ -41,7 +41,7 @@ chrome: false
 <!--
 OUTLINE (50 minutes). The example of this lecture is the 2.4 GHz radio of the product. Its antenna reflects 38 percent of the power, and we design a network of two components to match it.
 - 0:00 to 0:03  Learning outcomes, outline and introduction.
-- 0:03 to 0:09  Part 1, The Smith chart: Circles of constant resistance and reactance; mapping of the impedance plane.
+- 0:03 to 0:09  Part 1, The Smith chart: Mapping of the impedance plane; circles of constant resistance and reactance.
 - 0:09 to 0:19  Part 2, Reading and moving: Reading a load of 60 + j30 Ω; effect of series and parallel components.
 - 0:19 to 0:49  Part 3, Matching networks: Two solutions for the antenna; response at the harmonics; impedance along a transmission line; matching with a line and a stub; design of a network that filters; limit of the bandwidth.
 - 0:49 to 0:50  Next lecture, and questions.
@@ -143,18 +143,59 @@ Section slide, a few seconds. Where the circles come from, and what each region 
 ---
 part: 1
 glow: left
+clicks: 2
+---
+
+# Mapping of the impedance plane
+
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<Live8 name="sphere" :step="$clicks" :height="380" alt="The half-plane of all impedances with a positive resistance, with straight lines of constant resistance and reactance. After the first click the plane is folded onto a sphere, and infinity becomes one point at its top. After the second click the sphere turns by 90 degrees and becomes flat again: the straight lines are now the circles of the Smith chart. The short circuit is on the left, the matched load in the centre and the open circuit on the right." />
+<div class="math">
+
+$$z = \frac{Z}{Z_0} = r + jx, \qquad \Gamma = \frac{z - 1}{z + 1}$$
+
+All loads with $r \ge 0$ lie in a **half-plane that never ends**.
+
+<div v-click="1" class="mt-4">
+
+**Fold it onto a sphere:** infinity becomes one point.
+
+</div>
+<div v-click="2" class="mt-4">
+
+**Turn the sphere by $90°$** and look from the top: the half-plane fits into the circle $|\Gamma| = 1$.
+
+The colour is the share of the power that the load accepts, $1 - |\Gamma|^2$. The match is in the centre.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:03 to 0:05 (2 min).
+Give the handout with the chart out now.
+Step 0: a point in the half-plane is a load. The straight lines are constant r and constant x. A short circuit is at 0, a matched load at 1, and an open circuit is infinitely far away in every direction.
+Click 1: along the lines to the top of the sphere, every point of the plane gets a place on the sphere. The open circuit is now one point, like the short circuit.
+Click 2: the sphere turns, so that the matched load is at the bottom, and we look from the top. With the slider you can stop at any moment and follow one line.
+This is exactly the formula for Gamma. The map is conformal: angles do not change, so the two sets of circles still cross at right angles. Circles and lines on a sphere become circles or lines in the plane, so every curve on the chart is a circle.
+Upper half: inductive. Lower half: capacitive. A real part r above zero absorbs power, which means that the magnitude of Gamma is below 1.
+-->
+
+---
+part: 1
+glow: left
 clicks: 3
 ---
 
 # Circles of constant resistance and reactance
 
-<div class="mt-1">
+<div class="grid grid-cols-[410px_1fr] gap-9 mt-1 items-start">
+<Live8 name="sphere" :step="2" bare small :height="375" alt="The Smith chart with circles of constant resistance in blue, all through the right end of the chart, and arcs of constant reactance in white." />
+<div>
 
-Write $z = Z/Z_0 = r + jx$ and $\Gamma = u + jv$.
+Write $z = r + jx$ and $\Gamma = u + jv$.
 
-</div>
-
-<div class="deriv mt-1">
+<div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
@@ -193,43 +234,17 @@ $$\begin{aligned}\left(u - \tfrac{r}{1+r}\right)^2 + v^2 &= \left(\tfrac{1}{1+r}
 </div>
 </div>
 
+</div>
+</div>
+
 <!--
-Clock 0:03 to 0:08 (5 min).
-On the board (5 min): lines 1 and 2 are on the slide. Write line 3 for r in full: multiply out, collect the terms in u, divide by 1 + r and complete the square. Then draw the circle for r = 1: centre 0.5, radius 0.5.
+Clock 0:05 to 0:09 (4 min).
+On the board (4 min): lines 1 and 2 are on the slide. Write line 3 for r in full: multiply out, collect the terms in u, divide by 1 + r and complete the square. Then draw the circle for r = 1: centre 0.5, radius 0.5.
 The circles for x follow in the same way and are in the handout.
 The Smith chart is only a graph of the reflection coefficient, with the impedance written on it.
 Every step is in the handout, section 6.1.
 Check: the circle r = 1 has its centre at 0.5 and radius 0.5, so it passes through the centre of the chart. It is the one that we use for matching.
 Reading: Paul et al. Ch. 4, sections 4.4 and 4.5.
--->
-
----
-layout: video
-part: 1
-video: /videos/part5/P5-42-MobiusMap.mp4
-vtitle: Mapping of the z-plane to the Smith chart
----
-
-# Mapping of the impedance plane
-
-::right::
-
-<div class="label">In the video</div>
-
-The half-plane $r \ge 0$ bends into the circle $|\Gamma| = 1$. The lines still cross at **$90°$**.
-
-<div class="label" mt-4>Three reference points</div>
-
-- **Left:** short circuit
-- **Centre:** matched
-- **Right:** open circuit
-
-**Upper half:** inductive. **Lower half:** capacitive.
-
-<!--
-Clock 0:08 to 0:09 (1 min).
-Give the handout with the chart out now. Play once without talking. The map is conformal: angles do not change, so the two sets of circles cross at right angles.
-A real part r above zero absorbs power, which means that the magnitude of Gamma is below 1.
 -->
 
 ---
@@ -509,15 +524,13 @@ Reading: Sevgi (2017) sections 4.8 and 10.7.4.
 ---
 part: 3
 glow: right
-clicks: 1
+clicks: 2
 ---
 
 # Impedance along a transmission line
 
-<div class="grid grid-cols-[1.12fr_1fr] gap-8 mt-2 items-center">
-<div>
-<img :src="'figures/lecture8/line-rotation.svg'" class="fig" style="width: 470px" alt="A Smith chart with a dashed circle of constant reflection coefficient 0.62. The antenna, 20 plus j40 ohm, is at the top of the circle. Moving clockwise along the circle, towards the transmitter, the point reaches 213 ohm on the real axis after 9 mm of trace and 25 minus j50 ohm after 17 mm, a quarter wavelength.">
-</div>
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live8 name="line" :step="$clicks" :height="375" alt="A Smith chart stands across a line from the transmitter to the antenna and can be moved along the line. The reflection coefficient is an arrow on the chart. As the chart moves away from the antenna, the arrow turns clockwise and its tip draws a helix round the line. After 9 millimetres the impedance is 213 ohms, and after 34 millimetres, half a wavelength, it is 20 plus j40 ohms again." />
 <div>
 
 The wave travels to the antenna **and back**, so its phase changes by $2\beta d$. The magnitude of $\Gamma$ does not change.
@@ -530,13 +543,19 @@ The wave travels to the antenna **and back**, so its phase changes by $2\beta d$
 The antenna looks like $213\ \Omega$ after $9\ \text{mm}$ of trace. Place the network **at the antenna**.
 
 </div>
+<div v-click="2" class="mt-4">
+
+After $34\ \text{mm}$, half a wavelength, it looks like $20 + j40\ \Omega$ **again**.
+
+</div>
 </div>
 </div>
 
 <!--
 Clock 0:30 to 0:32 (2 min).
 A longer line changes the phase of the reflection, not its size. The next slide uses this for a match without components.
-Follow the arrow with a finger. Clockwise is towards the transmitter. The full circle is half a wavelength, 34 mm of trace here.
+The chart stands across the line, and we look from the transmitter to the antenna. Move it with the slider: the arrow turns, and its length stays the same. The tip draws a helix. Clockwise is towards the transmitter. The full circle is half a wavelength, 34 mm of trace here.
+Physical meaning: at 9 mm the incident and the reflected voltage are in phase, so the voltage is large, the current is small, and the ratio is 213 ohm.
 Numbers: the wavelength on the board is about 68 mm (a 50 ohm trace is wide, with an effective permittivity of about 3.3). The antenna is at 97 degrees on the chart. 97/720 of 68 mm is 9.2 mm, and there the point is on the real axis at 50 x 4.27 = 213 ohm.
 Quarter-wave transformer: a line of impedance sqrt(Z1 Z2) matches Z1 to Z2. From 213 ohm to 50 ohm it needs 103 ohm.
 Measurement: a network analyser at the end of a cable sees the turned impedance. Calibrate at the connector of the antenna.
