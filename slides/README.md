@@ -48,7 +48,7 @@ After a change of timing, run `python3 scripts/lecture-times.py`: it checks the 
 ## University theme
 
 The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, soft glow, blurred reveals, gradient bar and lecture map.
-Its colours, font, logo and wording follow the University.
+Its colours, font and wording follow the University.
 
 * **Colours**: four palette colours per deck, tinted where needed: University Blue for text, the cover and the
   closing slide, light yellow for half of the glow, and one dark and one light colour for the course block, chosen by
@@ -58,13 +58,17 @@ Its colours, font, logo and wording follow the University.
 * **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
   `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
   recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
-* **Logo**: official boxed artwork on the cover.
+* **Logo**: the course site and this repository are public and not on a University server, so they do not contain the University logo.
+  Only a copy for the University's own servers may have it. Put `UoG_logo_boxed.svg` in `public/assets/` (git ignores it):
+  `build-moodle.py` then puts it on the cover, and `VITE_UOG_LOGO=1` does the same for `npm run dev:l1` and `npm run export:l1`.
+  `build-site.sh` always leaves it out.
 * **Text size**: `text: large` in the headmatter sets body text to about 18 pt on a 13.33 inch slide. Use it when a
   deck is rebuilt; older decks need shorter text first. Slides for home study (`class: exam`) keep the normal size.
 * **Gauge**: `node scripts/gauge.mjs dist/lecture6` runs axe-core (WCAG 2.2 A and AA) on every slide and counts titles,
   alt texts, words, text size, figures, motion, steps and student tasks. It counts; a person must still judge.
 * **Language**: `python3 scripts/house-style.py` applies the University language guide to titles and labels.
-* **Moodle**: `python3 scripts/build-moodle.py lecture2` makes one self-contained zip.
+* **Moodle**: `make moodle` packs the whole course (see "The course on Moodle"); `python3 scripts/build-moodle.py lecture2`
+  makes one self-contained zip of a deck.
 
 ## Layout
 
@@ -96,6 +100,36 @@ Its colours, font, logo and wording follow the University.
 * `layouts/`, `components/`, `style.css`, `uno.config.ts`, `setup/`, `global-bottom.vue`,
   `brocade/`, `scripts/`: shared theme, auto-pausing
   `Video.vue`, and PDF/UA + WCAG AA verification scripts.
+
+## The course on Moodle
+
+`make moodle` builds everything that the students need and packs it as Moodle course backups in `dist/moodle/`:
+
+* `sessions/06-lecture6.mbz` and so on: one backup for each session, to share the course lecture by lecture.
+* `ENG3023-course.mbz`: all 16 sessions, one section for each, and the formula sheet, reading guide and Smith chart under "General".
+  The sessions arrive hidden: **Show** on a section shares it. Hide sections 1 to 16 before the restore if the course has them already.
+* `files/06-lecture6/` and so on: the same items as zips and PDFs, to add or replace one by hand. Upload a zip to a "File"
+  resource, unzip it, and set `index.html` as the main file.
+
+**To put a backup into a course**: More → Course reuse → Restore, upload the `.mbz`, choose "Restore into this course" and
+"Merge the backup course into this course", and continue to the end. Merging deletes nothing. The items go into the section with
+the same number; a section that has a name keeps it. A second restore adds every item a second time, so delete the old items of a
+session before you restore a new version of it.
+
+**Offline use**: each session has a folder that students download ("Lecture 6 for offline use"). It holds the slides PDF, the handout
+without answers, the videos, and the interactive slides as one HTML file that opens from the disk without the internet
+(`scripts/build-offline.mjs`). That file needs a computer: the Files app of an iPad does not run it. It works because the script puts
+every figure, style and font inside the page and joins the modules into one script. For a new component:
+
+* Write each path in full (`figures/lecture6/slot.svg`) in the `src` of an `<img>`, or pass it through `asset()`.
+* Do not use `fetch`, web workers, or a script or font from a web address.
+
+The handouts with answers and the worked solutions of Tutorials 1 and 2 are hidden from students until the lecturer shows them. Speaker
+notes, board notes, third-party clips and the two revision decks are left out. `python3 scripts/build-moodle-course.py lecture6` packs only the
+sessions that you name; `--reuse` packs the decks as they were last built.
+
+The format is that of a Moodle 4.5 backup without users, tested by restoring it into Moodle 4.5.17 and 5.2.6. The live
+notebooks load Python from cdn.jsdelivr.net, wasm.marimo.app and files.pythonhosted.org.
 
 ## Videos on the course site
 

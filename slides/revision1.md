@@ -31,7 +31,7 @@ chrome: false
 
 <div class="cv-sub">Exam-style practice across Blocks 1, 2, 4, and 6 (EMC, Maxwell, BVPs and Antennas)</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> | hasan.abbas@glasgow.ac.uk · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> | hasan.abbas@glasgow.ac.uk · James Watt School of Engineering, University of Glasgow</div>
 
 <!--
 Revision Session 1 (50 minutes). Fills every course block not covered by Tutorial 1 (Block 3) and Tutorial 2 (Block 5).

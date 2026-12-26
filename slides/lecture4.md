@@ -37,7 +37,7 @@ chrome: false
 
 <div class="cv-sub">Lecture 4: Plane waves in lossless media</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering, University of Glasgow<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the power that a product radiates when its field is exactly at the limit.

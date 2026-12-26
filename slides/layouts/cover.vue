@@ -1,14 +1,17 @@
 <script setup lang="ts">
-// Title slide: University Blue lit from below, the University logo, and an optional line figure for the
-// lecture. In the cover slide's frontmatter:  figure: figures/lecture6/cover.svg
+// Title slide: University Blue lit from below, and an optional line figure for the lecture.
+// In the cover slide's frontmatter:  figure: figures/lecture6/cover.svg
+// The University logo is only for copies on the University's own servers (Moodle): it is off unless
+// the deck is built with VITE_UOG_LOGO=1. See "Logo" in README.md.
 import { asset } from '../utils/asset'
 
 defineProps<{ figure?: string }>()
+const logo = import.meta.env.VITE_UOG_LOGO === '1'
 </script>
 
 <template>
   <div class="slidev-layout lec-dark cover-layout">
-    <img :src="asset('/assets/UoG_logo_boxed.svg')" class="cover-logo" alt="University of Glasgow">
+    <img v-if="logo" :src="asset('/assets/UoG_logo_boxed.svg')" class="cover-logo" alt="University of Glasgow">
     <div class="cover-body" :class="{ narrow: figure }">
       <slot />
     </div>

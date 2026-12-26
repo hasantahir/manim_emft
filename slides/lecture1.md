@@ -38,7 +38,7 @@ chrome: false
 
 <div class="cv-sub">Lecture 1: Introduction to EMC</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering, University of Glasgow<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). One example product is introduced today and used in every lecture. Today we calculate how a 10 MHz clock produces a field at 30 MHz.

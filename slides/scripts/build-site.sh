@@ -10,6 +10,9 @@ cd "$(dirname "$0")/.."
 DECKS="lecture1 lecture2 lecture3 lecture4 lecture5 lecture6 tutorial1 lecture7 tutorial3 lecture8 tutorial2 lecture9 lecture10 tutorial4 tutorial5 tutorial6"
 mkdir -p dist
 
+# The site is not on a University server, so it must not show the University logo.
+export VITE_UOG_LOGO=0
+
 # Live notebooks embedded in L4-L8, T1 and T2. The site keeps one copy in dist/notebooks/
 # (about 40 MB) for all decks; without marimo the slides show their still images.
 rm -rf dist/notebooks
@@ -43,6 +46,7 @@ for d in $DECKS; do
   rm -rf "dist/$d/notebooks/assets" "dist/$d/notebooks/public"
   rm -f "dist/$d"/notebooks/*.html
   rm -rf "dist/$d/videos/external"
+  rm -f "dist/$d"/assets/UoG_*
   find "dist/$d/videos" -name '*.mp4' -delete
   python3 scripts/prune_media.py "dist/$d"
 done
@@ -54,7 +58,7 @@ if [ -d public/handouts ]; then
 fi
 if [ -d public/assets ]; then
   mkdir -p dist/assets
-  cp public/assets/brocade-pattern.png public/assets/UoG_keyline_clear.svg public/assets/motif-block*.png dist/assets/
+  cp public/assets/brocade-pattern.png public/assets/motif-block*.png dist/assets/
 fi
 
 echo "Built course portal in slides/dist/"

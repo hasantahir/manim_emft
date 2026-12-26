@@ -37,7 +37,7 @@ chrome: false
 
 <div class="cv-sub">Lecture 2: Maxwell's equations in integral form</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering, University of Glasgow<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the voltage that the motor lead induces in the sensor lead.
