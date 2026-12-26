@@ -24,6 +24,8 @@ export interface Figure {
 
 export const TAU = 2 * Math.PI
 export type P3 = [number, number, number]
+/** The gold for large areas: on a dark slide the gold of the lines is too bright for them. */
+export const calm = (c: Palette) => c.ink === '#FFFFFF' ? c.plus : c.current
 export const plate = (w: number, h: number, cx = 0): Tile => ({ cx, shape: 'rect', w, h, color: 'e', grid: 1, gain: 0, field: () => [0, 0], probes: [] })
 
 export const unit = (v: number, u: string) => `${v >= 9.95 ? v.toFixed(0) : v.toFixed(1).replace('.0', '')} ${u}`
@@ -59,6 +61,11 @@ export function kit(s: Stage) {
     balls(n: number, colour: string, r: number, shadow = true) {
       const o = add(new T.InstancedMesh(new T.SphereGeometry(1, 12, 9), mat(colour, { emissive: colour, emissiveIntensity: 0.2 }), n), shadow)
       return { set(i: number, x: number, y: number, z: number, k = 1) { o.setMatrixAt(i, M.makeScale(r * k, r * k, r * k).setPosition(x, y, z)) }, done() { o.instanceMatrix.needsUpdate = true } }
+    },
+    /** Many upright bars of one colour: a bar chart, or small parts. `z` is the height of the foot. */
+    bars(n: number, colour: string, shadow = true) {
+      const o = add(new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mat(colour), n), shadow)
+      return { mesh: o, set(i: number, x: number, y: number, z: number, w: number, d: number, h: number) { o.setMatrixAt(i, h > 0.001 && w > 0 ? M.makeScale(w, d, h).setPosition(x, y, z + h / 2) : M.makeScale(0, 0, 0)) }, done() { o.instanceMatrix.needsUpdate = true } }
     },
     box(w: number, h: number, d: number, colour: string, x: number, y: number, z: number) { const b = add(new T.Mesh(new T.BoxGeometry(w, h, d), mat(colour))); b.position.set(x, y, z); return b },
     disc(r: number, colour: string, opacity: number, z = 0.016) { const b = add(new T.Mesh(new T.CylinderGeometry(r, r, 0.03, 72), mat(colour, { transparent: true, opacity })), false); b.rotation.x = Math.PI / 2; b.position.z = z; return b },

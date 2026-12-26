@@ -655,10 +655,12 @@ clicks: 4
 
 # Calculated field inside the aluminium wall
 
-<div v-if="$nav.isPrintMode || $clicks < 4" class="mt-4">
+<UntilClick :at="4">
+<div class="mt-4">
 <WallWave :clicks="$clicks" />
 </div>
-<div v-else class="grid grid-cols-[600px_1fr] gap-8 mt-1 items-center">
+<template #live>
+<div class="grid grid-cols-[600px_1fr] gap-8 mt-1 items-center">
 <Live5 name="skin" :step="3" :print="3" :height="375" alt="The current in 1 millimetre of aluminium at a frequency that the slider sets, from 50 Hz to 30 MHz, with the skin depth and the part of the field that is left at the back." />
 <div text-lg>
 
@@ -668,6 +670,8 @@ Move the slider until $1\%$ is left at the back.
 
 </div>
 </div>
+</template>
+</UntilClick>
 
 <!--
 Clock 0:44 to 0:48 (4 min).
