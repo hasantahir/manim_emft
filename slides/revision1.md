@@ -7,7 +7,6 @@ info: |
   coaxial Laplace, images, finite differences, common-mode cable radiation, and arrays).
   Hasan T Abbas, University of Glasgow.
 block: 2
-lectureTag: 'ENG3023 · Revision 1'
 parts: ['Spectra and Maxwell', 'BVPs and images', 'Antennas and cables']
 highlighter: shiki
 colorSchema: auto
@@ -41,8 +40,6 @@ Students work through 7 structured problems in pairs, revealing each derivation 
 ---
 glow: left
 ---
-
-<div class="eyebrow">Reference</div>
 
 # Core relations for today's problems
 
@@ -81,7 +78,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Problem 1 · Block 1 (crosstalk and spectra) · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 1 · In pairs, about 5 minutes</div>
 
 # Parallel PCB traces carrying a 40 MHz clock
 
@@ -130,7 +127,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Problem 2 · Block 2 (Ampère's law and coaxial shielding) · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 2 · In pairs, about 4 minutes</div>
 
 # Magnetic field inside and outside a coaxial cable
 
@@ -179,7 +176,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Problem 3 · Block 2 (Faraday induction) · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 3 · In pairs, about 5 minutes</div>
 
 # Switching inverter bus next to a control loop
 
@@ -228,7 +225,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Problem 4 · Block 4 (Laplace's equation) · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 4 · In pairs, about 5 minutes</div>
 
 # Capacitance and peak stress in a PTFE coaxial cable
 
@@ -277,7 +274,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Problem 5 · Block 4 (finite differences and images) · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 5 · In pairs, about 4 minutes</div>
 
 # Grid relaxation and PCB return-current width
 
@@ -326,7 +323,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Problem 6 · Block 6 (common-mode cable radiation) · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 6 · In pairs, about 5 minutes</div>
 
 # Sizing a clamp-on ferrite for a 150 MHz cable
 
@@ -375,7 +372,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Problem 7 · Block 6 (two-element array) · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 7 · In pairs, about 5 minutes</div>
 
 # Steering a half-wavelength two-element array
 
@@ -422,8 +419,6 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Exam preparation</div>
-
 # Checks for every problem
 
 <div class="steps mt-4">
@@ -444,8 +439,6 @@ Close Revision 1 and remind students that Revision 2 walks through a complete mo
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Revision 1</div>
 
 <h1 class="cv-title">End of Revision 1</h1>
 

@@ -8,7 +8,6 @@ info: |
   can and cannot find. The boards are real KiCad 10 files (eng3023/pcb).
   Hasan T Abbas, University of Glasgow.
 block: 6
-lectureTag: 'ENG3023 · Tutorial 5'
 parts: ['Circuit boards', 'The ground plane', 'Automatic checks', 'Chips']
 topics:
   - ["parts of a circuit board", "the return current and its loop", "Problem 1: emission of the three boards"]
@@ -56,8 +55,6 @@ If time runs short, leave out the shielding slide. The calculations behind the p
 ---
 glow: right
 ---
-
-<div class="eyebrow">Introduction</div>
 
 # One circuit, three boards
 
@@ -119,8 +116,6 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Circuit boards</div>
-
 # Parts of a circuit board
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-8 mt-2 items-center">
@@ -151,8 +146,6 @@ A one-layer board has no ground plane: 0 V is just another track. A four-layer b
 part: 1
 glow: right
 ---
-
-<div class="eyebrow">Circuit boards</div>
 
 # The return current
 
@@ -187,7 +180,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Circuit boards · Poll, about 1 minute</div>
+<div class="task-note">Poll, about 1 minute</div>
 
 # Loop area and radiation
 
@@ -223,8 +216,6 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Circuit boards</div>
-
 # Fields around a track
 
 <div class="mt-12">
@@ -259,7 +250,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Circuit boards · Problem 1 · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 1 · In pairs, about 5 minutes</div>
 
 # Emission of the three boards
 
@@ -322,8 +313,6 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">The ground plane</div>
-
 # A gap in the ground plane
 
 <div class="relative mt-1" style="height: 285px">
@@ -366,7 +355,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The ground plane · Problem 2 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 2 · In pairs, about 4 minutes</div>
 
 # A supply that crosses the clock track
 
@@ -415,8 +404,6 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Automatic checks</div>
-
 # The design rule check
 
 <div class="mt-5 text-lg">Boards are drawn in a design tool such as KiCad or Altium. The tool checks the drawing against a list of rules, much as a word processor checks spelling.</div>
@@ -446,7 +433,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Automatic checks · Problem 3 · In pairs, about 3 minutes</div>
+<div class="task-note">Problem 3 · In pairs, about 3 minutes</div>
 
 # Three faults in a layout
 
@@ -484,7 +471,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Automatic checks · Poll, about 1 minute</div>
+<div class="task-note">Poll, about 1 minute</div>
 
 # Limits of the check
 
@@ -518,8 +505,6 @@ Clock 0:41 to 0:43. This is a real result: KiCad 10.0.9 gives no errors and no w
 part: 3
 glow: left
 ---
-
-<div class="eyebrow">Automatic checks</div>
 
 # A rule for the return path
 
@@ -569,8 +554,6 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Chips</div>
-
 # A capacitor beside each chip
 
 <div class="mt-3">
@@ -601,8 +584,6 @@ For a student who wants numbers: a chip that draws 50 mA more within 1 ns sees a
 part: 4
 glow: left
 ---
-
-<div class="eyebrow">Chips</div>
 
 # Shielding on a board
 
@@ -637,8 +618,6 @@ glow: right
 ---
 
 <!-- genai -->
-
-<div class="eyebrow">Further work with AI</div>
 
 # Explaining the return current
 
@@ -676,8 +655,6 @@ part: 4
 glow: left
 ---
 
-<div class="eyebrow">Summary</div>
-
 # Four questions for any board
 
 <div class="flex flex-col gap-4 mt-6">
@@ -713,8 +690,6 @@ Clock 0:49 to 0:50. Return to the opening question: the chips and the current we
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Tutorial 5</div>
 
 <h1 class="cv-title">End of Tutorial 5</h1>
 

@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 4
 text: large
-lectureTag: 'ENG3023 · Lecture 7'
 parts: ['Boundary conditions', "Laplace's equation and images", 'Finite regions']
 topics:
   - ["tangential and normal fields", "surface current on a metal"]
@@ -57,8 +56,6 @@ Two parts have no single answer: the discussion of one or two ground planes, and
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -83,8 +80,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -98,7 +93,7 @@ glow: right
 class: task
 ---
 
-<div class="eyebrow">Introduction · On your own, 1 minute</div>
+<div class="task-note">On your own, 1 minute</div>
 
 # Exercise: return current in a ground plane
 
@@ -146,8 +141,6 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Boundary conditions</div>
-
 # Boundary conditions for tangential and normal fields
 
 <img :src="'figures/lecture7/pillbox.svg'" class="fig mt-1" style="height: 165px" alt="An interface between medium 1 and medium 2 with surface charge rho_s. The normal points from medium 2 to medium 1. A Gaussian pillbox and a thin rectangular loop enclose a part of the surface, and their height delta h shrinks to zero.">
@@ -189,8 +182,6 @@ Section slide, a few seconds. How to replace a metal plane by an image, and wher
 part: 2
 glow: left
 ---
-
-<div class="eyebrow">Laplace's equation and images</div>
 
 # Poisson's and Laplace's equations
 
@@ -241,8 +232,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Laplace's equation and images</div>
-
 # The method of images
 
 <img :src="'figures/lecture7/images.svg'" class="fig mt-2" style="height: 225px" alt="Left: field lines from a charge +q end at right angles on a grounded plane, whose colour shows the induced charge, largest directly below q. Right: the plane is replaced by an image charge -q, and the field lines above the plane are identical.">
@@ -281,8 +270,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Laplace's equation and images · Poll</div>
-
 # Images of charges and currents
 
 ::right::
@@ -315,8 +302,6 @@ part: 2
 glow: right
 clicks: 3
 ---
-
-<div class="eyebrow">Laplace's equation and images · On the board</div>
 
 # Return current density
 
@@ -381,7 +366,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Laplace's equation and images · On your own, 2 minutes</div>
+<div class="task-note">On your own, 2 minutes</div>
 
 # Exercise: width of the return current
 
@@ -425,8 +410,6 @@ part: 2
 glow: right
 clicks: 3
 ---
-
-<div class="eyebrow">Laplace's equation and images</div>
 
 # Slot in a ground plane
 
@@ -472,7 +455,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Laplace’s equation and images · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: one ground plane or two
 
@@ -518,8 +501,6 @@ part: 2
 glow: right
 clicks: 1
 ---
-
-<div class="eyebrow">Laplace’s equation and images · Discussion</div>
 
 # Two currents in one ground plane
 
@@ -570,7 +551,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Laplace’s equation and images · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: placing the parts of a board
 
@@ -620,8 +601,6 @@ part: 2
 glow: right
 clicks: 2
 ---
-
-<div class="eyebrow">Laplace’s equation and images</div>
 
 # Comparison of designs
 
@@ -678,8 +657,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Finite regions · Poll</div>
 
 # Experiment: potential on a resistive sheet
 
@@ -740,8 +717,6 @@ part: 3
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Finite regions · On the board</div>
 
 # Finite-difference method
 
@@ -810,7 +785,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Finite regions · On your own, 1 minute</div>
+<div class="task-note">On your own, 1 minute</div>
 
 # Exercise: a grid with one point
 
@@ -849,8 +824,6 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Lecture 7</div>
-
 # Summary
 
 <div class="answer">
@@ -882,8 +855,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 7</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 8: Does an antenna accept all the power sent to it?</div>
@@ -900,8 +871,6 @@ The board also carries a 2.4 GHz radio, and its antenna radiates only part of th
 glow: left
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Emission paths of the enclosure
 
 <Routes class="mt-5" :states="['out', 'unlikely', 'now', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Lectures 7 and 9', 'Lecture 10']" />
@@ -915,8 +884,6 @@ Then one point that students found unclear last time, if there is one.
 ---
 glow: right
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Dielectric and conducting boundaries
 
@@ -973,8 +940,6 @@ video: /videos/part4/P4-36-LaplaceRelaxation.mp4
 vtitle: Iterative solution on a finite-difference grid
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Iterative solution
 
 ::right::
@@ -1003,7 +968,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
+<div class="task-note">Exam practice, Section A, 8 marks</div>
 
 # Review question: boundaries
 
@@ -1062,7 +1027,7 @@ clicks: 4
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Worked example · 10 minutes at home</div>
+<div class="task-note">10 minutes at home</div>
 
 # Capacitance of a coaxial cable
 
@@ -1129,8 +1094,6 @@ part: 3
 glow: bottom
 glowOpacity: 0
 ---
-
-<div class="eyebrow">Backup · Live notebook</div>
 
 # Potential in a shielded channel
 

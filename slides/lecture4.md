@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 3
 text: large
-lectureTag: 'ENG3023 · Lecture 4'
 parts: ['The wave equation', 'Plane waves', 'Impedance and power']
 topics:
   - ["coupling of E and H", "derivation of the wave equation and the wave speed"]
@@ -55,8 +54,6 @@ If time runs short, shorten the comparison of designs. The table and all derivat
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -81,8 +78,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -96,8 +91,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Introduction · Poll</div>
 
 # Radiated power at the emissions limit
 
@@ -144,8 +137,6 @@ video: /videos/part3/P3-20-LeapfrogWave-Blender.mp4
 vtitle: Coupling of E and H in a wave
 ---
 
-<div class="eyebrow">The wave equation</div>
-
 # Coupling of E and H
 
 ::right::
@@ -169,8 +160,6 @@ part: 1
 glow: right
 clicks: 5
 ---
-
-<div class="eyebrow">The wave equation · Derivation without sources or losses · On the board</div>
 
 # Derivation of the wave equation
 
@@ -265,8 +254,6 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Plane waves</div>
-
 # The uniform plane wave
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-9 mt-3 items-center">
@@ -298,8 +285,6 @@ part: 2
 glow: right
 clicks: 4
 ---
-
-<div class="eyebrow">Plane waves · Derivation</div>
 
 # Transverse fields and the travelling-wave solution
 
@@ -366,8 +351,6 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Plane waves</div>
-
 # Wave speed and wavelength in a dielectric
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
@@ -400,8 +383,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Plane waves · Poll</div>
 
 # Experiment: polarisation and a wire grid
 
@@ -463,8 +444,6 @@ part: 3
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Impedance and power · On the board</div>
 
 # Intrinsic impedance
 
@@ -535,8 +514,6 @@ video: /videos/part3/P3-24-PoyntingVector-Blender.mp4
 vtitle: The Poynting vector
 ---
 
-<div class="eyebrow">Impedance and power</div>
-
 # The Poynting vector
 
 ::right::
@@ -565,7 +542,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Impedance and power · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Exercise: power at the emissions limit
 
@@ -607,7 +584,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Impedance and power · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: the beginning of the far field
 
@@ -661,8 +638,6 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Impedance and power · Discussion</div>
-
 # Error of the far-field formula
 
 <div class="grid grid-cols-[1fr_1.35fr] gap-11 mt-3 items-start">
@@ -712,7 +687,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Impedance and power · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: a coated window for phone signals
 
@@ -762,8 +737,6 @@ part: 3
 glow: right
 clicks: 2
 ---
-
-<div class="eyebrow">Impedance and power</div>
 
 # Comparison of designs
 
@@ -819,8 +792,6 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Lecture 4</div>
-
 # Summary
 
 <div class="answer">
@@ -851,8 +822,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 4</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 5: Does an aluminium wall stop every field?</div>
@@ -868,8 +837,6 @@ Leave this slide on the screen while students leave, and take questions here.
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Exercise: wave speed in free space
 
@@ -902,8 +869,6 @@ The exact value is 299 792.458 km/s. One constant comes from forces between curr
 glow: right
 clicks: 3
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Worked example: field of a Wi-Fi router at 3 m
 
@@ -959,8 +924,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Directions of E, H and propagation
 
 <div class="mt-4">
@@ -1000,7 +963,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
+<div class="task-note">Exam practice, Section A, 8 marks</div>
 
 # Review question: plane wave
 
@@ -1057,8 +1020,6 @@ part: 3
 glow: bottom
 glowOpacity: 0
 ---
-
-<div class="eyebrow">Backup · Live notebook</div>
 
 # Pulse at a dielectric boundary
 

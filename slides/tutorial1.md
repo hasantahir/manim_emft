@@ -6,7 +6,6 @@ info: |
   lossless and lossy media, skin depth, reflection and shielding effectiveness.
   Hasan T Abbas, University of Glasgow.
 block: 3
-lectureTag: 'ENG3023 · Tutorial 1'
 parts: ['Lossless media', 'Lossy media', 'Reflection', 'Shielding']
 topics:
   - ["Problem 1: board and chip materials at 1 GHz", "Problem 2: phasor and time-domain forms", "Problem 3: a backward wave in Teflon"]
@@ -49,8 +48,6 @@ Close, 0:48 to 0:50.
 ---
 glow: right
 ---
-
-<div class="eyebrow">Reference</div>
 
 # Equations for this tutorial
 
@@ -105,7 +102,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Lossless media · Problem 1 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 1 · In pairs, about 4 minutes</div>
 
 # Board and chip materials at 1 GHz
 
@@ -144,7 +141,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Lossless media · Problem 2 · In pairs, about 3 minutes</div>
+<div class="task-note">Problem 2 · In pairs, about 3 minutes</div>
 
 # Phasor and time-domain forms
 
@@ -181,7 +178,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Lossless media · Problem 3 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 3 · In pairs, about 4 minutes</div>
 
 # A backward wave in Teflon
 
@@ -233,7 +230,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Lossy media · Problem 4 · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 4 · In pairs, about 5 minutes</div>
 
 # Copper and seawater at 1 MHz
 
@@ -277,7 +274,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Lossy media · Problem 5 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 5 · In pairs, about 4 minutes</div>
 
 # Aluminium wall at three frequencies
 
@@ -318,7 +315,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Lossy media · Problem 6 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 6 · In pairs, about 4 minutes</div>
 
 # Water at 3 GHz
 
@@ -374,7 +371,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Reflection · Problem 7 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 7 · In pairs, about 4 minutes</div>
 
 # 1 MHz wave on seawater
 
@@ -427,7 +424,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Shielding · Problem 8 · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 8 · In pairs, about 5 minutes</div>
 
 # An aluminium enclosure
 
@@ -471,7 +468,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Shielding · Problem 9 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 9 · In pairs, about 4 minutes</div>
 
 # Enclosure with a ventilation slot
 
@@ -511,8 +508,6 @@ glow: bottom
 glowOpacity: 0
 ---
 
-<div class="eyebrow">After the tutorial · Live notebook</div>
-
 # Shielding of a sheet with a slot
 
 <Notebook name="l6_shielding_budget" params="t=1000&slot=100&f=1e9" poster="l6_shielding_budget-t1" title="Shielding budget for the aluminium enclosure" />
@@ -526,8 +521,6 @@ Click into the notebook to use it; PageDown/PageUp still change slides, Escape r
 part: 4
 glow: right
 ---
-
-<div class="eyebrow">Summary</div>
 
 # Problem-solving checklist
 
@@ -550,8 +543,6 @@ Clock 0:48 to 0:50.
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Tutorial 1</div>
 
 <h1 class="cv-title">End of Tutorial 1</h1>
 

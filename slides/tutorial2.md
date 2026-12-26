@@ -6,7 +6,6 @@ info: |
   designing L-network, quarter-wave and stub matches.
   Hasan T Abbas, University of Glasgow.
 block: 5
-lectureTag: 'ENG3023 · Tutorial 2'
 parts: ['Reading the chart', 'Shunt first', 'Series first', 'Other matches']
 topics:
   - ["Problem 1: a capacitive load", "Problem 2: a dipole on a 50 Ω cable"]
@@ -50,8 +49,6 @@ Close, 0:48 to 0:50.
 glow: right
 ---
 
-<div class="eyebrow">Reference</div>
-
 # Smith chart rules for this tutorial
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-8 mt-2 items-center">
@@ -94,7 +91,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Reading the chart · Problem 1 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 1 · In pairs, about 4 minutes</div>
 
 # A capacitive load
 
@@ -132,7 +129,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Reading the chart · Problem 2 · In pairs, about 3 minutes</div>
+<div class="task-note">Problem 2 · In pairs, about 3 minutes</div>
 
 # A dipole on a 50 Ω cable
 
@@ -181,8 +178,6 @@ video: /videos/part5/P5-50-TutorialMatch.mp4
 vtitle: Tutorial example worked on the chart
 ---
 
-<div class="eyebrow">Shunt first</div>
-
 # Matching $60 + j30\ \Omega$ at 1 GHz
 
 ::right::
@@ -206,7 +201,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Shunt first · Problem 3 · In pairs, about 8 minutes</div>
+<div class="task-note">Problem 3 · In pairs, about 8 minutes</div>
 
 # Both solutions for $60 + j30\ \Omega$
 
@@ -247,8 +242,6 @@ glow: bottom
 glowOpacity: 0
 ---
 
-<div class="eyebrow">After the tutorial · Live notebook</div>
-
 # Matching on the Smith chart
 
 <Notebook name="l8_smith_match" params="R=60&X=30" poster="l8_smith_match-t2" title="Smith chart L-network for 60 + j30 ohm" />
@@ -278,7 +271,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Series first · Problem 4 · In pairs, about 8 minutes</div>
+<div class="task-note">Problem 4 · In pairs, about 8 minutes</div>
 
 # A small antenna at 2.4 GHz
 
@@ -333,7 +326,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Other matches · Problem 5 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 5 · In pairs, about 4 minutes</div>
 
 # A quarter-wave transformer
 
@@ -371,7 +364,7 @@ clicks: 2
 class: task
 ---
 
-<div class="eyebrow">Other matches · Problem 6 · In pairs, about 8 minutes, then a measurement</div>
+<div class="task-note">Problem 6 · In pairs, about 8 minutes, then a measurement</div>
 
 # A line and a stub from two cables
 
@@ -419,8 +412,6 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Summary</div>
-
 # Problem-solving checklist
 
 <div class="steps mt-4">
@@ -442,8 +433,6 @@ Clock 0:48 to 0:50.
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Tutorial 2</div>
 
 <h1 class="cv-title">End of Tutorial 2</h1>
 

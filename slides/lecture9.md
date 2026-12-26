@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 6
 text: large
-lectureTag: 'ENG3023 · Lecture 9'
 parts: ['Radiation from a current', 'Pattern and power', 'Radiation from the board']
 topics:
   - ["radiation from a changing current", "fields of a Hertzian dipole", "field lines"]
@@ -56,8 +55,6 @@ Two parts have no single answer: the discussion of an antenna that nobody can ex
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -81,8 +78,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -96,8 +91,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Introduction · Poll</div>
 
 # Field of a trace at 3 m
 
@@ -130,7 +123,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Introduction · In pairs, 2 minutes</div>
+<div class="task-note">In pairs, 2 minutes</div>
 
 # Exercise: field of a single trace
 
@@ -188,8 +181,6 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Radiation from a current</div>
-
 # Radiation from a changing current
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-4 items-center">
@@ -223,8 +214,6 @@ part: 1
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Radiation from a current · On the board</div>
 
 # Fields of a Hertzian dipole
 
@@ -297,8 +286,6 @@ vtitle: Field lines of an oscillating dipole, in 3D
 loop: true
 ---
 
-<div class="eyebrow">Radiation from a current</div>
-
 # Field lines of a dipole
 
 ::right::
@@ -337,8 +324,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Pattern and power · Poll</div>
 
 # Experiment: orientation of a dipole
 
@@ -388,8 +373,6 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Pattern and power</div>
-
 # Power through a closed surface
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-9 mt-4 items-center">
@@ -427,8 +410,6 @@ part: 2
 glow: right
 clicks: 4
 ---
-
-<div class="eyebrow">Pattern and power</div>
 
 # Radiation resistance and directivity
 
@@ -499,7 +480,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Pattern and power · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: an antenna that nobody can explain
 
@@ -545,8 +526,6 @@ part: 2
 glow: right
 clicks: 1
 ---
-
-<div class="eyebrow">Pattern and power · Discussion</div>
 
 # Checks for a design made by a program
 
@@ -607,8 +586,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Radiation from the board · Poll</div>
-
 # Fields of the signal and return currents
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-4 items-center">
@@ -644,8 +621,6 @@ part: 3
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Radiation from the board · On the board</div>
 
 # Field of the signal and return pair
 
@@ -715,7 +690,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Radiation from the board · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: 20 dB less from one trace
 
@@ -766,8 +741,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Radiation from the board</div>
-
 # Comparison of designs
 
 <div class="rows-ten mt-3">
@@ -810,7 +783,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Radiation from the board · On your own, 1 minute</div>
+<div class="task-note">On your own, 1 minute</div>
 
 # Exercise: antenna factor
 
@@ -862,8 +835,6 @@ glow: right
 clicks: 5
 ---
 
-<div class="eyebrow">Radiation from the board</div>
-
 # Emission paths after this lecture
 
 <Routes class="mt-4" step :clicks="$clicks" :states="['out', 'unlikely', 'out', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', '28 dB below the measurement', 'Lecture 10']" />
@@ -884,8 +855,6 @@ Ask students to compare a cable with the trace of today: which quantities in the
 part: 3
 glow: left
 ---
-
-<div class="eyebrow">Lecture 9</div>
 
 # Summary
 
@@ -917,8 +886,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 9</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 10: Is the signal current the main source of cable radiation?</div>
@@ -936,8 +903,6 @@ part: 2
 video: /videos/part6/P6-55-RadiationPattern-Blender.mp4
 vtitle: 3D toroidal radiation pattern of a dipole
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Radiation pattern of a short dipole
 
@@ -960,8 +925,6 @@ Play once without talking. Then ask where the demonstration measured on this sha
 glow: left
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Emission paths of the enclosure
 
 <Routes class="mt-5" :states="['out', 'unlikely', 'now', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Signal and return, 1.6 mm apart', 'Lecture 10']" />
@@ -977,8 +940,6 @@ Then one point that students found unclear last time, if there is one.
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Exercise: near field and far field
 
@@ -1029,7 +990,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
+<div class="task-note">Exam practice, Section A, 8 marks</div>
 
 # Review question: Hertzian dipole
 
@@ -1085,8 +1046,6 @@ Not part of the 50 minutes. For students to do after the lecture.
 part: 3
 glow: left
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Antennas in an emissions laboratory
 

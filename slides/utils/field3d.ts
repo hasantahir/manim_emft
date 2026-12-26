@@ -65,11 +65,11 @@ export const DARK: Palette = { e: '#FF7F7C', h: '#7FBAFF', f: '#8FD3D6', ink: '#
 
 const SPEED = 1.5                 // tile units per second for |F| = 1
 
-export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view: { tilt?: number, head?: number, fov?: number }, colours: Palette) {
+export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view: { tilt?: number, head?: number, fov?: number }, colours: Palette, light = false) {
   const T: typeof THREE_NS = await import('three')
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true })
+  const renderer = new T.WebGLRenderer({ canvas, antialias: !light, alpha: true })
   renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = T.PCFSoftShadowMap
+  renderer.shadowMap.type = T.PCFShadowMap
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(view.fov ?? 20, 1, 0.1, 300)
   camera.up.set(0, 0, 1)
@@ -77,7 +77,8 @@ export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view:
   const sun = new T.DirectionalLight(0xFFFFFF, 1.9)
   sun.position.set(-7, -5, 14)
   sun.castShadow = true
-  sun.shadow.mapSize.set(2048, 2048)
+  const phone = light || matchMedia('(pointer: coarse)').matches
+  sun.shadow.mapSize.setScalar(phone ? 1024 : 2048)
   const half = Math.max(...tiles.map(t => Math.abs(t.cx) + t.w / 2)) + 1
   Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 40 })
   sun.shadow.radius = 4
@@ -283,7 +284,9 @@ export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view:
   function frame() {
     const w = canvas.clientWidth, h = canvas.clientHeight
     if (!w || !h) return
-    renderer.setPixelRatio(Math.min(3, (window.devicePixelRatio || 1) * Math.max(1, canvas.getBoundingClientRect().width / w)))
+    // As many pixels as the screen shows: a slide on a phone is much smaller than its 980 px.
+    const shown = canvas.getBoundingClientRect().width / w || 1
+    renderer.setPixelRatio(Math.max(1, Math.min(light ? 1 : phone ? 2 : 3, (window.devicePixelRatio || 1) * shown)))
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.clearViewOffset()

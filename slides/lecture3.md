@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 2
 text: large
-lectureTag: 'ENG3023 · Lecture 3'
 parts: ['Limits of circuit theory', 'Divergence and curl', 'Phasors and materials']
 topics:
   - ["Kirchhoff's voltage law from Faraday's law", "impedance of a ground trace", "design of a quieter ground", "two voltmeters on the same two points"]
@@ -56,8 +55,6 @@ If time runs short, leave out the slide on components; it is also in the handout
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -81,8 +78,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -96,8 +91,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Introduction · Poll</div>
 
 # Voltage along a board trace
 
@@ -144,8 +137,6 @@ part: 1
 glow: left
 clicks: 3
 ---
-
-<div class="eyebrow">Limits of circuit theory · On the board</div>
 
 # Kirchhoff's voltage law from Faraday's law
 
@@ -214,7 +205,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Limits of circuit theory · In pairs, 2 minutes</div>
+<div class="task-note">In pairs, 2 minutes</div>
 
 # Exercise: impedance of a ground trace
 
@@ -256,7 +247,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Limits of circuit theory · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: a quieter ground connection
 
@@ -306,8 +297,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Limits of circuit theory</div>
-
 # Comparison of designs
 
 <div class="rows-ten mt-3">
@@ -356,8 +345,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Limits of circuit theory · Poll</div>
-
 # Experiment: two voltmeters on the same two points
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-10 mt-4 items-center">
@@ -395,7 +382,7 @@ glow: right
 class: task
 ---
 
-<div class="eyebrow">Limits of circuit theory · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: Kirchhoff's voltage law and the two meters
 
@@ -429,8 +416,6 @@ part: 1
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">Limits of circuit theory · Discussion</div>
 
 # Two descriptions with the same prediction
 
@@ -501,8 +486,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Divergence and curl · Poll</div>
-
 # Small boxes in an electric field
 
 <div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
@@ -539,23 +522,23 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Divergence and curl</div>
-
 # Divergence
 
 <div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
 <FieldProbe scene="divergence" drag :reveal="$clicks >= 1" :height="368" alt="The same electric field with one box that can be moved. The plate is divided into many small squares, each coloured by the net outflow of a small box at that place. The coloured squares form two discs: yellow where the charge is positive and purple where it is negative. Everywhere else the net outflow is zero." />
 <div text-lg>
 
-The number is the **net outflow per unit volume**. For a box that shrinks to a point, it is the divergence.
+The number is the **net outflow per unit volume**. At a point, this is the **divergence**.
 
 <div v-click="1">
 
-**Many small boxes** make a map, and it is the map of the charge:
+Many small boxes give a map of the charge:
 
 $$\nabla\cdot\vec{D} = \rho_v$$
 
-For $\vec{B}$ every box gives zero, so $\nabla\cdot\vec{B} = 0$.
+For $\vec{B}$ every box gives zero:
+
+$$\nabla\cdot\vec{B} = 0$$
 
 </div>
 
@@ -584,8 +567,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Divergence and curl · Poll</div>
-
 # Small wheels in a magnetic field
 
 <div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
@@ -594,13 +575,13 @@ class: task
 
 The dots now move with $\vec{H}$. Each wheel is fixed at its centre.
 
-**Which wheels turn?** Compare the arrows on both sides of each wheel.
+**Which wheels turn?**
 
-<Predict class="mt-2" :mono="false" :options="['1 and 2', '1 and 3', 'All three']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+<Predict class="mt-3" :mono="false" :options="['1 and 2', '1 and 3', 'All three']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 
-<div v-click="1" class="ans mt-2">
+<div v-click="1" class="ans mt-4">
 
-A wheel turns only where there is **current**. The lines may be curved or straight.
+A wheel turns only where there is **current**.
 
 </div>
 </div>
@@ -608,8 +589,8 @@ A wheel turns only where there is **current**. The lines may be curved or straig
 
 <!--
 Clock 0:34 to 0:36 (2 min).
-Poll by show of hands. The current is not drawn. Most students choose 1 and 2, because the lines are curved there.
-Click: the conductors appear, and wheels 1 and 3 turn.
+Poll by show of hands. The current is not drawn. As a hint: compare the arrows on both sides of each wheel. Most students choose 1 and 2, because the lines are curved there.
+Click: the conductors appear, and wheels 1 and 3 turn. The lines may be curved or straight: only the current matters.
 Wheel 2: the field on its inner side is stronger, but it acts over a shorter part of the rim. The two effects cancel exactly when the field falls as 1/r.
 Wheel 3: all arrows point to the left, but the ones further from the middle are longer, so they push harder.
 Wheels 1 and 3 turn at the same speed, because the current density is the same.
@@ -623,15 +604,13 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Divergence and curl</div>
-
 # Curl
 
 <div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
 <CurlScan :scan="$clicks >= 1" alt="The magnetic field of a wire with current, and a small paddle wheel that crosses the wire from left to right. It turns only while it is inside the wire." />
 <div text-lg>
 
-The speed of the wheel shows the **circulation per unit area**. At a point, this is the curl.
+The speed of the wheel shows the **circulation per unit area**. At a point, this is the **curl**.
 
 <div v-click="1">
 
@@ -639,13 +618,11 @@ It is constant in the wire, and zero outside:
 
 $$\nabla\times\vec{H} = \vec{J}$$
 
-A changing $\vec{D}$ adds $\partial\vec{D}/\partial t$ to $\vec{J}$.
-
 </div>
 
 <div class="lab mt-4">
 
-**In practice:** a current clamp measures this circulation. It reads zero if the wire passes outside it.
+**In practice:** a current clamp measures this circulation.
 
 </div>
 </div>
@@ -658,7 +635,8 @@ Click: the wheel crosses the wire, and the graph below is drawn at the same time
 Compare the two curves. H is largest at the edge of the wire. The curl is not: it has the same value in the whole wire, and it equals the current density.
 The slope at the edge of the wire comes from the size of the wheel. A smaller wheel gives a sharper edge.
 The curl is a vector along the axis of the wheel, by the right-hand rule. Anticlockwise, seen from the side of the arrow, is positive.
-If a clamp meter is available: put it round one wire of a circuit, move it so that the wire is not in its centre, and then take the wire out. The reading stays the same, and then falls to zero.
+In general the right side is J plus the rate of change of D, as in the Ampere-Maxwell law of Lecture 2. It returns on the slide with the four laws.
+A current clamp measures the circulation of H, so it reads zero if the wire passes outside it. If a clamp meter is available: put it round one wire of a circuit, move it so that the wire is not in its centre, and then take the wire out. The reading stays the same, and then falls to zero.
 -->
 
 ---
@@ -667,8 +645,6 @@ glow: left
 clicks: 1
 ---
 
-<div class="eyebrow">Divergence and curl</div>
-
 # Divergence and curl in components
 
 <FieldProbe scene="partials" reveal :height="196" alt="Four small plates with simple fields. First: the arrows to the right grow with x, and flow leaves a box on the left and right. Second: the arrows up grow with y, and flow leaves the box at the front and back. Third: the arrows up grow with x, and a wheel turns anticlockwise. Fourth: the arrows to the right grow with y, and the wheel turns clockwise." />
@@ -676,7 +652,7 @@ clicks: 1
 <div class="four steps mt-1">
 <div>
 
-$\dfrac{\partial F_x}{\partial x} > 0$
+$\partial F_x/\partial x > 0$
 
 One step right: more flow to the right.
 
@@ -685,7 +661,7 @@ One step right: more flow to the right.
 </div>
 <div>
 
-$\dfrac{\partial F_y}{\partial y} > 0$
+$\partial F_y/\partial y > 0$
 
 One step up: more flow up.
 
@@ -694,7 +670,7 @@ One step up: more flow up.
 </div>
 <div>
 
-$\dfrac{\partial F_y}{\partial x} > 0$
+$\partial F_y/\partial x > 0$
 
 One step right: more flow up.
 
@@ -703,7 +679,7 @@ One step right: more flow up.
 </div>
 <div>
 
-$\dfrac{\partial F_x}{\partial y} > 0$
+$\partial F_x/\partial y > 0$
 
 One step up: more flow to the right.
 
@@ -733,8 +709,6 @@ part: 2
 glow: right
 clicks: 4
 ---
-
-<div class="eyebrow">Divergence and curl</div>
 
 # Faraday's law from a loop to a point
 
@@ -787,8 +761,6 @@ part: 2
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">Divergence and curl</div>
 
 # Maxwell's equations in point form
 
@@ -860,8 +832,6 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Phasors and materials</div>
-
 # Phasors for time-harmonic fields
 
 <img :src="'figures/lecture3/phasor.svg'" class="fig" style="height: 225px" alt="Left: phasor F-tilde rotating anticlockwise in the complex plane at angular frequency omega with projection on the real axis. Right: corresponding cosine waveform F(t) = F_m cos(omega t + phi).">
@@ -897,8 +867,6 @@ part: 3
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Phasors and materials · On the board</div>
 
 # Conduction and displacement current
 
@@ -967,8 +935,6 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Lecture 3</div>
-
 # Summary
 
 <div class="answer">
@@ -999,8 +965,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 3</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 4: Is a large power needed to exceed the emissions limit?</div>
@@ -1016,8 +980,6 @@ Leave this slide on the screen while students leave, and take questions here.
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Parasitic inductance of a capacitor
 
@@ -1053,8 +1015,6 @@ At 30 MHz our circuit diagram is valid only if we add the inductances that it le
 ---
 glow: left
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Definitions of divergence and curl
 
@@ -1107,8 +1067,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Stokes' theorem and the divergence theorem
 
 <div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-3 items-center">
@@ -1144,8 +1102,6 @@ Reading: Paul et al. App. A, pp. 683 to 692.
 glow: left
 clicks: 3
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # From the integral form to the point form
 
@@ -1206,8 +1162,6 @@ video: /videos/part2/P2-15-Curl.mp4
 vtitle: Curl as local circulation
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Curl of the field of a wire
 
 ::right::
@@ -1229,8 +1183,6 @@ Play once without talking. Curved field lines do not automatically mean a curl t
 glow: right
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Exercise: Maxwell's equations in point form
 
@@ -1272,8 +1224,6 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Exercise: classification of materials at 30 MHz
 
 <div class="mt-5">
@@ -1308,8 +1258,6 @@ The model of a constant sigma does not really hold at 6e17 Hz. The point is only
 glow: right
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Experiment: curl of H outside a wire
 
@@ -1363,7 +1311,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
+<div class="task-note">Exam practice, Section A, 8 marks</div>
 
 # Review question: loss tangent
 

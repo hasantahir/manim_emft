@@ -8,7 +8,6 @@ info: |
   Based on Di Vruno et al. (A&A 676, A75, 2023) and Bassa et al. (A&A, 2024).
   Hasan T Abbas, University of Glasgow.
 block: 6
-lectureTag: 'ENG3023 · Tutorial 6'
 parts: ['The source', 'The distance', 'The sum', 'The rules']
 topics:
   - ["unintended radiation from satellites", "Problem 1: clock frequency from the harmonics", "a cable as an antenna"]
@@ -55,8 +54,6 @@ Sources: Di Vruno et al. 2023, https://arxiv.org/abs/2307.02316; Bassa et al. 20
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Published observation: satellites in a protected band
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-5 items-start">
@@ -87,8 +84,6 @@ Grigg et al. 2025: 76 million images, 112,534 detections. In the worst datasets 
 ---
 glow: left
 ---
-
-<div class="eyebrow">Introduction</div>
 
 # Radio astronomy at 150 MHz
 
@@ -121,8 +116,6 @@ The wave is drawn with the true stretch of 9.4 times (redshift 8.4, about 600 mi
 ---
 glow: right
 ---
-
-<div class="eyebrow">Reference</div>
 
 # Rules for levels in decibels
 
@@ -190,8 +183,6 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">The source</div>
-
 # Unintended radiation from satellites
 
 <img :src="'figures/tutorial6/observed-lines.svg'" class="fig mt-1" style="height: 185px" alt="Frequency axis from 110 to 190 megahertz. Narrow lines were seen at 125, 135, 143.05, 150 and 175 megahertz, over broadband emission from 110 to 188 megahertz. The band from 150.05 to 153 megahertz is protected for radio astronomy.">
@@ -221,7 +212,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The source · Problem 1 · In pairs, about 3 minutes</div>
+<div class="task-note">Problem 1 · In pairs, about 3 minutes</div>
 
 # Clock frequency from the harmonics
 
@@ -260,8 +251,6 @@ video: /videos/tutorial6/T6-1-SatelliteCable-Blender.mp4
 vtitle: A cable on a satellite radiates at 150 MHz
 ---
 
-<div class="eyebrow">The source</div>
-
 # Radiation from a half-wavelength cable
 
 ::right::
@@ -298,7 +287,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The distance · Problem 2 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 2 · In pairs, about 4 minutes</div>
 
 # Field of one satellite at the telescope
 
@@ -359,8 +348,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The sum · Poll</div>
-
 # Total level of 4,408 satellites
 
 <div class="say small" mt-4 mr-32>
@@ -391,8 +378,6 @@ video: /videos/tutorial6/T6-2-ConstellationSum-Blender.mp4
 vtitle: The noise of 4,408 satellites adds up at a telescope
 ---
 
-<div class="eyebrow">The sum</div>
-
 # Sum over the satellites in view
 
 ::right::
@@ -413,8 +398,6 @@ Clock 0:20 to 0:21. The Earth, the orbits and the horizon are to scale; the sate
 part: 3
 glow: right
 ---
-
-<div class="eyebrow">The sum</div>
 
 # Satellites above the horizon
 
@@ -445,7 +428,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The sum · Problem 3 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 3 · In pairs, about 4 minutes</div>
 
 # Limit for each satellite
 
@@ -494,8 +477,6 @@ video: /videos/tutorial6/T6-3-BeamCrossing-Blender.mp4
 vtitle: Satellites cross the main beam of a radio telescope
 ---
 
-<div class="eyebrow">The sum</div>
-
 # Satellites in the main beam
 
 ::right::
@@ -520,8 +501,6 @@ video: /videos/tutorial6/T6-4-DataLoss-Blender.mp4
 vtitle: What satellites leave in a telescope's data
 ---
 
-<div class="eyebrow">The sum</div>
-
 # Effect on the averaged data
 
 ::right::
@@ -542,8 +521,6 @@ Clock 0:30 to 0:32. Simulated data, not a measurement. The noise of an average f
 part: 3
 glow: right
 ---
-
-<div class="eyebrow">The sum</div>
 
 # Effect on a radio image
 
@@ -590,8 +567,6 @@ part: 4
 glow: left
 ---
 
-<div class="eyebrow">The rules</div>
-
 # Emission rules and their purpose
 
 <div class="compact mt-5">
@@ -630,7 +605,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Discussion in pairs, about 5 minutes</div>
+<div class="task-note">Discussion in pairs, about 5 minutes</div>
 
 # Remedies at the source, path and receptor
 
@@ -673,8 +648,6 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">The rules</div>
-
 # Satellites in optical images
 
 <img :src="'figures/tutorial6/after-optical.webp'" class="fig mt-1" style="height: 262px" alt="Three simulated telescope images of stars and galaxies, 3.5 degrees wide. First: no satellites. Second: four bright straight trails cross the image. Third: the trails and the pixels beside them are masked, and 86 percent of the image is left.">
@@ -702,8 +675,6 @@ glow: left
 ---
 
 <!-- genai -->
-
-<div class="eyebrow">Further work with AI</div>
 
 # Script for the level of a constellation
 
@@ -739,8 +710,6 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Summary</div>
-
 # Summary
 
 <div class="steps mt-4">
@@ -762,8 +731,6 @@ Clock 0:45 to 0:50. Back to the problem: the satellites' electronics radiate at 
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Tutorial 6</div>
 
 <h1 class="cv-title">End of Tutorial 6</h1>
 

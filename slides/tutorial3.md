@@ -7,7 +7,6 @@ info: |
   difference of the cavity field across its two pads. Based on Molavi et al., arXiv:2609.22442.
   Hasan T Abbas, University of Glasgow.
 block: 4
-lectureTag: 'ENG3023 · Tutorial 3'
 parts: ['Cavity resonance', 'Differential coupling', 'Coupling map', 'Coupling strength']
 topics:
   - ["Problem 1: resonances of the empty box", "Problem 2: resonance of the box with a chip"]
@@ -53,8 +52,6 @@ Source: R. Molavi et al., "Extracting Electromagnetic Bare Mode Couplings in Lar
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Superconducting quantum processor in a metal box
 
 <div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
@@ -82,8 +79,6 @@ Clock 0:00 to 0:03. Source, coupling path, receptor from Lecture 1: one qubit is
 ---
 glow: left
 ---
-
-<div class="eyebrow">Reference</div>
 
 # Equations for this tutorial
 
@@ -138,8 +133,6 @@ video: /videos/tutorial3/T3-1-BoxMode.mp4
 vtitle: The lowest resonance of the package
 ---
 
-<div class="eyebrow">Cavity resonance</div>
-
 # Lowest resonance of the package
 
 ::right::
@@ -163,7 +156,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Cavity resonance · Problem 1 · In pairs, about 3 minutes</div>
+<div class="task-note">Problem 1 · In pairs, about 3 minutes</div>
 
 # Resonances of the empty box
 
@@ -204,7 +197,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Cavity resonance · Problem 2 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 2 · In pairs, about 4 minutes</div>
 
 # Resonance of the box with a chip
 
@@ -258,8 +251,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Differential coupling · Poll</div>
-
 # Position of a qubit in the box
 
 <div class="say small" mt-4 mr-32>
@@ -290,8 +281,6 @@ video: /videos/tutorial3/T3-2-DifferentialPickup.mp4
 vtitle: Two pads pick up the difference of the mode field
 ---
 
-<div class="eyebrow">Differential coupling</div>
-
 # Voltage between the two pads
 
 ::right::
@@ -317,7 +306,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Differential coupling · Problem 3 · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 3 · In pairs, about 5 minutes</div>
 
 # From the field to the coupling
 
@@ -371,8 +360,6 @@ video: /videos/tutorial3/T3-3-CouplingMap.mp4
 vtitle: Coupling map across the 10 by 10 qubit array
 ---
 
-<div class="eyebrow">Coupling map</div>
-
 # Coupling across the qubit array
 
 ::right::
@@ -398,7 +385,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Coupling map · Problem 4 · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 4 · In pairs, about 5 minutes</div>
 
 # Comparison with the full simulation
 
@@ -454,8 +441,6 @@ video: /videos/tutorial3/T3-4-AvoidedCrossing.mp4
 vtitle: Avoided crossing of the qubit and the box mode
 ---
 
-<div class="eyebrow">Coupling strength</div>
-
 # Avoided crossing of two resonators
 
 ::right::
@@ -479,7 +464,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Coupling strength · Problem 5 · In pairs, about 3 minutes</div>
+<div class="task-note">Problem 5 · In pairs, about 3 minutes</div>
 
 # Coupling from the avoided crossing
 
@@ -517,8 +502,6 @@ part: 4
 glow: right
 clicks: 2
 ---
-
-<div class="eyebrow">Discussion</div>
 
 # Assumptions of the published model
 
@@ -565,8 +548,6 @@ glow: left
 
 <!-- genai -->
 
-<div class="eyebrow">Further work with AI</div>
-
 # Script for the coupling map
 
 <div class="say small" mt-3>Have AI write a short script that computes and plots the coupling of every qubit in the array.</div>
@@ -601,8 +582,6 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Summary</div>
-
 # Summary
 
 <div class="steps mt-4">
@@ -624,8 +603,6 @@ Clock 0:46 to 0:50. Back to the problem: the shield couples every qubit because 
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Tutorial 3</div>
 
 <h1 class="cv-title">End of Tutorial 3</h1>
 

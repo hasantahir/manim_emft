@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 5
 text: large
-lectureTag: 'ENG3023 · Lecture 8'
 parts: ['The Smith chart', 'Reading and moving', 'Matching networks']
 topics:
   - ["circles of constant resistance and reactance", "mapping of the impedance plane"]
@@ -55,8 +54,6 @@ Two parts have no single answer: the design of a network that also filters, and 
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -81,8 +78,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -97,7 +92,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Introduction · On your own, 1 minute</div>
+<div class="task-note">On your own, 1 minute</div>
 
 # Exercise: reflected power at the antenna
 
@@ -150,8 +145,6 @@ part: 1
 glow: left
 clicks: 3
 ---
-
-<div class="eyebrow">The Smith chart · Derivation · On the board</div>
 
 # Circles of constant resistance and reactance
 
@@ -217,8 +210,6 @@ video: /videos/part5/P5-42-MobiusMap.mp4
 vtitle: Mapping of the z-plane to the Smith chart
 ---
 
-<div class="eyebrow">The Smith chart</div>
-
 # Mapping of the impedance plane
 
 ::right::
@@ -259,8 +250,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Reading and moving</div>
-
 # Reading the chart: a load of 60 + j30 Ω
 
 <div class="grid grid-cols-[1fr_1.15fr] gap-9 mt-3 items-center">
@@ -297,8 +286,6 @@ glow: left
 clicks: 2
 class: task
 ---
-
-<div class="eyebrow">Reading and moving · Poll · 10 MHz</div>
 
 # Experiment: capacitor in parallel with a resistor
 
@@ -337,8 +324,6 @@ Optional start: a 1 m open cable from 1 to 100 MHz makes one clockwise turn.
 part: 2
 glow: right
 ---
-
-<div class="eyebrow">Reading and moving</div>
 
 # Effect of series and parallel components
 
@@ -384,8 +369,6 @@ part: 3
 glow: left
 clicks: 3
 ---
-
-<div class="eyebrow">Matching networks · On the board</div>
 
 # Matching network: first solution
 
@@ -448,7 +431,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Matching networks · In pairs, 2 minutes</div>
+<div class="task-note">In pairs, 2 minutes</div>
 
 # Exercise: second solution
 
@@ -490,8 +473,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Matching networks</div>
-
 # Response of the two networks at the harmonics
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
@@ -531,8 +512,6 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Matching networks</div>
-
 # Impedance along a transmission line
 
 <div class="grid grid-cols-[1.12fr_1fr] gap-8 mt-2 items-center">
@@ -568,8 +547,6 @@ part: 3
 glow: right
 clicks: 3
 ---
-
-<div class="eyebrow">Matching networks · Worked example</div>
 
 # Matching with a line and a stub
 
@@ -635,7 +612,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Matching networks · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: a match that also filters
 
@@ -683,8 +660,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Matching networks</div>
-
 # Comparison of designs
 
 <div class="rows-ten mt-3">
@@ -727,7 +702,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Matching networks · In pairs, 2 minutes</div>
+<div class="task-note">In pairs, 2 minutes</div>
 
 # Discussion: the bandwidth of a matching network
 
@@ -780,8 +755,6 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Matching networks · Discussion</div>
-
 # Networks that change with time
 
 <div class="mt-4" text-lg>
@@ -827,8 +800,6 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Lecture 8</div>
-
 # Summary
 
 <div class="answer">
@@ -860,8 +831,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 8</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 9: Does every current radiate?</div>
@@ -877,8 +846,6 @@ Leave this slide on the screen while students leave, and take questions here.
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Options for removing the reflection
 
@@ -906,8 +873,6 @@ The rest of the lecture selects the values of L and C. The Smith chart shows it 
 ---
 glow: left
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Regions of the chart
 
@@ -945,7 +910,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section B, 10 marks</div>
+<div class="task-note">Exam practice, Section B, 10 marks</div>
 
 # Review question: matching
 
@@ -1002,8 +967,6 @@ part: 3
 glow: bottom
 glowOpacity: 0
 ---
-
-<div class="eyebrow">Backup · Live notebook</div>
 
 # Matching at 2.4 GHz
 

@@ -8,7 +8,6 @@ info: |
   Intel document 327216, "USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless Devices".
   Hasan T Abbas, University of Glasgow.
 block: 6
-lectureTag: 'ENG3023 · Tutorial 4'
 parts: ['The source', 'The noise floor', 'The path', 'The range']
 topics:
   - ["spectrum of USB 3.0 data", "Problem 1: data power in the Wi-Fi bands"]
@@ -54,8 +53,6 @@ Source: Intel, "USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless 
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Published measurement: USB 3.0 drive and wireless mouse
 
 <div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
@@ -86,8 +83,6 @@ Intel, Section 3 and Table 3-1: external hard drive on a 3-foot cable, mouse rec
 ---
 glow: left
 ---
-
-<div class="eyebrow">Reference</div>
 
 # Equations for this tutorial
 
@@ -140,8 +135,6 @@ video: /videos/tutorial4/T4-1-DataSpectrum-Blender.mp4
 vtitle: Spectrum of USB 3.0 data across the 2.4 GHz band
 ---
 
-<div class="eyebrow">The source</div>
-
 # Spectrum of USB 3.0 data
 
 ::right::
@@ -165,7 +158,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The source · Problem 1 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 1 · In pairs, about 4 minutes</div>
 
 # Data power in the Wi-Fi bands
 
@@ -219,8 +212,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The noise floor · Poll</div>
-
 # Options for improving the link
 
 <div class="say small" mt-4 mr-32>
@@ -251,8 +242,6 @@ video: /videos/tutorial4/T4-2-NoiseFloor-Blender.mp4
 vtitle: In-band noise passes the channel filter with the signal
 ---
 
-<div class="eyebrow">The noise floor</div>
-
 # Signal-to-noise ratio inside the channel
 
 ::right::
@@ -278,7 +267,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The noise floor · Problem 2 · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 2 · In pairs, about 5 minutes</div>
 
 # Coupling that raises the noise floor by 20 dB
 
@@ -332,8 +321,6 @@ video: /videos/tutorial4/T4-3-ConnectorLeak-Blender.mp4
 vtitle: A poor connector bond drives the cable shield as an antenna
 ---
 
-<div class="eyebrow">The path</div>
-
 # Bonding of the connector to the chassis
 
 ::right::
@@ -359,7 +346,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The path · Problem 3 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 3 · In pairs, about 4 minutes</div>
 
 # Shielding of the connector
 
@@ -415,8 +402,6 @@ video: /videos/tutorial4/T4-4-RangeLoss-Blender.mp4
 vtitle: A higher noise floor shortens the range
 ---
 
-<div class="eyebrow">The range</div>
-
 # Noise floor and range
 
 ::right::
@@ -442,7 +427,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The range · Problem 4 · In pairs, about 3 minutes</div>
+<div class="task-note">Problem 4 · In pairs, about 3 minutes</div>
 
 # Noise floor and data rate
 
@@ -483,7 +468,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The range · Problem 5 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 5 · In pairs, about 4 minutes</div>
 
 # Comparison with Intel's measurement
 
@@ -528,8 +513,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Experiment · Poll</div>
-
 # Noise at a Wi-Fi receiver during a file copy
 
 <div class="say small" mt-4 mr-32>
@@ -561,7 +544,7 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Discussion in pairs</div>
+<div class="task-note">Discussion in pairs</div>
 
 # Effect of a higher data rate
 
@@ -606,8 +589,6 @@ glow: left
 
 <!-- genai -->
 
-<div class="eyebrow">Further work with AI</div>
-
 # Script for the spectrum of a digital link
 
 <div class="say small" mt-3>Have AI write a short script that shows which radio bands a digital link can disturb.</div>
@@ -642,8 +623,6 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Summary</div>
-
 # Summary
 
 <div class="steps mt-4">
@@ -665,8 +644,6 @@ Clock 0:47 to 0:50. Back to the problem: the drive's data occupies the mouse's b
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Tutorial 4</div>
 
 <h1 class="cv-title">End of Tutorial 4</h1>
 

@@ -2,7 +2,7 @@
 
 The ENG3023 lectures as [Slidev](https://sli.dev) decks, in the theme of the UESTC(HN) 1005
 programming decks (Slidev 53, Noto Sans, University of Glasgow colours, light and dark modes,
-footer with a map of the lecture). Figures are TikZ, built to SVG; videos are the
+one slide number and no other frame). Figures are TikZ, built to SVG; videos are the
 Manim and Blender animations of this repository.
 
 | Deck | File | Slides | Videos | Script suffix |
@@ -47,7 +47,7 @@ After a change of timing, run `python3 scripts/lecture-times.py`: it checks the 
 
 ## University theme
 
-The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, soft glow, blurred reveals, gradient bar and lecture map.
+The Slidev theme follows the GOSIM Shenzhen 2026 talk by Neko Ayaka: dark cover, soft glow, blurred reveals. The colour bar and the lecture map of that talk are not used.
 Its colours, font, logo and wording follow the University.
 
 * **Colours**: four palette colours per deck, tinted where needed: University Blue for text, the cover and the
@@ -57,7 +57,8 @@ Its colours, font, logo and wording follow the University.
   strength (0.18 by default). It is also in the PDF export.
 * **Dark mode**: follows the device; press `d` to switch. SVG figures carry both palettes (rerun
   `python3 scripts/figures-dark.py public/figures/*/*.svg` after building figures). White-background clips are
-  recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue.
+  recoloured live by the `uog-dark` filter in `global-bottom.vue`; E stays red and H stays blue. `figures-dark.py` gives the rendered
+  pictures inside the SVG figures the same filter, or one for gold colour scales. No figure may stand as a bright panel on a dark slide.
 * **Logo**: official boxed artwork on the cover.
 * **Text size**: `text: large` in the headmatter sets body text to about 18 pt on a 13.33 inch slide. Use it when a
   deck is rebuilt; older decks need shorter text first. Slides for home study (`class: exam`) keep the normal size.
@@ -69,8 +70,7 @@ Its colours, font, logo and wording follow the University.
 ## Layout
 
 * `lecture1.md` ... `lecture10.md`, `tutorial1.md` ... `tutorial6.md`, `revision1.md`, `revision2.md`: one file per deck.
-  The headmatter sets the footer: `lectureTag` and `parts`.
-  `topics` (one list for each part) and `board` fill the outline slide and the section slides, so a topic is changed in one place.
+  The headmatter names the `parts`. With `topics` (one list for each part) and `board` they fill the outline slide and the section slides, so a topic is changed in one place.
 * `figures/emc-style.tex`: shared TikZ look (navy ink, field colours: electric RED `#C62828`,
   magnetic BLUE `#1565C0`; other accents teal and gold so they never read as fields).
   `figures/lectureN/*.tex` and `figures/tutorial1/*.tex` build to `public/figures/` with `figures/build.sh`.
@@ -102,8 +102,16 @@ Its colours, font, logo and wording follow the University.
 `components/FieldProbe.vue` shows a calculated field on a plate, with a small box (net outflow, divergence) or a paddle wheel
 (circulation, curl) in it. With `drag` the lecturer moves the probe with the mouse, by a click on the plate, or with the arrow keys.
 `CurlScan.vue` adds a graph on the same axis, and `LoopToPoint.vue` shrinks a loop to a point. The scenes, with their exact fields, are in
-`utils/fieldScenes.ts`; the drawing code, on three.js, is in `utils/field3d.ts`. The PDF and browsers without WebGL show still images. After a
-change to a scene, build the deck, serve it, and run `node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3`.
+`utils/fieldScenes.ts`; the drawing code, on three.js, is in `utils/field3d.ts`. After a change to a
+scene, build the deck, serve it, and run `node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3`: it makes a still
+image of every state, for light and for dark slides.
+
+A phone has little graphics memory, and shows a white box when a page asks for too much. `utils/liveStage.ts` therefore starts only the
+figure of the open slide, and removes it when the slide closes. The still image stands behind it: it shows until the figure is ready, in the
+PDF, in a browser without WebGL, and after the browser has taken the memory back. Test a change at phone size and in dark mode.
+
+`utils/textZoom.ts` (started in `setup/main.ts`, for all decks) removes the text enlargement of Android apps. They multiply every font size by
+the font size of the phone settings, and the text then no longer fits the slide.
 
 ## Videos on the course site
 
@@ -129,12 +137,13 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
 
 * **Cover**: one line drawing (`figure:`) and the topics of the lecture.
 * **Introduction** (one or two slides): the example that the lecture calculates.
-* **Content slides**: the title names the topic; the label above it gives the part of the lecture and, for a task, the kind and the time
-  ("Coupling paths · In pairs, 3 minutes").
+* **Content slides**: the title, the content and the slide number, and nothing else: no name of the part above the title, no course code, no map
+  of the lecture and no colour bar. Only a task has one more line, in the corner opposite the slide number, with the way of working and
+  the time: `<div class="task-note">In pairs, 3 minutes</div>` before the title.
 * **Hardware demonstration** in each lecture, 5 or 6 minutes with its poll, and a **bench test** of one design from the design task (1 or 2 minutes,
   marked "Measurement" on the slide). One or two **polls** for a show of hands. The speaker notes carry the kit, the settings and the expected
-  values, and the last page of `handouts/board-notes.tex` lists the kit of all lectures. Tutorial 2 measures a match with two coaxial cables. Slides have no tags: the time for a task or the marks of an exam question stand at the
-  end of the line above the title, and the front matter says `class: task` or `class: exam`.
+  values, and the last page of `handouts/board-notes.tex` lists the kit of all lectures. Tutorial 2 measures a match with two coaxial cables. Slides have no tags: the time for a task or the marks of an exam question stand in
+  the `task-note`, and the front matter says `class: task` or `class: exam`.
 * **Summary**: a table of results and one learning outcome, the topics of the next lecture, then an
   **exam practice** question.
 * **Backup** (Lectures 4 to 8, after the closing slide): the live notebook of the lecture.
@@ -148,7 +157,7 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
 3. **Summary**, with the answer to the question in the title and one row for each part, and the closing slide with the topic of the next lecture.
 4. Slides **after the lecture**: review question, extra examples and videos. They are outside the 50 minutes.
 
-**Whiteboard.** Each lecture has two pieces of board work, marked "On the board" above the title of the slide and listed on the outline
+**Whiteboard.** Each lecture has two pieces of board work, marked "On the board" in the speaker notes and listed on the outline
 slide. Their minutes allow for writing by hand. The slide shows the figure or the given values first, and one line of the solution with
 each click, so the complete solution is also in the PDF. The speaker notes say what to write, and `handouts/board-notes.tex` has one A4
 page for each lecture with the lines, a sketch and the timetable, to take to the board.

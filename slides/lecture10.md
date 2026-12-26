@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 6
 text: large
-lectureTag: 'ENG3023 · Lecture 10'
 parts: ['Dipoles and arrays', 'Radiation from cables', 'Radio link and course summary']
 topics:
   - ["half-wave dipole", "directivity, gain and effective area", "array of two elements"]
@@ -55,8 +54,6 @@ Two parts have no single answer: the discussion of the cable and the board, and 
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -81,8 +78,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -96,8 +91,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Introduction · Poll</div>
 
 # Current on the USB cable
 
@@ -142,8 +135,6 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Dipoles and arrays</div>
-
 # The half-wave dipole
 
 <div>
@@ -178,8 +169,6 @@ part: 1
 glow: right
 clicks: 3
 ---
-
-<div class="eyebrow">Dipoles and arrays</div>
 
 # Directivity, gain and effective area
 
@@ -233,8 +222,6 @@ part: 1
 glow: left
 clicks: 3
 ---
-
-<div class="eyebrow">Dipoles and arrays · On the board</div>
 
 # Array of two elements
 
@@ -310,8 +297,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Radiation from cables</div>
-
 # Signal current, or differential mode
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
@@ -339,8 +324,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Radiation from cables · Poll</div>
 
 # Common-mode current
 
@@ -379,7 +362,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Radiation from cables · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Exercise: common-mode current on the cable
 
@@ -419,8 +402,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Radiation from cables</div>
-
 # Source of the common-mode current
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-9 mt-3 items-center">
@@ -455,8 +436,6 @@ part: 2
 glow: left
 ---
 
-<div class="eyebrow">Radiation from cables · Method 1</div>
-
 # Connection of the cable shield
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-10 mt-1 items-center">
@@ -487,7 +466,7 @@ clicks: 2
 class: task
 ---
 
-<div class="eyebrow">Radiation from cables · Method 2 · On your own, 2 minutes</div>
+<div class="task-note">On your own, 2 minutes</div>
 
 # Exercise: ferrite on the cable
 
@@ -530,8 +509,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Radiation from cables · Poll</div>
 
 # Experiment: ferrite on a USB cable
 
@@ -587,7 +564,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Radiation from cables · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: the cable or the board
 
@@ -634,8 +611,6 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Radiation from cables · Discussion</div>
-
 # Evidence for the source of a signal
 
 <div class="mt-3" text-lg>
@@ -680,7 +655,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Radiation from cables · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: 14 dB at the lowest cost
 
@@ -746,8 +721,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Radiation from cables</div>
-
 # Comparison of designs
 
 <div class="rows-ten mt-3">
@@ -802,8 +775,6 @@ glow: left
 clicks: 3
 ---
 
-<div class="eyebrow">Radio link and course summary</div>
-
 # The Friis equation
 
 <div class="grid grid-cols-[0.95fr_1.3fr] gap-9 mt-2 items-center">
@@ -857,8 +828,6 @@ part: 3
 glow: left
 ---
 
-<div class="eyebrow">Lecture 10</div>
-
 # Summary
 
 <div class="answer">
@@ -887,8 +856,6 @@ The next slide is the summary of all ten lectures.
 part: 3
 glow: right
 ---
-
-<div class="eyebrow">Radio link and course summary</div>
 
 # Summary of the course
 
@@ -921,8 +888,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 10</div>
-
 <h1 class="cv-title">End of the lectures</h1>
 
 <div class="cv-sub">Tutorials, handouts and past papers are on the course page</div>
@@ -936,8 +901,6 @@ Leave this slide on the screen and take questions. Tell the students where the t
 glow: right
 clicks: 2
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Field level with a ferrite
 
@@ -970,8 +933,6 @@ Slower clock edges (Lecture 1) give up to 5.5 dB more at almost no cost, if the 
 glow: left
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Emission paths of the enclosure
 
 <Routes class="mt-5" :states="['out', 'unlikely', 'out', 'now']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', '19.5 dBµV/m of the measured 48', 'One USB cable, 1 m long']" />
@@ -989,8 +950,6 @@ part: 1
 video: /videos/part6/P6-59-TwoElementArray-Blender.mp4
 vtitle: Two-element antenna array
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Beam steering
 
@@ -1019,7 +978,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section B, 10 marks</div>
+<div class="task-note">Exam practice, Section B, 10 marks</div>
 
 # Review question: UAV radio link
 
@@ -1077,8 +1036,6 @@ part: 2
 video: /videos/part6/P6-60-CommonModeRadiation-Blender.mp4
 vtitle: Differential- and common-mode radiation
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Radiation patterns of the two modes
 

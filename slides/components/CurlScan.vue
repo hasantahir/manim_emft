@@ -18,8 +18,12 @@ const full = computed(() => isPrintMode.value || seen.value > 3.35)
 const c = computed(() => path(x => curl(x), full.value ? L : seen.value))
 const h = computed(() => path(x => Math.hypot(...tile.field(x, 0)), L))
 function moved(p: { x: number, y: number, value: number, unit: number }) { if (!Number.isFinite(p.unit)) return; at.value = p.x; row.value = p.y; unit.value = p.unit; seen.value = Math.max(seen.value, p.x); if (Math.abs(p.y) > 0.01) seen.value = L }
-// With reduced motion the wheel does not travel by itself, so the whole graph appears at once.
-watch(() => props.scan, (s) => { seen.value = !s ? -3.4 : window.matchMedia('(prefers-reduced-motion: reduce)').matches ? L : seen.value }, { immediate: true })
+// Without a moving wheel (reduced motion, or no WebGL) the whole graph appears at once.
+watch(() => props.scan, (s) => {
+  if (!s) { seen.value = -3.4; return }
+  const wait = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2500
+  setTimeout(() => { if (props.scan && seen.value < -3) seen.value = L }, wait)
+}, { immediate: true })
 </script>
 
 <template>

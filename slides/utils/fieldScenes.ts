@@ -65,14 +65,36 @@ export const scenes: Record<string, SceneDef> = {
   },
 }
 
-// The still images for the PDF and for a browser without WebGL: light, dark. The paths are written in full,
-// because scripts/prune_media.py removes from a build every picture that its code does not name.
-export const stills: Record<string, [string, string]> = {
-  boxes: ['figures3d/lecture3/boxes.webp', 'figures3d/lecture3/boxes-dark.webp'],
-  divergence: ['figures3d/lecture3/divergence.webp', 'figures3d/lecture3/divergence-dark.webp'],
-  wheels: ['figures3d/lecture3/wheels.webp', 'figures3d/lecture3/wheels-dark.webp'],
-  curl: ['figures3d/lecture3/curl.webp', 'figures3d/lecture3/curl-dark.webp'],
-  partials: ['figures3d/lecture3/partials.webp', 'figures3d/lecture3/partials-dark.webp'],
-  loop: ['figures3d/lecture3/loop.webp', 'figures3d/lecture3/loop-dark.webp'],
-  laws: ['figures3d/lecture3/laws.webp', 'figures3d/lecture3/laws-dark.webp'],
+// The still images: for each state of the figure, light and dark. They show in the PDF, in a browser without WebGL, and
+// until the live picture is ready. The paths are written in full, because scripts/prune_media.py removes from a
+// build every picture that its code does not name. scripts/field-stills.mjs makes the files.
+export const stills: Record<string, [string, string][]> = {
+  boxes: [
+    ['figures3d/lecture3/boxes-0.webp', 'figures3d/lecture3/boxes-0-dark.webp'],
+    ['figures3d/lecture3/boxes-1.webp', 'figures3d/lecture3/boxes-1-dark.webp'],
+  ],
+  divergence: [
+    ['figures3d/lecture3/divergence-0.webp', 'figures3d/lecture3/divergence-0-dark.webp'],
+    ['figures3d/lecture3/divergence-1.webp', 'figures3d/lecture3/divergence-1-dark.webp'],
+  ],
+  wheels: [
+    ['figures3d/lecture3/wheels-0.webp', 'figures3d/lecture3/wheels-0-dark.webp'],
+    ['figures3d/lecture3/wheels-1.webp', 'figures3d/lecture3/wheels-1-dark.webp'],
+  ],
+  curl: [
+    ['figures3d/lecture3/curl-0.webp', 'figures3d/lecture3/curl-0-dark.webp'],
+    ['figures3d/lecture3/curl-1.webp', 'figures3d/lecture3/curl-1-dark.webp'],
+  ],
+  partials: [
+    ['figures3d/lecture3/partials-0.webp', 'figures3d/lecture3/partials-0-dark.webp'],
+  ],
+  loop: [
+    ['figures3d/lecture3/loop-0.webp', 'figures3d/lecture3/loop-0-dark.webp'],
+    ['figures3d/lecture3/loop-1.webp', 'figures3d/lecture3/loop-1-dark.webp'],
+    ['figures3d/lecture3/loop-2.webp', 'figures3d/lecture3/loop-2-dark.webp'],
+    ['figures3d/lecture3/loop-3.webp', 'figures3d/lecture3/loop-3-dark.webp'],
+  ],
+  laws: [
+    ['figures3d/lecture3/laws-0.webp', 'figures3d/lecture3/laws-0-dark.webp'],
+  ],
 }

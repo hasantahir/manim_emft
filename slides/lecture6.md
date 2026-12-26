@@ -8,7 +8,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 3
 text: large
-lectureTag: 'ENG3023 · Lecture 6'
 parts: ['Reflection', 'Shielding effectiveness', 'Apertures and near fields']
 topics:
   - ["boundary conditions for tangential fields", "reflection and transmission coefficients"]
@@ -59,8 +58,6 @@ The extra exercises, the review question and the live notebook come after the cl
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -84,8 +81,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -99,7 +94,7 @@ glow: right
 class: task
 ---
 
-<div class="eyebrow">Introduction · On your own, 2 minutes</div>
+<div class="task-note">On your own, 2 minutes</div>
 
 # Emission paths of the enclosure
 
@@ -147,8 +142,6 @@ part: 1
 glow: right
 clicks: 3
 ---
-
-<div class="eyebrow">Reflection</div>
 
 # Boundary conditions for tangential fields
 
@@ -206,8 +199,6 @@ part: 1
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Reflection · On the board</div>
 
 # Reflection and transmission coefficients
 
@@ -292,8 +283,6 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Shielding effectiveness</div>
-
 # Shielding effectiveness of a metal sheet
 
 <div class="grid grid-cols-[1fr_1.3fr] gap-8 mt-2 items-start">
@@ -359,8 +348,6 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Shielding effectiveness · On the board</div>
-
 # Worked example: 1 mm of aluminium at 30 MHz
 
 <div class="muted" text-base mt-1>
@@ -417,7 +404,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Shielding effectiveness · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: absorption and reflection in a thin film
 
@@ -469,8 +456,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Shielding effectiveness · Discussion</div>
-
 # Shares of the power in the thin film
 
 <div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-center">
@@ -516,8 +501,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Shielding effectiveness · Poll</div>
 
 # Experiment: leakage through a slot
 
@@ -575,8 +558,6 @@ video: /videos/part3/P3-32-SlotLeakage-Blender.mp4
 vtitle: Slot radiation at resonance
 ---
 
-<div class="eyebrow">Apertures and near fields</div>
-
 # Slot resonance
 
 ::right::
@@ -605,7 +586,7 @@ glow: right
 class: task
 ---
 
-<div class="eyebrow">Apertures and near fields · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: a ventilation opening
 
@@ -656,8 +637,6 @@ glow: left
 clicks: 2
 ---
 
-<div class="eyebrow">Apertures and near fields</div>
-
 # Comparison of designs
 
 <img :src="'figures/lecture6/openings.svg'" class="fig" style="height: 92px" alt="Four walls with the same open area, seen from the front and in section: one long slot, ten round holes, ninety-six small holes, and ten round holes with tubes behind them.">
@@ -703,7 +682,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Apertures and near fields · On your own, 1 minute</div>
+<div class="task-note">On your own, 1 minute</div>
 
 # Shielding against low-frequency magnetic fields
 
@@ -747,8 +726,6 @@ clicks: 4
 class: task
 ---
 
-<div class="eyebrow">Apertures and near fields</div>
-
 # Emission paths after this lecture
 
 <Routes class="mt-4" step :clicks="$clicks" :states="['out', 'unlikely', 'open', 'open']" :notes="['Shielding of about 650 dB', 'Shielding of about 34 dB', 'Lectures 7 and 9', 'Lecture 10']" />
@@ -773,8 +750,6 @@ The slot becomes important again near 1.5 GHz, where 10 cm is half a wavelength.
 part: 3
 glow: left
 ---
-
-<div class="eyebrow">Lecture 6</div>
 
 # Summary
 
@@ -804,8 +779,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 6</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 7: Does the return current always take the shortest path?</div>
@@ -824,8 +797,6 @@ video: /videos/part3/P3-28-ReflectionWall-Blender.mp4
 vtitle: Reflection at a metal wall
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Reflection from a perfect conductor, Γ = −1
 
@@ -863,8 +834,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Exercise: reflection from glass
 
@@ -904,8 +873,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Exercise: surface current around a slot
 
 <div class="mt-3">
@@ -939,7 +906,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section B, 10 marks</div>
+<div class="task-note">Exam practice, Section B, 10 marks</div>
 
 # Review question: lid seam
 
@@ -996,8 +963,6 @@ part: 3
 glow: bottom
 glowOpacity: 0
 ---
-
-<div class="eyebrow">Backup · Live notebook</div>
 
 # Shielding of a sheet with a slot
 

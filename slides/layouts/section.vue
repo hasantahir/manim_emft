@@ -13,7 +13,7 @@ const topics = computed<string[]>(() => ((configs as any).topics ?? [])[Number(p
 
 <template>
   <div class="slidev-layout section-layout" :class="`section-${colour}`">
-    <div class="eyebrow">Part {{ part }} of {{ parts.length }}</div>
+    <div class="section-part">Part {{ part }} of {{ parts.length }}</div>
     <slot />
     <ul class="section-topics">
       <li v-for="t in topics" :key="t">{{ (t.charAt(0).toUpperCase() + t.slice(1)).replace(/'/g, '’') }}</li>

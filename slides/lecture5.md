@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 3
 text: large
-lectureTag: 'ENG3023 · Lecture 5'
 parts: ['Propagation in lossy media', 'Classification of media', 'Skin depth']
 topics:
   - ["propagation constant", "attenuation in nepers and decibels"]
@@ -55,8 +54,6 @@ If time runs short, shorten the comparison of designs. The table is also in the 
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -81,8 +78,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -96,7 +91,7 @@ glow: right
 class: task
 ---
 
-<div class="eyebrow">Introduction · On your own, 2 minutes</div>
+<div class="task-note">On your own, 2 minutes</div>
 
 # Exercise: field inside an aluminium wall
 
@@ -142,8 +137,6 @@ part: 1
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Propagation in lossy media · Derivation · On the board</div>
 
 # Propagation constant of a lossy medium
 
@@ -218,8 +211,6 @@ part: 1
 glow: left
 ---
 
-<div class="eyebrow">Propagation in lossy media</div>
-
 # Attenuation in nepers and decibels
 
 <div class="mt-1">
@@ -267,8 +258,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Classification of media</div>
-
 # Loss tangent
 
 <div class="mt-2" text-lg>
@@ -309,7 +298,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Classification of media · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Exercise: attenuation in muscle at 2.4 GHz
 
@@ -359,7 +348,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Classification of media · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: the frequency for an implant
 
@@ -414,8 +403,6 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Classification of media · Discussion</div>
-
 # Power for a small implant at 1.6 GHz
 
 <div class="mt-4" text-lg>
@@ -451,7 +438,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Classification of media · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: a radio link to a sensor in the body
 
@@ -504,8 +491,6 @@ part: 2
 glow: right
 clicks: 2
 ---
-
-<div class="eyebrow">Classification of media</div>
 
 # Comparison of designs
 
@@ -570,8 +555,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Skin depth · Poll</div>
-
 # Experiment: magnet falling through a copper tube
 
 <div class="mt-4">
@@ -618,8 +601,6 @@ part: 3
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Skin depth · On the board</div>
 
 # Skin depth of a good conductor
 
@@ -690,8 +671,6 @@ glow: right
 clicks: 3
 ---
 
-<div class="eyebrow">Skin depth</div>
-
 # Calculated field inside the aluminium wall
 
 <div class="mt-4">
@@ -711,8 +690,6 @@ The dashed line is the lower envelope. The red line is the field at one moment.
 part: 3
 glow: right
 ---
-
-<div class="eyebrow">Lecture 5</div>
 
 # Summary
 
@@ -744,8 +721,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 5</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 6: Is a metal enclosure a complete shield?</div>
@@ -762,8 +737,6 @@ layout: video
 video: /videos/part3/P3-25-PropagationSpiral-Blender.mp4
 vtitle: Complex propagation constant as a helix
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Attenuation and phase factors
 
@@ -788,8 +761,6 @@ Play once without talking. The projection of the helix on the vertical axis is t
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Exercise: attenuation of the wall at 30 MHz
 
@@ -824,8 +795,6 @@ The field outside the product must therefore take another path. Lecture 6 contin
 glow: left
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Metal thickness in skin depths
 
 <div class="mt-4">
@@ -858,8 +827,6 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Current distribution in a round wire
 
 <div class="mt-2">
@@ -888,7 +855,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section A, 8 marks</div>
+<div class="task-note">Exam practice, Section A, 8 marks</div>
 
 # Review question: shielding wall
 
@@ -945,8 +912,6 @@ part: 3
 glow: bottom
 glowOpacity: 0
 ---
-
-<div class="eyebrow">Backup · Live notebook</div>
 
 # Plane wave in a lossy medium
 

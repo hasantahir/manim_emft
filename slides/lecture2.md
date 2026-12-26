@@ -7,7 +7,6 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 2
 text: large
-lectureTag: 'ENG3023 · Lecture 2'
 parts: ["Gauss's laws", "Induction between cables", "Displacement current"]
 topics:
   - ["Gauss's laws for the electric and the magnetic field", "shielding of electric and magnetic fields"]
@@ -55,8 +54,6 @@ If time runs short, shorten the comparison of designs. The table is also in the 
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -80,8 +77,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -95,8 +90,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Introduction · Poll</div>
 
 # Example: voltage induced in a sensor lead
 
@@ -127,8 +120,6 @@ State the assumption: the motor current returns through the frame of the machine
 ---
 glow: left
 ---
-
-<div class="eyebrow">Introduction</div>
 
 # Maxwell's equations in integral form
 
@@ -176,8 +167,6 @@ part: 1
 glow: right
 ---
 
-<div class="eyebrow">Gauss's laws</div>
-
 # Gauss's law
 
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-3 items-center">
@@ -209,8 +198,6 @@ glow: right
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Gauss's laws · Poll</div>
 
 # Shielding of electric and magnetic fields
 
@@ -284,8 +271,6 @@ glow: left
 clicks: 4
 ---
 
-<div class="eyebrow">Induction between cables · On the board</div>
-
 # Ampère's law: field of a straight wire
 
 <div class="grid grid-cols-[1fr_1.2fr] gap-8 mt-2 items-center">
@@ -353,8 +338,6 @@ video: /videos/part2/P2-12-FaradayLaw-Blender.mp4
 vtitle: Faraday's law and loop area
 ---
 
-<div class="eyebrow">Induction between cables</div>
-
 # Faraday's law
 
 ::right::
@@ -381,8 +364,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Induction between cables · Poll</div>
 
 # Experiment: magnet falling through a coil
 
@@ -430,8 +411,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Induction between cables</div>
-
 # Induced voltage from a current pulse
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-10 mt-3 items-center">
@@ -461,8 +440,6 @@ part: 2
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">Induction between cables · On the board</div>
 
 # Mutual inductance of two parallel leads
 
@@ -539,7 +516,7 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Induction between cables · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: a quieter sensor lead
 
@@ -589,8 +566,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Induction between cables</div>
-
 # Comparison of designs
 
 <div class="rows-ten mt-3">
@@ -638,8 +613,6 @@ part: 2
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">Induction between cables</div>
 
 # Twisted pair
 
@@ -693,8 +666,6 @@ part: 3
 glow: right
 clicks: 3
 ---
-
-<div class="eyebrow">Displacement current</div>
 
 # Displacement current in a capacitor
 
@@ -756,7 +727,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Displacement current · In pairs, 3 minutes</div>
+<div class="task-note">In pairs, 3 minutes</div>
 
 # Discussion: the magnetic field in the gap
 
@@ -807,8 +778,6 @@ glow: left
 clicks: 1
 ---
 
-<div class="eyebrow">Displacement current · Discussion</div>
-
 # What the equation says about cause
 
 <div class="mt-5" text-lg>
@@ -838,8 +807,6 @@ For our work, the term is needed in the equation whatever we call it. Lecture 4 
 part: 3
 glow: left
 ---
-
-<div class="eyebrow">Lecture 2</div>
 
 # Summary
 
@@ -871,8 +838,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 2</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 3: Is a circuit diagram always sufficient?</div>
@@ -888,8 +853,6 @@ Leave this slide on the screen while students leave, and take questions here.
 glow: left
 clicks: 4
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Example: electric field of a line charge
 
@@ -954,8 +917,6 @@ For comparison, the ICNIRP reference level for the public at 50 Hz is 5 kV/m. Re
 glow: right
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Closed paths around a wire
 
 <div class="mt-1">
@@ -988,8 +949,6 @@ A real probe is a ferrite ring with a winding.
 glow: right
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Exercise: reducing the induced voltage
 
@@ -1036,8 +995,6 @@ video: /videos/part2/P2-13-DisplacementCurrent-Blender.mp4
 vtitle: Displacement current
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Displacement current in 3D
 
 ::right::
@@ -1064,7 +1021,7 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section B, 10 marks</div>
+<div class="task-note">Exam practice, Section B, 10 marks</div>
 
 # Review question: inductance
 
