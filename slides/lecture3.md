@@ -11,7 +11,7 @@ lectureTag: 'ENG3023 · Lecture 3'
 parts: ['Limits of circuit theory', 'Divergence and curl', 'Phasors and materials']
 topics:
   - ["Kirchhoff's voltage law from Faraday's law", "impedance of a ground trace", "design of a quieter ground", "two voltmeters on the same two points"]
-  - ["physical meaning of divergence and curl", "Stokes' theorem and the divergence theorem", "Maxwell's equations in point form"]
+  - ["divergence: a small box in an electric field", "curl: a small wheel in a magnetic field", "from a loop to a point", "Maxwell's equations in point form"]
   - ["phasors for time-harmonic fields", "conduction and displacement current"]
 board: "Kirchhoff's voltage law from Faraday's law, and the ratio of conduction to displacement current."
 highlighter: shiki
@@ -43,13 +43,13 @@ chrome: false
 OUTLINE (50 minutes). The lecture starts from the limits of circuit theory and then introduces the point form of the laws.
 - 0:00 to 0:03  Learning outcomes, outline and introduction.
 - 0:03 to 0:31  Part 1, Limits of circuit theory: Kirchhoff's voltage law from Faraday's law; impedance of a ground trace; design of a quieter ground; two voltmeters on the same two points.
-- 0:31 to 0:41  Part 2, Divergence and curl: Physical meaning of divergence and curl; Stokes' theorem and the divergence theorem; Maxwell's equations in point form.
-- 0:41 to 0:49  Part 3, Phasors and materials: Phasors for time-harmonic fields; conduction and displacement current.
+- 0:31 to 0:43  Part 2, Divergence and curl: A box finds charge, a wheel finds current; components; Faraday's law from a loop to a point; the four laws in point form.
+- 0:43 to 0:49  Part 3, Phasors and materials: Phasors for time-harmonic fields; conduction and displacement current.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: Kirchhoff's voltage law from Faraday's law, and the ratio of conduction to displacement current. The sheet "Board notes" has the lines to write.
 Kirchhoff's law needs only the integral form of Lecture 2, so it comes first. Divergence and curl follow when they are needed.
 Two parts have no single answer: the design of the ground connection, and the discussion of the two voltmeters. Let students speak first, and ask for the calculation behind each statement.
-If time runs short, show the two integral theorems without the derivation that follows; the steps are in the handout.
+If time runs short, leave out the slide on components; it is also in the handout.
 -->
 
 ---
@@ -497,180 +497,349 @@ Section slide, a few seconds. The four laws again, now at one point.
 ---
 part: 2
 glow: left
+clicks: 1
+class: task
 ---
 
-<div class="eyebrow">Divergence and curl</div>
+<div class="eyebrow">Divergence and curl · Poll</div>
 
-# Divergence and curl
+# Small boxes in an electric field
 
-<div class="mb-1">
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<FieldProbe scene="boxes" :reveal="$clicks >= 1" :names="['1', '2', '3']" :height="368" alt="Arrows and moving dots show an electric field on a flat plate, seen from above at an angle. Three boxes stand in it. Box 1 is where the arrows are long and parallel: as much enters as leaves, and its number is 0. Around box 2 the arrows point outwards on all sides, and its number is plus 1. Around box 3 they point inwards, and its number is minus 1. Boxes 2 and 3 stand on regions with charge." />
+<div text-lg>
 
-A complete description needs laws that hold at each point, not only for a loop.
+Read $\vec{D}$ as a **flow of water**. The dots move with it.
 
-</div>
+**Which boxes contain charge?**
 
-<img :src="'figures/lecture3/div-curl.svg'" class="fig" style="height: 172px" alt="Left: field lines leave a charge in all directions and cross a closed box around it, so the divergence is positive. Right: magnetic field arrows circulate inside a conductor and turn a paddle wheel on its axis, so the curl is not zero. It equals the current density.">
+<Predict class="mt-3" :mono="false" :options="['Only 1', '2 and 3', 'All three']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
 
-<div class="grid grid-cols-2 gap-10 mt-2">
-<div>
+<div v-click="1" class="ans mt-4">
 
-<div class="label efield">
-
-Divergence $\nabla\cdot\vec{F}$
-
-</div>
-
-Net outward **flux** per unit volume at a point
-
-$$\nabla\cdot\vec{F} = \lim_{\Delta V\to 0}\frac{1}{\Delta V}\oint_S \vec{F}\cdot d\vec{S}$$
+Box 1 gains as much as it loses. Box 2 only loses, and box 3 only gains.
 
 </div>
-<div>
-
-<div class="label hfield">
-
-Curl $\nabla\times\vec{F}$
-
-</div>
-
-Largest **circulation** per unit area at a point
-
-$$(\nabla\times\vec{F})\cdot\hat{n} = \lim_{\Delta S\to 0}\frac{1}{\Delta S}\oint_C \vec{F}\cdot d\vec{l}$$
-
 </div>
 </div>
 
 <!--
 Clock 0:31 to 0:33 (2 min).
-This opens the second half. Until now the laws were about whole loops and surfaces of any size. Now we let them shrink to a point.
-Give the physical definition before the partial derivatives. Divergence asks whether flux starts or ends at this point. Curl asks whether a tiny paddle wheel placed at this point would turn.
-The Cartesian forms with partial derivatives are in the handout and on the formula sheet.
--->
-
----
-layout: video
-part: 2
-video: /videos/part2/P2-15-Curl.mp4
-vtitle: Curl as local circulation
----
-
-<div class="eyebrow">Divergence and curl</div>
-
-# Curl of the field of a wire
-
-::right::
-
-<div class="label">In the video</div>
-
-A small paddle wheel moves through the field of a wire. **Outside** the wire it does not rotate: the field on its inner side is stronger, but acts over a shorter path.
-
-<div class="label" mt-4>Result</div>
-
-$\nabla\times\vec{H} = \vec{J}$ holds at **each point**. The curl shows exactly where the current is.
-
-<!--
-Clock 0:33 to 0:35 (2 min).
-Play once without talking. Curved field lines do not automatically mean a curl that is not zero.
+This opens the second half. Until now the laws were about whole loops and surfaces of any size. Now we ask what happens at one point.
+Say how to read the picture: every arrow is a velocity, and the dots are carried along. This is only a way to see the field. Nothing flows in a static electric field.
+Poll by show of hands. The charge is not drawn. Many students choose box 1, because the arrows are longest there.
+Click: the number on each box is the outflow minus the inflow, divided by the size of the box. The arrow through each wall shows its part. The coloured regions are the charge: positive in yellow, negative in purple.
+Ask where the dots appear and where they disappear: this is the whole idea of divergence.
+The picture is a section through two long charged bodies, so nothing passes through the top or the bottom of a box. All arrows and numbers are calculated.
 -->
 
 ---
 part: 2
 glow: right
-clicks: 2
+clicks: 1
 ---
 
 <div class="eyebrow">Divergence and curl</div>
 
-# Stokes' theorem and the divergence theorem
+# Divergence
 
-<div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-3 items-center">
-<CellsCancel :clicks="$clicks" />
-<div class="math">
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<FieldProbe scene="divergence" drag :reveal="$clicks >= 1" :height="368" alt="The same electric field with one box that can be moved. The plate is divided into many small squares, each coloured by the net outflow of a small box at that place. The coloured squares form two discs: yellow where the charge is positive and purple where it is negative. Everywhere else the net outflow is zero." />
+<div text-lg>
 
-<div class="label">Stokes' theorem</div>
+The number is the **net outflow per unit volume**. For a box that shrinks to a point, it is the divergence.
 
-$$\oint_C \vec{F}\cdot d\vec{l} = \int_S (\nabla\times\vec{F})\cdot d\vec{S}$$
+<div v-click="1">
 
-The circulation round the edge is the sum of all the small loops inside it.
+**Many small boxes** make a map, and it is the map of the charge:
 
-<div v-click="2">
+$$\nabla\cdot\vec{D} = \rho_v$$
 
-<div class="label" mt-5>Divergence theorem</div>
+For $\vec{B}$ every box gives zero, so $\nabla\cdot\vec{B} = 0$.
 
-$$\oint_S \vec{F}\cdot d\vec{S} = \int_V (\nabla\cdot\vec{F})\,dV$$
-
-The same argument with small boxes: flux through **shared walls** cancels.
+</div>
 
 </div>
 </div>
+
+<div class="reading" style="margin-top: -0.2rem">
+
+**The field as a flow:** after [3Blue1Brown, *Divergence and curl*](https://www.3blue1brown.com/lessons/divergence-and-curl), video, 2018
+
 </div>
 
 <!--
-Clock 0:35 to 0:38 (3 min).
-Click 1: divide the surface into small loops, all with the same direction. Point to one shared edge and ask what happens there. Click 2: the two arrows cancel, and only the outer edge remains.
-This is also why the capacitor of Lecture 2 allowed two surfaces with the same edge.
-Reading: Paul et al. App. A, pp. 683 to 692.
+Clock 0:33 to 0:34 (1 min).
+Move the box with the mouse, or click on the plate. Let students call a place and predict the number first. Good places: half on the edge of the charge, and far away at the side.
+Click: small boxes cover the whole plate, and each one is coloured by its own number. The charge appears, although nobody told the figure where it is.
+The formula with the limit is on a slide after the lecture and in the handout.
+Students can move the box themselves on the course site.
+To watch before or after the lecture: 3Blue1Brown, "Divergence and curl". At 4:55 the voice says that clockwise rotation gives a positive curl. The drawing there is right, and the author has corrected it: anticlockwise is positive.
 -->
 
 ---
 part: 2
 glow: left
-clicks: 3
+clicks: 1
+class: task
+---
+
+<div class="eyebrow">Divergence and curl · Poll</div>
+
+# Small wheels in a magnetic field
+
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<FieldProbe scene="wheels" :reveal="$clicks >= 1" :names="['1', '2', '3']" :height="350" alt="Two plates with arrows and moving dots of a magnetic field. On the left the arrows form circles round a wire. Wheel 1 stands inside the wire and turns. Wheel 2 stands outside the wire and does not turn. On the right the arrows are straight, and they are longer further from the middle of a flat conductor. Wheel 3 stands inside this conductor and turns." />
+<div text-lg>
+
+The dots now move with $\vec{H}$. Each wheel is fixed at its centre.
+
+**Which wheels turn?** Compare the arrows on both sides of each wheel.
+
+<Predict class="mt-2" :mono="false" :options="['1 and 2', '1 and 3', 'All three']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
+
+<div v-click="1" class="ans mt-2">
+
+A wheel turns only where there is **current**. The lines may be curved or straight.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:34 to 0:36 (2 min).
+Poll by show of hands. The current is not drawn. Most students choose 1 and 2, because the lines are curved there.
+Click: the conductors appear, and wheels 1 and 3 turn.
+Wheel 2: the field on its inner side is stronger, but it acts over a shorter part of the rim. The two effects cancel exactly when the field falls as 1/r.
+Wheel 3: all arrows point to the left, but the ones further from the middle are longer, so they push harder.
+Wheels 1 and 3 turn at the same speed, because the current density is the same.
+The wheel is a picture of the calculation. A real magnetic field does not push a paddle wheel.
+Left: a round wire with uniform current density. Right: a wide flat conductor, for example a busbar. The field in its middle is zero.
+-->
+
+---
+part: 2
+glow: right
+clicks: 1
 ---
 
 <div class="eyebrow">Divergence and curl</div>
 
-# From the integral form to the point form
+# Curl
 
-<div class="deriv">
-<div v-click="1" class="dstep">
-<div class="dmath">
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<CurlScan :scan="$clicks >= 1" alt="The magnetic field of a wire with current, and a small paddle wheel that crosses the wire from left to right. It turns only while it is inside the wire." />
+<div text-lg>
 
-$$\oint_C \vec{E}\cdot d\vec{l} = \int_S (\nabla\times\vec{E})\cdot d\vec{S} = -\int_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}$$
+The speed of the wheel shows the **circulation per unit area**. At a point, this is the curl.
 
-</div>
-<div class="dwhy">
+<div v-click="1">
 
-**1. Faraday and Stokes:** both sides are integrals over $S$
+It is constant in the wire, and zero outside:
 
-</div>
-</div>
-<div v-click="2" class="dstep">
-<div class="dmath">
+$$\nabla\times\vec{H} = \vec{J}$$
 
-$$\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$$
+A changing $\vec{D}$ adds $\partial\vec{D}/\partial t$ to $\vec{J}$.
 
 </div>
-<div class="dwhy">
 
-**2. Any $S$:** this is true for **every** surface, so the integrands are equal at every point
+<div class="lab mt-4">
 
-</div>
-</div>
-<div v-click="3" class="dstep">
-<div class="dmath">
-
-$$\oint_S \vec{D}\cdot d\vec{S} = \int_V \rho_v\,dV \;\;\Longrightarrow\;\; \nabla\cdot\vec{D} = \rho_v$$
-
-</div>
-<div class="dwhy">
-
-**3. Gauss** in the same way, with the divergence theorem and any volume $V$
+**In practice:** a current clamp measures this circulation. It reads zero if the wire passes outside it.
 
 </div>
 </div>
 </div>
 
-<div v-click="3" class="dcheck mt-3">
+<!--
+Clock 0:36 to 0:38 (2 min).
+Before the click, ask for a sketch of the golden curve: where does the wheel turn, and how fast?
+Click: the wheel crosses the wire, and the graph below is drawn at the same time. Then move the wheel with the mouse. Outside the wire it never turns, at any place.
+Compare the two curves. H is largest at the edge of the wire. The curl is not: it has the same value in the whole wire, and it equals the current density.
+The slope at the edge of the wire comes from the size of the wheel. A smaller wheel gives a sharper edge.
+The curl is a vector along the axis of the wheel, by the right-hand rule. Anticlockwise, seen from the side of the arrow, is positive.
+If a clamp meter is available: put it round one wire of a circuit, move it so that the wire is not in its centre, and then take the wire out. The reading stays the same, and then falls to zero.
+-->
 
-**When to use which:** the integral form for problems with symmetry, the point form for waves and field solvers.
+---
+part: 2
+glow: left
+clicks: 1
+---
+
+<div class="eyebrow">Divergence and curl</div>
+
+# Divergence and curl in components
+
+<FieldProbe scene="partials" reveal :height="196" alt="Four small plates with simple fields. First: the arrows to the right grow with x, and flow leaves a box on the left and right. Second: the arrows up grow with y, and flow leaves the box at the front and back. Third: the arrows up grow with x, and a wheel turns anticlockwise. Fourth: the arrows to the right grow with y, and the wheel turns clockwise." />
+
+<div class="four steps mt-1">
+<div>
+
+$\dfrac{\partial F_x}{\partial x} > 0$
+
+One step right: more flow to the right.
+
+**Outflow**
+
+</div>
+<div>
+
+$\dfrac{\partial F_y}{\partial y} > 0$
+
+One step up: more flow up.
+
+**Outflow**
+
+</div>
+<div>
+
+$\dfrac{\partial F_y}{\partial x} > 0$
+
+One step right: more flow up.
+
+**Anticlockwise, +**
+
+</div>
+<div>
+
+$\dfrac{\partial F_x}{\partial y} > 0$
+
+One step up: more flow to the right.
+
+**Clockwise, −**
+
+</div>
+</div>
+
+<div v-click="1" class="grid grid-cols-2 gap-6 mt-2">
+
+$$\nabla\cdot\vec{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+
+$$(\nabla\times\vec{F})_z = \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}$$
 
 </div>
 
 <!--
-Clock 0:38 to 0:41 (3 min).
-These are the same four laws, not new ones. The key step is that S and V are arbitrary, so the integrands must be equal at every point.
-Ask the class to do the step for Ampère: the curl of H equals J plus the change of D with time.
+Clock 0:38 to 0:40 (2 min).
+The method is from 3Blue1Brown: take a small step, and look at how the field changes on the way. If the change points along the step, it is outflow. If it is perpendicular to the step, it is rotation.
+Cover the text and ask for each plate: what do you see when you take one step to the right, or one step up?
+Divergence adds the two changes along the step. Curl takes the two changes across the step. The minus sign is not a rule to learn: the fourth wheel turns the other way.
+F is any field. The three components of the curl follow by exchanging x, y and z in a cycle. The step with a small box and a small rectangle is in the handout.
+-->
+
+---
+part: 2
+glow: right
+clicks: 4
+---
+
+<div class="eyebrow">Divergence and curl</div>
+
+# Faraday's law from a loop to a point
+
+<div class="grid grid-cols-[540px_1fr] gap-8 mt-1 items-start">
+<LoopToPoint :step="$clicks" :height="330" alt="A rectangular loop of 4 by 2 centimetres lies 2 centimetres from the motor lead. The current in the lead rises, and the magnetic field through the loop is stronger near the lead. The loop is divided into eight small loops with 32, 23, 18 and 15 millivolts in each row. On shared edges the arrows cancel. One small loop then shrinks to a point." />
+<div class="loop-text">
+
+The motor current rises by $20\ \text{A}$ in $0.5\ \mu\text{s}$. A loop of $4 \times 2\ \text{cm}$, $2\ \text{cm}$ from the lead, receives $176\ \text{mV}$.
+
+<div v-click="1">
+
+**Eight small loops:** $2 \times (32 + 23 + 18 + 15)$, again $176\ \text{mV}$.
+
+</div>
+<div v-click="2">
+
+**Shared edges** cancel. Only the outer edge remains (**Stokes' theorem**).
+
+</div>
+<div v-click="3">
+
+| Side | Voltage | Per area |
+|---|---|---|
+| $1\ \text{cm}$ | $32\ \text{mV}$ | $32\ \text{mV/cm}^2$ |
+| $0.5\ \text{cm}$ | $8.0\ \text{mV}$ | $32\ \text{mV/cm}^2$ |
+| $0.2\ \text{cm}$ | $1.3\ \text{mV}$ | $32\ \text{mV/cm}^2$ |
+
+</div>
+<div v-click="4">
+
+$$\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$$
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:40 to 0:42 (2 min).
+The same leads as in Lecture 2. The blue arrows show how fast B changes: more near the lead.
+Click 1: divide the loop. Add the numbers with the class. The large loop gives only the total. The small loops show where it comes from.
+Click 2: point to one shared edge and ask what the two arrows do there. This is Stokes' theorem: the sum of all small loops is the loop round the edge.
+Click 3: one small loop shrinks. Its voltage goes to zero, but the voltage per area does not. It approaches one value that belongs to the point: 32 mV per square centimetre.
+Click 4: this value has a name, the curl of E. Faraday's law says that it equals the rate of change of B at this point, here 320 tesla per second. The minus sign is Lenz's law: B increases into the plate, and E circulates anticlockwise.
+The same steps with small boxes give the divergence theorem and Gauss's law at a point. The derivation in symbols is after the closing slide and in the handout.
+Calculated from B = mu0 I / (2 pi r) for a long straight lead: 80 mV times the length in cm times ln(r2/r1).
+-->
+
+---
+part: 2
+glow: left
+clicks: 1
+---
+
+<div class="eyebrow">Divergence and curl</div>
+
+# Maxwell's equations in point form
+
+<FieldProbe scene="laws" reveal :height="206" alt="Four small plates. First: the electric field leaves a box round a charge on all sides. Second: the magnetic field passes through a box, and as much leaves as enters. Third: the magnetic field through the plate grows, and the electric field circulates round it and turns a wheel. Fourth: a current passes through the plate, and the magnetic field circulates round it and turns a wheel." />
+
+<div class="four laws mt-2">
+<div>
+
+Electric field lines **start and end** on charge.
+
+</div>
+<div>
+
+Magnetic field lines **never** start or end.
+
+</div>
+<div>
+
+A changing $\vec{B}$ makes $\vec{E}$ **circulate**.
+
+</div>
+<div>
+
+A current or a changing $\vec{D}$ makes $\vec{H}$ **circulate**.
+
+</div>
+</div>
+
+<div v-click="1" class="four laws eqs mt-3">
+
+$\nabla\cdot\vec{D} = \rho_v$
+
+$\nabla\cdot\vec{B} = 0$
+
+$\nabla\times\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$
+
+$\nabla\times\vec{H} = \vec{J} + \dfrac{\partial\vec{D}}{\partial t}$
+
+</div>
+
+<div v-click="1" class="dcheck mt-3">
+
+**Integral form** for problems with symmetry. **Point form** for waves and field solvers.
+
+</div>
+
+<!--
+Clock 0:42 to 0:43 (1 min).
+Before the click, students write one equation for each picture. A box stands for divergence, and a wheel for curl.
+These are the same four laws as in Lecture 2, now for a box or a loop that shrinks to a point.
+In the third picture the wheel turns clockwise, because B grows towards us: this is the minus sign.
 -->
 
 ---
@@ -717,7 +886,7 @@ A clock is a sum of sinusoids, so we solve for **one frequency at a time**. Here
 </div>
 
 <!--
-Clock 0:41 to 0:43 (2 min).
+Clock 0:43 to 0:44 (1 min).
 This should be revision from circuit theory. The new point is that a field phasor also depends on position.
 The sum of sinusoids is the Fourier series of Lecture 1.
 A second derivative in time becomes minus omega squared; Lecture 4 uses this.
@@ -784,8 +953,8 @@ $$\frac{|\tilde{\vec{J}}_c|}{|\tilde{\vec{J}}_d|} = \frac{\sigma}{\omega\varepsi
 </div>
 
 <!--
-Clock 0:43 to 0:48 (5 min).
-On the board (5 min): (1) the curl of H in phasor form. (2) Replace J by sigma E, and mark the two terms as conduction and displacement. (3) Take the ratio of the magnitudes, sigma/(omega epsilon), and write it as fx/f.
+Clock 0:44 to 0:48 (4 min).
+On the board (4 min): (1) the curl of H in phasor form. (2) Replace J by sigma E, and mark the two terms as conduction and displacement. (3) Take the ratio of the magnitudes, sigma/(omega epsilon), and write it as fx/f.
 Let students calculate fx for seawater before the last click: 4 / (2 pi x 81 x 8.854e-12) = 890 MHz.
 Lectures 4 and 5 both start from line 2. Lecture 4 sets sigma to zero, Lecture 5 keeps it.
 Shortcut for the exam: sigma/(w eps) equals fx/f, so one calculation of fx is enough for every frequency.
@@ -879,6 +1048,181 @@ At 30 MHz the real impedance is 0.32 ohm. The diagram suggests 0.05 ohm, six tim
 2 nH is a good 0402 or 0603 ceramic part with its vias. A leaded capacitor has 8 to 15 nH, so it resonates below 6 MHz.
 Resistors and inductors have hidden parts as well; the reading for the previous slide covers them.
 At 30 MHz our circuit diagram is valid only if we add the inductances that it leaves out. The rest of the lecture is about higher frequencies, where we need the field equations.
+-->
+
+---
+glow: left
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Definitions of divergence and curl
+
+<div class="mb-1">
+
+The box and the wheel of the lecture measure these two limits.
+
+</div>
+
+<img :src="'figures/lecture3/div-curl.svg'" class="fig" style="height: 172px" alt="Left: field lines leave a charge in all directions and cross a closed box around it, so the divergence is positive. Right: magnetic field arrows circulate inside a conductor and turn a paddle wheel on its axis, so the curl is not zero. It equals the current density.">
+
+<div class="grid grid-cols-2 gap-10 mt-2">
+<div>
+
+<div class="label efield">
+
+Divergence $\nabla\cdot\vec{F}$
+
+</div>
+
+Net outward **flux** per unit volume at a point
+
+$$\nabla\cdot\vec{F} = \lim_{\Delta V\to 0}\frac{1}{\Delta V}\oint_S \vec{F}\cdot d\vec{S}$$
+
+</div>
+<div>
+
+<div class="label hfield">
+
+Curl $\nabla\times\vec{F}$
+
+</div>
+
+Largest **circulation** per unit area at a point
+
+$$(\nabla\times\vec{F})\cdot\hat{n} = \lim_{\Delta S\to 0}\frac{1}{\Delta S}\oint_C \vec{F}\cdot d\vec{l}$$
+
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. The definitions behind the box and the wheel.
+The lecture shows these two limits with a box and a wheel.
+Give the physical definition before the partial derivatives. Divergence asks whether flux starts or ends at this point. Curl asks whether a tiny paddle wheel placed at this point would turn.
+The Cartesian forms with partial derivatives are in the handout and on the formula sheet.
+-->
+
+---
+glow: right
+clicks: 2
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Stokes' theorem and the divergence theorem
+
+<div class="grid grid-cols-[1fr_1.1fr] gap-10 mt-3 items-center">
+<CellsCancel :clicks="$clicks" />
+<div class="math">
+
+<div class="label">Stokes' theorem</div>
+
+$$\oint_C \vec{F}\cdot d\vec{l} = \int_S (\nabla\times\vec{F})\cdot d\vec{S}$$
+
+The circulation round the edge is the sum of all the small loops inside it.
+
+<div v-click="2">
+
+<div class="label" mt-5>Divergence theorem</div>
+
+$$\oint_S \vec{F}\cdot d\vec{S} = \int_V (\nabla\cdot\vec{F})\,dV$$
+
+The same argument with small boxes: flux through **shared walls** cancels.
+
+</div>
+</div>
+</div>
+
+<!--
+Not part of the 50 minutes. The two theorems in symbols.
+Click 1: divide the surface into small loops, all with the same direction. Point to one shared edge and ask what happens there. Click 2: the two arrows cancel, and only the outer edge remains.
+This is also why the capacitor of Lecture 2 allowed two surfaces with the same edge.
+Reading: Paul et al. App. A, pp. 683 to 692.
+-->
+
+---
+glow: left
+clicks: 3
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# From the integral form to the point form
+
+<div class="deriv">
+<div v-click="1" class="dstep">
+<div class="dmath">
+
+$$\oint_C \vec{E}\cdot d\vec{l} = \int_S (\nabla\times\vec{E})\cdot d\vec{S} = -\int_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}$$
+
+</div>
+<div class="dwhy">
+
+**1. Faraday and Stokes:** both sides are integrals over $S$
+
+</div>
+</div>
+<div v-click="2" class="dstep">
+<div class="dmath">
+
+$$\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$$
+
+</div>
+<div class="dwhy">
+
+**2. Any $S$:** this is true for **every** surface, so the integrands are equal at every point
+
+</div>
+</div>
+<div v-click="3" class="dstep">
+<div class="dmath">
+
+$$\oint_S \vec{D}\cdot d\vec{S} = \int_V \rho_v\,dV \;\;\Longrightarrow\;\; \nabla\cdot\vec{D} = \rho_v$$
+
+</div>
+<div class="dwhy">
+
+**3. Gauss** in the same way, with the divergence theorem and any volume $V$
+
+</div>
+</div>
+</div>
+
+<div v-click="3" class="dcheck mt-3">
+
+**When to use which:** the integral form for problems with symmetry, the point form for waves and field solvers.
+
+</div>
+
+<!--
+Not part of the 50 minutes. For students to read. The step with the shrinking loop in the lecture is the picture of line 2.
+These are the same four laws, not new ones. The key step is that S and V are arbitrary, so the integrands must be equal at every point.
+Ask the class to do the step for Ampère: the curl of H equals J plus the change of D with time.
+-->
+
+---
+layout: video
+video: /videos/part2/P2-15-Curl.mp4
+vtitle: Curl as local circulation
+---
+
+<div class="eyebrow">After the lecture</div>
+
+# Curl of the field of a wire
+
+::right::
+
+<div class="label">In the video</div>
+
+A small paddle wheel moves through the field of a wire. **Outside** the wire it does not rotate: the field on its inner side is stronger, but acts over a shorter path.
+
+<div class="label" mt-4>Result</div>
+
+$\nabla\times\vec{H} = \vec{J}$ holds at **each point**. The curl shows exactly where the current is.
+
+<!--
+Not part of the 50 minutes. The same experiment as a short video, for revision.
+Play once without talking. Curved field lines do not automatically mean a curl that is not zero.
 -->
 
 ---

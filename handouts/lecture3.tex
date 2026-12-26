@@ -53,6 +53,8 @@ The divergence of a vector field $\vec A$ at a point is the net outward flux per
 \end{equation}
 Positive divergence marks a \emph{source} (more flux leaves than enters), negative divergence a \emph{sink}. The definition does not depend on any coordinate system.
 
+\paragraph{The field as a flow.} Read each arrow of the field as the velocity of water at that place. Water that appears inside a small box must leave through its walls, so the net outflow of the box shows whether there is a source inside. The strength of the field does not matter: in a strong, parallel flow as much water enters the box as leaves it, and the divergence is zero. In the lecture this box is moved through the field of two charged bodies, and it gives a number different from zero only where there is charge. This way to read a field follows the video of 3Blue1Brown listed under further reading. It is a picture only: nothing flows in a static electric field.
+
 \subsection{Cartesian form}
 
 Take a small box of sides $\Delta x$, $\Delta y$, $\Delta z$ centred at $(x,y,z)$ (Figure~\ref{fig:box}). The two faces normal to $x$ have outward normals $\pm\uvec x$ and area $\Delta y\,\Delta z$. Expanding $A_x$ to first order about the centre, their net outward flux is
@@ -98,7 +100,7 @@ The curl of $\vec A$ is a vector. Its component along a unit vector $\uvec n$ is
 (\curl\vec A)\cdot\uvec n = \lim_{\Delta S\to0}\frac{\oint_C\vec A\cdot\dl}{\Delta S}.
 \label{eq:curldef}
 \end{equation}
-The curl points along the axis about which the field circulates most strongly. Physically, imagine a tiny paddle wheel placed in a flowing fluid with velocity $\vec A$: the wheel turns if and only if the curl is non-zero, and its axis lies along $\curl\vec A$.
+The curl points along the axis about which the field circulates most strongly. Physically, imagine a tiny paddle wheel placed in a flowing fluid with velocity $\vec A$: the wheel turns if and only if the curl is non-zero, and its axis lies along $\curl\vec A$. The shape of the lines does not decide this. A wheel in a straight flow turns if the flow on one side is faster, and a wheel in a circular flow stays still if the two effects cancel (Figure~\ref{fig:fields}).
 
 \subsection{Cartesian form}
 
@@ -254,6 +256,30 @@ This holds for \emph{every} volume $V$, however small and wherever placed. The o
 \quad\Longrightarrow\quad \curl\Ev = -\pdiff{\Bv}{t}.
 \]
 The other two equations follow identically.
+
+\begin{example}{Faraday's law from a loop to a point}
+The current in a long straight motor lead rises by \SI{20}{A} in \SI{0.5}{\micro s}. A rectangular loop of \SI{4}{cm} by \SI{2}{cm} lies in the same plane, with its nearest side \SI{2}{cm} from the lead. Find the voltage round the loop, and then the voltage per unit area at a point \SI{2.5}{cm} from the lead.
+
+\solution With $B = \mu_0 I/(2\pi r)$, a loop of length $\ell$ along the lead, from $r_1$ to $r_2$, receives
+\[
+|V| = \frac{\mu_0\ell}{2\pi}\,\ln\!\Big(\frac{r_2}{r_1}\Big)\frac{\dd I}{\dd t} = \SI{80}{mV/cm}\times\ell\,\ln\!\Big(\frac{r_2}{r_1}\Big).
+\]
+The large loop ($\ell = \SI{2}{cm}$, 2 to \SI{6}{cm}) receives \SI{176}{mV}. Divide it into eight loops of \SI{1}{cm}. The four loops in each row receive 32, 23, 18 and \SI{15}{mV}, and the two rows together give \SI{176}{mV} again, because the electric fields along shared sides cancel in the sum.
+
+Now let one small loop, centred at \SI{2.5}{cm}, shrink:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Side & Voltage & Voltage per unit area \\
+\midrule
+\SI{1}{cm} & \SI{32}{mV} & \SI{32}{mV/cm^2} \\
+\SI{0.5}{cm} & \SI{8.0}{mV} & \SI{32}{mV/cm^2} \\
+\SI{0.2}{cm} & \SI{1.3}{mV} & \SI{32}{mV/cm^2} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The voltage goes to zero, but the voltage per unit area does not. Its limit is $|\curl\Ev|$ at the point, and it equals the rate of change of the field there: $\partial B/\partial t = \mu_0(\dd I/\dd t)/(2\pi r) = \SI{320}{T/s} = \SI{32}{mV/cm^2}$.
+\end{example}
 
 \begin{keyresult}[Maxwell's equations in differential form]
 \begin{align}
@@ -653,6 +679,7 @@ With $\divg\Dv = \rho_v$: $\divg\Jv = -\partial\rho_v/\partial t$. A net current
   \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~3 (vector analysis) and Sections~6.7--6.10 (continuity, charge relaxation, phasor form).
   \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~1 for an exceptionally clear treatment of vector calculus.
   \item D.~K.~Cheng, \emph{Field and Wave Electromagnetics}: Section~7.7 (time-harmonic fields).
+  \item 3Blue1Brown (G.~Sanderson), \emph{Divergence and curl: The language of Maxwell's equations, fluid flow, and more}, video, 2018, 3blue1brown.com/lessons/divergence-and-curl. One correction by its author: at 4:55 the voice says that clockwise rotation has positive curl. Anticlockwise is positive, as the drawing shows.
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}

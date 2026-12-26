@@ -9,7 +9,7 @@ Manim and Blender animations of this repository.
 |---|---|---|---|---|
 | Lecture 1: Introduction to EMC | `lecture1.md` | 32 | 2 | `l1` |
 | Lecture 2: Maxwell's equations, integral form | `lecture2.md` | 28 | 4 | `l2` |
-| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 27 | 1 | `l3` |
+| Lecture 3: Maxwell's equations, differential form, phasors | `lecture3.md` | 34 | 1 | `l3` |
 | Lecture 4: Plane waves in lossless media | `lecture4.md` | 27 | 2 | `l4` |
 | Lecture 5: Lossy media and skin depth | `lecture5.md` | 26 | 1 | `l5` |
 | Lecture 6: Reflection and shielding | `lecture6.md` | 26 | 2 | `l6` |
@@ -96,6 +96,14 @@ Its colours, font, logo and wording follow the University.
 * `layouts/`, `components/`, `style.css`, `uno.config.ts`, `setup/`, `global-bottom.vue`,
   `brocade/`, `scripts/`: shared theme, auto-pausing
   `Video.vue`, and PDF/UA + WCAG AA verification scripts.
+
+## Live 3D fields (Lecture 3)
+
+`components/FieldProbe.vue` shows a calculated field on a plate, with a small box (net outflow, divergence) or a paddle wheel
+(circulation, curl) in it. With `drag` the lecturer moves the probe with the mouse, by a click on the plate, or with the arrow keys.
+`CurlScan.vue` adds a graph on the same axis, and `LoopToPoint.vue` shrinks a loop to a point. The scenes, with their exact fields, are in
+`utils/fieldScenes.ts`; the drawing code, on three.js, is in `utils/field3d.ts`. The PDF and browsers without WebGL show still images. After a
+change to a scene, build the deck, serve it, and run `node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3`.
 
 ## Videos on the course site
 
