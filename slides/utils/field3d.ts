@@ -65,7 +65,7 @@ export const DARK: Palette = { e: '#FF7F7C', h: '#7FBAFF', f: '#8FD3D6', ink: '#
 
 const SPEED = 1.5                 // tile units per second for |F| = 1
 
-export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view: { tilt?: number, head?: number, fov?: number }, colours: Palette, light = false) {
+export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view: { tilt?: number, turn?: number, head?: number, fov?: number }, colours: Palette, light = false) {
   const T: typeof THREE_NS = await import('three')
   const renderer = new T.WebGLRenderer({ canvas, antialias: !light, alpha: true })
   renderer.shadowMap.enabled = true
@@ -290,25 +290,26 @@ export async function fieldStage(canvas: HTMLCanvasElement, tiles: Tile[], view:
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.clearViewOffset()
-    const tilt = view.tilt ?? 0.95
+    const tilt = view.tilt ?? 0.95, turn = view.turn ?? 0      // height of the eye, and its angle to the right
     // The smallest distance at which every plate, and what stands on it, is inside the picture.
-    let lo = 5, hi = 250, best = 0
+    let lo = 5, hi = 250, best = 0, mid = 0
     const fits = (d: number) => {
-      let top = -9, bot = 9, side = 0
-      camera.position.set(0, -d * Math.cos(tilt), d * Math.sin(tilt))
+      let top = -9, bot = 9, left = 9, right = -9
+      camera.position.set(d * Math.sin(turn) * Math.cos(tilt), -d * Math.cos(turn) * Math.cos(tilt), d * Math.sin(tilt))
       camera.lookAt(0, 0, 0)
       camera.updateProjectionMatrix()
       camera.updateMatrixWorld()
       for (const t of tiles) for (const i of [-1, 1]) for (const j of [-1, 1]) for (const z of [-0.16, view.head ?? 0.7]) {
         const v = new T.Vector3(t.cx + i * t.w / 2, (t.cy ?? 0) + j * (t.h ?? t.w) / 2, z).project(camera)
-        top = Math.max(top, v.y); bot = Math.min(bot, v.y); side = Math.max(side, Math.abs(v.x))
+        top = Math.max(top, v.y); bot = Math.min(bot, v.y); left = Math.min(left, v.x); right = Math.max(right, v.x)
       }
       best = (top + bot) / 2
-      return side < 0.985 && top - bot < 1.96
+      mid = turn ? (left + right) / 2 : 0
+      return Math.max(right - mid, mid - left) < 0.985 && top - bot < 1.96
     }
     for (let i = 0; i < 24; i++) { const d = (lo + hi) / 2; if (fits(d)) hi = d; else lo = d }
     fits(hi)
-    camera.setViewOffset(w, h, 0, -best * h / 2, w, h)      // centre the picture without changing the perspective
+    camera.setViewOffset(w, h, mid * w / 2, -best * h / 2, w, h)      // centre the picture without changing the perspective
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
   }

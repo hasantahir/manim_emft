@@ -1,4 +1,4 @@
-// The life of a live 3D picture (FieldProbe.vue, LoopToPoint.vue).
+// The life of a live 3D picture (FieldProbe.vue, LoopToPoint.vue, LiveFigure.vue).
 //   Phones have little graphics memory, and a browser that runs out of it shows an empty white box. So only the
 //   open slide has a WebGL canvas: it is made when the slide opens and removed after the slide closes. Until the first
 //   frame is drawn, after a loss of the graphics memory, and without WebGL, the still image of the same state shows.

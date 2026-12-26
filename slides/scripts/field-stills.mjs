@@ -1,14 +1,15 @@
-// Still images of the live 3D fields (FieldProbe.vue, LoopToPoint.vue), for the PDF, for browsers without WebGL and for
+// Still images of the live 3D fields (FieldProbe.vue, LoopToPoint.vue, LiveFigure.vue), for the PDF, for browsers without WebGL and for
 // the moment before the live picture is ready.
 // Usage: serve a built deck, then   node scripts/field-stills.mjs http://localhost:4173/ public/figures3d/lecture3
 // Files: <scene>-<state>.webp and <scene>-<state>-dark.webp, with transparent background. State n is the picture after
 // n clicks. Add a new scene to `stills` in utils/fieldScenes.ts, and to `states` here if it does not have two states.
+// Names after the folder make only these figures:   ... public/figures3d/lecture3 meters trace
 // Set CHROME=/path/to/chrome if Playwright's own Chromium is not installed.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright-chromium'
 
-const [url = 'http://localhost:4173/', out = 'public/figures3d/lecture3'] = process.argv.slice(2)
-const states = { partials: 1, laws: 1, loop: 4 }
+const [url = 'http://localhost:4173/', out = 'public/figures3d/lecture3', ...only] = process.argv.slice(2)
+const states = { partials: 1, laws: 1, loop: 4, meters: 3, circuit: 4, trace: 3 }
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 for (const scheme of ['light', 'dark']) {
@@ -17,8 +18,9 @@ for (const scheme of ['light', 'dark']) {
   await page.locator('[data-still]').first().waitFor({ state: 'attached' })
   await page.waitForTimeout(1500)
   const slides = await page.evaluate(() => [...document.querySelectorAll('[data-slidev-no]')].flatMap((s) => { const f = s.querySelector('div[data-still]'); return f ? [[s.dataset.slidevNo, f.dataset.still]] : [] }))
+  const seen = new Set()                                      // a figure on two slides: the first one has the clicks
   if (!slides.length) throw new Error('no slide with a live field found')
-  for (const [n, name] of slides) for (let k = 0; k < (states[name] ?? 2); k++) {
+  for (const [n, name] of slides.filter(([, name]) => (!only.length || only.includes(name)) && !seen.has(name) && seen.add(name))) for (let k = 0; k < (states[name] ?? 2); k++) {
     await page.goto(`${url}?still=${name}${k}#/${n}?clicks=${k}`)
     const box = page.locator(`[data-slidev-no="${n}"] [data-still][data-live]`)
     await box.waitFor()

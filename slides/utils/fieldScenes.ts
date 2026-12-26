@@ -97,4 +97,28 @@ export const stills: Record<string, [string, string][]> = {
   laws: [
     ['figures3d/lecture3/laws-0.webp', 'figures3d/lecture3/laws-0-dark.webp'],
   ],
+  meters: [
+    ['figures3d/lecture3/meters-0.webp', 'figures3d/lecture3/meters-0-dark.webp'],
+    ['figures3d/lecture3/meters-1.webp', 'figures3d/lecture3/meters-1-dark.webp'],
+    ['figures3d/lecture3/meters-2.webp', 'figures3d/lecture3/meters-2-dark.webp'],
+  ],
+  circuit: [
+    ['figures3d/lecture3/circuit-0.webp', 'figures3d/lecture3/circuit-0-dark.webp'],
+    ['figures3d/lecture3/circuit-1.webp', 'figures3d/lecture3/circuit-1-dark.webp'],
+    ['figures3d/lecture3/circuit-2.webp', 'figures3d/lecture3/circuit-2-dark.webp'],
+    ['figures3d/lecture3/circuit-3.webp', 'figures3d/lecture3/circuit-3-dark.webp'],
+  ],
+  trace: [
+    ['figures3d/lecture3/trace-0.webp', 'figures3d/lecture3/trace-0-dark.webp'],
+    ['figures3d/lecture3/trace-1.webp', 'figures3d/lecture3/trace-1-dark.webp'],
+    ['figures3d/lecture3/trace-2.webp', 'figures3d/lecture3/trace-2-dark.webp'],
+  ],
+  helix: [
+    ['figures3d/lecture3/helix-0.webp', 'figures3d/lecture3/helix-0-dark.webp'],
+    ['figures3d/lecture3/helix-1.webp', 'figures3d/lecture3/helix-1-dark.webp'],
+  ],
+  currents: [
+    ['figures3d/lecture3/currents-0.webp', 'figures3d/lecture3/currents-0-dark.webp'],
+    ['figures3d/lecture3/currents-1.webp', 'figures3d/lecture3/currents-1-dark.webp'],
+  ],
 }
