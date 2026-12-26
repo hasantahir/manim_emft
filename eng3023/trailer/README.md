@@ -12,7 +12,7 @@ question, three problems from the tutorials, and the course title. 1920 x 1080, 
 | `geometry.py` | The 15 cm trace and the parts on the board, shared by the two files above and `shots.py`. |
 | `render.sh` | Renders the shots; finished frames are kept, so it can be stopped and restarted. |
 | `titles.py` | Typesets the words with XeLaTeX (Inter). |
-| `music.py` | Synthesises the soundtrack with numpy: a theme for Highland bagpipes with drones, pipe-band drums and low strings. The tune is original and nothing is recorded, so no licence is needed. `--stems` also writes pipes, drums and strings separately. |
+| `music.py` | Synthesises the soundtrack with numpy: a trance track in B minor with a Highland bagpipe as its lead voice. The tune is original and nothing is recorded, so no licence is needed. `LEVEL` sets the balance of pipes, drums, bass, synthesisers and effects; `--stems` also writes them separately. |
 | `edit.py` | Puts frames, words and sound together, with a quick transition and a lens flare at every cut. |
 | `earth.jpg` | Surface of the Earth: NASA Blue Marble Next Generation (free to reuse, credit "NASA", which is in the small print of that shot), from the PyPI package `basemap-data`. |
 
