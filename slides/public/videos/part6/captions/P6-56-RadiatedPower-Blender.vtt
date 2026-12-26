@@ -4,13 +4,13 @@ WEBVTT
 Surround the dipole with a sphere and cut it into strips of constant θ.
 
 00:00:03.900 --> 00:00:08.400
-Each strip receives S ∝ sin^2θ over its area 2π r^2sinθ dθ.
+Each strip receives S ∝ sin²θ over its area 2π r² sinθ dθ.
 
 00:00:08.800 --> 00:00:11.800
 The strips sum to 8π/3: that, times the peak intensity, is the total radiated power.
 
 00:00:12.200 --> 00:00:15.200
-Equating it to tfrac12 I_0^2 R_rad defines the radiation resistance.
+Equating it to ½ I_0² R_rad defines the radiation resistance.
 
 00:00:15.600 --> 00:00:20.100
 A short element is a poor radiator: well under an ohm for dl = λ/50.

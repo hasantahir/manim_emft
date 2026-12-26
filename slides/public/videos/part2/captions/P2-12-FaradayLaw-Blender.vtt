@@ -4,10 +4,10 @@ WEBVTT
 A wire loop in a magnetic field B out of the page.
 
 00:00:03.900 --> 00:00:08.400
-As Phi_B changes, an electric field circulates round the loop: ∮E· dl = -dPhi_B/dt.
+As Φ_B changes, an electric field circulates round the loop: ∮E· dl = -dΦ_B/dt.
 
 00:00:08.800 --> 00:00:13.300
-The induced E opposes the change in flux (Lenz's law); it peaks when Phi_B crosses zero.
+The induced E opposes the change in flux (Lenz's law); it peaks when Φ_B crosses zero.
 
 00:00:13.700 --> 00:00:18.200
 Double the loop area: the same B gives twice the flux and twice the emf.

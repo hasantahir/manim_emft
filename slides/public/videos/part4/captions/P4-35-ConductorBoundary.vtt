@@ -7,7 +7,7 @@ Fields just outside a perfect conductor, before the boundary conditions are appl
 No field can exist inside, so tangential E and normal B must vanish at the surface.
 
 00:00:07.300 --> 00:00:10.800
-E lines end on surface charge rho_s; H is carried by a surface current J_s.
+E lines end on surface charge ρ_s; H is carried by a surface current J_s.
 
 00:00:11.200 --> 00:00:15.200
 These four conditions fix the fields at every metal surface.

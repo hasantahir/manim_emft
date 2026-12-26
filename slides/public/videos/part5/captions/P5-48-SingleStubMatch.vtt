@@ -10,4 +10,4 @@ Step 1: move towards the generator (clockwise) until the point reaches the g = 1
 Step 2: a shunt stub adds the opposite susceptance and the point slides to the centre.
 
 00:00:14.700 --> 00:00:20.700
-A short-circuited stub gives y = -jcotβl, which fixes its length.
+A short-circuited stub gives y = -j cotβl, which fixes its length.

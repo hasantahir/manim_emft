@@ -7,7 +7,7 @@ In a plane wave E and H rise and fall together.
 Their ratio is the same at every point: the intrinsic impedance η.
 
 00:00:10.300 --> 00:00:14.800
-In a dielectric with varepsilon_r = 4: η halves, so for the same E the field H doubles.
+In a dielectric with ε_r = 4: η halves, so for the same E the field H doubles.
 
 00:00:15.200 --> 00:00:19.700
-The wavelength halves too, because u = c/√(varepsilon_r).
+The wavelength halves too, because u = c/√(ε_r).
