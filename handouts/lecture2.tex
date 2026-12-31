@@ -5,15 +5,15 @@
 \handouttitle{Lecture 2}{Maxwell's Equations in Integral Form}{Gauss, Ampère, Faraday, and the coupling between cables}
 
 \begin{outcomes}
-  \item Name the four field quantities and two source quantities, their units, and the constitutive relations that link them.
-  \item Evaluate flux integrals over open and closed surfaces, and explain why only the normal component contributes.
+  \item Name the four field quantities and the two source quantities with their units, and state the material relations between them.
+  \item Evaluate flux integrals over open and closed surfaces, and explain why only the normal component is counted.
   \item Use Gauss's law with a symmetric surface to find the electric field of point, line and cylindrical charge distributions.
   \item Use Ampère's law with a symmetric path to find the magnetic field of a wire and of a coaxial cable.
-  \item Apply Faraday's law to find the emf induced in a loop, and turn it into design rules for magnetic coupling.
-  \item Explain why Ampère's law needs the displacement current, and derive the equation of charge continuity from it.
+  \item Apply Faraday's law to find the emf induced in a loop, and derive changes that reduce magnetic coupling.
+  \item Explain why Ampère's law needs the displacement current, and derive the continuity equation of charge from it.
 \end{outcomes}
 
-\noindent Lecture~1 described four coupling paths. This handout links each of them to one of Maxwell's four equations, written in the integral form that applies to a whole region of space. Lecture~3 shrinks the same laws to a single point.
+\noindent Lecture~1 described four coupling paths. Each of them follows from one of Maxwell's four equations. This handout uses the integral form of the equations, which applies to a region of space. Lecture~3 uses the point form of the same laws.
 
 \handouttoc
 
@@ -29,7 +29,7 @@ Each time the motor of our controller starts, the \SI{3.3}{V} signal of the sens
 
 \subsection{Four fields and two sources}
 
-Classical electromagnetism describes everything in terms of four vector fields and two sources (Table~\ref{tab:quantities}). The \emph{intensities} $\Ev$ and $\Hv$ are the fields that do work and drive circulation; the \emph{flux densities} $\Dv$ and $\Bv$ are the fields whose flux through a surface is counted by Gauss's laws.
+Electromagnetism uses four vector fields and two sources (Table~\ref{tab:quantities}). The \emph{intensities} $\Ev$ and $\Hv$ appear in integrals along a path, for example the voltage. The \emph{flux densities} $\Dv$ and $\Bv$ appear in integrals over a surface, the flux.
 
 \begin{table}[ht]
 \centering
@@ -53,25 +53,25 @@ Together the two forces form the \textbf{Lorentz force} on a charge $q$ moving w
 \begin{equation}
 \vec F = q\left(\Ev + \vec u\times\Bv\right),
 \end{equation}
-which is how fields are measured and how they act on the electrons in a receptor circuit.
+This force moves the electrons in a receptor circuit, and it is used to measure fields.
 
-\subsection{Constitutive relations}
+\subsection{Material relations}
 
-In a simple (linear, isotropic, homogeneous) material the fields are linked by three constitutive relations:
+In a simple (linear, isotropic, homogeneous) material three relations connect the fields. They are called the constitutive relations:
 \begin{equation}
 \Dv = \eps\Ev,\quad \eps = \eps_r\eps_0;\qquad
 \Bv = \mu\Hv,\quad \mu = \mu_r\mu_0;\qquad
 \Jv = \sigma\Ev,
 \label{eq:constitutive}
 \end{equation}
-with $\eps_0 = \SI{8.854e-12}{F/m}$ and $\mu_0 = 4\pi\times10^{-7}\,\si{H/m}$. The third relation is Ohm's law at a point: in a conductor of conductivity $\sigma$ an electric field drives a current density. Lecture~3 discusses typical values and the limits of these simple models.
+with $\eps_0 = \SI{8.854e-12}{F/m}$ and $\mu_0 = 4\pi\times10^{-7}\,\si{H/m}$. The third relation is Ohm's law at a point: in a conductor of conductivity $\sigma$ an electric field drives a current density. Lecture~3 gives typical values and explains when these relations are not valid.
 
 %======================================================================
 \section{Flux and Gauss's law for the electric field}
 
 \subsection{Flux through a surface}
 
-Divide a surface $S$ into small patches of area $\Delta A$ with unit normals $\uvec{n}$. The flux of $\Dv$ through the surface is the sum, in the limit of vanishing patches, of the normal component of $\Dv$ times the patch area:
+Divide a surface $S$ into small patches of area $\Delta A$ with unit normals $\uvec{n}$. The flux of $\Dv$ through the surface is the sum, in the limit of very small patches, of the normal component of $\Dv$ times the patch area:
 \begin{equation}
 \Psi = \int_S \Dv\cdot\dS = \int_S \Dv\cdot\uvec{n}\,\dd A = \int_S |\Dv|\cos\theta\,\dd A,
 \label{eq:flux}
@@ -96,7 +96,7 @@ where $\theta$ is the angle between the field and the normal (Figure~\ref{fig:fl
 \label{fig:flux}
 \end{figure}
 
-\video{P2-07}{\emph{Flux integral} tiles a surface with patches and tilts them to show the $\cos\theta$ factor.}
+\video{P2-07}{\emph{Flux integral} divides a surface into patches and turns them to show the factor $\cos\theta$.}
 
 \subsection{Gauss's law}
 
@@ -108,7 +108,7 @@ where $\theta$ is the angle between the field and the normal (Figure~\ref{fig:fl
 The net outward electric flux through any closed surface equals the free charge enclosed.
 \end{keyresult}
 
-Two consequences are worth stating. First, the shape of the surface is irrelevant: only what it encloses counts. A charge outside the surface sends as much flux in as out, and contributes nothing to the net flux. Second, Gauss's law always holds, but it gives the field only when symmetry lets us say that $|\Dv|$ is constant over (parts of) a suitably chosen surface and that $\Dv$ is either normal or tangent to it.
+The law has two consequences. First, the result depends only on the enclosed charge and not on the shape of the surface. The flux of a charge outside enters the surface and leaves it again, so its sum is zero. Second, the law is always true, but it gives the field only if the arrangement is symmetrical. We must know that $|\Dv|$ is constant on a part of the surface, and that $\Dv$ is normal or tangent to it.
 
 \video{P2-08}{\emph{Gauss's law} counts field lines crossing closed curves, inwards and outwards, with charges inside and outside.}
 
@@ -120,13 +120,13 @@ $\oint \Dv\cdot\dS = D_r\,4\pi r^2 = Q$, and
 \[
 \Ev = \uvec r\,\frac{Q}{4\pi\eps_0 r^2}.
 \]
-This is Coulomb's law, recovered from Gauss's law.
+This is Coulomb's law.
 \end{example}
 
 \begin{example}{The field of an overhead line}
 An infinitely long line, $d = \SI{10}{m}$ above the ground, carries a uniform charge $\rho_l = \SI{e-7}{C/m}$. Neglecting the ground, find $\Ev$ everywhere and its magnitude at ground level directly below the line.
 
-\solution By cylindrical symmetry the field is radial, $\Ev = \uvec r\,E_r(r)$, where $r$ is the distance from the line. Choose a coaxial cylinder of radius $r$ and length $L$ (Figure~\ref{fig:cyl}). The end caps carry no flux because $\Ev$ is tangent to them; on the curved side $\Ev$ is normal and constant:
+\solution By cylindrical symmetry the field is radial, $\Ev = \uvec r\,E_r(r)$, where $r$ is the distance from the line. Choose a coaxial cylinder of radius $r$ and length $L$ (Figure~\ref{fig:cyl}). There is no flux through the end faces, because $\Ev$ is parallel to them. On the curved side $\Ev$ is normal and constant:
 \[
 \oint_S \eps_0\Ev\cdot\dS = \eps_0 E_r\,(2\pi r L) = \rho_l L
 \quad\Longrightarrow\quad
@@ -151,17 +151,17 @@ At $r = d = \SI{10}{m}$, $E = 10^{-7}/(2\pi\times\SI{8.854e-12}{}\times10) \appr
   \draw[<->] (0,-1.55) -- node[below] {$L$} (5,-1.55);
   \node[lbl, anchor=west, text width=46mm] at (7.4,0) {Curved side: $\Ev\parallel\uvec n$, constant magnitude.\\[3pt] End caps: $\Ev\perp\uvec n$, no flux.};
 \end{tikzpicture}
-\caption{A cylindrical Gaussian surface around a line charge. Choosing the surface to match the symmetry turns the integral into a product.}
+\caption{A cylindrical Gaussian surface around a line charge. The surface has the symmetry of the field, so the integral becomes a product.}
 \label{fig:cyl}
 \end{figure}
 
-\begin{deeper}[the ground matters]
-A real line above a conducting ground induces a negative charge on the ground surface. Lecture~7 shows that its effect is that of an \emph{image} line $-\rho_l$ at depth $d$. Directly below the line the two contributions add, so the true field at ground level is twice the value found above, about \SI{360}{V/m}, and it points straight down. This is a first example of why boundary value problems matter in EMC.
+\begin{deeper}[Effect of the ground]
+A real line above a conducting ground induces a negative charge on the ground surface. Lecture~7 shows that its effect is that of an \emph{image} line $-\rho_l$ at depth $d$. Directly below the line the two fields add. The field at ground level is therefore twice the value above, about \SI{360}{V/m}, and it points straight down.
 \end{deeper}
 
 \subsection{Capacitance from Gauss's law}
 
-Gauss's law is the natural tool for capacitance, the quantity behind electric-field coupling. The recipe is: assume charges $\pm Q$ on two conductors, find $\Ev$ from Gauss's law, integrate $\Ev$ to obtain the voltage $V$, and form $C = Q/V$.
+Electric-field coupling depends on a capacitance, and Gauss's law gives its value in four steps. Assume charges $\pm Q$ on two conductors, find $\Ev$ from Gauss's law, integrate $\Ev$ to obtain the voltage $V$, and calculate $C = Q/V$.
 
 \begin{example}{Capacitance per unit length of a coaxial cable}
 A coaxial cable has an inner conductor of radius $a$, an outer conductor of inner radius $b$, and a dielectric of permittivity $\eps$. Find the capacitance per unit length $C'$, and evaluate it for $a = \SI{0.45}{mm}$, $b = \SI{1.47}{mm}$ and $\eps_r = 2.25$ (polyethylene).
@@ -182,10 +182,10 @@ Numerically $\ln(1.47/0.45) = 1.184$ and $C' = 2\pi(2.25)(\SI{8.854e-12}{})/1.18
 \begin{equation}
 \oint_S \Bv\cdot\dS = 0
 \end{equation}
-The net magnetic flux out of any closed surface is zero: there are no magnetic charges, and magnetic field lines always close on themselves.
+The net magnetic flux out of any closed surface is zero: there are no magnetic charges, and magnetic field lines are closed.
 \end{keyresult}
 
-An important corollary concerns open surfaces. If two open surfaces $S_1$ and $S_2$ share the same boundary curve $C$, together they form a closed surface, so the magnetic flux through each is the same. The flux ``linking a loop'' is therefore a property of the loop alone, which is what makes Faraday's law and mutual inductance well defined.
+Two open surfaces $S_1$ and $S_2$ with the same boundary curve $C$ form a closed surface together. The magnetic flux through both is therefore the same. The flux through a loop depends only on the loop and not on the surface that we use for the integral. Faraday's law and the mutual inductance need this property.
 
 \begin{table}[ht]
 \centering
@@ -202,7 +202,7 @@ EMC coupling & mutual capacitance & mutual inductance (with Faraday) \\
 \end{tabular}
 \end{table}
 
-\video{P2-10}{\emph{Gauss's law for magnetism} shows every line that leaves a closed surface returning through it.}
+\video{P2-10}{\emph{Gauss's law for magnetism} shows that every line that leaves a closed surface also enters it again.}
 
 %======================================================================
 \section{Ampère's law}
@@ -212,10 +212,10 @@ EMC coupling & mutual capacitance & mutual inductance (with Faraday) \\
 \oint_C \Hv\cdot\dl = I_\text{enc} = \int_S \Jv\cdot\dS
 \label{eq:ampere}
 \end{equation}
-The circulation of $\Hv$ around a closed path equals the current passing through any surface bounded by the path. The direction of $\dl$ and of $\dS$ are linked by the right-hand rule.
+The line integral of $\Hv$ round a closed path (the circulation) equals the current through any surface bounded by the path. The right-hand rule connects the directions of $\dl$ and $\dS$.
 \end{keyresult}
 
-As with Gauss's law, the equation always holds, but it yields $\Hv$ only when symmetry lets us choose an \emph{Amperian path} along which $\Hv$ is tangent and constant in magnitude.
+Like Gauss's law, this equation is always true, but it gives $\Hv$ only if the arrangement is symmetrical. We then choose a path on which $\Hv$ is tangent and has a constant magnitude, an \emph{Amperian path}.
 
 \begin{figure}[ht]
 \centering
@@ -247,7 +247,7 @@ As with Gauss's law, the equation always holds, but it yields $\Hv$ only when sy
     \node[capt] at (0,-2.5) {(b) coaxial cable};
   \end{scope}
 \end{tikzpicture}
-\caption{Amperian paths. (a) Circles centred on a wire. (b) In a coaxial cable carrying equal and opposite currents, the field is confined between the conductors.}
+\caption{Amperian paths. (a) Circles centred on a wire. (b) In a coaxial cable carrying equal and opposite currents, there is a field only in the cable.}
 \label{fig:ampere}
 \end{figure}
 
@@ -257,14 +257,14 @@ A long straight wire of radius $a$ carries a current $I$ distributed uniformly o
 \solution By symmetry $\Hv = \uvec\phi\,H_\phi(r)$. On a circle of radius $r$, $\oint\Hv\cdot\dl = 2\pi r H_\phi$.
 Outside ($r \ge a$) the whole current is enclosed: $H_\phi = I/(2\pi r)$.
 Inside ($r<a$) only the fraction $r^2/a^2$ is enclosed: $H_\phi = Ir/(2\pi a^2)$.
-The field rises linearly inside the wire, peaks at the surface and then falls as $1/r$.
+The field increases in proportion to $r$ inside the wire. It is largest at the surface, and outside it falls as $1/r$.
 \end{example}
 
-\begin{inpractice}[why coaxial cables do not radiate (much)]
-In a coaxial cable the inner conductor carries $I$ and the outer conductor carries $-I$. An Amperian circle outside the cable encloses zero net current, so $\Hv = 0$ outside. A coax with equal and opposite currents therefore produces no external magnetic field and cannot couple inductively to its neighbours. When the currents are not equal and opposite, the difference (the \emph{common-mode} current, Lecture~10) produces an external field exactly like that of a single wire. This is the root of most cable emission problems.
+\begin{inpractice}[The external field of a coaxial cable]
+In a coaxial cable the inner conductor carries $I$ and the outer conductor carries $-I$. An Amperian circle outside the cable encloses zero net current, so $\Hv = 0$ outside. The cable then has no magnetic coupling to its neighbours. If the currents are not equal and opposite, their difference (the \emph{common-mode} current, Lecture~10) has the external field of a single wire. This current causes many emissions of cables.
 \end{inpractice}
 
-\video{P2-11}{\emph{Ampère circulation} stretches and moves the path: the circulation stays $I$ while the wire is inside and drops to zero when it is outside.}
+\video{P2-11}{\emph{Ampère circulation} changes the shape and the position of the path. The integral is $I$ if the wire is inside the path and zero if it is outside.}
 
 %======================================================================
 \section{Faraday's law}
@@ -303,14 +303,14 @@ The minus sign is \textbf{Lenz's law}: the induced emf drives a current whose ow
 
 \subsection{Harmonic fields and loop area}
 
-If a uniform field $B(t) = B_0\sin\omega t$ threads a loop of area $A$ normally, $\Phi_B = B_0 A\sin\omega t$ and
+If a uniform field $B(t) = B_0\sin\omega t$ is normal to a loop of area $A$, $\Phi_B = B_0 A\sin\omega t$ and
 \begin{equation}
 \mathcal{E} = -\omega B_0 A\cos\omega t,\qquad |\mathcal{E}|_\text{peak} = \omega B_0 A.
 \label{eq:loop}
 \end{equation}
-The emf peaks when the flux passes through zero, where it changes fastest. It is proportional to frequency and to loop area: \emph{halve the loop area and the pick-up halves}. Routing a signal conductor directly above its return, or twisting the pair, makes $A$ small.
+The emf is largest when the flux is zero, because the flux then changes fastest. It is proportional to the frequency and to the area: \emph{half the area gives half the voltage}. A signal conductor directly above its return conductor, or a twisted pair, has a small area.
 
-\video{P2-12}{\emph{Faraday's law} plots $\Phi$ and $\mathcal{E}$ together and halves the loop area.}
+\video{P2-12}{\emph{Faraday's law} shows $\Phi$ and $\mathcal{E}$ in one graph, first for a loop and then for half its area.}
 
 \begin{example}{The induced voltage in a small loop}
 A \SI{10}{cm^2} loop sits in a uniform field of \SI{1}{\micro T} at \SI{1}{MHz}, normal to the loop. Find the peak emf.
@@ -319,22 +319,22 @@ A \SI{10}{cm^2} loop sits in a uniform field of \SI{1}{\micro T} at \SI{1}{MHz},
 \end{example}
 
 \begin{example}{A motor cable next to a sensor cable}
-A motor cable carries \SI{10}{A} and switches it off in \SI{1}{\micro s}. A sensor cable runs parallel to it for $\ell = \SI{2}{m}$; its two conductors lie in the plane of the motor wire at \SI{5}{cm} and \SI{6}{cm} from it. Estimate the voltage induced in the sensor loop.
+The current of \SI{10}{A} in a motor cable is switched off in \SI{1}{\micro s}. A sensor cable runs parallel to it for $\ell = \SI{2}{m}$; its two conductors lie in the plane of the motor wire at \SI{5}{cm} and \SI{6}{cm} from it. Estimate the voltage induced in the sensor loop.
 
 \solution The motor wire produces $B = \mu_0 I/(2\pi\rho)$. The flux through the \SI{2}{m} by \SI{1}{cm} sensor loop is
 \[
 \Phi = \int_{0.05}^{0.06}\frac{\mu_0 I}{2\pi\rho}\,\ell\,\dd\rho = \frac{\mu_0 I\ell}{2\pi}\ln\frac{6}{5}
 = (2\times10^{-7})(10)(2)(0.182) = \SI{0.73}{\micro Wb}.
 \]
-Collapsing this in \SI{1}{\micro s} gives $|\mathcal E| \approx \Delta\Phi/\Delta t \approx \SI{0.73}{V}$, enormous next to a millivolt sensor signal. Faraday's law names the three levers: reduce the loop area (twist the sensor pair), increase the separation (the logarithm falls), and reduce $\dd i/\dd t$ (slower switching edges, Lecture~1).
+The flux falls to zero in \SI{1}{\micro s}, so $|\mathcal E| \approx \Delta\Phi/\Delta t \approx \SI{0.73}{V}$. Many sensor signals are only some millivolts. Faraday's law gives three ways to reduce the voltage: a smaller loop area (twist the sensor pair), a larger distance, and a smaller $\dd i/\dd t$ (slower edges, Lecture~1).
 \end{example}
 
-\begin{deeper}[transformer emf and motional emf]
-Equation~\eqref{eq:faraday} with $\partial\Bv/\partial t$ inside the integral describes a \emph{stationary} loop in a changing field (transformer emf). If the loop moves or deforms in a static field, the charges in the wire experience the magnetic force $q\vec u\times\Bv$, which gives a motional emf $\oint(\vec u\times\Bv)\cdot\dl$. Both are captured by the flux rule $\mathcal E = -\dd\Phi_B/\dd t$ with the total derivative. Vibrating cables in the field of a transformer are an EMC example of motional emf.
+\begin{deeper}[Transformer emf and motional emf]
+Equation~\eqref{eq:faraday} with $\partial\Bv/\partial t$ inside the integral describes a \emph{stationary} loop in a changing field (transformer emf). If the loop moves or deforms in a static field, the charges in the wire experience the magnetic force $q\vec u\times\Bv$, which gives a motional emf $\oint(\vec u\times\Bv)\cdot\dl$. The equation $\mathcal E = -\dd\Phi_B/\dd t$ with the total derivative contains both. Vibrating cables in the field of a transformer are an EMC example of motional emf.
 \end{deeper}
 
-\begin{inpractice}[falling magnet]
-Drop a magnet through a coil connected to an oscilloscope. Dropping it from higher makes it faster, so the flux changes faster and the peak of the emf rises, but the pulse becomes shorter. The pulse has two halves of opposite sign, because the flux rises and then falls. The area under one half, $\int\mathcal{E}\,\dd t = N\Phi_\text{max}$, is fixed by the magnet and the coil and does not change. The areas of the two halves cancel.
+\begin{inpractice}[Falling magnet]
+Drop a magnet through a coil that is connected to an oscilloscope. From a greater height the magnet is faster, so the flux changes faster and the peak of the emf rises, but the pulse becomes shorter. The pulse has two halves of opposite sign, because the flux rises and then falls. The area under one half, $\int\mathcal{E}\,\dd t = N\Phi_\text{max}$, depends only on the magnet and the coil and does not change. The areas of the two halves cancel.
 \end{inpractice}
 
 %======================================================================
@@ -342,7 +342,7 @@ Drop a magnet through a coil connected to an oscilloscope. Dropping it from high
 
 \subsection{An inconsistency in Ampère's law}
 
-Consider a capacitor being charged by a current $I$ (Figure~\ref{fig:disp}). Apply Ampère's law~\eqref{eq:ampere} to a circle $C$ around the wire. If we choose the flat disc $S_1$ bounded by $C$, the current $I$ crosses it, so $\oint\Hv\cdot\dl = I$. If instead we choose the bulging surface $S_2$ that passes between the plates, no charge crosses it and $\oint\Hv\cdot\dl = 0$. A physical law cannot depend on an arbitrary choice of surface.
+Consider a capacitor being charged by a current $I$ (Figure~\ref{fig:disp}). Apply Ampère's law~\eqref{eq:ampere} to a circle $C$ around the wire. If we choose the flat disc $S_1$ bounded by $C$, the current $I$ crosses it, so $\oint\Hv\cdot\dl = I$. If we choose the curved surface $S_2$ that passes between the plates, no charge crosses it and $\oint\Hv\cdot\dl = 0$. The law cannot be complete, because its result must not depend on our choice of surface.
 
 \begin{figure}[ht]
 \centering
@@ -374,38 +374,38 @@ Between the plates there is no conduction current, but the electric field is cha
 \[
 I = C\diff{V}{t} = \frac{\eps A}{d}\,d\,\diff{E}{t} = A\,\diff{D}{t}.
 \]
-The current in the wire equals the rate of change of electric flux in the gap. We therefore add a \textbf{displacement current density} $\partial\Dv/\partial t$ to the conduction current. Maxwell introduced this term in 1861 and 1862 from a mechanical model of the medium; the argument from the two surfaces is the modern one. Hertz demonstrated the predicted waves in 1887 and 1888.
+The current in the wire equals the rate of change of electric flux in the gap. We therefore add a \textbf{displacement current density} $\partial\Dv/\partial t$ to the conduction current. Maxwell introduced this term in 1861 and 1862 with a mechanical model of the medium. The argument with the two surfaces is more recent. Hertz demonstrated the predicted waves in 1887 and 1888.
 
 \begin{keyresult}[Maxwell--Ampère law]
 \begin{equation}
 \oint_C\Hv\cdot\dl = \int_S\left(\Jv + \pdiff{\Dv}{t}\right)\cdot\dS
 \label{eq:maxamp}
 \end{equation}
-With the displacement term, the flat surface sees the conduction current and the bulging surface sees an equal displacement current, so both give the same circulation.
+The conduction current crosses the flat surface, and an equal displacement current crosses the curved surface. Both surfaces now give the same result.
 \end{keyresult}
 
-\video{P2-13}{\emph{Displacement current} (also in a 3D version) shows one ring with two surfaces, and the $\Hv$ field circulating around the gap.}
+\video{P2-13}{\emph{Displacement current} (also in a 3D version) shows one ring with two surfaces, and the lines of $\Hv$ round the gap.}
 
-\begin{deeper}[charge continuity]
-Apply~\eqref{eq:maxamp} to a \emph{closed} surface. A closed surface has no boundary, so the left-hand side vanishes:
+\begin{deeper}[Continuity of charge]
+Apply~\eqref{eq:maxamp} to a \emph{closed} surface. A closed surface has no boundary, so the left-hand side is zero:
 \[
 0 = \oint_S\Jv\cdot\dS + \diff{}{t}\oint_S\Dv\cdot\dS = I_\text{out} + \diff{Q_\text{enc}}{t},
 \]
-using Gauss's law~\eqref{eq:gauss}. This is the \textbf{continuity equation}: current leaving a region must reduce the charge inside it. Without the displacement current, Ampère's law would require $I_\text{out} = 0$ for every closed surface, which is false whenever charge accumulates (a capacitor charging, an antenna radiating). Maxwell's term is exactly what charge conservation demands.
+using Gauss's law~\eqref{eq:gauss}. This is the \textbf{continuity equation}: current leaving a region must reduce the charge inside it. Without the displacement current, Ampère's law would require $I_\text{out} = 0$ for every closed surface, which is wrong for a surface round one plate of a capacitor during charging. The displacement current makes Ampère's law agree with the conservation of charge.
 \end{deeper}
 
-\subsection{Why the correction matters: coupled fields}
+\subsection{Coupled electric and magnetic fields}
 
 With static fields, $\partial/\partial t = 0$ and the electric and magnetic problems separate: electrostatics and magnetostatics can be solved independently. With time-varying fields they cannot:
 \begin{itemize}
   \item Faraday: a changing $\Bv$ produces a circulating $\Ev$;
   \item Maxwell--Ampère: a changing $\Dv$ produces a circulating $\Hv$.
 \end{itemize}
-Each field regenerates the other, and the pair can sustain itself in empty space with no charges or currents at all. That self-sustaining disturbance is an electromagnetic wave (Lecture~4), and it is the mechanism behind radiated emission and radiated susceptibility.
+Each field produces the other, so both can exist together in empty space without charges or currents. This is an electromagnetic wave (Lecture~4). Radiated emission and radiated interference are waves of this kind.
 
 \begin{table}[ht]
 \centering
-\caption{Maxwell's equations in integral form, and the coupling path each one governs.}
+\caption{Maxwell's equations in integral form, and the coupling path that follows from each.}
 \label{tab:maxwell}
 \renewcommand{\arraystretch}{1.6}
 \begin{tabular}{@{}lll@{}}
@@ -413,7 +413,7 @@ Each field regenerates the other, and the pair can sustain itself in empty space
 Law & Integral form & EMC coupling \\
 \midrule
 Gauss (electric) & $\oint_S\Dv\cdot\dS = Q_\text{enc}$ & electric field (capacitive) \\
-Gauss (magnetic) & $\oint_S\Bv\cdot\dS = 0$ & flux linkage is well defined \\
+Gauss (magnetic) & $\oint_S\Bv\cdot\dS = 0$ & the flux through a loop is unique \\
 Faraday & $\oint_C\Ev\cdot\dl = -\dfrac{\dd}{\dd t}\displaystyle\int_S\Bv\cdot\dS$ & magnetic field (inductive) \\
 Maxwell--Ampère & $\oint_C\Hv\cdot\dl = \displaystyle\int_S\Big(\Jv + \pdiff{\Dv}{t}\Big)\cdot\dS$ & radiation (with Faraday) \\
 \bottomrule
@@ -422,7 +422,7 @@ Maxwell--Ampère & $\oint_C\Hv\cdot\dl = \displaystyle\int_S\Big(\Jv + \pdiff{\D
 
 \needspace{16\baselineskip}
 %======================================================================
-\section{The motor lead and the sensor lead: step by step}
+\section{The motor lead and the sensor lead}
 \label{sec:case2}
 
 \subsection{From a current to a mutual inductance}
@@ -452,7 +452,7 @@ Maxwell--Ampère & $\oint_C\Hv\cdot\dl = \displaystyle\int_S\Big(\Jv + \pdiff{\D
 \[
 \Phi = \int_d^{d+w}\frac{\mu_0I}{2\pi\rho}\,\ell\,\dd\rho = \frac{\mu_0\ell}{2\pi}\Big[\ln\rho\Big]_d^{d+w}I = \underbrace{\frac{\mu_0\ell}{2\pi}\ln\Big(1+\frac wd\Big)}_{M}\,I .
 \]
-$M$ contains only lengths and $\mu_0$. This is the mutual inductance of circuit theory, obtained from two field laws.
+$M$ contains only lengths and $\mu_0$. It is the mutual inductance of circuit theory.
 
 \par\textbf{Step 3: the voltage.} The geometry does not change, so $|v| = M\,|\dd I/\dd t|$.
 
@@ -491,16 +491,16 @@ A grounded screen round the sensor lead is not in the table. It stops the \emph{
 %======================================================================
 \section{Discussion and design}
 
-\subsection{Design task: a quieter sensor lead}
+\subsection{Design task: a lower voltage in the sensor lead}
 
 The motor lead induces \SI{2.2}{V} in the sensor lead, and the sensor resolves \SI{10}{mV}. \textbf{Change the installation so that the induced voltage is below \SI{10}{mV}.} This is a factor of 220, or \SI{47}{dB}. Write down a sketch, the voltage, one disadvantage, and the assumption that you would test first. Then compare your design with these examples.
 
 \begin{withanswers}
-Table~\ref{tab:fix2} shows that no single change to the leads gives a factor of 220. The factors multiply, however. A slower edge, a motor return beside its supply lead and a twisted sensor lead give together
+Table~\ref{tab:fix2} shows that no single change to the leads gives a factor of 220. The factors multiply. A slower edge, a motor return beside its supply lead and a twisted sensor lead give together
 \[
 \SI{2.2}{V}\times\frac{8.5}{54.7}\times\frac14\times(0.1\ \text{to}\ 0.01) = \SI{8}{mV}\ \text{to}\ \SI{1}{mV}.
 \]
-The range in the last factor, \SI{20}{dB} to \SI{40}{dB}, is the assumption to test first: it depends on how regular the twist is, and on the untwisted part at the connector. A different idea removes the loop completely. The sensor sends a digital signal on an optical fibre. This needs a converter and a supply at the sensor.
+The range in the last factor, \SI{20}{dB} to \SI{40}{dB}, is the assumption to test first: it depends on how regular the twist is, and on the untwisted part at the connector. Another design has no loop. The sensor sends a digital signal on an optical fibre. This needs a converter and a supply at the sensor.
 
 \textbf{Cancellation in research.} Boto et al.\ (2018) built a brain scanner that a person can wear. The fields of the brain are about a hundred million times smaller than the field of the Earth. The scanner stands in a shielded room, where \SI{22}{nT} remain. Coils beside the person make an equal and opposite field, controlled by four sensors near the head, and the remaining field becomes \SI{0.44}{nT}, a factor of 50. A twisted pair and this scanner use the same principle: two contributions of opposite sign. The pair needs no control, because the disturbance itself supplies both. The scanner needs a measurement, and it works only when the disturbance is slower than the controller.
 \end{withanswers}
@@ -516,19 +516,19 @@ French and Tessman (1963) showed that both calculations give the same field whil
 
 \textbf{Further arguments.} For Physicist~B: the general solution of Maxwell's equations has only charges and currents as sources, at an earlier time. For Physicist~A: a wave far from its source continues after the source is switched off, and at that place only the local equation is available. The debate has continued in the teaching journals for more than sixty years.
 
-\textbf{What it means for an engineer.} The term $\partial\Dv/\partial t$ is needed in the calculation, whatever word is used. A discussion about causes can be interesting and useful. It should not be confused with a disagreement about a prediction.
+\textbf{What it means for an engineer.} The term $\partial\Dv/\partial t$ is needed in the calculation, whatever word is used. The two physicists disagree about the word ``cause''. They predict the same field.
 \end{withanswers}
 
 %======================================================================
 \section{Summary}
 
-\begin{keyresult}[What to remember]
+\begin{keyresult}[Main results]
 \begin{itemize}
   \item Gauss (electric): $\oint\Dv\cdot\dS = Q_\text{enc}$. Charge is the source of electric flux; with symmetry it gives $\Ev$ and capacitance.
-  \item Gauss (magnetic): $\oint\Bv\cdot\dS = 0$. Magnetic field lines close; the flux through a loop is well defined.
-  \item Ampère: $\oint\Hv\cdot\dl = I_\text{enc}$, giving $H_\phi = I/2\pi r$ for a wire. Equal and opposite currents in a coax give no external field.
-  \item Faraday: $\mathcal E = -\dd\Phi_B/\dd t$; for a harmonic field $|\mathcal E| = \omega B A$. Smaller loops and slower edges couple less.
-  \item The displacement current $\partial\Dv/\partial t$ keeps Ampère's law consistent with charge conservation and couples $\Ev$ to $\Hv$, which makes waves possible.
+  \item Gauss (magnetic): $\oint\Bv\cdot\dS = 0$. Magnetic field lines are closed, and the flux through a loop is the same for every surface.
+  \item Ampère: $\oint\Hv\cdot\dl = I_\text{enc}$, giving $H_\phi = I/2\pi r$ for a wire. Equal and opposite currents in a coaxial cable give no external field.
+  \item Faraday: $\mathcal E = -\dd\Phi_B/\dd t$; for a harmonic field $|\mathcal E| = \omega B A$. A smaller loop or a slower edge gives a lower voltage.
+  \item The displacement current $\partial\Dv/\partial t$ makes Ampère's law agree with the conservation of charge. A changing electric field then produces a magnetic field, and waves are possible.
 \end{itemize}
 \end{keyresult}
 
@@ -538,11 +538,11 @@ French and Tessman (1963) showed that both calculations give the same field whil
 
 \reflect{Where in the circuit diagram is the mutual inductance of the two leads?}{Nowhere. The diagram shows connections, not positions. Two leads that are not connected appear to be independent. Think of a circuit that you have built: which conductors were close and parallel, and what would the diagram need to show them?}
 
-\reflect{A result of zero for a closed-path integral: does it mean that there is no field?}{No. Round a pair of wires with currents $I$ and $-I$ the circulation of $\Hv$ is zero, but the field between the wires is not. The integral tells us about the enclosed current. This is why a current clamp around a whole cable measures only the common-mode current, a fact that Lecture~10 uses.}
+\reflect{A result of zero for a closed-path integral: does it mean that there is no field?}{No. Round a pair of wires with currents $I$ and $-I$ the circulation of $\Hv$ is zero, but the field between the wires is not. The integral gives only the enclosed current. A current clamp round a whole cable therefore measures only the common-mode current (Lecture~10).}
 
-\reflect{Which assumption in this lecture would you check first in a real product?}{The infinite straight wire is good here, because \SI{1.5}{m} is much longer than \SI{5}{cm}. The model has no return current, so this is the assumption to check first. In a real installation the current comes back somewhere, and its position decides whether the answer is \SI{2.2}{V} or \SI{0.3}{V}.}
+\reflect{Which assumption in this lecture would you check first in a real product?}{The infinite straight wire is good here, because \SI{1.5}{m} is much longer than \SI{5}{cm}. The model has no return current, so this is the assumption to check first. In a real installation there is a return conductor. If it is close to the motor lead, the voltage is \SI{0.3}{V} instead of \SI{2.2}{V}.}
 
-\reflect{How do you recognise a discussion that no experiment can settle?}{Ask both sides for a number. If they predict the same value for every measurement, they agree about the physics and differ in the description. In your own project, look for a disagreement of this kind. Which words would you replace with a prediction?}
+\reflect{How do you recognise a discussion that no experiment can settle?}{Ask both sides for a number. If they predict the same value for every measurement, they agree about the physics and differ in the description. In your own project, look for a disagreement of this kind. Which prediction could you compare instead?}
 
 \plainsection{Exam practice}
 \examintro
@@ -594,7 +594,7 @@ $\sqrt{L'/C'} = \sqrt{0.301\times10^{-6}/85.1\times10^{-12}} = \SI{59.5}{\ohm}$,
 $I_d = \omega CV = 2\pi(10^6)(340\times10^{-12})(5) = \SI{10.7}{mA}$ (peak). \mks{2}
 \par\textbf{(e)} The net current inside a circle of \SI{5}{cm} is 2\% of \SI{10.7}{mA}, \SI{0.21}{mA}. \mks{1}
 $H = 0.214\times10^{-3}/(2\pi\times0.05) = \SI{0.68}{mA/m}$. \mks{1}
-With a complete return in the screen the field outside is zero. Only the part of the current that returns by another path, the common-mode current, produces an external field. A cable is quiet only if its return current stays inside it. \mks{2}
+With a complete return in the screen the field outside is zero. Only the part of the current that returns by another path, the common-mode current, produces an external field. The cable has no external field only if its whole return current flows in the screen. \mks{2}
 \examiner{In (a) and (b) the marks are for the symmetry argument and the choice of surface or path, not for the final formula alone.}
 \end{modelans}
 \end{examq}
@@ -621,8 +621,8 @@ With a complete return in the screen the field outside is zero. Only the part of
   \item A coaxial cable has $a = \SI{0.5}{mm}$ and $b = \SI{2}{mm}$ and carries \SI{1}{A} on the inner conductor with the return on the outer. Find $|\Hv|$ at $r = \SI{1}{mm}$ and at $r = \SI{5}{mm}$. Repeat if the outer conductor carries only \SI{0.9}{A} back.
   \ans{\SI{159}{A/m} and 0; with \SI{0.9}{A} return, the field at \SI{5}{mm} is \SI{3.2}{A/m} from the \SI{0.1}{A} common-mode current.}
   \item Show, from the magnetic energy or from the flux between the conductors, that the inductance per unit length of a coaxial cable is $L' = (\mu/2\pi)\ln(b/a)$ (ignoring the field inside the conductors), and hence that $L'C' = \mu\eps$.
-  \item A circular loop of radius \SI{5}{cm} lies \SI{20}{cm} from a long wire carrying \SI{1}{A} at \SI{50}{Hz}, in the plane of the wire. Treating $B$ as uniform over the loop, estimate the peak emf. By what factor would twisting the loop into a figure-eight of two equal halves reduce it?
-  \ans{$B = \SI{1}{\micro T}$, $\mathcal E \approx \omega B A = \SI{2.5}{\micro V}$; the halves cancel to first order, leaving only the small gradient term.}
+  \item A circular loop of radius \SI{5}{cm} lies \SI{20}{cm} from a long wire carrying \SI{1}{A} at \SI{50}{Hz}, in the plane of the wire. Treating $B$ as uniform over the loop, estimate the peak emf. What happens to the emf if the loop is twisted into a figure-eight with two equal halves?
+  \ans{$B = \SI{1}{\micro T}$, $\mathcal E \approx \omega B A = \SI{2.5}{\micro V}$; the voltages of the two halves almost cancel, and only the small difference of the field between them remains.}
   \item A parallel-plate capacitor has circular plates of radius \SI{10}{mm} and a voltage $v(t) = 5\sin(2\pi\times10^6 t)$~V across a \SI{1}{mm} air gap. Find the peak displacement current, and the peak $|\Hv|$ in the gap at a radius of \SI{5}{mm}.
   \ans{$I_d = \omega CV = \SI{87}{\micro A}$; $H = \tfrac{1}{2}\eps_0\omega(V/d)r = \SI{0.70}{mA/m}$.}
 \end{problems}

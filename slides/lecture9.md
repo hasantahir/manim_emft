@@ -11,7 +11,7 @@ parts: ['Radiation from a current', 'Pattern and power', 'Radiation from the boa
 topics:
   - ["radiation from a changing current", "fields of a Hertzian dipole", "field lines"]
   - ["orientation of a dipole", "power through a closed surface", "radiation resistance and directivity", "antennas designed by a program"]
-  - ["fields of the signal and return currents", "design of a quieter trace", "antenna factor", "emission paths of the enclosure"]
+  - ["fields of the signal and return currents", "design of a trace with less radiation", "antenna factor", "emission paths of the enclosure"]
 board: "the far field of a short wire, and the field of two opposite currents."
 highlighter: shiki
 colorSchema: auto
@@ -43,12 +43,12 @@ OUTLINE (50 minutes). The example of this lecture is the field that the currents
 - 0:00 to 0:05  Learning outcomes, outline and introduction.
 - 0:05 to 0:14  Part 1, Radiation from a current: Radiation from a changing current; fields of a Hertzian dipole; field lines.
 - 0:14 to 0:29  Part 2, Pattern and power: Orientation of a dipole; power through a closed surface; radiation resistance and directivity; antennas designed by a program.
-- 0:29 to 0:49  Part 3, Radiation from the board: Fields of the signal and return currents; design of a quieter trace; antenna factor; emission paths of the enclosure.
+- 0:29 to 0:49  Part 3, Radiation from the board: Fields of the signal and return currents; design of a trace with less radiation; antenna factor; emission paths of the enclosure.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the far field of a short wire, and the field of two opposite currents. The sheet "Board notes" has the lines to write.
 All currents and fields are rms values, as in the emissions limits. The one exception is marked on its slide.
 The magnetic field of the short wire is given. Its derivation is optional reading in the handout. The near field was discussed in Lecture 4.
-Two parts have no single answer: the discussion of an antenna that nobody can explain, and the design of a quieter trace. Let students speak first, and ask for the calculation behind each statement.
+Two parts have no single answer: the discussion of an antenna that nobody can explain, and the design of a trace with less radiation. Let students speak first, and ask for the calculation behind each statement.
 -->
 
 ---
@@ -64,7 +64,7 @@ After this lecture you will be able to:
 - Explain how a changing current radiates
 - Calculate the far field of a short wire
 - Calculate the radiation resistance and the radiated power, and use them to check a design
-- Calculate how much the return current reduces the field, and design a quieter trace
+- Calculate how much the return current reduces the field, and design a trace with less radiation
 
 </div>
 

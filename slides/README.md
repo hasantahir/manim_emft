@@ -197,8 +197,8 @@ The slides that gave the time for this are after the closing slide, and all of i
 | Lecture | Discussion | Design task | Research paper |
 |---|---|---|---|
 | 1 | A clock with a varying frequency | 8 dB less at 30 MHz | F. Di Vruno et al., *Astron. Astrophys.* 676, A75 (2023) |
-| 2 | The magnetic field in the gap of a capacitor | A quieter sensor lead | E. Boto et al., *Nature* 555, 657 (2018) |
-| 3 | Kirchhoff's voltage law and two voltmeters | A quieter ground connection | T. Yokouchi et al., *Nature* 586, 232 (2020); S. Furuta et al., arXiv:2407.00309 |
+| 2 | The magnetic field in the gap of a capacitor | A lower voltage in the sensor lead | E. Boto et al., *Nature* 555, 657 (2018) |
+| 3 | Kirchhoff's voltage law and two voltmeters | A lower voltage along the ground | T. Yokouchi et al., *Nature* 586, 232 (2020); S. Furuta et al., arXiv:2407.00309 |
 | 4 | The beginning of the far field | A coated window for phone signals | A. Kurs et al., *Science* 317, 83 (2007) |
 | 5 | The frequency for an implant | A radio link to a sensor in the body | J. S. Ho et al., *PNAS* 111, 7974 (2014) |
 | 6 | Absorption and reflection in a thin film | A ventilation opening | F. Shahzad et al., *Science* 353, 1137 (2016) |
