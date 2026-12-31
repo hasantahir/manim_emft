@@ -1,16 +1,14 @@
 # ENG3023 Electromagnetic Compatibility
 
-Interactive lecture slides, worked tutorials, printable handouts, and visual
+Interactive lecture slides, worked tutorials, printable handouts and
 animations for **ENG3023 Electromagnetic Compatibility** (and supplementary
 magnetostatics) at the James Watt School of Engineering, University of Glasgow.
 
-Electromagnetics is much easier to grasp when you can actually see the fields
-move. Every animation here focuses on one physical idea, computes the fields
-directly from Maxwell's equations, and ends on the takeaway you need for class,
-labs, and design work.
+Each animation shows one physical idea, with fields that are calculated from
+Maxwell's equations.
 
 > [!TIP]
-> **Students — you don't need to install anything to use this course.**
+> **Students: you don't need to install anything to use this course.**
 >
 > **[Open the ENG3023 Course Portal →](https://hasantahir.github.io/manim_emft/)**
 >
@@ -18,11 +16,10 @@ labs, and design work.
 
 ---
 
-## How to get the most out of these materials
+## How to use these materials
 
-- **Use the web slides directly in your browser.** Use the arrow keys to step
-  through equations and reveal answers at your own pace, and press **`o`** on
-  any deck to jump between slides in overview mode.
+- **Open the slides in your browser.** The arrow keys go to the next equation
+  or answer, and **`o`** shows all slides of a deck.
 - **Follow one product through the course.** All ten lectures use the same
   invented example, a motor controller that is 8 dB over an emissions limit at
   30 MHz. Each lecture answers one question about it. Try each **vote** and
@@ -43,32 +40,31 @@ labs, and design work.
 
 ## Course map
 
-| Session | Topic | Key ideas | Slides |
+| Session | Topic | Contents | Slides |
 | --- | --- | --- | --- |
 | **Lecture 1** | Introduction to EMC | Sources, coupling paths, receptors, clock spectra | [Open deck](https://hasantahir.github.io/manim_emft/lecture1/) |
 | **Lecture 2** | Maxwell's Equations (Integral Form) | Gauss, Ampère, Faraday, displacement current | [Open deck](https://hasantahir.github.io/manim_emft/lecture2/) |
-| **Lecture 3** | Maxwell's Equations (Differential & Phasors) | Divergence, curl, materials, time-harmonic form | [Open deck](https://hasantahir.github.io/manim_emft/lecture3/) |
+| **Lecture 3** | Maxwell's Equations (Point Form & Phasors) | Divergence, curl, materials, time-harmonic form | [Open deck](https://hasantahir.github.io/manim_emft/lecture3/) |
 | **Lecture 4** | Plane Waves in Lossless Media | Wave equation, TEM waves, intrinsic impedance, Poynting | [Open deck](https://hasantahir.github.io/manim_emft/lecture4/) |
 | **Lecture 5** | Lossy Media & Skin Depth | Attenuation, loss tangent, skin depth, dB and Nepers | [Open deck](https://hasantahir.github.io/manim_emft/lecture5/) |
 | **Lecture 6** | Reflection & Shielding | Normal incidence, SE = R + A + B, near fields, slots | [Open deck](https://hasantahir.github.io/manim_emft/lecture6/) |
 | **Tutorial 1** | Plane Waves & Shielding | Worked exam-style problems & lab connections | [Open deck](https://hasantahir.github.io/manim_emft/tutorial1/) |
 | **Lecture 7** | Boundary Value Problems | Boundary conditions, Laplace/Poisson, images, relaxation | [Open deck](https://hasantahir.github.io/manim_emft/lecture7/) |
-| **Tutorial 3** | EMC Inside a Quantum Processor | Case study: package cavity mode, differential pickup, coupling map ([arXiv:2609.22442](https://arxiv.org/abs/2609.22442)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial3/) |
-| **Lecture 8** | The Smith Chart & Matching | Reflection coefficient, immittance grid, L-networks, stubs | [Open deck](https://hasantahir.github.io/manim_emft/lecture8/) |
-| **Tutorial 2** | Smith Chart Matching | Worked L-network and quarter-wave matching | [Open deck](https://hasantahir.github.io/manim_emft/tutorial2/) |
-| **Lecture 9** | Antennas I: Current to Radiation | Accelerated charges, retarded potentials, Hertzian dipole | [Open deck](https://hasantahir.github.io/manim_emft/lecture9/) |
-| **Lecture 10** | Antennas II: Dipoles to Cables | Half-wave dipole, gain, arrays, DM/CM cable radiation, Friis | [Open deck](https://hasantahir.github.io/manim_emft/lecture10/) |
-| **Tutorial 4** | USB 3.0 Meets Wi-Fi | Case study: data spectrum, noise floor, connector bonding, range ([Intel 327216](https://www.usb.org/sites/default/files/327216.pdf)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial4/) |
-| **Tutorial 5** | One Circuit, Three Boards | An introduction to circuit boards: the return current, loop area, ground plane gaps and automatic design checks, on real KiCad boards | [Open deck](https://hasantahir.github.io/manim_emft/tutorial5/) |
-| **Tutorial 6** | Satellites and Radio Astronomy | Case study: unintended radiation from satellites, one satellite against 4,408, effect on the data, and what the rules cover ([Di Vruno et al. 2023](https://arxiv.org/abs/2307.02316)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial6/) |
+| **Tutorial 3** | EMC Inside a Quantum Processor | Case study: cavity mode of the package, coupling to each qubit ([arXiv:2609.22442](https://arxiv.org/abs/2609.22442)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial3/) |
+| **Lecture 8** | The Smith Chart & Matching | Reflection coefficient, impedance and admittance grids, matching with two components, stubs | [Open deck](https://hasantahir.github.io/manim_emft/lecture8/) |
+| **Tutorial 2** | Smith Chart Matching | Worked problems: two components, quarter-wave transformer, line and stub | [Open deck](https://hasantahir.github.io/manim_emft/tutorial2/) |
+| **Lecture 9** | Antennas I: Radiation | Accelerated charges, retarded potentials, Hertzian dipole | [Open deck](https://hasantahir.github.io/manim_emft/lecture9/) |
+| **Lecture 10** | Antennas II: Arrays & Cables | Half-wave dipole, gain, arrays, Friis equation, common-mode radiation of a cable | [Open deck](https://hasantahir.github.io/manim_emft/lecture10/) |
+| **Tutorial 4** | Interference from USB 3.0 to Wi-Fi | Case study: data spectrum, noise floor, connector bonding, range ([Intel 327216](https://www.usb.org/sites/default/files/327216.pdf)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial4/) |
+| **Tutorial 5** | One Circuit, Three Boards | An introduction to circuit boards: the return current, loop area, a slot in the ground plane, and the automatic checks of a design tool, with KiCad board files | [Open deck](https://hasantahir.github.io/manim_emft/tutorial5/) |
+| **Tutorial 6** | Satellites and Radio Astronomy | Case study: unintended radiation from satellites, the sum over 4,408 satellites, and the emission rules ([Di Vruno et al. 2023](https://arxiv.org/abs/2307.02316)) | [Open deck](https://hasantahir.github.io/manim_emft/tutorial6/) |
 
 ---
 
 ## Inside the animations
 
-Here is a sample of the visualisations you will meet in the course (sped up for
-preview; full-speed clips play inside the lectures). Curious how a plot or field
-pattern is calculated? Every Python script in [`eng3023/`](eng3023/README.md)
+These previews play faster than the videos in the lectures. To see how a plot or
+field pattern is calculated, open its script: every Python script in [`eng3023/`](eng3023/README.md)
 and [`magnetostatics/`](magnetostatics/) starts with a short note explaining
 the physics behind it.
 
@@ -86,7 +82,7 @@ in [`eng3023/README.md`](eng3023/README.md).
 
 ### Supplementary Magnetostatics Visualisations
 
-Helpful revision clips covering divergence, curl, Ampère's law, Biot–Savart,
+Short videos on divergence, curl, Ampère's law, Biot–Savart,
 forces on currents, and magnetic materials:
 
 | | | |
@@ -116,9 +112,8 @@ All 17 standalone diagrams (`.tikz`, `.pdf`, `.svg`) live in
 
 ## For lecturers & contributors: building locally
 
-> Students can safely skip everything below — this section is only needed if
-> you are rendering full-resolution videos, editing slide decks, or exporting
-> tagged Moodle PDFs on your own machine.
+> Students do not need this section. It explains how to render the videos, edit
+> the slides and export the PDFs for Moodle.
 
 The root [`Makefile`](Makefile) compiles videos, TikZ figures, slides, and PDFs
 for any lecture in one command:
@@ -134,7 +129,7 @@ make help                  # list every target and option
 
 Every deck accepts its full name (`lecture1`–`lecture10`, `tutorial1`–`tutorial6`, `revision1`, `revision2`)
 or short alias (`l1`–`l10`, `t1`–`t6`, `r1`, `r2`). Run `make list` to see
-all 17 decks with their video and figure counts.
+all 18 decks with their video and figure counts.
 
 ```bash
 make l3 QUALITY=l          # fast 480p preview build (l=480p15, m=720p30, h=1080p60, k=4K60)
@@ -176,7 +171,7 @@ manim_emft/
 │   ├── l<N>_<topic>.py   Manim scenes for course block N
 │   ├── blender/          Cycles 3D layer + Manim overlay pipeline (14 scenes)
 │   └── trailer/          86-second course trailer: 3D shots, words, soundtrack, edit
-├── slides/               Slidev decks for ENG3023 Lectures 1–10 & Tutorials 1–2 (see slides/README.md)
+├── slides/               Slidev decks for ENG3023 Lectures 1–10 & Tutorials 1–6 (see slides/README.md)
 │   ├── figures/          TikZ figures and A4 student handouts
 │   ├── public/           built SVGs, handouts, video posters and WebVTT captions
 │   ├── scripts/          accessible PDF/UA export, WCAG AA contrast check, video & caption tools
