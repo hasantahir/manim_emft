@@ -163,7 +163,7 @@ $$\nabla\times\vec{H} = \varepsilon\frac{\partial\vec{E}}{\partial t}$$
 
 <div v-click="2" class="dcheck mt-1">
 
-Each field drives the other, and the wave moves on **without a wire**.
+The change of each field produces the other field, and the wave needs **no wire**.
 
 </div>
 

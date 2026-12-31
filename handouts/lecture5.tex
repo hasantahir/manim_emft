@@ -137,7 +137,7 @@ the conduction current in phase with $\Ev$ and the displacement current $90^\cir
   \draw[->, line width=1.6pt, ink] (0,0) -- (3.4,2.0) node[above right] {$\Jv$};
   \draw[dashed, grey] (3.4,0) -- (3.4,2.0) -- (0,2.0);
   \draw[gold] (0,1.0) arc (90:30.5:1.0); \node[gold] at (0.65,1.2) {$\theta$};
-  \node[lbl, anchor=west, text width=62mm] at (5.4,1.2) {$\tan\theta = \sigma/\omega\eps$.\\[3pt] Large $\theta$: conduction dominates, the medium is a conductor. Small $\theta$: displacement dominates, the medium is a dielectric.};
+  \node[lbl, anchor=west, text width=62mm] at (5.4,1.2) {$\tan\theta = \sigma/\omega\eps$.\\[3pt] Large $\theta$: the conduction current is larger, and the medium is a conductor. Small $\theta$: the displacement current is larger, and the medium is a dielectric.};
 \end{tikzpicture}
 \caption{Conduction and displacement current densities as phasors.}
 \label{fig:currents}
@@ -425,7 +425,7 @@ Always calculate $\sigma/\omega\eps$ first. The formula $\delta = 1/\sqrt{\pi f\
 
 \subsection{Discussion: the frequency for an implant}
 
-An implant lies \SI{5}{cm} deep and receives its power from outside, with a coil of only \SI{2}{mm}. Five centimetres of muscle take \SI{2}{dB} at \SI{10}{MHz} and \SI{14}{dB} at \SI{1.6}{GHz}. The voltage in the coil is $V = 2\pi f B A$. Engineer~A: ``Tissue absorbs less at a low frequency. Stay below \SI{10}{MHz}.'' Engineer~B: ``A small coil gives almost no voltage at a low frequency. Go above \SI{1}{GHz}.'' Which statement do you support? Which quantity do both engineers leave out?
+An implant lies \SI{5}{cm} deep and receives its power from outside, with a coil of only \SI{2}{mm}. Five centimetres of muscle take \SI{2}{dB} at \SI{10}{MHz} and \SI{14}{dB} at \SI{1.6}{GHz}. The voltage in the coil is $V = 2\pi f B A$. Engineer~A: ``Tissue absorbs less at a low frequency. Stay below \SI{10}{MHz}.'' Engineer~B: ``A small coil gives almost no voltage at a low frequency. Go above \SI{1}{GHz}.'' Which statement can you support? Which quantity do both engineers leave out?
 
 \begin{withanswers}
 From \SI{10}{MHz} to \SI{1.6}{GHz} the voltage rises by $20\log_{10}160 = \SI{44}{dB}$ for the same $B$, and the tissue takes \SI{12}{dB} more. This supports engineer~B, but it is not complete. The limit on heating of the body decides how strong $B$ may be, and this limit also depends on the frequency. The size of the source, the spreading of the wave and the resistance of the coil are missing too.

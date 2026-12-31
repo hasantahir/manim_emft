@@ -233,7 +233,7 @@ The divergence theorem converts the two Gauss laws; Stokes's theorem converts Fa
     \draw[hfield!70, line width=0.7pt, -{Stealth[length=4pt]}] (\x+0.75,\y+0.75) ++(0.45,0) arc (0:300:0.45);
   }
   \draw[hfl, line width=2pt, midarrow=0.15, midarrow=0.4, midarrow=0.65, midarrow=0.9] (0,0) -- (6,0) -- (6,3) -- (0,3) -- cycle;
-  \node[lbl, anchor=west, text width=60mm] at (6.6,1.5) {Inner edges are shared by two cells and traversed in opposite directions, so they cancel. Only the outer boundary $C$ remains.};
+  \node[lbl, anchor=west, text width=60mm] at (6.6,1.5) {Each inner edge belongs to two cells, with opposite directions, so its contributions cancel. Only the outer boundary $C$ remains.};
 \end{tikzpicture}
 \caption{Stokes's theorem: the contributions of the inner edges cancel.}
 \label{fig:tiling}

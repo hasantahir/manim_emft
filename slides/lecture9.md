@@ -48,7 +48,7 @@ OUTLINE (50 minutes). The example of this lecture is the field that the currents
 On the board: the far field of a short wire, and the field of two opposite currents. The sheet "Board notes" has the lines to write.
 All currents and fields are rms values, as in the emissions limits. The one exception is marked on its slide.
 The magnetic field of the short wire is given. Its derivation is optional reading in the handout. The near field was discussed in Lecture 4.
-Two parts have no single answer: the discussion of an antenna that nobody can explain, and the design of a trace with less radiation. Let students speak first, and ask for the calculation behind each statement.
+Two parts have no single answer: the discussion of an antenna designed by a program, and the design of a trace with less radiation. Let students speak first, and ask for the calculation behind each statement.
 -->
 
 ---
@@ -423,7 +423,7 @@ $$P_{\text{rad}} = \oint S_{\text{av}}\,r^2\sin\theta\,d\theta\,d\phi = 40\pi^2 
 </div>
 <div class="dwhy">
 
-**2. Add it up** over a large sphere
+**2. Integrate** over a large sphere
 
 </div>
 </div>
@@ -468,7 +468,7 @@ class: task
 
 <div class="task-note">In pairs, 3 minutes</div>
 
-# Discussion: an antenna that nobody can explain
+# Discussion: an antenna designed by a program
 
 <div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-start">
 <div text-lg>
@@ -653,7 +653,7 @@ $$|E_{\text{pair}}| \approx ks\,|E|, \qquad ks = \frac{2\pi s}{\lambda} = 0.001$
 
 <div v-click="3" class="mt-3">
 
-Our board is $20\ \text{dB}$ **below** the limit.
+The field of our board is $20\ \text{dB}$ **below** the limit.
 
 </div>
 <div v-click="4" class="dcheck mt-3">
@@ -709,7 +709,7 @@ $$E_{\text{pair}} = \frac{120\pi^2\,I\,\Delta\ell\,s}{\lambda^2\,r}$$
 
 <div class="mt-6">
 
-**Three ways to begin:** change the area $\Delta\ell\,s$, change the current, or change what the receiver sees.
+**Ways to begin:** change the area $\Delta\ell\,s$, change the current, or change the signal so that the receiver measures less of it.
 
 </div>
 </div>
@@ -740,7 +740,7 @@ clicks: 2
 | **2** | Trace of $3\ \text{cm}$, half the current | $20$ | The parts must be close together |
 | **3** | Clock of $50\ \text{MHz}$, plane $0.8\ \text{mm}$ below the trace | $22$ | Slower processor, $2\ \text{dB}$ too high |
 | **4** | Trace of $3\ \text{cm}$, clock varied by $1\,\%$ | $17$ | The energy stays the same |
-| **5** | A plane below **and** above the trace, $0.2\ \text{mm}$ away | Very small | Vias and edges now decide |
+| **5** | A plane below **and** above the trace, $0.2\ \text{mm}$ away | Very small | The rest depends on vias and edges |
 
 </div>
 
@@ -1047,7 +1047,7 @@ class: exam
 
 <div class="try mt-3" text-base>
 
-A straight $15\ \text{cm}$ wire carries $I = 2\ \text{mA}$ at $f = 50\ \text{MHz}$ ($\lambda = 6.0\ \text{m}$). **(a)** Verify that $r = 3\ \text{m}$ is in the far field. *(2 marks)* **(b)** Compute the broadside electric field $|E_\theta|$ at $3\ \text{m}$ in $\text{dB}\mu\text{V/m}$ and compare with the $40\ \text{dB}\mu\text{V/m}$ CISPR 32 Class B limit. *(4 marks)* **(&#99;)** Find its radiation resistance $R_r$. *(2 marks)*
+A straight $15\ \text{cm}$ wire carries $I = 2\ \text{mA}$ at $f = 50\ \text{MHz}$ ($\lambda = 6.0\ \text{m}$). **(a)** Show that $r = 3\ \text{m}$ is in the far field. *(2 marks)* **(b)** Calculate the electric field $|E_\theta|$ at right angles to the wire at $3\ \text{m}$, in $\text{dB}\mu\text{V/m}$, and compare it with the $40\ \text{dB}\mu\text{V/m}$ CISPR 32 Class B limit. *(4 marks)* **(&#99;)** Find its radiation resistance $R_r$. *(2 marks)*
 
 </div>
 

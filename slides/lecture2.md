@@ -584,7 +584,7 @@ clicks: 1
 <Live2 name="twist" :step="$clicks" :height="350" alt="The sensor lead beside the motor lead, in its magnetic field. Without a twist the whole loop adds one voltage. When the two wires are twisted, neighbouring half-turns have voltages of opposite sign, and their sum is zero." />
 <div>
 
-Neighbouring half-turns see the flux in **opposite directions**.
+The flux passes through neighbouring half-turns in **opposite directions**.
 
 <div v-click="1" class="dcheck mt-5">
 

@@ -83,7 +83,7 @@ A \textbf{uniform plane wave} has fields that are constant in magnitude and phas
   \foreach \r in {0.8,1.6,2.4,3.2,4.0,4.8,5.6,6.4,7.2}
     \draw[efield!70, line width=0.8pt] (-35:\r) arc (-35:35:\r);
   \draw[ink, line width=1pt, fill=fog, fill opacity=0.5] (5.9,-0.9) rectangle (7.6,0.9);
-  \node[lbl, anchor=west, text width=40mm] at (8.0,0) {Over a small region far from the source the wavefronts are nearly flat: a plane wave.};
+  \node[lbl, anchor=west, text width=40mm] at (8.0,0) {Far from the source, a small part of the wavefronts is almost flat: a plane wave.};
   \node[lbl] at (0,-0.5) {source};
 \end{tikzpicture}
 \caption{At large distances a small part of a spherical wavefront is almost plane.}
@@ -373,7 +373,7 @@ so $E_z$ cannot change with time. A wave that oscillates has $E_z = 0$. Faraday'
 
 \subsection{Discussion: the beginning of the far field}
 
-Two engineers judge the test at \SI{3}{m} and \SI{30}{MHz}, where $\lambda = \SI{10}{m}$. Engineer~A: ``\SI{3}{m} is more than $\lambda/2\pi = \SI{1.6}{m}$. This is the far field.'' Engineer~B: ``\SI{3}{m} is only $0.3\,\lambda$. This is not the far field.'' Which statement do you support? For a short wire, with $x = 2\pi r/\lambda$, the exact field perpendicular to the wire is
+Two engineers judge the test at \SI{3}{m} and \SI{30}{MHz}, where $\lambda = \SI{10}{m}$. Engineer~A: ``\SI{3}{m} is more than $\lambda/2\pi = \SI{1.6}{m}$. This is the far field.'' Engineer~B: ``\SI{3}{m} is only $0.3\,\lambda$. This is not the far field.'' Which statement can you support? For a short wire, with $x = 2\pi r/\lambda$, the exact field perpendicular to the wire is
 \[
 \frac{E}{E_{\text{far}}} = \sqrt{1 - \frac1{x^2} + \frac1{x^4}} .
 \]

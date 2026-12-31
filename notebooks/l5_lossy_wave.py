@@ -115,7 +115,7 @@ def _(EPS0, MU0, eps_r, freq, log_sigma, material, materials, np):
     elif loss_tan > 100:
         regime = "good conductor"
     else:
-        regime = "quasi-conductor"
+        regime = "lossy medium"
     return alpha, beta, delta, eta, f, lam, loss_tan, regime
 
 

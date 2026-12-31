@@ -164,7 +164,7 @@ $$\gamma = \sqrt{j\omega\mu\,(\sigma + j\omega\varepsilon)} = \alpha + j\beta$$
 
 $$\tilde{E}_x = E_0\, e^{-\alpha z}\, e^{-j\beta z}$$
 
-$\alpha$: smaller. $\ \beta$: delayed.
+$\alpha$ gives the attenuation, and $\beta$ the phase.
 
 </div>
 </div>
@@ -368,7 +368,7 @@ $20\log_{10}(160) =$ $44\ \text{dB}$
 
 **Engineer B:** a small coil gives almost no voltage at a low frequency. Go above $1\ \text{GHz}$.
 
-Which statement do you support? Write your **claim**, a **calculation**, and one **quantity that both engineers leave out**.
+Which statement can you support? Write your **claim**, a **calculation**, and one **quantity that both engineers leave out**.
 
 </div>
 </div>

@@ -90,7 +90,7 @@ where $\theta$ is the angle between the field and the normal (Figure~\ref{fig:fl
     \draw[efl, ->] ($(c)+(\dx,-1.6)$) -- ++(0,3.6);
   \node[text=efield] at (3.3,3.4) {$\Dv$};
   \draw (c) ++(0,0.8) arc (90:108:0.8) node[midway, above, font=\small] {$\theta$};
-  \node[lbl, text width=60mm, anchor=west] at (4.5,1.2) {Only $D\cos\theta$ crosses the patch:\\ $\Delta\Psi = \Dv\cdot\uvec n\,\Delta A$.\\[4pt] Tilting the patch by $90^\circ$ makes the flux through it zero.};
+  \node[lbl, text width=60mm, anchor=west] at (4.5,1.2) {Only $D\cos\theta$ passes through the patch:\\ $\Delta\Psi = \Dv\cdot\uvec n\,\Delta A$.\\[4pt] If the patch is turned by $90^\circ$, the flux through it is zero.};
 \end{tikzpicture}
 \caption{Flux through a small patch. The flux counts how much of the field passes \emph{through} the surface.}
 \label{fig:flux}
@@ -295,7 +295,7 @@ The minus sign is \textbf{Lenz's law}: the induced emf drives a current whose ow
   \node[text=hfield, anchor=west] at (4.3,1.9) {$\Bv(t)$ out of the page, increasing};
   \draw[efl, ->] (4.6,1.0) arc (-30:240:0.45);
   \node[text=efield, anchor=west] at (5.2,1.05) {induced $\Ev$ circulates clockwise};
-  \node[anchor=west, text width=60mm] at (4.3,-0.3) {\small Lenz: the induced current makes a field into the page, opposing the increase.};
+  \node[anchor=west, text width=60mm] at (4.3,-0.3) {\small Lenz's law: the field of the induced current points into the page and opposes the increase.};
 \end{tikzpicture}
 \caption{Faraday's law for a stationary loop in a growing magnetic field.}
 \label{fig:faraday}

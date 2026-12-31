@@ -14,7 +14,7 @@
 
 \begin{document}
 \noindent
-{\Large\bfseries\color{ink} ENG3023 Electromagnetic Compatibility \hfill Printable Smith Chart}\\[2pt]
+{\Large\bfseries\color{ink} ENG3023 Electromagnetic Compatibility \hfill Blank Smith Chart}\\[2pt]
 {\small\color{ink!75} University of Glasgow · Impedance ($Z$, solid navy) and Admittance ($Y$, dashed teal) Grid · Normalise to $Z_0 = 50\,\Omega$}
 \vspace{4pt}
 \hrule height 1pt
@@ -113,13 +113,13 @@
 \vspace{4pt}
 \noindent
 {\small\color{ink}
-\textbf{Quick reference:} \quad
+\textbf{Equations:} \quad
 $\Gamma = \dfrac{z - 1}{z + 1}$ \quad|\quad
 $\text{VSWR} = \dfrac{1 + |\Gamma|}{1 - |\Gamma|}$ \quad|\quad
 $RL = -20\log_{10}|\Gamma|$ dB \quad|\quad
 $y = 1/z$ is $180^\circ$ across the centre.\\[3pt]
-\textbf{Element moves:} Series $L$ ($+jx$): clockwise on $r$ · Series $C$ ($-jx$): anticlockwise on $r$ · Shunt $C$ ($+jb$): clockwise on $g$ · Shunt $L$ ($-jb$): anticlockwise on $g$.\\[3pt]
-\textbf{L-network rule:} Inside $r=1$ ($r_L>1 \Rightarrow g_L<1$): \textbf{shunt first}. Inside $g=1$ ($g_L>1 \Rightarrow r_L<1$): \textbf{series first}. Outside both ($r_L\le 1$ and $g_L\le 1$): \textbf{either works}.\\[3pt]
-\textbf{Values:} $L_{\text{ser}} = \dfrac{x Z_0}{\omega}$, $C_{\text{ser}} = \dfrac{1}{\omega |x| Z_0}$, $C_{\text{sh}} = \dfrac{b}{\omega Z_0}$, $L_{\text{sh}} = \dfrac{Z_0}{\omega |b|}$. \quad Line towards generator: \textbf{clockwise} ($0.5\lambda$ per full turn).
+\textbf{Components:} Series $L$ ($+jx$): clockwise on $r$ · Series $C$ ($-jx$): anticlockwise on $r$ · Parallel $C$ ($+jb$): clockwise on $g$ · Parallel $L$ ($-jb$): anticlockwise on $g$.\\[3pt]
+\textbf{First component at the load:} Inside the circle $r=1$ ($r_L>1$): \textbf{in parallel}. Inside the circle $g=1$ ($g_L>1$): \textbf{in series}. Outside both circles: \textbf{either order}.\\[3pt]
+\textbf{Values:} series $L = \dfrac{x Z_0}{\omega}$, $C = \dfrac{1}{\omega |x| Z_0}$; parallel $C = \dfrac{b}{\omega Z_0}$, $L = \dfrac{Z_0}{\omega |b|}$. \quad Line towards generator: \textbf{clockwise} ($0.5\lambda$ per full turn).
 }
 \end{document}

@@ -204,7 +204,7 @@ The slides that gave the time for this are after the closing slide, and all of i
 | 6 | Absorption and reflection in a thin film | A ventilation opening | F. Shahzad et al., *Science* 353, 1137 (2016) |
 | 7 | One ground plane or two | Placing the parts of a board | M. J. Turner et al., *Phys. Rev. Applied* 14, 014097 (2020) |
 | 8 | The bandwidth of a matching network | A match that also filters | H. Li et al., *Phys. Rev. Lett.* 123, 164102 (2019) |
-| 9 | An antenna that nobody can explain | 20 dB less from one trace | E. A. Karahan et al., *Nat. Commun.* 15 (2024) |
+| 9 | An antenna designed by a program | 20 dB less from one trace | E. A. Karahan et al., *Nat. Commun.* 15 (2024) |
 | 10 | The cable or the board | 14 dB at the lowest cost | E. Petroff et al., *MNRAS* 451, 3933 (2015) |
 
 ## Style of the slides
