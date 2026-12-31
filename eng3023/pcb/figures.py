@@ -131,7 +131,7 @@ def main(geo, out):
     plane = ["\\draw[beside, line width=0.9pt] " + pt(45, 57.5) + " -- " + pt(45, 63) + ";",
              f"\\fill[beside] {pt(45, 57.5)} circle[radius=1.4pt];",
              label(45, 63, "ground plane (bottom)", "lbl, font=\\sffamily\\small, text=beside, anchor=north")]
-    track = [label(62, 34, "150 mm clock track", "note")]
+    track = [label(62, 34, "150 mm clock trace", "note")]
 
     write(out, "board-slot", board(g["2layer-slot"]) + names() + track + plane
           + [label(XM + 3, 34, "motor supply (bottom)", "note, anchor=west")])
