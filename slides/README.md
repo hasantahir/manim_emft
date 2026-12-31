@@ -170,7 +170,7 @@ that is 8 dB above the CISPR 32 Class B limit at 30 MHz. All its numbers are cal
 ## Structure of a lecture
 
 1. **Learning outcomes** and **outline** (`<Outline />`), together 1 minute, 2 in Lecture 1.
-2. Three parts. Each starts with a **section slide** (`layout: section`, `part: N`, and the name of the part as the title):
+2. **The parts**, as many as the content needs (two to four). Each starts with a **section slide** (`layout: section`, `part: N`, and the name of the part as the title):
    a full page in one of the light University colours with University Blue text. `colour: yellow | pink | cyan | green` in the frontmatter of
    the slide selects it. Each lecture uses three different colours, in an order that changes from lecture to lecture.
 3. **Summary**, with the answer to the question in the title and one row for each part, and the closing slide with the topic of the next lecture.
@@ -188,7 +188,7 @@ Each lecture has two parts without a single answer, about 14 of the 50 minutes. 
 1. **Discussion** (`class: task`, 4 minutes): two engineers interpret the same facts. Students make one short calculation first, then write a
    claim, a calculation that supports it, and what is missing. Both statements can be supported under a condition.
 2. **Result and open point** (2 minutes): the condition for each statement, the research paper, and one question that stays open.
-3. **Design task** (5 minutes): a requirement with a number, the formula of the lecture, and "three ways to begin".
+3. **Design task** (5 minutes): a requirement with a number, the formula of the lecture, and "ways to begin", as many as are useful.
 4. **Comparison of designs** (3 minutes, or 4 with the bench test): a table with a value and a disadvantage for each design, and what the formula shows. At least one design
    misses the requirement. The notes ask for one sentence of reflection.
 
@@ -208,6 +208,9 @@ The slides that gave the time for this are after the closing slide, and all of i
 | 10 | The cable or the board | 14 dB at the lowest cost | E. Petroff et al., *MNRAS* 451, 3933 (2015) |
 
 ## Style of the slides
+
+The rules for the text itself, with the list of terms, are in [`WRITING.md`](../WRITING.md). `python3 scripts/check-writing.py lecture8`
+lists the places in one session that may break them.
 
 * **The title of a lecture is a question** that can be answered with "no" (Betteridge's law of headlines), in plain words:
   "Does an aluminium wall stop every field?" The topic is in the line below it, and the summary gives the answer with the reason.

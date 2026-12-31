@@ -48,6 +48,8 @@ Needs `texlive-latex-extra texlive-pictures texlive-science texlive-fonts-recomm
 
 ## Style
 
+The rules for the text, with the list of terms, are in [`WRITING.md`](../WRITING.md).
+
 All handouts use `eng3023-handout.sty`. The text is grayscale and plain, with no coloured
 boxes; colour appears only in figures, where red is reserved for electric fields and blue for
 magnetic fields. Vectors carry an arrow (`\vec`, `\Ev`, `\Hv`, ...). The package provides
