@@ -119,7 +119,7 @@ def check(name, path, text, flags):
         seen = set()
         for m in re.finditer(r'\b[A-Z][A-Z]{1,6}\b', text):
             a = m.group(0)
-            if a in KNOWN or a in seen: continue
+            if a in KNOWN or a in seen or re.match(r'[A-Z]{2} [A-Z][a-z]', text[m.start():]): continue   # CR Paul: initials of an author
             seen.add(a)
             if not re.search(r'\(\s*%s\s*\)|%s \(|%s,? (?:is|are|means|stands)' % (a, a, a), text): add(m.start(), f'"{a}" is not written out in this file', m.start(), m.end())
     if '--long' in flags:

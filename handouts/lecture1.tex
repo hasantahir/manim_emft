@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
@@ -48,8 +48,8 @@ A system is electromagnetically compatible if
 
 \textbf{Electromagnetic interference (EMI)} is the degradation in performance of a device, equipment or system caused by an electromagnetic disturbance. When the disturbance lies in the radio band it is also called radio-frequency interference (RFI). EMI usually has one of three origins:
 \begin{itemize}
-  \item \emph{non-linearity}, which produces harmonics of a clock or a carrier (a switching transistor is a strongly non-linear element);
-  \item \emph{reactive coupling} through the electric field (a mutual capacitance) or the magnetic field (a mutual inductance) between neighbouring conductors;
+  \item \emph{non-linearity}, which produces harmonics of a clock or a carrier (a switching transistor is a strongly non-linear element)
+  \item \emph{reactive coupling} through the electric field (a mutual capacitance) or the magnetic field (a mutual inductance) between neighbouring conductors
   \item \emph{radiation}, when wires, traces and slots behave as antennas.
 \end{itemize}
 
@@ -86,7 +86,7 @@ The amplifier of a television antenna near an airport was faulty. It oscillated 
 In the United Kingdom, equipment placed on the market must satisfy the \emph{Electromagnetic Compatibility Regulations 2016}; in the European Union the equivalent is the EMC Directive 2014/30/EU, and in the United States Part 15 of the rules of the Federal Communications Commission (FCC). A manufacturer usually shows compliance with product standards, for example EN~55032 (the European version of CISPR~32) for the emissions of multimedia equipment and EN~55035 for its immunity. The limits in these standards are given in decibels, see Section~\ref{sec:db}.
 
 \begin{inpractice}[emission limits]
-For a Class~B (residential) product, CISPR~32 limits the radiated electric field measured at \SI{10}{m} to \SI{30}{dB\micro V/m} between \SI{30}{MHz} and \SI{230}{MHz}, and \SI{37}{dB\micro V/m} from \SI{230}{MHz} to \SI{1}{GHz} (quasi-peak detector). Thirty \si{dB\micro V/m} is a field of \SI{32}{\micro V/m}. A common-mode current of a few microamperes on one cable can exceed it, as Lecture~10 shows.
+For a Class~B (residential) product, CISPR~32 limits the radiated electric field measured at \SI{10}{m} to \SI{30}{dB\micro V/m} between \SI{30}{MHz} and \SI{230}{MHz}, and \SI{37}{dB\micro V/m} from \SI{230}{MHz} to \SI{1}{GHz} (quasi-peak detector). A level of \SI{30}{dB\micro V/m} is a field of \SI{32}{\micro V/m}. A common-mode current of a few microamperes on one cable can exceed it, as Lecture~10 shows.
 \end{inpractice}
 
 %======================================================================
@@ -114,9 +114,9 @@ Energy can reach another circuit on four paths (Figure~\ref{fig:paths}). The fir
   \begin{scope}[xshift=4.6cm]
     \node[capt] at (1.8,3.0) {2. Electric field};
     \fill[ink] (0.6,2.0) circle (0.18); \fill[ink] (3.0,2.0) circle (0.18);
-    \foreach \a in {-30,-15,0,15,30} \draw[efl, midarrow] (0.8,2.0) .. controls (1.8,{2.0+\a/30}) .. (2.8,2.0);
-    \node[lbl, font=\footnotesize] at (0.6,1.4) {source};
-    \node[lbl, font=\footnotesize] at (3.0,1.4) {receptor};
+    \foreach \a in {-22,-11,0,11,22} \draw[efl, midarrow] (0.8,2.0) .. controls (1.8,{2.0+\a/30}) .. (2.8,2.0);
+    \node[lbl, font=\footnotesize] at (0.5,1.4) {source};
+    \node[lbl, font=\footnotesize] at (3.1,1.4) {receptor};
     \node[lbl, font=\footnotesize] at (1.8,0.6) {mutual capacitance $C_m$};
     \node[lbl, font=\footnotesize] at (1.8,-0.75) {$i_2 = C_m\,\dd v_1/\dd t$};
   \end{scope}
@@ -276,7 +276,7 @@ A real clock has finite rise and fall times. Figure~\ref{fig:trap} defines the t
 \centering
 \begin{tikzpicture}[x=1.15cm, y=1cm]
   \draw[->] (-0.2,0) -- (7.3,0) node[right] {$t$};
-  \draw[->] (0,-0.2) -- (0,2.9) node[above] {$v(t)$};
+  \draw[->] (0,-0.2) -- (0,2.9) node[left] {$v(t)$};
   \draw[ink, line width=1.6pt] (0,0) -- (0.4,2.2) -- (3.0,2.2) -- (3.4,0) -- (6.0,0) -- (6.4,2.2) -- (7.0,2.2);
   \draw[dashed, grey] (0,2.2) node[left, text=ink] {$A$} -- (0.4,2.2);
   \draw[dashed, grey] (0.2,1.1) -- (0.2,-0.6); \draw[dashed, grey] (3.2,1.1) -- (3.2,-0.6);
@@ -334,9 +334,9 @@ On log-log axes the bound is three straight lines (Figure~\ref{fig:bound}): flat
   \node[text=gold, anchor=south west, font=\small] at (axis cs:\fa,-30) {$f_1 = 1/\pi\tau$};
   \draw[gold, dashed] (axis cs:3.18e7,-85) -- (axis cs:3.18e7,-10);
   \node[text=gold, anchor=south west, font=\small] at (axis cs:3.18e7,-12) {$f_2 = 1/\pi\tau_r$};
-  \node[rotate=-17, font=\small] at (axis cs:4e6,-11) {$-20$ dB/dec};
-  \node[rotate=-32, font=\small] at (axis cs:2.2e8,-46) {$-40$ dB/dec};
-  \draw[<->, efield] (axis cs:3e8,-54) -- node[right, font=\small] {14 dB} (axis cs:3e8,-68);
+  \node[rotate=-17, font=\small] at (axis cs:4e6,-11) {\SI{-20}{dB/dec}};
+  \node[rotate=-32, font=\small] at (axis cs:2.2e8,-46) {\SI{-40}{dB/dec}};
+  \draw[<->, efield] (axis cs:2e8,-65.9) node[above right, inner sep=1.5pt, font=\small] {\SI{14}{dB}} -- (axis cs:2e8,-79.9);
 \end{axis}
 \end{tikzpicture}
 \caption{Spectral bound of a \SI{1}{MHz} clock ($T = \SI{1}{\micro s}$, $\tau = \SI{0.5}{\micro s}$) with two rise times. Slower edges reduce $f_2$. Every harmonic above the old $f_2$ is lower by $20\log_{10}(50/10) \approx \SI{14}{dB}$, and the low harmonics do not change.}
@@ -391,7 +391,7 @@ Unit & Definition & Typical use \\
 \end{tabular}
 \end{table}
 
-In a \SI{50}{\ohm} system, $P = V^2/50$, so $0~\si{dBm}$ corresponds to $V = \sqrt{0.05} = \SI{224}{mV}$, which is \SI{107}{dB\micro V}. Hence the useful conversion
+In a \SI{50}{\ohm} system, $P = V^2/50$, so \SI{0}{dBm} corresponds to $V = \sqrt{0.05} = \SI{224}{mV}$, which is \SI{107}{dB\micro V}. This gives the useful conversion
 \begin{equation}
 \text{dB\si{\micro V}} = \text{dBm} + 107 \qquad (\SI{50}{\ohm}).
 \end{equation}
@@ -425,7 +425,7 @@ Crosstalk & This lecture; Lab 1 \\
 
 \needspace{16\baselineskip}
 %======================================================================
-\section{The product at 30 MHz}
+\section{The product at \SI{30}{MHz}}
 \label{sec:case1}
 
 \subsection{The spectrum of a trapezoid in full}
@@ -453,7 +453,7 @@ c_n = \frac{c''_n}{(\je n\omega_0)^2} = A\,\frac{\tau}{T}\;\frac{\sin(n\pi\tau/T
 \]
 \textbf{Check.} For $\tau_r\to0$ the second factor tends to 1 and the result is the spectrum of a rectangular pulse. For $n\to0$ it gives $A\tau/T$, the average value of the waveform.
 
-\subsection{Slower edges on the 10 MHz clock}
+\subsection{Slower edges on the \SI{10}{MHz} clock}
 
 The clock has $T = \SI{100}{ns}$ and $\tau = \SI{50}{ns}$. Its third harmonic is at \SI{30}{MHz}. We compare edges of \SI{5}{ns} and \SI{20}{ns}.
 
@@ -502,13 +502,13 @@ The \emph{sheet resistance} $\rho/t_c = \SI{0.49}{m\ohm}$ is the resistance of a
 
 \subsection{Research example: unintended emission from satellites}
 
-Starlink satellites are designed to transmit between \SI{10.7}{GHz} and \SI{12.7}{GHz}. Di Vruno et al.\ (2023) observed 68 of them with the radio telescope LOFAR, and detected emission from 47 between \SI{110}{MHz} and \SI{188}{MHz}. Its source is the electronics on board, not the transmitter. Narrow lines correspond to field strengths of \SI{24}{dB\micro V/m} to \SI{49}{dB\micro V/m} at a distance of \SI{10}{m}. For equipment in the home, CISPR~32 Class~B allows \SI{30}{dB\micro V/m} at this distance. No emission limit applies to the satellites, because the international radio regulations cover intended transmissions only.
+Starlink satellites are designed to transmit between \SI{10.7}{GHz} and \SI{12.7}{GHz}. Di Vruno et al (2023) observed 68 of them with the radio telescope LOFAR, and detected emission from 47 between \SI{110}{MHz} and \SI{188}{MHz}. Its source is the electronics on board, not the transmitter. Narrow lines correspond to field strengths of \SI{24}{dB\micro V/m} to \SI{49}{dB\micro V/m} at a distance of \SI{10}{m}. For equipment in the home, CISPR~32 Class~B allows \SI{30}{dB\micro V/m} at this distance. No emission limit applies to the satellites, because the international radio regulations cover intended transmissions only.
 
 The three elements are the same as in our product: the source is the electronics, the path is radiation, and the receptor is a very sensitive receiver. One line in the data, at \SI{143.05}{MHz}, was not an emission of the satellites. It was the signal of a radar in France, which the satellites reflected.
 
 \subsection{Discussion: a clock with a varying frequency}
 
-Many products vary the frequency of their clock on purpose (Hardin et al., 1994). With a variation of 1\%, the third harmonic of \SI{10}{MHz} is spread over \SI{300}{kHz}. The test receiver has a bandwidth of \SI{120}{kHz}. If the power is spread evenly, the receiver takes only the part $120/300$ of it, and the reading falls by $10\log_{10}(300/120) = \SI{4}{dB}$.
+Many products vary the frequency of their clock on purpose (Hardin et al, 1994). With a variation of 1\%, the third harmonic of \SI{10}{MHz} is spread over \SI{300}{kHz}. The test receiver has a bandwidth of \SI{120}{kHz}. If the power is spread evenly, the receiver takes only the part $120/300$ of it, and the reading falls by $10\log_{10}(300/120) = \SI{4}{dB}$.
 
 Engineer~A: ``The reading is lower, so the product disturbs other equipment less.'' Engineer~B: ``The radiated power is the same, so the product disturbs as much as before.'' Which statement can you support, and for which receptor?
 
@@ -537,7 +537,7 @@ The clock has a swing of \SI{3.3}{V}, a frequency of \SI{10}{MHz}, a duty cycle 
 2|c_n| = 2VD\left|\frac{\sin(n\pi D)}{n\pi D}\right|\left|\frac{\sin(n\pi\tau_r f_0)}{n\pi\tau_r f_0}\right|.
 \label{eq:line}
 \end{equation}
-For $n=3$ this is \SI{0.67}{V}. \textbf{Change the clock so that this line falls by at least \SI{8}{dB}.} Write down the quantity that you change, the new level, one disadvantage, and what you would measure first. Then compare your design with these examples.
+For $n=3$ this is \SI{0.67}{V}. \textbf{Change the clock so that this line falls by at least \SI{8}{dB}.} Write down the quantity that you change, the new level, one disadvantage and what you would measure first. Then compare your design with these examples.
 
 \begin{withanswers}
 \begin{center}
@@ -576,7 +576,7 @@ $D = 1/3$ & zero & new lines at 20 and \SI{40}{MHz} \\
 
 Think about each question before you read the comment. A few sentences in your own words are more useful than the exact wording here.
 
-\reflect{Why does the radiated test start at 30 MHz?}{Below \SI{30}{MHz} the wavelength is longer than \SI{10}{m}. Most products are then much smaller than a wavelength and radiate poorly by themselves. The noise leaves along the mains lead, so the standards measure the voltage on the cable instead. The frequency of \SI{30}{MHz} is an agreement in the standards.}
+\reflect{Why does the radiated test start at \SI{30}{MHz}?}{Below \SI{30}{MHz} the wavelength is longer than \SI{10}{m}. Most products are then much smaller than a wavelength and radiate poorly by themselves. The noise leaves along the mains lead, so the standards measure the voltage on the cable instead. The frequency of \SI{30}{MHz} is an agreement in the standards.}
 
 \reflect{Is the limit there to protect the product?}{No. The emission limit protects radio services and other equipment nearby. A product can work correctly and still exceed the limit. Only the third condition, self-compatibility, concerns the product itself.}
 
@@ -591,7 +591,7 @@ Think about each question before you read the comment. A few sentences in your o
 
 \begin{examq}{Section A, 10 marks}{Limits, margins and a clock}
 \par\textbf{(a)} State the three conditions for a system to be electromagnetically compatible. \mks{3}
-\par\textbf{(b)} A product measures \SI{46}{dB\micro V/m} at a frequency where the limit is \SI{40}{dB\micro V/m}. Give the field in \si{\micro V/m}, the factor by which it exceeds the limit, and the reduction in decibels needed for a margin of \SI{6}{dB}. \mks{3}
+\par\textbf{(b)} A product measures \SI{46}{dB\micro V/m} at a frequency where the limit is \SI{40}{dB\micro V/m}. Give the field in \si{\micro V/m}, the factor by which it exceeds the limit and the reduction in decibels needed for a margin of \SI{6}{dB}. \mks{3}
 \par\textbf{(c)} The product contains a \SI{16}{MHz} clock with a duty cycle of 50\% and edges of \SI{4}{ns}. Find both corner frequencies of its spectral bound, and the reduction of the harmonic at \SI{144}{MHz} when the edges are slowed to \SI{10}{ns}. \mks{4}
 \begin{modelans}
 \par\textbf{(a)} It does not cause interference with other systems; it is not susceptible to emissions from other systems; it does not cause interference with itself. \mks{1 each}
@@ -639,16 +639,16 @@ The two capacitors then form a divider, so the peak is at most $3.3\times2/20 = 
 
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~1.1--1.3 (EMC concepts and units), 2.1.2--2.1.4 (Maxwell and waveforms) and 3.2 (spectra of digital signals).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Chapter~1.
-  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Chapter~1.
-  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}, Pearson: Chapter~1 for a review of phasors and complex numbers.
+  \item CR~Paul, RC~Scully and MA~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd edition, Wiley, 2023 (course textbook): Sections~1.1--1.3 (EMC concepts and units), 2.1.2--2.1.4 (Maxwell and waveforms) and 3.2 (spectra of digital signals).
+  \item HW~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Chapter~1.
+  \item L~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Chapter~1.
+  \item FT~Ulaby and U~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}, Pearson: Chapter~1 for a review of phasors and complex numbers.
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}
-  \item F.~Di~Vruno et al., ``Unintended electromagnetic radiation from Starlink satellites detected with LOFAR between 110 and 188 MHz'', \emph{Astronomy \& Astrophysics} \textbf{676}, A75 (2023), arXiv:2307.02316.
-  \item C.~G.~Bassa et al., ``Bright unintended electromagnetic radiation from second-generation Starlink satellites'', \emph{Astronomy \& Astrophysics} \textbf{689} (2024), arXiv:2409.11767.
-  \item K.~B.~Hardin, J.~T.~Fessler and D.~R.~Bush, ``Spread spectrum clock generation for the reduction of radiated emissions'', \emph{IEEE International Symposium on EMC}, 227--231 (1994).
+  \item F~Di~Vruno et al, ``Unintended electromagnetic radiation from Starlink satellites detected with LOFAR between 110 and 188 MHz'', \emph{Astronomy \& Astrophysics} \textbf{676}, A75 (2023), arXiv:2307.02316.
+  \item CG~Bassa et al, ``Bright unintended electromagnetic radiation from second-generation Starlink satellites'', \emph{Astronomy \& Astrophysics} \textbf{689} (2024), arXiv:2409.11767.
+  \item KB~Hardin, JT~Fessler and DR~Bush, ``Spread spectrum clock generation for the reduction of radiated emissions'', \emph{IEEE International Symposium on EMC}, 227--231 (1994).
 \end{itemize}
 
 \begin{problems}
@@ -668,22 +668,22 @@ The two capacitors then form a divider, so the peak is at most $3.3\times2/20 = 
 \begin{solutions}
 
 
-\sol{1}{Paul et al.\ \S1.1--1.2}
+\sol{1}{Paul et al \S1.1--1.2}
 (a) \emph{Source:} the transmitter of the phone, which switches on and off about 217 times per second in a GSM (second-generation) network. \emph{Path:} radiation, then pickup on the wiring of the radio. \emph{Receptor:} an audio amplifier, which rectifies the radio signal and so reproduces its envelope as a buzz. Changes: move the phone (source and path), filter the amplifier input with a small capacitor (receptor).
 \par(b) \emph{Source:} the switching transistor of the charger. \emph{Path:} conducted common-mode noise along the charging cable. \emph{Receptor:} the touch controller, which measures very small capacitances. Changes: a better filter in the charger, a ferrite on the cable, a changed scanning frequency in the controller.
 \par(c) \emph{Source:} the lightning current. \emph{Path:} a surge conducted along the line, and a voltage induced in the loop formed by the line and earth. \emph{Receptor:} the line interface of the modem. The source cannot be changed. A surge arrester acts on the path, an isolated interface on the receptor.
 
-\sol{2}{Paul et al.\ Ch.~9}
+\sol{2}{Paul et al Chapter~9}
 The total capacitances are $C_{12} = \SI{10}{pF}$ and $C_2 = \SI{50}{pF}$, and $R = 1000\parallel1000 = \SI{500}{\ohm}$. The corner is $f_c = 1/[2\pi(500)(60\times10^{-12})] = \SI{5.3}{MHz}$.
 At \SI{1}{MHz}: $\omega RC_{12} = 0.0314$ and $\omega R(C_{12}+C_2) = 0.188$, so $|V_R/V_1| = 0.0314/1.018 = 0.031$ (\SI{-30}{dB}).
 At \SI{1}{GHz} the response has reached its constant value $10/60 = 0.167$ (\SI{-15.6}{dB}).
 The lumped model needs conductors much shorter than a wavelength. At \SI{1}{GHz} on FR-4 the wavelength is about \SI{150}{mm}, and the traces are \SI{100}{mm} long. The second value is therefore not reliable, and transmission-line theory is needed.
 
-\sol{3}{Paul et al.\ App.~B, \S B.2}
+\sol{3}{Paul et al Appendix~B, \S B.2}
 From the worked example, $M = \frac{\mu_0\ell}{2\pi}\ln(1+w/d) = (2\times10^{-7})(0.04)\ln5 = \SI{12.9}{nH}$. The peak voltage is $\omega MI = 2\pi(10^5)(12.9\times10^{-9})(2) = \SI{16}{mV}$.
 At $d = \SI{40}{mm}$, $M = (2\times10^{-7})(0.04)\ln2 = \SI{5.5}{nH}$, a factor of $\ln2/\ln5 = 0.43$. Four times the distance reduces the voltage by only \SI{7}{dB}, because the loop is as wide as the new distance. For a loop that is narrow compared with $d$ the voltage would fall as $1/d$, by \SI{12}{dB}.
 
-\sol{4}{Paul et al.\ \S3.2}
+\sol{4}{Paul et al \S3.2}
 (a) $T = \SI{40}{ns}$ and $\tau = \SI{20}{ns}$: $f_1 = 1/\pi\tau = \SI{15.9}{MHz}$ and $f_2 = 1/\pi\tau_r = \SI{318}{MHz}$.
 \par(b) The starting level is $2A\tau/T = \SI{3.3}{V} = \SI{130.4}{dB\micro V}$. The frequency lies above both corners, so
 \[
@@ -691,7 +691,7 @@ At $d = \SI{40}{mm}$, $M = (2\times10^{-7})(0.04)\ln2 = \SI{5.5}{nH}$, a factor 
 \]
 \par(c) Above $f_2$ the bound is proportional to $1/\tau_r$. A reduction of \SI{10}{dB} is a factor of $10^{10/20} = 3.16$, so $\tau_r = \SI{3.2}{ns}$. The new corner, \SI{101}{MHz}, is still below \SI{525}{MHz}, so the use of the $1/\tau_r$ rule was allowed.
 
-\sol{5}{Paul et al.\ \S3.2}
+\sol{5}{Paul et al \S3.2}
 Take a duty cycle of 50\% and ignore the rise time at first. The odd harmonics have amplitude $2A/n\pi$ and power $\frac12(2A/n\pi)^2$. The alternating part of the waveform has the total power $A^2/4$. The part above the harmonic number $N = f_2/f_0 = T/\pi\tau_r$ is
 \[
 \frac{2A^2}{\pi^2}\sum_{\substack{n>N\\ n\ \text{odd}}}\frac1{n^2}\approx\frac{2A^2}{\pi^2}\cdot\frac12\int_N^\infty\frac{\dd n}{n^2} = \frac{A^2}{\pi^2N},
@@ -699,7 +699,7 @@ Take a duty cycle of 50\% and ignore the rise time at first. The odd harmonics h
 \]
 A real trapezoid has less than this above $f_2$, so the fraction is an upper limit. For the clock of P4 it is $4(1)/(40\pi) = 3\%$. The shape of the pulse, and so the logic level, is carried by the low harmonics. The high harmonics contain almost no energy, but short conductors radiate them best.
 
-\sol{6}{Paul et al.\ \S1.3}
+\sol{6}{Paul et al \S1.3}
 (a) $-30 + 107 = \SI{77}{dB\micro V}$. (b) $10^{40/20} = 100$, so \SI{100}{\micro A}. (c) $\SI{2}{mV/m} = \SI{2000}{\micro V/m}$ and $20\log_{10}2000 = \SI{66}{dB\micro V/m}$.
 \end{solutions}
 

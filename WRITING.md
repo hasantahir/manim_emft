@@ -20,6 +20,13 @@ speaker notes, where only the terms must be the same.
 
 The rules on titles, neutral wording and problem statements are in `slides/README.md`, "Style of the slides".
 
+## University language guide (handouts)
+
+The handouts, the formula sheet, the reading guide and the Smith chart also follow the language guide of the University brand toolkit:
+titles in sentence case, no full stops in abbreviations, `30MHz` without a space, `1,000` with a comma, Gauss' law and Stokes' theorem.
+The list is in `handouts/README.md`, "Brand rules", and `python3 handouts/check-brand.py` finds the places that differ. The slides still
+write `30 MHz` and Gauss's law.
+
 ## One name for one thing
 
 | Write | Do not write |

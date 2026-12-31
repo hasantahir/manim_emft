@@ -1,0 +1,63 @@
+% uog-brand.sty -- typeface, units and colours of the University of Glasgow brand toolkit (2026).
+% Loaded by eng3023-handout.sty (handouts) and uog-sheet.sty (formula sheet, reading guide, Smith chart).
+% The rules are listed in README.md, "Brand rules". Compile with LuaLaTeX.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uog-brand}[2026/12/31 University of Glasgow brand 2026: Noto Sans, units, palette]
+\RequirePackage{iftex}
+\RequireLuaTeX
+\RequirePackage[british]{babel}
+\RequirePackage{microtype}
+\RequirePackage{amsmath,mathtools}
+% Typography: Noto Sans is the University's primary typeface and no other family is used, also not in the maths.
+\RequirePackage[math-style=TeX,bold-style=ISO,warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\newcommand{\fontfolder}{fonts/} % LuaLaTeX must run in this folder, because it remembers the font files under this path
+\setmainfont{NotoSans}[Path=\fontfolder,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{NotoSans}[Path=\fontfolder,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmonofont{NotoSans}[Path=\fontfolder,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+% The heavier letters that the font offers for subscripts are switched off, because they look bold in the figures.
+\setmathfont{NotoSansMath-Regular.ttf}[Path=\fontfolder,script-features={},sscript-features={}]
+% Numbers and units as in the University language guide: 30MHz without a space, 1,000 with a comma, 30-230MHz with an en dash.
+% For a space between number and unit, as in the SI standard, change the next line to \newcommand{\unitgap}{\,}
+\newcommand{\unitgap}{}
+\RequirePackage[per-mode=symbol,separate-uncertainty,number-unit-product={\unitgap},group-digits=integer,group-minimum-digits=4,group-separator={,},range-phrase={\text{--}},range-units=single,mode=match,reset-text-series=false]{siunitx}
+% The degree sign is not in Noto Sans Math, so it is taken from Noto Sans
+\DeclareSIUnit{\degree}{\text{\textdegree}}
+\newcommand{\degr}{\text{\textdegree}}
+% The prime and the star of a conjugate are used at text size, because Noto Sans Math makes them very small as superscripts
+\newcommand{\conj}{\mathord{\text{*}}}
+% Phasor of a vector: the arrow with the tilde above it, with a gap that Noto Sans Math does not leave
+\newcommand{\phasorvec}[1]{\tilde{\vec{#1}\rule{0pt}{2.25ex}}}
+\AtBeginDocument{\begingroup\lccode`\~=`\'\lowercase{\endgroup\protected\def~}{{\prime}}}
+\AtBeginDocument{\providecommand{\square}{}\renewcommand{\square}{\mdlgwhtsquare}}
+\RequirePackage{xcolor}
+
+% ---------------------------------------------------------------- colours
+% University palette (brand toolkit, 2026). Tints are allowed in illustrations, other colours are not.
+\definecolor{uogblue}{HTML}{011451}
+\definecolor{uogdarkpurple}{HTML}{4C2683}
+\definecolor{uogdarkpink}{HTML}{A60367}
+\definecolor{uogdarkgreen}{HTML}{405D18}
+\definecolor{uogdarkblue}{HTML}{005398}
+\definecolor{uogdarkred}{HTML}{7D2239}
+\definecolor{uoglightpurple}{HTML}{A5A1CE}
+\definecolor{uoglightpink}{HTML}{E98BAF}
+\definecolor{uoglightgreen}{HTML}{81C071}
+\definecolor{uoglightblue}{HTML}{4DBBC6}
+\definecolor{uoglightyellow}{HTML}{F2D25C}
+% Names used in the figures. Red and blue are only for the electric and the magnetic field. The toolkit allows four colours
+% in an illustration, so tints of University Blue are used for everything that is not a quantity of its own.
+\colorlet{ink}{uogblue}             % lines, labels, headings
+\colorlet{inksoft}{uogblue!75}
+\colorlet{fog}{uogblue!12}          % conductors, regions
+\colorlet{grey}{uogblue!75}         % running heads
+\colorlet{efield}{uogdarkred}       % electric field
+\colorlet{hfield}{uogdarkblue}      % magnetic field
+\colorlet{power}{uogdarkpurple}     % Poynting vector and power flow, or a third quantity
+\colorlet{teal}{uogdarkgreen}       % second quantity
+\colorlet{tealL}{uoglightgreen}
+\colorlet{gold}{uogblue!65}          % guide lines, angles and limits
+\colorlet{goldL}{uogblue!35}
+\colorlet{sky}{uoglightblue}
+\colorlet{paper}{white}
+\colorlet{seriesc}{power}
+\colorlet{shuntc}{teal}

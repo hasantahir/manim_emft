@@ -1,8 +1,8 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 4}{Plane Waves in Lossless Media}{Wave equation, intrinsic impedance, polarisation and power}
+\handouttitle{Lecture 4}{Plane waves in lossless media}{Wave equation, intrinsic impedance, polarisation and power}
 
 \begin{outcomes}
   \item Derive the wave equation from Maxwell's two curl equations, and find the wave speed $1/\sqrt{\mu\eps}$.
@@ -20,7 +20,7 @@
 %======================================================================
 \plainsection{Introduction}
 
-The limit at \SI{3}{m} and \SI{30}{MHz} is \SI{40}{dB\micro V/m}, a field of \SI{100}{\micro V/m}. \textbf{How much power does a product radiate when it is exactly at the limit?} The answer, derived in Section~\ref{sec:case4}, is \SI{3}{nW}. Our product, at \SI{48}{dB\micro V/m}, radiates \SI{19}{nW}. A Wi-Fi router radiates \SI{100}{mW}, more than thirty million times the power at the limit.
+The limit at \SI{3}{m} and \SI{30}{MHz} is \SI{40}{dB\micro V/m}, a field of \SI{100}{\micro V/m}. \textbf{How much power does a product radiate when it is exactly at the limit?} The answer, derived in Section~\ref{sec:case4}, is \SI{3}{nW}. Our product, at \SI{48}{dB\micro V/m}, radiates \SI{19}{nW}. A wi-fi router radiates \SI{100}{mW}, more than 30 million times the power at the limit.
 
 To find this answer we need three results: fields travel as waves, the ratio of $E$ to $H$ in a wave is fixed, and a wave carries a power that depends on $E^2$. These are the three parts of the lecture.
 
@@ -234,7 +234,7 @@ The \textbf{polarisation} of a wave is the path of the tip of $\Ev$ at a fixed p
 \end{figure}
 
 \begin{inpractice}[Wire-grid polariser]
-A grid of parallel wires reflects the component of $\Ev$ parallel to the wires (it causes a current in them) and transmits the perpendicular component. If transmitter and receiver are crossed, the received signal is zero. A grid at $45^\circ$ inserted between them transmits $\cos45^\circ$ of the field, and the receiver takes $\cos45^\circ$ of that: half of the original amplitude and a quarter of the power. The received signal is larger \emph{with} the grid than without it. For the same reason, the leakage through a slot in a shield is largest for an electric field perpendicular to the slot (Lecture~6).
+A grid of parallel wires reflects the component of $\Ev$ parallel to the wires (it causes a current in them) and transmits the perpendicular component. If transmitter and receiver are crossed, the received signal is zero. A grid at $45\degr$ inserted between them transmits $\cos45\degr$ of the field, and the receiver takes $\cos45\degr$ of that: half of the original amplitude and a quarter of the power. The received signal is larger \emph{with} the grid than without it. For the same reason, the leakage through a slot in a shield is largest for an electric field perpendicular to the slot (Lecture~6).
 \end{inpractice}
 
 %======================================================================
@@ -270,10 +270,10 @@ $\Sv$ always points along $+z$, and its size changes at twice the frequency. Its
 
 \subsection{Time average with phasors}
 
-For any two sinusoids, $\langle a(t)b(t)\rangle = \frac12\Re\{\tilde a\tilde b^*\}$. Applied to the cross product,
+For any two sinusoids, $\langle a(t)b(t)\rangle = \frac12\Re\{\tilde a\tilde b\conj \}$. Applied to the cross product,
 \begin{keyresult}[Time-average Poynting vector]
 \begin{equation}
-\langle\Sv\rangle = \frac12\Re\{\Ev\times\Hv^*\},\qquad
+\langle\Sv\rangle = \frac12\Re\{\Ev\times\Hv\conj \},\qquad
 \text{for a plane wave}\quad \langle\Sv\rangle = \uvec k\,\frac{|E_0|^2}{2\eta} = \uvec k\,\frac{\eta|H_0|^2}{2}.
 \end{equation}
 \end{keyresult}
@@ -286,7 +286,7 @@ $E_x(z,t) = 10\cos(\omega t - \beta z)$\,\si{V/m} at \SI{1}{GHz}. Find $\beta$, 
 \solution $\beta = 2\pi f/c = \SI{20.94}{rad/m}$; $\lambda = c/f = \SI{0.30}{m}$; $H_y = (10/377)\cos(\omega t - \beta z) = 0.0265\cos(\omega t - \beta z)$\,\si{A/m}; $\langle S\rangle = 10^2/(2\times377) = \SI{0.133}{W/m^2}$.
 \end{example}
 
-\begin{example}{The field near a Wi-Fi access point}
+\begin{example}{The field near a wi-fi access point}
 An access point radiates \SI{100}{mW} equally in all directions. Estimate the peak electric and magnetic field strengths \SI{3}{m} away, and the direction of power flow.
 
 \solution An isotropic source spreads its power evenly over a sphere: $\langle S\rangle = P/(4\pi r^2) = 0.1/(4\pi\times9) = \SI{0.88}{mW/m^2}$. At \SI{3}{m} and \SI{2.4}{GHz} ($\lambda = \SI{12.5}{cm}$) the wave is approximately plane, so
@@ -324,7 +324,7 @@ At \SI{3}{m} & $E$ (rms) & $P$ \\
 \midrule
 Emissions limit & \SI{100}{\micro V/m} & $(3\times10^{-4})^2/30 = \SI{3.0}{nW}$ \\
 Our product & \SI{251}{\micro V/m} & \SI{19}{nW} \\
-Wi-Fi router & \SI{0.58}{V/m} & \SI{100}{mW} \\
+Wi-fi router & \SI{0.58}{V/m} & \SI{100}{mW} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -381,7 +381,7 @@ Two engineers judge the test at \SI{3}{m} and \SI{30}{MHz}, where $\lambda = \SI
 \begin{withanswers}
 At \SI{1}{m} the ratio is $+$\SI{6.9}{dB}, at \SI{3}{m} it is \SI{-1.0}{dB}, and at \SI{10}{m} it is \SI{-0.1}{dB}. Both engineers calculate the distance correctly. The far field does not begin at one distance. The far-field formula has an error at every distance, and we decide which error we accept. For a product that is \SI{8}{dB} above the limit, \SI{1}{dB} does not change the conclusion. For a product that passes by \SI{0.5}{dB}, it does. Capps (2001) collected the definitions that are used in different fields of engineering. They differ by more than a factor of ten, because each field accepts a different error.
 
-\textbf{A near field in research.} Kurs et al.\ (2007) sent \SI{60}{W} over \SI{2}{m} without wires, with an efficiency of about \SI{40}{\percent}. Two coils with a radius of \SI{30}{cm} resonate at \SI{9.9}{MHz}, where $\lambda/2\pi$ is \SI{4.8}{m}. At \SI{20}{cm} from the coil the paper gives $E = \SI{1.4}{kV/m}$ and $H = \SI{8}{A/m}$. The ratio is \SI{175}{\ohm}, not \SI{377}{\ohm}. The product is \SI{11}{kW/m^2}, but the power density is only \SI{2}{kW/m^2}, and only about \SI{5}{W} are radiated. In the near field the phase difference between $\Ev$ and $\Hv$ is close to $90^\circ$. Most of the energy moves out and returns in every cycle, and the second coil can take energy from it. The formula $S = E^2/\eta$ does not apply here.
+\textbf{A near field in research.} Kurs et al (2007) sent \SI{60}{W} over \SI{2}{m} without wires, with an efficiency of about \SI{40}{\percent}. Two coils with a radius of \SI{30}{cm} resonate at \SI{9.9}{MHz}, where $\lambda/2\pi$ is \SI{4.8}{m}. At \SI{20}{cm} from the coil the paper gives $E = \SI{1.4}{kV/m}$ and $H = \SI{8}{A/m}$. The ratio is \SI{175}{\ohm}, not \SI{377}{\ohm}. The product is \SI{11}{kW/m^2}, but the power density is only \SI{2}{kW/m^2}, and only about \SI{5}{W} are radiated. In the near field the phase difference between $\Ev$ and $\Hv$ is close to $90\degr$. Most of the energy moves out and returns in every cycle, and the second coil can take energy from it. The formula $S = E^2/\eta$ does not apply here.
 \end{withanswers}
 
 \subsection{Design task: a coated window for phone signals}
@@ -393,7 +393,7 @@ T = \frac1{1+(B/2)^2}, \qquad B = \frac{4p}{\lambda}\ln\frac1{\sin(\pi g/2p)} .
 
 \begin{withanswers}
 \begin{center}
-\begin{tabular}{@{}llll@{}}
+\begin{tabularx}{\linewidth}{@{}Z{1.15}llZ{0.85}@{}}
 \toprule
 Pattern in the coating & Loss & Removed & Remark \\
 \midrule
@@ -403,12 +403,12 @@ Patches of \SI{3}{mm}, gaps of \SI{0.3}{mm} & \SI{0.1}{dB} & \SI{19}{\percent} &
 Lines in one direction only & depends on $\Ev$ & \SI{1}{\percent} & one polarisation passes \\
 A small antenna on each side of the glass & none & none & needs a cable and power \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \textbf{What the formula shows.} The patch must be small compared with \SI{86}{mm}, and the gap must remove little area. The two requirements are for different wavelengths, so both can be met. The design with lines is the wire grid of the experiment. Test one assumption first: the formula contains no glass and no angle of incidence, and a real window has both.
 
-\textbf{In research.} Burnier et al.\ (2017) cut such a pattern into the coating of large energy-saving windows with a laser, and report up to \SI{29}{dB} less attenuation. The coating was designed for heat, and its effect on radio signals was not intended.
+\textbf{In research.} Burnier et al (2017) cut such a pattern into the coating of large energy-saving windows with a laser, and report up to \SI{29}{dB} less attenuation. The coating was designed for heat, and its effect on radio signals was not intended.
 \end{withanswers}
 
 %======================================================================
@@ -428,9 +428,9 @@ A small antenna on each side of the glass & none & none & needs a cable and powe
 
 \reflect{What is the physical meaning of 377 ohms?}{The intrinsic impedance is the ratio of two field strengths in a wave. No heat is produced. The unit is the ohm because \si{V/m} divided by \si{A/m} is \si{V/A}. In a lossless circuit the ratio $\sqrt{L'/C'}$ of a cable has the same meaning.}
 
-\reflect{Why does an emissions test above 30 MHz measure only the electric field?}{In the far field $E/H$ is known, so one of the two is enough. Close to the product this is not true, and a measurement of $E$ alone says little about $H$. What would you measure if you searched for the source with a small probe a few millimetres above the board?}
+\reflect{Why does an emissions test above \SI{30}{MHz} measure only the electric field?}{In the far field $E/H$ is known, so one of the two is enough. Close to the product this is not true, and a measurement of $E$ alone says little about $H$. What would you measure if you searched for the source with a small probe a few millimetres above the board?}
 
-\reflect{Two products each radiate 40 dBµV/m at the same frequency. What does the antenna read with both present?}{It depends on the phase. In phase, the fields add to \SI{46}{dB\micro V/m}. In opposite phase they cancel. If the two are not synchronised, their powers add on average, and the reading is \SI{43}{dB\micro V/m}. You cannot add decibels, and you must say which case you assume.}
+\reflect{Two products each radiate \SI{40}{dB\micro V/m} at the same frequency. What does the antenna read with both present?}{It depends on the phase. In phase, the fields add to \SI{46}{dB\micro V/m}. In opposite phase they cancel. If the two are not synchronised, their powers add on average, and the reading is \SI{43}{dB\micro V/m}. You cannot add decibels, and you must say which case you assume.}
 
 \reflect{Which step of the derivation of the wave equation changes inside a resistor?}{The step $\Jv = 0$. With $\Jv = \sigma\Ev$ a first derivative in time appears, and the wave loses energy. This is the wave equation of Lecture~5.}
 
@@ -481,17 +481,17 @@ The product does not radiate more. The floor redistributes the power: where the 
 
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~B.5, B.6.1 and B.6.3 (plane waves and power) and 2.2 (electrical dimensions).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~6.1--6.2.
-  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~5.5.
-  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~7 (plane-wave propagation), Sections~7.1--7.3 and 7.7.
-  \item D.~K.~Cheng, \emph{Field and Wave Electromagnetics}: Sections~8.2 and 8.5 (plane waves, Poynting's theorem).
+  \item CR~Paul, RC~Scully and MA~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd edition, Wiley, 2023 (course textbook): Sections~B.5, B.6.1 and B.6.3 (plane waves and power) and 2.2 (electrical dimensions).
+  \item HW~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~6.1--6.2.
+  \item L~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~5.5.
+  \item FT~Ulaby and U~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~7 (plane-wave propagation), Sections~7.1--7.3 and 7.7.
+  \item DK~Cheng, \emph{Field and Wave Electromagnetics}: Sections~8.2 and 8.5 (plane waves, Poynting's theorem).
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}
-  \item A.~Kurs, A.~Karalis, R.~Moffatt, J.~D.~Joannopoulos, P.~Fisher and M.~Solja\v{c}i\'c, ``Wireless power transfer via strongly coupled magnetic resonances'', \emph{Science} \textbf{317}, 83--86 (2007), doi:10.1126/science.1143254.
-  \item C.~Capps, ``Near field or far field?'', \emph{EDN}, 16 August 2001.
-  \item L.~Burnier et al., energy-saving windows with a laser-cut coating for mobile communication, \emph{IET Microwaves, Antennas \& Propagation} (2017), doi:10.1049/iet-map.2016.0685.
+  \item A~Kurs, A~Karalis, R~Moffatt, JD~Joannopoulos, P~Fisher and M~Solja\v{c}i\'c, ``Wireless power transfer via strongly coupled magnetic resonances'', \emph{Science} \textbf{317}, 83--86 (2007), doi:10.1126/science.1143254.
+  \item C~Capps, ``Near field or far field?'', \emph{EDN}, 16 August 2001.
+  \item L~Burnier et al, energy-saving windows with a laser-cut coating for mobile communication, \emph{IET Microwaves, Antennas \& Propagation} (2017), doi:10.1049/iet-map.2016.0685.
 \end{itemize}
 
 \begin{problems}
@@ -501,7 +501,7 @@ The product does not radiate more. The floor redistributes the power: where the 
   \item A \SI{2.4}{GHz} wave travels in a substrate with $\eps_r = 3.5$, $\mu_r = 1$. Find $u_p$, $\lambda$ and $\eta$. How long is a trace that is a quarter-wavelength long?
   \ans{$\SI{1.60e8}{m/s}$, \SI{66.8}{mm}, \SI{201}{\ohm}; \SI{16.7}{mm} (for a plane wave in the material; on a circuit board a quarter wavelength is slightly longer).}
   \item Classify the polarisation of (a) $\Ev = (\uvec x - \uvec y)\e^{-\je\beta z}$; (b) $\Ev = (\uvec x - \je\uvec y)\e^{-\je\beta z}$; (c) $\Ev = (2\uvec x + \je\uvec y)\e^{-\je\beta z}$.
-  \ans{(a) linear at $-45^\circ$; (b) circular, right-hand; (c) elliptical, left-hand.}
+  \ans{(a) linear at $-45\degr$; (b) circular, right-hand; (c) elliptical, left-hand.}
   \item Using Poynting's theorem, show that in a straight wire of radius $a$, conductivity $\sigma$ and current $I$, the power flowing into the wire through its surface per unit length equals the $I^2R'$ loss. (Hint: $E_z = I/(\sigma\pi a^2)$ and $H_\phi = I/2\pi a$ at the surface.)
   \item A mobile phone transmits \SI{1}{W} at \SI{900}{MHz}. It radiates equally in all directions. At what distance does the rms field fall to \SI{3}{V/m}? To the CISPR~32 Class~B limit of \SI{37}{dB\micro V/m}?
   \ans{\SI{1.83}{m}; $E = \SI{70.8}{\micro V/m}$, so \SI{77}{km} (in free space; buildings and hills reduce the range).}
@@ -509,29 +509,29 @@ The product does not radiate more. The floor redistributes the power: where the 
 
 \begin{solutions}
 
-\sol{1}{Paul et al.\ App.~B, \S B.5}
+\sol{1}{Paul et al Appendix~B, \S B.5}
 Let $\xi = t-z/u$ and $E = E_0\e^{-\xi^2/\tau^2}$. Write $E' = \dd E/\dd\xi$ and $E'' = \dd^2E/\dd\xi^2$. Since $\partial\xi/\partial t = 1$ and $\partial\xi/\partial z = -1/u$, $\partial^2E/\partial t^2 = E''$ and $\partial^2E/\partial z^2 = E''/u^2$. Therefore $\partial^2E/\partial z^2 - \frac1{u^2}\partial^2E/\partial t^2 = 0$. The derivation does not use the Gaussian shape, so any function of $\xi$ satisfies the equation. At $t = 0$ the pulse is centred at $z = 0$, and at $t = 2\tau$ it has the same shape centred at $z = 2u\tau$.
 
-\sol{2}{Paul et al.\ App.~B, \S B.6.1}
+\sol{2}{Paul et al Appendix~B, \S B.6.1}
 The phase $2\pi\times10^8t+\beta x$ is constant when $x$ decreases with time, so the wave travels along $-x$. $\beta = \omega/c = 2\pi(10^8)/(3\times10^8) = \SI{2.09}{rad/m}$ and $\lambda = 2\pi/\beta = \SI{3}{m}$.
 $\Hv = \frac1{\eta_0}(-\uvec x)\times\uvec y\,5\,\e^{\je\beta x} = -\uvec z\,\frac5{377}\,\e^{\je\beta x} = -\uvec z\,\SI{13.3}{mA/m}\,\e^{\je\beta x}$. Check: $\uvec y\times(-\uvec z) = -\uvec x$, the direction of travel.
 
-\sol{3}{Paul et al.\ App.~B, \S B.6.1}
+\sol{3}{Paul et al Appendix~B, \S B.6.1}
 $\sqrt{3.5} = 1.871$. $u_p = c/1.871 = \SI{1.60e8}{m/s}$; $\lambda = u_p/f = \SI{66.8}{mm}$; $\eta = 377/1.871 = \SI{201}{\ohm}$; $\lambda/4 = \SI{16.7}{mm}$. Part of the field of a trace on a board is in air, so its wavelength is somewhat longer.
 
-\sol{4}{Paul et al.\ App.~B, \S B.6}
-(a) The two components are in opposite phase at all times, so the tip of $\Ev$ moves on a straight line at $-45^\circ$: linear.
-\par(b) $E_x = \cos\omega t$ and $E_y = \cos(\omega t-90^\circ) = \sin\omega t$ at $z = 0$. The amplitudes are equal and the tip moves on a circle from $+x$ to $+y$. With the thumb along $+z$, the fingers of the \emph{right} hand follow this direction: right-hand circular.
-\par(c) The amplitudes are different and the phase difference is $90^\circ$, so the figure is an ellipse. $E_y = \cos(\omega t+90^\circ) = -\sin\omega t$, so the tip moves from $+x$ to $-y$: left-hand.
+\sol{4}{Paul et al Appendix~B, \S B.6}
+(a) The two components are in opposite phase at all times, so the tip of $\Ev$ moves on a straight line at $-45\degr$: linear.
+\par(b) $E_x = \cos\omega t$ and $E_y = \cos(\omega t-90\degr ) = \sin\omega t$ at $z = 0$. The amplitudes are equal and the tip moves on a circle from $+x$ to $+y$. With the thumb along $+z$, the fingers of the \emph{right} hand follow this direction: right-hand circular.
+\par(c) The amplitudes are different and the phase difference is $90\degr$, so the figure is an ellipse. $E_y = \cos(\omega t+90\degr ) = -\sin\omega t$, so the tip moves from $+x$ to $-y$: left-hand.
 
-\sol{5}{Paul et al.\ App.~B, \S B.6.3}
+\sol{5}{Paul et al Appendix~B, \S B.6.3}
 At the surface $E_z = I/\sigma\pi a^2$ along the current, and $H_\phi = I/2\pi a$. The vector $\Ev\times\Hv = \uvec z\times\uvec\phi\,E_zH_\phi = -\uvec r\,E_zH_\phi$ points into the wire. Multiplied by the surface $2\pi a$ per metre of length,
 \[
 P' = \frac{I}{\sigma\pi a^2}\cdot\frac{I}{2\pi a}\cdot2\pi a = \frac{I^2}{\sigma\pi a^2} = I^2R' .
 \]
 The energy that heats the wire does not travel inside the wire. It arrives through the surface from the field outside.
 
-\sol{6}{Paul et al.\ \S2.2}
+\sol{6}{Paul et al \S2.2}
 From~\eqref{eq:P30}, $r = \sqrt{30P}/E$. For \SI{3}{V/m}: $r = \sqrt{30}/3 = \SI{1.8}{m}$. The limit of \SI{37}{dB\micro V/m} is \SI{70.8}{\micro V/m}, so $r = \sqrt{30}/(70.8\times10^{-6}) = \SI{77}{km}$. The result assumes free space. On the ground the curvature of the earth, buildings and hills reduce the field at much shorter distances. The result shows that emission limits are very small.
 \end{solutions}
 

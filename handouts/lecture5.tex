@@ -1,8 +1,8 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 5}{Lossy Media and Skin Depth}{Propagation constant, loss tangent, skin depth and attenuation}
+\handouttitle{Lecture 5}{Lossy media and skin depth}{Propagation constant, loss tangent, skin depth and attenuation}
 
 \begin{outcomes}
   \item Derive the propagation constant $\gamma = \alpha + \je\beta$ of a lossy medium and the exact equations for $\alpha$ and $\beta$.
@@ -103,13 +103,13 @@ From Faraday's law, $\Hv = \frac{1}{\eta}\uvec z\times\Ev$ remains valid, now wi
 \label{eq:eta}
 \end{equation}
 \end{keyresult}
-Since $\sigma/\omega\eps$ ranges from 0 to $\infty$, $\theta_\eta$ lies between $0^\circ$ (perfect dielectric) and $45^\circ$ (good conductor). The magnitude $|\eta|$ is always smaller than $\sqrt{\mu/\eps}$: for the same $E$, $H$ is larger in a lossy medium because of the additional conduction current.
+Since $\sigma/\omega\eps$ ranges from 0 to $\infty$, $\theta_\eta$ lies between $0\degr$ (perfect dielectric) and $45\degr$ (good conductor). The magnitude $|\eta|$ is always smaller than $\sqrt{\mu/\eps}$: for the same $E$, $H$ is larger in a lossy medium because of the additional conduction current.
 
 \subsection{Power}
 
 The time-average Poynting vector becomes
 \begin{equation}
-\langle\Sv\rangle = \frac12\Re\{\Ev\times\Hv^*\} = \uvec z\,\frac{E_0^2}{2|\eta|}\,\e^{-2\alpha z}\cos\theta_\eta .
+\langle\Sv\rangle = \frac12\Re\{\Ev\times\Hv\conj \} = \uvec z\,\frac{E_0^2}{2|\eta|}\,\e^{-2\alpha z}\cos\theta_\eta .
 \end{equation}
 The power density falls as $\e^{-2\alpha z}$, the square of the field, and the factor $\cos\theta_\eta$ accounts for the phase difference between $\Ev$ and $\Hv$.
 
@@ -122,7 +122,7 @@ The total current density in the medium is
 \begin{equation}
 \Jv = \underbrace{\sigma\Ev}_{\Jv_c} + \underbrace{\je\omega\eps\Ev}_{\Jv_d},
 \end{equation}
-the conduction current in phase with $\Ev$ and the displacement current $90^\circ$ ahead of it (Figure~\ref{fig:currents}). Their ratio is the \textbf{loss tangent}
+the conduction current in phase with $\Ev$ and the displacement current $90\degr$ ahead of it (Figure~\ref{fig:currents}). Their ratio is the \textbf{loss tangent}
 \begin{equation}
 \tan\theta = \frac{|\Jv_c|}{|\Jv_d|} = \frac{\sigma}{\omega\eps},\qquad \theta = 2\theta_\eta .
 \end{equation}
@@ -137,7 +137,7 @@ the conduction current in phase with $\Ev$ and the displacement current $90^\cir
   \draw[->, line width=1.6pt, ink] (0,0) -- (3.4,2.0) node[above right] {$\Jv$};
   \draw[dashed, grey] (3.4,0) -- (3.4,2.0) -- (0,2.0);
   \draw[gold] (0,1.0) arc (90:30.5:1.0); \node[gold] at (0.65,1.2) {$\theta$};
-  \node[lbl, anchor=west, text width=62mm] at (5.4,1.2) {$\tan\theta = \sigma/\omega\eps$.\\[3pt] Large $\theta$: the conduction current is larger, and the medium is a conductor. Small $\theta$: the displacement current is larger, and the medium is a dielectric.};
+  \node[lbl, anchor=west, text width=62mm] at (5.4,1.75) {$\tan\theta = \sigma/\omega\eps$.\\[3pt] Large $\theta$: the conduction current is larger, and the medium is a conductor. Small $\theta$: the displacement current is larger, and the medium is a dielectric.};
 \end{tikzpicture}
 \caption{Conduction and displacement current densities as phasors.}
 \label{fig:currents}
@@ -171,7 +171,7 @@ The wavelength and the speed are almost the same as in a lossless medium, and th
 \end{equation}
 and
 \begin{equation}
-\eta = \frac{\je\omega\mu}{\gamma} \approx (1+\je)\sqrt{\frac{\pi f\mu}{\sigma}} = \sqrt{\frac{\omega\mu}{\sigma}}\,\angle45^\circ .
+\eta = \frac{\je\omega\mu}{\gamma} \approx (1+\je)\sqrt{\frac{\pi f\mu}{\sigma}} = \sqrt{\frac{\omega\mu}{\sigma}}\,\angle45\degr  .
 \end{equation}
 
 \begin{table}[ht]
@@ -185,7 +185,7 @@ and
 \midrule
 $\alpha$ & $\dfrac{\sigma}{2}\sqrt{\dfrac{\mu}{\eps}}$ & $\sqrt{\pi f\mu\sigma}$ \\
 $\beta$ & $\omega\sqrt{\mu\eps}$ & $\sqrt{\pi f\mu\sigma}$ \\
-$\eta$ & $\sqrt{\mu/\eps}\,\angle0^\circ$ & $\sqrt{\omega\mu/\sigma}\,\angle45^\circ$ \\
+$\eta$ & $\sqrt{\mu/\eps}\,\angle0\degr$ & $\sqrt{\omega\mu/\sigma}\,\angle45\degr$ \\
 $u_p$ & $1/\sqrt{\mu\eps}$ & $\sqrt{4\pi f/\mu\sigma}$ (very small) \\
 Examples & air, PTFE, FR-4 at \si{MHz} to \si{GHz} & copper, aluminium, seawater at \si{kHz} \\
 \bottomrule
@@ -223,18 +223,18 @@ The skin depth decreases with the frequency, the conductivity and the permeabili
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[emc, width=13cm, height=6.5cm, xmode=log, ymode=log, xmin=10, xmax=1e10, ymin=1e-7, ymax=1e-1,
+\begin{axis}[emc, width=13cm, height=7.5cm, xmode=log, ymode=log, xmin=10, xmax=1e10, ymin=1e-7, ymax=1e4,
     xlabel={frequency $f$ (Hz)}, ylabel={skin depth $\delta$ (m)}, grid=major, grid style={fog},
     legend style={draw=none, fill=white, font=\small, at={(0.98,0.98)}, anchor=north east}]
   \addplot[ink, domain=10:1e10, samples=20] {1/sqrt(pi*x*4*pi*1e-7*5.8e7)};
   \addlegendentry{copper}
   \addplot[teal, dashed, domain=10:1e10, samples=20] {1/sqrt(pi*x*4*pi*1e-7*3.5e7)};
   \addlegendentry{aluminium}
-  \addplot[gold, domain=10:1e10, samples=20] {1/sqrt(pi*x*200*4*pi*1e-7*1e7)};
+  \addplot[power, domain=10:1e10, samples=20] {1/sqrt(pi*x*200*4*pi*1e-7*1e7)};
   \addlegendentry{steel ($\mu_r = 200$)}
   \addplot[grey, dotted, domain=10:1e10, samples=20] {1/sqrt(pi*x*4*pi*1e-7*4)};
   \addlegendentry{seawater (good-conductor formula)}
-  \draw[efield, dashed] (axis cs:10,16e-6) -- (axis cs:1e10,16e-6) node[pos=0.05, above, font=\small] {\SI{16}{\micro m} foil};
+  \draw[efield, dashed] (axis cs:10,16e-6) -- (axis cs:1e10,16e-6) node[pos=0.09, below, font=\small] {\SI{16}{\micro m} foil};
 \end{axis}
 \end{tikzpicture}
 \caption{Skin depth against frequency. Ten times the frequency gives a skin depth $\sqrt{10}$ times smaller. Steel has a lower conductivity than copper, but its skin depth is the smallest because of its permeability. (The seawater line is valid only below about \SI{10}{MHz}.)}
@@ -248,7 +248,7 @@ Copper has $\sigma = \SI{5.8e7}{S/m}$ and $\mu = \mu_0$. At \SI{1}{MHz} find $\g
 \[
 \alpha = \beta = \sqrt{\pi\times10^6\times4\pi\times10^{-7}\times5.8\times10^7} = \SI{1.51e4}{m^{-1}},
 \]
-so $\gamma = 1.51\times10^4(1+\je)$\,\si{m^{-1}} and $\delta = \SI{66}{\micro m}$. Then $\eta = (1+\je)/(\sigma\delta) = \SI{3.69e-4}{\ohm}\angle45^\circ$, about a millionth of $\eta_0$. Inside the copper $u_p = \omega\delta = \SI{415}{m/s}$, slower than sound in air, and $\lambda = 2\pi\delta = \SI{0.42}{mm}$.
+so $\gamma = 1.51\times10^4(1+\je)$\,\si{m^{-1}} and $\delta = \SI{66}{\micro m}$. Then $\eta = (1+\je)/(\sigma\delta) = \SI{3.69e-4}{\ohm}\angle45\degr$, about a millionth of $\eta_0$. Inside the copper $u_p = \omega\delta = \SI{415}{m/s}$, slower than sound in air, and $\lambda = 2\pi\delta = \SI{0.42}{mm}$.
 \end{example}
 
 \video{P3-27}{\emph{Skin depth} shows the wave $E_0\e^{-z/\delta}\cos(\omega t - z/\delta)$ in copper. A \SI{1}{mm} sheet is about $0.1\delta$ thick at \SI{50}{Hz} but $15\delta$ at \SI{1}{MHz}.}
@@ -299,7 +299,7 @@ about $a/2\delta \approx 12$ times the d.c.\ value. The resistance is proportion
 \subsection{Skin depth and EMC}
 
 \begin{itemize}
-  \item A wave that enters a shield of several skin depths is strongly attenuated. This \emph{absorption loss} is $8.7$\,dB per skin depth (Section~\ref{sec:np}). Lecture~6 adds the reflection at the shield surfaces.
+  \item A wave that enters a shield of several skin depths is strongly attenuated. This \emph{absorption loss} is \SI{8.7}{dB} per skin depth (Section~\ref{sec:np}). Lecture~6 adds the reflection at the shield surfaces.
   \item At \SI{50}{Hz}, copper has $\delta \approx \SI{9.3}{mm}$ and aluminium \SI{12}{mm}: a sheet of \SI{1}{mm} has almost no effect on a magnetic field at this frequency. For steel ($\mu_r\approx200$) $\delta \approx \SI{1.6}{mm}$, and for mu-metal, an alloy of nickel and iron with a very high permeability, it is smaller.
   \item Return currents on a ground plane flow on the surface nearest the signal trace, within a few skin depths. At high frequency the two sides of a plane can therefore carry different currents.
 \end{itemize}
@@ -338,7 +338,7 @@ Only a very low frequency reaches a depth of tens of metres. Radio links to subm
 
 Aluminium foil \SI{16}{\micro m} thick blocks a phone signal but not a transformer's magnetic field. For aluminium ($\sigma = \SI{3.5e7}{S/m}$):
 \begin{itemize}
-  \item at \SI{900}{MHz}, $\delta = \SI{2.8}{\micro m}$, so the foil is $5.6\delta$ thick. The absorption loss is about $5.6\times8.7 \approx \SI{49}{dB}$, and the reflection comes in addition;
+  \item at \SI{900}{MHz}, $\delta = \SI{2.8}{\micro m}$, so the foil is $5.6\delta$ thick. The absorption loss is about $5.6\times8.7 \approx \SI{49}{dB}$, and the reflection comes in addition
   \item at \SI{50}{Hz}, $\delta = \SI{12}{mm}$: the foil is about a thousandth of a skin depth, and the field passes almost unchanged.
 \end{itemize}
 A shield for a magnetic field at low frequency must be thick or have a high permeability. Lecture~6 gives the calculation.
@@ -353,7 +353,7 @@ Property & Lossless ($\sigma = 0$) & Lossy ($\sigma \neq 0$) \\
 \midrule
 Propagation constant & $\gamma = \je\beta$ & $\gamma = \alpha + \je\beta$ \\
 Phase constant & $\beta = \omega\sqrt{\mu\eps}$ & larger than $\omega\sqrt{\mu\eps}$ \\
-Intrinsic impedance & $\sqrt{\mu/\eps}$, real & $|\eta|\angle\theta_\eta$, $0\le\theta_\eta\le45^\circ$ \\
+Intrinsic impedance & $\sqrt{\mu/\eps}$, real & $|\eta|\angle\theta_\eta$, $0\le\theta_\eta\le45\degr$ \\
 Field amplitude & constant & falls as $\e^{-\alpha z}$ \\
 Power density & constant & falls as $\e^{-2\alpha z}$ \\
 \bottomrule
@@ -408,7 +408,7 @@ Attenuation & \SI{0.7}{dB} & \SI{32}{dB} & \SI{560}{dB} \\
 
 \par\textbf{Step 4: what the numbers mean.} An attenuation of \SI{560}{dB} cannot be measured. It means that the field that passes \emph{through the metal} at \SI{30}{MHz} is negligible. The measured field at \SI{30}{MHz} must therefore leave the enclosure by another path. At \SI{50}{Hz} the wall is almost transparent. For such a thin wall the simple exponential also neglects the wave that is reflected at the inner face; Lecture~6 includes it.
 
-\subsection{Attenuation in muscle at 2.4 GHz}
+\subsection{Attenuation in muscle at \SI{2.4}{GHz}}
 
 Muscle has $\eps_r = 53$ and $\sigma = \SI{1.7}{S/m}$ at \SI{2.4}{GHz}. The loss tangent is $1.7/7.1 = 0.24$, so muscle is neither a good dielectric nor a good conductor. The approximation for a good dielectric gives
 \[
@@ -432,12 +432,12 @@ From \SI{10}{MHz} to \SI{1.6}{GHz} the voltage rises by $20\log_{10}160 = \SI{44
 
 For many years the first statement was the usual one. Poon, O'Driscoll and Meng (2010) calculated the complete fields, and found that the best frequency for a small receiving coil lies in the gigahertz range. For a large coil near the skin a low frequency is still a good choice.
 
-\textbf{In research.} Ho et al.\ (2014) sent \SI{0.5}{W} at \SI{1.6}{GHz} from a flat source of $6\times\SI{6}{cm}$. A coil of \SI{2}{mm} at the heart, \SI{5}{cm} away, received \SI{195}{\uW}, and the heating stayed below the limit for exposure. This is a loss of \SI{34}{dB}. The \SI{4}{cm} of tissue on the path account for about \SI{11}{dB}. Most of the remainder has two causes: the wave spreads, and a coil of \SI{2}{mm} takes only a small part of the energy that passes. The size of the coil limits the power more than the tissue does. A correction to this paper was published in 2023 (\emph{PNAS} \textbf{120}, e2308664120). Read it before you use more numbers from the paper.
+\textbf{In research.} Ho et al (2014) sent \SI{0.5}{W} at \SI{1.6}{GHz} from a flat source of $6\times\SI{6}{cm}$. A coil of \SI{2}{mm} at the heart, \SI{5}{cm} away, received \SI{195}{\uW}, and the heating stayed below the limit for exposure. This is a loss of \SI{34}{dB}. The \SI{4}{cm} of tissue on the path account for about \SI{11}{dB}. Most of the remainder has two causes: the wave spreads, and a coil of \SI{2}{mm} takes only a small part of the energy that passes. The size of the coil limits the power more than the tissue does. A correction to this paper was published in 2023 (\emph{PNAS} \textbf{120}, e2308664120). Read it before you use more numbers from the paper.
 \end{withanswers}
 
 \subsection{Design task: a radio link to a sensor in the body}
 
-A sensor lies \SI{10}{cm} deep in muscle and sends its data at \SI{2.4}{GHz}. The tissue takes \SI{38}{dB}. \textbf{Change the link} so that the tissue takes less than \SI{20}{dB}. The loss is $8.69\,\alpha d$, with these values of $\alpha$ from the tissue data of Gabriel et al.:
+A sensor lies \SI{10}{cm} deep in muscle and sends its data at \SI{2.4}{GHz}. The tissue takes \SI{38}{dB}. \textbf{Change the link} so that the tissue takes less than \SI{20}{dB}. The loss is $8.69\,\alpha d$, with these values of $\alpha$ from the tissue data of Gabriel et al:
 
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
@@ -452,7 +452,7 @@ Fat & 1 & 3 & 8 \\
 
 \begin{withanswers}
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}YlY@{}}
 \toprule
 Change & Loss in tissue & Disadvantage \\
 \midrule
@@ -463,7 +463,7 @@ Sensor at a depth of \SI{5}{cm} & \SI{19}{dB} & perhaps not the place that matte
 Thin wire to \SI{1}{cm} below the skin & \SI{4}{dB} & also an antenna for other fields \\
 Ultrasound at \SI{1}{MHz} & about \SI{10}{dB} & needs contact with the skin \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \textbf{What the formula shows.} $\alpha\approx\sigma\eta/2$ is proportional to the conductivity. From \SI{2.4}{GHz} to \SI{403}{MHz} the conductivity falls from 1.7 to \SI{0.8}{S/m}, and $\alpha$ falls with it. Reflection at the skin and spreading come in addition, for every design. The value for ultrasound uses about \SI{1}{dB} for each centimetre and megahertz, which is usual for soft tissue.
@@ -476,7 +476,7 @@ Ultrasound at \SI{1}{MHz} & about \SI{10}{dB} & needs contact with the skin \\
 
 \begin{keyresult}[Main results]
 \begin{itemize}
-  \item In a lossy medium $\gamma = \alpha + \je\beta$: $\beta$ gives the phase and $\alpha$ the decrease of the amplitude. $\eta$ is complex, and $\Hv$ lags $\Ev$ by up to $45^\circ$.
+  \item In a lossy medium $\gamma = \alpha + \je\beta$: $\beta$ gives the phase and $\alpha$ the decrease of the amplitude. $\eta$ is complex, and $\Hv$ lags $\Ev$ by up to $45\degr$.
   \item The loss tangent $\sigma/\omega\eps$ shows if a medium is a dielectric or a conductor at a given frequency.
   \item In a good conductor $\alpha = \beta = 1/\delta$, $\delta = 1/\sqrt{\pi f\mu\sigma}$ and $\eta = (1+\je)/\sigma\delta$, very small compared with \SI{377}{\ohm}.
   \item The surface resistance $R_s = 1/\sigma\delta$, and with it the loss of a conductor, is proportional to $\sqrt f$.
@@ -490,7 +490,7 @@ Ultrasound at \SI{1}{MHz} & about \SI{10}{dB} & needs contact with the skin \\
 
 \reflect{Is the attenuation in the metal the shielding of the enclosure?}{Only a part of it. Most of the incident wave is reflected before it enters, and this reflection is the subject of Lecture~6. Openings in the wall reduce the shielding. The shielding effectiveness contains all of these effects, and the attenuation in the metal is one of them.}
 
-\reflect{The formula gives 560 dB. How should this number be interpreted?}{Compare it with what can be measured, about \SI{100}{dB} to \SI{150}{dB}, and conclude that the transmission through the metal is negligible. The calculation assumes an infinite sheet without openings. For a result far outside the measurable range, check these assumptions: in a real enclosure the openings determine the field outside.}
+\reflect{The formula gives \SI{560}{dB}. How should this number be interpreted?}{Compare it with what can be measured, about \SI{100}{dB} to \SI{150}{dB}, and conclude that the transmission through the metal is negligible. The calculation assumes an infinite sheet without openings. For a result far outside the measurable range, check these assumptions: in a real enclosure the openings determine the field outside.}
 
 \reflect{Which everyday observations can be explained with this lecture?}{Three examples: a magnet falls slowly in a copper tube, although copper is not magnetic; at \SI{50}{Hz} a wave in copper moves at only about \SI{3}{m/s}; kitchen foil stops a phone signal but not the field of a transformer.}
 
@@ -540,24 +540,24 @@ $\alpha = 45.0\sqrt{0.181} = \SI{19.1}{Np/m}$ and $\beta = 45.0\sqrt{2.181} = \S
 $u_p = \omega/\beta = \SI{3.8e7}{m/s}$, about one eighth of the speed of light. \mks{2}
 \par\textbf{(d)} $\alpha z = 19.1\times0.06 = \SI{1.15}{Np}$, which is $1.15\times8.686 = \SI{10}{dB}$. \mks{3}
 \par\textbf{(e)} $|\eta| = \dfrac{377/\sqrt{57}}{(1+0.628^2)^{1/4}} = \dfrac{49.9}{1.087} = \SI{46}{\ohm}$ \mks{2}
-$\theta_\eta = \frac12\arctan0.628 = 16^\circ$. The magnetic field lags the electric field by $16^\circ$, because part of the current is a conduction current. \mks{2}
+$\theta_\eta = \frac12\arctan0.628 = 16\degr$. The magnetic field lags the electric field by $16\degr$, because part of the current is a conduction current. \mks{2}
 \examiner{With a loss tangent of 0.63 neither approximation is valid. A candidate who uses $\alpha = \sqrt{\pi f\mu\sigma}$ obtains \SI{36}{Np/m} and nearly doubles the attenuation in decibels.}
 \end{modelans}
 \end{examq}
 
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~B.6.2, B.6.4 and B.6.5 (lossy media), 5.1.1 and 5.2 (resistance of wires and traces).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~5.5, 6.4 and 6.8.
-  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~3.3 and 4.2.1.
-  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~7.4--7.6 (lossy media, skin depth, current flow in a good conductor).
-  \item D.~M.~Pozar, \emph{Microwave Engineering}: Section~1.7 (surface resistance and conductor loss).
+  \item CR~Paul, RC~Scully and MA~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd edition, Wiley, 2023 (course textbook): Sections~B.6.2, B.6.4 and B.6.5 (lossy media), 5.1.1 and 5.2 (resistance of wires and traces).
+  \item HW~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~5.5, 6.4 and 6.8.
+  \item L~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~3.3 and 4.2.1.
+  \item FT~Ulaby and U~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~7.4--7.6 (lossy media, skin depth, current flow in a good conductor).
+  \item DM~Pozar, \emph{Microwave Engineering}: Section~1.7 (surface resistance and conductor loss).
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}
-  \item J.~S.~Ho, A.~J.~Yeh, E.~Neofytou, S.~Kim, Y.~Tanabe, B.~Patlolla, R.~E.~Beygui and A.~S.~Y.~Poon, ``Wireless power transfer to deep-tissue microimplants'', \emph{Proceedings of the National Academy of Sciences} \textbf{111}, 7974--7979 (2014), doi:10.1073/pnas.1403002111.
-  \item A.~S.~Y.~Poon, S.~O'Driscoll and T.~H.~Meng, ``Optimal frequency for wireless power transmission into dispersive tissue'', \emph{IEEE Transactions on Antennas and Propagation} \textbf{58}, 1739--1750 (2010).
-  \item S.~Gabriel, R.~W.~Lau and C.~Gabriel, ``The dielectric properties of biological tissues: III. Parametric models for the dielectric spectrum of tissues'', \emph{Physics in Medicine and Biology} \textbf{41}, 2271--2293 (1996).
+  \item JS~Ho, AJ~Yeh, E~Neofytou, S~Kim, Y~Tanabe, B~Patlolla, RE~Beygui and ASY~Poon, ``Wireless power transfer to deep-tissue microimplants'', \emph{Proceedings of the National Academy of Sciences} \textbf{111}, 7974--7979 (2014), doi:10.1073/pnas.1403002111.
+  \item ASY~Poon, S~O'Driscoll and TH~Meng, ``Optimal frequency for wireless power transmission into dispersive tissue'', \emph{IEEE Transactions on Antennas and Propagation} \textbf{58}, 1739--1750 (2010).
+  \item S~Gabriel, RW~Lau and C~Gabriel, ``The dielectric properties of biological tissues: III. Parametric models for the dielectric spectrum of tissues'', \emph{Physics in Medicine and Biology} \textbf{41}, 2271--2293 (1996).
 \end{itemize}
 
 \begin{problems}
@@ -565,7 +565,7 @@ $\theta_\eta = \frac12\arctan0.628 = 16^\circ$. The magnetic field lags the elec
   \item Wet soil has $\sigma = \SI{e-2}{S/m}$, $\eps_r = 15$. At \SI{1}{MHz} and \SI{1}{GHz} decide if it is a dielectric or a conductor, and find $\alpha$, $\beta$ and $\eta$.
   \ans{\SI{1}{MHz}: $\sigma/\omega\eps = 12$, general lossy medium, $\alpha \approx \SI{0.19}{Np/m}$; \SI{1}{GHz}: 0.012, good dielectric, $\alpha \approx \SI{0.49}{Np/m}$, $\eta \approx \SI{97}{\ohm}$.}
   \item Find the thickness of (a) copper and (b) steel ($\sigma = \SI{e7}{S/m}$, $\mu_r = 200$) that gives \SI{40}{dB} of absorption at \SI{50}{Hz} and at \SI{1}{MHz}.
-  \ans{40 dB $=4.6\delta$. Copper: \SI{43}{mm}, \SI{0.30}{mm}; steel: \SI{7.3}{mm}, \SI{52}{\micro m}.}
+  \ans{\SI{40}{dB} $=4.6\delta$. Copper: \SI{43}{mm}, \SI{0.30}{mm}; steel: \SI{7.3}{mm}, \SI{52}{\micro m}.}
   \item A trace above a ground plane is \SI{0.2}{mm} wide and carries a \SI{1}{GHz} current. Assume that the current flows in one skin depth on the lower side of the copper only, and estimate the resistance per centimetre.
   \ans{$R_s = \SI{8.2}{m\ohm}$, $R' \approx R_s/w = \SI{0.41}{\ohm/cm}$ (the current on the upper side and the edges reduces this value).}
   \item Show that in a good conductor the time-average power absorbed per unit area of surface is $\frac12|J_s|^2R_s$, using the Poynting vector just inside the surface.
@@ -575,25 +575,25 @@ $\theta_\eta = \frac12\arctan0.628 = 16^\circ$. The magnetic field lags the elec
 
 \begin{solutions}
 
-\sol{1}{Paul et al.\ App.~B, \S B.6.2}
+\sol{1}{Paul et al Appendix~B, \S B.6.2}
 Write $K = \omega^2\mu\eps/2$ and $Q = \sqrt{1+(\sigma/\omega\eps)^2}$. Then $\alpha^2 = K(Q-1)$ and $\beta^2 = K(Q+1)$. The difference is $\alpha^2-\beta^2 = -2K = -\omega^2\mu\eps$. The product is $\alpha^2\beta^2 = K^2(Q^2-1) = K^2(\sigma/\omega\eps)^2$, so $2\alpha\beta = 2K\sigma/\omega\eps = \omega\mu\sigma$.
 
-\sol{2}{Paul et al.\ App.~B, \S B.6.4--B.6.5}
-At \SI{1}{MHz}: $\sigma/\omega\eps = 10^{-2}/[2\pi(10^6)(15)(8.854\times10^{-12})] = 12$, neither a dielectric nor a good conductor, so use the exact equations. $\alpha = \SI{0.19}{Np/m}$, $\beta = \SI{0.21}{rad/m}$ and $\eta = \SI{28}{\ohm}\angle43^\circ$. The angle is close to $45^\circ$, so the soil is already similar to a good conductor.
+\sol{2}{Paul et al Appendix~B, \S B.6.4--B.6.5}
+At \SI{1}{MHz}: $\sigma/\omega\eps = 10^{-2}/[2\pi(10^6)(15)(8.854\times10^{-12})] = 12$, neither a dielectric nor a good conductor, so use the exact equations. $\alpha = \SI{0.19}{Np/m}$, $\beta = \SI{0.21}{rad/m}$ and $\eta = \SI{28}{\ohm}\angle43\degr$. The angle is close to $45\degr$, so the soil is already similar to a good conductor.
 At \SI{1}{GHz}: $\sigma/\omega\eps = 0.012$, a good dielectric. $\eta\approx377/\sqrt{15} = \SI{97}{\ohm}$, $\alpha\approx\sigma\eta/2 = \SI{0.49}{Np/m}$ and $\beta\approx\omega\sqrt{15}/c = \SI{81}{rad/m}$. The attenuation \emph{per metre} is higher at \SI{1}{GHz}, although the soil is a better dielectric there. The attenuation \emph{per wavelength} is much lower.
 
-\sol{3}{Paul et al.\ \S10.1--10.2}
+\sol{3}{Paul et al \S10.1--10.2}
 \SI{40}{dB} is $40/8.686 = \SI{4.6}{Np}$, so the thickness is $4.6\,\delta$.
 Copper: $\delta = \SI{9.35}{mm}$ at \SI{50}{Hz} and \SI{66}{\micro m} at \SI{1}{MHz}, so $t = \SI{43}{mm}$ and \SI{0.30}{mm}.
 Steel: $\delta = \SI{1.59}{mm}$ and \SI{11.3}{\micro m}, so $t = \SI{7.3}{mm}$ and \SI{52}{\micro m}. (At \SI{1}{MHz} the permeability of real steel is lower than 200, so a real sheet must be thicker.)
 
-\sol{4}{Paul et al.\ \S5.1--5.2}
+\sol{4}{Paul et al \S5.1--5.2}
 At \SI{1}{GHz}, $\delta = \SI{2.09}{\micro m}$ in copper and $R_s = 1/\sigma\delta = \SI{8.25}{m\ohm}$ per square. One metre of a trace of width $w$ is $1/w$ squares in series, so $R' = R_s/w = 8.25\times10^{-3}/(0.2\times10^{-3}) = \SI{41}{\ohm/m} = \SI{0.41}{\ohm/cm}$. The direct-current resistance of the same trace, \SI{35}{\micro m} thick, is only \SI{0.025}{\ohm/cm}.
 
-\sol{5}{Paul et al.\ App.~B, \S B.6.3}
-Just inside the surface let $E_0$ be the tangential field. The power entering per unit area is $\frac12\Re\{E_0H_0^*\} = \frac12\Re\{|E_0|^2/\eta^*\}$. With $\eta = (1+\je)R_s$, $1/\eta^* = 1/[(1-\je)R_s] = (1+\je)/2R_s$, so the power is $|E_0|^2/4R_s$. The surface current is $J_s = E_0/Z_s = E_0/[(1+\je)R_s]$, hence $|J_s|^2 = |E_0|^2/2R_s^2$ and $\frac12|J_s|^2R_s = |E_0|^2/4R_s$. The two agree: all the power that enters the metal becomes heat in the surface resistance.
+\sol{5}{Paul et al Appendix~B, \S B.6.3}
+Just inside the surface let $E_0$ be the tangential field. The power entering per unit area is $\frac12\Re\{E_0H_0\conj \} = \frac12\Re\{|E_0|^2/\eta\conj \}$. With $\eta = (1+\je)R_s$, $1/\eta\conj  = 1/[(1-\je)R_s] = (1+\je)/2R_s$, so the power is $|E_0|^2/4R_s$. The surface current is $J_s = E_0/Z_s = E_0/[(1+\je)R_s]$, so $|J_s|^2 = |E_0|^2/2R_s^2$ and $\frac12|J_s|^2R_s = |E_0|^2/4R_s$. The two agree: all the power that enters the metal becomes heat in the surface resistance.
 
-\sol{6}{Paul et al.\ App.~B, \S B.6.2}
+\sol{6}{Paul et al Appendix~B, \S B.6.2}
 $\sigma/\omega\eps = 2/[2\pi(2.4\times10^9)(50)(8.854\times10^{-12})] = 0.30$. The exact expression gives $\alpha = \SI{52.7}{Np/m}$; the approximation $\sigma\eta/2 = \SI{53.3}{Np/m}$ is good. The power density falls as $\e^{-2\alpha z}$ and reaches $1/\e^2$ at $z = 1/\alpha = \SI{1.9}{cm}$. The inside of a larger piece is heated by conduction of heat, which takes time. This is the reason for the standing time in microwave recipes.
 \end{solutions}
 
