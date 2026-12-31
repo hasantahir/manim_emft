@@ -56,9 +56,10 @@ def _(mo):
 @app.cell
 def _(embed, mo):
     mo.md(r"""
-    ## Draft a shielding budget
+    ## Shielding effectiveness of a metal sheet
 
-    A sheet of metal of thickness $t$ stops a wave in three ways:
+    The shielding effectiveness of a sheet of thickness $t$ is the sum of three terms, the reflection $R$,
+    the absorption $A$ and the correction $B$ for repeated reflections:
 
     $$SE = R + A + B,\qquad
     R = 20\log_{10}\frac{|Z_w|}{4|\eta_s|},\qquad
@@ -67,10 +68,10 @@ def _(embed, mo):
 
     $Z_w$ and $\eta_s$ are complex, and $B$ needs their phase.
 
-    A slot of length $\ell$ caps the whole enclosure at $SE_{\text{slot}} \approx 20\log_{10}(\lambda/2\ell)$.
+    A slot of length $\ell$ limits the shielding of the enclosure to $SE_{\text{slot}} \approx 20\log_{10}(\lambda/2\ell)$.
 
-    **Learning outcome:** say which term dominates for a given source, metal and frequency,
-    and show that the seams, not the metal, usually set the real shielding.
+    **Learning outcome:** find the largest term for a given source, metal and frequency, and show that
+    a slot usually limits the shielding of an enclosure.
     """) if not embed else None
     return
 
@@ -276,9 +277,9 @@ def _(embed, mo):
     mo.md(r"""
     ### Try this
 
-    1. **Aluminium, 0.5 mm, plane wave.** Where does $A$ overtake $R$? Why does $B$ only matter at low frequency?
-    2. **Switch to a magnetic source at 10 cm.** $R$ collapses at 10 kHz. Which metal rescues you, and through which term?
-    3. **Add a 50 mm slot.** Read the total at 1 GHz and 2.4 GHz. Then predict the slot length that keeps 20 dB at 2.4 GHz and check it.
+    1. **Aluminium, 0.5 mm, plane wave.** At which frequency is $A$ larger than $R$? Why is $B$ important only at low frequency?
+    2. **Switch to a magnetic source at 10 cm.** $R$ is small at 10 kHz. Which metal gives the best shielding, and through which term?
+    3. **Add a 50 mm slot.** Read the total at 1 GHz and 2.4 GHz. Then calculate the longest slot that gives 20 dB at 2.4 GHz, and check it.
     4. **Thin copper foil (35 µm) at 1 MHz.** Compare with the slide "A 0.5 mm Copper Shield at 1 MHz".
     """) if not embed else None
     return

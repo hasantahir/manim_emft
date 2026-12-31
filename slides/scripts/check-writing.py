@@ -31,7 +31,7 @@ cutting-edge|state[- ]of[- ]the[- ]art|game[- ]chang\w+|groundbreaking|transform
 myriad|plethora|journey|insights?|insightful|landscape|notabl[ey]|moreover|furthermore|additionally|importantly|ultimately|
 overall,|in conclusion|in essence|at its core|at the heart of|in other words|when it comes to|in today's|
 it is (?:important|worth|crucial) (?:to )?not\w+|note that|notice that|serves? as|stands? as|plays? an? \w+ role|plays? the role|
-not only|not just|not merely|more than just|is more than|utili[sz]\w+|facilitat\w+|ensur\w+|highlights?|highlighting|vital|
+not only|not just|not merely|more than just|is more than an? |utili[sz]\w+|facilitat\w+|ensur\w+|highlights?|highlighting|vital|
 powerful|elegant\w*|beautiful\w*|remarkabl\w+|dramatic\w*|surprising\w*|striking\w*|famous\w*|magic\w*|tricks?|liberating|
 story|stories|hero|secret|lever|levers|simply|obviously|clearly|of course|tiny|huge|enormous\w*|vast|
 deep dive|dive into|key (?:takeaway|insight|idea|point|role|factor)s?|the key|bounces?|bouncing|feels?|wants?|happy|fights?|sees|loves?|kills?|eats?|swallow\w*'''.replace('\n', '')
@@ -44,7 +44,7 @@ KNOWN = set('''EMC EMI PCB USB UK EU US USA AI AC DC FR PDF GHz MHz kHz Hz IEEE 
 PTFE AM FM MIT PNAS EDN IET EMP P MNRAS L C R V I SLYT512 RA SKA LOFAR HFSS CST FEKO RG'''.split())
 
 # Titles and names that contain a listed word
-NAMES = ['RF Circuit Design', 'Non-Foster', 'Bode--Fano', 'Active Shielding', 'Surprising']
+NAMES = ['RF Circuit Design', 'Non-Foster', 'systems demystified', 'CRC Press']
 
 def slide_text(path, notes):
     t = open(path, encoding='utf8').read()

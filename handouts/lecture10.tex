@@ -2,17 +2,17 @@
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 10}{Antennas II: Real Antennas, Cables and Links}{Half-wave dipole, gain, arrays, cable emissions and the Friis equation}
+\handouttitle{Lecture 10}{Antennas II: Arrays and Cables}{Half-wave dipole, gain, the Friis equation, arrays and the emissions of a cable}
 
 \begin{outcomes}
-  \item Build the field of a half-wave dipole by superposing Hertzian dipoles, and derive its radiation resistance, input impedance and pattern.
-  \item Define radiation intensity, directivity, gain and effective area, and compute them for the short and half-wave dipoles.
-  \item Derive the array factor of two elements, use pattern multiplication, and steer a beam with a phase shift.
-  \item Model a cable as a pair of radiating wires, derive the differential-mode and common-mode emission formulas, and explain why common-mode currents dominate.
-  \item Derive the Friis transmission equation and use it in decibel form to budget a radio link.
+  \item Derive the field of a half-wave dipole as a sum of short dipoles, and calculate its pattern and its radiation resistance.
+  \item Define directivity, gain and effective area, and calculate them for the short dipole and the half-wave dipole.
+  \item Derive the Friis equation, and use it in decibels to calculate the received power of a radio link.
+  \item Derive the array factor of two elements, and calculate the phase that points the beam in a given direction.
+  \item Derive the fields of the differential-mode and the common-mode current of a cable, and explain why the common-mode current usually radiates more.
 \end{outcomes}
 
-\noindent Lecture~9 derived the field of a current element short compared with the wavelength. Real antennas are not short: a resonant dipole is half a wavelength long, and the cable on a product is often a sizeable fraction of a wavelength at the frequencies where emissions are often high. This handout extends the short dipole by superposition, introduces the figures of merit used on every antenna datasheet, then applies the same ideas to the two questions that matter most in EMC: how much a cable radiates, and how much of a transmitted signal arrives at a receptor.
+\noindent Lecture~9 derived the field of a current element that is short compared with the wavelength. A resonant dipole is half a wavelength long, and so is a cable of \SI{1}{m} at \SI{150}{MHz}. This handout adds the fields of many short elements to find the field of such an antenna. It then defines directivity, gain and effective area, the quantities on the datasheet of an antenna. With them we calculate the power that a receiver gets from a transmitter, and the field of a cable.
 
 \handouttoc
 
@@ -21,16 +21,16 @@
 
 Three paths are negligible: the wall (Lecture~6), the slot and the board (Lecture~9). The fourth path is a cable. The product has a USB cable, \SI{1}{m} long, which carries a signal of \SI{1}{mA} at \SI{30}{MHz}. \textbf{Can this cable produce \SI{48}{dB\micro V/m}, and how much current does it need?}
 
-The signal current radiates very little, because it returns in the same cable, as in Lecture~9. A second current, which the circuit diagram does not show, has a much larger effect. It flows in the same direction on all conductors of the cable and returns through the air. Section~\ref{sec:case10} calculates that \SI{40}{\micro A} is enough, driven by a voltage of only \SI{6}{mV}, and shows how to reduce it.
+The signal current radiates very little, because it returns in the same cable, as in Lecture~9. A second current, which the circuit diagram does not show, radiates much more. It flows in the same direction on all conductors of the cable and returns through the capacitance to the surroundings. Section~\ref{sec:case10} calculates that a current of \SI{40}{\micro A} is enough. A voltage of \SI{6}{mV} drives it, and a ferrite reduces it.
 
-The lecture then turns the question round. The same theory tells how much of a transmitted power an antenna receives, which is needed for the radio of the product and for immunity.
+The same theory gives the power that an antenna receives from a transmitter. We need it for the radio of the product and for immunity.
 
 %======================================================================
 \section{The half-wave dipole}
 
 \subsection{Current distribution}
 
-A thin centre-fed dipole of total length $2h$ behaves at its ends like an open-circuited transmission line: the current must vanish at the tips. To a good approximation the current is a standing wave,
+A thin dipole of total length $2h$ is fed at its centre. At its open ends the current is zero, as at the end of an open transmission line. To a good approximation the current is a standing wave,
 \begin{equation}
 I(z) = I_0\sin\!\big(k(h-|z|)\big), \qquad |z|\le h,
 \label{eq:current}
@@ -62,21 +62,21 @@ where $k = 2\pi/\lambda$. For the half-wave dipole, $h = \lambda/4$ and $kh = \p
   \node[lbl, anchor=north west] at (3.0,1.35) {$r$};
   \node[lbl, anchor=south east] at (4.2,2.2) {$R \approx r - z\cos\theta$};
 \end{tikzpicture}
-\caption{Half-wave dipole. Each element $I(z)\,\dd z$ is a Hertzian dipole; far away, all rays are parallel and differ only in path length by $z\cos\theta$.}
+\caption{Half-wave dipole. Each element $I(z)\,\dd z$ is a short dipole. Far away all rays are parallel, and their lengths differ by $z\cos\theta$.}
 \label{fig:hwd}
 \end{figure}
 
-\subsection{Superposing Hertzian dipoles}
+\subsection{Sum of short dipoles}
 
 Each element $I(z)\,\dd z$ produces the far field of Lecture~9,
 \[
 \dd E_\theta = \je\,\frac{\eta k\,I(z)\,\dd z}{4\pi R}\sin\theta\,\e^{-\je kR}.
 \]
-In the far field the distance $R$ from the element to the observer differs from $r$ by at most $h$. In the amplitude factor $1/R$ that difference is negligible, but in the phase $kR$ it is not, because $kh$ is comparable with $\pi$. The parallel-ray approximation keeps the first-order term: $R \approx r - z\cos\theta$ in the phase, $R \approx r$ in the amplitude. Then
+In the far field the distance $R$ from the element to the observer differs from $r$ by at most $h$. In the amplitude $1/R$ this difference is negligible. In the phase $kR$ it is not, because $kh = \pi/2$ is a quarter of a period. We therefore use $R \approx r$ in the amplitude and $R \approx r - z\cos\theta$ in the phase. Then
 \begin{equation}
 E_\theta = \je\,\frac{\eta k\sin\theta}{4\pi r}\,\e^{-\je kr}\int_{-h}^{h} I(z)\,\e^{\je kz\cos\theta}\,\dd z .
 \end{equation}
-The integral is the \emph{array factor} of a continuous line source: the same idea we will use for discrete arrays in Section~\ref{sec:arrays}. With the current~\eqref{eq:current}, splitting the range at $z = 0$ and integrating by elementary means gives
+The integral adds the elements with their phases, as the array factor in Section~\ref{sec:arrays} does for two antennas. With the current~\eqref{eq:current} it is (Section~\ref{sec:int})
 \[
 \int_{-h}^{h} \sin\!\big(k(h-|z|)\big)\,\e^{\je kz\cos\theta}\,\dd z = \frac{2\big[\cos(kh\cos\theta) - \cos kh\big]}{k\sin^2\theta}.
 \]
@@ -119,11 +119,11 @@ The pattern function $\cos(\frac{\pi}{2}\cos\theta)/\sin\theta$ is zero along th
     \draw[ink!55, thick, dashed] (0,-0.3) -- (0.3,-0.3); \node[lbl, anchor=west, font=\scriptsize] at (0.35,-0.3) {short dipole ($\sin^2\theta$)};
   \end{scope}
 \end{tikzpicture}
-\caption{Normalised power patterns in a plane containing the dipole axis (vertical). The half-wave dipole is slightly more directive. In three dimensions both are tori around the axis.}
+\caption{Normalised power patterns in a plane containing the dipole axis (vertical). The half-wave dipole is slightly more directive. In three dimensions both patterns are rings round the axis.}
 \label{fig:patterns}
 \end{figure}
 
-\video{P6-57}{\emph{Half-wave dipole} builds the current standing wave on the arms and sums the elements to form the pattern.}
+\video{P6-57}{\emph{Half-wave dipole} shows the standing wave of the current and adds the fields of the elements to the pattern.}
 
 \subsection{Radiated power and input impedance}
 
@@ -132,19 +132,19 @@ The time-average power density in the far field is $|E_\theta|^2/2\eta$. Integra
 P_\text{rad} = \frac{(60I_0)^2}{2\eta}\,2\pi\int_0^{\pi}\frac{\cos^2(\frac{\pi}{2}\cos\theta)}{\sin\theta}\,\dd\theta
 = 30\,I_0^2\times 1.219 .
 \end{equation}
-The integral has no elementary closed form; it equals $\tfrac12[\gamma + \ln 2\pi - \mathrm{Ci}(2\pi)] \approx 1.219$, where $\mathrm{Ci}$ is the cosine integral. Writing $P_\text{rad} = \frac12 I_0^2 R_\text{rad}$,
+The integral has the value 1.219, which Section~\ref{sec:num} calculates by hand. With $P_\text{rad} = \frac12 I_0^2 R_\text{rad}$ the radiation resistance is
 \begin{equation}
 R_\text{rad} = 60\times1.219 \approx \SI{73}{\ohm}.
 \end{equation}
-A more careful calculation (induced-EMF method) also gives the reactive part: $Z_\text{in} \approx 73 + \je42.5\,\si{\ohm}$ for an infinitely thin half-wave dipole. The positive reactance means the antenna is slightly \emph{longer} than resonant. Shortening it to about $0.47$--$0.48\lambda$, depending on wire thickness, cancels the reactance and leaves $R_\text{in}\approx\SIrange{65}{70}{\ohm}$: a close match to \SI{50}{\ohm} or \SI{75}{\ohm} coaxial cable.
+The input impedance also has a reactance: $Z_\text{in} \approx 73 + \je42.5\,\si{\ohm}$ for a very thin dipole. The reactance is positive, so the dipole is slightly \emph{longer} than its resonant length. At about $0.475\lambda$ the reactance is zero, and the resistance is about 65 to \SI{70}{\ohm}. This is close to the \SI{50}{\ohm} or \SI{75}{\ohm} of a coaxial cable.
 
-\begin{example}{Trimming a dipole}
-A dipole is built with a total length of \SI{30}{cm}. Estimate its resonant frequency, and the frequency after trimming it to \SI{28}{cm}.
-\solution Taking resonance at $2h \approx 0.475\lambda$: $\lambda = 0.30/0.475 = \SI{0.632}{m}$, so $f = c/\lambda \approx \SI{475}{MHz}$. At \SI{28}{cm}, $\lambda = \SI{0.589}{m}$ and $f\approx\SI{509}{MHz}$. Shortening by 7\% raises the resonance by 7\%. This is the lecture demonstration: on a VNA the $|S_{11}|$ dip moves up in frequency as the arms are cut.
+\begin{example}{Length and resonance of a dipole}
+A dipole is built with a total length of \SI{30}{cm}. Estimate its resonant frequency. Repeat the calculation for a length of \SI{28}{cm}.
+\solution The resonance is at $2h \approx 0.475\lambda$, so $\lambda = 0.30/0.475 = \SI{0.632}{m}$, so $f = c/\lambda \approx \SI{475}{MHz}$. At \SI{28}{cm}, $\lambda = \SI{0.589}{m}$ and $f\approx\SI{509}{MHz}$. A dipole that is 7\% shorter has a resonance that is 7\% higher. A network analyser shows this: the minimum of $|S_{11}|$ moves up in frequency when the arms are cut.
 \end{example}
 
-\begin{inpractice}[Unintended dipoles]
-Any conductor about half a wavelength long has a resonance where a small drive voltage produces a large current. A \SI{1}{m} cable resonates near \SI{150}{MHz}; a \SI{15}{cm} heatsink or bracket near \SI{1}{GHz}. Emission spectra often show peaks at exactly these frequencies, and the usual methods are to change the length, bond the conductor to the chassis, or load it with loss.
+\begin{inpractice}[Conductors that act as dipoles]
+Any conductor about half a wavelength long has a resonance where a small drive voltage produces a large current. The resonance of a \SI{1}{m} cable is near \SI{150}{MHz}, and that of a \SI{15}{cm} heatsink is near \SI{1}{GHz}. Emission spectra often have peaks at these frequencies. A different length moves the peak. A connection to the enclosure or a ferrite reduces it.
 \end{inpractice}
 
 %======================================================================
@@ -152,7 +152,7 @@ Any conductor about half a wavelength long has a resonance where a small drive v
 
 \subsection{Definitions}
 
-The \emph{radiation intensity} $U(\theta,\phi)$ is the power radiated per unit solid angle, $U = r^2\,|\vec{E}|^2/2\eta$ in the far field; it does not depend on $r$. An isotropic radiator spreading $P_\text{rad}$ evenly would have $U_0 = P_\text{rad}/4\pi$. Directivity compares the actual antenna with this reference:
+The \emph{radiation intensity} $U(\theta,\phi)$ is the power radiated per unit solid angle, $U = r^2\,|\vec{E}|^2/2\eta$ in the far field; it does not depend on $r$. An antenna that radiates equally in all directions (an isotropic antenna) has $U_0 = P_\text{rad}/4\pi$. The \emph{directivity} compares the antenna with this reference:
 \begin{equation}
 D(\theta,\phi) = \frac{4\pi\,U(\theta,\phi)}{P_\text{rad}}, \qquad D \equiv D_\text{max} = \frac{4\pi\,U_\text{max}}{P_\text{rad}} .
 \end{equation}
@@ -160,20 +160,20 @@ D(\theta,\phi) = \frac{4\pi\,U(\theta,\phi)}{P_\text{rad}}, \qquad D \equiv D_\t
 \begin{equation}
 G = \frac{4\pi\,U_\text{max}}{P_\text{in}} = e\,D .
 \end{equation}
-Gain and directivity are usually quoted in dBi, decibels relative to an isotropic radiator.
+Gain and directivity are usually given in dBi, decibels relative to an isotropic antenna.
 
 \begin{example}{Directivity of the half-wave dipole}
 \solution From~\eqref{eq:hwfield}, $U_\text{max} = r^2(60I_0/r)^2/2\eta = 3600\,I_0^2/240\pi$, and $P_\text{rad} = \frac12 I_0^2(73.1)$. Then
 \[
 D = \frac{4\pi\times3600/240\pi}{36.6} = \frac{60}{36.6} = 1.64 = \SI{2.15}{dBi}.
 \]
-For the short dipole the same steps with $U\propto\sin^2\theta$ give $D = 1.5 = \SI{1.76}{dBi}$: making the dipole twenty times longer gains only \SI{0.4}{dB} of directivity, but increases $R_\text{rad}$ from a few ohms to \SI{73}{\ohm}, and so the efficiency.
+For the short dipole the same steps with $U\propto\sin^2\theta$ give $D = 1.5 = \SI{1.76}{dBi}$: the longer dipole has only \SI{0.4}{dB} more directivity. Its radiation resistance is much larger, \SI{73}{\ohm} instead of a few ohms or less, and so is its efficiency.
 \end{example}
 
 \begin{center}
 \begin{tabular}{lccc}
 \toprule
-Antenna & $D$ & $D$ (dBi) & HPBW \\
+Antenna & $D$ & $D$ (dBi) & Half-power beamwidth \\
 \midrule
 Isotropic (reference) & 1 & 0 & -- \\
 Short (Hertzian) dipole & 1.5 & 1.76 & $90^\circ$ \\
@@ -190,13 +190,71 @@ A receiving antenna in a plane wave of power density $S$ delivers, into a matche
 P_r = A_e\,S, \qquad A_e = \frac{G\,\lambda^2}{4\pi}.
 \label{eq:Ae}
 \end{equation}
-$A_e$ is the \emph{effective area}. The link between $A_e$ and $G$ is a consequence of reciprocity: an antenna's pattern and gain are the same whether it transmits or receives.
+$A_e$ is the \emph{effective area}. The relation between $A_e$ and $G$ follows from reciprocity: an antenna has the same pattern and the same gain when it transmits and when it receives.
 
 \begin{deeper}[Why $\lambda^2/4\pi$?]
-Put two antennas in a sealed box at temperature $T$, connected to matched loads also at $T$. In thermal equilibrium antenna~1 must receive from the box exactly the noise power $kTB$ that its load sends out through it. The box radiation is isotropic, so the received power is proportional to $A_e$ averaged over all directions; the power sent is independent of the antenna. The constant of proportionality turns out to be $\lambda^2/4\pi$ for every antenna, which one fixes by working out a single case (for example the short dipole, $A_e = 3\lambda^2/8\pi$ with $G = 1.5$). This is why a high-gain antenna has a large aperture, and why at a fixed gain the aperture shrinks as $\lambda^2$.
+An antenna with a matched load is in a closed box. The box, the antenna and the load have the same temperature $T$. In equilibrium the antenna receives from the box the same noise power $kTB$ that its load sends out through it. This power does not depend on the antenna. The radiation in the box is the same from all directions, so the average of $A_e$ over all directions must be the same for every antenna. The calculation for one antenna therefore gives the value for all. For the short dipole, $A_e = 3\lambda^2/8\pi$ and $G = 1.5$, so $A_e/G = \lambda^2/4\pi$.
 \end{deeper}
 
-\video{P6-58}{\emph{Directivity and gain} reshapes a fixed amount of power from the isotropic sphere into the dipole torus.}
+\video{P6-58}{\emph{Directivity and gain} compares the sphere of an isotropic antenna with the ring-shaped pattern of a dipole that radiates the same power.}
+
+%======================================================================
+\section{The Friis equation}
+
+\subsection{Derivation}
+
+A transmitter delivers $P_t$ to an antenna of gain $G_t$. At distance $r$ in the direction of maximum gain, the power density is that of an isotropic source scaled by the gain:
+\[
+S = \frac{G_tP_t}{4\pi r^2}.
+\]
+A receiving antenna of gain $G_r$ collects $P_r = A_{e,r}S$ with $A_{e,r} = G_r\lambda^2/4\pi$ from~\eqref{eq:Ae}. Combining,
+
+\begin{keyresult}[Friis equation]
+\begin{equation}
+\frac{P_r}{P_t} = G_tG_r\left(\frac{\lambda}{4\pi r}\right)^2,
+\qquad
+P_r\,[\text{dBm}] = P_t\,[\text{dBm}] + G_t\,[\text{dBi}] + G_r\,[\text{dBi}] - 20\log_{10}\frac{4\pi r}{\lambda}.
+\end{equation}
+The last term is the \emph{path loss} in free space. The equation assumes the far field, matched antennas with the same polarisation, and one path without obstacles.
+\end{keyresult}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[conductor, line width=1.5pt] (0,-0.5) -- (0,0.5);
+  \node[lbl, anchor=north] at (0,-0.6) {$P_t$, $G_t$};
+  \foreach \rr in {0.8,1.5,2.2,2.9,3.6,4.3,5.0} \draw[power!55, thick] ({\rr*cos(14)},{\rr*sin(14)}) arc[start angle=14, end angle=-14, radius=\rr];
+  \node[lbl, text=power, anchor=south] at (3.2,1.0) {$S = \dfrac{G_tP_t}{4\pi r^2}$};
+  \draw[ink!60, <->] (0,-1.5) -- (6.4,-1.5); \node[lbl, anchor=north] at (3.2,-1.5) {$r$ (far field)};
+  \draw[fill=fog, draw=ink] (6.3,-0.6) rectangle (6.5,0.6);
+  \node[lbl, anchor=west] at (6.6,0.3) {$A_e = G_r\lambda^2/4\pi$};
+  \node[lbl, anchor=west] at (6.6,-0.3) {$P_r = A_eS$};
+\end{tikzpicture}
+\caption{The transmitted power is distributed over a sphere that grows with the distance. The receiver takes the fraction that arrives at its effective area.}
+\label{fig:friis}
+\end{figure}
+
+\begin{example}{A short link}
+Two half-wave dipoles are \SI{10}{m} apart at \SI{1}{GHz}; the transmitter delivers \SI{1}{W}. Find the received power.
+\solution $\lambda = \SI{0.3}{m}$, $G_t = G_r = 1.64$:
+\[
+P_r = 1\times1.64^2\left(\frac{0.3}{4\pi\times10}\right)^2 = \SI{15.3}{\micro W} = \SI{-18.1}{dBm}.
+\]
+In decibels: $30 + 2.15 + 2.15 - 52.4 = \SI{-18.1}{dBm}$, since the path loss is $20\log_{10}(4\pi\times10/0.3) = \SI{52.4}{dB}$.
+\end{example}
+
+\begin{example}{An \SI{868}{MHz} sensor link}
+Find the path loss over \SI{1}{km} at \SI{868}{MHz}. A transmitter has \SI{14}{dBm}, and both antennas have \SI{2}{dBi}. Which power arrives?
+\solution $\lambda = \SI{0.346}{m}$; the path loss is $20\log_{10}(4\pi\times1000/0.346) = \SI{91.2}{dB}$. The received power is $14 + 2 + 2 - 91.2 = \SI{-73}{dBm}$. The weakest signal that a typical low-power receiver can use is about \SI{-110}{dBm}. The difference of \SI{37}{dB} is available for the loss in walls and for antennas that do not point at each other.
+\end{example}
+
+The path loss grows by \SI{6}{dB} for each doubling of distance or of frequency (at fixed antenna gains). You can test this with the signal strength that a phone shows at 1, 2, 4 and \SI{8}{m} from an access point. In a building the loss is usually larger, because walls absorb and reflect a part of the power.
+
+\video{P6-61}{\emph{Friis link} shows the transmitted power on a growing sphere and the part that arrives at the effective area of the receiver.}
+
+\begin{inpractice}[Friis and immunity]
+The same equation gives the interference from a transmitter. At \SI{1}{m} from a handheld radio with \SI{2}{W} and \SI{0}{dBi}, $S = 2/4\pi = \SI{0.16}{W/m^2}$ and $|E| = \sqrt{2\eta S} \approx \SI{11}{V/m}$ (peak). Many immunity tests use 3 to \SI{10}{V/m}. For this reason some hospitals restrict the use of transmitters.
+\end{inpractice}
 
 %======================================================================
 \section{Arrays and pattern multiplication}
@@ -204,7 +262,7 @@ Put two antennas in a sealed box at temperature $T$, connected to matched loads 
 
 \subsection{Two elements}
 
-Place two identical antennas on the $x$-axis, a distance $d$ apart, fed with equal amplitude and with element~2 leading element~1 by a phase $\alpha$. In the far field, in the $xy$-plane at angle $\phi$ from the axis, the path to element~2 is shorter by $d\cos\phi$. Taking the midpoint as reference,
+Two identical antennas are on the $x$-axis at the distance $d$. Their currents have the same amplitude, and the current of element~2 leads by the phase $\alpha$. In the far field, in the $xy$-plane at angle $\phi$ from the axis, the path to element~2 is shorter by $d\cos\phi$. Taking the midpoint as reference,
 \begin{equation}
 \vec{E} = \vec{E}_\text{el}\big(\e^{-\je\psi/2} + \e^{\je\psi/2}\big) = \vec{E}_\text{el}\times 2\cos\frac{\psi}{2}, \qquad \psi = kd\cos\phi + \alpha .
 \end{equation}
@@ -214,10 +272,10 @@ The field of an array of identical, identically oriented elements is
 \[
 \text{(pattern of one element)}\times\text{(array factor)}, \qquad \mathrm{AF}_2 = \Big|2\cos\frac{\psi}{2}\Big|, \quad \psi = kd\cos\phi + \alpha .
 \]
-The array factor depends only on the geometry and the feed phases. For $N$ equally spaced elements with progressive phase $\alpha$, $\mathrm{AF}_N = \big|\sin(N\psi/2)/\sin(\psi/2)\big|$.
+The array factor depends only on the positions of the elements and the phases of their currents. For $N$ equally spaced elements with progressive phase $\alpha$, $\mathrm{AF}_N = \big|\sin(N\psi/2)/\sin(\psi/2)\big|$.
 \end{keyresult}
 
-The maximum of $\mathrm{AF}_2$ is where $\psi = 0$, that is $\cos\phi_0 = -\alpha/kd$. Changing $\alpha$ therefore \emph{steers} the beam without moving the antennas: the principle of a phased array.
+The maximum of $\mathrm{AF}_2$ is where $\psi = 0$, that is $\cos\phi_0 = -\alpha/kd$. A change of $\alpha$ therefore turns the beam while the antennas stay where they are. Such an antenna is called a \emph{phased array}.
 
 \begin{figure}[ht]
 \centering
@@ -240,23 +298,23 @@ Two elements are $\lambda/2$ apart. What phase steers the main beam to $\phi_0 =
 \solution $kd = \pi$, and $\psi = 0$ at $\phi_0$ requires $\alpha = -\pi\cos 60^\circ = -\pi/2 = -90^\circ$: element~2 lags element~1 by a quarter period. The beam then points towards element~2's side, at $60^\circ$ from the axis (the middle panel of Figure~\ref{fig:af}, and its mirror image below the axis).
 \end{example}
 
-\video{P6-59}{\emph{Two-element array} sweeps the feed phase and shows the beam swinging from broadside to endfire.}
+\video{P6-59}{\emph{Two-element array} changes the phase $\alpha$ and shows how the beam turns from the direction across the pair to the direction along it.}
 
-\begin{inpractice}[Arrays you did not design]
-Two identical cables, two clock traces, or a trace and its image in a ground plane form an array. Spacing and relative phase decide whether their fields add or cancel in a given direction. The differential-mode cable model in the next section is exactly a two-element array with $\alpha = 180^\circ$ and $kd\ll1$.
+\begin{inpractice}[Arrays in a product]
+Two identical cables, two clock traces, or a trace and its image in a ground plane form an array. Their distance and the phase between the currents decide if the fields add or cancel in a given direction. The signal current of a cable in the next section is an array of two elements with $\alpha = 180^\circ$ and $kd\ll1$.
 \end{inpractice}
 
 %======================================================================
 \section{Cables as antennas: differential and common mode}
 
-\subsection{Decomposing the currents}
+\subsection{Differential-mode and common-mode current}
 
-Most products fail radiated emission tests because of their cables. Model a cable as two parallel wires of length $L$, spacing $s$, carrying currents $\hat I_1$ and $\hat I_2$ in the same direction of reference. Any pair of currents can be written as
+Cables are often the largest source of radiated emissions of a product. We describe a cable by two parallel wires of length $L$ at the distance $s$. Their currents $\hat I_1$ and $\hat I_2$ are counted in the same direction. Any two currents can be written as
 \begin{equation}
 \hat I_1 = \hat I_C + \hat I_D, \qquad \hat I_2 = \hat I_C - \hat I_D, \qquad
 \hat I_D = \tfrac12(\hat I_1 - \hat I_2), \quad \hat I_C = \tfrac12(\hat I_1 + \hat I_2).
 \end{equation}
-The \emph{differential-mode} current $\hat I_D$ is the intended signal, flowing out on one wire and back on the other. The \emph{common-mode} current $\hat I_C$ flows in the same direction on both wires and returns through some other path: stray capacitance to the chassis, the ground plane, or the floor (Figure~\ref{fig:dmcm}). It is usually tiny, microamps against milliamps, and it is not on any schematic.
+The \emph{differential-mode} current $\hat I_D$ is the signal. It flows out on one wire and back on the other. The \emph{common-mode} current $\hat I_C$ flows in the same direction on both wires. It returns through the capacitance between the cable and its surroundings, for example the floor (Figure~\ref{fig:dmcm}). The common-mode current is usually some microamperes, while the signal has milliamperes. No circuit diagram shows it.
 
 \begin{figure}[ht]
 \centering
@@ -268,7 +326,7 @@ The \emph{differential-mode} current $\hat I_D$ is the intended signal, flowing 
     \draw[teal, very thick, ->] (1.4,0.85) -- (2.8,0.85); \node[lbl, text=teal, anchor=south] at (2.1,0.85) {$\hat I_D$};
     \draw[teal, very thick, <-] (1.4,-0.25) -- (2.8,-0.25); \node[lbl, text=teal, anchor=north] at (2.1,-0.25) {$\hat I_D$};
     \draw[ink!60, <->] (4.45,0) -- (4.45,0.6); \node[lbl, anchor=west] at (4.5,0.3) {$s$};
-    \node[lbl, font=\scriptsize, text width=48mm, align=left, anchor=north west] at (-0.2,-1.6) {Opposite currents, spacing $s\ll\lambda$: the two fields almost cancel. Residual $\propto f^2 s$.};
+    \node[lbl, font=\scriptsize, text width=48mm, align=left, anchor=north west] at (-0.2,-1.6) {Opposite currents, spacing $s\ll\lambda$: the two fields almost cancel. The sum is proportional to $f^2 s$.};
   \end{scope}
   \begin{scope}[xshift=7.6cm]
     \node[lbl, anchor=west, font=\bfseries\small] at (-0.2,1.75) {Common mode};
@@ -278,7 +336,7 @@ The \emph{differential-mode} current $\hat I_D$ is the intended signal, flowing 
     \draw[gold!80!black, very thick, ->] (1.4,-0.25) -- (2.8,-0.25); \node[lbl, text=gold!60!black, anchor=north] at (2.1,-0.25) {$\hat I_C$};
     \draw[ink!50, dashed, ->] (4.2,-0.1) .. controls (4.9,-1.5) and (-0.7,-1.5) .. (0,-0.15);
     \node[lbl, font=\scriptsize, anchor=north] at (2.1,-1.18) {return via stray capacitance};
-    \node[lbl, font=\scriptsize, text width=48mm, align=left, anchor=north west] at (-0.2,-1.95) {Same direction: the two fields add. Field $\propto f$, independent of $s$.};
+    \node[lbl, font=\scriptsize, text width=48mm, align=left, anchor=north west] at (-0.2,-1.95) {Same direction: the two fields add. The sum is proportional to $f$ and does not depend on $s$.};
   \end{scope}
 \end{tikzpicture}
 \caption{The two modes of current on a two-wire cable.}
@@ -299,17 +357,17 @@ With $\eta = 120\pi$ and $k = 2\pi f/c$,
 
 \subsection{Common-mode emission}
 
-Now the two dipoles carry the same current and, with $s \ll \lambda$, are in phase in every direction. Their fields simply add:
+Now the two wires carry the same current. With $s \ll \lambda$ their fields are in phase in every direction and add:
 \begin{equation}
 |\hat E_C|_\text{max} = 2\,\frac{\eta k|\hat I_C|L}{4\pi d} = \frac{120\pi}{c}\,\frac{|\hat I_C|\,fL}{d} = 1.26\times10^{-6}\,\frac{|\hat I_C|\,fL}{d}\quad\si{V/m}.
 \label{eq:EC}
 \end{equation}
 
-\begin{keyresult}[Cable emission models (Paul)]
+\begin{keyresult}[Field of a cable (formulas of Paul)]
 \[
 |\hat E_D| = 1.32\times10^{-14}\,\frac{|\hat I_D|f^2Ls}{d}, \qquad |\hat E_C| = 1.26\times10^{-6}\,\frac{|\hat I_C|fL}{d}.
 \]
-Differential-mode emission rises as $f^2$ and is proportional to the loop area $Ls$; common-mode emission rises as $f$ and does not depend on $s$. The coefficients differ by eight orders of magnitude, which is why a few microamps of common-mode current can radiate more than milliamps of signal.
+The differential-mode field is proportional to $f^2$ and to the loop area $Ls$. The common-mode field is proportional to $f$ and does not depend on $s$. At \SI{30}{MHz} and $s = \SI{1}{mm}$, a common-mode current gives a field about 3000 times larger than a differential-mode current of the same size.
 \end{keyresult}
 
 \begin{example}{Ribbon cable at \SI{30}{MHz}}
@@ -322,7 +380,7 @@ From~\eqref{eq:EC},
 \[
 |\hat E_C| = 1.26\times10^{-6}\times\frac{20\times10^{-6}\times3\times10^7\times1}{3} = \SI{252}{\micro V/m} = \SI{48}{dB\micro V/m}.
 \]
-The signal current is just at the limit; the common-mode current, a thousand times smaller, is \SI{8}{dB} over it.
+The field of the signal current is at the limit. The common-mode current is a thousand times smaller, and its field is \SI{8}{dB} above the limit.
 \end{example}
 
 \begin{figure}[ht]
@@ -341,7 +399,7 @@ The signal current is just at the limit; the common-mode current, a thousand tim
   \node[lbl, font=\scriptsize, anchor=south east] at (axis cs:7.5e7,56) {equal at \SI{75}{MHz}};
 \end{semilogxaxis}
 \end{tikzpicture}
-\caption{The two emission models for the ribbon-cable example, with the currents held constant. The models assume the \SI{1}{m} cable is electrically short, so the plot stops at \SI{150}{MHz}, where $L = \lambda/2$.}
+\caption{The two fields for the ribbon cable of the example, with constant currents. The formulas assume a cable that is short compared with the wavelength, so the plot ends at \SI{150}{MHz}, where $L = \lambda/2$.}
 \label{fig:dmcmplot}
 \end{figure}
 
@@ -349,91 +407,33 @@ The signal current is just at the limit; the common-mode current, a thousand tim
 
 \subsection{Reducing common-mode current}
 
-Since the common-mode current returns through a stray path, the cable and that path form a loop with some common-mode impedance $Z_\text{CM}$, driven by a common-mode source voltage $V_\text{CM}$ (for example the noise voltage between two ground points). Inserting an impedance $Z_F$ in series with both wires, a ferrite clamp around the whole cable, reduces the current by
+The common-mode current flows in a circuit that consists of the cable and the capacitance to its surroundings. This circuit has the impedance $Z_\text{CM}$. Its source is a voltage $V_\text{CM}$, for example the noise voltage between two points of the ground. A ferrite clamp round the whole cable adds the impedance $Z_F$ in series and reduces the current by
 \begin{equation}
 \text{IL} = 20\log_{10}\left|\frac{Z_\text{CM} + Z_F}{Z_\text{CM}}\right| \quad\text{dB}.
 \end{equation}
-Because both wires pass through the same core, the differential-mode fluxes cancel and the signal is unaffected. A typical clamp gives $Z_F$ of a few hundred ohms at \SIrange{50}{300}{MHz}, worth \SIrange{5}{15}{dB} on a cable whose $Z_\text{CM}$ is of the same order. It helps most where $Z_\text{CM}$ is small (near a cable resonance) and least where it is already large. The other remedies attack $V_\text{CM}$: a short, low-inductance bond between the cable shield and the chassis, and keeping the ground reference continuous across the connector.
+Both wires pass through the same core. The magnetic fields of the two signal currents cancel in it, so the signal does not change. A typical clamp has a few hundred ohms from 50 to \SI{300}{MHz} and reduces the current by 5 to \SI{15}{dB}. The reduction is large where $Z_\text{CM}$ is small, near a resonance of the cable, and small where $Z_\text{CM}$ is large. Other changes reduce $V_\text{CM}$: a ground plane without slots near the connector, and a cable shield that is connected to the enclosure all round.
 
 \begin{pitfall}
-The effect of a ferrite can change between the bench and the test chamber if the cable has a different position: $Z_\text{CM}$ depends on the cable's height above the ground plane and on what is connected at the far end. Evaluate a ferrite by the change in emissions, measured in the final configuration.
+$Z_\text{CM}$ depends on the height of the cable above the floor and on the equipment at its other end. The effect of a ferrite in the test chamber can therefore differ from the effect on the bench. Measure the change of the emissions with the cable in its final position.
 \end{pitfall}
 
 %======================================================================
-\section{The Friis transmission equation}
+\section{Source, path and receptor in the course}
 
-\subsection{Derivation}
-
-A transmitter delivers $P_t$ to an antenna of gain $G_t$. At distance $r$ in the direction of maximum gain, the power density is that of an isotropic source scaled by the gain:
-\[
-S = \frac{G_tP_t}{4\pi r^2}.
-\]
-A receiving antenna of gain $G_r$ collects $P_r = A_{e,r}S$ with $A_{e,r} = G_r\lambda^2/4\pi$ from~\eqref{eq:Ae}. Combining,
-
-\begin{keyresult}[Friis transmission equation]
-\begin{equation}
-\frac{P_r}{P_t} = G_tG_r\left(\frac{\lambda}{4\pi r}\right)^2,
-\qquad
-P_r\,[\text{dBm}] = P_t\,[\text{dBm}] + G_t\,[\text{dBi}] + G_r\,[\text{dBi}] - 20\log_{10}\frac{4\pi r}{\lambda}.
-\end{equation}
-The last term is the \emph{free-space path loss} (FSPL). It assumes the far field, matched and co-polarised antennas, and a single unobstructed path.
-\end{keyresult}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.0]
-  \draw[conductor, line width=1.5pt] (0,-0.5) -- (0,0.5);
-  \node[lbl, anchor=north] at (0,-0.6) {$P_t$, $G_t$};
-  \foreach \rr in {0.8,1.5,2.2,2.9,3.6,4.3,5.0} \draw[power!55, thick] ({\rr*cos(14)},{\rr*sin(14)}) arc[start angle=14, end angle=-14, radius=\rr];
-  \node[lbl, text=power, anchor=south] at (3.2,1.0) {$S = \dfrac{G_tP_t}{4\pi r^2}$};
-  \draw[ink!60, <->] (0,-1.5) -- (6.4,-1.5); \node[lbl, anchor=north] at (3.2,-1.5) {$r$ (far field)};
-  \draw[fill=fog, draw=ink] (6.3,-0.6) rectangle (6.5,0.6);
-  \node[lbl, anchor=west] at (6.6,0.3) {$A_e = G_r\lambda^2/4\pi$};
-  \node[lbl, anchor=west] at (6.6,-0.3) {$P_r = A_eS$};
-\end{tikzpicture}
-\caption{Friis geometry: power spreads over a growing sphere; the receiver intercepts the share that falls on its effective area.}
-\label{fig:friis}
-\end{figure}
-
-\begin{example}{A short link}
-Two half-wave dipoles are \SI{10}{m} apart at \SI{1}{GHz}; the transmitter delivers \SI{1}{W}. Find the received power.
-\solution $\lambda = \SI{0.3}{m}$, $G_t = G_r = 1.64$:
-\[
-P_r = 1\times1.64^2\left(\frac{0.3}{4\pi\times10}\right)^2 = \SI{15.3}{\micro W} = \SI{-18.1}{dBm}.
-\]
-In decibels: $30 + 2.15 + 2.15 - 52.4 = \SI{-18.1}{dBm}$, since the FSPL is $20\log_{10}(4\pi\times10/0.3) = \SI{52.4}{dB}$.
-\end{example}
-
-\begin{example}{An \SI{868}{MHz} sensor link}
-What is the free-space path loss over \SI{1}{km} at \SI{868}{MHz}?
-\solution $\lambda = \SI{0.346}{m}$; $\text{FSPL} = 20\log_{10}(4\pi\times1000/0.346) = \SI{91.2}{dB}$. A \SI{14}{dBm} transmitter with \SI{2}{dBi} antennas at both ends delivers about $-73$~dBm: comfortably above the sensitivity of a typical low-power receiver ($-110$ to $-120$~dBm), which leaves margin for walls, fading and polarisation mismatch.
-\end{example}
-
-The path loss grows by \SI{6}{dB} for each doubling of distance or of frequency (at fixed antenna gains). In the lecture activity, students measure RSSI against distance on their phones and compare the slope with \SI{20}{dB} per decade; indoors the measured slope is usually steeper, because of reflections and obstruction.
-
-\video{P6-61}{\emph{Friis link} spreads the transmitted power over a growing sphere and shows the receiver's effective area intercepting its share.}
-
-\begin{inpractice}[Friis and immunity]
-The same equation predicts interference. A \SI{2}{W} handheld radio with a \SI{0}{dBi} antenna at \SI{1}{m} produces $S = 2/4\pi = \SI{0.16}{W/m^2}$, that is $|E| = \sqrt{2\eta S} \approx \SI{11}{V/m}$ peak: above the \SIrange{3}{10}{V/m} that radiated immunity tests apply. This is why some hospital and aircraft environments restrict transmitters.
-\end{inpractice}
-
-%======================================================================
-\section{Source, path, receptor revisited}
-
-Lecture~1 framed every EMC problem as a \emph{source}, a coupling \emph{path} and a \emph{receptor}. The course has now supplied a model for each link in the radiated chain:
+Lecture~1 described every EMC problem by a \emph{source}, a coupling \emph{path} and a \emph{receptor}. For radiated interference the course has now calculated each of them:
 \begin{center}
 \begin{tikzpicture}[node distance=4mm]
-  \node[box, text width=36mm, align=center] (s) {\textbf{Source}\\[2pt]\small spectrum of the current (L1); DM/CM decomposition};
+  \node[box, text width=36mm, align=center] (s) {\textbf{Source}\\[2pt]\small spectrum of the current (L1); common-mode current (L10)};
   \node[box, text width=36mm, align=center, right=of s] (p) {\textbf{Path}\\[2pt]\small radiation $1/r$ (L9, L10); shielding and apertures (L6)};
   \node[box, text width=36mm, align=center, right=of p] (r) {\textbf{Receptor}\\[2pt]\small effective area, Friis (L10); matching (L8)};
   \draw[flow] (s) -- (p); \draw[flow] (p) -- (r);
 \end{tikzpicture}
 \end{center}
-Every fix acts on one link: reduce the source (slower edges, smaller loops, less common-mode current), lengthen or block the path (distance, shielding, filtering, ferrites), or harden the receptor (filtering, lower gain in the offending band).
+The interference can be reduced in each place. Slower edges and smaller loops reduce the source. Distance, shielding and ferrites increase the loss of the path. A filter at the input of the receptor reduces the interference that it receives.
 
 \needspace{16\baselineskip}
 %======================================================================
-\section{The cable of our product: step by step}
+\section{The cable of our product}
 \label{sec:case10}
 
 \subsection{Field of the signal current}
@@ -446,13 +446,13 @@ E = \frac{60\pi IL}{\lambda d} = \frac{60\pi(10^{-3})(1)}{10\times3} = \SI{6.3}{
 
 \subsection{Field of the common-mode current}
 
-\par\textbf{Step 1: how much current?} Let $I_\text{CM}$ be the \emph{total} current that flows along the cable in one direction. It has no return nearby, so $E = 60\pi I_\text{CM}L/\lambda d$. For \SI{48}{dB\micro V/m}, or \SI{251}{\micro V/m},
+\par\textbf{Step 1: the current.} Let $I_\text{CM}$ be the \emph{total} current that flows along the cable in one direction. It has no return nearby, so $E = 60\pi I_\text{CM}L/\lambda d$. For \SI{48}{dB\micro V/m}, or \SI{251}{\micro V/m},
 \[
 I_\text{CM} = \frac{E\lambda d}{60\pi L} = \frac{251\times10^{-6}\times10\times3}{60\pi} = \SI{40}{\micro A}.
 \]
 This is 4\% of the signal current.
 
-\par\textbf{Step 2: how much voltage?} The common-mode circuit (Figure~\ref{fig:cmcircuit}) is the cable, driven against the product, with the capacitance to its surroundings as the return. A typical impedance of this circuit is \SI{150}{\ohm}, the value that EMC standards use for a cable. The voltage is $40\times10^{-6}\times150 = \SI{6}{mV}$. This is the voltage between two points of the ground of the board. Lecture~3 showed that a trace of \SI{15}{cm} used as ground has \SI{230}{mV} at \SI{10}{mA}, and Lecture~7 that a slot in the plane raises it five times. A few millivolts are always present.
+\par\textbf{Step 2: the voltage.} The common-mode circuit (Figure~\ref{fig:cmcircuit}) is the cable, driven against the product, with the capacitance to its surroundings as the return. A typical impedance of this circuit is \SI{150}{\ohm}, the value that EMC standards use for a cable. The voltage is $40\times10^{-6}\times150 = \SI{6}{mV}$. This is the voltage between two points of the ground of the board. In Lecture~3 a trace of \SI{15}{cm} that is used as ground has \SI{230}{mV} at \SI{10}{mA}. In Lecture~7 the voltage along a solid plane is \SI{15}{mV}, and five times more with a slot. A voltage of \SI{6}{mV} is therefore a typical value.
 
 \begin{figure}[ht]
 \centering
@@ -482,7 +482,7 @@ Two conventions are in use. The formula of Paul,~\eqref{eq:EC}, contains the com
 
 \textbf{A ferrite clamp.} One pass through a ferrite core adds about \SI{150}{\ohm} in series. The current falls by the factor $150/(150+150) = 0.5$, which is \SI{6}{dB}, and the level becomes \SI{42}{dB\micro V/m}: still \SI{2}{dB} above the limit. Two turns through the same core give up to four times the impedance, because both the flux and the voltage that it induces are proportional to the number of turns. The current falls by $150/750$, or \SI{14}{dB}, and the level becomes \SI{34}{dB\micro V/m}. This is \SI{6}{dB} below the limit.
 
-\textbf{Changes at the source.} The ferrite acts on the path and costs money in every unit. The source is the voltage of \SI{6}{mV}. A solid ground plane without slots, the USB connector next to the point where the cable screen is bonded to the enclosure, and slower clock edges (\SI{5.5}{dB}, Lecture~1) reduce the source. These changes cost little if they are made before the board is produced.
+\textbf{Changes at the source.} The ferrite acts on the path and costs money in every unit. The source is the voltage of \SI{6}{mV}. A solid ground plane without slots, a cable shield that is connected to the enclosure all round, and slower clock edges (\SI{5.5}{dB}, Lecture~1) reduce the source. These changes cost little if they are made before the board is produced.
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
@@ -500,6 +500,7 @@ Path at \SI{30}{MHz} & Result & Lecture \\
 \section{Two derivations in full}
 
 \subsection{The integral of the dipole current}
+\label{sec:int}
 
 The far field of a centre-fed dipole needs
 \[
@@ -517,12 +518,13 @@ The far field of a centre-fed dipole needs
 \]
 
 \subsection{The number 1.219}
+\label{sec:num}
 
-The integral for the radiated power has no elementary form, but Simpson's rule finds it by hand. Let $g(\theta) = \cos^2(\frac\pi2\cos\theta)/\sin\theta$, which is zero at both ends. With 12 strips of $15^\circ$ the values from $15^\circ$ to $90^\circ$ are 0.0111, 0.0873, 0.2788, 0.5774, 0.8734 and 1, and symmetric after that. Then
+The integral for the radiated power has no elementary form, but Simpson's rule gives its value by hand. Let $g(\theta) = \cos^2(\frac\pi2\cos\theta)/\sin\theta$, which is zero at both ends. With 12 strips of $15^\circ$ the values from $15^\circ$ to $90^\circ$ are 0.0111, 0.0873, 0.2788, 0.5774, 0.8734 and 1, and symmetric after that. Then
 \[
 \int_0^\pi g\,\dd\theta\approx\frac{\pi/12}3\Big[4\times2(0.0111+0.2788+0.8734)+2\times\big(2(0.0873+0.5774)+1\big)\Big] = 1.219 .
 \]
-The radiation resistance is $60\times1.219 = \SI{73.1}{\ohm}$. The number that every antenna book quotes takes ten minutes by hand.
+The radiation resistance is $60\times1.219 = \SI{73.1}{\ohm}$. This is the value in antenna textbooks.
 
 %======================================================================
 \section{Discussion and design}
@@ -538,14 +540,14 @@ The radiation resistance is $60\times1.219 = \SI{73.1}{\ohm}$. The number that e
 
 \textbf{2.} Engineer~A is often right for a product that is already in production, and engineer~B for the next version. The customer can use another cable, or remove the ferrite. Useful evidence is a measurement with another cable, without the cable, and with a different clock frequency.
 
-\textbf{Evidence in research.} The Parkes radio telescope in Australia recorded short signals that looked like pulses from space, but came from the ground. Petroff et al.\ (2015) found the source. A second receiver near the telescope showed emission between 2.3 and \SI{2.5}{GHz} at the same times. This suggested a microwave oven. When the authors waited until the oven had finished, no signal appeared. When they opened the door while the oven was running, signals appeared in about half of the attempts. The second test is the important one: the authors could switch the signal on. A ferrite does the same for a cable. It is a test before it is a repair.
+\textbf{Evidence in research.} The Parkes radio telescope in Australia recorded short signals that looked like pulses from space, but came from the ground. Petroff et al.\ (2015) found the source. A second receiver near the telescope showed emission between 2.3 and \SI{2.5}{GHz} at the same times. This suggested a microwave oven. When the authors waited until the oven had finished, no signal appeared. When they opened the door while the oven was running, signals appeared in about half of the attempts. The second test identified the source, because the authors could switch the signal on. In the same way, a ferrite on a cable shows if this cable is the source.
 
 \textbf{An open point.} The test shows one source. It cannot show that this is the only one. It can only show that no signal remains when the known source is absent, for a time that is long enough.
 \end{withanswers}
 
 \subsection{Design task: \SI{14}{dB} at the lowest cost}
 
-The cable gives \SI{48}{dB\micro V/m}, and we want \SI{34}{dB\micro V/m}. The cable circuit has \SI{150}{\ohm}. \textbf{Lower the field by \SI{14}{dB} at the lowest cost per unit}, for 1000 and for 100\,000 units. All prices, and the effect of the clamped shield, are assumed for this exercise. The choke and the slower edges need one new board, \pounds4000 together.
+The cable gives \SI{48}{dB\micro V/m}, and the target is \SI{34}{dB\micro V/m}. The cable circuit has \SI{150}{\ohm}. The choke is a small ferrite core on the board, with both wires of the cable through it. \textbf{Lower the field by \SI{14}{dB} at the lowest cost per unit}, for 1000 and for 100\,000 units. All prices, and the effect of the clamped shield, are assumed for this exercise. The choke and the slower edges need one new board, \pounds4000 together.
 
 \begin{center}
 \begin{tabular}{@{}llll@{}}
@@ -571,42 +573,42 @@ Ferrite, two turns & \SI{14}{dB} & \pounds0.80 & \pounds0.80 \\
 Shield clamped to the wall & \SI{15}{dB} & \pounds15.20 & \pounds0.35 \\
 Slower edges, choke, ferrite with one turn & \SI{14}{dB} & \pounds4.71 & \pounds0.75 \\
 Slower edges and choke & \SI{10}{dB} & \pounds4.11 & \pounds0.15 \\
-A radio link and a battery, no cable & all of it & higher & higher \\
+A radio link and a battery, no cable & complete & higher & higher \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \textbf{What the calculation shows.} Impedances in one circuit add first, and then we take decibels: the choke and one turn give $20\log_{10}(390/150) = \SI{8.3}{dB}$, not $4.1+6 = \SI{10.1}{dB}$. A lower noise voltage is a separate factor, so its \SI{5.5}{dB} are added. The clamped shield costs less than the ferrite above $15\,000/(0.80-0.20) = 25\,000$ units. The number of units decides which design is best.
 
-\textbf{To think about.} Some costs are not in the table: a customer who uses another cable, a second test, the time until the sale, the material and its recycling, and a product that disturbs a neighbour.
+\textbf{Costs that are not in the table.} If the customer uses another cable without a ferrite, the emission is above the limit again. A change of the board needs a second test, and the product is sold later.
 \end{withanswers}
 
 %======================================================================
 \section{Summary}
 
-\begin{keyresult}[What to remember]
+\begin{keyresult}[Main results]
 \begin{itemize}
-  \item A half-wave dipole: $|E_\theta|_\text{max} = 60I_0/r$, $R_\text{rad}\approx\SI{73}{\ohm}$, $D = \SI{2.15}{dBi}$, HPBW $78^\circ$; trim to about $0.475\lambda$ for resonance.
-  \item $D = 4\pi U_\text{max}/P_\text{rad}$, $G = eD$, $A_e = G\lambda^2/4\pi$.
-  \item Arrays: element pattern $\times$ array factor; $\mathrm{AF}_2 = |2\cos(\psi/2)|$ with $\psi = kd\cos\phi + \alpha$; the phase $\alpha$ steers the beam.
-  \item Cables: $|\hat E_D|\propto f^2 Ls\,|\hat I_D|$ but $|\hat E_C|\propto fL\,|\hat I_C|$; microamps of common-mode current matter. Ferrites give \SIrange{5}{15}{dB}.
-  \item Friis: $P_r/P_t = G_tG_r(\lambda/4\pi r)^2$; FSPL rises \SI{6}{dB} per doubling of distance.
+  \item A half-wave dipole has $|E_\theta|_\text{max} = 60I_0/r$, $R_\text{rad}\approx\SI{73}{\ohm}$ and $D = \SI{2.15}{dBi}$. It is resonant at a length of about $0.475\lambda$.
+  \item Directivity $D = 4\pi U_\text{max}/P_\text{rad}$, gain $G = eD$, effective area $A_e = G\lambda^2/4\pi$.
+  \item Friis equation: $P_r/P_t = G_tG_r(\lambda/4\pi r)^2$. The path loss increases by \SI{6}{dB} for each doubling of the distance.
+  \item The pattern of an array is the pattern of one element times the array factor. For two elements it is $|2\cos(\psi/2)|$ with $\psi = kd\cos\phi + \alpha$. The phase $\alpha$ turns the beam.
+  \item On a cable, $|\hat E_D|$ is proportional to $f^2 Ls\,|\hat I_D|$ and $|\hat E_C|$ to $fL\,|\hat I_C|$. Some microamperes of common-mode current can exceed the limit. A ferrite reduces them by 5 to \SI{15}{dB}.
 \end{itemize}
 \end{keyresult}
 
 \plainsection{Reflection}
 
-\reflect{A current of 40 microamperes on the cable exceeds the limit, and 10 milliamperes on the board do not. Why?}{The size of a current does not decide how much it radiates. The distance to its return does. When you look at a design, ask of every conductor: where does its current come back, and how far away is that?}
+\reflect{A current of 40 microamperes on the cable exceeds the limit, and 10 milliamperes on the board do not. Why?}{The radiated field depends on the current and on the distance to its return current. The board has its return \SI{1.6}{mm} below the trace, and the two fields almost cancel. The common-mode current has no return nearby. For each conductor in a design, find the path of the return current and its distance.}
 
 \reflect{Why is the common-mode current on no circuit diagram?}{Its circuit contains a capacitance to the surroundings and a voltage between two points that the diagram calls by the same name, ``ground''. Compare this with Lecture~3: the limits of circuit theory explain many emissions problems.}
 
 \reflect{A ferrite was added and the product is below the limit. What should the report contain?}{The source is still present, and a longer cable, or a cable in another position, can raise the level again. A complete report names the method, the reason why it works and the margin, and proposes a change of the design for the next version.}
 
-\reflect{The gain of an antenna is 2.15 dBi. Does it amplify?}{No. A passive antenna concentrates the radiated power in some directions and takes it from others. The power in total is never larger than the power supplied. For emissions this means that the direction of the maximum matters, and the test turns the product to find it.}
+\reflect{The gain of an antenna is 2.15 dBi. Does it amplify?}{No. A passive antenna concentrates the radiated power in some directions and takes it from others. The total radiated power is never larger than the power supplied. In an emissions test the direction of the maximum is not known, so the product is turned during the test.}
 
 \reflect{Which idea appears most often in the ten lectures?}{Compare your answer with another student. One possible answer is the loop: the flux through it (Lecture~2), its stray inductance (Lecture~3), the return path that makes it small (Lecture~7), and its radiation (Lectures~9 and~10).}
 
-\reflect{Think of a fault that you repaired. Did you find the source, or did the symptom disappear?}{Ask whether you could switch the fault on and off. If you could not, the repair was a good guess. Write down the test that would have shown the source, and how long it would have taken.}
+\reflect{Think of a fault that you repaired. Did you find the source, or did the symptom disappear?}{Ask whether you could switch the fault on and off. If you could not, you do not know that you found the source. Write down the test that would have shown the source, and how long it would have taken.}
 
 \plainsection{Exam practice}
 \examintro
@@ -614,24 +616,24 @@ A radio link and a battery, no cable & all of it & higher & higher \\
 \begin{examq}{Section A, 10 marks}{A sensor link}
 An \SI{868}{MHz} sensor transmits \SI{14}{dBm} with a half-wave dipole. An identical dipole receives the signal at a distance of \SI{800}{m} in free space.
 \par\textbf{(a)} State three assumptions of the Friis equation. \mks{3}
-\par\textbf{(b)} Find the free-space path loss and the received power in dBm. \mks{5}
+\par\textbf{(b)} Find the path loss and the received power in dBm. \mks{5}
 \par\textbf{(c)} Find the effective area of the receiving antenna. \mks{2}
 \begin{modelans}
 \par\textbf{(a)} Far field; matched antennas with the same polarisation, pointed at each other; a single path without obstacles or reflections. \mks{1 each}
 \par\textbf{(b)} $\lambda = 300/868 = \SI{0.346}{m}$ \mks{1}
-FSPL $= 20\log_{10}(4\pi\times800/0.346) = \SI{89.3}{dB}$ \mks{2}
+Path loss $= 20\log_{10}(4\pi\times800/0.346) = \SI{89.3}{dB}$ \mks{2}
 $P_r = 14+2.15+2.15-89.3 = \SI{-71}{dBm}$ \mks{2}
 \par\textbf{(c)} $A_e = G\lambda^2/4\pi = 1.64\times0.1194/4\pi = \SI{0.0156}{m^2}$ \mks{2}
 \examiner{Gains in the logarithmic form must be in dBi. Add 2.15, not 1.64.}
 \end{modelans}
 \end{examq}
 
-\begin{examq}{Section B, 25 marks}{A cable that fails the test}
+\begin{examq}{Section B, 25 marks}{Emissions of a cable}
 A product has a cable \SI{1.5}{m} long with two wires \SI{1.5}{mm} apart. At \SI{40}{MHz} the signal (differential-mode) current is \SI{3}{mA}, and a current clamp round the whole cable shows \SI{15}{\micro A}. The limit at \SI{3}{m} is \SI{40}{dB\micro V/m}. All values are rms.
 \par\textbf{(a)} Explain with a sketch the difference between differential-mode and common-mode current, and why the clamp shows only the second. \mks{5}
 \par\textbf{(b)} Derive an expression for the maximum far field of the differential-mode current, and calculate it in \si{dB\micro V/m}. \mks{8}
 \par\textbf{(c)} Calculate the field of the common-mode current. Does the product pass? \mks{4}
-\par\textbf{(d)} The impedance of the common-mode circuit is \SI{150}{\ohm}. Which series impedance reduces the common-mode field to \SI{34}{dB\micro V/m}? A ferrite core has \SI{120}{\ohm} for one turn. Is one turn enough? Are two? \mks{5}
+\par\textbf{(d)} The impedance of the common-mode circuit is \SI{150}{\ohm}. Which series impedance reduces the common-mode field to \SI{34}{dB\micro V/m}? A ferrite core has \SI{120}{\ohm} for one turn. Is one turn enough? Are two turns enough? \mks{5}
 \par\textbf{(e)} Propose two changes to the design of the product that would make the ferrite unnecessary. \mks{3}
 \begin{modelans}
 \par\textbf{(a)} Sketch as in Figure~\ref{fig:dmcm}. Differential mode: equal and opposite currents in the two wires. Common mode: currents in the same direction, returning through the capacitance to the surroundings. \mks{3}
@@ -641,11 +643,11 @@ The second wire carries $-I_D$, and in the plane of the wires its path differs b
 $E_D = E_1|1-\e^{-\je ks}| = 2E_1\sin(ks/2)\approx ksE_1 = \dfrac{120\pi^2I_DLs}{\lambda^2d}$ \mks{3}
 $\lambda = \SI{7.5}{m}$: $E_D = \dfrac{120\pi^2(0.003)(1.5)(0.0015)}{7.5^2\times3} = \SI{47}{\micro V/m} = \SI{33.5}{dB\micro V/m}$ \mks{2}
 \par\textbf{(c)} $E_C = 60\pi I_\text{CM}L/\lambda d = 60\pi(15\times10^{-6})(1.5)/(7.5\times3) = \SI{188}{\micro V/m}$ \mks{2}
-\SI{45.5}{dB\micro V/m}. The product fails by \SI{5.5}{dB}. A current 200 times smaller than the signal radiates four times more. \mks{2}
+\SI{45.5}{dB\micro V/m}. This is \SI{5.5}{dB} above the limit, so the product does not pass. The common-mode current is 200 times smaller than the signal current, and its field is four times larger. \mks{2}
 \par\textbf{(d)} The reduction needed is \SI{11.5}{dB}, a factor of 3.76. \mks{1}
 $(150+Z_F)/150 = 3.76$ gives $Z_F = \SI{414}{\ohm}$. \mks{2}
 One turn: \SI{120}{\ohm} is not enough. Two turns: up to $4\times120 = \SI{480}{\ohm}$, which gives $20\log_{10}(630/150) = \SI{12.5}{dB}$ and \SI{33}{dB\micro V/m}. Two turns are enough. \mks{2}
-\par\textbf{(e)} Any two: a solid ground plane without slots near the connector; the cable screen bonded directly to the enclosure at the connector; a common-mode choke or filter on the board at the connector; slower edges of the clock. For full marks, say which quantity each change reduces ($V_\text{CM}$ or $I_\text{CM}$). \mks{3}
+\par\textbf{(e)} Any two: a solid ground plane without slots near the connector; the cable shield connected directly to the enclosure at the connector; a common-mode choke or filter on the board at the connector; slower edges of the clock. For full marks, say which quantity each change reduces ($V_\text{CM}$ or $I_\text{CM}$). \mks{3}
 \examiner{In (d) the differential-mode field is not changed by the ferrite and has almost the same size, \SI{33.5}{dB\micro V/m}. In the worst case the two add in phase to \SI{39}{dB\micro V/m}, just below the limit. An answer that mentions this deserves the highest mark.}
 \end{modelans}
 \end{examq}
@@ -655,7 +657,7 @@ One turn: \SI{120}{\ohm} is not enough. Two turns: up to $4\times120 = \SI{480}{
   \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~7.2--7.5 (dipoles, arrays, gain, Friis), 8.1 (differential-mode and common-mode emissions) and 5.8--5.9 (ferrites and chokes).
   \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~5.7, 12.3--12.4 and 18.8.
   \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~4.6, 5.2 and 10.2.3.
-  \item C.~A.~Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley: Sections~2.5--2.15 (figures of merit, Friis), 4.6 (half-wave dipole), 6.2--6.3 (two-element and uniform arrays).
+  \item C.~A.~Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley: Sections~2.5--2.15 (directivity, gain, Friis), 4.6 (half-wave dipole), 6.2--6.3 (two-element and uniform arrays).
   \item D.~M.~Pozar, \emph{Microwave Engineering}: Section~14.1 (antenna parameters and the Friis formula).
 \end{itemize}
 \noindent Research papers used in this lecture:
@@ -676,8 +678,8 @@ One turn: \SI{120}{\ohm} is not enough. Two turns: up to $4\times120 = \SI{480}{
   \item For the ribbon cable of the worked example, but with $\hat I_D = \SI{10}{mA}$ and $\hat I_C = \SI{5}{\micro A}$, find the frequency at which the two contributions are equal. Which dominates below it?
   \ans{$f = 1.26\times10^{-6}|\hat I_C|/(1.32\times10^{-14}|\hat I_D|s) = \SI{38}{MHz}$; common mode dominates below it.}
   \item A Wi-Fi link at \SI{2.4}{GHz} uses \SI{20}{dBm} and \SI{2}{dBi} antennas at both ends. Estimate the received power at \SI{50}{m} in free space.
-  \ans{FSPL $= \SI{74.0}{dB}$; $P_r = 20 + 2 + 2 - 74 = \SI{-50}{dBm}$.}
-  \item Starting from $|\hat E_C|$ and $|\hat E_D|$, explain why reducing the wire spacing $s$ reduces only one of them, and suggest a remedy for the other.
+  \ans{Path loss \SI{74.0}{dB}; $P_r = 20 + 2 + 2 - 74 = \SI{-50}{dBm}$.}
+  \item Starting from $|\hat E_C|$ and $|\hat E_D|$, explain why a smaller wire spacing $s$ reduces only one of them, and suggest a change that reduces the other.
 \end{problems}
 
 \begin{solutions}
@@ -702,10 +704,10 @@ f = \frac{1.26\times10^{-6}\,\hat I_C}{1.32\times10^{-14}\,\hat I_Ds} = \frac{1.
 The common-mode field grows as $f$ and the differential-mode field as $f^2$, so the common mode dominates below this frequency. The answer does not depend on the length or the distance.
 
 \sol{6}{Paul et al.\ \S7.5}
-$\lambda = \SI{0.125}{m}$; FSPL $= 20\log_{10}(4\pi\times50/0.125) = \SI{74.0}{dB}$; $P_r = 20+2+2-74 = \SI{-50}{dBm}$, or \SI{10}{nW}. A Wi-Fi receiver needs between \SI{-90}{dBm} and \SI{-65}{dBm}, depending on the data rate. Two or three walls, with 5 to \SI{10}{dB} each, use a large part of this margin.
+$\lambda = \SI{0.125}{m}$; path loss $20\log_{10}(4\pi\times50/0.125) = \SI{74.0}{dB}$; $P_r = 20+2+2-74 = \SI{-50}{dBm}$, or \SI{10}{nW}. A Wi-Fi receiver needs between \SI{-90}{dBm} and \SI{-65}{dBm}, depending on the data rate. Two or three walls, with 5 to \SI{10}{dB} each, use a large part of this margin.
 
 \sol{7}{Paul et al.\ \S8.1, \S5.8}
-$\hat E_D$ is proportional to the loop area $Ls$: the fields of the two wires cancel except for the phase $ks$, so a smaller $s$ means better cancellation. Twisting has the same effect. $\hat E_C$ does not contain $s$: the two currents have the same direction and there is nothing to cancel. The remedy must reduce the current itself: a ferrite or a common-mode choke increases the impedance, and a good ground plane and a bonded screen reduce the voltage that drives it.
+$\hat E_D$ is proportional to the loop area $Ls$: the fields of the two wires cancel except for the phase $ks$, so a smaller $s$ means better cancellation. Twisting has the same effect. $\hat E_C$ does not contain $s$, because the two currents have the same direction and their fields add. The current itself must be smaller. A ferrite or a common-mode choke increases the impedance. A solid ground plane and a shield that is connected to the enclosure reduce the voltage that drives the current.
 \end{solutions}
 
 \end{document}
