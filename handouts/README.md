@@ -63,12 +63,12 @@ University guidance on accessible documents. `python3 check-brand.py` lists what
 | Titles | Sentence case, no italics | the text |
 | Abbreviations | No full stops: eg, ie, et al, Dr, CR Paul | the text |
 | Numbers | Words up to ten, figures above, 1,000 with a comma. With a unit always figures | the text, `siunitx` |
-| Units | No space before the unit: 30MHz, 8dB. Always write `\SI{30}{MHz}` | `\unitgap` in `uog-brand.sty` |
+| Units | A space before the unit, as in the SI standard and the slides: 30 MHz, 8 dB. Always write `\SI{30}{MHz}`. This is the one exception to the language guide, see below | `\unitgap` in `uog-brand.sty` |
 | Lists | No comma before "and", little punctuation at the end of list items | the text |
 | Names | Gauss' law, Stokes' theorem, wi-fi | the text |
 
-**Units.** The language guide asks for 30MHz. The SI standard, the textbook and the slides write 30 MHz. To go back to the space, change one line in
-`uog-brand.sty`: `\newcommand{\unitgap}{\,}`.
+**Units.** The language guide asks for 30MHz. The SI standard, the textbook and the slides write 30 MHz, and Hasan chose the space for the handouts
+(1 January 2027). To take it out, change one line in `uog-brand.sty`: `\newcommand{\unitgap}{}`.
 
 **Logo.** The logo files must not be in this public repository or on the public site. If `UoG_logo_boxed.svg` is in `slides/public/assets/`
 (git ignores it, see `slides/README.md`), `build.sh` puts the logo on the first page. Without the file the page says "University of Glasgow" in

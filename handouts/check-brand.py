@@ -23,7 +23,8 @@ WORDS = [
     (r'\b(?:can|do|does|is|are|was|were|would|should|won|has|have)n\'t\b|\b(?:it|that|there|let)\'s\b|\b(?:we|you|they)\'(?:re|ll|ve)\b', 'contraction'),
     (r'(?<!\\)\b(?:color|center(?!ing)|meter(?=s? (?:away|long|high|of cable))|analy[z]e\w*|normali[z]e\w*|polari[z]\w+|minimi[z]\w+|maximi[z]\w+|optimi[z]\w+|reali[z]\w+|ioni[z]\w+|summari[z]\w+)\b', 'British spelling, -ise'),
     (r'(?<![\d.,:/{^~-])\b(?!1[89]\d\d|20\d\d)\d{4,}\b(?![}:)-])', 'a number above 999 has a comma, unless it is a name'),
-    (r'\d(?:~|\\,|\\ | )(?:[kMGmnp]?(?:Hz|V|A|W|m|F|H|s)|dB\w*|mm|cm|km|kg)(?![\w\'])', 'no space before a unit: use \\SI'),
+    (r'\d(?:~|\\,|\\ | )(?:[kMGmnp]?(?:Hz|V|A|W|m|F|H|s)|dB\w*|mm|cm|km|kg)(?![\w\'])', 'a value with a unit: use \\SI'),
+    (r'(?<![\w.{=])\d+(?:\.\d+)?(?:[kMGmnp]?Hz|dB|[mnp]?F|[mnp]H|[kmn]?V|m?A|mW|cm|mm|km)(?![\w\'(])', 'a value with a unit: use \\SI, which sets the space'),
     (r'\w+, \w+(?: \w+)?, (?:and|or) ', 'comma before "and" in a list: only if the list needs it'),
     (r' --- |---', 'use a comma, a colon or a new sentence'),
     (r'\w!(?=\s|$)', 'exclamation mark'),
@@ -71,7 +72,7 @@ def fonts(pdf):
 if __name__ == '__main__':
     only = sys.argv[1:]
     want = lambda p: not only or re.sub(r'-questions$', '', os.path.splitext(os.path.basename(p))[0]) in only
-    tex = [p for p in sorted(glob.glob(f'{HERE}/*.tex') + glob.glob(f'{SHEETS}/*.tex')) if want(p)]
+    tex = [p for p in sorted(glob.glob(f'{HERE}/*.tex') + glob.glob(f'{SHEETS}/*.tex')) if want(p) and not p.endswith('board-times.tex')]   # that one is written by lecture-times.py
     pdf = [p for p in sorted(glob.glob(f'{HERE}/*.pdf')) + [f'{ROOT}/slides/public/handouts/{os.path.basename(p)[:-4]}.pdf' for p in glob.glob(f'{SHEETS}/*.tex')]
            if want(p) and os.path.exists(p) and not p.endswith('uog-logo.pdf')]
     total = sum(check(p) for p in tex)

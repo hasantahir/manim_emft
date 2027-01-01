@@ -29,4 +29,6 @@ if command -v pdfunite >/dev/null; then
   set --; for f in $order; do set -- "$@" "$f.pdf"; done
   pdfunite "$@" eng3023-handouts.pdf && echo "merged into eng3023-handouts.pdf"
 fi
+# Lines that are too long, letters that the font does not have, and references without a target
+grep -cE '^Overfull|Missing character|undefined on' lecture*.log tutorial*.log board-notes.log | grep -v ':0$' | sed 's/^/READ THE LOG: /' || true
 for f in *.tex; do latexmk -c "$f"; latexmk -c -jobname="${f%.tex}-questions" "$f"; done >/dev/null 2>&1 || true

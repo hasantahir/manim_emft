@@ -16,12 +16,15 @@
 \setmonofont{NotoSans}[Path=\fontfolder,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
 % The heavier letters that the font offers for subscripts are switched off, because they look bold in the figures.
 \setmathfont{NotoSansMath-Regular.ttf}[Path=\fontfolder,script-features={},sscript-features={}]
-% Numbers and units as in the University language guide: 30MHz without a space, 1,000 with a comma, 30-230MHz with an en dash.
-% For a space between number and unit, as in the SI standard, change the next line to \newcommand{\unitgap}{\,}
-\newcommand{\unitgap}{}
+% Numbers as in the University language guide: 1,000 with a comma, a range with an en dash.
+% The space between number and unit (30 MHz) follows the SI standard and the slides. The language guide has none (30MHz). Hasan chose
+% the space on 1 January 2027. To take it out everywhere, leave the braces empty: \newcommand{\unitgap}{}
+\newcommand{\unitgap}{\,}
 \RequirePackage[per-mode=symbol,separate-uncertainty,number-unit-product={\unitgap},group-digits=integer,group-minimum-digits=4,group-separator={,},range-phrase={\text{--}},range-units=single,mode=match,reset-text-series=false]{siunitx}
 % The degree sign is not in Noto Sans Math, so it is taken from Noto Sans
-\DeclareSIUnit{\degree}{\text{\textdegree}}
+\DeclareSIUnit[quantity-product={}]{\degree}{\text{\textdegree}}
+% No space before the per cent sign, as in the slides and the language guide
+\DeclareSIUnit[quantity-product={}]{\percent}{\%}
 \newcommand{\degr}{\text{\textdegree}}
 % The prime and the star of a conjugate are used at text size, because Noto Sans Math makes them very small as superscripts
 \newcommand{\conj}{\mathord{\text{*}}}
