@@ -26,16 +26,13 @@ def page(kind, i):
     return a[y0:y1, x0:x1], x0, y0
 
 
-LAYERS = [(a, b, page("words", i), pos, 14) for i, (a, b, _, pos) in enumerate(T.WORDS)]
-LAYERS += [(a, b, page("tags", i), "tag", 0) for i, (a, b, _, _) in enumerate(T.TAGS)]
-LAYERS += [(a, b, page("notes", i), "note", 0) for i, (a, b, _) in enumerate(T.NOTES)]
-LAYERS += [(*T.CARD, page("card", 0), "card", 0)]
+# the lecture number and the words of each scene, then the closing card: (start, end, page, rise and fall time in seconds)
+LAYERS = [(a + (0.15 if a else 1.0), b - 0.08, page("scene", i), 0.25, 0.2) for i, (a, b) in enumerate(zip(T.STARTS, T.STARTS[1:]))]
+LAYERS += [(T.STARTS[-1] + 0.4, T.END, page("card", 0), 0.7, 0.8)]
 
-# darker lower part under the words, as 8-bit gains
+# darker lower part under the words
 y = np.arange(H, dtype=np.float32)[:, None]
-SHADE = np.clip((y - 700) / 260, 0, 1) ** 1.2
-
-CORNER = np.clip((220 - np.arange(220, dtype=np.float32)[:, None]) / 120, 0, 1) * np.clip((1000 - np.arange(1000, dtype=np.float32)[None]) / 350, 0, 1)
+SHADE = np.clip((y - 560) / 300, 0, 1) ** 1.2
 
 
 def smooth(x):
@@ -46,7 +43,6 @@ def smooth(x):
 # quick transitions: the camera whips sideways or pushes in, fastest at the cut, where the picture changes
 CUT_AT = T.cut_times()
 BEFORE, AFTER = 0.17, 0.25  # seconds of movement on each side of a cut
-IN_RECAP = {t for t in CUT_AT if T.RECAP_AT[0] < t < T.RECAP_AT[1]}  # half a second apart: smaller and shorter
 
 
 def whip(img, shift, blur):
@@ -72,17 +68,16 @@ def moved(img, t):
     """The picture with the movement of the nearest cut."""
     i = min(range(len(CUT_AT)), key=lambda j: abs(CUT_AT[j] - t))
     u = t - CUT_AT[i]
-    size = 0.6 if CUT_AT[i] in IN_RECAP else 1.0
-    a, b = BEFORE * size, AFTER * size
+    a, b = BEFORE, AFTER
     if not -a < u < b:
         return img
     # p rises to 1 at the cut; `speed` is the change of p**3 during one frame
     p, width = (1 + u / a, a) if u < 0 else (1 - u / b, b)
     speed = min(3 * p * p / (width * T.FPS), 1)
     if i % 3 == 2:  # push in: the old picture grows, the new one arrives from small to full size
-        return push(img, 1 + 0.55 * size * p ** 3 if u < 0 else 1 - 0.32 * size * p ** 3, 0.4 * size * speed)
+        return push(img, 1 + 0.55 * p ** 3 if u < 0 else 1 - 0.32 * p ** 3, 0.4 * speed)
     way = 1 if i % 3 == 0 else -1
-    return whip(img, way * (1 if u < 0 else -1) * 0.8 * size * W * p ** 3, int(0.42 * size * W * speed))
+    return whip(img, way * (1 if u < 0 else -1) * 0.8 * W * p ** 3, int(0.42 * W * speed))
 
 
 # lens flare, drawn at half size: a bright point that crosses the upper third during the cut
@@ -97,8 +92,7 @@ def flare(t):
     best = (0.004, None)
     for i, c in enumerate(CUT_AT):
         u = t - c
-        size = 0.55 if c in IN_RECAP else 1.0
-        k = size * (np.exp(-(u / 0.075) ** 2) if u < 0 else np.exp(-(u / (0.17 if size < 1 else 0.24)) ** 1.6))
+        k = np.exp(-(u / 0.075) ** 2) if u < 0 else np.exp(-(u / 0.24) ** 1.6)
         best = max(best, (k, i), key=lambda v: v[0])
     k, i = float(best[0]), best[1]
     if i is None:
@@ -128,28 +122,17 @@ def flare(t):
     return cv2.resize(out, (W, H), interpolation=cv2.INTER_LINEAR)
 
 
-def frame_of(shot, s):
-    n = int(round(T.length(shot) * T.FPS))
-    img = cv2.imread(os.path.join(SRC, shot, f"{min(int(round(s * T.FPS)), n - 1):04d}.png"))
-    if img is None:
-        raise FileNotFoundError(f"{shot} at {s:.2f} s")
-    return img
-
-
 def picture(t):
-    """8-bit picture at trailer time t, before the words."""
-    shot, a, b = next(c for c in T.CUTS if c[1] <= t < c[2] or c[2] == T.END and t >= c[1])
-    gain = 1.0
-    if shot is None:
+    """8-bit picture at trailer time t, before the words; None for the black card."""
+    i = max(j for j, a in enumerate(T.STARTS) if a <= t + 1e-6)
+    if i == len(T.SCENES):
         return None
-    if shot == "recap":
-        k = int((t - a) / T.BEAT)
-        name, s0 = T.RECAP[min(k, len(T.RECAP) - 1)]
-        img = frame_of(name, s0 + (t - a - k * T.BEAT))
-    else:
-        img = frame_of(shot, t - a)
-        if shot == "product":
-            gain = smooth(t / 1.5)
+    shot, first = T.SCENES[i][:2]
+    n = first + int(round((t - T.STARTS[i]) * T.FPS))
+    img = cv2.imread(os.path.join(SRC, shot, f"{n:04d}.png"))
+    if img is None:
+        raise FileNotFoundError(f"{shot}, frame {n}")
+    gain = smooth(t / 1.2) if i == 0 else 1.0
     # halo round the bright field lines, made at quarter size
     small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     bright = cv2.subtract(small, (70, 70, 70, 0))
@@ -165,26 +148,15 @@ def compose(t):
     light = flare(t)
     if light is not None:
         img = cv2.add(img, light)
-    dark = max([smooth((t - a) / 0.3) * smooth((b - t) / 0.3) for a, b, _, p, _ in LAYERS if p in ("low", "note") and a <= t < b] or [0])
+    dark = max([smooth((t - a) / up) * smooth((b - t) / down) for a, b, _, up, down in LAYERS[:-1] if a <= t < b] or [0])
     if dark > 0:
-        y0 = 700
-        g = (255 * (1 - 0.72 * dark * SHADE[y0:])).astype(np.uint8)
-        part = img[y0:]
-        img[y0:] = cv2.multiply(part, np.repeat(np.repeat(g, W, 1)[:, :, None], 3, 2), scale=1 / 255)
-    tag = max([smooth((t - a) / 0.35) * smooth((b - t) / 0.22) for a, b, _, p, _ in LAYERS if p == "tag" and a <= t < b] or [0])
-    if tag > 0:  # and a darker corner behind the lecture label
-        g = (255 * (1 - 0.8 * tag * CORNER)).astype(np.uint8)
-        img[:220, :1000] = cv2.multiply(img[:220, :1000], cv2.merge([g, g, g]), scale=1 / 255)
-    for a, b, (m, x0, y0), pos, rise in LAYERS:
-        if not a <= t < b:
-            continue
-        up, down = (0.9, 0.9) if pos == "card" else (0.35, 0.22)
-        k = smooth((t - a) / up) * smooth((b - t) / down)
+        y0 = 560
+        g = (255 * (1 - 0.74 * dark * SHADE[y0:])).astype(np.uint8)
+        img[y0:] = cv2.multiply(img[y0:], np.repeat(np.repeat(g, W, 1)[:, :, None], 3, 2), scale=1 / 255)
+    for a, b, (m, x0, y0), up, down in LAYERS:
+        k = smooth((t - a) / up) * smooth((b - t) / down) if a <= t < b else 0
         if k <= 0:
             continue
-        dy = rise * (1 - smooth((t - a) / 0.5)) if rise else 0
-        if dy > 0.01:
-            m = cv2.warpAffine(cv2.copyMakeBorder(m, 0, 20, 0, 0, cv2.BORDER_CONSTANT), np.float32([[1, 0, 0], [0, 1, dy]]), (m.shape[1], m.shape[0] + 20))
         h, w = m.shape
         h = min(h, H - y0)
         al = cv2.convertScaleAbs(m[:h], alpha=k)

@@ -71,12 +71,12 @@ def cylinder(a, b, r, mat, parent=None, sides=48):
 
 
 class Shot(B.Video):
-    FPS, DENOISE, SAMPLES, FOCAL, DIST = T.FPS, True, 12, 50.0, 24.0
+    FPS, DENOISE, SAMPLES, FOCAL, DIST = T.SHOT_FPS, True, 12, 50.0, 24.0
     NAME = None
     AMBIENT = 0.03
 
     def __init__(self):
-        self.END = T.length(self.NAME)
+        self.END = T.SHOTS[self.NAME]
         super().__init__()
 
     def setup(self):

@@ -1,11 +1,14 @@
 """All words of the trailer, typeset by XeLaTeX (Inter) as white on black 1920 x 1080 pages, whose brightness
-edit.py uses as opacity.   python titles.py outdir   -> outdir/words-NN.png, tags-NN.png, notes-NN.png, card-00.png"""
+edit.py uses as opacity.   python titles.py outdir   -> outdir/scene-NN.png (lecture number and words), card-00.png"""
 
 import os
 import subprocess
 import sys
 
 import timeline as T
+
+LEFT, BASE = 96, 112  # start of the line of words, from the lower left corner
+DIGIT, WORDS = 330, 72  # sizes of the lecture number and of the words
 
 HEAD = r"""\documentclass{article}
 \usepackage[paperwidth=1920bp,paperheight=1080bp,margin=0bp]{geometry}
@@ -33,16 +36,13 @@ def put(anchor, x, y, body):
 def main(out):
     os.makedirs(out, exist_ok=True)
     pages = []
-    for i, (_, _, s, pos) in enumerate(T.WORDS):
-        pages.append((f"words-{i:02d}", put("base", 960, 150, r"\D" + size(68) + esc(s)) if pos == "low" else
-                      put("center", 960, 540, r"\D" + size(200 if len(s) < 6 else 104) + esc(s))))
-    for i, (_, _, a, b) in enumerate(T.TAGS):
-        pages.append((f"tags-{i:02d}", put("base west", 90, 982, r"\M" + size(32) + a + r"\quad{\color{white!74!black}\R " + b + "}")))
-    for i, (_, _, s) in enumerate(T.NOTES):
-        pages.append((f"notes-{i:02d}", put("base", 960, 92, r"\R\color{white!76!black}" + size(28) + esc(s))))
+    for i, (_, _, _, digit, words) in enumerate(T.SCENES):
+        body = r"\D" + size(DIGIT) + str(digit) + r"\hspace{44bp}" if digit else ""
+        pages.append((f"scene-{i:02d}", put("base west", LEFT, BASE, body + r"\D" + size(WORDS) + esc(words))))
     pages.append(("card-00", put("center", 960, 590, r"\D" + size(108) + "Electromagnetic Compatibility")
-                  + put("center", 960, 470, r"\M" + size(44) + "ENG3023")
-                  + put("center", 960, 400, r"\R\color{white!66!black}" + size(32) + "James Watt School of Engineering, University of Glasgow")))
+                  + put("center", 960, 470, r"\M" + size(48) + "ENG3023")
+                  + put("center", 960, 395, r"\R\color{white!72!black}" + size(36) + "James Watt School of Engineering, University of Glasgow")
+                  + put("base", 960, 60, r"\R\color{white!55!black}" + size(24) + T.CREDIT)))
     tex = HEAD + "\n\\newpage\n".join(r"\mbox{}" + p for _, p in pages) + "\n\\end{document}\n"
     with open(os.path.join(out, "titles.tex"), "w") as fh:
         fh.write(tex)
