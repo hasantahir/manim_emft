@@ -1,7 +1,7 @@
 # Course trailer
 
 A 48-second film that opens the course: one scene of 3 s for each lecture, with the lecture number as a large digit and
-one sentence on the physics, then three applications from the tutorials and the course title. 1920 x 1080, 30 frames per second.
+one question, then three applications from the tutorials and the course title. 1920 x 1080, 30 frames per second.
 
 | File | What it does |
 |---|---|
@@ -57,7 +57,9 @@ illustrative: drawn 50 µm thick and 140 µm long, next to a skin depth of 15.5 
 
 ## Words and fields
 
-The words name the basic physics of each lecture and contain no results, because there is no small print to state their
-conditions. The fields, currents and reflections in the shots are calculated with the numbers of the lectures; the motor
+Every scene asks a question whose correct answer is "no" (Betteridge's law of headlines), and the lecture explains why.
+The questions use terms that
+third-year students of electronic and electrical engineering know. The film gives no
+answers and no results. The fields, currents and reflections in the shots are calculated with the numbers of the lectures; the motor
 controller is a teaching example. Red is the electric field, blue the magnetic field and amber current or power, in brighter
 tones than in the lecture videos because the background is black.

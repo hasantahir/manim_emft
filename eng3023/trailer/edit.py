@@ -27,7 +27,7 @@ def page(kind, i):
 
 
 # the lecture number and the words of each scene, then the closing card: (start, end, page, rise and fall time in seconds)
-LAYERS = [(a + (0.15 if a else 1.0), b - 0.08, page("scene", i), 0.25, 0.2) for i, (a, b) in enumerate(zip(T.STARTS, T.STARTS[1:]))]
+LAYERS = [(a + (0.06 if a else 0.9), b - 0.04, page("scene", i), 0.2, 0.15) for i, (a, b) in enumerate(zip(T.STARTS, T.STARTS[1:]))]
 LAYERS += [(T.STARTS[-1] + 0.4, T.END, page("card", 0), 0.7, 0.8)]
 
 # darker lower part under the words

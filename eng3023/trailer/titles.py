@@ -8,7 +8,7 @@ import sys
 import timeline as T
 
 LEFT, BASE = 96, 112  # start of the line of words, from the lower left corner
-DIGIT, WORDS = 330, 72  # sizes of the lecture number and of the words
+DIGIT, WORDS = 330, 96  # sizes of the lecture number and of the words
 
 HEAD = r"""\documentclass{article}
 \usepackage[paperwidth=1920bp,paperheight=1080bp,margin=0bp]{geometry}
@@ -38,7 +38,8 @@ def main(out):
     pages = []
     for i, (_, _, _, digit, words) in enumerate(T.SCENES):
         body = r"\D" + size(DIGIT) + str(digit) + r"\hspace{44bp}" if digit else ""
-        pages.append((f"scene-{i:02d}", put("base west", LEFT, BASE, body + r"\D" + size(WORDS) + esc(words))))
+        lines = r"\begin{tabular}[b]{@{}l@{}}" + esc(words).replace("|", r"\\") + r"\end{tabular}"
+        pages.append((f"scene-{i:02d}", put("base west", LEFT, BASE, body + r"\D" + size(WORDS) + lines)))
     pages.append(("card-00", put("center", 960, 590, r"\D" + size(108) + "Electromagnetic Compatibility")
                   + put("center", 960, 470, r"\M" + size(48) + "ENG3023")
                   + put("center", 960, 395, r"\R\color{white!72!black}" + size(36) + "James Watt School of Engineering, University of Glasgow")
