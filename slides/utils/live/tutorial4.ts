@@ -1,5 +1,6 @@
 // The live figures of Tutorial 4 (components/LiveT4.vue):
-//   spectrum, rate   spectrum of random data at 0.48 to 20 Gbit/s, relative to its low-frequency level, and two Wi-Fi bands
+//   spectrum, rate   spectrum of random data at 0.48 to 20 Gbit/s, relative to its low-frequency level, and the Wi-Fi bands at 2.4 and
+//                    5 GHz; `rate` also has the 6 GHz band of Wi-Fi 6E and 7 (5.925 to 6.425 GHz, the part open to Wi-Fi in the UK and Europe)
 //   options          a radio channel with noise: a filter, more gain, less noise (the poll)
 //   seam             the field that leaves a 12 mm seam with 0 to 7 contacts between its ends (Problem 3)
 //   range            the signal of a mouse over a floor, and the level that its receiver needs (Problem 5)
@@ -18,12 +19,13 @@ const spectrumOf = (seconds: number[], at: number[], ask: boolean, stills: [stri
     const k = kit(s), nx = 351, ny = 36, LO = -30, H = 3, q0 = Math.log10(0.48), q1 = Math.log10(20), X = (f: number) => -4.9 + 1.4 * f, Y = (q: number) => -2.4 + 4.8 * (q - q0) / (q1 - q0), Z = (dB: number) => 0.04 + H * (Math.max(LO, dB) - LO) / -LO
     // The part in front of the chosen data rate is cut away, so that its spectrum is the front face.
     const f = k.surface(nx, ny, c.plate, { flat: true }), face = k.surface(nx, 2, c.plate, { flat: true, opacity: 0.8 }), ramp = k.ramp(c.plate, calm(c)), fill = ramp(0.45); let drawn = NaN
-    const line = k.wire(350, c.current, 0.06), dots = k.balls(2, c.ink, 0.15), bands: [number, number, string][] = [[2.4, 2.4835, '2.4 GHz'], [5.15, 5.85, '5 GHz']]
+    const six = !ask, line = k.wire(350, c.current, 0.06), dots = k.balls(six ? 3 : 2, c.ink, 0.15), bands: [number, number, string, number][] = [[2.4, 2.4835, '2.4 GHz', 2.44], [5.15, 5.85, '5 GHz', six ? 5.3 : 5.5]]
+    if (six) bands.push([5.925, 6.425, '6 GHz', 6.42])
     for (const [a, b] of bands) k.glass(X(b) - X(a), 5, H + 0.35, c.f, (X(a) + X(b)) / 2, 0, (H + 0.35) / 2, 0.24)
     k.wire(1, c.ink, 0.03)([[X(0), -2.5, 0], [X(7), -2.5, 0]]); k.wire(1, c.ink, 0.03)([[X(0), -2.5, 0], [X(0), -2.5, Z(0)]])
     for (let i = 1; i <= 7; i++) k.wire(1, c.ink, 0.03)([[X(i), -2.5, 0], [X(i), -2.68, 0]])
     return ({ p, dial: q }) => {
-      const r = 10 ** q, y = Y(q), F = [2.45, 5.5], v = F.map(x => level(x, r)), on = ask ? p[0] : 1
+      const r = 10 ** q, y = Y(q), F = six ? [2.45, 5.5, 6.2] : [2.45, 5.5], v = F.map(x => level(x, r)), on = ask ? p[0] : 1
       if (q !== drawn) {
         drawn = q
         for (let i = 0; i < nx; i++) {
@@ -35,7 +37,9 @@ const spectrumOf = (seconds: number[], at: number[], ask: boolean, stills: [stri
       }
       line(Array.from({ length: 351 }, (_, i): P3 => [X(i / 50), y, Z(level(i / 50, r)) + 0.03])); F.forEach((x, i) => dots.set(i, X(x), y, Z(v[i]) + 0.04)); dots.done()
       const { L, put } = k.labels()
-      bands.forEach(([a, b, t]) => put(X((a + b) / 2), 2.5, H + 0.72, t, 1, { c: 'var(--accent-text)' })); F.forEach((x, i) => put(X(x) + 0.95, y, Math.max(0.5, Z(v[i]) + (Z(v[i]) < 1.2 ? 0.5 : -0.5)), on > 0.5 ? `${minus(v[i])} dB` : '?', 1, { big: true }))
+      bands.forEach(([, , t, x]) => put(X(x), 2.5, H + 0.72, t, 1, { c: 'var(--accent-text)' }))
+      // With three bands, the level at 5.5 GHz stands to the left of its dot, above the null or below the curve, and the one at 6.2 GHz below the curve.
+      F.forEach((x, i) => { const [u, w] = six && i === 1 ? [4.95, Z(-11.5)] : six && i === 2 ? [6.8, Math.max(0.4, Z(v[2]) - 0.6)] : [x + 0.68, Math.max(0.5, Z(v[i]) + (Z(v[i]) < 1.2 ? 0.5 : -0.5))]; put(X(u), y, w, on > 0.5 ? `${minus(v[i])} dB` : '?', 1, { big: true }) })
       for (const i of [1, 3, 5, 7]) put(X(i), -3.1, 0, i === 7 ? '7 GHz' : `${i}`, 1)
       put(X(0) - 0.55, -2.5, Z(0), '0 dB', on); put(X(0) - 0.75, -2.5, Z(-15), '−15 dB', on)
       return L

@@ -72,12 +72,14 @@ In 2012 Intel published measurements of interference that many users had noticed
 
 </div>
 <p class="say small" mt-5>Main result: <b>a filter cannot remove noise inside the channel of the receiver. The noise must be reduced before it reaches the antenna.</b></p>
+<p class="say small" mt-5>Bluetooth and wireless mice still use 2.4 GHz. <span class="whitespace-nowrap">Wi-Fi 6</span>, <span class="whitespace-nowrap">Wi-Fi 7</span> and the draft of <span class="whitespace-nowrap">Wi-Fi 8</span> use it too, together with higher bands at 5 and 6 GHz. Part 4 compares the noise in the three bands.</p>
 </div>
 </div>
 
 <!--
 Clock 0:00 to 0:03. Source, coupling path, receptor from Lecture 1. Ask who has had Bluetooth audio or a mouse misbehave near a USB hub or dock.
 Intel, Section 3 and Table 3-1: external hard drive on a 3-foot cable, mouse receiver in the adjacent port.
+If a student says that new Wi-Fi has left 2.4 GHz: it has not. Wi-Fi 5 (802.11ac) is for 5 GHz only. Wi-Fi 6 (802.11ax) is for 2.4 and 5 GHz, Wi-Fi 6E adds 6 GHz, Wi-Fi 7 (802.11be) has all three bands, and so does the draft of Wi-Fi 8 (802.11bn), expected in about 2028. A new router and a new phone use the higher bands when the signal is strong enough; 2.4 GHz remains for range, for simple devices, and for mice and Bluetooth. Table of the bands: https://www.hpe.com/us/en/what-is/wi-fi-8.html
 -->
 
 ---
@@ -548,28 +550,34 @@ clicks: 1
 # Effect of a higher data rate
 
 <div class="grid grid-cols-[520px_minmax(0,1fr)] gap-8 mt-2 items-start">
-<LiveT4 name="rate" :step="$clicks" :height="350" alt="The spectrum of random data over frequency and data rate, with the two Wi-Fi bands. At 5 gigabits per second the levels are minus 3.7 and minus 21 decibels. After the click the line moves to 10 gigabits per second, and the levels are minus 0.9 and minus 4.9 decibels." />
+<LiveT4 name="rate" :step="$clicks" :height="350" alt="The spectrum of random data over frequency and data rate, with three Wi-Fi bands. At 5 gigabits per second the levels are minus 3.7 decibels at 2.45 gigahertz, minus 21 decibels at 5.5 gigahertz and minus 15 decibels at 6.2 gigahertz. After the click the line moves to 10 gigabits per second, and the levels are minus 0.9, minus 4.9 and minus 6.4 decibels." />
 <div>
 
-Users are often advised to change to 5 GHz Wi-Fi. Near a 5 Gbit/s port, the noise at 5.5 GHz is 17 dB lower than at 2.45 GHz.
+Recent Wi-Fi also uses 5&nbsp;GHz, and <span class="whitespace-nowrap">Wi-Fi 6E</span> and 7 add 6&nbsp;GHz. Near a 5&nbsp;Gbit/s port, the noise at 5.5 GHz is 17&nbsp;dB lower than at 2.45 GHz.
 
-<div class="try mt-4" text-base>
+<div class="try mt-3" text-base>
 
 Newer USB ports run at **10 Gbit/s**. How much of that 17 dB is left?
 
 </div>
-<div v-click="1" class="mt-4">
+<div v-click="1" class="compact mt-3 text-[14.5px]">
 
-Now $fT_b = 0.245$ and $0.55$, which give $-0.9$ dB and $-4.9$ dB. **Only 4 dB is left.**
+| Level at the source | 5 Gbit/s | 10 Gbit/s |
+|---|---|---|
+| 2.45 GHz | −3.7 dB | −0.9 dB |
+| 5.5 GHz | −21 dB | −4.9 dB |
+| 6.2 GHz | −15 dB | −6.4 dB |
 
-The first zero of the spectrum is now at 10 GHz, above both bands. A connector with several contacts reduces the noise at every data rate.
+**Only 4 dB is left.** The first zero of the spectrum is now at 10 GHz, above all three bands. A connector with several contacts reduces the noise at every data rate.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:44 to 0:47. The same figure as in Problem 1. The click moves the line from 5 to 10 Gbit/s; follow the null, which goes from 5 GHz out of the picture. Calculation: 20 log(sin(0.245 pi) / 0.245 pi) = -0.9 dB and 20 log(sin(0.55 pi) / 0.55 pi) = -4.9 dB. For the same voltage swing the peak density at 10 Gbit/s is 3 dB lower, because the power spreads over twice the band; the level at 5.5 GHz is still about 13 dB higher than from a 5 Gbit/s lane.
+Clock 0:44 to 0:47. The same figure as in Problem 1, with the 6 GHz band added (5.925 to 6.425 GHz in the UK and Europe, up to 7.125 GHz in the USA). The click moves the line from 5 to 10 Gbit/s; follow the null, which goes from 5 GHz out of the picture. Calculation: f T_b is 0.245, 0.55 and 0.62, and 20 log(sin(0.245 pi) / 0.245 pi) = -0.9 dB, 20 log(sin(0.55 pi) / 0.55 pi) = -4.9 dB, 20 log(sin(0.62 pi) / 0.62 pi) = -6.4 dB. For the same voltage swing the peak density at 10 Gbit/s is 3 dB lower, because the power spreads over twice the band; the level at 5.5 GHz is still about 13 dB higher than from a 5 Gbit/s lane.
+At 5 Gbit/s the 6 GHz band is worse than the 5 GHz band, because 5 GHz is beside the null and 6 GHz is near the top of the first side lobe.
+These are levels at the source. What reaches the antenna also depends on the path, so a real device can differ: with a 40 Gbit/s link (20 Gbit/s in each lane), Murata measured about 3 dB less Wi-Fi sensitivity at 2.4 GHz and found no loss at 5 GHz. https://www.murata.com/products/emc/emifil/library/pickup/usb4
 -->
 
 ---
