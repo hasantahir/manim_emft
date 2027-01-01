@@ -1,8 +1,8 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 9}{Antennas I: from Current to Radiation}{Accelerated charges, the Hertzian dipole and the field of a board}
+\handouttitle{Lecture 9}{Antennas I: from current to radiation}{Accelerated charges, the Hertzian dipole and the field of a board}
 
 \begin{outcomes}
   \item Explain why accelerated charges, and therefore changing currents, radiate, and why the radiated field falls as $1/r$.
@@ -22,7 +22,7 @@
 
 Lecture~7 showed that the return current of our board flows directly below the trace. We can now calculate the third path: \textbf{do the currents on the board explain the \SI{48}{dB\micro V/m} at \SI{30}{MHz}?} The clock trace is \SI{15}{cm} long and its harmonic at \SI{30}{MHz} is \SI{10}{mA} (rms). The ground plane is \SI{1.6}{mm} below it.
 
-Before the calculation, estimate whether the field of the trace \emph{alone} is below the limit, at the limit, or far above it. Equation~\eqref{eq:shortwire} gives
+Before the calculation, estimate whether the field of the trace \emph{alone} is below the limit, at the limit or far above it. Equation~\eqref{eq:shortwire} gives
 \[
 E = \frac{60\pi(0.010)(0.15)}{10\times3} = \SI{9.4}{mV/m} = \SI{79.5}{dB\micro V/m},
 \]
@@ -44,15 +44,15 @@ which is 94 times the limit. The estimate is correct for a trace without its ret
 \begin{tikzpicture}[scale=0.85]
   % outer lines centred at old position (0,0), inner lines centred at new position (0.6,0)
   \def\ri{2.1} \def\ro{2.5}
-  \draw[grey, dashed] (0.3,0) circle (\ri); \draw[grey, dashed] (0,0) circle (\ro);
+  \draw[grey, dashed] (0.6,0) circle ({\ri-0.25}); \draw[grey, dashed] (0,0) circle (\ro);
   \foreach \a in {0,30,...,330} {
     \draw[efl] (0.6,0) -- ++(\a:{\ri-0.25});
     \draw[efl] (\a:\ro) -- (\a:4.0);
     \draw[efl] ($(0.6,0)+(\a:{\ri-0.25})$) -- (\a:\ro);
   }
   \fill[efield] (0.6,0) circle (0.1);
-  \draw[ink!50, ->] (0,-0.35) -- (0.6,-0.35); \node[font=\scriptsize, text=ink] at (0.3,-0.6) {moved};
-  \node[lbl, anchor=west, text width=58mm] at (4.6,1.0) {Inside $r = ct$: lines point to the new position.\\[2pt] Outside: lines still point to the old position.\\[2pt] In the shell: a transverse field that travels outwards at $c$ and falls only as $1/r$.};
+  \draw[ink, fill=white, line width=0.8pt] (0,0) circle (0.1);
+  \node[lbl, anchor=west, align=left, text width=54mm] at (4.6,0) {Open circle: old position. Red dot: new position.\\[2pt] Inside $r = ct$: lines point to the new position.\\[2pt] Outside: lines still point to the old position.\\[2pt] In the shell: a transverse field that travels outwards at $c$ and falls only as $1/r$.};
 \end{tikzpicture}
 \caption{Field lines of a charge that has been briefly accelerated (schematic). The animation P6-51 draws this exactly from the Li\'enard--Wiechert field.}
 \label{fig:kink}
@@ -125,15 +125,15 @@ The simplest source of radiation is a short current element: a uniform current $
   \draw[->] (0,0) -- (3.4,0) node[right] {$y$};
   \draw[->] (0,0) -- (-1.6,-1.2) node[below left] {$x$};
   \draw[line width=3pt, ink] (0,-0.4) -- (0,0.4);
-  \draw[->, line width=1.2pt, gold] (0.25,-0.3) -- (0.25,0.3) node[right, font=\small] {$I_0$};
+  \draw[->, line width=1.2pt, gold] (0.25,-0.3) -- (0.25,0.3) node[pos=0, right, font=\small, text=ink] {$I_0$};
   \draw[<->] (-0.3,-0.4) -- node[left, font=\small] {$\dd\ell$} (-0.3,0.4);
   \coordinate (P) at (2.4,2.2);
   \draw[dashed] (0,0) -- (P) node[pos=0.55, above left] {$r$};
-  \fill[ink] (P) circle (0.06) node[above right] {$P$};
+  \fill[ink] (P) circle (0.06) node[above=2pt] {$P$};
   \draw (0,1.0) arc (90:42.5:1.0); \node at (0.35,1.2) {$\theta$};
   \draw[efl, ->, line width=1.4pt] (P) -- ++(0.65,-0.71) node[right, text=efield] {$E_\theta$};
-  \node[hfield] at ($(P)+(0.45,0.25)$) {$\otimes$};
-  \node[hfield, anchor=west] at ($(P)+(0.6,0.3)$) {$H_\phi$};
+  \node[hfield] at ($(P)+(0.6,-0.02)$) {$\otimes$};
+  \node[hfield, anchor=west] at ($(P)+(0.72,-0.02)$) {$H_\phi$};
   \draw[pfl] (P) -- ++(0.7,0.64) node[above right, text=power] {$\Sv$};
 \end{tikzpicture}
 \caption{A Hertzian dipole at the origin and the field components at a distant point $P$.}
@@ -155,12 +155,12 @@ The magnetic field has two terms. Close to the wire, $kr\ll1$, the second term g
 
 \subsection{Near field and far field}
 
-Each field has terms falling as $1/r$, $1/r^2$ and (for $\Ev$) $1/r^3$. Their magnitudes in $E_\theta$ are in the ratio $1 : 1/kr : 1/(kr)^2$, all equal at $kr = 1$, i.e.\ at
+Each field has terms falling as $1/r$, $1/r^2$ and (for $\Ev$) $1/r^3$. Their magnitudes in $E_\theta$ are in the ratio $1 : 1/kr : 1/(kr)^2$, all equal at $kr = 1$, ie at
 \begin{equation}
 r = \frac{\lambda}{2\pi}.
 \end{equation}
 \begin{itemize}
-  \item \textbf{Near field}, $r\ll\lambda/2\pi$: the $1/r^3$ term in $\Ev$ (the field of a static dipole with charges $\pm I_0/\je\omega$) and the $1/r^2$ term in $\Hv$ (the Biot--Savart field of the current) are the largest. They have a phase difference of $90^\circ$, so their energy returns to the source in each cycle. The ratio $|E|/|H|$ is larger than $\eta$ for this electric source (Lecture~6).
+  \item \textbf{Near field}, $r\ll\lambda/2\pi$: the $1/r^3$ term in $\Ev$ (the field of a static dipole with charges $\pm I_0/\je\omega$) and the $1/r^2$ term in $\Hv$ (the Biot--Savart field of the current) are the largest. They have a phase difference of $90\degr$, so their energy returns to the source in each cycle. The ratio $|E|/|H|$ is larger than $\eta$ for this electric source (Lecture~6).
   \item \textbf{Far field}, $r\gg\lambda/2\pi$: only the $1/r$ terms remain. $E_\theta$ and $H_\phi$ are in phase, perpendicular to each other and to $\uvec r$, with $E_\theta/H_\phi = \eta$. This is approximately a plane wave.
 \end{itemize}
 
@@ -186,7 +186,7 @@ r = \frac{\lambda}{2\pi}.
 \begin{example}{Near field and far field at \SI{3}{m}}
 A small product is measured at \SI{3}{m}. Is the receiving antenna in the near or far field at \SI{100}{MHz}? At what frequency does the measurement fall into the near field?
 
-\solution At \SI{100}{MHz}, $\lambda/2\pi = 3/(2\pi) = \SI{0.48}{m}\ll\SI{3}{m}$: far field. The boundary $\lambda/2\pi = \SI{3}{m}$ corresponds to $\lambda = \SI{18.8}{m}$, i.e.\ about \SI{16}{MHz}. Below that, a \SI{3}{m} test is in the near field, and the measured $E$ depends on the type of source, which is one of the reasons why tests of radiated emissions start at \SI{30}{MHz}.
+\solution At \SI{100}{MHz}, $\lambda/2\pi = 3/(2\pi) = \SI{0.48}{m}\ll\SI{3}{m}$: far field. The boundary $\lambda/2\pi = \SI{3}{m}$ corresponds to $\lambda = \SI{18.8}{m}$, ie about \SI{16}{MHz}. Below that, a \SI{3}{m} test is in the near field, and the measured $E$ depends on the type of source, which is one of the reasons why tests of radiated emissions start at \SI{30}{MHz}.
 \end{example}
 
 \video{P6-54}{\emph{Dipole field lines}, drawn from the exact solution: near the dipole the lines start and end on the charges. In each half period closed loops separate from the dipole and travel outwards.}
@@ -208,7 +208,7 @@ In air $\eta = 120\pi\,\si{\ohm}$ and $k = 2\pi/\lambda$ (the $\beta$ of Lecture
 \end{equation}
 which is the estimate used at the start of the lecture. A peak current gives a peak field, and an rms current an rms field.
 
-For every antenna the far field falls as $1/r$, and its dependence on the direction is a separate factor, the \emph{pattern}. For the short dipole the pattern is $\sin\theta$, and the field is proportional to the frequency for a given current. The radiation intensity (power per unit solid angle) is $U = r^2\langle S\rangle\propto\sin^2\theta$. It is zero along the axis and largest at right angles to it. In three dimensions the pattern is a torus. The half-power points are where $\sin^2\theta = 1/2$, at $\theta = 45^\circ$ and $135^\circ$, so the half-power beamwidth is $90^\circ$.
+For every antenna the far field falls as $1/r$, and its dependence on the direction is a separate factor, the \emph{pattern}. For the short dipole the pattern is $\sin\theta$, and the field is proportional to the frequency for a given current. The radiation intensity (power per unit solid angle) is $U = r^2\langle S\rangle\propto\sin^2\theta$. It is zero along the axis and largest at right angles to it. In three dimensions the pattern is a torus. The half-power points are where $\sin^2\theta = 1/2$, at $\theta = 45\degr$ and $135\degr$, so the half-power beamwidth is $90\degr$.
 
 \begin{figure}[ht]
 \centering
@@ -219,7 +219,7 @@ For every antenna the far field falls as $1/r$, and its dependence on the direct
     \draw[efield, line width=1.6pt, smooth, samples=120] plot[domain=0:360] (\x: {1.5*sin(\x)*sin(\x)});
     \draw[line width=3pt, ink] (0,-0.25) -- (0,0.25);
     \draw[gold, dashed] (0,0) -- (45:1.7); \draw[gold, dashed] (0,0) -- (-45:1.7);
-    \node[gold, font=\small] at (1.5,1.0) {$-3$\,dB};
+    \node[gold, font=\small] at (1.5,1.0) {\SI{-3}{dB}};
     \node[font=\small] at (0,1.95) {$\theta = 0$ (axis)};
     \node[capt] at (0,-2.1) {E-plane: $\sin^2\theta$ (linear power)};
   \end{scope}
@@ -238,7 +238,7 @@ For every antenna the far field falls as $1/r$, and its dependence on the direct
 \video{P6-55}{\emph{Radiation pattern} (also in 3D) turns the $\sin^2\theta$ curve round the axis to form the torus, and shows it in decibels.}
 
 \begin{inpractice}[Orientation of two dipoles]
-Two identical dipoles \SI{1}{m} apart are connected to a small network analyser and stand parallel to each other. Turn the transmitting dipole until its axis points at the receiver: the received signal almost disappears, because the charges are accelerated along the wire and the wire does not radiate in this direction. At $45^\circ$ the received power is about \SI{3}{dB} lower. If the receiver is turned by $90^\circ$ about the line between the dipoles, the signal also almost disappears, because $\Ev$ is then perpendicular to the receiving wire. An emissions test therefore turns the product on a turntable and measures with a vertical and a horizontal antenna.
+Two identical dipoles \SI{1}{m} apart are connected to a small network analyser and stand parallel to each other. Turn the transmitting dipole until its axis points at the receiver: the received signal almost disappears, because the charges are accelerated along the wire and the wire does not radiate in this direction. At $45\degr$ the received power is about \SI{3}{dB} lower. If the receiver is turned by $90\degr$ about the line between the dipoles, the signal also almost disappears, because $\Ev$ is then perpendicular to the receiving wire. An emissions test therefore turns the product on a turntable and measures with a vertical and a horizontal antenna.
 \end{inpractice}
 
 %======================================================================
@@ -403,7 +403,7 @@ The wavelength is \SI{693}{mm}, so $R_r = 80\pi^2(15/693)^2 = \SI{0.37}{\ohm}$, 
 
 Both positions occur in engineering companies today, and there is no agreed answer. Four checks reduce the risk, but each of them has a limit:
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}lZ{1.05}Z{0.95}@{}}
 \toprule
 Check & Question & What it cannot show \\
 \midrule
@@ -412,10 +412,10 @@ A second method & Does another solver agree? & errors of the model itself \\
 Small changes & Does the result change only a little? & large changes, such as a hand \\
 Measurement & Do several samples pass? & conditions that nobody tested \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-\textbf{In research.} Karahan et al.\ (2024) trained a program that designs components and circuits for radio frequencies, up to the sub-terahertz range. It needs minutes instead of weeks, and the shapes do not follow known patterns. In the news article of Princeton University the leader of the group says that people cannot really understand these shapes, and that designers are still needed to find and correct mistakes.
+\textbf{In research.} Karahan et al (2024) trained a program that designs components and circuits for radio frequencies, up to the sub-terahertz range. It needs minutes instead of weeks, and the shapes do not follow known patterns. In the news article of Princeton University the leader of the group says that people cannot really understand these shapes, and that designers are still needed to find and correct mistakes.
 
 \textbf{An open point.} Somebody has to sign the test report of a product that contains such a part. What does this person need to know? The same four checks apply to a calculation that you receive from an AI tool.
 \end{withanswers}
@@ -429,7 +429,7 @@ E_{\text{pair}} = \frac{60\pi I\Delta\ell}{\lambda r}\cdot\frac{2\pi s}{\lambda}
 
 \begin{withanswers}
 \begin{center}
-\begin{tabular}{@{}lcl@{}}
+\begin{tabularx}{\linewidth}{@{}Z{1.15}cZ{0.85}@{}}
 \toprule
 Two changes & Field, dB\textmu V/m & Disadvantage \\
 \midrule
@@ -439,10 +439,10 @@ Clock of \SI{50}{MHz}, plane \SI{0.8}{mm} below & 22 & slower, \SI{2}{dB} too hi
 Trace of \SI{3}{cm}, clock varied by \SI{1}{\percent} & 17 & the energy stays the same \\
 A plane below and above, \SI{0.2}{mm} away & very small & depends on vias and edges \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-\textbf{What the formula shows.} All quantities are factors, so their decibels add: \SI{-18}{dB} for one eighth of the height, \SI{-14}{dB} for one fifth of the length, \SI{-6}{dB} for half the current, and \SI{-12}{dB} for half the frequency at the same current. A clock that varies by \SI{1}{\percent} is spread over \SI{1}{MHz}. The test receiver measures \SI{120}{kHz} of it, which lowers the reading by $10\log_{10}(1000/120) = \SI{9}{dB}$. Lecture~1 discussed what this means for other receivers.
+\textbf{What the formula shows.} All quantities are factors, so their decibels add: \SI{-18}{dB} for one eighth of the height, \SI{-14}{dB} for one fifth of the length, \SI{-6}{dB} for half the current and \SI{-12}{dB} for half the frequency at the same current. A clock that varies by \SI{1}{\percent} is spread over \SI{1}{MHz}. The test receiver measures \SI{120}{kHz} of it, which lowers the reading by $10\log_{10}(1000/120) = \SI{9}{dB}$. Lecture~1 discussed what this means for other receivers.
 
 \textbf{Why the last design is different.} Half of the current returns above the trace and half below it. The sum of the three fields is $E(1-\cos ks)\approx E(ks)^2/2$, which contains a second small factor $ks$. In a real board the remaining field comes from the edges of the planes and the vias.
 
@@ -456,14 +456,14 @@ A plane below and above, \SI{0.2}{mm} away & very small & depends on vias and ed
 \begin{itemize}
   \item Accelerated charges, and therefore changing currents, radiate. The radiated field falls as $1/r$, and its power does not return to the source.
   \item Fields follow the current with the delay $\e^{-\je kr}$; the near/far boundary is $r = \lambda/2\pi$.
-  \item A short dipole radiates $E_\theta = \je\eta kI_0\dd\ell\sin\theta\,\e^{-\je kr}/4\pi r$: the pattern is a torus with a half-power beamwidth of $90^\circ$.
+  \item A short dipole radiates $E_\theta = \je\eta kI_0\dd\ell\sin\theta\,\e^{-\je kr}/4\pi r$: the pattern is a torus with a half-power beamwidth of $90\degr$.
   \item $R_\text{rad} = 80\pi^2(\dd\ell/\lambda)^2$ for a short dipole and $320\pi^4(A/\lambda^2)^2$ for a small loop. Both are very small for a short conductor and increase with the frequency.
 \end{itemize}
 \end{keyresult}
 
 \plainsection{Reflection}
 
-\reflect{The first estimate and the final result differ by 60 dB. What does the estimate show?}{It shows the field of a current of \SI{10}{mA} without its return, and therefore how important the return current is. The formula is the same in both cases. The difference is in the model: the second model includes the return current.}
+\reflect{The first estimate and the final result differ by \SI{60}{dB}. What does the estimate show?}{It shows the field of a current of \SI{10}{mA} without its return, and therefore how important the return current is. The formula is the same in both cases. The difference is in the model: the second model includes the return current.}
 
 \reflect{A direct current produces a magnetic field at a distance. Why does it not radiate?}{Its field falls as $1/r^2$ or faster, and there is no electric field that belongs to it. No energy flows outwards. Radiation needs a change, because only a change of the field travels outwards as a wave.}
 
@@ -487,7 +487,7 @@ $\dd\ell/\lambda = 0.04\ll1$, so the current is nearly uniform. \mks{1}
 \par\textbf{(b)} $E = 60\pi I\dd\ell/\lambda r = 60\pi(0.5\times10^{-3})(0.08)/(2\times3) = \SI{1.26}{mV/m}$ \mks{3}
 $20\log_{10}1257 = \SI{62}{dB\micro V/m}$ \mks{1}
 \par\textbf{(c)} The field is proportional to the current. The limit is \SI{100}{\micro V/m}, \mks{1}
-so $I = 0.5\ \si{mA}\times100/1257 = \SI{40}{\micro A}$. \mks{2}
+so $I = \SI{0.5}{mA}\times100/1257 = \SI{40}{\micro A}$. \mks{2}
 \examiner{Convert to \si{\micro V/m} before you take the logarithm. State ``rms'': emission limits are rms values and need an rms current.}
 \end{modelans}
 \end{examq}
@@ -526,15 +526,15 @@ This is \SI{6}{dB} below the estimate. Possible reasons: only a part of the retu
 
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~7.1.1 (Hertzian dipole), 7.4.3 (antenna factor) and 7.7 (measurement antennas).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~12.1 and 18.9.
-  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~5.3.1 and 5.6.
-  \item C.~A.~Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley: Sections~4.2 (infinitesimal dipole) and 5.2 (small loop).
-  \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Sections~10.2 and 11.1--11.2 (retarded potentials, dipole radiation, Larmor formula).
+  \item CR~Paul, RC~Scully and MA~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd edition, Wiley, 2023 (course textbook): Sections~7.1.1 (Hertzian dipole), 7.4.3 (antenna factor) and 7.7 (measurement antennas).
+  \item HW~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~12.1 and 18.9.
+  \item L~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~5.3.1 and 5.6.
+  \item CA~Balanis, \emph{Antenna Theory: Analysis and Design}, 4th edition, Wiley: Sections~4.2 (infinitesimal dipole) and 5.2 (small loop).
+  \item DJ~Griffiths, \emph{Introduction to Electrodynamics}: Sections~10.2 and 11.1--11.2 (retarded potentials, dipole radiation, Larmor formula).
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}
-  \item E.~A.~Karahan et al., deep-learning design of radio-frequency and sub-terahertz circuits, \emph{Nature Communications} \textbf{15} (2024), doi:10.1038/s41467-024-54178-1.
+  \item EA~Karahan et al, deep-learning design of radio-frequency and sub-terahertz circuits, \emph{Nature Communications} \textbf{15} (2024), doi:10.1038/s41467-024-54178-1.
   \item Princeton University, news article on this work, 6 January 2025.
 \end{itemize}
 
@@ -553,19 +553,19 @@ This is \SI{6}{dB} below the estimate. Possible reasons: only a part of the retu
 
 \begin{solutions}
 
-\sol{1}{Paul et al.\ \S7.1.1}
+\sol{1}{Paul et al \S7.1.1}
 The solution is Step~1 of Section~\ref{sec:case9}. A useful check is the limit $kr\ll1$: $H_\phi\to I_0\dd\ell\sin\theta/4\pi r^2$, the law of Biot and Savart for a short current element.
 
-\sol{2}{Paul et al.\ \S7.1.1}
+\sol{2}{Paul et al \S7.1.1}
 The largest of the other two terms is $1/kr$, so the far-field term is ten times larger at $kr = 10$. $\lambda = 300/27 = \SI{11.1}{m}$ and $r = 10\lambda/2\pi = \SI{17.7}{m}$. This is a stricter condition than $r = \lambda/2\pi$, where the terms are equal.
 
-\sol{3}{Paul et al.\ \S7.1.1}
+\sol{3}{Paul et al \S7.1.1}
 $\lambda = \SI{1}{m}$ and $\dd\ell/\lambda = 0.05$. $R_\text{rad} = 80\pi^2(0.05)^2 = \SI{1.97}{\ohm}$. With a peak current of \SI{1}{mA}, $P_\text{rad} = \frac12(10^{-3})^2(1.97) = \SI{0.99}{\micro W}$. $E = 60\pi(10^{-3})(0.05)/(1\times3) = \SI{3.1}{mV/m}$ (peak), or \SI{70}{dB\micro V/m}. The same $\dd\ell/\lambda$ as in Worked example 5.1 gives the same radiation resistance, because it depends only on the length in wavelengths.
 
-\sol{4}{Paul et al.\ \S7.1.1}
+\sol{4}{Paul et al \S7.1.1}
 $R_\text{rad} = 80\pi^2/400 = \SI{1.97}{\ohm}$ and $e = 1.97/2.97 = 66\%$. At half the frequency $\dd\ell/\lambda$ is halved, so $R_\text{rad} = \SI{0.49}{\ohm}$. The loss resistance is due to the skin effect and falls as $\sqrt f$, to \SI{0.71}{\ohm}. $e = 0.49/1.20 = 41\%$. An antenna that is short compared with the wavelength has a low efficiency, and the efficiency falls further at lower frequency.
 
-\sol{5}{Paul et al.\ \S8.1; Ott \S12.1}
+\sol{5}{Paul et al \S8.1; Ott \S12.1}
 $\lambda = \SI{1.5}{m}$ and $k = \SI{4.19}{rad/m}$.
 Loop: $E = \eta k^2IA/4\pi r = 377(4.19)^2(0.01)(2\times10^{-4})/(4\pi\times3) = \SI{0.35}{mV/m}$, \SI{51}{dB\micro V/m}.
 Dipole: $E = 60\pi(0.01)(0.02)/(1.5\times3) = \SI{8.4}{mV/m}$, \SI{78}{dB\micro V/m}.

@@ -156,7 +156,7 @@ and a TeX distribution with `dvisvgm`, `pdf2svg` (or `pdftocairo`), and
 - **macOS:** install [MacTeX](https://www.tug.org/mactex/), then
   `brew install node poppler ffmpeg pkg-config cairo pango`
 - **Ubuntu / Debian:**
-  `sudo apt install texlive-latex-extra texlive-fonts-recommended texlive-science cm-super lmodern dvisvgm pdf2svg ffmpeg libcairo2-dev libpango1.0-dev pkg-config nodejs npm`
+  `sudo apt install texlive-luatex texlive-latex-extra texlive-fonts-recommended texlive-science cm-super lmodern latexmk librsvg2-bin dvisvgm pdf2svg ffmpeg libcairo2-dev libpango1.0-dev pkg-config nodejs npm`
 
 Then run `make setup` (add `uv sync --extra archive` only for legacy
 voice-over scripts in `magnetostatics/archive/`).

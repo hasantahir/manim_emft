@@ -1,8 +1,8 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 6}{Reflection and Shielding}{Boundary conditions, shielding effectiveness and apertures}
+\handouttitle{Lecture 6}{Reflection and shielding}{Boundary conditions, shielding effectiveness and apertures}
 
 \begin{outcomes}
   \item Derive the reflection and transmission coefficients $\Gamma$ and $\tau$ for normal incidence on a plane boundary, and check the conservation of energy.
@@ -77,7 +77,7 @@ The minus sign in $\Hv_r$ is the sign for a backward wave (Lecture~4): $\Ev_r\ti
 
 \subsection{Boundary conditions and the coefficients}
 
-The integral laws of Lecture~2 show which field components are continuous at the boundary. Take a thin rectangular loop of length $\Delta\ell$ along the surface and height $\Delta h$ across it, and let $\Delta h\to0$. The area of the loop and its magnetic flux become zero, so Faraday's law gives $(E_{1t} - E_{2t})\Delta\ell = 0$. In Ampère's law only a current that flows in the surface itself can remain, so $(H_{1t} - H_{2t})\Delta\ell = J_s\Delta\ell$, where $J_s$ (\si{A/m}) is the surface current density. Hence
+The integral laws of Lecture~2 show which field components are continuous at the boundary. Take a thin rectangular loop of length $\Delta\ell$ along the surface and height $\Delta h$ across it, and let $\Delta h\to0$. The area of the loop and its magnetic flux become zero, so Faraday's law gives $(E_{1t} - E_{2t})\Delta\ell = 0$. In Ampère's law only a current that flows in the surface itself can remain, so $(H_{1t} - H_{2t})\Delta\ell = J_s\Delta\ell$, where $J_s$ (\si{A/m}) is the surface current density. This gives
 \begin{equation}
 E_{1t} = E_{2t},\qquad H_{1t} - H_{2t} = J_s .
 \end{equation}
@@ -218,7 +218,7 @@ R = 20\log_{10}\frac{\eta_0}{4|\eta_s|}\ \text{dB},\qquad |\eta_s| = \sqrt{\frac
 Since $|\eta_s| \propto \sqrt f$, $R$ falls by \SI{10}{dB} per decade of frequency. The reflection loss does not depend on the thickness, so even a very thin metal film reflects a plane wave strongly.
 
 \begin{example}{Reflection loss of copper at \SI{1}{MHz}}
-From Lecture~5, $|\eta_s| = \SI{3.69e-4}{\ohm}$ for copper at \SI{1}{MHz}. Hence
+From Lecture~5, $|\eta_s| = \SI{3.69e-4}{\ohm}$ for copper at \SI{1}{MHz}. This gives
 $R = 20\log_{10}\big(377/(4\times3.69\times10^{-4})\big) = 20\log_{10}(2.55\times10^5) \approx \SI{108}{dB}$.
 \end{example}
 
@@ -265,12 +265,12 @@ $R$ and $A$ are factors by which the \emph{transmitted} field is smaller. They d
 and almost all of this power becomes heat. The rest is reflected.
 
 \begin{example}{A thin film with \SI{92}{dB}}
-Shahzad et al.\ (2016) measured the shielding of a film of $\mathrm{Ti_3C_2T}_x$, a two-dimensional material of the MXene family. The film is \SI{45}{\micro m} thick, its conductivity is \SI{4.6e5}{S/m}, and its shielding is \SI{92}{dB} between \SI{8.2}{GHz} and \SI{12.4}{GHz}. Two readers describe the result. Reader~A: ``$A$ is larger than $R$, so the film absorbs most of the wave.'' Reader~B: ``The film reflects most of the wave.'' Which statement is correct?
+Shahzad et al (2016) measured the shielding of a film of $\mathrm{Ti_3C_2T}_x$, a two-dimensional material of the MXene family. The film is \SI{45}{\micro m} thick, its conductivity is \SI{4.6e5}{S/m}, and its shielding is \SI{92}{dB} between \SI{8.2}{GHz} and \SI{12.4}{GHz}. Two readers describe the result. Reader~A: ``$A$ is larger than $R$, so the film absorbs most of the wave.'' Reader~B: ``The film reflects most of the wave.'' Which statement is correct?
 
-\solution At \SI{10}{GHz}, $\delta = \SI{7.4}{\micro m}$ and $|\eta_s| = \SI{0.41}{\ohm}$. Hence $R = 20\log_{10}[377/(4\times0.41)] = \SI{47}{dB}$ and $A = 8.686\times45/7.4 = \SI{53}{dB}$. The numbers of Reader~A are right. With $\Re\{\eta_s\} = \SI{0.29}{\ohm}$, however, equation~\eqref{eq:share} gives a fraction of $4\times0.29/377 = 0.3\%$. The film reflects 99.7\% of the power, and the calculation supports Reader~B.
+\solution At \SI{10}{GHz}, $\delta = \SI{7.4}{\micro m}$ and $|\eta_s| = \SI{0.41}{\ohm}$. Therefore $R = 20\log_{10}[377/(4\times0.41)] = \SI{47}{dB}$ and $A = 8.686\times45/7.4 = \SI{53}{dB}$. The numbers of Reader~A are right. With $\Re\{\eta_s\} = \SI{0.29}{\ohm}$, however, equation~\eqref{eq:share} gives a fraction of $4\times0.29/377 = 0.3\%$. The film reflects 99.7\% of the power, and the calculation supports Reader~B.
 \end{example}
 
-\textbf{Claim, evidence, assumption.} The claim is that the film reflects most of the wave. The evidence is its small impedance compared with \SI{377}{\ohm}. The assumption is that the film is a uniform sheet with the stated conductivity. Isari et al.\ (2024) report that the statement of Reader~A is common in published work. The difference is important for a design: a reflecting shield returns the wave to the enclosure, and it can leave through another opening. An absorber turns its energy into heat.
+\textbf{Claim, evidence, assumption.} The claim is that the film reflects most of the wave. The evidence is its small impedance compared with \SI{377}{\ohm}. The assumption is that the film is a uniform sheet with the stated conductivity. Isari et al (2024) report that the statement of Reader~A is common in published work. The difference is important for a design: a reflecting shield returns the wave to the enclosure, and it can leave through another opening. An absorber turns its energy into heat.
 
 \textbf{An open question.} The authors give two reasons for the high value: the conductivity, and multiple reflections between the flakes of the film. Is the second reason needed? The sheet formula contains only the conductivity.
 \begin{center}
@@ -283,7 +283,7 @@ Thickness & Sheet formula at \SI{10}{GHz} & Reported \\
 \bottomrule
 \end{tabular}
 \end{center}
-For the thick film the sheet formula already gives more than the measurement, so the second reason is not needed to explain \SI{92}{dB}. For the thin film it gives less. A different conductivity of the thin film could explain the difference, and so could the structure of the film. The table does not show which of them is correct. Which measurement would you make? One possibility is to measure conductivity and shielding on the \emph{same} film, for several thicknesses, and to compare each value with the formula. For a related material, $\mathrm{Ti_3CNT}_x$, Iqbal et al.\ (2020) found a clear difference from the calculated values after the film had been heated.
+For the thick film the sheet formula already gives more than the measurement, so the second reason is not needed to explain \SI{92}{dB}. For the thin film it gives less. A different conductivity of the thin film could explain the difference, and so could the structure of the film. The table does not show which of them is correct. Which measurement would you make? One possibility is to measure conductivity and shielding on the \emph{same} film, for several thicknesses, and to compare each value with the formula. For a related material, $\mathrm{Ti_3CNT}_x$, Iqbal et al (2020) found a clear difference from the calculated values after the film had been heated.
 
 %======================================================================
 \section{Near-field sources}
@@ -292,7 +292,7 @@ For the thick film the sheet formula already gives more than the measurement, so
 
 Equation~\eqref{eq:R} assumed a plane wave, with $|E|/|H| = \eta_0$. Close to a source, at distances $r < \lambda/2\pi$, the ratio of the fields, the \textbf{wave impedance} $Z_w = |E|/|H|$, depends on the type of source (Lecture~9 derives it):
 \begin{itemize}
-  \item a source with a high voltage and a small current (a short wire, an electric dipole) produces mainly an electric field, with $|Z_w| \approx 1/(\omega\eps_0 r) > \eta_0$;
+  \item a source with a high voltage and a small current (a short wire, an electric dipole) produces mainly an electric field, with $|Z_w| \approx 1/(\omega\eps_0 r) > \eta_0$
   \item a source with a large current and a low voltage (a loop, a transformer, a motor) produces mainly a magnetic field, with $|Z_w| \approx \omega\mu_0 r < \eta_0$.
 \end{itemize}
 Beyond $r \approx \lambda/2\pi$ both tend to $\eta_0$ (Figure~\ref{fig:zw}). The reflection loss is then
@@ -345,7 +345,7 @@ A larger $A$ improves the shielding: use thicker metal, or a material with a hig
   \addlegendentry{$R$, plane wave}
   \addplot[hfield, samples=60, domain=100:1e8] {max(0,20*log10(2*pi*x*4*pi*1e-7*0.1/(4*sqrt(2*pi*x*4*pi*1e-7/5.8e7))))};
   \addlegendentry{$R$, magnetic source at \SI{10}{cm}}
-  \addplot[gold, samples=60, domain=100:1e8] {min(300,8.686*0.0005*sqrt(pi*x*4*pi*1e-7*5.8e7))};
+  \addplot[power, samples=60, domain=100:1e8] {min(300,8.686*0.0005*sqrt(pi*x*4*pi*1e-7*5.8e7))};
   \addlegendentry{$A$, \SI{0.5}{mm} copper}
 \end{axis}
 \end{tikzpicture}
@@ -371,7 +371,7 @@ A real enclosure has seams, ventilation holes, display windows, connectors and c
   \draw[ink!60, ->] (0.3,1.9) -- (1.6,1.9) .. controls (1.9,1.9) and (1.9,1.75) .. (2.0,1.75) -- (5.0,1.75) .. controls (5.1,1.75) and (5.1,1.9) .. (5.4,1.9) -- (6.7,1.9);
   \foreach \x in {2.3,2.8,...,4.8} \draw[efl, ->] (\x,1.37) -- (\x,1.63);
   \draw[<->] (2,0.95) -- node[below, font=\small, fill=fog, inner sep=1pt] {$\ell$} (5,0.95);
-  \node[lbl, anchor=west, text width=55mm] at (7.4,1.5) {The surface currents (grey) flow round the slot. The voltage across the slot (red $\Ev$) causes radiation on the other side. The leakage depends on the longest dimension $\ell$.};
+  \node[lbl, anchor=west, text width=55mm] at (7.4,1.5) {The surface currents flow round the slot. The voltage across the slot (red $\Ev$) causes radiation on the other side. The leakage depends on the longest dimension $\ell$.};
 \end{tikzpicture}
 \caption{The current in a shield flows round a slot. The slot then radiates as an antenna.}
 \label{fig:slot}
@@ -383,7 +383,7 @@ For a slot whose longest dimension is $\ell < \lambda/2$,
 SE \approx 20\log_{10}\frac{\lambda}{2\ell}\ \text{dB}.
 \label{eq:slot}
 \end{equation}
-For $\ell = \lambda/2$ the result is \SI{0}{dB}, for $\ell = \lambda/20$ \SI{20}{dB}, and for $\ell = \lambda/200$ \SI{40}{dB}.
+For $\ell = \lambda/2$ the result is \SI{0}{dB}. For $\ell = \lambda/20$ it is \SI{20}{dB}, and for $\ell = \lambda/200$ it is \SI{40}{dB}.
 \end{keyresult}
 
 \video{P3-32}{\emph{Slot leakage} (also in 3D) shows how the leakage increases when the length of the slot approaches $\lambda/2$.}
@@ -441,7 +441,7 @@ The slot is \SI{10}{cm} long and \SI{3}{mm} wide, so it lets air through \SI{3}{
 SE \approx 20\log_{10}\frac{\lambda}{2d} - 10\log_{10}n + 32\,\frac{t}{d}\ \text{dB}.
 \label{eq:holes}
 \end{equation}
-Write down a sketch with dimensions, the shielding, one disadvantage, and the assumption that you would test first. Then compare your design with these examples. The wall is \SI{1}{mm} thick.
+Write down a sketch with dimensions, the shielding, one disadvantage and the assumption that you would test first. Then compare your design with these examples. The wall is \SI{1}{mm} thick.
 
 \begin{withanswers}
 \begin{center}
@@ -546,17 +546,17 @@ Possible changes: steel or mu-metal, which has a smaller skin depth and guides t
 
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~7.6.2 (normal incidence), 9.5.4 and 10.1--10.5 (shielding), the source of the $R+A+B$ formulation used here.
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~2.15 and 6.10--6.17.
-  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~7.3 and 10.3--10.4.
-  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~8.1--8.2 (reflection at normal incidence).
+  \item CR~Paul, RC~Scully and MA~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd edition, Wiley, 2023 (course textbook): Sections~7.6.2 (normal incidence), 9.5.4 and 10.1--10.5 (shielding), the source of the $R+A+B$ formulation used here.
+  \item HW~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~2.15 and 6.10--6.17.
+  \item L~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~7.3 and 10.3--10.4.
+  \item FT~Ulaby and U~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~8.1--8.2 (reflection at normal incidence).
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}
-  \item F.~Shahzad et al., ``Electromagnetic interference shielding with 2D transition metal carbides (MXenes)'', \emph{Science} \textbf{353}, 1137--1140 (2016), doi:10.1126/science.aag2421.
-  \item A.~Iqbal et al., ``Anomalous absorption of electromagnetic waves by 2D transition metal carbonitride Ti\textsubscript{3}CNT\textsubscript{\emph{x}} (MXene)'', \emph{Science} (2020), doi:10.1126/science.aba7977.
-  \item A.~A.~Isari et al., ``Structural design for EMI shielding: from underlying mechanisms to common pitfalls'', \emph{Advanced Materials} (2024), doi:10.1002/adma.202310683.
-  \item H.~A.~Bethe, ``Theory of diffraction by small holes'', \emph{Physical Review} \textbf{66}, 163--182 (1944).
+  \item F~Shahzad et al, ``Electromagnetic interference shielding with 2D transition metal carbides (MXenes)'', \emph{Science} \textbf{353}, 1137--1140 (2016), doi:10.1126/science.aag2421.
+  \item A~Iqbal et al, ``Anomalous absorption of electromagnetic waves by 2D transition metal carbonitride Ti\textsubscript{3}CNT\textsubscript{\emph{x}} (MXene)'', \emph{Science} (2020), doi:10.1126/science.aba7977.
+  \item AA~Isari et al, ``Structural design for EMI shielding: from underlying mechanisms to common pitfalls'', \emph{Advanced Materials} (2024), doi:10.1002/adma.202310683.
+  \item HA~Bethe, ``Theory of diffraction by small holes'', \emph{Physical Review} \textbf{66}, 163--182 (1944).
 \end{itemize}
 
 \begin{problems}
@@ -573,21 +573,21 @@ Possible changes: steel or mu-metal, which has a smaller skin depth and guides t
 
 \begin{solutions}
 
-\sol{1}{Paul et al.\ \S7.6.2}
+\sol{1}{Paul et al \S7.6.2}
 $\sigma/\omega\eps = 890$: a good conductor. $\eta_s = (1+\je)\sqrt{\pi f\mu_0/\sigma} = 0.99(1+\je)$\,\si{\ohm}. With $\eta_s\ll\eta_0$,
 \[
 \Gamma = \frac{\eta_s-\eta_0}{\eta_s+\eta_0}\approx-1+\frac{2\eta_s}{\eta_0} = -1+2(0.00264)(1+\je) = -0.995+0.005\je .
 \]
 The power that enters is $1-|\Gamma|^2\approx4\Re\{\eta_s\}/\eta_0 = 4(0.993)/377 = 1.05\%$, or \SI{-20}{dB}. The signal for a submarine loses \SI{20}{dB} at the surface, and the attenuation in the water comes in addition.
 
-\sol{2}{Paul et al.\ \S7.6.2}
+\sol{2}{Paul et al \S7.6.2}
 Put the terms over a common denominator:
 \[
 |\Gamma|^2+|\tau|^2\frac{\eta_1}{\eta_2} = \frac{(\eta_2-\eta_1)^2+4\eta_2^2\,\eta_1/\eta_2}{(\eta_2+\eta_1)^2} = \frac{\eta_2^2-2\eta_1\eta_2+\eta_1^2+4\eta_1\eta_2}{(\eta_2+\eta_1)^2} = \frac{(\eta_2+\eta_1)^2}{(\eta_2+\eta_1)^2} = 1 .
 \]
 The result is conservation of energy: a lossless boundary does not absorb energy.
 
-\sol{3}{Paul et al.\ \S10.1--10.4}
+\sol{3}{Paul et al \S10.1--10.4}
 At \SI{1}{GHz}: $\delta = \SI{2.69}{\micro m}$ and $|\eta_s| = \SI{15}{m\ohm}$. $R = 20\log_{10}[377/(4\times0.0150)] = \SI{76}{dB}$ and $A = 8.686\times1000/2.69 = \SI{3200}{dB}$. The sum has no practical meaning. The \SI{10}{cm} slot gives $20\log_{10}(30/20) = \SI{3.5}{dB}$, and this is the shielding of the enclosure.
 
 \sol{4}{Ott \S6.8}
@@ -595,7 +595,7 @@ At \SI{1}{GHz}: $\delta = \SI{2.69}{\micro m}$ and $|\eta_s| = \SI{15}{m\ohm}$. 
 \par\emph{Copper.} $|\eta_s| = \SI{2.6e-6}{\ohm}$, $R = \SI{17.6}{dB}$, $\delta = \SI{9.35}{mm}$ and $A = \SI{0.9}{dB}$. The sheet is thin, and the multiple reflections give $B = \SI{-10.9}{dB}$, so $SE\approx\SI{8}{dB}$.
 Neither sheet is a good shield at \SI{50}{Hz} in this model. A closed steel box is better than the model predicts, because the flux passes through the steel and not through the inside of the box.
 
-\sol{5}{Paul et al.\ \S10.5; Ott \S6.10}
+\sol{5}{Paul et al \S10.5; Ott \S6.10}
 \SI{40}{dB} requires $\lambda/2\ell = 100$, so $\ell = \SI{0.30}{m}/200 = \SI{1.5}{mm}$.
 With 50 holes, $20\log_{10}(\lambda/2D)-10\log_{10}50\ge40$, so $20\log_{10}(\lambda/2D)\ge57$ and $D\le0.30/(2\times708) = \SI{0.21}{mm}$. Such holes are too small for ventilation. A honeycomb panel is better: each cell is a waveguide below cut-off, and its depth gives the attenuation.
 \end{solutions}

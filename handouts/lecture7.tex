@@ -1,8 +1,8 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 7}{Boundary Value Problems}{Interfaces, conductors, images and Laplace's equation}
+\handouttitle{Lecture 7}{Boundary value problems}{Interfaces, conductors, images and Laplace's equation}
 
 \begin{outcomes}
   \item Derive the four electromagnetic boundary conditions from the integral laws, and apply them at dielectric interfaces and at perfect conductors.
@@ -30,7 +30,7 @@ The answer decides how much the board radiates. Two equal and opposite currents 
 
 Let a surface separate medium~1 from medium~2, with unit normal $\uvec n$ pointing from 2 into 1. We apply each integral law to a small region that contains a piece of the surface, and then let the height of the region go to zero (Figure~\ref{fig:pillbox}). Lecture~6 did this for the two tangential components. The normal components are new.
 
-\paragraph{Normal components: the pillbox.} Take a short cylinder (a pillbox) with faces of area $\Delta S$ on either side of the interface and height $\Delta h$. Apply Gauss's law. As $\Delta h\to0$ the flux through the curved side goes to zero, and the flux through the two faces is $(D_{1n} - D_{2n})\Delta S$. The enclosed charge goes to $\rho_s\Delta S$, where $\rho_s$ is the surface charge density. Hence $D_{1n} - D_{2n} = \rho_s$. The same argument with $\oint\Bv\cdot\dS = 0$ gives $B_{1n} = B_{2n}$.
+\paragraph{Normal components: the pillbox.} Take a short cylinder (a pillbox) with faces of area $\Delta S$ on either side of the interface and height $\Delta h$. Apply Gauss' law. As $\Delta h\to0$ the flux through the curved side goes to zero, and the flux through the two faces is $(D_{1n} - D_{2n})\Delta S$. The enclosed charge goes to $\rho_s\Delta S$, where $\rho_s$ is the surface charge density. Therefore $D_{1n} - D_{2n} = \rho_s$. The same argument with $\oint\Bv\cdot\dS = 0$ gives $B_{1n} = B_{2n}$.
 
 \paragraph{Tangential components: the thin loop.} Take a rectangular loop of length $\Delta\ell$ along the interface and height $\Delta h$ across it. Apply Faraday's law. As $\Delta h\to0$ the short sides contribute nothing. The area of the loop also goes to zero, and with it the flux through the loop, so $(E_{1t} - E_{2t})\Delta\ell = 0$. Ampère's law gives $(H_{1t} - H_{2t})\Delta\ell = J_s\Delta\ell$, where $J_s$ (\si{A/m}) is the surface current through the loop. A current that is distributed over the volume contributes nothing in this limit.
 
@@ -47,7 +47,7 @@ Let a surface separate medium~1 from medium~2, with unit normal $\uvec n$ pointi
   \draw[inksoft, dashed] (1.4,-0.45) ellipse (0.8 and 0.12);
   \draw[efl, ->] (1.4,0.45) -- (1.4,1.35) node[above] {$D_{1n}$};
   \draw[efl, ->] (1.4,-1.35) -- (1.4,-0.45) node[pos=0.1, right] {$D_{2n}$};
-  \draw[<->] (2.45,-0.45) -- node[right, font=\small] {$\Delta h\to0$} (2.45,0.45);
+  \draw[<->] (2.45,-0.45) -- node[right, pos=0.8, font=\small] {$\Delta h\to0$} (2.45,0.45);
   \node[capt] at (1.4,-2.0) {pillbox: Gauss};
   \node[font=\small, ink] at (0.2,0.15) {$\rho_s$};
   % loop
@@ -84,7 +84,7 @@ Field lines bend \emph{away} from the normal on entering the medium of higher pe
 \begin{example}{Field across an interface}
 Medium~1 has $\eps_{r1} = 2$ and medium~2 has $\eps_{r2} = 5$. At the interface $\Ev_1 = 3\uvec x + 4\uvec n$\,\si{V/m}, with $\uvec x$ tangential. Find $\Ev_2$ and the angles.
 
-\solution $E_{2t} = E_{1t} = 3$ and $E_{2n} = (\eps_1/\eps_2)E_{1n} = 1.6$, so $\Ev_2 = 3\uvec x + 1.6\uvec n$\,\si{V/m}. Then $\theta_1 = \arctan(3/4) = 36.9^\circ$ and $\theta_2 = \arctan(3/1.6) = 61.9^\circ$. Check: $\tan\theta_1/\tan\theta_2 = 0.75/1.875 = 0.4 = 2/5$.
+\solution $E_{2t} = E_{1t} = 3$ and $E_{2n} = (\eps_1/\eps_2)E_{1n} = 1.6$, so $\Ev_2 = 3\uvec x + 1.6\uvec n$\,\si{V/m}. Then $\theta_1 = \arctan(3/4) = 36.9\degr$ and $\theta_2 = \arctan(3/1.6) = 61.9\degr$. Check: $\tan\theta_1/\tan\theta_2 = 0.75/1.875 = 0.4 = 2/5$.
 \end{example}
 
 \begin{figure}[ht]
@@ -129,7 +129,7 @@ The incident field produces charges and currents on the surface of a shield. The
 
 \subsection{Derivation}
 
-In a static (or slowly varying) problem, $\curl\Ev = 0$, so $\Ev$ can be written as the gradient of a scalar potential, $\Ev = -\nabla V$. In a linear, homogeneous medium, Gauss's law $\divg(\eps\Ev) = \rho_v$ then becomes
+In a static (or slowly varying) problem, $\curl\Ev = 0$, so $\Ev$ can be written as the gradient of a scalar potential, $\Ev = -\nabla V$. In a linear, homogeneous medium, Gauss' law $\divg(\eps\Ev) = \rho_v$ then becomes
 \begin{keyresult}[Poisson's and Laplace's equations]
 \begin{equation}
 \nabla^2V = -\frac{\rho_v}{\eps}\quad\text{(Poisson)},\qquad\qquad \nabla^2V = 0\quad\text{(Laplace, where $\rho_v = 0$)}.
@@ -161,13 +161,13 @@ A solution of Laplace's equation has no local maxima or minima inside its region
 \end{deeper}
 
 \begin{example}{Capacitance of a coaxial cable from Laplace's equation}
-A coaxial cable has inner radius $a$ at $V_0$ and outer radius $b$ at 0 V. Solve Laplace's equation for $V(r)$ and find $C'$.
+A coaxial cable has inner radius $a$ at $V_0$ and outer radius $b$ at \SI{0}{V}. Solve Laplace's equation for $V(r)$ and find $C'$.
 
 \solution By symmetry $V = V(r)$, so $\frac{1}{r}\frac{\dd}{\dd r}\big(r\frac{\dd V}{\dd r}\big) = 0$. Integrating twice, $V = A\ln r + B$. Applying $V(a) = V_0$ and $V(b) = 0$,
 \[
 V(r) = V_0\,\frac{\ln(b/r)}{\ln(b/a)},\qquad E_r = -\diff{V}{r} = \frac{V_0}{r\ln(b/a)}.
 \]
-The surface charge on the inner conductor is $\rho_s = \eps E_r(a)$, giving $Q' = 2\pi a\rho_s = 2\pi\eps V_0/\ln(b/a)$ and $C' = 2\pi\eps/\ln(b/a)$, the same result obtained from Gauss's law in Lecture~2: about \SI{106}{pF/m} for $a = \SI{0.45}{mm}$, $b = \SI{1.47}{mm}$, $\eps_r = 2.25$.
+The surface charge on the inner conductor is $\rho_s = \eps E_r(a)$, giving $Q' = 2\pi a\rho_s = 2\pi\eps V_0/\ln(b/a)$ and $C' = 2\pi\eps/\ln(b/a)$, the same result obtained from Gauss' law in Lecture~2: about \SI{106}{pF/m} for $a = \SI{0.45}{mm}$, $b = \SI{1.47}{mm}$, $\eps_r = 2.25$.
 \end{example}
 
 %======================================================================
@@ -249,17 +249,17 @@ where $r_\pm$ are the distances to the charge and its image. The equipotentials 
 \begin{example}{Capacitance of a wire above a ground plane}
 A wire of radius $a$ runs at height $h$ above a ground plane. Find its capacitance per unit length, and evaluate it for $a = \SI{0.5}{mm}$, $h = \SI{5}{mm}$ in air.
 
-\solution The surface of the wire must be an equipotential. One of the circles of~\eqref{eq:line} has centre at height $h$ and radius $a$; equating gives $k + 1/k = 2h/a$, i.e.\ $\ln k = \cosh^{-1}(h/a)$. The wire's potential is then $V = (\rho_l/2\pi\eps)\cosh^{-1}(h/a)$, so
+\solution The surface of the wire must be an equipotential. One of the circles of~\eqref{eq:line} has centre at height $h$ and radius $a$; equating gives $k + 1/k = 2h/a$, ie $\ln k = \cosh^{-1}(h/a)$. The wire's potential is then $V = (\rho_l/2\pi\eps)\cosh^{-1}(h/a)$, so
 \[
 C' = \frac{2\pi\eps}{\cosh^{-1}(h/a)} \approx \frac{2\pi\eps}{\ln(2h/a)}\quad(h\gg a).
 \]
 For $h/a = 10$, $\cosh^{-1}10 = 2.99$ and $C' = \SI{18.6}{pF/m}$. With $h = \SI{1}{mm}$ it is \SI{42}{pF/m}, because more charge is needed for the same voltage across the shorter distance.
 \end{example}
 
-\begin{example}{Position of the 5 V line}
-On conductive paper a small dot electrode of radius $a = \SI{2}{mm}$ is held at \SI{10}{V}, \SI{10}{cm} from a straight bar at 0~V. Where does the \SI{5}{V} line cross the line joining them?
+\begin{example}{Position of the \SI{5}{V} line}
+On conductive paper a small dot electrode of radius $a = \SI{2}{mm}$ is held at \SI{10}{V}, \SI{10}{cm} from a straight bar at \SI{0}{V}. Where does the \SI{5}{V} line cross the line joining them?
 
-\solution In two dimensions the dot is a line charge and the bar a ground plane, so $V \propto\ln(r_-/r_+)$. At the dot's surface $r_+ = a$ and $r_-\approx 2d$, so $V_\text{dot}\propto\ln(2d/a) = \ln100$. The 5~V line needs $\ln(r_-/r_+) = \frac12\ln100$, i.e.\ $r_-/r_+ = 10$. At distance $x$ from the dot along the line, $r_+ = x$ and $r_- = 2d - x = 20 - x$\,cm, so $x = \SI{1.8}{cm}$. Half of the voltage is within \SI{2}{cm} of the dot. The field is strongest at small conductors, so breakdown starts at sharp points.
+\solution In two dimensions the dot is a line charge and the bar a ground plane, so $V \propto\ln(r_-/r_+)$. At the dot's surface $r_+ = a$ and $r_-\approx 2d$, so $V_\text{dot}\propto\ln(2d/a) = \ln100$. The \SI{5}{V} line needs $\ln(r_-/r_+) = \frac12\ln100$, ie $r_-/r_+ = 10$. At distance $x$ from the dot along the line, $r_+ = x$ and $r_- = 2d - x = 20 - x$\,cm, so $x = \SI{1.8}{cm}$. Half of the voltage is within \SI{2}{cm} of the dot. The field is strongest at small conductors, so breakdown starts at sharp points.
 \end{example}
 
 \subsection{Return current beneath a trace}
@@ -305,7 +305,7 @@ A long rectangular channel has the width $a$ and the height $b$. Its lid ($y = b
 \[
 X''Y + XY'' = 0\quad\Longrightarrow\quad \frac{X''}{X} = -\frac{Y''}{Y} = -k^2 .
 \]
-The left side depends only on $x$ and the middle only on $y$, so both equal a constant, written $-k^2$. Hence $X'' + k^2X = 0$ and $Y'' - k^2Y = 0$.
+The left side depends only on $x$ and the middle only on $y$, so both equal a constant, written $-k^2$. Therefore $X'' + k^2X = 0$ and $Y'' - k^2Y = 0$.
 
 \begin{itemize}
   \item $V = 0$ at $x = 0$ and $x = a$ requires $X = \sin(kx)$ with $k = n\pi/a$, $n = 1,2,\dots$
@@ -378,9 +378,9 @@ A square box is divided into a $3\times3$ grid of cells, leaving four interior n
 \[
 V_a = \tfrac14(100 + 0 + V_a + V_b),\qquad V_b = \tfrac14(V_a + 0 + V_b + 0).
 \]
-The second gives $V_a = 3V_b$; the first, $3V_a = 100 + V_b$. Hence $V_a = \SI{37.5}{V}$ and $V_b = \SI{12.5}{V}$.
+The second gives $V_a = 3V_b$; the first, $3V_a = 100 + V_b$. Therefore $V_a = \SI{37.5}{V}$ and $V_b = \SI{12.5}{V}$.
 
-\emph{Check by superposition.} Turn the problem by $90^\circ$ three times, and add the four solutions. In the sum every wall is at \SI{100}{V}, so by uniqueness the potential is \SI{100}{V} everywhere. A node has the values 37.5, 37.5, 12.5 and \SI{12.5}{V} in the four problems, and their sum is \SI{100}{V}. The same argument shows that the centre of the channel in Figure~\ref{fig:trough} is at exactly $V_0/4$.
+\emph{Check by superposition.} Turn the problem by $90\degr$ three times, and add the four solutions. In the sum every wall is at \SI{100}{V}, so by uniqueness the potential is \SI{100}{V} everywhere. A node has the values 37.5, 37.5, 12.5 and \SI{12.5}{V} in the four problems, and their sum is \SI{100}{V}. The same argument shows that the centre of the channel in Figure~\ref{fig:trough} is at exactly $V_0/4$.
 \end{example}
 
 \begin{figure}[ht]
@@ -393,9 +393,9 @@ The second gives $V_a = 3V_b$; the first, $3V_a = 100 + V_b$. Hence $V_a = \SI{3
     \fill[ink] (\x,2) circle (0.07); \node[above right, font=\small] at (\x,2) {$V_a$};
     \fill[ink] (\x,1) circle (0.07); \node[above right, font=\small] at (\x,1) {$V_b$};
   }
-  \node[below] at (1.5,0) {0 V};
-  \node[left] at (0,1.5) {0 V};
-  \node[right] at (3,1.5) {0 V};
+  \node[below] at (1.5,0) {\SI{0}{V}};
+  \node[left] at (0,1.5) {\SI{0}{V}};
+  \node[right] at (3,1.5) {\SI{0}{V}};
 \end{tikzpicture}
 \caption{The $3\times3$ grid of the worked example.}
 \end{figure}
@@ -446,7 +446,7 @@ f(x_0) = \frac1I\int_{-x_0}^{x_0}\frac I\pi\frac{h}{h^2+x^2}\,\dd x = \frac2\pi\
 \end{equation}
 For $x_0\to\infty$, $f\to1$: all the current returns in the plane. For $x_0 = 3h$, $f = 0.795$. On our board, with $h = \SI{1.6}{mm}$, 80\% of the current returns in a strip \SI{9.6}{mm} wide. On a four-layer board with $h = \SI{0.2}{mm}$ the strip is \SI{1.2}{mm} wide.
 
-\subsection{Why is it different at 1 kHz?}
+\subsection{Why is it different at \SI{1}{kHz}?}
 
 The current divides between all possible paths in the way that makes the total voltage drop equal. The impedance of a path has a resistance and an inductance. The resistance of the plane favours the \emph{shortest} path between the two ends, and a wide spread. The inductance favours the path with the \emph{smallest loop area}, directly below the trace.
 
@@ -474,18 +474,18 @@ Calculate both currents at the sensor. For the clock, equation~\eqref{eq:frac} g
 
 Engineer~A is concerned with the motor, and engineer~B with the clock. A gap helps against the motor current as long as no fast trace crosses it. One solid plane with separate \emph{areas} is sufficient for both currents. The motor driver is beside the power connector, the clock is beside the USB connector, and the sensor has its own area. This is the advice in Ott's article on mixed-signal boards.
 
-\textbf{In research.} Turner et al.\ (2020) measured the magnetic field above a working chip with a thin layer of diamond. Defects in the diamond emit light that depends on the magnetic field, and a camera records it. The image covers $3.7\times\SI{3.7}{mm}$ and shows details of about \SI{10}{\um}. The authors could recognise which circuits on the chip were active.
+\textbf{In research.} Turner et al (2020) measured the magnetic field above a working chip with a thin layer of diamond. Defects in the diamond emit light that depends on the magnetic field, and a camera records it. The image covers $3.7\times\SI{3.7}{mm}$ and shows details of about \SI{10}{\um}. The authors could recognise which circuits on the chip were active.
 
 \textbf{An open point.} Uniqueness works from the sources to the field: one distribution of current gives one field. In the other direction it is not general. For one thin layer of current, the field above the layer gives the current. For several layers, different currents can give the same field above the chip. An image of $\Bv$ needs additional knowledge about the chip before it becomes a map of the current.
 \end{withanswers}
 
 \subsection{Design task: placing the parts of a board}
 
-A board of $100\times\SI{60}{mm}$ carries a power connector, the motor driver (\SI{2}{A}), a processor with the \SI{30}{MHz} clock, a USB connector, and the sensor with its converter. \textbf{Place the parts and choose the planes} so that the motor current gives less than \SI{0.08}{mV} below the sensor, a tenth of one step of the converter, and at most \SI{1}{\percent} of the clock current returns below the sensor. Draw every return current in a second colour.
+A board of $100\times\SI{60}{mm}$ carries a power connector, the motor driver (\SI{2}{A}), a processor with the \SI{30}{MHz} clock, a USB connector and the sensor with its converter. \textbf{Place the parts and choose the planes} so that the motor current gives less than \SI{0.08}{mV} below the sensor, a tenth of one step of the converter, and at most \SI{1}{\percent} of the clock current returns below the sensor. Draw every return current in a second colour.
 
 \begin{withanswers}
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}Z{1.2}lZ{0.8}@{}}
 \toprule
 Design & At the sensor & Disadvantage \\
 \midrule
@@ -495,7 +495,7 @@ The same, with the plane \SI{0.2}{mm} below the traces & \SI{0.02}{mV} & four la
 A gap, with a bridge at the converter & near zero & no trace may cross \\
 Motor driver on a board of its own & zero & one more cable \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \textbf{The first two values.} A sensor area of \SI{20}{mm} on a plane \SI{60}{mm} wide is one third of a square, which gives $\SI{2}{A}\times\SI{0.5}{m\ohm}/3 = \SI{0.33}{mV}$. When the driver is \SI{20}{mm} from the power connector, the current spreads round these two points like the field of two charges. The voltage along \SI{20}{mm} at a distance $r = \SI{60}{mm}$ is about
@@ -524,7 +524,7 @@ Motor driver on a board of its own & zero & one more cable \\
 
 \reflect{The image is not a real current. Why is the result correct?}{The uniqueness theorem allows us to place any charges and currents outside the region of interest, as long as the equation and the boundary values inside it are correct. After every use of images, check in which region the result is valid. Here it is valid above the plane only.}
 
-\reflect{A clock trace crosses a gap in the ground plane that is only 1 mm wide. Does the width matter?}{The width of the gap has little effect. The \emph{length} of the gap decides how far the return current must travel. Compare this with the slot in the wall of the enclosure in Lecture~6, where the length also decides.}
+\reflect{A clock trace crosses a gap in the ground plane that is only \SI{1}{mm} wide. Does the width matter?}{The width of the gap has little effect. The \emph{length} of the gap decides how far the return current must travel. Compare this with the slot in the wall of the enclosure in Lecture~6, where the length also decides.}
 
 \reflect{When is a numerical solution sufficient, and when is a formula better?}{A grid gives numbers for one geometry. A formula such as~\eqref{eq:frac} shows that only the ratio $x_0/h$ counts. Use a formula to choose a design and a solver to check it. Always test a solver on a case with a known answer first, such as the centre of the square channel.}
 
@@ -541,7 +541,7 @@ Motor driver on a board of its own & zero & one more cable \\
 \begin{modelans}
 \par\textbf{(a)} $E_t = 0$; $D_n = \rho_s$; $B_n = 0$; $H_t = J_s$ (as a vector, $\Jv_s = \uvec n\times\Hv$). \mks{1 each}
 \par\textbf{(b)} At $x = 0$: $J_s = I/\pi h = 0.015/(\pi\times0.4\times10^{-3}) = \SI{11.9}{A/m}$. \mks{2}
-\par\textbf{(c)} $\frac2\pi\arctan(x_0/h) = 0.9$ gives $x_0 = h\tan81^\circ = 6.31h = \SI{2.5}{mm}$. The strip is \SI{5.1}{mm} wide. \mks{2}
+\par\textbf{(c)} $\frac2\pi\arctan(x_0/h) = 0.9$ gives $x_0 = h\tan81\degr  = 6.31h = \SI{2.5}{mm}$. The strip is \SI{5.1}{mm} wide. \mks{2}
 \par\textbf{(d)} $1/[1+(x/h)^2] = 1/(1+25) = 1/26$, which is \SI{-28}{dB}. \mks{2}
 \examiner{In (c) the strip has two sides. The answer \SI{2.5}{mm} is only half of its width.}
 \end{modelans}
@@ -559,7 +559,7 @@ A long metal channel has a square cross-section with $a = b = \SI{4}{cm}$. Its l
 \par\textbf{(a)} There is no charge inside, so $\partial^2V/\partial x^2+\partial^2V/\partial y^2 = 0$. \mks{1}
 $V(0,y) = V(a,y) = V(x,0) = 0$ and $V(x,b) = \SI{12}{V}$. \mks{2}
 \par\textbf{(b)} The charges inside a region and the potential on its whole boundary determine one potential. \mks{2}
-Turn the problem by $90^\circ$ three times and add the four solutions. All walls are then at \SI{12}{V}, so by uniqueness the potential is \SI{12}{V} everywhere. \mks{2}
+Turn the problem by $90\degr$ three times and add the four solutions. All walls are then at \SI{12}{V}, so by uniqueness the potential is \SI{12}{V} everywhere. \mks{2}
 The centre has the same value in each of the four problems, so it is $12/4 = \SI{3}{V}$. \mks{1}
 \par\textbf{(c)} $V(x\pm\Delta) = V\pm\Delta V_x+\frac{\Delta^2}2V_{xx}\pm\frac{\Delta^3}6V_{xxx}+\dots$ \mks{2}
 The sum gives $V_{xx}\approx[V(x+\Delta)-2V+V(x-\Delta)]/\Delta^2$, and the same in $y$. \mks{2}
@@ -583,28 +583,28 @@ The full voltage is across a very small gap between the lid and the walls there,
 
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~B.3 and B.7 (boundary conditions, images), 7.6.1 and 7.8, and 11.2.4--11.2.5 (return paths on boards).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~10.6 and 16.1--16.3.
-  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~10.6.
-  \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~3 (Laplace's equation, uniqueness, images, separation of variables) covers most of this lecture.
-  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~4.8--4.10 and 5.6 (boundary conditions, images).
-  \item M.~N.~O.~Sadiku, \emph{Numerical Techniques in Electromagnetics}, CRC Press: Chapter~3 (finite differences) for the numerical methods.
+  \item CR~Paul, RC~Scully and MA~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd edition, Wiley, 2023 (course textbook): Sections~B.3 and B.7 (boundary conditions, images), 7.6.1 and 7.8, and 11.2.4--11.2.5 (return paths on boards).
+  \item HW~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~10.6 and 16.1--16.3.
+  \item L~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~10.6.
+  \item DJ~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~3 (Laplace's equation, uniqueness, images, separation of variables) covers most of this lecture.
+  \item FT~Ulaby and U~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Sections~4.8--4.10 and 5.6 (boundary conditions, images).
+  \item MNO~Sadiku, \emph{Numerical Techniques in Electromagnetics}, CRC Press: Chapter~3 (finite differences) for the numerical methods.
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}
-  \item M.~J.~Turner et al., ``Magnetic field fingerprinting of integrated-circuit activity with a quantum diamond microscope'', \emph{Physical Review Applied} \textbf{14}, 014097 (2020), \\ doi:10.1103/PhysRevApplied.14.014097.
-  \item H.~W.~Ott, ``Partitioning and layout of a mixed-signal PCB'', \emph{Printed Circuit Design} (2001).
+  \item MJ~Turner et al, ``Magnetic field fingerprinting of integrated-circuit activity with a quantum diamond microscope'', \emph{Physical Review Applied} \textbf{14}, 014097 (2020), \\ doi:10.1103/PhysRevApplied.14.014097.
+  \item HW~Ott, ``Partitioning and layout of a mixed-signal PCB'', \emph{Printed Circuit Design} (2001).
   \item Texas Instruments, ``Grounding in mixed-signal systems demystified, Part~2'', article SLYT512 (2013).
 \end{itemize}
 
 \begin{problems}
   \item The plane $z = 0$ separates air ($z>0$) from a dielectric with $\eps_r = 4$ ($z<0$). In the air, $\Ev_1 = 2\uvec x - 3\uvec y + 5\uvec z$\,\si{V/m}. Find $\Ev_2$, $\Dv_2$ and the angles both fields make with the normal, assuming no surface charge.
-  \ans{$\Ev_2 = 2\uvec x - 3\uvec y + 1.25\uvec z$; $\theta_1 = 35.8^\circ$, $\theta_2 = 70.9^\circ$.}
+  \ans{$\Ev_2 = 2\uvec x - 3\uvec y + 1.25\uvec z$; $\theta_1 = 35.8\degr$, $\theta_2 = 70.9\degr$.}
   \item A point charge $q$ is \SI{1}{cm} above a grounded plane. Find the force on it, and the surface charge density on the plane directly beneath it.
   \ans{$F = q^2/(16\pi\eps_0h^2)$ towards the plane; $\rho_s = -q/(2\pi h^2)$.}
   \item Two parallel wires of radius $a$ are separated by $d$ (centre to centre) in air. Using the result for a wire above a plane, show that their capacitance per unit length is $C' = \pi\eps/\cosh^{-1}(d/2a)$. Evaluate it for $a = \SI{0.25}{mm}$, $d = \SI{2}{mm}$.
   \ans{\SI{13.5}{pF/m}.}
-  \item Find the fraction of the return current flowing within $\pm2$~mm of the centreline beneath a trace at height \SI{0.2}{mm}. Repeat the calculation for \SI{1}{mm}.
+  \item Find the fraction of the return current flowing within $\pm\SI{2}{mm}$ of the centreline beneath a trace at height \SI{0.2}{mm}. Repeat the calculation for \SI{1}{mm}.
   \ans{$\tfrac{2}{\pi}\arctan(10) = 94\%$; $\tfrac{2}{\pi}\arctan 2 = 70\%$.}
   \item (Optional) For the channel with $a = b$, evaluate the first two non-zero terms of~\eqref{eq:trough} at the centre and compare with the exact value $V_0/4$.
   \ans{First term $0.2537V_0$; first two $0.2499V_0$.}
@@ -613,20 +613,20 @@ The full voltage is across a very small gap between the lid and the walls there,
 
 \begin{solutions}
 
-\sol{1}{Paul et al.\ App.~B, \S B.3}
+\sol{1}{Paul et al Appendix~B, \S B.3}
 The normal is $\uvec z$. The tangential components do not change: $E_{2x} = 2$, $E_{2y} = -3$. Without surface charge $D_n$ does not change: $E_{2z} = (1/4)\times5 = 1.25$. So $\Ev_2 = 2\uvec x-3\uvec y+1.25\uvec z$\,\si{V/m} and $\Dv_2 = 4\eps_0\Ev_2 = \eps_0(8\uvec x-12\uvec y+5\uvec z)$.
-The tangential magnitude is $\sqrt{2^2+3^2} = 3.61$, so $\theta_1 = \arctan(3.61/5) = 35.8^\circ$ and $\theta_2 = \arctan(3.61/1.25) = 70.9^\circ$. Check: $\tan\theta_2/\tan\theta_1 = 4 = \eps_{r2}/\eps_{r1}$. The normal component $D_n = 5\eps_0$ is the same on both sides.
+The tangential magnitude is $\sqrt{2^2+3^2} = 3.61$, so $\theta_1 = \arctan(3.61/5) = 35.8\degr$ and $\theta_2 = \arctan(3.61/1.25) = 70.9\degr$. Check: $\tan\theta_2/\tan\theta_1 = 4 = \eps_{r2}/\eps_{r1}$. The normal component $D_n = 5\eps_0$ is the same on both sides.
 
-\sol{2}{Paul et al.\ App.~B, \S B.7}
+\sol{2}{Paul et al Appendix~B, \S B.7}
 The field of the plane at the position of $q$ is the field of the image $-q$ at the distance $2h$. The force is $F = q^2/[4\pi\eps_0(2h)^2] = q^2/16\pi\eps_0h^2$, towards the plane. With $x = y = 0$ in the formula for the surface charge, $\rho_s = -qh/2\pi h^3 = -q/2\pi h^2$. For \SI{1}{cm} this is $-q/(\SI{6.28e-4}{m^2})$: the charge is spread over an area of a few square centimetres.
 
-\sol{3}{Paul et al.\ Ch.~4}
+\sol{3}{Paul et al Chapter~4}
 Let the wires have the potentials $+V/2$ and $-V/2$. The plane half-way between them is at zero potential, so a metal plane can be placed there without changing the field. Each half is a wire at height $h = d/2$ above a plane, with $C'_\text{half} = 2\pi\eps/\cosh^{-1}(d/2a)$. The two halves are in series, so $C' = C'_\text{half}/2 = \pi\eps/\cosh^{-1}(d/2a)$. For $d/2a = 4$, $\cosh^{-1}4 = 2.063$ and $C' = \pi(8.854\times10^{-12})/2.063 = \SI{13.5}{pF/m}$.
 
-\sol{4}{Paul et al.\ App.~B, \S B.7; Ott \S10.6}
+\sol{4}{Paul et al Appendix~B, \S B.7; Ott \S10.6}
 Use~\eqref{eq:frac} with $x_0 = \SI{2}{mm}$. For $h = \SI{0.2}{mm}$, $\frac2\pi\arctan10 = 94\%$. For $h = \SI{1}{mm}$, $\frac2\pi\arctan2 = 70\%$. The lower trace keeps its return current away from its neighbours. This is why boards with thin dielectric layers have less crosstalk.
 
-\sol{5}{Paul et al.\ App.~B}
+\sol{5}{Paul et al Appendix~B}
 At the centre $x = y = a/2$. For $n = 1$: $\frac4\pi\sin\frac\pi2\,\frac{\sinh(\pi/2)}{\sinh\pi} = 1.2732\times0.19927 = 0.2537$. For $n = 3$: $\frac4{3\pi}\sin\frac{3\pi}2\,\frac{\sinh(3\pi/2)}{\sinh3\pi} = -0.4244\times0.00898 = -0.0038$. The sum is $0.2499$. One term has an error of 1.5\%, two terms of 0.04\%.
 
 \sol{6}{Sevgi \S10.6}

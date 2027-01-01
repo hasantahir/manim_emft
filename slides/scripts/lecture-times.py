@@ -23,6 +23,9 @@ for n in range(1, 11):
     for front, body in slides:
         m, title = CLOCK.search(body), re.search(r"(?m)^# (.*)$", body)
         name = title.group(1) if title else "Next lecture, and questions"
+        # Gauss' law, as in the University language guide (handouts/README.md, "Brand rules")
+        name = re.sub(r"\b(Gauss|Stokes)['’]s", r"\1'", name)
+        name = re.sub(r"(\d) (dB|[kMG]?Hz|[mc]?m|m?V|m?A)\b", r"\1\\,\2", name)  # the same space as \SI, without a line break
         if re.search(r"(?m)^layout: section", front):
             rows.append(rf"\multicolumn{{2}}{{@{{}}l}}{{\bfseries Part {re.search(r'part: (.)', front).group(1)}: {name}}}\\")
         if not m:
