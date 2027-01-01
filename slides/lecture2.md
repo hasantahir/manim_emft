@@ -10,7 +10,7 @@ text: large
 parts: ["Gauss's laws", "Induction between cables", "Displacement current"]
 topics:
   - ["Gauss's laws for the electric and the magnetic field", "shielding of electric and magnetic fields"]
-  - ["magnetic field of a straight wire", "Faraday's law", "mutual inductance of two parallel leads", "design of a quieter sensor lead", "twisted pair"]
+  - ["magnetic field of a straight wire", "Faraday's law", "mutual inductance of two parallel leads", "design of the sensor lead", "twisted pair"]
   - ["Ampère's law for a charging capacitor", "the source of the magnetic field in the gap"]
 board: "the magnetic field of a wire, and the mutual inductance of two leads."
 highlighter: shiki
@@ -42,7 +42,7 @@ chrome: false
 OUTLINE (50 minutes). The example of this lecture is the voltage that the motor lead induces in the sensor lead.
 - 0:00 to 0:04  Learning outcomes, outline and introduction.
 - 0:04 to 0:07  Part 1, Gauss's laws: Gauss's laws for the electric and the magnetic field; shielding of electric and magnetic fields.
-- 0:07 to 0:39  Part 2, Induction between cables: Magnetic field of a straight wire; Faraday's law; mutual inductance of two parallel leads; design of a quieter sensor lead; twisted pair.
+- 0:07 to 0:39  Part 2, Induction between cables: Magnetic field of a straight wire; Faraday's law; mutual inductance of two parallel leads; design of the sensor lead; twisted pair.
 - 0:39 to 0:49  Part 3, Displacement current: Ampère's law for a charging capacitor; the source of the magnetic field in the gap.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the magnetic field of a wire, and the mutual inductance of two leads. The sheet "Board notes" has the lines to write.
@@ -482,7 +482,7 @@ class: task
 
 <div class="task-note">Design, in pairs, 4 minutes</div>
 
-# Design task: a quieter sensor lead
+# Design task: a lower voltage in the sensor lead
 
 <div class="grid grid-cols-[1.12fr_1fr] gap-11 mt-4 items-start">
 <div text-lg>
@@ -510,7 +510,7 @@ $\ell = 1.5\ \text{m}$, $w = 1\ \text{cm}$, $d = 5\ \text{cm}$, and $20\ \text{A
 
 <div class="mt-6">
 
-**Three ways to begin:** change one quantity in the formula, add a second field that cancels the first, or remove the loop.
+**Ways to begin:** change one quantity in the formula, add a second field that cancels the first, or remove the loop.
 
 </div>
 </div>
@@ -584,7 +584,7 @@ clicks: 1
 <Live2 name="twist" :step="$clicks" :height="350" alt="The sensor lead beside the motor lead, in its magnetic field. Without a twist the whole loop adds one voltage. When the two wires are twisted, neighbouring half-turns have voltages of opposite sign, and their sum is zero." />
 <div>
 
-Neighbouring half-turns see the flux in **opposite directions**.
+The flux passes through neighbouring half-turns in **opposite directions**.
 
 <div v-click="1" class="dcheck mt-5">
 
@@ -1041,11 +1041,11 @@ class: exam
 
 <div class="task-note">Exam practice, Section B, 10 marks</div>
 
-# Review question: inductance
+# Review question: mutual inductance
 
 <div class="try mt-3" text-base>
 
-An actuator cable switches $15\ \text{A}$ in $0.3\ \mu\text{s}$ and runs $\ell = 1.0\ \text{m}$ parallel to a sensor loop of width $w = 1\ \text{cm}$ at spacing $d = 4\ \text{cm}$. Its return current is far away. **(a)** Derive $M$ by integrating $B_\phi(r)$ across the loop. *(5 marks)* **(b)** Find $|v_{\text{ind}}|$ and state the error of the uniform-field approximation $B(d)A$. *(5 marks)*
+The current of a motor cable changes by $15\ \text{A}$ in $0.3\ \mu\text{s}$. The cable is parallel to a sensor loop of length $\ell = 1.0\ \text{m}$ and width $w = 1\ \text{cm}$ at the distance $d = 4\ \text{cm}$. The return current of the motor is far away. **(a)** Derive $M$ by integrating $B_\phi(r)$ across the loop. *(5 marks)* **(b)** Find $|v_{\text{ind}}|$ and the error of the approximation $B(d)A$, which assumes a uniform field. *(5 marks)*
 
 </div>
 
@@ -1070,13 +1070,13 @@ $$|v_{\text{ind}}| = M\left|\frac{dI}{dt}\right| = (44.6\times 10^{-9})\frac{15}
 </div>
 <div class="dwhy">
 
-**(b) Faraday's law:** $dI/dt = 50\ \text{A}/\mu\text{s}$ induces over $2\ \text{V}$ *(3 marks)*
+**(b) Faraday's law:** $dI/dt = 50\ \text{A}/\mu\text{s}$ induces more than $2\ \text{V}$ *(3 marks)*
 
 </div>
 </div>
 <div v-click="3" class="dcheck">
 
-**Uniform-field comparison:** $M_{\text{approx}} = \dfrac{\mu_0\ell w}{2\pi d} = 50.0\ \text{nH}$, too large by **$12\%$** because $B_\phi$ weakens across the loop *(2 marks)*. Write the limits $d$ and $d+w$ in the same unit.
+**With a uniform field:** $M_{\text{approx}} = \dfrac{\mu_0\ell w}{2\pi d} = 50.0\ \text{nH}$, too large by **$12\%$** because $B_\phi$ is weaker at the far side of the loop *(2 marks)*. Write the limits $d$ and $d+w$ in the same unit.
 
 </div>
 </div>

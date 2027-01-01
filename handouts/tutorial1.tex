@@ -1,32 +1,32 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Tutorial 1}{Waves and Shields}{Worked solutions for Lectures 4 to 6}
+\handouttitle{Tutorial 1}{Waves and shields}{Worked solutions for Lectures 4 to 6}
 
 \begin{outcomes}
-  \item Compute the impedance, phase constant, velocity and wavelength of a plane wave in a lossless dielectric, and write the wave in phasor and time-domain form for either direction of travel.
-  \item Classify a medium by its loss tangent and use the matching approximation for $\alpha$, $\beta$ and $\eta$.
+  \item Calculate the impedance, phase constant, velocity and wavelength of a plane wave in a lossless dielectric, and write the wave in phasor and time-domain form for either direction of travel.
+  \item Calculate the loss tangent of a medium and choose the correct approximation for $\alpha$, $\beta$ and $\eta$.
   \item Find reflection and transmission coefficients at a boundary and the fraction of power transmitted.
-  \item Estimate the shielding effectiveness of a solid wall and of an aperture, and explain why apertures set the limit.
+  \item Estimate the shielding effectiveness of a solid wall and of an aperture, and explain why the openings limit the shielding.
 \end{outcomes}
 
-\noindent These are the nine problems worked in the tutorial, with full solutions, followed by further practice. Try each problem before reading its solution: the point of a tutorial is the attempt, and the solution is most useful as a check. Each solution states the method first, then the numbers, then what the result means.
+\noindent This handout contains the nine problems of the tutorial with full solutions, and further problems for practice. Try each problem before you read its solution, and use the solution to check your work.
 
 \handouttoc
 
 %======================================================================
-\section{The toolkit}
+\section{Equations}
 
 \begin{keyresult}[Results used in this tutorial]
 \textbf{Lossless medium} ($\sigma = 0$):
 \[
 \beta = \omega\sqrt{\mu\eps},\quad u_p = \frac{\omega}{\beta} = \frac{c}{\sqrt{\mu_r\eps_r}},\quad \lambda = \frac{2\pi}{\beta},\quad \eta = \sqrt{\frac{\mu}{\eps}} = \frac{120\pi}{\sqrt{\eps_r}}\ \si{\ohm}\ (\mu_r = 1).
 \]
-\textbf{Classification} by the loss tangent $\tan\theta = \sigma/\omega\eps$: below $0.01$ a good dielectric, above $100$ a good conductor, in between a quasi-conductor.\\[3pt]
+\textbf{Classification} by the loss tangent $\tan\theta = \sigma/\omega\eps$: below $0.01$ a good dielectric, above $100$ a good conductor, in between a general lossy medium.\\[3pt]
 \textbf{Good conductor}:
 \[
-\alpha = \beta = \frac1\delta = \sqrt{\pi f\mu\sigma},\qquad \eta = (1+\je)\sqrt{\frac{\omega\mu}{2\sigma}} = \sqrt{\frac{\omega\mu}{\sigma}}\,\angle45^\circ .
+\alpha = \beta = \frac1\delta = \sqrt{\pi f\mu\sigma},\qquad \eta = (1+\je)\sqrt{\frac{\omega\mu}{2\sigma}} = \sqrt{\frac{\omega\mu}{\sigma}}\,\angle45\degr  .
 \]
 \textbf{Normal incidence}: $\Gamma = \dfrac{\eta_2 - \eta_1}{\eta_2 + \eta_1}$, $\tau = 1 + \Gamma$, fraction of power transmitted $1 - |\Gamma|^2$ (lossless medium~1).\\[3pt]
 \textbf{Shielding}: $SE = R + A + B$, $R = 20\log_{10}\dfrac{|Z_w|}{4|\eta_s|}$, $A = 8.686\,\dfrac{t}{\delta}$, and for a slot of length $l$, $SE_\text{slot}\approx 20\log_{10}\dfrac{\lambda}{2l}$.
@@ -56,7 +56,7 @@ Write the phasor and time-domain forms of $\vec{E}$ and $\vec{H}$ for a \SI{1}{G
 \[
 \tilde E_x = E_m^+\e^{-\je72.55z}\ \si{V/m}, \qquad \tilde H_y = \frac{E_m^+}{109}\e^{-\je72.55z}\ \si{A/m}.
 \]
-To recover the time domain, multiply by $\e^{\je\omega t}$ and take the real part, with $\omega = 2\pi\times10^9 = \SI{6.28e9}{rad/s}$:
+For the time-domain form, multiply by $\e^{\je\omega t}$ and take the real part, with $\omega = 2\pi\times10^9 = \SI{6.28e9}{rad/s}$:
 \[
 E_x = E_m^+\cos(6.28\times10^9\,t - 72.55z)\ \si{V/m}, \qquad H_y = \frac{E_m^+}{109}\cos(6.28\times10^9\,t - 72.55z)\ \si{A/m}.
 \]
@@ -82,22 +82,22 @@ E_x = E_m^-\cos(3.14\times10^6\,t + 1.52\times10^{-2}z),\qquad H_y = -\frac{E_m^
   \begin{scope}[xshift=0cm]
     \draw[ink!50, ->] (-0.2,0) -- (5.6,0) node[right, lbl] {$z$};
     \draw[ink!50, ->] (0,0) -- (0,1.5) node[above, lbl] {$x$};
-    \draw[ink!50, ->] (0,0) -- (0.75,0.75) node[above right, lbl, inner sep=1pt] {$y$};
+    \draw[ink!50, ->] (0,0) -- (-0.75,-0.75) node[below left, lbl, inner sep=1pt] {$y$};
     \draw[efield, very thick, domain=0:5.2, samples=80] plot (\x, {1.1*cos(deg(1.2*\x))});
-    \draw[hfield, very thick, domain=0:5.2, samples=80] plot ({\x + 1*0.55*cos(deg(1.2*\x))}, {1*0.55*cos(deg(1.2*\x))});
+    \draw[hfield, very thick, domain=0:5.2, samples=80] plot ({\x - 0.55*cos(deg(1.2*\x))}, {-0.55*cos(deg(1.2*\x))});
     \node[lbl, text=efield] at (2.62,1.35) {$\vec{E}$};
-    \node[lbl, text=hfield] at ({2.62+1*0.75},{1*0.62}) {$\vec{H}$};
+    \node[lbl, text=hfield] at (3.35,0.75) {$\vec{H}$};
     \draw[power, ->, very thick] (1.7999999999999998,-1.35) -- ++(1.2,0) node[lbl, text=power, anchor=west] {$\vec{S} = \vec{E}\times\vec{H}$};
     \node[lbl, anchor=south, font=\bfseries\small] at (2.6,1.75) {Forward wave ($+z$)};
   \end{scope}
   \begin{scope}[xshift=7.4cm]
     \draw[ink!50, ->] (-0.2,0) -- (5.6,0) node[right, lbl] {$z$};
     \draw[ink!50, ->] (0,0) -- (0,1.5) node[above, lbl] {$x$};
-    \draw[ink!50, ->] (0,0) -- (0.75,0.75) node[above right, lbl, inner sep=1pt] {$y$};
+    \draw[ink!50, ->] (0,0) -- (-0.75,-0.75) node[below left, lbl, inner sep=1pt] {$y$};
     \draw[efield, very thick, domain=0:5.2, samples=80] plot (\x, {1.1*cos(deg(1.2*\x))});
-    \draw[hfield, very thick, domain=0:5.2, samples=80] plot ({\x + -1*0.55*cos(deg(1.2*\x))}, {-1*0.55*cos(deg(1.2*\x))});
+    \draw[hfield, very thick, domain=0:5.2, samples=80] plot ({\x + 0.55*cos(deg(1.2*\x))}, {0.55*cos(deg(1.2*\x))});
     \node[lbl, text=efield] at (2.62,1.35) {$\vec{E}$};
-    \node[lbl, text=hfield] at ({2.62+-1*0.75},{-1*0.62}) {$\vec{H}$};
+    \node[lbl, text=hfield] at (1.55,-0.75) {$\vec{H}$};
     \draw[power, ->, very thick] (3.0,-1.35) -- ++(-1.2,0) node[lbl, text=power, anchor=east] {$\vec{S} = \vec{E}\times\vec{H}$};
     \node[lbl, anchor=south, font=\bfseries\small] at (2.6,1.75) {Backward wave ($-z$)};
   \end{scope}
@@ -107,29 +107,29 @@ E_x = E_m^-\cos(3.14\times10^6\,t + 1.52\times10^{-2}z),\qquad H_y = -\frac{E_m^
 \end{figure}
 
 \begin{pitfall}
-Forgetting the minus sign on $H_y$ for a backward wave is the most common error in this topic. Always finish by checking that $\vec{E}\times\vec{H}$ points along the direction of travel.
+The minus sign of $H_y$ for a backward wave is easily forgotten. At the end, check that $\vec{E}\times\vec{H}$ points along the direction of travel.
 \end{pitfall}
 
 %======================================================================
 \section{Lossy media}
 
 \begin{example}{Copper and seawater at \SI{1}{MHz}}
-Find the intrinsic impedance, the velocity of propagation and the wavelength at \SI{1}{MHz} in (a) copper ($\sigma = \SI{5.8e7}{S/m}$, $\eps_r = 1$) and (b) seawater ($\sigma = \SI{4}{S/m}$, $\eps_r = 81$). Classify each medium first.
-\solution \emph{Classify.} $\omega\eps_0 = 2\pi\times10^6\times8.854\times10^{-12} = \SI{5.56e-5}{S/m}$. Copper: $\sigma/\omega\eps \approx 10^{12}$. Seawater: $\sigma/\omega\eps = 4/(81\times5.56\times10^{-5}) \approx 890$. Both exceed 100, so both are good conductors and the good-conductor formulas apply.
+Find the intrinsic impedance, the velocity of propagation and the wavelength at \SI{1}{MHz} in (a) copper ($\sigma = \SI{5.8e7}{S/m}$, $\eps_r = 1$) and (b) seawater ($\sigma = \SI{4}{S/m}$, $\eps_r = 81$). Calculate the loss tangent of each medium first.
+\solution \emph{Loss tangent.} $\omega\eps_0 = 2\pi\times10^6\times8.854\times10^{-12} = \SI{5.56e-5}{S/m}$. Copper: $\sigma/\omega\eps \approx 10^{12}$. Seawater: $\sigma/\omega\eps = 4/(81\times5.56\times10^{-5}) \approx 890$. Both exceed 100, so both are good conductors and the good-conductor formulas apply.
 
 (a) Copper: $\alpha = \beta = \sqrt{\pi f\mu_0\sigma} = \sqrt{\pi\times10^6\times4\pi\times10^{-7}\times5.8\times10^7} = \SI{1.51e4}{m^{-1}}$.
 \begin{align*}
-|\eta| &= \sqrt{\frac{\omega\mu_0}{\sigma}} = \SI{3.69e-4}{\ohm}, & \eta &= 3.69\times10^{-4}\angle45^\circ\,\si{\ohm},\\
+|\eta| &= \sqrt{\frac{\omega\mu_0}{\sigma}} = \SI{3.69e-4}{\ohm}, & \eta &= 3.69\times10^{-4}\angle45\degr \,\si{\ohm},\\
 u_p &= \frac{\omega}{\beta} = \SI{415}{m/s}, & \lambda &= \frac{2\pi}{\beta} = \SI{0.415}{mm}.
 \end{align*}
 (b) Seawater: $\beta = \SI{3.97}{m^{-1}}$, so
 \[
-\eta = 1.40\angle45^\circ\,\si{\ohm},\quad u_p = \SI{1.58e6}{m/s},\quad \lambda = \SI{1.58}{m}.
+\eta = 1.40\angle45\degr \,\si{\ohm},\quad u_p = \SI{1.58e6}{m/s},\quad \lambda = \SI{1.58}{m}.
 \]
-In air the same wave travels at \SI{3e8}{m/s} with a \SI{300}{m} wavelength. Inside a conductor it crawls, and its wavelength shrinks in proportion.
+In air the same wave travels at \SI{3e8}{m/s} with a \SI{300}{m} wavelength. Inside a conductor the speed and the wavelength are much smaller.
 \end{example}
 
-\begin{example}{Is \SI{1}{mm} of aluminium thick?}
+\begin{example}{Aluminium wall at three frequencies}
 An enclosure wall is \SI{1}{mm} of aluminium ($\sigma = \SI{3.82e7}{S/m}$, $\mu_r = 1$). Find the skin depth and the absorption loss $A$ at \SI{50}{Hz}, \SI{1}{kHz} and \SI{1}{MHz}.
 \solution $\delta = 1/\sqrt{\pi f\mu_0\sigma} = \SI{81.5}{mm}/\sqrt{f/\si{Hz}}$ for this aluminium. Then $A = 8.686\,t/\delta$:
 \begin{center}
@@ -143,37 +143,37 @@ $f$ & $\delta$ & $t/\delta$ & $A$ (dB) \\
 \bottomrule
 \end{tabular}
 \end{center}
-The same wall is transparent to mains-frequency fields and nearly opaque at \SI{1}{MHz}. ``Thick'' only means something in skin depths. (At \SI{50}{Hz}, with $t < \delta$, the formula for $A$ is only indicative, and the multiple-reflection term $B$ is large and negative.)
+The same wall has almost no effect on a field at \SI{50}{Hz}, and it attenuates a field at \SI{1}{MHz} by more than \SI{100}{dB}. The attenuation depends on the thickness in skin depths. (At \SI{50}{Hz}, with $t < \delta$, $A$ alone does not describe the wall, because the term $B$ for multiple reflections is large and negative.)
 \end{example}
 
 \begin{example}{Water at \SI{3}{GHz}}
-Distilled water at \SI{3}{GHz} has $\eps_r = 76.7$ and $\tan\theta = 0.157$. (a) Classify it. (b) Estimate $\alpha$ using $\alpha\approx\frac12\beta\tan\theta$. (c) Over what distance does the field fall to $1/e$, and how many dB per centimetre is that?
-\solution (a) $0.01 < 0.157 < 100$: a quasi-conductor, though still close to the dielectric end.
+Distilled water at \SI{3}{GHz} has $\eps_r = 76.7$ and $\tan\theta = 0.157$. (a) Is it a dielectric, a conductor or a general lossy medium? (b) Estimate $\alpha$ using $\alpha\approx\frac12\beta\tan\theta$. (c) Over what distance does the field fall to $1/e$, and how many dB per centimetre is that?
+\solution (a) $0.01 < 0.157 < 100$: a general lossy medium, with a loss tangent close to that of a dielectric.
 
 (b) $\beta \approx \omega\sqrt{\mu_0\eps} = 62.8\times\sqrt{76.7} = \SI{551}{rad/m}$, so $\alpha \approx \frac12(551)(0.157) = \SI{43}{Np/m}$. The exact formula gives \SI{43.1}{Np/m}: the estimate is within 0.5\%.
 
 (c) $1/\alpha = \SI{2.3}{cm}$, and $8.686\,\alpha = \SI{375}{dB/m} = \SI{3.7}{dB/cm}$.
 
-This is why a microwave oven, at the nearby frequency of \SI{2.45}{GHz}, heats the outer few centimetres of food and relies on conduction for the rest.
+A microwave oven works at \SI{2.45}{GHz}. It therefore heats the outer few centimetres of food, and the inside is heated by conduction.
 \end{example}
 
 %======================================================================
 \section{Reflection}
 
 \begin{example}{A \SI{1}{MHz} wave on seawater}
-A \SI{1}{MHz} plane wave in air strikes a calm sea at normal incidence. Using $\eta_\text{sea} = 1.40\angle45^\circ\,\si{\ohm}$ from Problem~4, find $\Gamma$, $\tau$ and the fraction of the incident power that enters the sea.
+A \SI{1}{MHz} plane wave in air arrives at a calm sea at normal incidence. Using $\eta_\text{sea} = 1.40\angle45\degr \,\si{\ohm}$ from Problem~4, find $\Gamma$, $\tau$ and the fraction of the incident power that enters the sea.
 \solution $\eta_\text{sea} = 0.99 + \je0.99\,\si{\ohm}$, so
 \begin{align*}
-\Gamma &= \frac{\eta_\text{sea} - 377}{\eta_\text{sea} + 377} = \frac{-376.0 + \je0.99}{378.0 + \je0.99} = 0.995\angle179.7^\circ,\\
-\tau &= 1 + \Gamma = \frac{2\eta_\text{sea}}{\eta_\text{sea} + 377} \approx 7.4\times10^{-3}\angle45^\circ .
+\Gamma &= \frac{\eta_\text{sea} - 377}{\eta_\text{sea} + 377} = \frac{-376.0 + \je0.99}{378.0 + \je0.99} = 0.995\angle179.7\degr ,\\
+\tau &= 1 + \Gamma = \frac{2\eta_\text{sea}}{\eta_\text{sea} + 377} \approx 7.4\times10^{-3}\angle45\degr  .
 \end{align*}
 The power entering is $1 - |\Gamma|^2 = 1 - 0.995^2 \approx 1\%$. (Medium~1 is lossless, so $1 - |\Gamma|^2$ is the transmitted fraction even though medium~2 is lossy.)
 
-The surface behaves almost like a short circuit: total reflection with the electric field reversed. The same algebra, $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, describes a near short circuit at the end of a transmission line in Labs~2 and~3.
+Almost the whole wave is reflected, and the electric field changes its sign. The same equation, $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, describes a transmission line with a very small load impedance in Laboratories~2 and~3.
 \end{example}
 
 \begin{inpractice}[Why submarines use very low frequencies]
-The 1\% that enters is then attenuated at $8.686/\delta$ dB per metre. At \SI{1}{MHz}, $\delta = \SI{0.25}{m}$, so the field falls by \SI{35}{dB} per metre of depth. At \SI{10}{kHz} the skin depth is \SI{2.5}{m}, which is why communication with submerged vessels uses VLF and ELF transmitters with antennas kilometres long.
+The 1\% that enters is then attenuated at $8.686/\delta$ dB per metre. At \SI{1}{MHz}, $\delta = \SI{0.25}{m}$, so the field falls by \SI{35}{dB} per metre of depth. At \SI{10}{kHz} the skin depth is \SI{2.5}{m}, so radio links to submarines use frequencies of some tens of kilohertz and below. Their antennas are kilometres long.
 \end{inpractice}
 
 %======================================================================
@@ -186,18 +186,18 @@ For the \SI{1}{mm} aluminium wall of Problem~5, at \SI{1}{MHz} and with a plane 
 |\eta_s| &= \sqrt{\frac{\omega\mu_0}{\sigma}} = \sqrt{\frac{2\pi\times10^6\times4\pi\times10^{-7}}{3.82\times10^7}} = \SI{4.55e-4}{\ohm},\\
 R &= 20\log_{10}\frac{377}{4\times4.55\times10^{-4}} = \SI{106}{dB}.
 \end{align*}
-From Problem~5, $A = \SI{107}{dB}$. With $A\gg\SI{10}{dB}$ the multiple-reflection term is negligible, $B\approx0$. So $SE \approx 106 + 107 = \SI{213}{dB}$: far beyond the dynamic range of any instrument. On paper the wall is perfect.
+From Problem~5, $A = \SI{107}{dB}$. With $A\gg\SI{10}{dB}$ the term for multiple reflections is negligible, $B\approx0$. So $SE \approx 106 + 107 = \SI{213}{dB}$. This value is too high to be measured. It assumes a wall without openings.
 \end{example}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
 \begin{semilogxaxis}[emc, width=0.72\linewidth, height=5.4cm,
-  xlabel={Frequency $f$ (Hz)}, ylabel={Loss (dB)}, xmin=10, xmax=1e7, ymin=0, ymax=400,
-  legend pos=north west, legend style={font=\scriptsize}]
+  xlabel={frequency $f$ (Hz)}, ylabel={loss (dB)}, xmin=10, xmax=1e7, ymin=0, ymax=400,
+  legend style={draw=none, fill=white, font=\small, at={(0.03,0.98)}, anchor=north west}]
   \addplot[teal, very thick, domain=10:1e7, samples=80] {20*log10(377/(4*sqrt(2*pi*x*4*pi*1e-7/3.82e7)))};
   \addlegendentry{$R$ (plane wave)}
-  \addplot[gold!80!black, very thick, domain=10:1e7, samples=80] {8.686*1e-3*sqrt(pi*x*4*pi*1e-7*3.82e7)};
+  \addplot[power, very thick, domain=10:1e7, samples=80] {8.686*1e-3*sqrt(pi*x*4*pi*1e-7*3.82e7)};
   \addlegendentry{$A$ (\SI{1}{mm})}
   \addplot[ink, very thick, dashed, domain=10:1e7, samples=80] {20*log10(377/(4*sqrt(2*pi*x*4*pi*1e-7/3.82e7))) + 8.686*1e-3*sqrt(pi*x*4*pi*1e-7*3.82e7)};
   \addlegendentry{$R + A$}
@@ -208,26 +208,26 @@ From Problem~5, $A = \SI{107}{dB}$. With $A\gg\SI{10}{dB}$ the multiple-reflecti
 \label{fig:RA}
 \end{figure}
 
-\begin{example}{Now add the slot}
+\begin{example}{Enclosure with a ventilation slot}
 The enclosure has a \SI{10}{cm} ventilation slot. (a) Estimate the $SE$ of the slot at \SI{1}{GHz}. (b) How long may the slot be for \SI{20}{dB} at \SI{1}{GHz}? (c) Suggest how to keep the airflow.
 \solution (a) $\lambda = \SI{30}{cm}$: $SE \approx 20\log_{10}\dfrac{30}{2\times10} = \SI{3.5}{dB}$.
 
 (b) For \SI{20}{dB}, $\lambda/2l = 10$, so $l = \lambda/20 = \SI{1.5}{cm}$.
 
-(c) Replace the slot with an array of small holes, each under \SI{1.5}{cm} across. With $n$ holes of similar size close together the $SE$ falls by roughly $10\log_{10}n$ to $20\log_{10}n$ dB, far less than the loss from one long slot. Alternatively use a honeycomb vent: each cell is a waveguide below cut-off, and its depth adds attenuation.
+(c) Replace the slot with an array of small holes, each under \SI{1.5}{cm} across. With $n$ holes of similar size close together the $SE$ falls by roughly $10\log_{10}n$ to $20\log_{10}n$ dB, much less than for one long slot. Another solution is a honeycomb panel: each cell is a waveguide below cut-off, and its depth gives additional attenuation.
 
-From \SI{213}{dB} on paper to \SI{3.5}{dB} in practice: the aperture, not the metal, sets the shielding.
+The solid wall gives \SI{213}{dB}, and the enclosure with the slot only \SI{3.5}{dB}. The opening determines the shielding of the enclosure.
 \end{example}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
 \begin{semilogxaxis}[emc, width=0.72\linewidth, height=5.2cm,
-  xlabel={Frequency $f$}, ylabel={$SE_\text{slot}$ (dB)}, xmin=1e8, xmax=1.5e9, ymin=0, ymax=45, xtick={1e8,2e8,5e8,1e9}, xticklabels={\SI{100}{MHz},\SI{200}{MHz},\SI{500}{MHz},\SI{1}{GHz}}, minor xtick={3e8,4e8,6e8,7e8,8e8,9e8},
-  legend pos=north east, legend style={font=\scriptsize}]
+  xlabel={frequency $f$}, ylabel={$SE_\text{slot}$ (dB)}, xmin=1e8, xmax=1.5e9, ymin=0, ymax=45, xtick={1e8,2e8,5e8,1e9}, xticklabels={\SI{100}{MHz},\SI{200}{MHz},\SI{500}{MHz},\SI{1}{GHz}}, minor xtick={3e8,4e8,6e8,7e8,8e8,9e8},
+  legend style={draw=none, fill=white, font=\small, at={(0.98,1.0)}, anchor=north east}]
   \addplot[teal, very thick, domain=1e8:1.5e9, samples=60] {20*log10(3e8/x/(2*0.10))};
   \addlegendentry{$l = \SI{10}{cm}$}
-  \addplot[gold!80!black, very thick, domain=1e8:1.5e9, samples=60] {20*log10(3e8/x/(2*0.015))};
+  \addplot[power, very thick, domain=1e8:1.5e9, samples=60] {20*log10(3e8/x/(2*0.015))};
   \addlegendentry{$l = \SI{1.5}{cm}$}
   \addplot[ink, dashed, domain=1e8:1.5e9] {20};
   \addplot[only marks, mark=*, mark size=1.8pt, ink] coordinates {(1e9,3.5) (1e9,20)};
@@ -240,27 +240,27 @@ From \SI{213}{dB} on paper to \SI{3.5}{dB} in practice: the aperture, not the me
 %======================================================================
 \section{Problem-solving checklist}
 
-\begin{keyresult}[Before you start, and before you finish]
+\begin{keyresult}[Checks for each problem]
 \begin{enumerate}
-  \item Classify the medium with $\sigma/\omega\eps$ before choosing a formula.
+  \item Calculate $\sigma/\omega\eps$ before you choose a formula.
   \item Check directions: $\vec{E}\times\vec{H}$ must point along the direction of travel.
-  \item $\Gamma$ is a field ratio; power goes as $|\Gamma|^2$.
-  \item Measure thickness in skin depths and apertures in wavelengths.
+  \item $\Gamma$ is a ratio of fields. The reflected fraction of the power is $|\Gamma|^2$.
+  \item Compare the thickness of a wall with the skin depth, and the length of an opening with the wavelength.
 \end{enumerate}
 \end{keyresult}
 
 \section*{Further reading}
 \begin{itemize}
-  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~7 (plane waves, lossy media) and Chapter~8 (reflection), with many similar exercises.
-  \item C.~R.~Paul, \emph{Introduction to Electromagnetic Compatibility}: Chapter~10 (shielding).
+  \item FT~Ulaby and U~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~7 (plane waves, lossy media) and Chapter~8 (reflection), with many similar exercises.
+  \item CR~Paul, \emph{Introduction to Electromagnetic Compatibility}: Chapter~10 (shielding).
 \end{itemize}
 
 \begin{problems}
   \item Find the skin depth of copper at \SI{50}{Hz}, \SI{1}{MHz} and \SI{1}{GHz}.
   \ans{\SI{9.3}{mm}, \SI{66}{\micro m}, \SI{2.1}{\micro m} (that is, $\delta \approx 66/\sqrt{f}$~mm with $f$ in Hz).}
-  \item What thickness of steel ($\sigma = \SI{1e7}{S/m}$, $\mu_r = 1000$) gives an absorption loss of \SI{30}{dB} at \SI{1}{kHz}? Compare with the aluminium of Problem~5.
+  \item What thickness of steel ($\sigma = \SI{1e7}{S/m}$, $\mu_r = \num{1000}$) gives an absorption loss of \SI{30}{dB} at \SI{1}{kHz}? Compare with the aluminium of Problem~5.
   \ans{$\delta = \SI{0.16}{mm}$, $t = 3.45\delta = \SI{0.55}{mm}$. Aluminium would need $3.45\times\SI{2.58}{mm} = \SI{8.9}{mm}$.}
-  \item A \SI{10}{GHz} plane wave in air strikes glass ($\eps_r = 4$) at normal incidence. Find $\Gamma$ and the fractions of power reflected and transmitted.
+  \item A \SI{10}{GHz} plane wave in air arrives at glass ($\eps_r = 4$) at normal incidence. Find $\Gamma$ and the fractions of power reflected and transmitted.
   \ans{$\eta_2 = \SI{188.5}{\ohm}$, $\Gamma = -1/3$; 11\% reflected, 89\% transmitted.}
   \item A seam on an enclosure is open over \SI{3}{cm}. Above what frequency is its shielding below \SI{20}{dB}?
   \ans{$\lambda < 20l = \SI{0.6}{m}$, so above \SI{500}{MHz}.}

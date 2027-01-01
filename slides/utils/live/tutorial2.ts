@@ -53,7 +53,7 @@ export const part = (m: Step, u: number, f: number) => {
 const network = (zl: C, f: number, ways: [Step[], Step[]], names: [string, string], stills: [string, string][]): Figure => ({
   stills, tiles: [space(7.2, 6.4)], view: { tilt: 0.68, turn: 0.32, head: 2.1, foot: 0.2 }, seconds: [0.6, 0.1], paper: 1,
   dial: {
-    min: -2, max: 2, step: 0.01, at: [0, 2, -2], seconds: 5, name: 'Values of the parts',
+    min: -2, max: 2, step: 0.01, at: [0, 2, -2], seconds: 5, name: 'Values of the components',
     text: v => { const m = Math.abs(v), w = ways[v < 0 ? 1 : 0], z = m > 1 ? move(move(zl, w[0], 1), w[1], m - 1) : move(zl, w[0], m), g = abs(toGamma(z)); return `${m < 0.01 ? 'No network' : m <= 1 ? part(w[0], m, f) : `${part(w[0], 1, f)}, ${part(w[1], m - 1, f)}`}: |Γ| = ${g.toFixed(2)}` },
   },
   make(s, c) {
@@ -83,12 +83,12 @@ const network = (zl: C, f: number, ways: [Step[], Step[]], names: [string, strin
   },
 })
 const root = Math.sqrt(2 / 9), half = Math.sqrt(0.24)                   // b on the circle g = 2/3 where r = 1, and x on the circle r = 0.4 where g = 1
-const shunt = network([1.2, 0.6], 1e9, [[{ k: 'b', d: 1 / 3 + root }, { k: 'x', d: Math.SQRT1_2 }], [{ k: 'b', d: 1 / 3 - root }, { k: 'x', d: -Math.SQRT1_2 }]], ['shunt', 'series'], [
+const shunt = network([1.2, 0.6], 1e9, [[{ k: 'b', d: 1 / 3 + root }, { k: 'x', d: Math.SQRT1_2 }], [{ k: 'b', d: 1 / 3 - root }, { k: 'x', d: -Math.SQRT1_2 }]], ['parallel', 'series'], [
     ['figures3d/tutorial2/shunt-0.webp', 'figures3d/tutorial2/shunt-0-dark.webp'],
     ['figures3d/tutorial2/shunt-1.webp', 'figures3d/tutorial2/shunt-1-dark.webp'],
     ['figures3d/tutorial2/shunt-2.webp', 'figures3d/tutorial2/shunt-2-dark.webp'],
   ])
-const series = network([0.4, -0.2], 2.4e9, [[{ k: 'x', d: 0.2 + half }, { k: 'b', d: half / 0.4 }], [{ k: 'x', d: 0.2 - half }, { k: 'b', d: -half / 0.4 }]], ['series', 'shunt'], [
+const series = network([0.4, -0.2], 2.4e9, [[{ k: 'x', d: 0.2 + half }, { k: 'b', d: half / 0.4 }], [{ k: 'x', d: 0.2 - half }, { k: 'b', d: -half / 0.4 }]], ['series', 'parallel'], [
     ['figures3d/tutorial2/series-0.webp', 'figures3d/tutorial2/series-0-dark.webp'],
     ['figures3d/tutorial2/series-1.webp', 'figures3d/tutorial2/series-1-dark.webp'],
     ['figures3d/tutorial2/series-2.webp', 'figures3d/tutorial2/series-2-dark.webp'],

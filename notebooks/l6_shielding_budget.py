@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["marimo", "numpy", "matplotlib"]
 # ///
-"""ENG3023 Lecture 6: shielding effectiveness SE = R + A + B, and the slot that ruins it.
+"""ENG3023 Lecture 6: shielding effectiveness SE = R + A + B, and a slot in the enclosure.
 
 Interactive companion to "SE = R + A + B Across Frequency", "Magnetic Sources at
 Low Frequency" and "Apertures Limit Real Enclosures". Run locally with
@@ -56,9 +56,10 @@ def _(mo):
 @app.cell
 def _(embed, mo):
     mo.md(r"""
-    ## Draft a shielding budget
+    ## Shielding effectiveness of a metal sheet
 
-    A sheet of metal of thickness $t$ stops a wave in three ways:
+    The shielding effectiveness of a sheet of thickness $t$ is the sum of three terms, the reflection $R$,
+    the absorption $A$ and the correction $B$ for repeated reflections:
 
     $$SE = R + A + B,\qquad
     R = 20\log_{10}\frac{|Z_w|}{4|\eta_s|},\qquad
@@ -67,10 +68,10 @@ def _(embed, mo):
 
     $Z_w$ and $\eta_s$ are complex, and $B$ needs their phase.
 
-    A slot of length $\ell$ caps the whole enclosure at $SE_{\text{slot}} \approx 20\log_{10}(\lambda/2\ell)$.
+    A slot of length $\ell$ limits the shielding of the enclosure to $SE_{\text{slot}} \approx 20\log_{10}(\lambda/2\ell)$.
 
-    **Learning outcome:** say which term dominates for a given source, metal and frequency,
-    and show that the seams, not the metal, usually set the real shielding.
+    **Learning outcome:** find the largest term for a given source, metal and frequency, and show that
+    a slot usually limits the shielding of an enclosure.
     """) if not embed else None
     return
 
@@ -195,14 +196,14 @@ def _(budget, f_marker, mini_stats, mo, np):
     ]
     if p["slot"] is not None:
         cards.append(mo.stat(label="with the slot", value=db(p["total"]),
-                             caption="the slot wins" if p["slot"] < p["SE"] else "the metal wins"))
+                             caption="the slot limits it" if p["slot"] < p["SE"] else "the metal limits it"))
     _items = [("at f", f_txt, f"δ = {p['delta'] * 1e6:.3g} µm"),
               ("R, reflection", db(p["R"]), ""),
               ("A, absorption", db(p["A"]), ""),
               ("SE of the sheet", db(p["SE"]), "")]
     if p["slot"] is not None:
         _items.append(("SE with the slot", db(p["total"]),
-                       "the slot wins" if p["slot"] < p["SE"] else "the metal wins"))
+                       "the slot limits it" if p["slot"] < p["SE"] else "the metal limits it"))
     mini = mini_stats(_items)
     return cards, mini
 
@@ -222,7 +223,7 @@ def _(C0, embed, f_marker, mo, np, phase, slot_mm):
         src=str(mo.notebook_location() / "public" / "l6" / f"{_name}.webp"),
         height=300 if embed else None,
         width=None if embed else "100%",
-        alt="A plane wave striking a metal wall with a slot; the slot re-radiates on the far side",
+        alt="A plane wave at a metal wall with a slot; the slot radiates on the other side",
     )
     _lol_txt = "no slot" if slot_mm.value == 0 else f"ℓ/λ = {slot_mm.value * 1e-3 * f_marker.value / C0:.3g}"
     legend3d = mo.md(
@@ -276,10 +277,10 @@ def _(embed, mo):
     mo.md(r"""
     ### Try this
 
-    1. **Aluminium, 0.5 mm, plane wave.** Where does $A$ overtake $R$? Why does $B$ only matter at low frequency?
-    2. **Switch to a magnetic source at 10 cm.** $R$ collapses at 10 kHz. Which metal rescues you, and through which term?
-    3. **Add a 50 mm slot.** Read the total at 1 GHz and 2.4 GHz. Then predict the slot length that keeps 20 dB at 2.4 GHz and check it.
-    4. **Thin copper foil (35 µm) at 1 MHz.** Compare with the slide "A 0.5 mm Copper Shield at 1 MHz".
+    1. **Aluminium, 0.5 mm, plane wave.** At which frequency is $A$ larger than $R$? Why is $B$ important only at low frequency?
+    2. **Switch to a magnetic source at 10 cm.** $R$ is small at 10 kHz. Which metal gives the best shielding, and through which term?
+    3. **Add a 50 mm slot.** Read the total at 1 GHz and 2.4 GHz. Then calculate the longest slot that gives 20 dB at 2.4 GHz, and check it.
+    4. **Thin copper foil (35 µm) at 1 MHz.** Compare with the 0.5 mm copper sheet in the handout of Lecture 6.
     """) if not embed else None
     return
 

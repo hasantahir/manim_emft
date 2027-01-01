@@ -1,6 +1,6 @@
 ---
 theme: default
-title: "ENG3023 Electromagnetic Compatibility, Lecture 3: Maxwell's equations in differential form"
+title: "ENG3023 Electromagnetic Compatibility, Lecture 3: Maxwell's equations in point form"
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Lecture 3: Maxwell's equations at a point,
   used to find when a circuit diagram stops describing a real circuit board.
@@ -9,7 +9,7 @@ block: 2
 text: large
 parts: ['Limits of circuit theory', 'Divergence and curl', 'Phasors and materials']
 topics:
-  - ["two voltmeters on the same two points", "Kirchhoff's voltage law from Faraday's law", "impedance of a ground trace", "design of a quieter ground"]
+  - ["two voltmeters on the same two points", "Kirchhoff's voltage law from Faraday's law", "impedance of a ground trace", "design of a ground connection"]
   - ["divergence: a small box in an electric field", "curl: a small wheel in a magnetic field", "from a loop to a point", "Maxwell's equations in point form"]
   - ["phasors for time-harmonic fields", "conduction and displacement current"]
 board: "Kirchhoff's voltage law from Faraday's law, and the ratio of conduction to displacement current."
@@ -41,7 +41,7 @@ chrome: false
 <!--
 OUTLINE (50 minutes). The lecture starts with an experiment that a circuit diagram does not explain. It then introduces the point form of the laws.
 - 0:00 to 0:06  Learning outcomes, outline, and the experiment with two voltmeters.
-- 0:06 to 0:31  Part 1, Limits of circuit theory: discussion of the experiment; Kirchhoff's voltage law from Faraday's law; voltage along a trace; impedance of a ground trace; design of a quieter ground.
+- 0:06 to 0:31  Part 1, Limits of circuit theory: discussion of the experiment; Kirchhoff's voltage law from Faraday's law; voltage along a trace; impedance of a ground trace; design of a ground connection.
 - 0:31 to 0:43  Part 2, Divergence and curl: A box finds charge, a wheel finds current; components; Faraday's law from a loop to a point; the four laws in point form.
 - 0:43 to 0:49  Part 3, Phasors and materials: Phasors for time-harmonic fields; conduction and displacement current.
 - 0:49 to 0:50  Next lecture, and questions.
@@ -213,7 +213,7 @@ Both give the same two readings. **At the bench,** an oscilloscope also reads th
 
 <div v-click="1" class="mt-4">
 
-**Open point:** in 2020 a paper in *Nature* reported a new kind of inductance in a magnet, from a voltage that is $90^\circ$ out of phase with the current. In 2024 other measurements explained it by heating. What would you measure to decide?
+**Open point:** in 2020 a paper in *Nature* reported a new kind of inductance in a magnet. It measured a voltage that is $90^\circ$ out of phase with the current. In 2024 other measurements explained it by heating. What would you measure to decide?
 
 </div>
 </div>
@@ -389,7 +389,7 @@ class: task
 
 <div class="task-note">Design, in pairs, 4 minutes</div>
 
-# Design task: a quieter ground connection
+# Design task: a lower voltage along the ground
 
 <div class="grid grid-cols-[1.12fr_1fr] gap-11 mt-4 items-start">
 <div text-lg>
@@ -417,7 +417,7 @@ $f = 30\ \text{MHz}$, $L' = 8\ \text{nH/cm}$, $\ell = 15\ \text{cm}$ and $I = 10
 
 <div class="mt-6">
 
-**Three ways to begin:** change one quantity in the formula, give the current another path, or make the voltage unimportant.
+**Ways to begin:** change one quantity in the formula, give the current another path, or choose a receiver for which this voltage does not matter.
 
 </div>
 </div>
@@ -1221,7 +1221,7 @@ A small paddle wheel moves through the field of a wire. **Outside** the wire it 
 
 <div class="label" mt-4>Result</div>
 
-$\nabla\times\vec{H} = \vec{J}$ holds at **each point**. The curl shows exactly where the current is.
+$\nabla\times\vec{H} = \vec{J}$ holds at **each point**. The curl is not zero only where there is current.
 
 <!--
 Not part of the 50 minutes. The same experiment as a short video, for revision.
@@ -1366,7 +1366,7 @@ class: exam
 
 <div class="try mt-3" text-base>
 
-Wet ground has conductivity $\sigma = 0.02\ \text{S/m}$ and relative permittivity $\varepsilon_r = 15$. **(a)** Find the crossover frequency $f_x$ where $|\vec{J}_c| = |\vec{J}_d|$. *(3 marks)* **(b)** Classify the medium at $100\ \text{kHz}$ and $2.4\ \text{GHz}$. *(3 marks)* **(&#99;)** Can a $12\ \text{cm}$ air-routed harness be treated as a lumped circuit at $1\ \text{GHz}$? *(2 marks)*
+Wet ground has conductivity $\sigma = 0.02\ \text{S/m}$ and relative permittivity $\varepsilon_r = 15$. **(a)** Find the crossover frequency $f_x$ where $|\vec{J}_c| = |\vec{J}_d|$. *(3 marks)* **(b)** Classify the medium at $100\ \text{kHz}$ and $2.4\ \text{GHz}$. *(3 marks)* **(&#99;)** A wire in air is $12\ \text{cm}$ long. Can one component of a circuit diagram describe it at $1\ \text{GHz}$? *(2 marks)*
 
 </div>
 
@@ -1391,13 +1391,13 @@ $$100\ \text{kHz}:\ \frac{\sigma}{\omega\varepsilon} = \frac{f_x}{f} = \mathbf{2
 </div>
 <div class="dwhy">
 
-**(b)** Conductor, then dielectric. $\sigma/(\omega\varepsilon) = f_x/f$ is quick to check in the exam *(3 marks)*
+**(b)** Conductor, then dielectric. The ratio is $\sigma/(\omega\varepsilon) = f_x/f$ *(3 marks)*
 
 </div>
 </div>
 <div v-click="3" class="dcheck">
 
-**(&#99;) Lumped validity:** at $1\ \text{GHz}$ in air, $\lambda = 30\ \text{cm}$, so $\ell/\lambda = 12/30 = 0.4$ (far above $\lambda/10$). **No:** the phase changes along the harness, so one voltage and one current do not describe it *(2 marks)*.
+**(&#99;)** At $1\ \text{GHz}$ in air, $\lambda = 30\ \text{cm}$, so $\ell/\lambda = 12/30 = 0.4$ (far above $\lambda/10$). **No:** the phase changes along the wire, so one voltage and one current do not describe it *(2 marks)*.
 
 </div>
 </div>

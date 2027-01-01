@@ -63,18 +63,18 @@ def _(mo):
 @app.cell
 def _(F0, embed, mo):
     mo.md(rf"""
-    ## Match a load with two elements
+    ## Match a load with two components
 
     A load $Z_L$ on a $Z_0 = 50\ \Omega$ system reflects $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$.
-    Two reactive elements move the point on the Smith chart to the centre, where $\Gamma = 0$:
+    Two components move the point on the Smith chart to the centre, where $\Gamma = 0$:
 
-    - a **series** element changes $x$ and moves the point along a circle of constant $r$ (purple);
-    - a **shunt** element changes $b$ and moves the point along a circle of constant $g$ (teal).
+    - a component in **series** changes $x$ and moves the point along a circle of constant $r$ (purple);
+    - a component in **parallel** changes $b$ and moves the point along a circle of constant $g$ (teal).
 
-    The element nearest the load acts first. The design frequency is {F0 / 1e9:g} GHz.
+    The first component is next to the load. The design frequency is {F0 / 1e9:g} GHz.
 
-    **Learning outcome:** choose the order and type of the two elements from where the load sits on
-    the chart, size them, and see that the match only holds over a band.
+    **Learning outcome:** choose the order and the type of the two components from the position of the load
+    on the chart, calculate their values, and read the bandwidth of the match.
     """) if not embed else None
     return
 
@@ -92,10 +92,10 @@ def _(mo):
 
     r_load = mo.ui.slider(5, 200, step=1, value=preset("R", 20, 5, 200), label=r"$R_L$ (Ω)", show_value=True)
     x_load = mo.ui.slider(-150, 150, step=1, value=preset("X", 40, -150, 150), label=r"$X_L$ (Ω)", show_value=True)
-    kinds = ["none", "shunt C", "shunt L", "series L", "series C"]
-    kind1 = mo.ui.dropdown(kinds, value="shunt C", label="1st, at the load")
+    kinds = ["none", "parallel C", "parallel L", "series L", "series C"]
+    kind1 = mo.ui.dropdown(kinds, value="parallel C", label="1st, at the load")
     kind2 = mo.ui.dropdown(kinds, value="series L", label="2nd")
-    reveal = mo.ui.switch(label="Textbook solutions")
+    reveal = mo.ui.switch(label="Calculated solutions")
     return kind1, kind2, r_load, reveal, x_load
 
 
@@ -135,7 +135,7 @@ def _(F0, Z0, kind1, kind2, np, r_load, val1, val2, x_load):
         return r_load.value + 1j * x
 
     def element(kind, value, f):
-        """Return ('series', Z) or ('shunt', Y) for one element at frequency f."""
+        """Return ('series', Z) or ('parallel', Y) for one component at frequency f."""
         w = 2 * np.pi * f
         if kind == "none":
             return None
@@ -143,7 +143,7 @@ def _(F0, Z0, kind1, kind2, np, r_load, val1, val2, x_load):
             zx = 1j * w * value * 1e-9
         else:
             zx = 1 / (1j * w * value * 1e-12)
-        return ("series", zx) if kind.startswith("series") else ("shunt", 1 / zx)
+        return ("series", zx) if kind.startswith("series") else ("parallel", 1 / zx)
 
     def apply(z, el, frac=1.0):
         if el is None:
@@ -175,32 +175,32 @@ def _(F0, Z0, kind1, kind2, np, r_load, val1, val2, x_load):
 @app.cell
 def _(F0, Z0, np, zl):
     def textbook_solutions(z):
-        """Both L-network solutions for a load z (ohms), as text rows, at the design frequency."""
+        """All networks of two components for a load z (ohms), as text rows, at the design frequency."""
         w = 2 * np.pi * F0
         zn = z / Z0
         rows = []
 
         def part(kind, react_n):
-            # react_n: normalised reactance (series) or susceptance (shunt) to add
+            # react_n: normalised reactance (series) or susceptance (parallel) to add
             if abs(react_n) < 1e-9:
                 return f"{kind}: none"
             if kind == "series":
                 X = react_n * Z0
                 return f"series L = {X / w * 1e9:.2f} nH" if X > 0 else f"series C = {-1 / (w * X) * 1e12:.2f} pF"
             B = react_n / Z0
-            return f"shunt C = {B / w * 1e12:.2f} pF" if B > 0 else f"shunt L = {-1 / (w * B) * 1e9:.2f} nH"
+            return f"parallel C = {B / w * 1e12:.2f} pF" if B > 0 else f"parallel L = {-1 / (w * B) * 1e9:.2f} nH"
 
         y = 1 / zn
-        if y.real <= 1:  # shunt first, onto the r = 1 circle
+        if y.real <= 1:  # parallel component next to the load, onto the r = 1 circle
             for sgn in (1, -1):
                 b_new = sgn * np.sqrt(y.real - y.real**2)
                 z_mid = 1 / complex(y.real, b_new)
-                rows.append((part("shunt", b_new - y.imag), part("series", -z_mid.imag)))
-        if zn.real <= 1:  # series first, onto the g = 1 circle
+                rows.append((part("parallel", b_new - y.imag), part("series", -z_mid.imag)))
+        if zn.real <= 1:  # series component next to the load, onto the g = 1 circle
             for sgn in (1, -1):
                 x_new = sgn * np.sqrt(zn.real - zn.real**2)
                 y_mid = 1 / complex(zn.real, x_new)
-                rows.append((part("series", x_new - zn.imag), part("shunt", -y_mid.imag)))
+                rows.append((part("series", x_new - zn.imag), part("parallel", -y_mid.imag)))
         return rows
 
     solutions = textbook_solutions(zl)
@@ -213,7 +213,7 @@ def _(F0, GRID, INK, LOAD, SERIES, SHUNT, embed, f_band, g_band, g_end, gamma, k
         t = np.linspace(0, 2 * np.pi, 400)
         ax.fill(np.cos(t), np.sin(t), color="#FAFAFC", zorder=0)
         r_vals = np.geomspace(1e-3, 60, 500)
-        # admittance grid, faint and dashed (teal family, like the shunt arcs)
+        # admittance grid, faint and dashed (teal family, like the arcs of parallel components)
         for g_ in (0.2, 0.5, 1, 2, 5):
             c, rad = -g_ / (1 + g_), 1 / (1 + g_)
             ax.plot(c + rad * np.cos(t), rad * np.sin(t), color="#B2DFDB", lw=0.6, ls=(0, (3, 3)), zorder=1)
@@ -248,7 +248,7 @@ def _(F0, GRID, INK, LOAD, SERIES, SHUNT, embed, f_band, g_band, g_end, gamma, k
                         arrowprops=dict(arrowstyle="-|>", color=col, lw=2.0, mutation_scale=14), zorder=6)
 
     def colour(kind):
-        return SHUNT if kind.startswith("shunt") else SERIES
+        return SHUNT if kind.startswith("parallel") else SERIES
 
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(5.3, 3.4) if embed else (8.4, 3.8), gridspec_kw={"width_ratios": [1.5, 1]}
@@ -306,7 +306,7 @@ def _(F0, g_end, mini_stats, mo, np, reveal, solutions):
     ]
     if reveal.value:
         sol = mo.md(
-            "**Textbook solutions** (load end first)\n\n"
+            "**Calculated solutions** (component at the load first)\n\n"
             + "\n".join(f"{i + 1}. {a}, then {b}" for i, (a, b) in enumerate(solutions))
         )
     else:
@@ -349,11 +349,11 @@ def _(embed, mo):
     mo.md(r"""
     ### Try this
 
-    1. **$20 + j40\ \Omega$.** Start with shunt C, then series L. Set the shunt C so the teal arc lands on the
-       $r = 1$ circle, then size the series L to reach the centre. Compare with $4.77$ pF and $7.96$ nH at 1 GHz.
-    2. **Change the order.** Can series-first work for this load? (Where must $z_L$ be for that?)
+    1. **$20 + j40\ \Omega$.** Use a parallel C at the load, then a series L. Set the parallel C so that the teal arc ends on the
+       $r = 1$ circle, then set the series L to reach the centre. Compare with $4.77$ pF and $7.96$ nH at 1 GHz.
+    2. **Change the order.** Can the series component be next to this load? (Where must $z_L$ be for that?)
     3. **Read the band.** How wide is the 10 dB return-loss band? Which of the two solutions is wider?
-    4. **Tutorial 2: $60 + j30\ \Omega$.** Find both solutions, then switch on the textbook answers to check.
+    4. **Tutorial 2: $60 + j30\ \Omega$.** Find both solutions, then switch on the calculated solutions to check.
     """) if not embed else None
     return
 

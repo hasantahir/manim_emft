@@ -206,7 +206,7 @@ clicks: 5
 <Live6 name="reflect" :step="Math.max(0, [0, 0, 1, 1, 2, 3][$clicks] ?? 3)" :height="340" alt="An incident wave meets the surface of a second medium. With equal impedances there is no reflected wave. For a circuit board the reflected wave has about one third of the amplitude, and the transmitted wave is shorter. For a metal, the reflected wave is as large as the incident one with the opposite sign. Together they form a standing wave, with no field at the metal." />
 <div class="math">
 
-**Both fields match at $z = 0$:**
+**Both fields are continuous at $z = 0$:**
 
 $$E_{i0} + E_{r0} = E_{t0}$$
 
@@ -224,7 +224,7 @@ $$\Gamma \equiv \frac{E_{r0}}{E_{i0}} = \frac{\eta_2 - \eta_1}{\eta_2 + \eta_1}$
 
 $$\tau \equiv \frac{E_{t0}}{E_{i0}} = 1 + \Gamma$$
 
-The reflected share of the **power** is $|\Gamma|^2$.
+The reflected fraction of the **power** is $|\Gamma|^2$.
 
 </div>
 </div>
@@ -238,7 +238,7 @@ The reflected share of the **power** is $|\Gamma|^2$.
 </div>
 <div v-click="5">
 
-**Both waves together** stand still. At the metal, $E = 0$.
+**Both waves together** are a standing wave. At the metal, $E = 0$.
 
 </div>
 </div>
@@ -338,7 +338,7 @@ $$\delta = \frac{1}{\sqrt{\pi f\mu_0\sigma}} = 15.5\ \mu\text{m}, \qquad |\eta_s
 </div>
 <div class="dwhy">
 
-**1. At $30\ \text{MHz}$:** $377\ \Omega$ meets a few milliohms
+**1. At $30\ \text{MHz}$:** $377\ \Omega$ in air, a few milliohms in the metal
 
 </div>
 </div>
@@ -431,14 +431,14 @@ glow: right
 clicks: 2
 ---
 
-# Shares of the power in the thin film
+# Reflected and absorbed power of the thin film
 
 <div class="grid grid-cols-[1fr_1.12fr] gap-11 mt-3 items-center">
 <div>
 <img :src="'figures/lecture6/film-power.svg'" class="fig" style="height: 240px" alt="A film 45 micrometres thick. Of the incident power, 99.7 percent is reflected at the first face and 0.3 percent enters the film. About ten to the minus eight percent passes through.">
 <div class="footnote mt-4">
 
-On this common misreading: A. A. Isari et al., *Adv. Mater.*, 2310683 (2024)
+This misunderstanding is common: A. A. Isari et al., *Adv. Mater.*, 2310683 (2024)
 
 </div>
 </div>
@@ -446,7 +446,7 @@ On this common misreading: A. A. Isari et al., *Adv. Mater.*, 2310683 (2024)
 
 $$1 - |\Gamma|^2 \approx \frac{4\operatorname{Re}\eta_s}{\eta_0} = \frac{4(0.29)}{377} = 0.3\,\%$$
 
-The calculation supports **Reader B**. $R$ and $A$ are factors of the transmitted field in decibels. They are **not** shares of the power.
+The calculation supports **Reader B**. $R$ and $A$ are factors of the transmitted field in decibels. They are **not** fractions of the power.
 
 <div v-click="1" class="mt-3">
 
@@ -599,7 +599,7 @@ $$SE \approx 20\log_{10}\frac{\lambda}{2d} \;-\; 10\log_{10} n \;+\; 32\,\frac{t
 
 <div class="mt-6">
 
-**Three ways to begin:** change one quantity in the formula, change the direction of the opening, or remove the need for it.
+**Ways to begin:** change one quantity in the formula, change the direction of the opening, or remove the need for it.
 
 </div>
 </div>
@@ -632,7 +632,7 @@ clicks: 2
 | **2** | Ten holes of $6.2\ \text{mm}$ | $23\ \text{dB}$ | Below $30\ \text{dB}$ |
 | **3** | $96$ holes of $2\ \text{mm}$ | $34\ \text{dB}$ | More resistance to the air, and dust |
 | **4** | Ten holes of $6.2\ \text{mm}$, $5\ \text{mm}$ deep | $44\ \text{dB}$ | A thicker part |
-| **5** | No opening, heat through the wall | No opening to leak | A larger wall or a heat sink |
+| **5** | No opening, heat through the wall | Not limited by an opening | A larger wall or a heat sink |
 
 </div>
 
@@ -746,8 +746,8 @@ glow: left
 
 | Part | Main result |
 |---|---|
-| Reflection | $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$. The reflected share of the power is $\lvert\Gamma\rvert^2$. |
-| Shielding effectiveness | $SE = R + A$. Both are losses in decibels, not shares of the power: a metal reflects almost the whole wave. |
+| Reflection | $\Gamma = (\eta_2 - \eta_1)/(\eta_2 + \eta_1)$. The reflected fraction of the power is $\lvert\Gamma\rvert^2$. |
+| Shielding effectiveness | $SE = R + A$. Both are losses in decibels. A metal reflects almost the whole wave. |
 | Apertures and near fields | A slot of length $\ell$ gives $20\log_{10}(\lambda/2\ell)$. Small, deep holes shield better. Thin copper hardly reduces a low-frequency magnetic field. |
 
 </div>
@@ -823,7 +823,7 @@ clicks: 4
 <img :src="'figures/lecture6/reflection.svg'" class="fig" style="height: 215px" alt="Normal-incidence plane wave at z = 0 between medium 1 (eta_1) and medium 2 (eta_2), showing incident, reflected (inverted H), and transmitted waves.">
 <div v-click="4" class="dcheck mt-2.5">
 
-**Limiting checks:**
+**Check three cases:**
 - Matched, $\eta_2 = \eta_1$: $\Gamma = 0$
 - Perfect conductor, $\eta_2 \to 0$: $\Gamma = -1$
 - Power: $|\Gamma|^2 + \frac{\eta_1}{\eta_2}|\tau|^2 = 1$
@@ -839,7 +839,7 @@ $$E_{i0} + E_{r0} = E_{t0}, \qquad \frac{E_{i0} - E_{r0}}{\eta_1} = \frac{E_{t0}
 </div>
 <div class="dwhy">
 
-**1. Both fields match at $z = 0$:** the reflected wave travels in $-\hat{z}$, hence the minus sign
+**1. Both fields are continuous at $z = 0$:** the reflected wave travels in $-\hat{z}$, hence the minus sign
 
 </div>
 </div>
@@ -863,7 +863,7 @@ $$\tau \equiv \frac{E_{t0}}{E_{i0}} = 1 + \Gamma = \frac{2\eta_2}{\eta_1 + \eta_
 </div>
 <div class="dwhy">
 
-**3. Substitute back:** the reflected share of the power is $|\Gamma|^2$
+**3. Substitute back:** the reflected fraction of the power is $|\Gamma|^2$
 
 </div>
 </div>
@@ -886,7 +886,7 @@ class: task
 
 <div mt-5>
 
-A plane wave in air meets glass with $\varepsilon_r = 4$, $\mu_r = 1$, at normal incidence. What fraction of its power is reflected?
+A plane wave in air arrives at glass with $\varepsilon_r = 4$, $\mu_r = 1$, at normal incidence. What fraction of its power is reflected?
 
 </div>
 
@@ -902,7 +902,7 @@ $\Gamma$ is a ratio of **fields**. The power ratio is $|\Gamma|^2 = 1/9$, about 
 
 <div class="lab mt-5">
 
-**Labs 2 and 3:** a transmission line obeys the same algebra, with $Z_0$ and $Z_L$ in place of $\eta_1$ and $\eta_2$.
+**Labs 2 and 3:** the same equations describe a transmission line, with $Z_0$ and $Z_L$ in place of $\eta_1$ and $\eta_2$.
 
 </div>
 </div>
@@ -938,7 +938,7 @@ $$\tau_1 = \frac{2\eta_s}{\eta_0 + \eta_s} \approx \frac{2\eta_s}{\eta_0}, \qqua
 </div>
 <div class="dwhy">
 
-**1. Two faces ($|\eta_s| \ll \eta_0$):** a very small fraction enters at face 1; the field **doubles** at exit face 2
+**1. Two faces ($|\eta_s| \ll \eta_0$):** a very small fraction enters at the first face, and the field **doubles** at the second face
 
 </div>
 </div>
@@ -950,7 +950,7 @@ $$\frac{E_t}{E_i} \approx \tau_1\tau_2\,e^{-t/\delta} \approx \frac{4\eta_s}{\et
 </div>
 <div class="dwhy">
 
-**2. Multiply both faces + internal decay** (for thickness $t \gtrsim \delta$)
+**2. Multiply** by the attenuation inside the metal (for thickness $t \gtrsim \delta$)
 
 </div>
 </div>
@@ -1016,11 +1016,11 @@ class: exam
 
 <div class="task-note">Exam practice, Section B, 10 marks</div>
 
-# Review question: lid seam
+# Review question: seam of a lid
 
 <div class="try mt-3" text-base>
 
-A $t = 0.5\ \text{mm}$ copper enclosure ($\sigma = 5.8\times 10^7\ \text{S/m}$) has $\delta = 66\ \mu\text{m}$ and $|\eta_s| = 0.37\ \text{m}\Omega$ at $1\ \text{MHz}$. **(a)** Compute the solid-wall plane-wave $SE = R + A + B$ at $1\ \text{MHz}$. *(5 marks)* **(b)** A $5\ \text{cm}$ gasketless lid seam is tested at $600\ \text{MHz}$ ($\lambda = 50\ \text{cm}$): find $SE_{\text{slot}}$, and recalculate if screws divide it into five $1\ \text{cm}$ gaps. *(5 marks)*
+A $t = 0.5\ \text{mm}$ copper enclosure ($\sigma = 5.8\times 10^7\ \text{S/m}$) has $\delta = 66\ \mu\text{m}$ and $|\eta_s| = 0.37\ \text{m}\Omega$ at $1\ \text{MHz}$. **(a)** Calculate $SE = R + A + B$ of the solid wall for a plane wave at $1\ \text{MHz}$. *(5 marks)* **(b)** The lid has a seam of $5\ \text{cm}$ without a gasket. Find $SE_{\text{slot}}$ at $600\ \text{MHz}$ ($\lambda = 50\ \text{cm}$), first for the open seam, then with screws that divide it into five gaps of $1\ \text{cm}$. *(5 marks)*
 
 </div>
 

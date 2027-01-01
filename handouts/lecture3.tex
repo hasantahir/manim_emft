@@ -1,28 +1,28 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 3}{Maxwell's Equations in Differential Form}{Divergence, curl, materials and phasors}
+\handouttitle{Lecture 3}{Maxwell's equations in point form}{Divergence, curl, materials and phasors}
 
 \begin{outcomes}
-  \item Define divergence and curl as limits of flux per unit volume and circulation per unit area, and interpret their signs and directions physically.
-  \item Compute divergence, curl, gradient and Laplacian in Cartesian coordinates, and use the cylindrical and spherical forms from a table.
-  \item State the divergence and Stokes theorems and explain why they hold.
-  \item Derive the four differential Maxwell equations and the continuity equation from the integral forms.
-  \item Describe a material by $\eps$, $\mu$ and $\sigma$, and quote typical values for the materials met in EMC.
+  \item Define divergence as flux per unit volume and curl as circulation per unit area, and explain what their signs and directions mean.
+  \item Calculate divergence, curl, gradient and Laplacian in Cartesian coordinates, and use a table for cylindrical and spherical coordinates.
+  \item State the divergence theorem and Stokes' theorem, and explain why they are true.
+  \item Derive the point form of Maxwell's four equations and the continuity equation from the integral form.
+  \item Describe a material by $\eps$, $\mu$ and $\sigma$, and give typical values for common materials.
   \item Convert between time-domain sinusoids and phasors, write Maxwell's equations in phasor form, and use $\sigma/\omega\eps$ to classify a material at a given frequency.
 \end{outcomes}
 
-\noindent The four laws of Lecture~2 describe whole regions: total flux through a surface, total circulation around a path. Their differential forms say the same things at every point. Nothing new is added physically, but the local form is what we need to derive the wave equation (Lecture~4), to apply boundary conditions (Lecture~7) and to solve problems numerically.
+\noindent The four laws of Lecture~2 apply to regions: the flux through a surface, or the integral round a path. The \emph{point form} of the same laws applies at every point. It is also called the \emph{differential form}. It contains the same physics. We need it to derive the wave equation (Lecture~4) and the potential on a grid (Lecture~7), and computer programs for fields use it.
 
 \handouttoc
 
 %======================================================================
 \plainsection{Introduction}
 
-Circuit theory assumes that a line on the diagram is a perfect connection: one voltage, no impedance. Lecture~2 showed one case in which this assumption does not hold. The mutual inductance between the motor lead and the sensor lead is on no diagram, and it produced \SI{2.2}{V}. This lecture asks the general question: \textbf{when does a circuit diagram stop being valid?}
+Circuit theory assumes that a line on the diagram is a perfect connection: one voltage, no impedance. Lecture~2 showed one case in which this assumption does not hold. The mutual inductance between the motor lead and the sensor lead is not on the diagram, and it produced \SI{2.2}{V}. The question of this lecture is: \textbf{when does a circuit diagram stop being valid?}
 
-We test it on a board trace, \SI{15}{cm} long, at three frequencies (Table~\ref{tab:trace3}). The table is the result of Section~\ref{sec:limits}. At \SI{10}{kHz} the trace is a line. At \SI{30}{MHz} it must be drawn as an inductor. At \SI{1}{GHz} no component describes it, and we need the field equations at each point. That is why the lecture introduces divergence and curl.
+We test it on a board trace, \SI{15}{cm} long, at three frequencies (Table~\ref{tab:trace3}). The table is the result of Section~\ref{sec:limits}. At \SI{10}{kHz} a line on the diagram describes the trace. At \SI{30}{MHz} it must be drawn as an inductor. At \SI{1}{GHz} no component describes it, and we need the field equations at each point. Divergence and curl are the quantities in these equations.
 
 \begin{table}[ht]
 \centering
@@ -51,9 +51,9 @@ The divergence of a vector field $\vec A$ at a point is the net outward flux per
 \divg\vec A = \lim_{\Delta V\to0}\frac{\oint_S\vec A\cdot\dS}{\Delta V}.
 \label{eq:divdef}
 \end{equation}
-Positive divergence marks a \emph{source} (more flux leaves than enters), negative divergence a \emph{sink}. The definition does not depend on any coordinate system.
+At a point with positive divergence more flux leaves than enters, and the point is a \emph{source}. A point with negative divergence is a \emph{sink}. The definition does not depend on any coordinate system.
 
-\paragraph{The field as a flow.} Read each arrow of the field as the velocity of water at that place. Water that appears inside a small box must leave through its walls, so the net outflow of the box shows whether there is a source inside. The strength of the field does not matter: in a strong, parallel flow as much water enters the box as leaves it, and the divergence is zero. In the lecture this box is moved through the field of two charged bodies, and it gives a number different from zero only where there is charge. This way to read a field follows the video of 3Blue1Brown listed under further reading. It is a picture only: nothing flows in a static electric field.
+\paragraph{The field as a flow.} Read each arrow of the field as the velocity of water at that place. Water that appears inside a small box must leave through its walls, so the net outflow of the box shows whether there is a source inside. The strength of the field does not matter: in a strong uniform flow as much water enters the box as leaves it, and the divergence is zero. In the lecture this box is moved through the field of two charged bodies, and it gives a number different from zero only where there is charge. This way to read a field follows the video of 3Blue1Brown listed under further reading. It is a picture only: nothing flows in a static electric field.
 
 \subsection{Cartesian form}
 
@@ -66,7 +66,7 @@ Adding the other two pairs of faces and dividing by $\Delta V = \Delta x\,\Delta
 \divg\vec A = \pdiff{A_x}{x} + \pdiff{A_y}{y} + \pdiff{A_z}{z}.
 \label{eq:divcart}
 \end{equation}
-Only the \emph{change} of each component along its own direction counts. A uniform field, however strong, has zero divergence.
+Only the \emph{change} of each component along its own direction counts. A uniform field has zero divergence, even if it is strong.
 
 \begin{figure}[ht]
 \centering
@@ -84,11 +84,11 @@ Only the \emph{change} of each component along its own direction counts. A unifo
   \draw[->] (5.6,-1,0) -- (5.6,0,0) node[above right] {$y$};
   \draw[->] (5.6,-1,0) -- (5.6,-1,0.7) node[above] {$z$};
 \end{tikzpicture}
-\caption{Flux through the two faces of a small box normal to $x$. A field that grows along $x$ leaves through the far face faster than it enters through the near one.}
+\caption{Flux through the two faces of a small box normal to $x$. If the field increases along $x$, more flux leaves through the far face than enters through the near one.}
 \label{fig:box}
 \end{figure}
 
-\video{P2-14}{\emph{Divergence} shrinks a box in the field $\Ev = (0.9\sin(x/1.5),\,0.3)$: the flux per unit area converges to $\divg\Ev = 0.6\cos(x/1.5)$.}
+\video{P2-14}{\emph{Divergence} shows smaller and smaller boxes in the field $\Ev = (0.9\sin(x/1.5),\,0.3)$: the flux per unit area approaches $\divg\Ev = 0.6\cos(x/1.5)$.}
 
 %======================================================================
 \section{Curl}
@@ -100,11 +100,11 @@ The curl of $\vec A$ is a vector. Its component along a unit vector $\uvec n$ is
 (\curl\vec A)\cdot\uvec n = \lim_{\Delta S\to0}\frac{\oint_C\vec A\cdot\dl}{\Delta S}.
 \label{eq:curldef}
 \end{equation}
-The curl points along the axis about which the field circulates most strongly. Physically, imagine a tiny paddle wheel placed in a flowing fluid with velocity $\vec A$: the wheel turns if and only if the curl is non-zero, and its axis lies along $\curl\vec A$. The shape of the lines does not decide this. A wheel in a straight flow turns if the flow on one side is faster, and a wheel in a circular flow stays still if the two effects cancel (Figure~\ref{fig:fields}).
+The curl points along the axis for which the circulation is largest. A small paddle wheel in water that flows with the velocity $\vec A$ shows the curl: it turns only where the curl is not zero, and it turns fastest if its axis is parallel to $\curl\vec A$. The shape of the lines does not decide this. A wheel in a straight flow turns if the flow on one side is faster, and a wheel in a circular flow stays still if the two effects cancel (Figure~\ref{fig:fields}).
 
 \subsection{Cartesian form}
 
-For a small rectangle in the $xy$ plane, traversed anticlockwise when viewed from $+z$, the two edges parallel to $x$ contribute $-\frac{\partial A_x}{\partial y}\Delta x\,\Delta y$ and the two parallel to $y$ contribute $+\frac{\partial A_y}{\partial x}\Delta x\,\Delta y$. Dividing by the area gives the $z$-component, and the others follow by cycling $x\to y\to z$:
+For a small rectangle in the $xy$ plane, traversed anticlockwise when viewed from $+z$, the two edges parallel to $x$ contribute $-\frac{\partial A_x}{\partial y}\Delta x\,\Delta y$ and the two parallel to $y$ contribute $+\frac{\partial A_y}{\partial x}\Delta x\,\Delta y$. Dividing by the area gives the $z$-component, and the other components follow in the order $x\to y\to z\to x$:
 \begin{equation}
 \curl\vec A =
 \begin{vmatrix}
@@ -146,7 +146,7 @@ A_x & A_y & A_z
     \node[capt] at (0,-2.4) {(c) $\Hv = \uvec\phi\,I/2\pi r$: curl $= 0$};
   \end{scope}
 \end{tikzpicture}
-\caption{Three fields. (a) A source field radiating from a point charge. (b) The magnetic field inside a conductor carrying uniform $\Jv$: a paddle wheel anywhere turns. (c) Outside the wire the field still circles, but it weakens as $1/r$ exactly fast enough that a paddle wheel does not turn: the curl is zero.}
+\caption{Three fields. (a) A source field radiating from a point charge. (b) The magnetic field inside a conductor carrying uniform $\Jv$: a paddle wheel turns at every place. (c) Outside the wire the field lines are still circles, but the field falls as $1/r$. A paddle wheel does not turn, and the curl is zero.}
 \label{fig:fields}
 \end{figure}
 
@@ -158,19 +158,19 @@ Outside, $H_\phi = Ja^2/(2r)$, so $\Hv = \frac{Ja^2}{2}\big(\frac{-y}{x^2+y^2},\
 \[
 (\curl\Hv)_z = \frac{Ja^2}{2}\left[\frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2} + \frac{(x^2+y^2)-2y^2}{(x^2+y^2)^2}\right] = 0.
 \]
-The lines circle the wire, but the curl vanishes wherever there is no current. ``The field goes round'' and ``the field has curl here'' are different statements.
+The field lines are circles round the wire, but the curl is zero at every point without current.
 \end{example}
 
 \video{P2-15}{\emph{Curl} places a paddle wheel inside and outside a current-carrying conductor.}
 
-\begin{inpractice}[compasses round a wire]
-A ring of compasses around a wire carrying a few amperes shows the needles forming a circle, and reversing the current flips every needle. Yet outside the wire $\curl\Hv = 0$. The circulation around \emph{any} loop enclosing the wire is $I$, but all of that circulation is produced inside the wire.
+\begin{inpractice}[Compasses round a wire]
+A ring of compasses around a wire carrying a few amperes forms a circle of needles. If the current is reversed, every needle turns round. Outside the wire $\curl\Hv = 0$ although the lines are circles. The circulation round \emph{any} loop that encloses the wire is $I$, because the loop encloses the region with $\curl\Hv = \Jv$ inside the wire.
 \end{inpractice}
 
 %======================================================================
 \section{Gradient, Laplacian and two identities}
 
-Two further operators appear in later lectures. The \textbf{gradient} of a scalar $V$ points in the direction of fastest increase, with magnitude equal to the rate of increase:
+Later lectures also use the gradient and the Laplacian. The \textbf{gradient} of a scalar $V$ points in the direction of fastest increase, with magnitude equal to the rate of increase:
 \begin{equation}
 \nabla V = \uvec x\pdiff{V}{x} + \uvec y\pdiff{V}{y} + \uvec z\pdiff{V}{z}.
 \end{equation}
@@ -195,7 +195,7 @@ and measures how much $V$ at a point differs from the average of its neighbours 
 \label{tab:coords}
 \renewcommand{\arraystretch}{2.0}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}l@{\hspace{0.6em}}l@{}}
 \toprule
 Cylindrical &
 $\divg\vec A = \dfrac{1}{r}\pdiff{(rA_r)}{r} + \dfrac{1}{r}\pdiff{A_\phi}{\phi} + \pdiff{A_z}{z}$ \\
@@ -207,22 +207,22 @@ $\divg\vec A = \dfrac{1}{R^2}\pdiff{(R^2A_R)}{R} + \dfrac{1}{R\sin\theta}\pdiff{
 \end{tabular}
 \end{table}
 
-\selfcheck{Use the cylindrical form to find the curl of $\Hv = \uvec\phi\,I/(2\pi r)$.}{$(\curl\Hv)_z = \frac{1}{r}\frac{\partial}{\partial r}\big(r\cdot\frac{I}{2\pi r}\big) = \frac{1}{r}\frac{\partial}{\partial r}\frac{I}{2\pi} = 0$, much quicker than the Cartesian route.}
+\selfcheck{Use the cylindrical form to find the curl of $\Hv = \uvec\phi\,I/(2\pi r)$.}{$(\curl\Hv)_z = \frac{1}{r}\frac{\partial}{\partial r}\big(r\cdot\frac{I}{2\pi r}\big) = \frac{1}{r}\frac{\partial}{\partial r}\frac{I}{2\pi} = 0$, with less algebra than in Cartesian coordinates.}
 
 %======================================================================
 \section{The two integral theorems}
 
-\begin{keyresult}[Divergence theorem and Stokes's theorem]
+\begin{keyresult}[Divergence theorem and Stokes' theorem]
 \begin{equation}
 \oint_S\vec A\cdot\dS = \int_V\divg\vec A\,\dd V
 \qquad\qquad
 \oint_C\vec A\cdot\dl = \int_S(\curl\vec A)\cdot\dS
 \label{eq:theorems}
 \end{equation}
-The divergence theorem converts the two Gauss laws; Stokes's theorem converts Faraday and Maxwell--Ampère.
+The divergence theorem converts the two Gauss laws; Stokes' theorem converts Faraday and Maxwell--Ampère.
 \end{keyresult}
 
-\paragraph{Why they hold.} Tile a surface $S$ into many small cells (Figure~\ref{fig:tiling}). By~\eqref{eq:curldef} the circulation around each cell is $(\curl\vec A)\cdot\uvec n\,\Delta S$. When the circulations of neighbouring cells are added, each interior edge is traversed twice in opposite directions and cancels. Only the outer boundary $C$ survives, so the sum over all cells equals $\oint_C\vec A\cdot\dl$. The divergence theorem follows in exactly the same way: tile a volume into small boxes, and the flux through every shared face cancels, leaving the flux through the outer surface.
+\paragraph{Why they are true.} Divide a surface $S$ into many small cells (Figure~\ref{fig:tiling}). By~\eqref{eq:curldef} the circulation round each cell is $(\curl\vec A)\cdot\uvec n\,\Delta S$. Add the circulations of all cells. Each inner edge belongs to two cells and is counted in opposite directions, so its contributions cancel. Only the outer boundary $C$ remains, and the sum equals $\oint_C\vec A\cdot\dl$. The divergence theorem follows in the same way: divide a volume into small boxes. The flux through each common face cancels, and only the flux through the outer surface remains.
 
 \begin{figure}[ht]
 \centering
@@ -233,29 +233,29 @@ The divergence theorem converts the two Gauss laws; Stokes's theorem converts Fa
     \draw[hfield!70, line width=0.7pt, -{Stealth[length=4pt]}] (\x+0.75,\y+0.75) ++(0.45,0) arc (0:300:0.45);
   }
   \draw[hfl, line width=2pt, midarrow=0.15, midarrow=0.4, midarrow=0.65, midarrow=0.9] (0,0) -- (6,0) -- (6,3) -- (0,3) -- cycle;
-  \node[lbl, anchor=west, text width=60mm] at (6.6,1.5) {Inner edges are shared by two cells and traversed in opposite directions, so they cancel. Only the outer boundary $C$ remains.};
+  \node[lbl, anchor=west, text width=60mm] at (6.6,1.5) {Each inner edge belongs to two cells, with opposite directions, so its contributions cancel. Only the outer boundary $C$ remains.};
 \end{tikzpicture}
-\caption{Stokes's theorem by tiling.}
+\caption{Stokes' theorem: the contributions of the inner edges cancel.}
 \label{fig:tiling}
 \end{figure}
 
-\video{P2-16}{\emph{Integral theorems} adds the circulations of tiles and shows the inner edges cancelling.}
+\video{P2-16}{\emph{Integral theorems} adds the circulations of small cells and shows that the inner edges cancel.}
 
 %======================================================================
 \section{Maxwell's equations at a point}
 
-\subsection{From integral to differential form}
+\subsection{From the integral form to the point form}
 
-The divergence theorem converts Gauss's law $\oint_S\Dv\cdot\dS = \int_V\rho_v\,\dd V$ into
+The divergence theorem converts Gauss' law $\oint_S\Dv\cdot\dS = \int_V\rho_v\,\dd V$ into
 \[
 \int_V\left(\divg\Dv - \rho_v\right)\dd V = 0 .
 \]
-This holds for \emph{every} volume $V$, however small and wherever placed. The only way an integral can vanish over every region is for the integrand to vanish everywhere, so $\divg\Dv = \rho_v$ at each point. For Faraday's law with a fixed surface, Stokes's theorem gives
+This is true for \emph{every} volume $V$, also for a very small one at any place. The integrands must therefore be equal at every point, so $\divg\Dv = \rho_v$ at each point. For Faraday's law with a fixed surface, Stokes' theorem gives
 \[
 \int_S\left(\curl\Ev + \pdiff{\Bv}{t}\right)\cdot\dS = 0\quad\text{for every }S
 \quad\Longrightarrow\quad \curl\Ev = -\pdiff{\Bv}{t}.
 \]
-The other two equations follow identically.
+The other two equations follow in the same way.
 
 \begin{example}{Faraday's law from a loop to a point}
 The current in a long straight motor lead rises by \SI{20}{A} in \SI{0.5}{\micro s}. A rectangular loop of \SI{4}{cm} by \SI{2}{cm} lies in the same plane, with its nearest side \SI{2}{cm} from the lead. Find the voltage round the loop, and then the voltage per unit area at a point \SI{2.5}{cm} from the lead.
@@ -281,7 +281,7 @@ Side & Voltage & Voltage per unit area \\
 The voltage goes to zero, but the voltage per unit area does not. Its limit is $|\curl\Ev|$ at the point, and it equals the rate of change of the field there: $\partial B/\partial t = \mu_0(\dd I/\dd t)/(2\pi r) = \SI{320}{T/s} = \SI{32}{mV/cm^2}$.
 \end{example}
 
-\begin{keyresult}[Maxwell's equations in differential form]
+\begin{keyresult}[Maxwell's equations in point form]
 \begin{align}
 \divg\Dv &= \rho_v &&\text{charge is the local source of electric flux}\label{eq:m1}\\
 \divg\Bv &= 0 &&\text{no magnetic charge}\label{eq:m2}\\
@@ -290,34 +290,34 @@ The voltage goes to zero, but the voltage per unit area does not. Its limit is $
 \end{align}
 \end{keyresult}
 
-\begin{deeper}[consistency and the continuity equation]
+\begin{deeper}[The continuity equation]
 Take the divergence of~\eqref{eq:m4}. The divergence of a curl is zero, so $0 = \divg\Jv + \partial(\divg\Dv)/\partial t$, and with~\eqref{eq:m1},
 \begin{equation}
 \divg\Jv = -\pdiff{\rho_v}{t}.
 \label{eq:continuity}
 \end{equation}
-This is the point form of charge conservation found in Lecture~2. Similarly, the divergence of~\eqref{eq:m3} gives $\partial(\divg\Bv)/\partial t = 0$: if $\divg\Bv = 0$ holds once, Faraday's law keeps it true for ever. The two divergence equations are therefore not independent of the curl equations once the sources obey continuity.
+This is the point form of the conservation of charge in Lecture~2. In the same way, the divergence of~\eqref{eq:m3} gives $\partial(\divg\Bv)/\partial t = 0$: if $\divg\Bv = 0$ at one time, it is zero at all times. The two curl equations and the continuity equation therefore contain the two divergence equations, if these are true at one time.
 \end{deeper}
 
-\begin{deeper}[charge relaxation in a conductor]
-Combine~\eqref{eq:continuity} with $\Jv = \sigma\Ev$ and $\divg\Ev = \rho_v/\eps$ in a uniform conductor: $\partial\rho_v/\partial t = -(\sigma/\eps)\rho_v$, so any free charge placed inside decays as $\rho_v(t) = \rho_0\e^{-t/\tau}$ with relaxation time $\tau = \eps/\sigma$. For copper $\tau \approx \SI{1.5e-19}{s}$: charge cannot stay inside a good conductor, it moves to the surface almost instantly. This is why a conductor's charge, and the field lines that end on it, live on its surface (Lecture~7).
+\begin{deeper}[Charge inside a conductor]
+Combine~\eqref{eq:continuity} with $\Jv = \sigma\Ev$ and $\divg\Ev = \rho_v/\eps$ in a uniform conductor: $\partial\rho_v/\partial t = -(\sigma/\eps)\rho_v$, so any free charge placed inside decays as $\rho_v(t) = \rho_0\e^{-t/\tau}$ with relaxation time $\tau = \eps/\sigma$. For copper $\tau \approx \SI{1.5e-19}{s}$: charge does not stay inside a good conductor. The charge of a conductor is on its surface, and electric field lines end there (Lecture~7).
 \end{deeper}
 
 \begin{example}{Divergence and curl of a given field}
 For $\vec F = F_m\sin x\sin t\;\uvec y$, find $\divg\vec F$ and $\curl\vec F$ and interpret them.
 
-\solution $F_y$ does not depend on $y$, so $\divg\vec F = \partial F_y/\partial y = 0$: no local sources or sinks. From~\eqref{eq:curlcart}, the only non-zero term is $\curl\vec F = \uvec z\,\partial F_y/\partial x = F_m\cos x\sin t\;\uvec z$. The field circulates locally wherever $\cos x\ne0$, most strongly where the field changes fastest with $x$, and not at all at its peaks. If $\vec F$ were an electric field, Faraday's law would require a time-varying $\Bv$ along $z$ there: $\partial B_z/\partial t = -F_m\cos x\sin t$.
+\solution $F_y$ does not depend on $y$, so $\divg\vec F = \partial F_y/\partial y = 0$: there are no sources or sinks. From~\eqref{eq:curlcart}, the only non-zero term is $\curl\vec F = \uvec z\,\partial F_y/\partial x = F_m\cos x\sin t\;\uvec z$. The curl is largest where the field changes fastest with $x$, and zero where the field has its maximum. If $\vec F$ were an electric field, Faraday's law would require a time-varying $\Bv$ along $z$ there: $\partial B_z/\partial t = -F_m\cos x\sin t$.
 \end{example}
 
 %======================================================================
 \section{Materials}
 
-The constitutive relations $\Dv = \eps\Ev$, $\Bv = \mu\Hv$ and $\Jv = \sigma\Ev$ bring the material into Maxwell's equations. Each parameter governs one aspect of EMC behaviour.
+The relations $\Dv = \eps\Ev$, $\Bv = \mu\Hv$ and $\Jv = \sigma\Ev$ describe the material in Maxwell's equations.
 
 \begin{itemize}
-  \item \textbf{Permittivity} $\eps = \eps_r\eps_0$ measures how strongly a material polarises, storing electric energy. It sets capacitance and therefore electric-field coupling. PCB laminates (FR-4) and plastics have $\eps_r$ between 2 and 5 and negligible $\sigma$.
-  \item \textbf{Permeability} $\mu = \mu_r\mu_0$ measures how strongly a material supports magnetic flux. It sets inductance and magnetic coupling. Ferrites, with $\mu_r$ from hundreds to thousands, are used in beads and cable cores to add impedance (and loss) to unwanted currents.
-  \item \textbf{Conductivity} $\sigma$ measures how readily current flows. It sets losses, skin depth and shielding (Lectures~5 and~6).
+  \item \textbf{Permittivity} $\eps = \eps_r\eps_0$ describes the polarisation of a material in an electric field. Capacitance and electric-field coupling are proportional to it. Circuit boards (FR-4, glass and epoxy) and plastics have $\eps_r$ between 2 and 5 and negligible $\sigma$.
+  \item \textbf{Permeability} $\mu = \mu_r\mu_0$ describes the magnetisation of a material in a magnetic field. Inductance and magnetic coupling increase with it. Ferrites, with $\mu_r$ from hundreds to thousands, are used round cables and on boards to add impedance for unwanted currents.
+  \item \textbf{Conductivity} $\sigma$ is the current density per unit electric field. It determines losses, skin depth and shielding (Lectures~5 and~6).
 \end{itemize}
 
 \begin{table}[ht]
@@ -338,8 +338,8 @@ Seawater & 4 & Barium titanate & $10^3$ to $10^4$ \\
 \end{tabular}
 \end{table}
 
-\begin{deeper}[when the simple model fails]
-The constants above are idealisations. Real permittivities depend on frequency (water's $\eps_r$ falls from 81 to about 5 at hundreds of gigahertz), ferrite permeabilities fall and become lossy above some megahertz (which is exactly why ferrites absorb), and ferromagnetic materials are non-linear and saturate. Anisotropic materials need a tensor $\eps$. In ENG3023 we treat materials as linear and isotropic, with values valid at the frequency of interest.
+\begin{deeper}[Limits of the simple model]
+The values above are approximations. The permittivity depends on the frequency: for water $\eps_r$ falls from 81 to about 5 at some hundred gigahertz. Above some megahertz the permeability of ferrites falls and their losses increase, so a ferrite absorbs energy there. Iron and other ferromagnetic materials are non-linear and saturate. In anisotropic materials $\eps$ depends on the direction. In this course we treat materials as linear and isotropic, with values for the frequency of interest.
 \end{deeper}
 
 %======================================================================
@@ -352,7 +352,7 @@ At a single frequency every field component varies as a sinusoid. Euler's formul
 F(t) = F_m\cos(\omega t + \phi) = \Re\big\{\tilde F\,\e^{\je\omega t}\big\},\qquad \tilde F = F_m\e^{\je\phi}.
 \label{eq:phasor}
 \end{equation}
-The complex number $\tilde F$ is the \textbf{phasor}: it holds the amplitude and phase, while $\e^{\je\omega t}$ carries the time dependence common to every quantity. Geometrically $\tilde F\e^{\je\omega t}$ is an arrow rotating anticlockwise at angular speed $\omega$ and $F(t)$ is its shadow on the real axis (Figure~\ref{fig:phasor}).
+The complex number $\tilde F$ is the \textbf{phasor}: it contains the amplitude and the phase. The factor $\e^{\je\omega t}$ is the same for all quantities. In the complex plane $\tilde F\e^{\je\omega t}$ is an arrow that turns anticlockwise with the angular frequency $\omega$, and $F(t)$ is its projection on the real axis (Figure~\ref{fig:phasor}).
 
 \begin{figure}[ht]
 \centering
@@ -363,37 +363,37 @@ The complex number $\tilde F$ is the \textbf{phasor}: it holds the amplitude and
   \draw[->, line width=1.6pt, ink] (0,0) -- (40:1.5) node[above right] {$\tilde F\e^{\je\omega t}$};
   \draw[->, line width=1.6pt, teal] (0,0) -- (130:1.5) node[above left] {$\je\omega\tilde F\e^{\je\omega t}$};
   \draw[dashed, grey] (40:1.5) -- ({1.5*cos(40)},0);
-  \draw[->, gold] (0.5,0) arc (0:40:0.5); \node[gold, font=\small] at (0.75,0.25) {$\omega t+\phi$};
-  \draw[->, gold] (30:1.0) arc (30:120:1.0); \node[gold, font=\small] at (0.55,1.25) {$90^\circ$};
+  \draw[->, gold] (0.5,0) arc (0:40:0.5); \node[gold, font=\small] at (0.95,-0.25) {$\omega t+\phi$};
+  \draw[->, gold] (30:1.0) arc (30:120:1.0); \node[gold, font=\small] at (0.55,1.25) {$90\degr$};
   \begin{axis}[at={(3cm,-1.9cm)}, emcmid, width=7.6cm, height=4.6cm, xmin=0, xmax=12.8, ymin=-1.3, ymax=1.3,
       xtick=\empty, ytick=\empty, xlabel={$t$}, ylabel={}, legend style={draw=none, font=\small, at={(1.02,1)}, anchor=north west}]
     \addplot[ink, domain=0:12.6, samples=120] {cos(deg(x)+40)}; \addlegendentry{$F(t)$}
     \addplot[teal, dashed, domain=0:12.6, samples=120] {cos(deg(x)+130)}; \addlegendentry{$\frac{1}{\omega}\frac{\partial F}{\partial t}$}
   \end{axis}
 \end{tikzpicture}
-\caption{A phasor is a rotating arrow; the sinusoid is its projection on the real axis. Differentiation in time rotates the arrow by $90^\circ$ and scales it by $\omega$.}
+\caption{A phasor is a rotating arrow; the sinusoid is its projection on the real axis. The derivative in time is an arrow $90\degr$ ahead and $\omega$ times as long.}
 \label{fig:phasor}
 \end{figure}
 
-Because the real-part operation commutes with differentiation,
+The derivative of the real part is the real part of the derivative, so
 \begin{equation}
 \pdiff{F}{t} = \Re\big\{\je\omega\tilde F\,\e^{\je\omega t}\big\}
 \qquad\Longrightarrow\qquad
 \pdiff{}{t}\;\to\;\je\omega .
 \end{equation}
-Time derivatives become multiplications, and Maxwell's partial differential equations in space and time become equations in space alone.
+Each time derivative becomes a multiplication by $\je\omega$, and Maxwell's equations then contain only derivatives in space.
 
-\video{P2-17}{\emph{Phasors} draws a sinusoid as the shadow of a rotating arrow and differentiates it.}
+\video{P2-17}{\emph{Phasors} shows a sinusoid as the projection of a rotating arrow, and its derivative.}
 
 \begin{example}{Converting to and from phasors}
-(a) Write $E(t) = 5\cos(\omega t - 30^\circ)$\,\si{V/m} as a phasor. (b) Find the time-domain form of $\tilde H = (2 + 2\je)$\,\si{mA/m}.
+(a) Write $E(t) = 5\cos(\omega t - 30\degr )$\,\si{V/m} as a phasor. (b) Find the time-domain form of $\tilde H = (2 + 2\je)$\,\si{mA/m}.
 
-\solution (a) $\tilde E = 5\e^{-\je30^\circ}$\,\si{V/m}. (b) $|\tilde H| = 2\sqrt2 = \SI{2.83}{mA/m}$ and $\angle\tilde H = 45^\circ$, so $H(t) = 2.83\cos(\omega t + 45^\circ)$\,\si{mA/m}.
+\solution (a) $\tilde E = 5\e^{-\je30\degr}$\,\si{V/m}. (b) $|\tilde H| = 2\sqrt2 = \SI{2.83}{mA/m}$ and $\angle\tilde H = 45\degr$, so $H(t) = 2.83\cos(\omega t + 45\degr )$\,\si{mA/m}.
 \end{example}
 
 \subsection{Maxwell's equations in phasor form}
 
-Writing every field as a phasor (we drop the tilde from now on when no confusion can arise) and using the constitutive relations in a simple medium:
+We write every field as a phasor, without the tilde from now on, and use the material relations of a simple medium:
 
 \begin{keyresult}[Time-harmonic Maxwell equations]
 \begin{align}
@@ -404,14 +404,14 @@ Writing every field as a phasor (we drop the tilde from now on when no confusion
 \end{align}
 \end{keyresult}
 
-\subsection{Conduction or displacement?}
+\subsection{Conduction and displacement current}
 
-The right-hand side of~\eqref{eq:ph4} has two parts: the conduction current $\sigma\Ev$, in phase with $\Ev$, and the displacement current $\je\omega\eps\Ev$, leading it by $90^\circ$. Their ratio
+The right-hand side of~\eqref{eq:ph4} has two parts: the conduction current $\sigma\Ev$, in phase with $\Ev$, and the displacement current $\je\omega\eps\Ev$, leading it by $90\degr$. Their ratio
 \begin{equation}
 \frac{|\Jv_c|}{|\Jv_d|} = \frac{\sigma}{\omega\eps}
 \label{eq:ratio}
 \end{equation}
-decides how a material behaves at a given frequency. Conduction is independent of frequency; displacement grows in proportion to it. The two are equal at the crossover frequency $f_\times = \sigma/(2\pi\eps)$ (Figure~\ref{fig:crossover}).
+determines if a material is a conductor or a dielectric at a given frequency. The conduction current does not depend on the frequency, and the displacement current is proportional to it. The two are equal at the crossover frequency $f_\times = \sigma/(2\pi\eps)$ (Figure~\ref{fig:crossover}).
 
 \begin{figure}[ht]
 \centering
@@ -426,10 +426,10 @@ decides how a material behaves at a given frequency. Conduction is independent o
   \draw[gold, dashed] (axis cs:9e8,1e-8) -- (axis cs:9e8,1e3);
   \node[gold, anchor=west, font=\small] at (axis cs:1.1e9,1e-6) {$f_\times \approx \SI{0.9}{GHz}$};
   \node[font=\small, anchor=south] at (axis cs:1e5,5) {good conductor};
-  \node[font=\small, anchor=south] at (axis cs:3e10,15) {lossy dielectric};
+  \node[font=\small, anchor=south] at (axis cs:3e10,0.04) {lossy dielectric};
 \end{axis}
 \end{tikzpicture}
-\caption{Conduction and displacement current densities per unit electric field in seawater. Below about \SI{1}{GHz} conduction dominates; above it, displacement does.}
+\caption{Conduction and displacement current densities per unit electric field in seawater. Below about \SI{1}{GHz} the conduction current is larger, and above it the displacement current.}
 \label{fig:crossover}
 \end{figure}
 
@@ -440,30 +440,30 @@ Seawater has $\sigma = \SI{4}{S/m}$ and $\eps_r \approx 80$. Compare conduction 
 \[
 \frac{\sigma}{\omega\eps} = \frac{4}{2\pi(10^3)(80)(\SI{8.854e-12}{})} \approx \num{9.0e5},
 \]
-so the conduction current is nearly a million times larger: seawater is a good conductor. At \SI{10}{GHz} the ratio is $10^7$ times smaller, about $0.09$: displacement dominates, and seawater behaves as a lossy dielectric. The chemist and the microwave engineer are both right, at their own frequencies. For copper, $f_\times \approx \SI{1e18}{Hz}$, so copper is a good conductor at every frequency of interest in EMC.
+so the conduction current is nearly a million times larger: seawater is a good conductor. At \SI{10}{GHz} the ratio is $10^7$ times smaller, about $0.09$: the displacement current is larger, and seawater is a dielectric with losses. For copper, $f_\times \approx \SI{1e18}{Hz}$, so copper is a good conductor at every frequency of interest in EMC.
 \end{example}
 
-\video{P2-18}{\emph{Conduction and displacement} plots $\sigma$ and $\omega\eps$ against frequency and marks the crossover.}
+\video{P2-18}{\emph{Conduction and displacement} shows $\sigma$ and $\omega\eps$ against frequency, and the frequency where they are equal.}
 
-\begin{deeper}[complex permittivity]
+\begin{deeper}[Complex permittivity]
 Equation~\eqref{eq:ph4} can be written $\curl\Hv = \je\omega\eps_c\Ev$ with the complex permittivity
 \begin{equation}
 \eps_c = \eps - \je\frac{\sigma}{\omega} = \eps' - \je\eps'',\qquad \tan\delta = \frac{\eps''}{\eps'} = \frac{\sigma}{\omega\eps}.
 \end{equation}
-The ratio~\eqref{eq:ratio} is therefore the \emph{loss tangent} $\tan\delta$. Formally a lossy medium looks exactly like a lossless one with a complex $\eps$, which is how Lecture~5 extends every plane-wave result to lossy media at no extra cost. Datasheets for PCB laminates quote $\eps_r$ and $\tan\delta$ (for FR-4, about 4.4 and 0.02 at \SI{1}{GHz}), where $\eps''$ comes from dielectric polarisation loss rather than from free-charge conduction.
+The ratio~\eqref{eq:ratio} is therefore the \emph{loss tangent} $\tan\delta$. The equations of a lossy medium are the equations of a lossless medium with a complex $\eps$. Lecture~5 uses this to find the plane wave in a lossy medium. Datasheets of circuit board materials give $\eps_r$ and $\tan\delta$, for FR-4 about 4.4 and 0.02 at \SI{1}{GHz}. The losses of these materials come from their polarisation and not from free charges.
 \end{deeper}
 
-\subsection{The coupling map}
+\subsection{Coupling paths and Maxwell's equations}
 
 Each coupling path of Lecture~1 corresponds to a term of Maxwell's equations:
 \begin{itemize}
-  \item electric-field (capacitive) coupling: $\divg\Dv = \rho_v$, charges on conductors and the field lines between them;
-  \item magnetic-field (inductive) coupling: $\curl\Ev = -\partial\Bv/\partial t$, changing flux through a loop;
-  \item radiated coupling: the two curl equations together, with the displacement current $\partial\Dv/\partial t$ making a self-sustaining wave;
+  \item electric-field (capacitive) coupling: $\divg\Dv = \rho_v$, charges on conductors and the field lines between them
+  \item magnetic-field (inductive) coupling: $\curl\Ev = -\partial\Bv/\partial t$, changing flux through a loop
+  \item radiated coupling: the two curl equations together, with the displacement current $\partial\Dv/\partial t$
   \item common-impedance coupling: $\Jv = \sigma\Ev$ in a shared conductor (with the inductance from Faraday's law).
 \end{itemize}
 
-\video{P2-19}{\emph{Maxwell coupling map} links each term of the equations to its coupling path.}
+\video{P2-19}{\emph{Maxwell coupling map} shows the coupling path of each term of the equations.}
 
 \needspace{16\baselineskip}
 %======================================================================
@@ -486,8 +486,8 @@ Consider a loop with a source $V$, a resistor and a capacitor. \par\textbf{Step 
 
 Two conditions follow.
 \begin{enumerate}
-  \item \emph{The circuit is slow:} $L_s\,\dd i/\dd t$ is small compared with the other voltages. If it is not, the diagram can be repaired: move the term to the left side, where it is the voltage of an inductor $L_s$ in series.
-  \item \emph{The circuit is small:} $\ell\ll\lambda$. Step~3 assumed that the current is the same everywhere in the loop at the same time. If the loop is not much smaller than a wavelength (a common working rule is $\ell<\lambda/10$), the current differs from place to place and no single $i$ exists. The diagram cannot be repaired by adding one component.
+  \item \emph{The circuit is slow:} $L_s\,\dd i/\dd t$ is small compared with the other voltages. If it is not, add an inductor $L_s$ in series to the diagram. Its voltage is this term on the left side of the equation.
+  \item \emph{The circuit is small:} $\ell\ll\lambda$. Step~3 assumed that the current is the same everywhere in the loop at the same time. If the loop is not much smaller than a wavelength (a common working rule is $\ell<\lambda/10$), the current differs from place to place and one value $i$ does not describe it. One additional component in the diagram is not enough.
 \end{enumerate}
 
 \subsection{How large is the inductance of a trace?}
@@ -498,9 +498,9 @@ Take a trace at height $h$ above a ground plane and replace it by a round wire o
 \quad\Longrightarrow\quad
 L' = \frac{\mu_0}{2\pi}\ln\frac{2h}{a}.
 \]
-For a trace \SI{1}{mm} wide and \SI{1.6}{mm} above the plane, $a = \SI{0.25}{mm}$ and $L' = (2\times10^{-7})\ln12.8 = \SI{0.51}{\micro H/m}$, or \SI{5.1}{nH/cm}. For the same trace without a plane, the inductance depends on where the current returns; for \SI{15}{cm} the usual formula for an isolated strip gives about \SI{12}{nH/cm}. The value of \SI{8}{nH/cm} used in the lecture lies between the two and describes a trace whose return is not directly below it. The conclusion for the designer is simple: a plane close below the trace reduces the inductance.
+For a trace \SI{1}{mm} wide and \SI{1.6}{mm} above the plane, $a = \SI{0.25}{mm}$ and $L' = (2\times10^{-7})\ln12.8 = \SI{0.51}{\micro H/m}$, or \SI{5.1}{nH/cm}. For the same trace without a plane, the inductance depends on where the current returns; for \SI{15}{cm} the usual formula for an isolated strip gives about \SI{12}{nH/cm}. The value of \SI{8}{nH/cm} used in the lecture lies between the two and describes a trace whose return is not directly below it. A plane close below the trace therefore reduces the inductance.
 
-\begin{example}{Is this ground really at 0 V?}
+\begin{example}{Voltage along a ground trace}
 The \SI{15}{cm} trace is the ground return of a chip and carries \SI{10}{mA} at \SI{30}{MHz}. Find the voltage between its two ends.
 
 \solution $L = 15\times\SI{8}{nH} = \SI{120}{nH}$. The reactance is $\omega L = 2\pi(3\times10^7)(120\times10^{-9}) = \SI{22.6}{\ohm}$, and the voltage is $22.6\times0.010 = \SI{0.23}{V}$. At \SI{10}{kHz} the reactance is only \SI{7.5}{m\ohm} and the voltage \SI{75}{\micro V}. In EMC, ``ground'' means a path of low impedance for the return current. It does not mean a place at \SI{0}{V}.
@@ -514,8 +514,8 @@ Two resistors, \SI{100}{\ohm} and \SI{900}{\ohm}, form a loop (Figure~\ref{fig:t
 \centering
 \begin{circuitikz}[scale=0.95, transform shape]
   \draw (0,0) to[R, l={\SI{100}{\ohm}}] (0,3) -- (3.4,3) to[R, l={\SI{900}{\ohm}}] (3.4,0) -- (0,0);
-  \fill[hfield!12, draw=hfield, line width=0.8pt] (1.7,1.5) circle (0.62);
-  \node[font=\small, text=hfield, align=center] at (1.7,1.5) {flux\\[-2pt]changes};
+  \fill[hfield!12, draw=hfield, line width=0.8pt] (1.7,1.5) circle (0.8);
+  \node[font=\small, text=hfield, align=center] at (1.7,1.5) {flux\\changes};
   \draw (1.7,3) node[circ]{} node[below, yshift=-1pt] {$P$} (1.7,0) node[circ]{} node[above, yshift=1pt] {$Q$};
   \draw (1.7,3) -- (1.7,3.7) -- (-2.2,3.7) to[rmeter, t=V, l_={\SI{-0.1}{V}}] (-2.2,-0.7) -- (1.7,-0.7) -- (1.7,0);
   \draw (1.7,3.7) -- (5.6,3.7) to[rmeter, t=V, l={$+\SI{0.9}{V}$}] (5.6,-0.7) -- (1.7,-0.7);
@@ -535,7 +535,7 @@ A capacitor of \SI{100}{nF} with its pads and vias has a series inductance of ab
 \[
 X(\omega) = \omega L - \frac1{\omega C},\qquad X = 0\ \text{at}\ f_0 = \frac{1}{2\pi\sqrt{LC}} = \SI{11}{MHz}.
 \]
-Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:realcap}). At \SI{30}{MHz}, $\omega L = \SI{0.377}{\ohm}$ and $1/\omega C = \SI{0.053}{\ohm}$, so $|X| = \SI{0.32}{\ohm}$, six times the value that the diagram suggests. A capacitor of \SI{1}{\micro F} in the same package has $|X| = \SI{0.37}{\ohm}$, which is not better. Above resonance only a smaller inductance helps: a smaller package, shorter connections, or several capacitors in parallel.
+Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:realcap}). At \SI{30}{MHz}, $\omega L = \SI{0.377}{\ohm}$ and $1/\omega C = \SI{0.053}{\ohm}$, so $|X| = \SI{0.32}{\ohm}$, six times the value that the diagram suggests. A capacitor of \SI{1}{\micro F} in the same package has $|X| = \SI{0.37}{\ohm}$, which is not better. Above resonance only a smaller inductance helps: a smaller package, shorter connections or several capacitors in parallel.
 
 \begin{figure}[ht]
 \centering
@@ -551,7 +551,7 @@ Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:re
   \addplot[grey, dotted, line width=1.2pt, domain=5:8.47, samples=2] ({10^x},{1/(2*pi*10^x*1e-7)});
   \addlegendentry{ideal \SI{100}{nF}}
   \draw[gold, dashed] (axis cs:3e7,1e-2) -- (axis cs:3e7,3e1);
-  \node[gold, font=\small, anchor=west] at (axis cs:3.2e7,0.017) {\SI{30}{MHz}};
+  \node[gold, font=\small, anchor=west] at (axis cs:3.2e7,14) {\SI{30}{MHz}};
 \end{axis}
 \end{tikzpicture}
 \caption{The reactance of two real capacitors in the same package. Above resonance both are the same \SI{2}{nH} inductor.}
@@ -561,13 +561,13 @@ Below $f_0$ the part is a capacitor and above it an inductor (Figure~\ref{fig:re
 %======================================================================
 \section{Discussion and design}
 
-\subsection{Design task: a quieter ground connection}
+\subsection{Design task: a lower voltage along the ground}
 
-The ground trace of a chip carries \SI{10}{mA} at \SI{30}{MHz}. With \SI{8}{nH/cm} and a length of \SI{15}{cm}, a voltage of \SI{0.23}{V} appears along it. \textbf{Change the board so that this voltage is below \SI{10}{mV}}, a factor of 23. The formula is $v = 2\pi f\,L'\ell\,I$. Write down a sketch, the voltage, one disadvantage, and the assumption that you would test first. Then compare your design with these examples.
+The ground trace of a chip carries \SI{10}{mA} at \SI{30}{MHz}. With \SI{8}{nH/cm} and a length of \SI{15}{cm}, a voltage of \SI{0.23}{V} appears along it. \textbf{Change the board so that this voltage is below \SI{10}{mV}}, a factor of 23. The formula is $v = 2\pi f\,L'\ell\,I$. Write down a sketch, the voltage, one disadvantage and the assumption that you would test first. Then compare your design with these examples.
 
 \begin{withanswers}
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}YlY@{}}
 \toprule
 Change & Voltage & Disadvantage \\
 \midrule
@@ -577,12 +577,12 @@ Trace of \SI{3}{cm} & \SI{45}{mV} & the chip has to move \\
 The same, \SI{10}{nH} of connection & \SI{17}{mV} & above \SI{10}{mV} \\
 Two signal wires and a differential receiver & not important & a different receiver \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-\textbf{What the formula shows.} The largest change is in $I$. A capacitor beside the chip supplies the fast current. At \SI{30}{MHz} it has $|2\pi fL - 1/(2\pi fC)| = \SI{0.32}{\ohm}$, and the long trace has \SI{23}{\ohm}. Almost all of the current takes the short path, and the voltage is $\SI{10}{mA}\times\SI{0.32}{\ohm} = \SI{3}{mV}$. With \SI{10}{nH} of connection the same part has \SI{1.8}{\ohm} and misses the requirement. The connection decides, not the capacitance.
+\textbf{What the formula shows.} The largest change is in $I$. A capacitor beside the chip supplies the fast current. At \SI{30}{MHz} it has $|2\pi fL - 1/(2\pi fC)| = \SI{0.32}{\ohm}$, and the long trace has \SI{23}{\ohm}. Almost all of the current takes the short path, and the voltage is $\SI{10}{mA}\times\SI{0.32}{\ohm} = \SI{3}{mV}$. With \SI{10}{nH} of connection the same part has \SI{1.8}{\ohm} and does not meet the requirement. The inductance of the connection is more important than the capacitance.
 
-\textbf{The same idea in research.} Transistors of gallium nitride switch in about a nanosecond. A change of \SI{10}{A} in \SI{1}{ns} gives \SI{10}{V} across only \SI{1}{nH}. Reusch and Strydom (2014) compared board layouts for such converters. Their best layout places the return current on the next layer below the supply current, and the loop has only about \SI{0.4}{nH}. Lecture~7 explains why a return on the next layer reduces the inductance.
+\textbf{An example from research.} Transistors of gallium nitride switch in about a nanosecond. A change of \SI{10}{A} in \SI{1}{ns} gives \SI{10}{V} across only \SI{1}{nH}. Reusch and Strydom (2014) compared board layouts for such converters. Their best layout places the return current on the next layer below the supply current, and the loop has only about \SI{0.4}{nH}. Lecture~7 explains why a return on the next layer reduces the inductance.
 \end{withanswers}
 
 \subsection{Discussion: Kirchhoff's voltage law and the two meters}
@@ -594,35 +594,34 @@ Engineer~A: ``Kirchhoff's voltage law does not hold here. There is no single vol
 \begin{withanswers}
 Both statements are in the literature. Romer (1982) analyses the experiment with the integral of $\Ev$. McDonald shows that circuit analysis works when the flux is included correctly: $0.1 + 0.9 - 1 = 0$. The two descriptions predict the same two readings.
 
-They differ in what they need to know. The field description is always valid. The circuit description needs the position of the flux, so that it can be drawn as a component. It is the better tool when this is known, and it cannot be used when it is not. In a product with a clock, a motor driver and three cables we do not know all the fluxes. At the bench, the ground lead of an oscilloscope probe is one of the two meters: it adds the flux through its own loop to the reading.
+They need different information. The field description is always valid. The circuit description needs the position of the flux, so that it can be drawn as a component. If the position is known, the circuit is easier to use. In a product with a clock, a motor driver and three cables we do not know all the fluxes. At the bench, the ground lead of an oscilloscope probe is one of the two meters: it adds the flux through its own loop to the reading.
 
-\textbf{An open question from current research.} Yokouchi et al.\ (2020) reported a new kind of inductance. In a magnet whose spins form spirals, they measured a voltage that is \ang{90} out of phase with the current, and it became larger when the device was thinner. An ordinary coil behaves in the opposite way. Furuta et al.\ (2024) offer a different explanation: the current warms the sample, the resistance follows the temperature with a delay, and the delay looks like an inductance. One author worked on both papers, and the first group has replied. A voltage that is out of phase with the current is therefore not yet a proof of an inductance. Which measurement would you make: a different frequency, better cooling, or a sample whose resistance falls when it is warmed?
+\textbf{An open question from current research.} Yokouchi et al (2020) reported a new kind of inductance. In a magnet whose spins form spirals, they measured a voltage that is \ang{90} out of phase with the current, and it became larger when the device was thinner. An ordinary coil behaves in the opposite way. Furuta et al (2024) offer a different explanation: the current warms the sample, the resistance follows the temperature with a delay, and the delay looks like an inductance. The first group has replied to this explanation. A voltage that is out of phase with the current is therefore not yet a proof of an inductance. Which measurement would you make: a different frequency, better cooling or a sample whose resistance falls when it is warmed?
 \end{withanswers}
 
 %======================================================================
 \section{Summary}
 
-\begin{keyresult}[What to remember]
+\begin{keyresult}[Main results]
 \begin{itemize}
-  \item $\divg\vec A$ is the outward flux per unit volume (a source); $\curl\vec A$ is the circulation per unit area (a paddle wheel turns).
-  \item The divergence and Stokes theorems turn the integral laws into $\divg\Dv = \rho_v$, $\divg\Bv = 0$, $\curl\Ev = -\partial\Bv/\partial t$ and $\curl\Hv = \Jv + \partial\Dv/\partial t$.
-  \item Taking the divergence of Maxwell--Ampère gives charge continuity, $\divg\Jv = -\partial\rho_v/\partial t$.
-  \item Materials enter through $\eps$, $\mu$ and $\sigma$.
-  \item With phasors, $\partial/\partial t\to\je\omega$; the ratio $\sigma/\omega\eps$ decides whether a material is a conductor or a dielectric at that frequency.
+  \item $\divg\vec A$ is the outward flux per unit volume. $\curl\vec A$ is the circulation per unit area.
+  \item With the divergence theorem and Stokes' theorem the integral laws become $\divg\Dv = \rho_v$, $\divg\Bv = 0$, $\curl\Ev = -\partial\Bv/\partial t$ and $\curl\Hv = \Jv + \partial\Dv/\partial t$.
+  \item The divergence of the Maxwell--Ampère law gives the continuity equation, $\divg\Jv = -\partial\rho_v/\partial t$.
+  \item With phasors, $\partial/\partial t\to\je\omega$; the ratio $\sigma/\omega\eps$ shows if a material is a conductor or a dielectric at a given frequency.
 \end{itemize}
 \end{keyresult}
 
 \plainsection{Reflection}
 
-\reflect{How is circuit theory related to Maxwell's equations?}{It is what Maxwell's equations give when a circuit is small and slow. Equation~\eqref{eq:kvlfar} shows exactly what is neglected. These limits show when a circuit model can be used.}
+\reflect{How is circuit theory related to Maxwell's equations?}{For a small and slow circuit, Maxwell's equations become the laws of circuit theory. Equation~\eqref{eq:kvlfar} shows the term that is neglected.}
 
-\reflect{At 30 MHz the trace is only 0.03 wavelengths long. Why is a line not a good model?}{There are two conditions, and only one of them is about length. The voltage is nearly the same along the trace at \emph{no} current, but a current of \SI{10}{mA} produces \SI{0.23}{V} across its inductance. Both conditions should be checked.}
+\reflect{At \SI{30}{MHz} the trace is only 0.03 wavelengths long. Why is a line not a good model?}{There are two conditions, and only one of them is about length. The voltage is nearly the same along the trace at \emph{no} current, but a current of \SI{10}{mA} produces \SI{0.23}{V} across its inductance. Check both conditions.}
 
-\reflect{The field lines round a wire are circles. Why is the curl zero outside the wire?}{Curl measures local rotation, not the shape of the lines. A small paddle wheel outside the wire feels a stronger field on the inner side over a shorter path and a weaker field on the outer side over a longer path, and the two effects are equal. The integral form (circulation equals enclosed current) and the point form (curl equals current density at this point) answer different questions.}
+\reflect{The field lines round a wire are circles. Why is the curl zero outside the wire?}{Curl is the rotation at a point, and the shape of the lines does not show it. Outside the wire the field on the inner side of a small paddle wheel is stronger, but it acts over a shorter path. On the outer side it is weaker and acts over a longer path. The two effects are equal, so the wheel does not turn.}
 
-\reflect{When do you prefer the integral form, and when the point form?}{Use the integral form when symmetry gives you a surface or path on which the field is constant. Use the point form to derive an equation for the unknown field, such as the wave equation, and to write a numerical solver. Neither contains more physics than the other.}
+\reflect{When do you prefer the integral form, and when the point form?}{Use the integral form when symmetry gives you a surface or path on which the field is constant. Use the point form to derive an equation for the unknown field, such as the wave equation, and to write a numerical solver. Both contain the same physics.}
 
-\reflect{When two models agree on every measurement, how do you choose between them?}{Ask what each model needs to know, and what it costs to use. The circuit needs a complete list of components, and it gives an answer in one line. The field needs the geometry, and it gives an answer everywhere. For a design that you know, write down the first quantity that is missing on its circuit diagram.}
+\reflect{When two models agree on every measurement, how do you choose between them?}{Compare the information and the work that each model needs. The circuit needs a complete list of components, and the calculation is short. The field needs the geometry and more calculation, and it gives the result at every point. For a design that you know, write down the first quantity that is missing on its circuit diagram.}
 
 \plainsection{Exam practice}
 \examintro
@@ -641,7 +640,7 @@ $v = L\,\Delta i/\Delta t = 30.6\times10^{-9}\times0.020/10^{-9} = \SI{0.61}{V}$
 \par\textbf{(d)} $\lambda = c/(f\sqrt{3.2})$ is \SI{1.68}{m} at \SI{100}{MHz} and \SI{6.7}{cm} at \SI{2.5}{GHz}. \mks{1}
 At \SI{100}{MHz} the length is $0.036\,\lambda$: an inductor. \mks{1}
 At \SI{2.5}{GHz} it is $0.9\,\lambda$: no single component, a transmission line or a field calculation is needed. \mks{1}
-\examiner{The answer ``a wire'' for \SI{100}{MHz} earns no mark. Nineteen ohms is not negligible in a \SI{50}{\ohm} system.}
+\examiner{The answer ``a wire'' for \SI{100}{MHz} earns no mark. A reactance of \SI{19}{\ohm} is not negligible in a \SI{50}{\ohm} system.}
 \end{modelans}
 \end{examq}
 
@@ -653,46 +652,46 @@ Wet concrete has $\eps_r = 6$ and $\sigma = \SI{0.02}{S/m}$ and is not magnetic.
 \par\textbf{(d)} The electric field at a point is \SI{10}{V/m} (peak) at \SI{100}{MHz}. Find the magnitudes of both current densities, and the magnitude and phase of their sum relative to $\Ev$. \mks{5}
 \par\textbf{(e)} Take the divergence of the Maxwell--Ampère law and show that it contains the conservation of charge. \mks{4}
 \begin{modelans}
-\par\textbf{(a)} Faraday: $\oint_C\Ev\cdot\dl = -\int_S\pdiff\Bv t\cdot\dS$. Stokes's theorem turns the left side into $\int_S(\curl\Ev)\cdot\dS$. \mks{2}
+\par\textbf{(a)} Faraday: $\oint_C\Ev\cdot\dl = -\int_S\pdiff\Bv t\cdot\dS$. Stokes' theorem turns the left side into $\int_S(\curl\Ev)\cdot\dS$. \mks{2}
 Both sides are integrals over the same surface, and $S$ is arbitrary. The integrands must be equal at every point: $\curl\Ev = -\partial\Bv/\partial t$. \mks{2}
 In the same way $\oint_C\Hv\cdot\dl = \int_S(\Jv+\partial\Dv/\partial t)\cdot\dS$ gives $\curl\Hv = \Jv + \partial\Dv/\partial t$. \mks{2}
 For sinusoidal fields $\partial/\partial t\to\je\omega$, and with $\Jv = \sigma\Ev$: $\curl\Ev = -\je\omega\mu\Hv$ and $\curl\Hv = (\sigma+\je\omega\eps)\Ev$. \mks{2}
 \par\textbf{(b)} The current densities are $\sigma|E|$ and $\omega\eps|E|$. They are equal at $f_\times = \sigma/2\pi\eps$. \mks{2}
 $f_\times = 0.02/[2\pi(6)(8.854\times10^{-12})] = \SI{60}{MHz}$. \mks{2}
 \par\textbf{(c)} $\sigma/\omega\eps = f_\times/f$, which is 60 at \SI{1}{MHz} and 0.025 at \SI{2.4}{GHz}. \mks{2}
-At \SI{1}{MHz} conduction dominates, but the ratio is below 100, so the material is a lossy conductor and not a good conductor. At \SI{2.4}{GHz} it is a dielectric with small losses. \mks{2}
+At \SI{1}{MHz} the conduction current is larger, but the ratio is below 100, so the material is a lossy conductor and not a good conductor. At \SI{2.4}{GHz} it is a dielectric with small losses. \mks{2}
 \par\textbf{(d)} $J_c = 0.02\times10 = \SI{0.20}{A/m^2}$ \mks{1}
 $J_d = \omega\eps E = 2\pi(10^8)(6)(8.854\times10^{-12})(10) = \SI{0.33}{A/m^2}$ \mks{1}
-The displacement current leads by $90^\circ$, so the sum is $\sqrt{0.20^2+0.334^2} = \SI{0.39}{A/m^2}$, \mks{2}
-at an angle $\arctan(0.334/0.20) = 59^\circ$ ahead of $\Ev$. \mks{1}
+The displacement current leads by $90\degr$, so the sum is $\sqrt{0.20^2+0.334^2} = \SI{0.39}{A/m^2}$, \mks{2}
+at an angle $\arctan(0.334/0.20) = 59\degr$ ahead of $\Ev$. \mks{1}
 \par\textbf{(e)} The divergence of a curl is zero, so $0 = \divg\Jv + \partial(\divg\Dv)/\partial t$. \mks{2}
 With $\divg\Dv = \rho_v$: $\divg\Jv = -\partial\rho_v/\partial t$. A net current out of a point reduces the charge there. Without the displacement current this would not follow. \mks{2}
-\examiner{The key sentence in (a) is ``this holds for every surface''. Without it the step from equal integrals to equal integrands is not justified.}
+\examiner{The necessary sentence in (a) is ``this is true for every surface''. Without it the step from equal integrals to equal integrands is not justified.}
 \end{modelans}
 \end{examq}
 
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Appendix~A (vector analysis), Sections~B.1--B.4 (Maxwell's equations) and 5.3--5.6 (non-ideal components).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~3.1.7 and 5.1--5.5.
-  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~4.2 and 4.5.
-  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~3 (vector analysis) and Sections~6.7--6.10 (continuity, charge relaxation, phasor form).
-  \item D.~J.~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~1 for an exceptionally clear treatment of vector calculus.
-  \item D.~K.~Cheng, \emph{Field and Wave Electromagnetics}: Section~7.7 (time-harmonic fields).
-  \item 3Blue1Brown (G.~Sanderson), \emph{Divergence and curl: The language of Maxwell's equations, fluid flow, and more}, video, 2018, 3blue1brown.com/lessons/divergence-and-curl. One correction by its author: at 4:55 the voice says that clockwise rotation has positive curl. Anticlockwise is positive, as the drawing shows.
+  \item CR~Paul, RC~Scully and MA~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd edition, Wiley, 2023 (course textbook): Appendix~A (vector analysis), Sections~B.1--B.4 (Maxwell's equations) and 5.3--5.6 (non-ideal components).
+  \item HW~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~3.1.7 and 5.1--5.5.
+  \item L~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Sections~4.2 and 4.5.
+  \item FT~Ulaby and U~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~3 (vector analysis) and Sections~6.7--6.10 (continuity, charge relaxation, phasor form).
+  \item DJ~Griffiths, \emph{Introduction to Electrodynamics}: Chapter~1 for a clear explanation of vector calculus.
+  \item DK~Cheng, \emph{Field and Wave Electromagnetics}: Section~7.7 (time-harmonic fields).
+  \item 3Blue1Brown (G~Sanderson), \emph{Divergence and curl: The language of Maxwell's equations, fluid flow, and more}, video, 2018, 3blue1brown.com/lessons/divergence-and-curl. One correction by its author: at 4:55 the voice says that clockwise rotation has positive curl. Anticlockwise is positive, as the drawing shows.
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}
-  \item R.~H.~Romer, ``What do `voltmeters' measure? Faraday's law in a multiply connected region'', \emph{American Journal of Physics} \textbf{50}, 1089--1093 (1982).
-  \item K.~T.~McDonald, ``Lewin's circuit paradox'', Princeton University, kirkmcd.princeton.edu/examples/lewin.pdf.
-  \item D.~Reusch and J.~Strydom, ``Understanding the effect of PCB layout on circuit performance in a high-frequency gallium-nitride-based point of load converter'', \emph{IEEE Transactions on Power Electronics} \textbf{29}, 2008--2015 (2014).
-  \item T.~Yokouchi et al., ``Emergent electromagnetic induction in a helical-spin magnet'', \emph{Nature} \textbf{586}, 232--236 (2020), doi:10.1038/s41586-020-2775-x.
-  \item S.~Furuta et al., ``Reconsidering the nonlinear emergent inductance: time-varying Joule heating and its impact on the AC electrical response'', arXiv:2407.00309 (2024). Reply of the first group: arXiv:2407.15682.
+  \item RH~Romer, ``What do `voltmeters' measure? Faraday's law in a multiply connected region'', \emph{American Journal of Physics} \textbf{50}, 1089--1093 (1982).
+  \item KT~McDonald, ``Lewin's circuit paradox'', Princeton University, kirkmcd.princeton.edu/\allowbreak examples/lewin.pdf.
+  \item D~Reusch and J~Strydom, ``Understanding the effect of PCB layout on circuit performance in a high-frequency gallium-nitride-based point of load converter'', \emph{IEEE Transactions on Power Electronics} \textbf{29}, 2008--2015 (2014).
+  \item T~Yokouchi et al, ``Emergent electromagnetic induction in a helical-spin magnet'', \emph{Nature} \textbf{586}, 232--236 (2020), doi:10.1038/s41586-020-2775-x.
+  \item S~Furuta et al, ``Reconsidering the nonlinear emergent inductance: time-varying Joule heating and its impact on the AC electrical response'', arXiv:2407.00309 (2024). Reply of the first group: arXiv:2407.15682.
 \end{itemize}
 
 \begin{problems}
-  \item Find the divergence and curl of (a) $\vec A = x\uvec x + y\uvec y$, (b) $\vec A = -y\uvec x + x\uvec y$, (c) $\vec A = y\uvec x$. Sketch each field and say which has sources and which circulates.
-  \ans{(a) 2, 0; (b) 0, $2\uvec z$; (c) 0, $-\uvec z$ (a shear flow circulates although its lines are straight).}
+  \item Find the divergence and curl of (a) $\vec A = x\uvec x + y\uvec y$, (b) $\vec A = -y\uvec x + x\uvec y$, (c) $\vec A = y\uvec x$. Sketch each field. Which fields have sources, and which have a curl?
+  \ans{(a) 2, 0; (b) 0, $2\uvec z$; (c) 0, $-\uvec z$ (the lines are straight, but the curl is not zero).}
   \item Verify the divergence theorem for $\vec A = r^2\uvec r$ (cylindrical) over a cylinder of radius $a$ and height $h$.
   \ans{Both sides equal $2\pi a^3h$.}
   \item In a region $\Dv = \uvec r\,\rho_0 r^2/4$ (cylindrical, $r<a$). Find the charge density and the total charge per unit length inside $r<a$.
@@ -700,35 +699,35 @@ With $\divg\Dv = \rho_v$: $\divg\Jv = -\partial\rho_v/\partial t$. A net current
   \item Show that $\Ev = E_0\cos(\omega t - \beta z)\uvec x$ satisfies $\divg\Ev = 0$, and use Faraday's law to find the accompanying $\Bv$ (ignore any static part).
   \ans{$\Bv = (\beta E_0/\omega)\cos(\omega t - \beta z)\uvec y$.}
   \item Write in phasor form, then find the time-domain sum: $v_1 = 3\cos(\omega t)$ and $v_2 = 4\sin(\omega t)$.
-  \ans{$\tilde v = 3 - 4\je = 5\e^{-\je53.1^\circ}$, so $v = 5\cos(\omega t - 53.1^\circ)$.}
+  \ans{$\tilde v = 3 - 4\je = 5\e^{-\je53.1\degr}$, so $v = 5\cos(\omega t - 53.1\degr )$.}
   \item Find the crossover frequency $f_\times$ for (a) wet soil ($\sigma = \SI{e-2}{S/m}$, $\eps_r = 15$) and (b) dry soil ($\sigma = \SI{e-4}{S/m}$, $\eps_r = 3$). Is soil a conductor or a dielectric for an AM broadcast signal at \SI{1}{MHz}?
-  \ans{(a) \SI{12}{MHz}, (b) \SI{600}{kHz}; at \SI{1}{MHz} wet soil is (moderately) conducting, dry soil is a lossy dielectric.}
+  \ans{(a) \SI{12}{MHz}, (b) \SI{600}{kHz}; at \SI{1}{MHz} wet soil is a moderate conductor, dry soil is a lossy dielectric.}
 \end{problems}
 
 \begin{solutions}
 
-\sol{1}{Paul et al.\ App.~A}
+\sol{1}{Paul et al Appendix~A}
 (a) $\divg\vec A = \partial x/\partial x + \partial y/\partial y = 2$. The $z$ component of the curl is $\partial y/\partial x - \partial x/\partial y = 0$. The arrows point away from the origin and become longer: a source everywhere, no circulation.
-\par(b) $\divg\vec A = \partial(-y)/\partial x + \partial x/\partial y = 0$. The curl is $\partial x/\partial x - \partial(-y)/\partial y = 2$ along $z$. The arrows form circles, as for rigid rotation: circulation everywhere, no source.
-\par(c) $\divg\vec A = \partial y/\partial x = 0$. The curl is $0 - \partial y/\partial y = -1$ along $z$. All lines are straight and parallel to $x$, but the field is stronger at larger $y$, so a paddle wheel turns clockwise. Straight lines can have curl, just as curved lines can have none.
+\par(b) $\divg\vec A = \partial(-y)/\partial x + \partial x/\partial y = 0$. The curl is $\partial x/\partial x - \partial(-y)/\partial y = 2$ along $z$. The arrows form circles, as for rigid rotation: curl everywhere, no source.
+\par(c) $\divg\vec A = \partial y/\partial x = 0$. The curl is $0 - \partial y/\partial y = -1$ along $z$. All lines are straight and parallel to $x$, but the field is stronger at larger $y$, so a paddle wheel turns clockwise. A field with straight lines can therefore have a curl, and a field with curved lines can have none.
 
-\sol{2}{Paul et al.\ App.~A}
+\sol{2}{Paul et al Appendix~A}
 \par\emph{Surface side.} $\vec A$ is radial, so only the curved wall contributes: $a^2\times2\pi ah = 2\pi a^3h$.
 \par\emph{Volume side.} $\divg\vec A = \frac1r\frac{\dd}{\dd r}(r\cdot r^2) = 3r$, and $\int_0^a3r\,(2\pi rh)\,\dd r = 6\pi h\,a^3/3 = 2\pi a^3h$. The two agree. Do not use $\partial A_r/\partial r = 2r$: the factor $r$ belongs inside the derivative.
 
-\sol{3}{Paul et al.\ App.~B, \S B.2}
+\sol{3}{Paul et al Appendix~B, \S B.2}
 $\rho_v = \divg\Dv = \frac1r\frac{\dd}{\dd r}\big(r\cdot\frac{\rho_0r^2}{4}\big) = \frac1r\cdot\frac{3\rho_0r^2}{4} = \frac34\rho_0r$.
-The charge per metre follows from Gauss's law without another integration: $Q' = 2\pi a\,D_r(a) = 2\pi a\,\rho_0a^2/4 = \pi\rho_0a^3/2$. As a check, $\int_0^a\frac34\rho_0r\,2\pi r\,\dd r = \frac{3\pi\rho_0}{2}\cdot\frac{a^3}{3}$ gives the same.
+The charge per metre follows from Gauss' law without another integration: $Q' = 2\pi a\,D_r(a) = 2\pi a\,\rho_0a^2/4 = \pi\rho_0a^3/2$. As a check, $\int_0^a\frac34\rho_0r\,2\pi r\,\dd r = \frac{3\pi\rho_0}{2}\cdot\frac{a^3}{3}$ gives the same.
 
-\sol{4}{Paul et al.\ App.~B, \S B.5}
+\sol{4}{Paul et al Appendix~B, \S B.5}
 $E_x$ does not depend on $x$, so $\divg\Ev = 0$. The only non-zero part of the curl is $\uvec y\,\partial E_x/\partial z = \uvec y\,\beta E_0\sin(\omega t-\beta z)$. Faraday's law gives $\partial B_y/\partial t = -\beta E_0\sin(\omega t-\beta z)$, and integration over time gives $B_y = (\beta E_0/\omega)\cos(\omega t-\beta z)$. The ratio $E/B = \omega/\beta$ is a speed. Lecture~4 shows that it is the speed of light.
 
-\sol{5}{Paul et al.\ App.~A}
-$\cos\omega t$ has the phasor 1. $\sin\omega t = \cos(\omega t-90^\circ)$ has the phasor $\e^{-\je90^\circ} = -\je$. The sum is $\tilde v = 3 - 4\je$, with magnitude 5 and angle $-\arctan(4/3) = -53.1^\circ$, so $v(t) = 5\cos(\omega t-53.1^\circ)$.
+\sol{5}{Paul et al Appendix~A}
+$\cos\omega t$ has the phasor 1. $\sin\omega t = \cos(\omega t-90\degr )$ has the phasor $\e^{-\je90\degr} = -\je$. The sum is $\tilde v = 3 - 4\je$, with magnitude 5 and angle $-\arctan(4/3) = -53.1\degr$, so $v(t) = 5\cos(\omega t-53.1\degr )$.
 
-\sol{6}{Paul et al.\ App.~B, \S B.4}
+\sol{6}{Paul et al Appendix~B, \S B.4}
 $f_\times = \sigma/2\pi\eps$. (a) $10^{-2}/[2\pi(15)(8.854\times10^{-12})] = \SI{12}{MHz}$. (b) $10^{-4}/[2\pi(3)(8.854\times10^{-12})] = \SI{600}{kHz}$.
-At \SI{1}{MHz} wet soil has $\sigma/\omega\eps = 12$: conduction dominates, although the soil is not a good conductor. Dry soil has $0.6$: the displacement current is larger, so it is a lossy dielectric. An AM signal therefore spreads differently after rain.
+At \SI{1}{MHz} wet soil has $\sigma/\omega\eps = 12$: the conduction current is larger, although the soil is not a good conductor. Dry soil has $0.6$: the displacement current is larger, so it is a lossy dielectric. An AM signal therefore spreads differently after rain.
 \end{solutions}
 
 \end{document}

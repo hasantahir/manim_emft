@@ -689,7 +689,7 @@ At present $c_3 = 0.67\ \text{V}$.
 
 <div class="mt-6">
 
-**Three ways to begin:** change one quantity in the formula, move the line to another frequency, or ask when the clock has to run.
+**Ways to begin:** change one quantity in the formula, move the line to another frequency, or ask when the clock has to run.
 
 </div>
 </div>
@@ -895,9 +895,9 @@ clicks: 1
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-5 items-start">
 <div class="try" text-lg>
 
-The motor driver and the sensor share one ground track of $50\ \text{m}\Omega$. The motor takes $4\ \text{A}$.
+The motor driver and the sensor share one ground trace of $50\ \text{m}\Omega$. The motor takes $4\ \text{A}$.
 
-**1.** Which voltage appears along the track?
+**1.** Which voltage appears along the trace?
 
 **2.** The sensor gives $10\ \text{mV}$ per degree. Convert this voltage to an error in degrees.
 
@@ -966,7 +966,7 @@ class: exam
 
 <div class="try mt-3" text-base>
 
-A drone's flight controller sits $3\ \text{cm}$ from a brushless motor ESC (electronic speed controller) switching $30\ \text{A}$ pulses, which occasionally shifts the compass reading. **(a)** Identify the **source**, **coupling path**, and **receptor**. **(b)** Is this primarily a conducted, near-field, or far-field problem? **(&#99;)** Name one design change at the source and one on the path.
+The compass of a drone is $3\ \text{cm}$ from the motor controller, which switches current pulses of $30\ \text{A}$. The reading of the compass is sometimes wrong. **(a)** Identify the **source**, **coupling path**, and **receptor**. **(b)** Is the coupling conducted, through the near field, or through the far field? **(&#99;)** Name one design change at the source and one on the path.
 
 </div>
 
@@ -974,7 +974,7 @@ A drone's flight controller sits $3\ \text{cm}$ from a brushless motor ESC (elec
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-**Source:** ESC switching stage &nbsp;·&nbsp; **Receptor:** magnetometer / compass
+**Source:** the switched current of the motor &nbsp;·&nbsp; **Receptor:** the compass
 
 </div>
 <div class="dwhy">
@@ -997,7 +997,7 @@ A drone's flight controller sits $3\ \text{cm}$ from a brushless motor ESC (elec
 </div>
 <div v-click="3" class="dcheck">
 
-**(&#99;) Design changes:** at the source, twist the power wires, so that the fields of the two currents cancel, and add capacitors close to the ESC; on the path, move the compass away from the power wires.
+**(&#99;) Design changes:** at the source, twist the power wires, so that the fields of the two currents cancel, and add capacitors close to the motor controller; on the path, move the compass away from the power wires.
 
 </div>
 </div>

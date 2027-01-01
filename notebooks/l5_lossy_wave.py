@@ -69,8 +69,8 @@ def _(embed, mo):
     \eta = \sqrt{\frac{j\omega\mu}{\sigma + j\omega\varepsilon}},\qquad
     \delta = \frac{1}{\alpha}.$$
 
-    **Learning outcome:** predict, from the loss tangent $\sigma/\omega\varepsilon$,
-    how fast a wave decays and how far $\vec{H}$ lags $\vec{E}$, then check it here.
+    **Learning outcome:** use the loss tangent $\sigma/\omega\varepsilon$ to predict how fast a wave decays
+    and by which angle $\vec{H}$ lags $\vec{E}$, and compare with the picture.
     """) if not embed else None
     return
 
@@ -115,7 +115,7 @@ def _(EPS0, MU0, eps_r, freq, log_sigma, material, materials, np):
     elif loss_tan > 100:
         regime = "good conductor"
     else:
-        regime = "quasi-conductor"
+        regime = "lossy medium"
     return alpha, beta, delta, eta, f, lam, loss_tan, regime
 
 
@@ -240,14 +240,14 @@ def _(embed, mo):
     mo.md(r"""
     ### Try this
 
-    1. **Seawater, 1 kHz → 1 GHz.** Watch the loss tangent cross 1. Where does
+    1. **Seawater, from 1 kHz to 1 GHz.** Find the frequency where the loss tangent is 1. Where does
        $\angle\eta$ move from $45^\circ$ towards $0^\circ$?
     2. **Copper.** Check $\delta \approx 66\ \mu\mathrm{m}$ at 1 MHz, and that
        $\vec{H}$ lags $\vec{E}$ by $45^\circ$ at every frequency.
     3. **Free space.** Why does the dashed envelope stay flat, and the red and blue
        curves lie on top of each other?
-    4. Drag $\omega t$: in a good conductor the wave is gone within about one wavelength.
-       Count how many crests you see before $z = \delta$.
+    4. Move the slider $\omega t$. In a good conductor the wave decays to 0.2% of its amplitude within one
+       wavelength. How many crests do you see before $z = \delta$?
     """) if not embed else None
     return
 

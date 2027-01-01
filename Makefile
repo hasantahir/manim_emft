@@ -17,6 +17,7 @@ SHELL    := /bin/bash
 UV       ?= uv
 NPM      ?= npm
 PDFLATEX ?= pdflatex
+LUALATEX ?= lualatex
 PDF2SVG  ?= pdf2svg
 FFMPEG   ?= ffmpeg
 
@@ -273,11 +274,12 @@ $(FIGURES_DIR)/%.svg: slides/figures/%.tex slides/figures/emc-style.tex
 HANDOUT_TEX := $(wildcard slides/figures/handouts/*.tex)
 HANDOUT_PDF := $(patsubst slides/figures/handouts/%.tex,$(HANDOUTS_DIR)/%.pdf,$(HANDOUT_TEX))
 
-$(HANDOUTS_DIR)/%.pdf: slides/figures/handouts/%.tex
+# The University's typeface and colours come from handouts/ (uog-sheet.sty, uog-brand.sty, fonts/), so LuaLaTeX runs there.
+$(HANDOUTS_DIR)/%.pdf: slides/figures/handouts/%.tex handouts/uog-sheet.sty handouts/uog-brand.sty
 	@mkdir -p "$(HANDOUTS_DIR)" "slides/figures/build/handouts"
-	@$(PDFLATEX) -interaction=nonstopmode -halt-on-error \
-	  -output-directory "slides/figures/build/handouts" "$<" > "slides/figures/build/handouts/$*.out" 2>&1 \
-	  || { echo "FAILED: $< (see slides/figures/build/handouts/$*.out)"; tail -20 "slides/figures/build/handouts/$*.out"; exit 1; }
+	@(cd handouts && $(LUALATEX) -interaction=nonstopmode -halt-on-error \
+	  -output-directory "../slides/figures/build/handouts" "../$<") > "slides/figures/build/handouts/$*.txt" 2>&1 \
+	  || { echo "FAILED: $< (see slides/figures/build/handouts/$*.txt)"; tail -20 "slides/figures/build/handouts/$*.txt"; exit 1; }
 	cp "slides/figures/build/handouts/$*.pdf" "$@"
 	@echo "BUILT   $@"
 

@@ -256,7 +256,7 @@ Find $\eta$, $u_p$ and $\lambda$ at 1 MHz in
 1. copper ($\sigma = 5.8\times10^7$ S/m, $\varepsilon_r = 1$),
 2. seawater ($\sigma = 4$ S/m, $\varepsilon_r = 81$).
 
-Both have $\mu_r = 1$. First check the class of medium.
+Both have $\mu_r = 1$. First calculate the loss tangent.
 
 <div v-click="1" class="mt-3">
 
@@ -310,7 +310,7 @@ An enclosure wall is 1 mm of aluminium, with $\sigma = 3.82\times10^7$ S/m and $
 </div>
 <div v-click="3" class="say small mt-4">
 
-The same wall is transparent to mains-frequency fields and nearly opaque at 1 MHz. Compare the thickness of a wall with the skin depth.
+The same wall has almost no effect on a field at 50 Hz, and it attenuates a field at 1 MHz by more than 100 dB. Compare the thickness of a wall with its skin depth.
 
 </div>
 </div>
@@ -338,7 +338,7 @@ class: task
 
 Distilled water at 3 GHz has $\varepsilon_r = 76.7$ and $\tan\theta = 0.157$.
 
-1. Which class of medium is it?
+1. Is it a dielectric, a conductor or a general lossy medium?
 2. Estimate $\alpha$ using $\alpha \approx \tfrac{1}{2}\beta\tan\theta$.
 3. Over what distance does the field fall to $1/e$? How many dB per centimetre is that?
 
@@ -391,7 +391,7 @@ class: task
 <LiveT1 name="sea" :step="$clicks" :height="350" alt="A wave in air travels down to the surface of the sea. After the click the reflected wave is shown, as large as the incident one, with the opposite sign at the surface: 99 percent of the power. One percent enters the sea, where the field is so small that it is drawn 100 times larger. It falls to 1/e in 25 centimetres." />
 <div>
 
-A 1 MHz plane wave in air strikes a calm sea at normal incidence. Using $\eta_{\text{sea}} = 1.4\angle45^\circ\ \Omega$ from Problem 4, find
+A 1 MHz plane wave in air arrives at a calm sea at normal incidence. Using $\eta_{\text{sea}} = 1.4\angle45^\circ\ \Omega$ from Problem 4, find
 
 1. $\Gamma$ and $\tau$,
 2. the fraction of the incident power that enters the sea.
@@ -406,7 +406,7 @@ Power entering: $1 - |\Gamma|^2 \approx 1\%$
 
 <div class="say small mt-2">
 
-**Labs 2 and 3:** the same algebra, $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, describes a line with a near short circuit.
+**Labs 2 and 3:** the same equation, $\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, describes a line with a very small load impedance.
 
 </div>
 </div>
@@ -510,7 +510,7 @@ The enclosure has a 10 cm ventilation slot.
 
 <div class="say small mt-2">
 
-The solid wall gives over 213 dB. The opening sets the shielding.
+The solid wall gives over 213 dB. The opening determines the shielding of the enclosure.
 
 </div>
 </div>
@@ -547,10 +547,10 @@ glow: right
 
 <div class="steps mt-4">
 
-1. Classify the medium with $\sigma/\omega\varepsilon$ before choosing a formula.
+1. Calculate $\sigma/\omega\varepsilon$ before you choose a formula.
 2. Check directions: $\vec{E}\times\vec{H}$ must point along the direction of travel.
-3. $\Gamma$ is a field ratio; power goes as $|\Gamma|^2$.
-4. Measure thickness in skin depths and apertures in wavelengths.
+3. $\Gamma$ is a ratio of fields. The reflected fraction of the power is $|\Gamma|^2$.
+4. Compare the thickness of a wall with the skin depth, and the length of an opening with the wavelength.
 
 </div>
 

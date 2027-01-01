@@ -7,10 +7,10 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 4
 text: large
-parts: ['Boundary conditions', "Laplace's equation and images", 'Finite regions']
+parts: ['Boundary conditions and images', 'Return currents on a board', 'Finite regions']
 topics:
-  - ["tangential and normal fields", "surface current on a metal"]
-  - ["Poisson's and Laplace's equations", "method of images", "return current density", "slot in a ground plane", "one ground plane or two", "design of a board layout"]
+  - ["tangential and normal fields", "Poisson's and Laplace's equations", "method of images", "return current density"]
+  - ["slot in a ground plane", "one ground plane or two", "design of a board layout"]
   - ["potential on a resistive sheet", "finite-difference method"]
 board: "the return current density under a trace, and the finite-difference formula."
 highlighter: shiki
@@ -41,8 +41,8 @@ chrome: false
 <!--
 OUTLINE (50 minutes). The example of this lecture is the return current in the ground plane of our board: first for a solid plane, then for a plane with a slot.
 - 0:00 to 0:03  Learning outcomes, outline and introduction.
-- 0:03 to 0:06  Part 1, Boundary conditions: Tangential and normal fields; surface current on a metal.
-- 0:06 to 0:37  Part 2, Laplace's equation and images: Poisson's and Laplace's equations; method of images; return current density; slot in a ground plane; one ground plane or two; design of a board layout.
+- 0:03 to 0:21  Part 1, Boundary conditions and images: Tangential and normal fields; Poisson's and Laplace's equations; method of images; return current density.
+- 0:21 to 0:37  Part 2, Return currents on a board: Slot in a ground plane; one ground plane or two; design of a board layout.
 - 0:37 to 0:49  Part 3, Finite regions: Potential on a resistive sheet; finite-difference method.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the return current density under a trace, and the finite-difference formula. The sheet "Board notes" has the lines to write.
@@ -130,10 +130,10 @@ colour: pink
 chrome: false
 ---
 
-# Boundary conditions
+# Boundary conditions and images
 
 <!--
-Section slide, a few seconds. What the fields do at a surface.
+Section slide, a few seconds. What the fields do at a surface, how to replace a metal plane by an image, and where the return current flows.
 -->
 
 ---
@@ -183,20 +183,7 @@ Reading: Paul et al. App. B, section B.3, pp. 720 to 724.
 -->
 
 ---
-layout: section
-part: 2
-colour: green
-chrome: false
----
-
-# Laplace's equation and images
-
-<!--
-Section slide, a few seconds. How to replace a metal plane by an image, and where the return current flows.
--->
-
----
-part: 2
+part: 1
 glow: left
 clicks: 3
 ---
@@ -248,7 +235,7 @@ Everything after this slide relies on uniqueness: images, the grid and the resis
 -->
 
 ---
-part: 2
+part: 1
 glow: right
 clicks: 1
 ---
@@ -292,7 +279,7 @@ Reading: Paul et al. App. B, section B.7, pp. 741 to 744.
 -->
 
 ---
-part: 2
+part: 1
 clicks: 1
 class: task
 ---
@@ -328,7 +315,7 @@ The second check is the boundary condition: at the plane the vertical parts of H
 -->
 
 ---
-part: 2
+part: 1
 glow: right
 clicks: 3
 ---
@@ -383,7 +370,7 @@ Reading: Ott (2009) section 10.6, pp. 391 to 409.
 -->
 
 ---
-part: 2
+part: 1
 glow: left
 clicks: 1
 class: task
@@ -426,6 +413,19 @@ Clock 0:18 to 0:21 (3 min): 2 for the task, 1 together.
 Many students draw the short path at both frequencies. Discuss why the path depends on frequency: least resistance at low frequency, least inductance at high frequency.
 Between the two cases the path changes gradually, somewhere between a few kilohertz and some hundred kilohertz for a board like this.
 Current that returns directly below the trace encloses a very small area. Lecture 9 calculates how much less this pair radiates than the trace alone.
+-->
+
+---
+layout: section
+part: 2
+colour: green
+chrome: false
+---
+
+# Return currents on a board
+
+<!--
+Section slide, a few seconds. What a slot, a second current and the layout of the board change.
 -->
 
 ---
@@ -499,7 +499,7 @@ class: task
 
 <div class="mt-1" text-lg>
 
-**1.** For the clock, the share of the return current further than $x$ to one side is about $h/(\pi x)$. Calculate it for $x = 20\ \text{mm}$, $h = 1.6\ \text{mm}$. <span v-click="1" class="ans">$2.5\,\%$</span>
+**1.** For the clock, the fraction of the return current further than $x$ to one side is about $h/(\pi x)$. Calculate it for $x = 20\ \text{mm}$, $h = 1.6\ \text{mm}$. <span v-click="1" class="ans">$2.5\,\%$</span>
 
 **2.** Which statement can you support, and for which current? Write a **claim** and a **calculation**.
 
@@ -540,7 +540,7 @@ clicks: 1
 
 <div class="mt-3" text-lg>
 
-Engineer A is concerned with the motor, and engineer B with the clock. One solid plane with separate **areas** serves both.
+Engineer A is concerned with the motor, and engineer B with the clock. One solid plane with separate **areas** is sufficient for both.
 
 </div>
 </div>
@@ -588,7 +588,7 @@ A board of $100 \times 60\ \text{mm}$ carries a power connector, a motor driver 
 - the motor current gives less than $0.08\ \text{mV}$ below the sensor, a tenth of one step of the converter
 - at most $1\,\%$ of the clock current returns below the sensor
 
-**Given:** a plane has $0.5\ \text{m}\Omega$ for each square, and the share beyond $x$ is $h/(\pi x)$.
+**Given:** a plane has $0.5\ \text{m}\Omega$ for each square, and the fraction of the clock current beyond $x$ is $h/(\pi x)$.
 
 </div>
 <div class="try" text-lg>
@@ -605,7 +605,7 @@ A board of $100 \times 60\ \text{mm}$ carries a power connector, a motor driver 
 
 <div class="mt-6">
 
-**Three ways to begin:** move the parts, change the height $h$, or take one part off the board.
+**Ways to begin:** move the parts, change the height $h$, or take one part off the board.
 
 </div>
 </div>
@@ -641,7 +641,7 @@ clicks: 2
 
 <div v-click="1" class="mt-3" text-lg>
 
-**From the formula:** a share of $1\,\%$ needs $x = 32\,h$. This is $51\ \text{mm}$ for $h = 1.6\ \text{mm}$, and $6\ \text{mm}$ for $h = 0.2\ \text{mm}$. The height of the trace decides how close the parts may be.
+**From the formula:** a fraction of $1\,\%$ needs $x = 32\,h$. This is $51\ \text{mm}$ for $h = 1.6\ \text{mm}$, and $6\ \text{mm}$ for $h = 0.2\ \text{mm}$. The height of the trace decides how close the parts may be.
 
 </div>
 <div v-click="2" class="mt-2" text-lg>
@@ -843,8 +843,8 @@ glow: right
 
 | Part | Main result |
 |---|---|
-| Boundary conditions | At a metal surface $\vec{E}$ is perpendicular to the surface, and the surface current is $\vec{J}_s = \hat{n}\times\vec{H}$. |
-| Laplace's equation and images | At $30\ \text{MHz}$, $80\%$ of the return current flows within three heights of the trace. At $1\ \text{kHz}$ it takes the path of least resistance. One solid plane with separate areas serves both. |
+| Boundary conditions and images | At a metal surface $\vec{E}$ is perpendicular to the surface, and the surface current is $\vec{J}_s = \hat{n}\times\vec{H}$. At $30\ \text{MHz}$, $80\%$ of the return current flows within three heights of the trace. |
+| Return currents on a board | A slot below the trace increases the voltage in the plane. At $1\ \text{kHz}$ the current takes the path of least resistance. One solid plane with separate areas is sufficient for the motor and for the clock. |
 | Finite regions | Without charge, the potential at each point is the average of its neighbours. Finite differences use this for any shape. |
 
 </div>
@@ -929,7 +929,7 @@ $$H_x(x,0) = 2\cdot\frac{I}{2\pi\sqrt{h^2+x^2}}\,\frac{h}{\sqrt{h^2+x^2}} = \fra
 </div>
 <div class="dwhy">
 
-**1. Superpose trace $+I$ at $+h$ and image $-I$ at $-h$:** vertical $H_z$ cancels at $z = 0$; horizontal $H_x$ doubles
+**1. Add the fields** of the trace $+I$ at $+h$ and of the image $-I$ at $-h$: at $z = 0$ the vertical parts cancel, and the horizontal parts add
 
 </div>
 </div>
@@ -1044,7 +1044,7 @@ $$V(x \pm \Delta) = V(x) \pm \Delta V'(x) + \frac{\Delta^2}{2}V''(x) \pm \frac{\
 </div>
 <div class="dwhy">
 
-**1. Taylor series, forward and backward** from grid point $x$, spacing $\Delta$
+**1. Two Taylor series** from the grid point $x$, one in each direction, with the spacing $\Delta$
 
 </div>
 </div>
@@ -1056,7 +1056,7 @@ $$V''(x) = \frac{V(x+\Delta) - 2V(x) + V(x-\Delta)}{\Delta^2} + O(\Delta^2)$$
 </div>
 <div class="dwhy">
 
-**2. Add the two series:** odd derivatives ($V', V'''$) cancel
+**2. Add the two series:** the odd derivatives $V'$ and $V'''$ cancel
 
 </div>
 </div>
@@ -1068,7 +1068,7 @@ $$\frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} = 0 \;\i
 </div>
 <div class="dwhy">
 
-**3. Apply in $x$ and $y$:** the differential equation becomes an average, repeated over the grid
+**3. The same in $y$:** the differential equation becomes an average for each point
 
 </div>
 </div>
@@ -1121,7 +1121,7 @@ class: exam
 
 <div class="try mt-3" text-base>
 
-**(a)** An electric field line in air ($\varepsilon_{r1} = 1$) strikes a charge-free FR-4 surface ($\varepsilon_{r2} = 4.4$) at $\theta_1 = 30^\circ$ from the normal. Find the angle $\theta_2$ inside the FR-4. *(4 marks)* **(b)** A PCB clock trace lies $h = 0.25\ \text{mm}$ above a solid ground plane. Find the total strip width ($2x_0$) carrying **$75\%$** of the high-frequency return current. *(4 marks)*
+**(a)** An electric field line in air ($\varepsilon_{r1} = 1$) meets the surface of a circuit board ($\varepsilon_{r2} = 4.4$) at $\theta_1 = 30^\circ$ from the normal. The surface has no charge. Find the angle $\theta_2$ inside the board. *(4 marks)* **(b)** A clock trace is $h = 0.25\ \text{mm}$ above a solid ground plane. Find the total width ($2x_0$) of the strip that carries **$75\%$** of the high-frequency return current. *(4 marks)*
 
 </div>
 
@@ -1134,7 +1134,7 @@ $$\tan\theta_2 = \frac{\varepsilon_{r2}}{\varepsilon_{r1}}\tan\theta_1 = 4.4\tan
 </div>
 <div class="dwhy">
 
-**(a) Field-line refraction:** higher $\varepsilon_r$ bends $\vec{E}$ closer to the surface *(4 marks)*
+**(a) Field line:** a higher $\varepsilon_r$ turns $\vec{E}$ towards the surface *(4 marks)*
 
 </div>
 </div>
@@ -1146,7 +1146,7 @@ $$\frac{2}{\pi}\arctan\!\left(\frac{x_0}{h}\right) = 0.75 \;\implies\; \frac{x_0
 </div>
 <div class="dwhy">
 
-**(b) Invert cumulative current integral** ($\frac{3\pi}{8}\ \text{rad} = 67.5^\circ$) *(2 marks)*
+**(b) Solve for $x_0$** ($\frac{3\pi}{8}\ \text{rad} = 67.5^\circ$) *(2 marks)*
 
 </div>
 </div>
@@ -1193,7 +1193,7 @@ $$\frac{1}{r}\frac{d}{dr}\!\left(r\frac{dV}{dr}\right) = 0 \;\implies\; r\frac{d
 </div>
 <div class="dwhy">
 
-**1. Cylindrical symmetry ($V = V(r)$ only):** integrate twice between inner radius $a$ and outer shield $b$
+**1. Symmetry:** $V$ depends on $r$ only. Integrate twice between the inner radius $a$ and the outer radius $b$
 
 </div>
 </div>
@@ -1205,7 +1205,7 @@ $$V(a) = V_0,\; V(b) = 0 \;\implies\; V(r) = V_0\,\frac{\ln(b/r)}{\ln(b/a)}$$
 </div>
 <div class="dwhy">
 
-**2. Apply boundary conditions:** they fix both constants $A$ and $B$
+**2. Boundary conditions:** they determine the constants $A$ and $B$
 
 </div>
 </div>
@@ -1217,7 +1217,7 @@ $$E_r = -\frac{dV}{dr} = \frac{V_0}{r\ln(b/a)}, \qquad Q' = \varepsilon E_r(a)\c
 </div>
 <div class="dwhy">
 
-**3. Differentiate for $\vec{E}$ and apply $\rho_s = \varepsilon E_r(a)$:** find charge per unit length $Q'$
+**3. Differentiate** to find $\vec{E}$. With $\rho_s = \varepsilon E_r(a)$ this gives the charge per unit length $Q'$
 
 </div>
 </div>

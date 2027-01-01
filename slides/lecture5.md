@@ -164,7 +164,7 @@ $$\gamma = \sqrt{j\omega\mu\,(\sigma + j\omega\varepsilon)} = \alpha + j\beta$$
 
 $$\tilde{E}_x = E_0\, e^{-\alpha z}\, e^{-j\beta z}$$
 
-$\alpha$: smaller. $\ \beta$: delayed.
+$\alpha$ gives the attenuation, and $\beta$ the phase.
 
 </div>
 </div>
@@ -398,14 +398,14 @@ clicks: 1
 
 <div class="mt-4" text-lg>
 
-Each engineer used one line of the calculation. For the same $B$, the coil gains $44\ \text{dB}$ and the tissue takes $12\ \text{dB}$ more. The complete answer also contains the **heating of the tissue**, which limits how strong $B$ may be.
+Each engineer used only a part of the calculation. For the same $B$, the coil gains $44\ \text{dB}$ and the tissue takes $12\ \text{dB}$ more. The complete answer also contains the **heating of the tissue**, which limits how strong $B$ may be.
 
 **In research:** Ho and co-workers sent $0.5\ \text{W}$ at $1.6\ \text{GHz}$ from a flat source of $6 \times 6\ \text{cm}$. A coil of $2\ \text{mm}$ at the heart, $5\ \text{cm}$ away, received $195\ \mu\text{W}$. The heating stayed below the limit for exposure.
 
 </div>
 <div v-click="1" class="mt-5" text-lg>
 
-**Open point:** from $500\ \text{mW}$ to $195\ \mu\text{W}$ is a loss of $34\ \text{dB}$. The $4\ \text{cm}$ of tissue on this path account for about $11\ \text{dB}$. Where does the remainder go, and which change would recover some of it?
+**Open point:** from $500\ \text{mW}$ to $195\ \mu\text{W}$ is a loss of $34\ \text{dB}$. The $4\ \text{cm}$ of tissue on this path account for about $11\ \text{dB}$. What causes the remainder, and which change would reduce it?
 
 </div>
 
@@ -462,7 +462,7 @@ $$\text{loss} = 8.69\,\alpha\, d$$
 
 <div class="mt-6">
 
-**Three ways to begin:** change the frequency, change the path, or use something that is not a radio wave.
+**Ways to begin:** change the frequency, change the path, or use something that is not a radio wave.
 
 </div>
 </div>
@@ -858,7 +858,7 @@ class: exam
 
 <div class="try mt-3" text-base>
 
-An avionics bay wall is $t = 0.5\ \text{mm}$ aluminium ($\sigma = 3.5\times 10^7\ \text{S/m}$, $\mu_r = 1$). At $f = 4\ \text{MHz}$, **(a)** justify the good-conductor approximation and find the skin depth $\delta$ *(3 marks)*, **(b)** compute the absorption loss $A$ in dB *(3 marks)*, and **(&#99;)** find the complex surface impedance $\eta_c$ *(2 marks)*.
+The wall of an enclosure in an aircraft is $t = 0.5\ \text{mm}$ of aluminium ($\sigma = 3.5\times 10^7\ \text{S/m}$, $\mu_r = 1$). At $f = 4\ \text{MHz}$, **(a)** show that it is a good conductor at this frequency and find the skin depth $\delta$ *(3 marks)*, **(b)** calculate the absorption loss $A$ in dB *(3 marks)*, and **(&#99;)** find the complex surface impedance $\eta_c$ *(2 marks)*.
 
 </div>
 
@@ -871,7 +871,7 @@ $$\frac{\sigma}{\omega\varepsilon_0} = 1.6\times 10^{11} \gg 100 \;\implies\; \d
 </div>
 <div class="dwhy">
 
-**(a) Check regime first**, then evaluate $\delta$ *(3 marks)*
+**(a)** Calculate the loss tangent, then $\delta$ *(3 marks)*
 
 </div>
 </div>
@@ -883,13 +883,13 @@ $$A = 8.686\,\frac{t}{\delta} = 8.686\,\frac{500\ \mu\text{m}}{42.5\ \mu\text{m}
 </div>
 <div class="dwhy">
 
-**(b) Absorption loss:** wall is $11.8$ skin depths thick *(3 marks)*
+**(b)** The wall is $11.8$ skin depths thick *(3 marks)*
 
 </div>
 </div>
 <div v-click="3" class="dcheck">
 
-**(&#99;) Complex impedance:** $\eta_c = \dfrac{1+j}{\sigma\delta} = (1+j)\,0.67\ \text{m}\Omega \;\Rightarrow\; |\eta_c| = \mathbf{0.95\ \text{m}\Omega}\,\angle 45^\circ$ *(2 marks)*. The form $(1+j)/(\sigma\delta)$ uses the $\delta$ from part (a).
+**(&#99;)** $\eta_c = \dfrac{1+j}{\sigma\delta} = (1+j)\,0.67\ \text{m}\Omega \;\Rightarrow\; |\eta_c| = \mathbf{0.95\ \text{m}\Omega}\,\angle 45^\circ$ *(2 marks)*. The form $(1+j)/(\sigma\delta)$ uses the $\delta$ from part (a).
 
 </div>
 </div>

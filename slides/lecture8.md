@@ -7,7 +7,7 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 5
 text: large
-parts: ['The Smith chart', 'Reading and moving', 'Matching networks']
+parts: ['The Smith chart', 'Reading the chart and adding components', 'Matching networks']
 topics:
   - ["mapping of the impedance plane", "circles of constant resistance and reactance"]
   - ["reading a load of 60 + j30 Ω", "effect of series and parallel components"]
@@ -42,7 +42,7 @@ chrome: false
 OUTLINE (50 minutes). The example of this lecture is the 2.4 GHz radio of the product. Its antenna reflects 38 percent of the power, and we design a network of two components to match it.
 - 0:00 to 0:03  Learning outcomes, outline and introduction.
 - 0:03 to 0:09  Part 1, The Smith chart: Mapping of the impedance plane; circles of constant resistance and reactance.
-- 0:09 to 0:19  Part 2, Reading and moving: Reading a load of 60 + j30 Ω; effect of series and parallel components.
+- 0:09 to 0:19  Part 2, Reading the chart and adding components: Reading a load of 60 + j30 Ω; effect of series and parallel components.
 - 0:19 to 0:49  Part 3, Matching networks: Two solutions for the antenna; response at the harmonics; impedance along a transmission line; matching with a line and a stub; design of a network that filters; limit of the bandwidth.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the circles of constant resistance, and the component values of the network. The sheet "Board notes" has the lines to write.
@@ -61,7 +61,7 @@ After this lecture you will be able to:
 <div class="outcomes">
 
 - Explain how the Smith chart relates impedance and reflection coefficient
-- Read the reflection coefficient, VSWR, return loss and admittance from the chart
+- Read the reflection coefficient, the return loss, the voltage standing wave ratio (VSWR) and the admittance from the chart
 - Design a matching network of two components, and compare designs at the harmonics
 - Match a load with a length of line and a stub
 - State the limit of the bandwidth of a passive network, and its assumptions
@@ -97,7 +97,7 @@ class: task
 # Exercise: reflected power at the antenna
 
 <div class="mt-2">
-<img :src="'figures/lecture8/mismatch-question.svg'" v-show="!($nav.isPrintMode || $clicks >= 1)" class="fig" style="height: 200px" alt="A 2.4 GHz radio with 50 ohm output impedance feeds an antenna of 20 plus j40 ohm through a 50 ohm cable. A part of the power is reflected and the rest is radiated. The two shares are not given.">
+<img :src="'figures/lecture8/mismatch-question.svg'" v-show="!($nav.isPrintMode || $clicks >= 1)" class="fig" style="height: 200px" alt="A 2.4 GHz radio with 50 ohm output impedance feeds an antenna of 20 plus j40 ohm through a 50 ohm cable. A part of the power is reflected and the rest is radiated. The two fractions are not given.">
 <img :src="'figures/lecture8/mismatch.svg'" v-show="$nav.isPrintMode || $clicks >= 1" class="fig" style="height: 200px" alt="The same radio and antenna. Of the power that arrives, 38 percent is reflected and 62 percent is radiated.">
 </div>
 
@@ -154,7 +154,7 @@ clicks: 2
 
 $$z = \frac{Z}{Z_0} = r + jx, \qquad \Gamma = \frac{z - 1}{z + 1}$$
 
-All loads with $r \ge 0$ lie in a **half-plane that never ends**.
+All loads with $r \ge 0$ lie in an **infinite half-plane**.
 
 <div v-click="1" class="mt-4">
 
@@ -165,7 +165,7 @@ All loads with $r \ge 0$ lie in a **half-plane that never ends**.
 
 **Turn the sphere by $90°$** and look from the top: the half-plane fits into the circle $|\Gamma| = 1$.
 
-The colour is the share of the power that the load accepts, $1 - |\Gamma|^2$. The match is in the centre.
+The colour is the fraction of the power that the load accepts, $1 - |\Gamma|^2$. The match is in the centre.
 
 </div>
 </div>
@@ -254,7 +254,7 @@ colour: cyan
 chrome: false
 ---
 
-# Reading and moving
+# Reading the chart and adding components
 
 <!--
 Section slide, a few seconds. How to read a load, and how components move the point.
@@ -276,7 +276,7 @@ glow: right
 $z = 1.2 + j0.6$
 
 - **Reflection:** the radius, $|\Gamma| = 0.28$
-- **VSWR:** follow the circle to the right, $1.77$
+- **Voltage standing wave ratio (VSWR):** follow the circle to the right, $1.77$. It is the largest voltage on the line divided by the smallest.
 - **Return loss:** $-20\log_{10}|\Gamma| = 11.1\ \text{dB}$
 
 <div class="dcheck mt-4">
@@ -360,10 +360,16 @@ glow: right
 
 </div>
 
+<div class="small mt-6">
+
+Textbooks and network analysers often call a component in parallel a **shunt** component.
+
+</div>
+
 <!--
 Clock 0:18 to 0:19 (1 min).
 The experiment has shown the right column. Series components change z: plus j omega L / Z0, or minus j / (omega C Z0). Parallel components change y: plus j omega C Z0, or minus j Z0 / (omega L).
-"Shunt" is another word for parallel. Tutorial 2 uses both.
+The slides, the handout and Tutorial 2 say "in parallel". Students will read "shunt" in Pozar and on the network analyser.
 -->
 
 ---
@@ -540,12 +546,12 @@ The wave travels to the antenna **and back**, so its phase changes by $2\beta d$
 
 <div v-click="1" class="dcheck mt-4">
 
-The antenna looks like $213\ \Omega$ after $9\ \text{mm}$ of trace. Place the network **at the antenna**.
+After $9\ \text{mm}$ of trace the impedance is $213\ \Omega$. Place the network **at the antenna**.
 
 </div>
 <div v-click="2" class="mt-4">
 
-After $34\ \text{mm}$, half a wavelength, it looks like $20 + j40\ \Omega$ **again**.
+After $34\ \text{mm}$, half a wavelength, it is $20 + j40\ \Omega$ **again**.
 
 </div>
 </div>
@@ -638,7 +644,7 @@ class: task
 <div class="grid grid-cols-[1.12fr_1fr] gap-11 mt-3 items-start">
 <div text-lg>
 
-Another antenna has $60 + j30\ \Omega$ at $2.4\ \text{GHz}$. The usual network is $1.1\ \text{pF}$ in parallel and $2.3\ \text{nH}$ in series. It matches, but it takes only $3\ \text{dB}$ from the harmonic at $4.8\ \text{GHz}$.
+Another antenna has $60 + j30\ \Omega$ at $2.4\ \text{GHz}$. The usual network is $1.1\ \text{pF}$ in parallel and $2.3\ \text{nH}$ in series. It matches, but it attenuates the harmonic at $4.8\ \text{GHz}$ by only $3\ \text{dB}$.
 
 **Design a network** that matches at $2.4\ \text{GHz}$ and attenuates $4.8\ \text{GHz}$ by at least $15\ \text{dB}$.
 
@@ -659,7 +665,7 @@ Another antenna has $60 + j30\ \Omega$ at $2.4\ \text{GHz}$. The usual network i
 
 <div class="mt-6">
 
-**Three ways to begin:** use three components, find a “capacitor” that is a short circuit at $4.8\ \text{GHz}$, or stop the harmonic earlier.
+**Ways to begin:** use three components, or find a circuit that is a capacitor at $2.4\ \text{GHz}$ and a short circuit at $4.8\ \text{GHz}$.
 
 </div>
 </div>
@@ -695,7 +701,7 @@ clicks: 2
 
 <div v-click="1" class="mt-3" text-lg>
 
-**From the chart:** all five end at the centre at $2.4\ \text{GHz}$. The chart shows one frequency. The harmonic is a **second design question**, and it needs a second degree of freedom.
+**From the chart:** all five end at the centre at $2.4\ \text{GHz}$, and the chart shows this frequency only. The attenuation at $4.8\ \text{GHz}$ is a **second requirement**, so the designer must be able to choose one more value.
 
 </div>
 <div v-click="2" class="mt-2" text-lg>
@@ -748,7 +754,7 @@ $\Delta f \le 30\ \text{MHz} \times 0.027 =$ $0.8\ \text{MHz}$
 
 **Engineer B:** the proof assumes a **passive network that does not change with time**. An active or a switched network does not have to obey it.
 
-Which statement can you support? Write your **claim**, a **reason**, and the **price** of this solution.
+Which statement can you support? Write your **claim**, a **reason**, and one **disadvantage** of this solution.
 
 </div>
 </div>
@@ -763,8 +769,8 @@ S. E. Sussman-Fort and R. M. Rudish, *IEEE Trans. Antennas Propag.* 57, 2230 (20
 Clock 0:43 to 0:46 (3 min): 2 in pairs, 1 to collect the claims.
 Click after about one minute. The natural logarithm of 1/0.316 is 1.15.
 Q is the ratio of reactance to resistance here. An antenna that is much smaller than the wavelength has a high Q. Our antenna at 2.4 GHz has a Q of 2, so it has no such problem.
-Both statements are correct within their conditions. The question is which condition can be given up, and at what price.
-Prices to listen for: power supply, noise, stability, distortion, cost, and new frequencies.
+Both statements are correct within their conditions. The question is which condition can be given up, and with which disadvantage.
+Disadvantages to listen for: power supply, noise, stability, distortion, cost, and new frequencies.
 Collect one argument for each statement before the next slide.
 -->
 
@@ -778,12 +784,12 @@ clicks: 1
 
 <div class="mt-4" text-lg>
 
-A proof is as strong as its **assumptions**. Engineer A changes the antenna and keeps the assumptions. Engineer B keeps the antenna and gives up one assumption.
+The limit is valid only under its **assumptions**. Engineer A keeps the assumptions and changes the antenna. Engineer B keeps the antenna and gives up one assumption.
 
 </div>
 <div class="rows-ten mt-3">
 
-| Without the assumption | Method | Price |
+| Without the assumption | Method | Disadvantage |
 |---|---|---|
 | Passive | Transistors that act as a negative capacitor | Noise, possible oscillation |
 | Constant in time | A component changes periodically | A second source, new frequencies |
@@ -832,8 +838,8 @@ glow: right
 | Part | Main result |
 |---|---|
 | The Smith chart | The chart shows the reflection coefficient $\Gamma$ and the impedance $z$ together. The match is at the centre. |
-| Reading and moving | The distance from the centre is $\lvert\Gamma\rvert$. An inductor moves the point up, and a capacitor moves it down. |
-| Matching networks | A capacitor of $2\ \text{pF}$ and an inductor of $3.3\ \text{nH}$, placed next to the antenna, remove the reflection at $2.4\ \text{GHz}$. A line of $21\ \text{mm}$ with a shorted stub of $6\ \text{mm}$ does the same. |
+| Reading the chart and adding components | The distance from the centre is $\lvert\Gamma\rvert$. An inductor moves the point up, and a capacitor moves it down. |
+| Matching networks | A capacitor of $2\ \text{pF}$ and an inductor of $3.3\ \text{nH}$, placed next to the antenna, remove the reflection at $2.4\ \text{GHz}$. A line of $21\ \text{mm}$ and a shorted stub of $6\ \text{mm}$ also remove it. |
 
 </div>
 
@@ -906,7 +912,7 @@ The distance from the centre is $|\Gamma|$.
 - **Upper half:** inductive
 - **Lower half:** capacitive
 - **Horizontal line:** a pure resistance
-- **Outer circle:** all power is reflected
+- **Outer circle (rim):** all power is reflected
 
 <div class="lab mt-5">
 
@@ -935,7 +941,7 @@ class: exam
 
 <div class="try mt-3" text-base>
 
-A $Z_0 = 50\ \Omega$ coaxial feed drives a resistive load $Z_L = 100\ \Omega$ at $f = 500\ \text{MHz}$. **(a)** Compute $\Gamma_L$, VSWR, and return loss in dB. *(4 marks)* **(b)** Design a **low-pass** L-network (shunt $C_p$ at the load + series $L_s$) to match $Z_L$ to $50\ \Omega$ at $500\ \text{MHz}$. *(6 marks)*
+A resistive load $Z_L = 100\ \Omega$ is connected to a coaxial cable with $Z_0 = 50\ \Omega$. The frequency is $500\ \text{MHz}$. **(a)** Calculate $\Gamma_L$, the VSWR and the return loss in dB. *(4 marks)* **(b)** Design a matching network with a capacitor $C_p$ in parallel with the load and an inductor $L_s$ in series. *(6 marks)*
 
 </div>
 
@@ -943,12 +949,12 @@ A $Z_0 = 50\ \Omega$ coaxial feed drives a resistive load $Z_L = 100\ \Omega$ at
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$z_L = 2.0 \;\Rightarrow\; \Gamma_L = \frac{2-1}{2+1} = \mathbf{\frac{1}{3}}, \quad \text{VSWR} = \mathbf{2.0}, \quad \text{RL} = \mathbf{9.5\ \text{dB}}$$
+$$z_L = 2.0 \;\Rightarrow\; \Gamma_L = \frac{2-1}{2+1} = \mathbf{\frac{1}{3}}, \quad \text{VSWR} = \mathbf{2.0}, \quad \text{return loss} = \mathbf{9.5\ \text{dB}}$$
 
 </div>
 <div class="dwhy">
 
-**(a) Mismatch metrics:** $|\Gamma_L|^2 = 1/9 = 11.1\%$ power reflected *(4 marks)*
+**(a) Reflection at the load:** $|\Gamma_L|^2 = 1/9$, so $11.1\%$ of the power is reflected *(4 marks)*
 
 </div>
 </div>
@@ -966,7 +972,7 @@ $$y_L = 0.5 \;\xrightarrow{\;\Delta b = +0.5\;}\; y_1 = 0.5 + j0.5 \iff z_1 = 1 
 </div>
 <div v-click="3" class="dcheck">
 
-**Component values ($\omega = 2\pi\cdot 500\ \text{MHz}$):** $C_p = \dfrac{0.5}{\omega Z_0} = \mathbf{3.18\ \text{pF}}$, $L_s = \dfrac{Z_0}{\omega} = \mathbf{15.9\ \text{nH}}$ *(3 marks)*. Because $r_L = 2 > 1$, the **shunt** component is on the load side.
+**Component values ($\omega = 2\pi\cdot 500\ \text{MHz}$):** $C_p = \dfrac{0.5}{\omega Z_0} = \mathbf{3.18\ \text{pF}}$, $L_s = \dfrac{Z_0}{\omega} = \mathbf{15.9\ \text{nH}}$ *(3 marks)*. Because $r_L = 2 > 1$, the component in **parallel** is next to the load.
 
 </div>
 </div>
@@ -994,7 +1000,7 @@ glowOpacity: 0
 <!--
 Not part of the 50 minutes.
 For questions, for a lecture that ends early, or for students at home.
-It opens with the antenna of this lecture, 20 + j40 ohm at 2.4 GHz, and the first network almost matched: 2 pF shunt and 3 nH series. Set the inductor to 3.3 nH to reach the centre.
-Then change the second element to a series capacitor and design the other network: 0.66 pF shunt and 1.33 pF series. Compare the bandwidth of the two on the right.
+It opens with the antenna of this lecture, 20 + j40 ohm at 2.4 GHz, and the first network almost matched: 2 pF in parallel and 3 nH in series. Set the inductor to 3.3 nH to reach the centre.
+Then change the second element to a series capacitor and design the other network: 0.66 pF in parallel and 1.33 pF in series. Compare the bandwidth of the two on the right.
 Click into the notebook to use it. PageDown and PageUp still change slides, and Escape returns to the slides. Python starts one slide earlier. The first start needs the internet and takes 10 to 20 seconds. Without internet: marimo run notebooks/l8_smith_match.py on the lecture PC.
 -->

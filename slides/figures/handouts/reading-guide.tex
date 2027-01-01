@@ -1,81 +1,58 @@
-\documentclass[a4paper,9pt]{extarticle}
-\usepackage[margin=9mm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,array,tabularx}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{xcolor}
-\usepackage{titlesec}
-\pagestyle{empty}
-\renewcommand{\familydefault}{\sfdefault}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{2pt}
+% Reading guide: two sides of A4. Build with `make handouts` from the top of the repository (LuaLaTeX, run in handouts/ so that
+% the style and the fonts are found).
+\documentclass[10pt]{article}
+\usepackage{uog-sheet}
+\hypersetup{pdftitle={ENG3023 reading, standards and laboratories}}
+\newcommand{\head}[1]{\textbf{\color{ink}#1}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}\setlength{\extrarowheight}{3pt}
+\begin{document}\raggedright
+\sheettitle{Reading, standards and laboratories}{For Lectures 1 to 10, Tutorials 1 and 2, Labs 1 to 3 and revision.}
 
-\definecolor{ink}{HTML}{093867}
-\definecolor{teal}{HTML}{19595B}
-\definecolor{gold}{HTML}{B07D10}
+\section*{Course textbook and further books}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm} Y@{}}
+\head{Course textbook} & CR Paul, RC Scully and MA Steffka, \textit{Introduction to Electromagnetic Compatibility} (3rd edition, Wiley, 2023, ISBN 978-1-119-40434-7) \\
+\head{Design of products} & HW Ott, \textit{Electromagnetic Compatibility Engineering} (Wiley, 2009): grounding, cable shields, real components, board layout and test equipment \\
+\head{Measurements} & L Sevgi, \textit{A Practical Guide to EMC Engineering} (Artech House, 2017): limits, antenna factor, S-parameters and antennas for EMC \\
+\head{Background} & FT Ulaby, \textit{Fundamentals of Applied Electromagnetics} (fields). DM Pozar, \textit{Microwave Engineering} (Smith chart and matching)
+\end{tabularx}
 
-\titleformat{\section}{\small\bfseries\color{ink}}{}{0pt}{}[\color{gold}\titlerule]
-\titlespacing{\section}{0pt}{5.5pt}{3pt}
-
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-
-\begin{document}
-\noindent{\Large\bfseries\color{ink} ENG3023 Electromagnetic Compatibility \hfill Reading, Standards \& Lab Guide}\\[1.5pt]
-{\footnotesize\color{ink!75} University of Glasgow · James Watt School of Engineering · Companion map for Lectures 1--10, Tutorials 1--2, Labs 1--3 \& Revision}
-\vspace{3pt}\hrule height 1.2pt\vspace{4pt}
-
-\section*{Core Textbook \& Recommended Companions}
-{\footnotesize
-\begin{tabularx}{\textwidth}{@{}L{3.1cm} Y@{}}
-\textbf{\color{ink}Core Textbook:} & \textbf{C. R. Paul, R. C. Scully \& M. A. Steffka}, \textit{Introduction to Electromagnetic Compatibility} (\textbf{3rd ed.}, Wiley, 2023; ISBN 978-1-119-40434-7). \\
-\textbf{\color{teal}Hardware Companion:} & \textbf{H. W. Ott}, \textit{Electromagnetic Compatibility Engineering} (Wiley, 2009) — grounding myths, cable shields, real passives, PCB layout \& crash cart. \\
-\textbf{\color{teal}Testing Companion:} & \textbf{L. Sevgi}, \textit{A Practical Guide to EMC Engineering} (Artech House, 2017) — compliance limits, Antenna Factor, S-parameters \& EMC antennas. \\
-\textbf{\color{ink!75}Background:} & \textbf{F. T. Ulaby}, \textit{Fundamentals of Applied Electromagnetics} (fields/BVPs); \textbf{D. M. Pozar}, \textit{Microwave Engineering} (Smith chart \& RF matching).
-\end{tabularx}}
-
-\section*{Lecture-by-Lecture Reading Map}
-\renewcommand{\arraystretch}{1.16}
-{\scriptsize
-\begin{tabularx}{\textwidth}{@{}L{0.65cm} L{3.35cm} L{5.4cm} L{4.3cm} Y@{}}
-\toprule
-\textbf{Lec} & \textbf{Core Topic} & \textbf{Paul, Scully \& Steffka (3rd ed., 2023)} & \textbf{Ott (2009)} & \textbf{Sevgi (2017)} \\
+\section*{Reading for each lecture}
+\begin{tabularx}{\textwidth}{@{}L{0.75cm} L{3.5cm} L{5.7cm} L{4.0cm} Y@{}}
+ & \head{Topic} & \head{Paul, Scully and Steffka (2023)} & \head{Ott (2009)} & \head{Sevgi (2017)} \\
 \midrule
-\textbf{L1} & Intro, Coupling \& Clock Spectra & Ch. 1 (§1.1--1.3, pp. 1--30); Ch. 2 (§2.1.2--2.1.4, pp. 40--54); Ch. 3 (§3.2, pp. 93--111); App. E (pp. 823--826) & Ch. 1 (pp. 3--38: standards \& coupling paths) & Ch. 1 (pp. 1--32: 30 MHz boundary, systems design) \\
-\textbf{L2} & Integral Maxwell, Harness $M$ \& Probes & App. B (§B.2.1--B.2.3, pp. 701--718); Ch. 5 (§5.1.2, pp. 229--230); Ch. 9 (§9.6, pp. 529--549) & Ch. 2 (§2.1--2.4, §2.12, pp. 44--55, 75--79); §18.3 (probes) & §3.2 (Maxwell); §8.6.1 (current probes) \\
-\textbf{L3} & Diff. Maxwell, KVL, Passives \& Grounding & App. A (pp. 683--692); App. B (§B.1--B.4, pp. 694--725); Ch. 1 (§1.2, pp. 9--16); Ch. 5 (§5.3--5.6); Ch. 11 (§11.1) & §3.1.7 (pp. 119--120: grounding myths); §5.1--5.5 (pp. 194--215: real passives) & §4.2 (passives); §4.5 (grounding myths) \\
-\textbf{L4} & Lossless Plane Waves, $Z_w$, Poynting, DO-160 & App. B (§B.5, §B.6.1, §B.6.3, pp. 725--738); Ch. 2 (§2.2.1, §2.2.4, pp. 62--63) & §6.1--6.2 (pp. 238--243: near/far wave impedance) & §5.5 (pp. 146--148: near/far impedance) \\
-\textbf{L5} & Lossy Media, Skin Depth, Alloys \& $R_{\text{AC}}$ & App. B (§B.6.2, §B.6.4--B.6.5, pp. 734--741); Ch. 5 (§5.1.1, §5.2, §5.7, pp. 223--235, 255--258) & §5.5 (pp. 208--215: $R_{\text{AC}}$); §6.4, §6.8 (pp. 260--265: Mu-metal) & §3.3 (metals); §4.2.1 ($R_{\text{AC}}/R_{\text{DC}}$) \\
-\textbf{L6} & Reflection, $SE$, Slots, Pigtails \& Cavities & Ch. 7 (§7.6.2, pp. 368--376); Ch. 9 (§9.5.4, pp. 518--519: pigtails); Ch. 10 (§10.1--10.5, pp. 557--590) & §2.15 (pp. 84--94: 360$^\circ$ glands); §6.10--6.17 (pp. 267--296: vents, gaskets, cavities) & §7.3 (cavity modes); §10.3--10.4 (SE \& cable shields) \\
-\textbf{L7} & BVPs, Laplace, Images, PCB Slots \& CEM & App. B (§B.3, §B.7, pp. 720--724, 741--744); Ch. 7 (§7.6.1, §7.8); Ch. 11 (§11.2.4--11.2.5, pp. 621--629) & §10.6 (pp. 391--409: $J_s(x)$); §16.1--16.3 (Table 16-1: ground slots) & §10.6 (PCB layout \& partitioning) \\
-\textbf{L8} & Smith Chart, S-Params, L-Nets \& Stubs & Ch. 4 (§4.4--4.5, pp. 170--210: signal integrity \& phasor TLs); Ch. 7 (§7.4.5, pp. 362--365) & §5.6 (pp. 215--225: universal $L', C'$ TL identity) & §4.8 (S-parameters); §10.7.4 (matching) \\
-\textbf{L9} & Retarded $\vec{A}$, Dipole, CISPR \& $AF$ & Ch. 1 (§1.3, p. 28: dBm/dB$\mu$V); Ch. 2 (§2.1.6, pp. 60--62); Ch. 7 (§7.1.1, §7.4.3, §7.7, pp. 325--330, 356--359, 381--388) & §12.1 (pp. 465--470); §18.9 (pp. 713--716: 1-m test antennas) & §5.3.1 (Antenna Factor); §5.6 (EMC antennas) \\
-\textbf{L10} & Dipoles, Arrays, CM/DM, Ferrites \& Friis & Ch. 5 (§5.8--5.9, pp. 258--264); Ch. 7 (§7.2--7.5, §7.8, pp. 332--368, 388--390); Ch. 8 (§8.1, pp. 398--414); Ch. 11 (§11.5) & §5.7 (pp. 225--233: ferrites); §12.3--12.4 (CM); §18.8 (pp. 711--713: crash cart) & §4.6 (CM/DM); §5.2 (Friis mismatch); §10.2.3 (ferrites) \\
+\head{L1} & EMC, coupling, spectrum of a clock & Ch~1 (§1.1--1.3, pp~1--30), Ch~2 (§2.1.2--2.1.4, pp~40--54), Ch~3 (§3.2, pp~93--111), App~E (pp~823--826) & Ch~1 (pp~3--38: standards, coupling paths) & Ch~1 (pp~1--32: limit at \SI{30}{MHz}, system design) \\
+\head{L2} & Maxwell's equations (integral form), mutual inductance & App~B (§B.2.1--B.2.3, pp~701--718), Ch~5 (§5.1.2, pp~229--230), Ch~9 (§9.6, pp~529--549) & Ch~2 (§2.1--2.4, §2.12, pp~44--55, 75--79), §18.3 (probes) & §3.2 (Maxwell), §8.6.1 (current probes) \\
+\head{L3} & Maxwell's equations (point form), limits of circuit theory & App~A (pp~683--692), App~B (§B.1--B.4, pp~694--725), Ch~1 (§1.2, pp~9--16), Ch~5 (§5.3--5.6), Ch~11 (§11.1) & §3.1.7 (pp~119--120: grounding), §5.1--5.5 (pp~194--215: real components) & §4.2 (components), §4.5 (grounding) \\
+\head{L4} & Plane waves, wave impedance, power density & App~B (§B.5, §B.6.1, §B.6.3, pp~725--738), Ch~2 (§2.2.1, §2.2.4, pp~62--63) & §6.1--6.2 (pp~238--243: near and far wave impedance) & §5.5 (pp~146--148: near and far impedance) \\
+\head{L5} & Lossy media, skin depth, resistance of a wire & App~B (§B.6.2, §B.6.4--B.6.5, pp~734--741), Ch~5 (§5.1.1, §5.2, §5.7, pp~223--235, 255--258) & §5.5 (pp~208--215: $R_\text{AC}$), §6.4, §6.8 (pp~260--265: mu-metal) & §3.3 (metals), §4.2.1 ($R_\text{AC}/R_\text{DC}$) \\
+\head{L6} & Reflection, shielding, slots, cavities & Ch~7 (§7.6.2, pp~368--376), Ch~9 (§9.5.4, pp~518--519: connection of cable shields), Ch~10 (§10.1--10.5, pp~557--590) & §2.15 (pp~84--94: shield connections), §6.10--6.17 (pp~267--296: openings, gaskets, cavities) & §7.3 (cavity modes), §10.3--10.4 (shielding, cable shields) \\
+\head{L7} & Boundary value problems, images, return currents & App~B (§B.3, §B.7, pp~720--724, 741--744), Ch~7 (§7.6.1, §7.8), Ch~11 (§11.2.4--11.2.5, pp~621--629) & §10.6 (pp~391--409: $J_s(x)$), §16.1--16.3 (Table 16-1: slots in the ground plane) & §10.6 (board layout) \\
+\head{L8} & Smith chart, matching networks, stubs & Ch~4 (§4.4--4.5, pp~170--210: signal integrity, transmission lines), Ch~7 (§7.4.5, pp~362--365) & §5.6 (pp~215--225: $L'$ and $C'$ of a line) & §4.8 (S-parameters), §10.7.4 (matching) \\
+\head{L9} & Short dipole, near and far field, antenna factor & Ch~1 (§1.3, p~28: dBm and dBµV), Ch~2 (§2.1.6, pp~60--62), Ch~7 (§7.1.1, §7.4.3, §7.7, pp~325--330, 356--359, 381--388) & §12.1 (pp~465--470), §18.9 (pp~713--716: test antennas at \SI{1}{m}) & §5.3.1 (antenna factor), §5.6 (antennas for EMC) \\
+\head{L10} & Arrays, common-mode current, ferrites, Friis equation & Ch~5 (§5.8--5.9, pp~258--264), Ch~7 (§7.2--7.5, §7.8, pp~332--368, 388--390), Ch~8 (§8.1, pp~398--414), Ch~11 (§11.5) & §5.7 (pp~225--233: ferrites), §12.3--12.4 (common mode), §18.8 (pp~711--713: test equipment) & §4.6 (common and differential mode), §5.2 (Friis equation), §10.2.3 (ferrites) \\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}
 
-\section*{Laboratory Preparation \& Simulation Reference (15\% of Grade)}
-{\scriptsize
-\begin{tabularx}{\textwidth}{@{}L{2.8cm} L{5.7cm} Y@{}}
-\toprule
-\textbf{Laboratory} & \textbf{Linked Lectures \& Core Physics} & \textbf{Textbook \& Simulation Companion (Paul 3rd ed.)} \\
+\newpage
+\section*{Reading for the laboratories (15\% of the grade)}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm} L{5.6cm} Y@{}}
+\head{Laboratory} & \head{Lectures} & \head{Textbook and simulation} \\
 \midrule
-\textbf{Lab 1 · Crosstalk} & L1 (capacitive/inductive coupling), L2 (mutual $M$), L7 (PCB $3h$ rule \& return planes) & Ch. 9 (§9.1, §9.4, pp. 446--449, 476--495: near/far-end crosstalk); \textbf{App. D.2 (pp. 777--785: LTspice tutorial)} \\
-\textbf{Lab 2 · EM Trans. Line} & L4 ($\lambda, u_p$ slowing in dielectrics), L6 ($\Gamma$ \& TL--EM duality), L8 (VNA $S_{11}$ \& Smith chart) & Ch. 4 (§4.5, pp. 200--210: phasor TLs \& reflections); Sevgi §4.8 (VNA \& S-parameters) \\
-\textbf{Lab 3 · Step Response} & L1 (rise time $\tau_r$ \& spectrum), L6 (boundary reflections), L8 (source/load matching) & Ch. 4 (§4.3--4.4, pp. 155--199: time-domain bounce \& ringing); \textbf{App. D.2 (LTspice transient simulation)} \\
+\head{Lab 1: Crosstalk} & L1 (capacitive and inductive coupling), L2 (mutual inductance), L7 (return currents) & Paul, Ch~9 (§9.1, §9.4, pp~446--449, 476--495: crosstalk at the near and far end), App~D.2 (pp~777--785: LTspice tutorial) \\
+\head{Lab 2: Transmission line} & L4 (wavelength in a dielectric), L6 (reflection coefficient), L8 (network analyser, $S_{11}$ and Smith chart) & Paul, Ch~4 (§4.5, pp~200--210: transmission lines, reflections). Sevgi, §4.8 (network analyser, S-parameters) \\
+\head{Lab 3: Step response} & L1 (rise time and spectrum), L6 (reflection), L8 (matching of source and load) & Paul, Ch~4 (§4.3--4.4, pp~155--199: reflections in the time domain, ringing), App~D.2 (LTspice in the time domain) \\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}
 
-\section*{Quick EMC Compliance Standards \& Benchmarks Cheat-Sheet}
-{\scriptsize
-\begin{tabularx}{\textwidth}{@{}L{3.2cm} L{4.3cm} Y@{}}
-\toprule
-\textbf{Standard / Domain} & \textbf{Frequency Range} & \textbf{Key Benchmark / Exam Context} \\
+\section*{Standards for emissions and immunity}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm} L{5.6cm} Y@{}}
+\head{Standard} & \head{Range or equipment} & \head{Limits and test levels} \\
 \midrule
-\textbf{CISPR 32 / FCC Class B} & CE: 150 kHz--30 MHz · RE: 30 MHz--6 GHz & Residential/ITE: \textbf{40 dB$\mu$V/m} (100 $\mu$V/m) at 3 m (30--88/230 MHz); FCC $>1$ GHz: 54 dB$\mu$V/m AV \\
-\textbf{IEC 61000-4-3} & Radiated immunity: 80 MHz--6 GHz & Residential: \textbf{3 V/m}; Industrial: \textbf{10 V/m} (100 mW Wi-Fi AP = 0.58 V/m rms at 3 m) \\
-\textbf{RTCA DO-160 / HIRF} & Commercial aircraft avionics & Radar \& external RF immunity up to \textbf{100--200 V/m}; CFRP fuselages require embedded copper mesh \\
-\textbf{CISPR 25 / MIL-STD-461G} & Automotive / Defence (UK DEFSTAN 59-411) & Tighter 1 m chamber limits; shielded loop probes (RE101) \& clamp-on current injection (CS114) \\
+\head{CISPR 32 and FCC Class B} & Conducted emissions from \SI{150}{kHz} to \SI{30}{MHz}, radiated emissions from \SI{30}{MHz} to \SI{6}{GHz} & Products for the home: \SI{40}{dB\micro V/m} (\SI{100}{\micro V/m}) at \SI{3}{m}, from \SI{30}{MHz} to \SI{88}{MHz} (FCC) or \SI{230}{MHz} (CISPR). FCC above \SI{1}{GHz}: \SI{54}{dB\micro V/m} (average) \\
+\head{IEC 61000-4-3} & Radiated immunity from \SI{80}{MHz} to \SI{6}{GHz} & Home: \SI{3}{V/m}. Industry: \SI{10}{V/m}. For comparison, a \SI{100}{mW} wi-fi router gives \SI{0.58}{V/m} (rms) at \SI{3}{m} \\
+\head{RTCA DO-160, HIRF} & Electronics in civil aircraft & Immunity to radar and radio transmitters, at \SIrange{100}{200}{V/m}. A fuselage of carbon-fibre composite needs a copper mesh \\
+\head{CISPR 25 and MIL-STD-461G} & Vehicles and defence (in the UK: DEF STAN 59-411) & Lower limits, measured at \SI{1}{m}. Magnetic field with a loop (RE101). Current injected into cables (CS114) \\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}
 \end{document}

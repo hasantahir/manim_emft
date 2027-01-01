@@ -3,8 +3,8 @@ theme: default
 title: 'ENG3023 Electromagnetic Compatibility, Tutorial 6: Satellites and radio astronomy'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 6: a case study. The electronics on board
-  communication satellites radiate at frequencies the satellites were never meant to use, including a
-  band protected for radio astronomy. An emission limit protects only the receptor it was written for.
+  communication satellites radiate at other frequencies than their transmitters, also in a band that is
+  protected for radio astronomy. An emission limit protects only the receptor that it was written for.
   Based on Di Vruno et al. (A&A 676, A75, 2023) and Bassa et al. (A&A, 2024).
   Hasan T Abbas, University of Glasgow.
 block: 6
@@ -13,7 +13,7 @@ topics:
   - ["unintended radiation from satellites", "Problem 1: clock frequency from the harmonics", "a cable as an antenna"]
   - ["Problem 2: field of one satellite at the telescope"]
   - ["satellites above the horizon", "Problem 3: limit for each satellite", "effect on the data and the image"]
-  - ["emission rules and their purpose", "remedies at the source, path and receptor", "satellites in optical images"]
+  - ["emission rules and their purpose", "changes at the source, path and receptor", "satellites in optical images"]
 highlighter: shiki
 colorSchema: auto
 transition: fade-out
@@ -40,11 +40,11 @@ chrome: false
 
 <!--
 THE PLAN (50 minutes). Students work in pairs; each problem has a time in the line above its title, then the answer is revealed with a click.
-Today's problem, the receptor and the toolkit, 0:00 to 0:06.
+Today's problem, the receptor and the rules for decibels, 0:00 to 0:06.
 Part 1, the source, 0:06 to 0:13 (observed spectrum, Problem 1, video).
 Part 2, the distance, 0:13 to 0:18 (Problem 2).
 Part 3, the sum, 0:18 to 0:33 (poll, videos, visible satellites, Problem 3, what is left of the data).
-Part 4, the rules, 0:33 to 0:45 (who is protected, remedies, visible light, AI).
+Part 4, the rules, 0:33 to 0:45 (who is protected, possible changes, visible light, AI).
 Close, 0:45 to 0:50.
 All calculations use decibels: subtract for distance, add for number. The unit used by astronomers, the jansky, appears only in these notes.
 Sources: Di Vruno et al. 2023, https://arxiv.org/abs/2307.02316; Bassa et al. 2024, https://arxiv.org/abs/2409.11767; Grigg et al. 2025, https://arxiv.org/abs/2506.02831; Indermuehle and Lourenco 2026, https://arxiv.org/abs/2608.12999. The numbers on the slides are reproduced by eng3023/satellites/constellation.py.
@@ -59,20 +59,20 @@ glow: right
 <div class="grid grid-cols-[1.15fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-The SKA-Low radio telescope is being built in a remote part of Western Australia, chosen because there are almost no transmitters nearby. In 2025, astronomers published [29 days of images](https://arxiv.org/abs/2506.02831) from a prototype station there.
+The SKA-Low radio telescope is being built in a remote part of Western Australia, where there are almost no transmitters. In 2025, astronomers published [29 days of images](https://arxiv.org/abs/2506.02831) from a prototype station there.
 
 - They identified **1,806 different Starlink satellites**.
 - **703** of them were seen between 150.05 and 153 MHz, a band reserved for radio astronomy.
-- The satellites send broadband internet at 10.7 to 12.7 GHz, about **70 times higher** in frequency.
+- The satellites transmit to their users at 10.7 to 12.7 GHz, about **70 times higher** in frequency.
 
 </div>
 <div>
 <div class="try" text-base>
 
-**Problem:** why does a satellite radiate at 150 MHz at all, and **would the emission limits used for household electronics be strict enough to protect the telescope?**
+**Problem:** why does a satellite radiate at 150 MHz, and **are the emission limits for household electronics low enough to protect the telescope?**
 
 </div>
-<p class="say small" mt-5>Main idea: <b>an emission limit protects only the receptor it was written for.</b></p>
+<p class="say small" mt-5>Main result: <b>an emission limit protects only the receptor that it was written for.</b></p>
 </div>
 </div>
 
@@ -92,14 +92,14 @@ glow: left
 <div class="grid grid-cols-2 gap-10 mt-3">
 <div>
 
-Hydrogen gas emits radio waves at 1420 MHz. On their way to us through an expanding Universe the waves were stretched. Those from the time of the first galaxies now arrive near **150 MHz**.
+Hydrogen gas emits radio waves at 1420 MHz. The Universe expands, and the wavelength of the waves increases with it. Waves from the time of the first galaxies now arrive near **150 MHz**.
 
 The part of the spectrum from 150.05 to 153 MHz is reserved for radio astronomy.
 
 </div>
 <div>
 
-These signals are extremely weak. To protect telescopes, the ITU recommends that interference in this band stays below about
+These signals are extremely weak. The International Telecommunication Union (ITU) recommends that interference in this band is lower than about
 
 $$0.8\ \text{nV/m} = -62\ \text{dB}\mu\text{V/m}$$
 
@@ -257,11 +257,11 @@ vtitle: A cable on a satellite radiates at 150 MHz
 
 <div class="label">Idea</div>
 
-Switching inside the satellite drives noise current on its cables. At 150 MHz a 1 m cable is half a wavelength long, so it radiates well. $\vec{E}$ runs along the cable, $\vec{H}$ circles it, and both travel outwards.
+The switching circuits of the satellite drive a noise current on its cables. At 150 MHz a cable of 1 m is half a wavelength long and radiates well. Near it $\vec{E}$ is parallel to the cable, and the lines of $\vec{H}$ are circles round it.
 
 <div class="label">Learning outcome</div>
 
-Predict from its length the frequency at which a cable radiates best, and sketch $\vec{E}$ and $\vec{H}$ around it.
+Use the length of a cable to predict the frequency at which it radiates most, and sketch $\vec{E}$ and $\vec{H}$ round it.
 
 <!--
 Clock 0:11 to 0:13. The field lines are the exact solution for a half-wave wire carrying a sinusoidal current; the satellite's own metal is left out of the calculation. The satellite is a simplified model, not a copy of a real one, and the 1 m cable is an example: the circuits responsible have not been published.
@@ -295,11 +295,11 @@ class: task
 <LiveT6 name="distance" :step="$clicks" :height="345" alt="A ramp that falls by 20 decibels for each factor of ten in distance. A satellite stands at its upper end, 10 metres and 30 decibel microvolts per metre. After the click it has moved down to 550 kilometres and minus 65, just below a horizontal plane at minus 62, the limit of the telescope." />
 <div>
 
-Suppose a satellite just meets the household limit: 30 dBµV/m at 10 m.
+A satellite is exactly at the household limit: 30 dBµV/m at 10 m.
 
-1. It orbits 550 km up. By how many dB is its field weaker at the telescope than at 10 m?
+1. Its orbit is 550 km above the ground. By how many dB is its field at the telescope lower than at 10 m?
 2. What is its field at the telescope?
-3. Is that below the telescope's limit of $-62$ dBµV/m?
+3. Is this below the telescope's limit of $-62$ dBµV/m?
 
 <div v-click="1" class="mt-3">
 
@@ -307,7 +307,7 @@ Suppose a satellite just meets the household limit: 30 dBµV/m at 10 m.
 
 **2.** $30 - 95 = -65$ dB$\mu$V/m
 
-**3.** Yes, by about 2 dB. One satellite that meets the household limit does no harm.
+**3.** Yes, by about 2 dB. One satellite at the household limit does not disturb the telescope.
 
 </div>
 </div>
@@ -354,7 +354,7 @@ A constellation has 4,408 satellites. Each one, when overhead, is about 2 dB **b
 
 **About 11 dB above.** The powers add, but not 4,408 times: most satellites are below the horizon, and those near the horizon are far away.
 
-A test on one product cannot show this.
+The test of a single satellite cannot show this.
 
 </div>
 </div>
@@ -369,7 +369,7 @@ The third option is 10 log10(4408) = 36 dB, less the 2.4 dB margin: it assumes e
 layout: video
 part: 3
 video: /videos/tutorial6/T6-2-ConstellationSum-Blender.mp4
-vtitle: The noise of 4,408 satellites adds up at a telescope
+vtitle: Total noise of 4,408 satellites at a telescope
 ---
 
 # Sum over the satellites in view
@@ -378,7 +378,7 @@ vtitle: The noise of 4,408 satellites adds up at a telescope
 
 <div class="label">Idea</div>
 
-One satellite stays below the telescope's limit. Of 4,408, about 175 are above the horizon at any time, and their powers add to about 14 times the limit.
+The field of one satellite is below the telescope's limit. About 175 of the 4,408 satellites are above the horizon at any time. Their total power is about 14 times the limit.
 
 <div class="label">Learning outcome</div>
 
@@ -405,7 +405,7 @@ glow: right
 
 <div class="try mt-5" text-base>
 
-**Move the slider:** how many satellites may there be before the total passes the limit?
+**Move the slider:** for which number of satellites does the total reach the limit?
 
 </div>
 </div>
@@ -443,17 +443,17 @@ The constellation counts as 24 satellites overhead. Each gives $-65$ dBµV/m at 
 
 **1.** Rule 2: $\;10\log_{10} 24 = 14$ dB
 
-**2.** Total: $\;-65 + 14 = -51$ dBµV/m, which is **11 dB too high**
+**2.** Total: $\;-65 + 14 = -51$ dBµV/m, which is **11 dB above the limit**
 
 **3.** Each must be 11 dB lower:
 
 $$30 - 11 = 19\ \text{dB}\mu\text{V/m}$$
 
-A [detailed simulation](https://arxiv.org/abs/2307.02316) with real orbits asks for even less: **11.7 dBµV/m**.
+A [detailed simulation](https://arxiv.org/abs/2307.02316) with real orbits gives a lower limit: **11.7 dBµV/m**.
 
 <div class="say small">
 
-Satellites in orbit were measured at 21 to 39 dBµV/m, so all of them are above what is needed.
+Satellites in orbit were measured at 21 to 39 dBµV/m. All of them are above this limit.
 
 </div>
 </div>
@@ -478,11 +478,11 @@ vtitle: Satellites cross the main beam of a radio telescope
 
 <div class="label">Idea</div>
 
-A telescope is a very directional antenna. It receives 1000 times more power (30 dB) from its main beam than from the side. Readings taken while a satellite is in the beam have to be deleted.
+A radio telescope is an antenna with a gain of about 30 dB. From the direction of its main beam it receives 1000 times more power than an isotropic antenna. Measurements with a satellite in the beam must be deleted.
 
 <div class="label">Learning outcome</div>
 
-Read an antenna pattern, and say what it does to a source that moves across it.
+Use an antenna pattern to describe the received power of a source that moves across the beam.
 
 <!--
 Clock 0:28 to 0:30. The green surface is the gain of a 25 m dish at 151 MHz, in dBi; its angles are true. The gain follows from Lecture 10: G = 0.7 (pi D / lambda)^2 = 1100, or 30 dB. The beam is about 1.2 lambda/D = 5.4 degrees wide, and a satellite overhead moves 0.8 degrees per second, so it takes about 7 s to cross. Satellites are drawn at an arbitrary distance and four times faster than in reality. Several arrive close together to show what a dense constellation does.
@@ -493,7 +493,7 @@ A bright satellite (100 Jy) that crosses once, averaged over the ITU's 2000 s, s
 layout: video
 part: 3
 video: /videos/tutorial6/T6-4-DataLoss-Blender.mp4
-vtitle: What satellites leave in a telescope's data
+vtitle: Effect of satellites on the data of a telescope
 ---
 
 # Effect on the averaged data
@@ -502,7 +502,7 @@ vtitle: What satellites leave in a telescope's data
 
 <div class="label">Idea</div>
 
-The signal is so weak that it appears only when many readings are averaged. Deleting the spoiled readings leaves fewer, so the average is noisier. Interference too weak to notice is not deleted, and it stays in the average.
+The signal is weak and becomes visible only in the average of many measurements. If the disturbed measurements are deleted, fewer remain, and the average has more noise. Very weak interference is not detected, so it stays in the average.
 
 <div class="label">Learning outcome</div>
 
@@ -534,7 +534,7 @@ Three satellites pass. Their stripes cover the whole image, and the faint galaxi
 </div>
 <div class="text-[15px] leading-snug">
 
-The spoiled seconds are deleted. Only a third of the data is left, so the image is noisier.
+The disturbed seconds are deleted. Only a third of the data is left, so the image has more noise.
 
 </div>
 </div>
@@ -568,17 +568,17 @@ glow: left
 
 | Rule | Written to protect | Does it limit a satellite's electronics? |
 |---|---|---|
-| Household limit (CISPR 32) | Radios and TVs near the product | No, only products on the ground |
+| Household limit (CISPR 32) | Radios and televisions near the product | No, only products on the ground |
 | Spacecraft EMC standards | The satellite from its own equipment | Yes, but not to protect astronomy |
 | ITU Radio Regulations | Radio users from each other's transmitters | No, only transmitters have specific limits |
-| ITU level for telescopes (RA.769) | Radio telescopes | No, it only says how much is too much |
+| ITU level for telescopes (RA.769) | Radio telescopes | No, it is a recommendation |
 
 </div>
 
 <div class="grid grid-cols-[1.3fr_1fr] gap-10 mt-5">
 <div class="say small">
 
-Each rule has its own purpose. None limits what the electronics of thousands of satellites send into a radio telescope.
+No rule limits the total field of the electronics of thousands of satellites at a radio telescope.
 
 </div>
 <div class="say small">
@@ -602,7 +602,7 @@ class: task
 
 <div class="task-note">Discussion in pairs, about 5 minutes</div>
 
-# Remedies at the source, path and receptor
+# Changes at the source, path and receptor
 
 <div class="grid grid-cols-[1fr_1.6fr] gap-10 mt-4">
 <div>
@@ -611,19 +611,19 @@ You advise a satellite company. At which point would you spend the money, and wh
 
 <div class="try mt-4" text-base>
 
-Consider the source, the path and the receptor in turn. Which remedy works for **unintended** radiation?
+Consider the source, the path and the receptor. Which change reduces the effect of **unintended** radiation?
 
 </div>
 
 </div>
 <div v-click="1" class="compact">
 
-| Point | Remedy | Does it work here? |
+| Place | Change | Does it work here? |
 |---|---|---|
-| Source | Slower edges, filtering, bonding, shielded cables | **Yes**, but only before launch |
-| Path | Radio quiet zone, higher orbit | Hardly: the path is open |
-| Receptor | Turn the downlink away as it crosses the beam | Works for the transmitter, not for the electronics |
-| Receptor | Delete the affected data | Until a satellite is always in view |
+| Source | Slower edges, filters, shielded cables | **Yes**, but only before launch |
+| Path | Higher orbit | Hardly, because nothing blocks the path |
+| Receptor | Turn the transmitter away from the telescope | Only for the transmitter, not for the electronics |
+| Receptor | Delete the disturbed data | Yes, if enough data without satellites remain |
 
 <div class="say small mt-3">
 
@@ -655,7 +655,7 @@ glow: right
 </div>
 <div class="text-[15px] leading-snug">
 
-If about 560,000 planned satellites are launched, trails would cross **40%** of Hubble's images and **over 90%** of those of three other space telescopes ([Nature, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12675296)). The remedies are again at the source: darker surfaces and a different orientation.
+If about 560,000 planned satellites are launched, trails would cross **40%** of Hubble's images and **over 90%** of those of three other space telescopes ([Nature, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12675296)). The reflected light can be reduced only at the satellite, with darker surfaces or a different orientation.
 
 </div>
 </div>
@@ -673,7 +673,7 @@ glow: left
 
 # Script for the level of a constellation
 
-<div class="say small" mt-3>Have AI write a script that adds up the noise from a whole constellation, then check it against the results of this tutorial.</div>
+<div class="say small" mt-3>Have AI write a script that calculates the total level of a constellation, then compare it with the results of this tutorial.</div>
 
 <div grid grid-cols-2 gap-8 mt-5>
 <div class="prompt">
@@ -709,14 +709,14 @@ glow: right
 
 <div class="steps mt-4">
 
-1. Clocks, power supplies and cables radiate, even on a satellite that transmits at a quite different frequency.
-2. An emission limit protects **the receptor it was written for**. Check it against the receptor you have.
-3. Powers from many sources add. A product that passes alone can fail as part of a constellation.
-4. When the path is open, only the source is left, and it must be right before launch.
+1. The clocks and power supplies of a satellite drive currents on its cables, and these radiate far below the frequency of the transmitter.
+2. An emission limit protects **the receptor that it was written for**. For another receptor, calculate the field again.
+3. The powers of many sources add. Each satellite can be below the limit when the total is 11 dB above it.
+4. Nothing blocks the path from a satellite, so the emission must be reduced at the source, before the launch.
 
 </div>
 
-<div class="skills"><b>Skills in this tutorial:</b> working out a level at a distance in decibels; finding a clock from its harmonics; adding many sources; judging whether a standard fits the problem.</div>
+<div class="skills"><b>Skills in this tutorial:</b> calculating a level in decibels, and checking if a limit protects a given receptor.</div>
 
 <!--
 Clock 0:45 to 0:50. Back to the problem: the satellites' electronics radiate at 150 MHz; the household limit would be enough for one satellite but about 11 dB too weak for the constellation, and it does not apply in orbit anyway.

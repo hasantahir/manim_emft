@@ -1,33 +1,33 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage{eng3023-handout}
 
 \begin{document}
-\handouttitle{Lecture 4}{Plane Waves in Lossless Media}{Wave equation, intrinsic impedance, polarisation and power}
+\handouttitle{Lecture 4}{Plane waves in lossless media}{Wave equation, intrinsic impedance, polarisation and power}
 
 \begin{outcomes}
-  \item Derive the vector wave equation from the two curl equations of Maxwell, and identify the wave speed $1/\sqrt{\mu\eps}$.
-  \item Show that any function $f(t - z/u)$ is a travelling wave, and interpret the forward and backward phasor solutions $\e^{\mp\je\beta z}$.
-  \item Describe a uniform plane wave (TEM) and relate $\Ev$, $\Hv$ and the direction of travel by $\Hv = \frac{1}{\eta}\uvec k\times\Ev$.
+  \item Derive the wave equation from Maxwell's two curl equations, and find the wave speed $1/\sqrt{\mu\eps}$.
+  \item Show that any function $f(t - z/u)$ is a travelling wave, and explain the phasors $\e^{\mp\je\beta z}$ of the forward and backward waves.
+  \item Describe a uniform plane wave, and relate $\Ev$, $\Hv$ and the direction of travel by $\Hv = \frac{1}{\eta}\uvec k\times\Ev$.
   \item Calculate $\beta$, $\lambda$, $u_p$ and $\eta$ for any lossless medium.
   \item Classify the polarisation of a wave as linear, circular or elliptical.
-  \item Derive Poynting's theorem, and compute the time-average power density of a plane wave from its field amplitude.
+  \item Derive Poynting's theorem, and calculate the time-average power density of a plane wave from its field amplitude.
 \end{outcomes}
 
-\noindent In Lecture~2 we saw that a changing magnetic field makes a circulating electric field and a changing electric field makes a circulating magnetic field. This handout shows that the two effects together produce a wave that travels at the speed of light, works out the properties of the simplest such wave, and calculates the power it carries. Those numbers are the starting point for every radiated-emission and shielding calculation in the course.
+\noindent In Lecture~2 a changing magnetic field produces an electric field round it, and a changing electric field produces a magnetic field round it. The two effects together produce a wave that travels at the speed of light. This handout derives the wave equation, describes the simplest wave and calculates its power. The later calculations of emissions and shielding use these results.
 
 \handouttoc
 
 %======================================================================
 \plainsection{Introduction}
 
-The limit at \SI{3}{m} and \SI{30}{MHz} is \SI{40}{dB\micro V/m}, a field of \SI{100}{\micro V/m}. \textbf{How much power does a product radiate when it is exactly at the limit?} The answer, derived in Section~\ref{sec:case4}, is \SI{3}{nW}. Our product, at \SI{48}{dB\micro V/m}, radiates \SI{19}{nW}. A Wi-Fi router radiates \SI{100}{mW}, more than thirty million times the power at the limit.
+The limit at \SI{3}{m} and \SI{30}{MHz} is \SI{40}{dB\micro V/m}, a field of \SI{100}{\micro V/m}. \textbf{How much power does a product radiate when it is exactly at the limit?} The answer, derived in Section~\ref{sec:case4}, is \SI{3}{nW}. Our product, at \SI{48}{dB\micro V/m}, radiates \SI{19}{nW}. A wi-fi router radiates \SI{100}{mW}, more than 30 million times the power at the limit.
 
 To find this answer we need three results: fields travel as waves, the ratio of $E$ to $H$ in a wave is fixed, and a wave carries a power that depends on $E^2$. These are the three parts of the lecture.
 
 %======================================================================
 \section{The wave equation}
 
-\subsection{From Maxwell to the wave equation}
+\subsection{Derivation from Maxwell's equations}
 
 Consider a region that is homogeneous, lossless and free of sources: $\rho_v = 0$, $\Jv = 0$, $\sigma = 0$, with constant $\eps$ and $\mu$. The two curl equations are then
 \begin{equation}
@@ -45,28 +45,28 @@ The vector identity $\curl(\curl\Ev) = \nabla(\divg\Ev) - \nabla^2\Ev$ with $\di
 \nabla^2\Hv - \mu\eps\frac{\partial^2\Hv}{\partial t^2} = 0.
 \label{eq:wave}
 \end{equation}
-Comparing with the standard form $\nabla^2 f - \frac{1}{u^2}\frac{\partial^2 f}{\partial t^2} = 0$, disturbances travel at
+The standard form is $\nabla^2 f - \frac{1}{u^2}\frac{\partial^2 f}{\partial t^2} = 0$. By comparison, the wave travels at
 \begin{equation}
 u = \frac{1}{\sqrt{\mu\eps}} = \frac{c}{\sqrt{\mu_r\eps_r}},\qquad c = \frac{1}{\sqrt{\mu_0\eps_0}} = \SI{2.998e8}{m/s}.
 \end{equation}
 \end{keyresult}
 
-That the speed computed from two constants measured with capacitors and coils came out equal to the measured speed of light was how Maxwell concluded, in 1862, that light is an electromagnetic wave.
+The two constants $\mu_0$ and $\eps_0$ can be measured with coils and capacitors. In 1862 Maxwell calculated the speed from such measurements and found the speed of light. He concluded that light is an electromagnetic wave.
 
-\video{P3-20}{\emph{Leapfrog wave} is a genuine one-dimensional simulation of $\partial E_x/\partial t = -\frac{1}{\eps}\partial H_y/\partial z$ and $\partial H_y/\partial t = -\frac{1}{\mu}\partial E_x/\partial z$: each field drives the other one step further on. The update scheme is the Yee (FDTD) algorithm used in commercial EMC solvers.}
+\video{P3-20}{\emph{Leapfrog wave} is a one-dimensional simulation of $\partial E_x/\partial t = -\frac{1}{\eps}\partial H_y/\partial z$ and $\partial H_y/\partial t = -\frac{1}{\mu}\partial E_x/\partial z$. In each time step one field changes the other. This is the finite-difference time-domain (FDTD) method of Yee, which commercial programs for EMC also use.}
 
-\subsection{What the wave equation says}
+\subsection{Meaning of the wave equation}
 
-In one dimension, $\partial^2E/\partial z^2 = \frac{1}{u^2}\partial^2E/\partial t^2$: the \emph{curvature} of the field in space sets its \emph{acceleration} in time. Where the profile curves downward, the field decreases; where it curves upward, it increases. This is exactly the equation of a stretched string, and the beads-on-a-string animation shows it literally.
+In one dimension, $\partial^2E/\partial z^2 = \frac{1}{u^2}\partial^2E/\partial t^2$: the \emph{curvature} of the field in space sets its \emph{acceleration} in time. Where the curve is bent downwards, the acceleration is downwards. Where it is bent upwards, the acceleration is upwards. A stretched string obeys the same equation, and the video below shows it for beads on a string.
 
-\video{P3-21}{\emph{Wave equation beads} shows each bead accelerating in proportion to the local curvature of the string.}
+\video{P3-21}{\emph{Wave equation beads} shows that the acceleration of each bead is proportional to the curvature of the string at the bead.}
 
-\begin{deeper}[d'Alembert's solution]
+\begin{deeper}[D'Alembert's solution]
 Let $\xi = t - z/u$ and consider any twice-differentiable function $f(\xi)$. Then $\partial f/\partial t = f'$, $\partial^2 f/\partial t^2 = f''$, $\partial f/\partial z = -f'/u$ and $\partial^2 f/\partial z^2 = f''/u^2$, so $f(t - z/u)$ satisfies the one-dimensional wave equation for \emph{any} shape $f$. So does $g(t + z/u)$, and the general solution is
 \begin{equation}
 E(z,t) = f\!\left(t - \frac{z}{u}\right) + g\!\left(t + \frac{z}{u}\right).
 \end{equation}
-The value of $f$ is the same wherever $t - z/u$ is the same, so its whole profile moves rigidly towards $+z$ at speed $u$; $g$ moves towards $-z$. A pulse from a digital edge keeps its shape in a lossless, non-dispersive medium. Sinusoids are a special case, but by Fourier's theorem every wave is a sum of them.
+The value of $f$ is the same wherever $t - z/u$ is the same, so the curve moves towards $+z$ at the speed $u$ without a change of shape, and $g$ moves towards $-z$. The pulse of a digital edge therefore keeps its shape in a lossless medium whose wave speed is the same at all frequencies. A sinusoid is one example of $f$, and by Fourier's theorem every wave is a sum of sinusoids.
 \end{deeper}
 
 %======================================================================
@@ -74,7 +74,7 @@ The value of $f$ is the same wherever $t - z/u$ is the same, so its whole profil
 
 \subsection{Definition}
 
-A \textbf{uniform plane wave} has fields that are constant in magnitude and phase over every plane perpendicular to the direction of travel. Far from any source, over a region small compared with the distance to the source, every wave is locally plane: the curvature of a spherical wavefront of radius $r$ over an aperture of size $D$ is negligible when $r \gg D^2/\lambda$ (Figure~\ref{fig:sphere}).
+A \textbf{uniform plane wave} has fields that are constant in magnitude and phase over every plane perpendicular to the direction of travel. Far from the source, every wave is approximately plane in a region that is small compared with the distance to the source. The curvature of a spherical wavefront of radius $r$ over a width $D$ is negligible when $r \gg D^2/\lambda$ (Figure~\ref{fig:sphere}).
 
 \begin{figure}[ht]
 \centering
@@ -83,14 +83,14 @@ A \textbf{uniform plane wave} has fields that are constant in magnitude and phas
   \foreach \r in {0.8,1.6,2.4,3.2,4.0,4.8,5.6,6.4,7.2}
     \draw[efield!70, line width=0.8pt] (-35:\r) arc (-35:35:\r);
   \draw[ink, line width=1pt, fill=fog, fill opacity=0.5] (5.9,-0.9) rectangle (7.6,0.9);
-  \node[lbl, anchor=west, text width=40mm] at (8.0,0) {Over a small region far from the source the wavefronts are nearly flat: a plane wave.};
+  \node[lbl, anchor=west, text width=40mm] at (8.0,0) {Far from the source, a small part of the wavefronts is almost flat: a plane wave.};
   \node[lbl] at (0,-0.5) {source};
 \end{tikzpicture}
-\caption{Spherical wavefronts from a small source become locally plane at large distances.}
+\caption{At large distances a small part of a spherical wavefront is almost plane.}
 \label{fig:sphere}
 \end{figure}
 
-For a wave travelling along $+z$, uniformity means $\partial/\partial x = \partial/\partial y = 0$. The divergence equations then give $\partial E_z/\partial z = 0$ and $\partial H_z/\partial z = 0$, and the curl equations show that $E_z$ and $H_z$ must also be constant in time. Discarding these static parts, the fields have no component along the direction of travel. Choosing the $x$ axis along $\Ev$,
+A uniform wave along $+z$ has $\partial/\partial x = \partial/\partial y = 0$. The divergence equations then give $\partial E_z/\partial z = 0$ and $\partial H_z/\partial z = 0$, and the curl equations show that $E_z$ and $H_z$ are also constant in time. A constant field is not part of the wave, so the wave has no component along the direction of travel. With the $x$ axis along $\Ev$,
 \begin{equation}
 \Ev = \uvec x\,E_x(z,t),\qquad \Hv = \uvec y\,H_y(z,t).
 \end{equation}
@@ -121,31 +121,31 @@ $\Ev$, $\Hv$ and the direction of travel are mutually perpendicular: the wave is
 
 \subsection{The phasor solution}
 
-In phasor form, with $E_x(z)$ and $H_y(z)$ only, the curl equations reduce to two coupled ordinary differential equations:
+With the phasors $E_x(z)$ and $H_y(z)$ only, the curl equations become two ordinary differential equations:
 \begin{equation}
 \diff{E_x}{z} = -\je\omega\mu H_y,\qquad \diff{H_y}{z} = -\je\omega\eps E_x.
 \label{eq:ode}
 \end{equation}
-Differentiating the first and substituting the second,
+Differentiate the first and substitute the second:
 \begin{equation}
 \frac{\dd^2E_x}{\dd z^2} + \beta^2E_x = 0,\qquad \beta = \omega\sqrt{\mu\eps}\ \ \si{rad/m},
 \label{eq:helm}
 \end{equation}
-the one-dimensional Helmholtz equation. Its general solution is
+This is the one-dimensional Helmholtz equation. Its general solution is
 \begin{equation}
 E_x(z) = E_0^+\e^{-\je\beta z} + E_0^-\e^{+\je\beta z}.
 \label{eq:fb}
 \end{equation}
-Restoring time, $\Re\{E_0^+\e^{-\je\beta z}\e^{\je\omega t}\} = |E_0^+|\cos(\omega t - \beta z + \phi^+)$, a wave travelling towards $+z$; the second term travels towards $-z$. Reflection from a boundary (Lecture~6) is exactly this forward and backward pair.
+The first term as a function of time is $\Re\{E_0^+\e^{-\je\beta z}\e^{\je\omega t}\} = |E_0^+|\cos(\omega t - \beta z + \phi^+)$. It is a wave that travels towards $+z$. The second term travels towards $-z$. At a boundary both are present: the incident and the reflected wave (Lecture~6).
 
-\video{P3-22}{\emph{Travelling wave} rides on a crest of $\cos(\omega t - \beta z)$.}
+\video{P3-22}{\emph{Travelling wave} follows a maximum of $\cos(\omega t - \beta z)$.}
 
 %======================================================================
 \section{Wave parameters}
 
 \subsection{Phase constant, wavelength and phase velocity}
 
-A point of constant phase satisfies $\omega t - \beta z = \text{constant}$. Differentiating, the phase moves at the \textbf{phase velocity}
+A point of constant phase satisfies $\omega t - \beta z = \text{constant}$. Its speed $\dd z/\dd t$ is the \textbf{phase velocity}
 \begin{equation}
 u_p = \diff{z}{t} = \frac{\omega}{\beta} = \frac{1}{\sqrt{\mu\eps}}.
 \end{equation}
@@ -153,11 +153,11 @@ At a fixed instant the field repeats every \textbf{wavelength} $\lambda$, the di
 \begin{equation}
 \lambda = \frac{2\pi}{\beta} = \frac{u_p}{f} = \frac{\lambda_0}{\sqrt{\mu_r\eps_r}}.
 \end{equation}
-The phase constant $\beta$ is also called the wavenumber $k$. A dielectric slows the wave and shortens its wavelength by $\sqrt{\eps_r}$; for FR-4 ($\eps_r \approx 4.4$) a \SI{1}{GHz} signal has a wavelength of about \SI{14}{cm}, not \SI{30}{cm}.
+The phase constant $\beta$ is also called the wavenumber $k$. In a dielectric the speed and the wavelength are $\sqrt{\eps_r}$ times smaller than in air. At \SI{1}{GHz} the wavelength is \SI{30}{cm} in air and about \SI{14}{cm} in FR-4 ($\eps_r \approx 4.4$).
 
 \subsection{Intrinsic impedance}
 
-Substituting the forward wave $E_x^+ = E_0^+\e^{-\je\beta z}$ into the first equation of~\eqref{eq:ode} gives $-\je\beta E_x^+ = -\je\omega\mu H_y^+$, so
+Substitute the forward wave $E_x^+ = E_0^+\e^{-\je\beta z}$ into the first equation of~\eqref{eq:ode}: $-\je\beta E_x^+ = -\je\omega\mu H_y^+$, so
 \begin{keyresult}[Intrinsic impedance]
 \begin{equation}
 \eta = \frac{E_x^+}{H_y^+} = \frac{\omega\mu}{\beta} = \sqrt{\frac{\mu}{\eps}}\ \ \si{\ohm},
@@ -167,20 +167,20 @@ Substituting the forward wave $E_x^+ = E_0^+\e^{-\je\beta z}$ into the first equ
 For a backward wave the sign changes: $H_y^- = -E_x^-/\eta$.
 \end{keyresult}
 
-The ratio $E/H$ is fixed by the medium, not by the source. In a lossless medium $\eta$ is real, so $\Ev$ and $\Hv$ are in phase. For a non-magnetic dielectric $\eta = \eta_0/\sqrt{\eps_r}$.
+The medium determines the ratio $E/H$. It is the same for every source. In a lossless medium $\eta$ is real, so $\Ev$ and $\Hv$ are in phase. For a non-magnetic dielectric $\eta = \eta_0/\sqrt{\eps_r}$.
 
-\video{P3-23}{\emph{Intrinsic impedance} (also in 3D) shows $E/H = \eta$ at every point, and halves both $\eta$ and $\lambda$ when $\eps_r$ rises to 4.}
+\video{P3-23}{\emph{Intrinsic impedance} (also in 3D) shows $E/H = \eta$ at every point. If $\eps_r$ rises from 1 to 4, $\eta$ and $\lambda$ are halved.}
 
 \subsection{Waves in any direction}
 
-For a wave travelling along an arbitrary unit vector $\uvec k$, the phasor fields are
+For a wave in the direction of the unit vector $\uvec k$, the phasor fields are
 \begin{equation}
 \Ev(\vec r) = \Ev_0\,\e^{-\je\beta\,\uvec k\cdot\vec r},\qquad
 \Hv = \frac{1}{\eta}\,\uvec k\times\Ev,\qquad
 \Ev = -\eta\,\uvec k\times\Hv,
 \label{eq:kvec}
 \end{equation}
-with $\uvec k\cdot\Ev_0 = 0$. The rule ``$\Ev\times\Hv$ points along $\uvec k$'' fixes the direction of $\Hv$ in every case.
+with $\uvec k\cdot\Ev_0 = 0$. The rule ``$\Ev\times\Hv$ points along $\uvec k$'' gives the direction of $\Hv$ for every wave.
 
 \begin{example}{The direction of $\Hv$ in a backward wave}
 A plane wave travels along $-z$. At some instant its electric field points along $+\uvec x$. In which direction does $\Hv$ point?
@@ -197,24 +197,24 @@ A plane wave in a lossless non-magnetic dielectric has $E_x = E_0\cos(\omega t -
 \begin{example}{A magnetic dielectric}
 A \SI{3}{GHz} wave travels in a material with $\eps_r = 7$ and $\mu_r = 3$. Find $u_p$, $\lambda$ and $\eta$.
 
-\solution $u_p = c/\sqrt{21} = \SI{6.55e7}{m/s}$; $\lambda = u_p/f = \SI{2.18}{cm}$; $\eta = \eta_0\sqrt{\mu_r/\eps_r} = 377\sqrt{3/7} = \SI{247}{\ohm}$. A material with $\mu_r = \eps_r$ would have $\eta = \eta_0$ and would not reflect a wave arriving from air, an idea used in some absorbers.
+\solution $u_p = c/\sqrt{21} = \SI{6.55e7}{m/s}$; $\lambda = u_p/f = \SI{2.18}{cm}$; $\eta = \eta_0\sqrt{\mu_r/\eps_r} = 377\sqrt{3/7} = \SI{247}{\ohm}$. A material with $\mu_r = \eps_r$ would have $\eta = \eta_0$ and would not reflect a wave that arrives from air. Some absorbers are designed in this way.
 \end{example}
 
-\begin{inpractice}[Lab 2]
-In the transmission-line lab you measure $\lambda$ and $u_p$ on a guided structure and see how dielectric loading slows the wave. The fields between two conductors of a transmission line form a TEM wave too, with the same $u_p = 1/\sqrt{\mu\eps}$ as a plane wave in the filling material.
+\begin{inpractice}[Laboratory~2]
+In the laboratory on transmission lines you measure $\lambda$ and $u_p$ on a line, and compare a line in air with a line filled with a dielectric. The fields between two conductors of a transmission line are also at right angles to the direction of travel, with the same $u_p = 1/\sqrt{\mu\eps}$ as a plane wave in the filling material.
 \end{inpractice}
 
 %======================================================================
 \section{Polarisation}
 
-The \textbf{polarisation} of a wave is the figure traced by the tip of $\Ev$ at a fixed point as time passes. For a wave along $+z$ the electric field can have both $x$ and $y$ components:
+The \textbf{polarisation} of a wave is the path of the tip of $\Ev$ at a fixed point. For a wave along $+z$ the electric field can have both $x$ and $y$ components:
 \begin{equation}
 \Ev(z,t) = \uvec x\,E_1\cos(\omega t - \beta z) + \uvec y\,E_2\cos(\omega t - \beta z + \delta).
 \end{equation}
 \begin{itemize}
   \item If $\delta = 0$ or $\pi$, the tip moves along a straight line: \textbf{linear} polarisation at angle $\arctan(E_2/E_1)$.
   \item If $E_1 = E_2$ and $\delta = \pm\pi/2$, the tip moves round a circle: \textbf{circular} polarisation. With $\e^{\je\omega t}$ time dependence, $\delta = +\pi/2$ is left-hand and $\delta = -\pi/2$ right-hand circular (IEEE convention, looking along the direction of travel with the thumb of the matching hand along $\uvec k$).
-  \item Otherwise the tip traces an ellipse: \textbf{elliptical} polarisation, the general case.
+  \item In all other cases the tip moves on an ellipse: \textbf{elliptical} polarisation.
 \end{itemize}
 
 \begin{figure}[ht]
@@ -229,12 +229,12 @@ The \textbf{polarisation} of a wave is the figure traced by the tip of $\Ev$ at 
       \node[capt] at (0,-2.0) {\name};
     \end{scope}}
 \end{tikzpicture}
-\caption{Paths traced by the tip of $\Ev$ in the plane $z = 0$.}
+\caption{Paths of the tip of $\Ev$ in the plane $z = 0$.}
 \label{fig:pol}
 \end{figure}
 
-\begin{inpractice}[wire-grid polariser]
-A grid of parallel wires reflects the component of $\Ev$ parallel to the wires (it drives currents along them) and transmits the perpendicular component. Between a crossed transmitter and receiver the detected signal is zero. A grid at $45^\circ$ inserted between them transmits $\cos45^\circ$ of the field, and the receiver picks up $\cos45^\circ$ of that: half the original amplitude, a quarter of the power. Adding a component between two crossed ones \emph{increases} the received signal. The same physics explains why a slot in a shield leaks most for an electric field perpendicular to the slot (Lecture~6).
+\begin{inpractice}[Wire-grid polariser]
+A grid of parallel wires reflects the component of $\Ev$ parallel to the wires (it causes a current in them) and transmits the perpendicular component. If transmitter and receiver are crossed, the received signal is zero. A grid at $45\degr$ inserted between them transmits $\cos45\degr$ of the field, and the receiver takes $\cos45\degr$ of that: half of the original amplitude and a quarter of the power. The received signal is larger \emph{with} the grid than without it. For the same reason, the leakage through a slot in a shield is largest for an electric field perpendicular to the slot (Lecture~6).
 \end{inpractice}
 
 %======================================================================
@@ -247,13 +247,13 @@ Take the identity $\divg(\Ev\times\Hv) = \Hv\cdot(\curl\Ev) - \Ev\cdot(\curl\Hv)
 \divg(\Ev\times\Hv) = -\mu\Hv\cdot\pdiff{\Hv}{t} - \eps\Ev\cdot\pdiff{\Ev}{t} - \Ev\cdot\Jv
 = -\pdiff{}{t}\left(\tfrac12\mu H^2 + \tfrac12\eps E^2\right) - \Ev\cdot\Jv .
 \]
-Integrating over a volume $V$ and using the divergence theorem,
+Integrate over a volume $V$ and use the divergence theorem:
 \begin{keyresult}[Poynting's theorem]
 \begin{equation}
 -\oint_S(\Ev\times\Hv)\cdot\dS = \diff{}{t}\int_V\left(\tfrac12\eps E^2 + \tfrac12\mu H^2\right)\dd V + \int_V\Ev\cdot\Jv\,\dd V .
 \label{eq:poynting}
 \end{equation}
-Power flowing in through the surface equals the rate of increase of stored electric and magnetic energy plus the power dissipated (or delivered to charges) inside.
+Power flowing in through the surface equals the rate of increase of stored electric and magnetic energy plus the power that becomes heat inside.
 \end{keyresult}
 
 The vector $\Sv = \Ev\times\Hv$ (\si{W/m^2}) is therefore the power flux density: its direction is the direction of energy flow and its magnitude the power per unit area.
@@ -264,21 +264,21 @@ For the forward wave $E_x = E_0\cos(\omega t - \beta z)$, $H_y = (E_0/\eta)\cos(
 \begin{equation}
 \Sv = \uvec z\,\frac{E_0^2}{\eta}\cos^2(\omega t - \beta z) = \uvec z\,\frac{E_0^2}{2\eta}\big[1 + \cos(2\omega t - 2\beta z)\big].
 \end{equation}
-$\Sv$ always points along $+z$ and pulses at twice the frequency. Its time average is $E_0^2/2\eta$. The electric and magnetic energy densities are equal: $\frac12\eps E^2 = \frac12\mu H^2$ since $H = E\sqrt{\eps/\mu}$.
+$\Sv$ always points along $+z$, and its size changes at twice the frequency. Its time average is $E_0^2/2\eta$. The electric and magnetic energy densities are equal: $\frac12\eps E^2 = \frac12\mu H^2$ since $H = E\sqrt{\eps/\mu}$.
 
-\video{P3-24}{\emph{Poynting vector} (also in 3D) shows $\Ev$ and $\Hv$ rising and falling together, so $\Sv$ always points along the direction of travel.}
+\video{P3-24}{\emph{Poynting vector} (also in 3D) shows that $\Ev$ and $\Hv$ change their sign together, so $\Sv$ always points along the direction of travel.}
 
 \subsection{Time average with phasors}
 
-For any two sinusoids, $\langle a(t)b(t)\rangle = \frac12\Re\{\tilde a\tilde b^*\}$. Applied to the cross product,
+For any two sinusoids, $\langle a(t)b(t)\rangle = \frac12\Re\{\tilde a\tilde b\conj \}$. Applied to the cross product,
 \begin{keyresult}[Time-average Poynting vector]
 \begin{equation}
-\langle\Sv\rangle = \frac12\Re\{\Ev\times\Hv^*\},\qquad
+\langle\Sv\rangle = \frac12\Re\{\Ev\times\Hv\conj \},\qquad
 \text{for a plane wave}\quad \langle\Sv\rangle = \uvec k\,\frac{|E_0|^2}{2\eta} = \uvec k\,\frac{\eta|H_0|^2}{2}.
 \end{equation}
 \end{keyresult}
 
-Here $E_0$ is a \emph{peak} amplitude. EMC standards and measuring receivers often quote r.m.s.\ values, $E_\text{rms} = E_0/\sqrt2$, in which case $\langle S\rangle = E_\text{rms}^2/\eta$. Mixing the two is a classic factor-of-two error.
+Here $E_0$ is a \emph{peak} amplitude. EMC standards and measuring receivers often give rms values, $E_\text{rms} = E_0/\sqrt2$, and then $\langle S\rangle = E_\text{rms}^2/\eta$. An rms value in the formula for the peak value gives half the correct power density.
 
 \begin{example}{A \SI{1}{GHz} wave in free space}
 $E_x(z,t) = 10\cos(\omega t - \beta z)$\,\si{V/m} at \SI{1}{GHz}. Find $\beta$, $\lambda$, $H_y(z,t)$ and $\langle S\rangle$.
@@ -286,19 +286,19 @@ $E_x(z,t) = 10\cos(\omega t - \beta z)$\,\si{V/m} at \SI{1}{GHz}. Find $\beta$, 
 \solution $\beta = 2\pi f/c = \SI{20.94}{rad/m}$; $\lambda = c/f = \SI{0.30}{m}$; $H_y = (10/377)\cos(\omega t - \beta z) = 0.0265\cos(\omega t - \beta z)$\,\si{A/m}; $\langle S\rangle = 10^2/(2\times377) = \SI{0.133}{W/m^2}$.
 \end{example}
 
-\begin{example}{The field near a Wi-Fi access point}
-An access point radiates \SI{100}{mW} isotropically. Estimate the peak electric and magnetic field strengths \SI{3}{m} away, and the direction of power flow.
+\begin{example}{The field near a wi-fi access point}
+An access point radiates \SI{100}{mW} equally in all directions. Estimate the peak electric and magnetic field strengths \SI{3}{m} away, and the direction of power flow.
 
-\solution An isotropic source spreads its power evenly over a sphere: $\langle S\rangle = P/(4\pi r^2) = 0.1/(4\pi\times9) = \SI{0.88}{mW/m^2}$. At \SI{3}{m} and \SI{2.4}{GHz} ($\lambda = \SI{12.5}{cm}$) the wave is locally plane, so
+\solution An isotropic source spreads its power evenly over a sphere: $\langle S\rangle = P/(4\pi r^2) = 0.1/(4\pi\times9) = \SI{0.88}{mW/m^2}$. At \SI{3}{m} and \SI{2.4}{GHz} ($\lambda = \SI{12.5}{cm}$) the wave is approximately plane, so
 \[
 E_0 = \sqrt{2\eta_0\langle S\rangle} = \sqrt{2\times377\times0.00088} \approx \SI{0.82}{V/m},\qquad
 H_0 = E_0/\eta_0 \approx \SI{2.2}{mA/m}.
 \]
-The energy flows radially outward from the access point, along $\Ev\times\Hv$. A useful general result follows: for an isotropic source $E_0 = \sqrt{60P}/r$ (peak), or $E_\text{rms} = \sqrt{30P}/r$.
+The energy flows away from the access point, in the direction of $\Ev\times\Hv$. For every source that radiates equally in all directions, $E_0 = \sqrt{60P}/r$ (peak), or $E_\text{rms} = \sqrt{30P}/r$.
 \end{example}
 
-\begin{inpractice}[field strength limits]
-Exposure guidelines and immunity standards are written in \si{V/m} (r.m.s.). The generic immunity standards ask for \SI{3}{V/m} in homes (IEC~61000-6-1) and, below \SI{1}{GHz}, \SI{10}{V/m} in industry (IEC~61000-6-2); IEC~61000-4-3 describes the test. By the result above, \SI{3}{V/m} r.m.s.\ is the field of a \SI{1}{W} isotropic transmitter at about \SI{1.8}{m}, which is why handheld radios close to equipment are a common source of interference.
+\begin{inpractice}[Limits of the field strength]
+The limits for the exposure of people and the immunity standards are given in \si{V/m} (rms). The generic immunity standards require \SI{3}{V/m} in homes (IEC~61000-6-1) and, below \SI{1}{GHz}, \SI{10}{V/m} in industry (IEC~61000-6-2); IEC~61000-4-3 describes the test. By the result above, a transmitter of \SI{1}{W} produces \SI{3}{V/m} rms at about \SI{1.8}{m}. A handheld radio close to a product can therefore disturb it.
 \end{inpractice}
 
 \needspace{16\baselineskip}
@@ -306,7 +306,7 @@ Exposure guidelines and immunity standards are written in \si{V/m} (r.m.s.). The
 \section{The power at the emissions limit}
 \label{sec:case4}
 
-\subsection{From field to power, step by step}
+\subsection{Radiated power from the field at \SI{3}{m}}
 
 \par\textbf{Step 1: rms values.} Emissions limits are rms values. For an rms field the time-average power density is $S = E^2/\eta_0$, without the factor $\frac12$.
 
@@ -324,7 +324,7 @@ At \SI{3}{m} & $E$ (rms) & $P$ \\
 \midrule
 Emissions limit & \SI{100}{\micro V/m} & $(3\times10^{-4})^2/30 = \SI{3.0}{nW}$ \\
 Our product & \SI{251}{\micro V/m} & \SI{19}{nW} \\
-Wi-Fi router & \SI{0.58}{V/m} & \SI{100}{mW} \\
+Wi-fi router & \SI{0.58}{V/m} & \SI{100}{mW} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -350,23 +350,23 @@ Wi-Fi router & \SI{0.58}{V/m} & \SI{100}{mW} \\
 
 \par\textbf{Step 4: a check in decibels.} The product is \SI{8}{dB} above the limit. A field ratio in decibels ($20\log_{10}$) equals the power ratio in decibels ($10\log_{10}$), and $10^{8/10} = 6.3$. Indeed $6.3\times\SI{3.0}{nW} = \SI{19}{nW}$.
 
-\subsection{How far can we trust the number?}
+\subsection{Accuracy of the result}
 
 Three assumptions were used.
 \begin{itemize}
-  \item \emph{Equal radiation in all directions.} No real product does this. The largest reading decides the test, and a typical small radiator has a directivity of 1.5 to 3. The true power is then smaller by this factor.
+  \item \emph{Equal radiation in all directions.} A real product radiates more in some directions. The largest reading decides the test, and a typical small radiator has a directivity of 1.5 to 3. The true power is then smaller by this factor.
   \item \emph{Far field.} At \SI{30}{MHz}, $\lambda/2\pi = \SI{1.6}{m}$. The antenna at \SI{3}{m} is just outside this distance, and $E/H$ is not yet exactly \SI{377}{\ohm}. For a short wire it is about \SI{300}{\ohm}, and the field is \SI{1}{dB} below the far-field formula.
   \item \emph{Free space.} A test site has a reflecting floor. When the direct wave and the reflected wave arrive in phase, the field is up to twice as large. Fields add, powers do not: twice the field is four times the power density, \SI{6}{dB}. The antenna moves in height to find this maximum.
 \end{itemize}
-Each effect changes the answer by a factor of a few. The conclusion does not change: a few nanowatts are enough to fail.
+Each effect changes the power by a factor of less than five. The conclusion does not change: a few nanowatts are enough to exceed the limit.
 
 \subsection{Why the wave has no component along its direction of travel}
 
-The argument used in class is short. For a wave that depends only on $z$ and $t$, the curl of any field $\vec F$ is $\curl\vec F = \uvec z\times\partial\vec F/\partial z$. This vector is at right angles to $\uvec z$, whatever $\vec F$ is. The $z$ component of the Maxwell--Ampère law is therefore
+In class we use the curl. For a wave that depends only on $z$ and $t$, the curl of any field $\vec F$ is $\curl\vec F = \uvec z\times\partial\vec F/\partial z$. This vector is at right angles to $\uvec z$, whatever $\vec F$ is. The $z$ component of the Maxwell--Ampère law is therefore
 \[
 0 = \eps\pdiff{E_z}t ,
 \]
-so $E_z$ cannot change with time. A wave that oscillates has $E_z = 0$. Faraday's law gives $H_z = 0$ in the same way. The transverse nature of the wave follows from the two curl equations alone.
+so $E_z$ cannot change with time. A wave that oscillates has $E_z = 0$. Faraday's law gives $H_z = 0$ in the same way. The two curl equations are therefore sufficient to show that the wave has no component along $z$.
 
 %======================================================================
 \section{Discussion and design}
@@ -379,21 +379,21 @@ Two engineers judge the test at \SI{3}{m} and \SI{30}{MHz}, where $\lambda = \SI
 \]
 
 \begin{withanswers}
-At \SI{1}{m} the ratio is $+$\SI{6.9}{dB}, at \SI{3}{m} it is \SI{-1.0}{dB}, and at \SI{10}{m} it is \SI{-0.1}{dB}. Both engineers read the distance correctly. A model has no sharp border. It has an error, and we decide which error we accept. For a product that is \SI{8}{dB} above the limit, \SI{1}{dB} does not change the conclusion. For a product that passes by \SI{0.5}{dB}, it does. Capps (2001) collected the definitions that are used in different fields of engineering. They differ by more than a factor of ten, because each field accepts a different error.
+At \SI{1}{m} the ratio is $+$\SI{6.9}{dB}, at \SI{3}{m} it is \SI{-1.0}{dB}, and at \SI{10}{m} it is \SI{-0.1}{dB}. Both engineers calculate the distance correctly. The far field does not begin at one distance. The far-field formula has an error at every distance, and we decide which error we accept. For a product that is \SI{8}{dB} above the limit, \SI{1}{dB} does not change the conclusion. For a product that passes by \SI{0.5}{dB}, it does. Capps (2001) collected the definitions that are used in different fields of engineering. They differ by more than a factor of ten, because each field accepts a different error.
 
-\textbf{A near field in research.} Kurs et al.\ (2007) sent \SI{60}{W} over \SI{2}{m} without wires, with an efficiency of about \SI{40}{\percent}. Two coils with a radius of \SI{30}{cm} resonate at \SI{9.9}{MHz}, where $\lambda/2\pi$ is \SI{4.8}{m}. At \SI{20}{cm} from the coil the paper gives $E = \SI{1.4}{kV/m}$ and $H = \SI{8}{A/m}$. The ratio is \SI{175}{\ohm}, not \SI{377}{\ohm}. The product is \SI{11}{kW/m^2}, but the power density is only \SI{2}{kW/m^2}, and only about \SI{5}{W} are radiated. In the near field $\Ev$ and $\Hv$ are largely out of phase. Most of the energy moves out and returns in every cycle, and the second coil can take energy from it. The formula $S = E^2/\eta$ does not apply here.
+\textbf{A near field in research.} Kurs et al (2007) sent \SI{60}{W} over \SI{2}{m} without wires, with an efficiency of about \SI{40}{\percent}. Two coils with a radius of \SI{30}{cm} resonate at \SI{9.9}{MHz}, where $\lambda/2\pi$ is \SI{4.8}{m}. At \SI{20}{cm} from the coil the paper gives $E = \SI{1.4}{kV/m}$ and $H = \SI{8}{A/m}$. The ratio is \SI{175}{\ohm}, not \SI{377}{\ohm}. The product is \SI{11}{kW/m^2}, but the power density is only \SI{2}{kW/m^2}, and only about \SI{5}{W} are radiated. In the near field the phase difference between $\Ev$ and $\Hv$ is close to $90\degr$. Most of the energy moves out and returns in every cycle, and the second coil can take energy from it. The formula $S = E^2/\eta$ does not apply here.
 \end{withanswers}
 
 \subsection{Design task: a coated window for phone signals}
 
-A thin silver coating on a window reflects heat ($\lambda\approx\SI{10}{\um}$). It also weakens a phone signal at \SI{3.5}{GHz} ($\lambda = \SI{86}{mm}$) by about \SI{30}{dB}. \textbf{Change the coating} so that the signal loses less than \SI{3}{dB}, and at most \SI{5}{\percent} of the coating is removed. For square patches of period $p$ with gaps $g$, the share of the power that passes at normal incidence is approximately
+A thin silver coating on a window reflects heat ($\lambda\approx\SI{10}{\um}$). It also weakens a phone signal at \SI{3.5}{GHz} ($\lambda = \SI{86}{mm}$) by about \SI{30}{dB}. \textbf{Change the coating} so that the signal loses less than \SI{3}{dB}, and at most \SI{5}{\percent} of the coating is removed. For square patches of period $p$ with gaps $g$, the fraction of the power that passes at normal incidence is approximately
 \[
 T = \frac1{1+(B/2)^2}, \qquad B = \frac{4p}{\lambda}\ln\frac1{\sin(\pi g/2p)} .
 \]
 
 \begin{withanswers}
 \begin{center}
-\begin{tabular}{@{}llll@{}}
+\begin{tabularx}{\linewidth}{@{}Z{1.15}llZ{0.85}@{}}
 \toprule
 Pattern in the coating & Loss & Removed & Remark \\
 \midrule
@@ -403,21 +403,21 @@ Patches of \SI{3}{mm}, gaps of \SI{0.3}{mm} & \SI{0.1}{dB} & \SI{19}{\percent} &
 Lines in one direction only & depends on $\Ev$ & \SI{1}{\percent} & one polarisation passes \\
 A small antenna on each side of the glass & none & none & needs a cable and power \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
-\textbf{What the formula shows.} The patch must be small compared with \SI{86}{mm}, and the gap must remove little area. The two requirements concern different wavelengths, so both can be met. The design with lines is the wire grid of the experiment. Test one assumption first: the formula contains no glass and no angle of incidence, and a real window has both.
+\textbf{What the formula shows.} The patch must be small compared with \SI{86}{mm}, and the gap must remove little area. The two requirements are for different wavelengths, so both can be met. The design with lines is the wire grid of the experiment. Test one assumption first: the formula contains no glass and no angle of incidence, and a real window has both.
 
-\textbf{In research.} Burnier et al.\ (2017) cut such a pattern into the coating of large energy-saving windows with a laser, and report up to \SI{29}{dB} less attenuation. Nobody planned the coating as a shield. This is a question of compatibility between two useful functions of one surface.
+\textbf{In research.} Burnier et al (2017) cut such a pattern into the coating of large energy-saving windows with a laser, and report up to \SI{29}{dB} less attenuation. The coating was designed for heat, and its effect on radio signals was not intended.
 \end{withanswers}
 
 %======================================================================
 \section{Summary}
 
-\begin{keyresult}[What to remember]
+\begin{keyresult}[Main results]
 \begin{itemize}
-  \item The two curl equations combine into the wave equation; waves travel at $u = 1/\sqrt{\mu\eps}$, which is $c$ in free space.
-  \item A uniform plane wave is TEM: $\Ev\perp\Hv\perp\uvec k$, with $\Hv = \frac1\eta\uvec k\times\Ev$.
+  \item The two curl equations give the wave equation. Waves travel at $u = 1/\sqrt{\mu\eps}$, which is $c$ in free space.
+  \item In a uniform plane wave both fields are transverse: $\Ev\perp\Hv\perp\uvec k$, with $\Hv = \frac1\eta\uvec k\times\Ev$.
   \item $\beta = \omega\sqrt{\mu\eps}$, $\lambda = 2\pi/\beta$, $u_p = \omega/\beta$, $\eta = \sqrt{\mu/\eps}$ ($\approx\SI{377}{\ohm}$ in free space).
   \item Polarisation is the path of the tip of $\Ev$: linear, circular or elliptical.
   \item $\Sv = \Ev\times\Hv$; for a plane wave $\langle S\rangle = |E_0|^2/2\eta$ (peak amplitude). An isotropic source gives $E_0 = \sqrt{60P}/r$.
@@ -428,13 +428,13 @@ A small antenna on each side of the glass & none & none & needs a cable and powe
 
 \reflect{What is the physical meaning of 377 ohms?}{The intrinsic impedance is the ratio of two field strengths in a wave. No heat is produced. The unit is the ohm because \si{V/m} divided by \si{A/m} is \si{V/A}. In a lossless circuit the ratio $\sqrt{L'/C'}$ of a cable has the same meaning.}
 
-\reflect{Why does an emissions test above 30 MHz measure only the electric field?}{In the far field $E/H$ is known, so one of the two is enough. Close to the product this is not true, and a measurement of $E$ alone says little about $H$. What would you measure if you searched for the source with a small probe a few millimetres above the board?}
+\reflect{Why does an emissions test above \SI{30}{MHz} measure only the electric field?}{In the far field $E/H$ is known, so one of the two is enough. Close to the product this is not true, and a measurement of $E$ alone says little about $H$. What would you measure if you searched for the source with a small probe a few millimetres above the board?}
 
-\reflect{Two products each radiate 40 dBµV/m at the same frequency. What does the antenna read with both present?}{It depends on the phase. In phase, the fields add to \SI{46}{dB\micro V/m}. In opposite phase they cancel. If the two are not synchronised, their powers add on average, and the reading is \SI{43}{dB\micro V/m}. You cannot add decibels, and you must say which case you assume.}
+\reflect{Two products each radiate \SI{40}{dB\micro V/m} at the same frequency. What does the antenna read with both present?}{It depends on the phase. In phase, the fields add to \SI{46}{dB\micro V/m}. In opposite phase they cancel. If the two are not synchronised, their powers add on average, and the reading is \SI{43}{dB\micro V/m}. You cannot add decibels, and you must say which case you assume.}
 
-\reflect{Which step of the derivation of the wave equation changes inside a resistor?}{The step $\Jv = 0$. With $\Jv = \sigma\Ev$ a first derivative in time appears, and the wave loses energy. Lecture~5 follows this path.}
+\reflect{Which step of the derivation of the wave equation changes inside a resistor?}{The step $\Jv = 0$. With $\Jv = \sigma\Ev$ a first derivative in time appears, and the wave loses energy. This is the wave equation of Lecture~5.}
 
-\reflect{Which error would you accept in a formula, and who decides?}{Compare the error with the margin of the decision. An error of \SI{1}{dB} is small beside \SI{8}{dB} and large beside \SI{0.5}{dB}. Look for one formula in your laboratory reports whose range of validity you did not state, and add it.}
+\reflect{Which error would you accept in a formula?}{Compare the error with the margin of the decision. An error of \SI{1}{dB} is small beside \SI{8}{dB} and large beside \SI{0.5}{dB}. Look for one formula in your laboratory reports whose range of validity you did not state, and add it.}
 
 \plainsection{Exam practice}
 \examintro
@@ -452,7 +452,7 @@ $\eta = 377/1.5 = \SI{251}{\ohm}$. \mks{2}
 $\Hv = -\uvec x\,31.8\cos(\omega t-\beta z)$\,\si{mA/m}. \mks{1}
 \par\textbf{(c)} \SI{8}{V/m} is a peak value: $S_\text{av} = E_0^2/2\eta = 64/(2\times251) = \SI{0.127}{W/m^2}$, \mks{2}
 in the direction $\uvec y\times(-\uvec x) = +\uvec z$. \mks{1}
-\examiner{Write the cross product. The sign in (b) cannot be guessed, and the check $\Ev\times\Hv\parallel\uvec z$ takes five seconds.}
+\examiner{Write the cross product. The sign in (b) is often wrong. Check that $\Ev\times\Hv$ points along $\uvec z$.}
 \end{modelans}
 \end{examq}
 
@@ -481,17 +481,17 @@ The product does not radiate more. The floor redistributes the power: where the 
 
 \section*{Further reading}
 \begin{itemize}
-  \item C.~R.~Paul, R.~C.~Scully and M.~A.~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd ed., Wiley, 2023 (course textbook): Sections~B.5, B.6.1 and B.6.3 (plane waves and power) and 2.2 (electrical dimensions).
-  \item H.~W.~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~6.1--6.2.
-  \item L.~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~5.5.
-  \item F.~T.~Ulaby and U.~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~7 (plane-wave propagation), Sections~7.1--7.3 and 7.7.
-  \item D.~K.~Cheng, \emph{Field and Wave Electromagnetics}: Sections~8.2 and 8.5 (plane waves, Poynting's theorem).
+  \item CR~Paul, RC~Scully and MA~Steffka, \emph{Introduction to Electromagnetic Compatibility}, 3rd edition, Wiley, 2023 (course textbook): Sections~B.5, B.6.1 and B.6.3 (plane waves and power) and 2.2 (electrical dimensions).
+  \item HW~Ott, \emph{Electromagnetic Compatibility Engineering}, Wiley, 2009: Sections~6.1--6.2.
+  \item L~Sevgi, \emph{A Practical Guide to EMC Engineering}, Artech House, 2017: Section~5.5.
+  \item FT~Ulaby and U~Ravaioli, \emph{Fundamentals of Applied Electromagnetics}: Chapter~7 (plane-wave propagation), Sections~7.1--7.3 and 7.7.
+  \item DK~Cheng, \emph{Field and Wave Electromagnetics}: Sections~8.2 and 8.5 (plane waves, Poynting's theorem).
 \end{itemize}
 \noindent Research papers used in this lecture:
 \begin{itemize}
-  \item A.~Kurs, A.~Karalis, R.~Moffatt, J.~D.~Joannopoulos, P.~Fisher and M.~Solja\v{c}i\'c, ``Wireless power transfer via strongly coupled magnetic resonances'', \emph{Science} \textbf{317}, 83--86 (2007), doi:10.1126/science.1143254.
-  \item C.~Capps, ``Near field or far field?'', \emph{EDN}, 16 August 2001.
-  \item L.~Burnier et al., energy-saving windows with a laser-cut coating for mobile communication, \emph{IET Microwaves, Antennas \& Propagation} (2017), doi:10.1049/iet-map.2016.0685.
+  \item A~Kurs, A~Karalis, R~Moffatt, JD~Joannopoulos, P~Fisher and M~Solja\v{c}i\'c, ``Wireless power transfer via strongly coupled magnetic resonances'', \emph{Science} \textbf{317}, 83--86 (2007), doi:10.1126/science.1143254.
+  \item C~Capps, ``Near field or far field?'', \emph{EDN}, 16 August 2001.
+  \item L~Burnier et al, energy-saving windows with a laser-cut coating for mobile communication, \emph{IET Microwaves, Antennas \& Propagation} (2017), doi:10.1049/iet-map.2016.0685.
 \end{itemize}
 
 \begin{problems}
@@ -499,40 +499,40 @@ The product does not radiate more. The floor redistributes the power: where the 
   \item The electric field of a wave in free space is $\Ev = \uvec y\,5\cos(2\pi\times10^8t + \beta x)$\,\si{V/m}. Find the direction of travel, $\beta$, $\lambda$ and the phasor $\Hv$.
   \ans{$-x$; $\beta = \SI{2.09}{rad/m}$; $\lambda = \SI{3}{m}$; $\Hv = \frac{1}{\eta_0}(-\uvec x)\times\uvec y\,5\e^{\je\beta x} = -\uvec z\,\SI{13.3}{mA/m}\,\e^{\je\beta x}$.}
   \item A \SI{2.4}{GHz} wave travels in a substrate with $\eps_r = 3.5$, $\mu_r = 1$. Find $u_p$, $\lambda$ and $\eta$. How long is a trace that is a quarter-wavelength long?
-  \ans{$\SI{1.60e8}{m/s}$, \SI{66.8}{mm}, \SI{201}{\ohm}; \SI{16.7}{mm} (for a plane wave filling the medium; a microstrip is slightly longer).}
+  \ans{$\SI{1.60e8}{m/s}$, \SI{66.8}{mm}, \SI{201}{\ohm}; \SI{16.7}{mm} (for a plane wave in the material; on a circuit board a quarter wavelength is slightly longer).}
   \item Classify the polarisation of (a) $\Ev = (\uvec x - \uvec y)\e^{-\je\beta z}$; (b) $\Ev = (\uvec x - \je\uvec y)\e^{-\je\beta z}$; (c) $\Ev = (2\uvec x + \je\uvec y)\e^{-\je\beta z}$.
-  \ans{(a) linear at $-45^\circ$; (b) circular, right-hand; (c) elliptical, left-hand.}
+  \ans{(a) linear at $-45\degr$; (b) circular, right-hand; (c) elliptical, left-hand.}
   \item Using Poynting's theorem, show that in a straight wire of radius $a$, conductivity $\sigma$ and current $I$, the power flowing into the wire through its surface per unit length equals the $I^2R'$ loss. (Hint: $E_z = I/(\sigma\pi a^2)$ and $H_\phi = I/2\pi a$ at the surface.)
-  \item A mobile phone transmits \SI{1}{W} at \SI{900}{MHz}. Treating it as isotropic, at what distance does the r.m.s.\ field fall to \SI{3}{V/m}? To the CISPR~32 Class~B limit of \SI{37}{dB\micro V/m}?
-  \ans{\SI{1.83}{m}; $E = \SI{70.8}{\micro V/m}$, so \SI{77}{km} (in free space; in practice obstacles intervene long before).}
+  \item A mobile phone transmits \SI{1}{W} at \SI{900}{MHz}. It radiates equally in all directions. At what distance does the rms field fall to \SI{3}{V/m}? To the CISPR~32 Class~B limit of \SI{37}{dB\micro V/m}?
+  \ans{\SI{1.83}{m}; $E = \SI{70.8}{\micro V/m}$, so \SI{77}{km} (in free space; buildings and hills reduce the range).}
 \end{problems}
 
 \begin{solutions}
 
-\sol{1}{Paul et al.\ App.~B, \S B.5}
-Let $\xi = t-z/u$ and $E = E_0\e^{-\xi^2/\tau^2}$. Write $E' = \dd E/\dd\xi$ and $E'' = \dd^2E/\dd\xi^2$. Since $\partial\xi/\partial t = 1$ and $\partial\xi/\partial z = -1/u$, $\partial^2E/\partial t^2 = E''$ and $\partial^2E/\partial z^2 = E''/u^2$. Therefore $\partial^2E/\partial z^2 - \frac1{u^2}\partial^2E/\partial t^2 = 0$. The Gaussian shape was never used: any function of $\xi$ satisfies the equation. At $t = 0$ the pulse is centred at $z = 0$, and at $t = 2\tau$ it has the same shape centred at $z = 2u\tau$.
+\sol{1}{Paul et al Appendix~B, \S B.5}
+Let $\xi = t-z/u$ and $E = E_0\e^{-\xi^2/\tau^2}$. Write $E' = \dd E/\dd\xi$ and $E'' = \dd^2E/\dd\xi^2$. Since $\partial\xi/\partial t = 1$ and $\partial\xi/\partial z = -1/u$, $\partial^2E/\partial t^2 = E''$ and $\partial^2E/\partial z^2 = E''/u^2$. Therefore $\partial^2E/\partial z^2 - \frac1{u^2}\partial^2E/\partial t^2 = 0$. The derivation does not use the Gaussian shape, so any function of $\xi$ satisfies the equation. At $t = 0$ the pulse is centred at $z = 0$, and at $t = 2\tau$ it has the same shape centred at $z = 2u\tau$.
 
-\sol{2}{Paul et al.\ App.~B, \S B.6.1}
+\sol{2}{Paul et al Appendix~B, \S B.6.1}
 The phase $2\pi\times10^8t+\beta x$ is constant when $x$ decreases with time, so the wave travels along $-x$. $\beta = \omega/c = 2\pi(10^8)/(3\times10^8) = \SI{2.09}{rad/m}$ and $\lambda = 2\pi/\beta = \SI{3}{m}$.
 $\Hv = \frac1{\eta_0}(-\uvec x)\times\uvec y\,5\,\e^{\je\beta x} = -\uvec z\,\frac5{377}\,\e^{\je\beta x} = -\uvec z\,\SI{13.3}{mA/m}\,\e^{\je\beta x}$. Check: $\uvec y\times(-\uvec z) = -\uvec x$, the direction of travel.
 
-\sol{3}{Paul et al.\ App.~B, \S B.6.1}
-$\sqrt{3.5} = 1.871$. $u_p = c/1.871 = \SI{1.60e8}{m/s}$; $\lambda = u_p/f = \SI{66.8}{mm}$; $\eta = 377/1.871 = \SI{201}{\ohm}$; $\lambda/4 = \SI{16.7}{mm}$. A microstrip trace has part of its field in air, so its wavelength, and its quarter wavelength, are somewhat longer.
+\sol{3}{Paul et al Appendix~B, \S B.6.1}
+$\sqrt{3.5} = 1.871$. $u_p = c/1.871 = \SI{1.60e8}{m/s}$; $\lambda = u_p/f = \SI{66.8}{mm}$; $\eta = 377/1.871 = \SI{201}{\ohm}$; $\lambda/4 = \SI{16.7}{mm}$. Part of the field of a trace on a board is in air, so its wavelength is somewhat longer.
 
-\sol{4}{Paul et al.\ App.~B, \S B.6}
-(a) The two components are in opposite phase at all times, so the tip of $\Ev$ moves on a straight line at $-45^\circ$: linear.
-\par(b) $E_x = \cos\omega t$ and $E_y = \cos(\omega t-90^\circ) = \sin\omega t$ at $z = 0$. The amplitudes are equal and the tip moves on a circle from $+x$ to $+y$. With the thumb along $+z$, the fingers of the \emph{right} hand follow this direction: right-hand circular.
-\par(c) The amplitudes are different and the phase difference is $90^\circ$, so the figure is an ellipse. $E_y = \cos(\omega t+90^\circ) = -\sin\omega t$, so the tip moves from $+x$ to $-y$: left-hand.
+\sol{4}{Paul et al Appendix~B, \S B.6}
+(a) The two components are in opposite phase at all times, so the tip of $\Ev$ moves on a straight line at $-45\degr$: linear.
+\par(b) $E_x = \cos\omega t$ and $E_y = \cos(\omega t-90\degr ) = \sin\omega t$ at $z = 0$. The amplitudes are equal and the tip moves on a circle from $+x$ to $+y$. With the thumb along $+z$, the fingers of the \emph{right} hand follow this direction: right-hand circular.
+\par(c) The amplitudes are different and the phase difference is $90\degr$, so the figure is an ellipse. $E_y = \cos(\omega t+90\degr ) = -\sin\omega t$, so the tip moves from $+x$ to $-y$: left-hand.
 
-\sol{5}{Paul et al.\ App.~B, \S B.6.3}
+\sol{5}{Paul et al Appendix~B, \S B.6.3}
 At the surface $E_z = I/\sigma\pi a^2$ along the current, and $H_\phi = I/2\pi a$. The vector $\Ev\times\Hv = \uvec z\times\uvec\phi\,E_zH_\phi = -\uvec r\,E_zH_\phi$ points into the wire. Multiplied by the surface $2\pi a$ per metre of length,
 \[
 P' = \frac{I}{\sigma\pi a^2}\cdot\frac{I}{2\pi a}\cdot2\pi a = \frac{I^2}{\sigma\pi a^2} = I^2R' .
 \]
 The energy that heats the wire does not travel inside the wire. It arrives through the surface from the field outside.
 
-\sol{6}{Paul et al.\ \S2.2}
-From~\eqref{eq:P30}, $r = \sqrt{30P}/E$. For \SI{3}{V/m}: $r = \sqrt{30}/3 = \SI{1.8}{m}$. The limit of \SI{37}{dB\micro V/m} is \SI{70.8}{\micro V/m}, so $r = \sqrt{30}/(70.8\times10^{-6}) = \SI{77}{km}$. The result assumes free space. On the ground the curvature of the earth, buildings and hills reduce the field long before this distance. The comparison shows how small emission limits are.
+\sol{6}{Paul et al \S2.2}
+From~\eqref{eq:P30}, $r = \sqrt{30P}/E$. For \SI{3}{V/m}: $r = \sqrt{30}/3 = \SI{1.8}{m}$. The limit of \SI{37}{dB\micro V/m} is \SI{70.8}{\micro V/m}, so $r = \sqrt{30}/(70.8\times10^{-6}) = \SI{77}{km}$. The result assumes free space. On the ground the curvature of the earth, buildings and hills reduce the field at much shorter distances. The result shows that emission limits are very small.
 \end{solutions}
 
 \end{document}

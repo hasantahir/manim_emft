@@ -6,3 +6,6 @@
 *.fdb_latexmk
 *.synctex.gz
 *.pdf
+.one.sh
+uog-logo.*
+UoG_logo*

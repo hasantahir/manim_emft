@@ -3,8 +3,8 @@ theme: default
 title: 'ENG3023 Electromagnetic Compatibility, Tutorial 3: EMC inside a quantum processor'
 info: |
   ENG3023 Electromagnetic Compatibility (EMC). Tutorial 3: a research case study. The metal
-  package around a superconducting quantum chip is a resonant cavity; each qubit picks up the
-  difference of the cavity field across its two pads. Based on Molavi et al., arXiv:2609.22442.
+  package around a superconducting quantum chip is a resonant cavity; the voltage on
+  each qubit follows from the difference of the cavity field between its two pads. Based on Molavi et al., arXiv:2609.22442.
   Hasan T Abbas, University of Glasgow.
 block: 4
 parts: ['Cavity resonance', 'Differential coupling', 'Coupling map', 'Coupling strength']
@@ -39,9 +39,9 @@ chrome: false
 
 <!--
 THE PLAN (50 minutes). Students work in pairs; each problem has a timer, then the answer is revealed with a click.
-Today's problem and toolkit, 0:00 to 0:05.
+Today's problem and the equations, 0:00 to 0:05.
 Part 1, the box is a cavity, 0:05 to 0:16 (live figures, Problems 1 and 2).
-Part 2, differential pickup, the core concept, 0:16 to 0:28 (predict, live figure, Problem 3).
+Part 2, the voltage between two pads, the main concept, 0:16 to 0:28 (predict, live figure, Problem 3).
 Part 3, the coupling map, 0:28 to 0:38 (live figures, Problem 4).
 Part 4, measuring the coupling, 0:38 to 0:46 (live figure, Problem 5, critical reading).
 Close, 0:46 to 0:50.
@@ -58,9 +58,9 @@ glow: right
 <div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-A superconducting quantum processor is a silicon chip carrying an array of **qubits**. For this tutorial each qubit is simply a small **LC resonator near 6.5 GHz**: two metal pads (the capacitor) joined by a junction (the inductor).
+A superconducting quantum processor is a silicon chip carrying an array of **qubits**. For this tutorial each qubit is a small **LC resonator near 6.5 GHz**. Two metal pads form its capacitor, and a junction between them acts as its inductor.
 
-The chip sits inside a metal box that shields it from the outside world. The box is $30 \times 30 \times 3$ mm; the chip is 0.5 mm of silicon ($\varepsilon_r = 11.9$) carrying a $10 \times 10$ qubit array at 3 mm pitch.
+The chip sits inside a metal box that shields it from the outside world. The box is $30 \times 30 \times 3$ mm; the chip is 0.5 mm of silicon ($\varepsilon_r = 11.9$) with an array of $10 \times 10$ qubits, 3 mm apart.
 
 </div>
 <div>
@@ -69,7 +69,7 @@ The chip sits inside a metal box that shields it from the outside world. The box
 **Problem:** the metal box shields the qubits from outside, but its resonance couples them to each other. **Calculate this coupling, and find the positions where it is largest.**
 
 </div>
-<p class="say small" mt-5>Main idea: <b>a two-pad circuit feels the difference of a field across it, not the field itself.</b></p>
+<p class="say small" mt-5>Main result: <b>the voltage between the two pads is proportional to the difference of the field between them. If the field is equal at both pads, the voltage is zero.</b></p>
 </div>
 </div>
 
@@ -101,7 +101,7 @@ $$\varepsilon_{\text{eff}} = \frac{d}{\sum_i d_i/\varepsilon_{ri}},\qquad f \app
 
 $$g = \tfrac12\,k\,\sqrt{\omega_m\omega_n},\qquad \Delta f_{\min} = 2|g|$$
 
-$k$ is the coupling coefficient, as for coupled coils ($k = M/\sqrt{L_1L_2}$) or capacitively coupled tanks.
+$k$ is the coupling coefficient, as for coupled coils, $k = M/\sqrt{L_1L_2}$.
 
 **Induced voltage across a gap** (Lecture 2)
 
@@ -155,7 +155,7 @@ The size of the box sets the frequency. The chip lowers it to about 6.5 GHz, int
 </div>
 <div class="label mt-5">Learning outcome</div>
 
-Predict an enclosure's lowest resonance and judge whether it falls in an operating band.
+Predict the lowest resonance of an enclosure, and check if it is in the frequency band that the circuit uses.
 
 </div>
 </div>
@@ -290,7 +290,7 @@ Each qubit has two pads, side by side along the <span class="whitespace-nowrap">
 </div>
 <div v-click="1" class="mt-4">
 
-The field is strongest at the centre, but there it is **flat**: both pads see the same field, so the junction sees no difference.
+The field is strongest at the centre, but there it is **the same at both pads**. The voltage between them is zero.
 
 By the left and right walls the field is weak but changes fastest. The coupling is largest there.
 
@@ -316,7 +316,7 @@ clicks: 1
 
 <div class="label">Idea</div>
 
-Each pad takes on a potential set by the local <span class="efield">$E_z$</span>. The junction feels only the difference, so it measures the **slope** of the mode.
+The potential of each pad follows from <span class="efield">$E_z$</span> at its position. The voltage across the junction is the difference, so it is proportional to the **slope** of the mode.
 
 <div v-click="1">
 
@@ -327,7 +327,7 @@ Zero at the centre, largest near the walls.
 </div>
 <div class="label mt-5">Learning outcome</div>
 
-Explain why a two-terminal circuit couples to the gradient of a field.
+Explain why the voltage between two pads depends on the slope of a field.
 
 </div>
 </div>
@@ -370,7 +370,7 @@ $$\frac{g(1.5)}{g(13.5)} = \frac{\cos(0.05\pi)}{\cos(0.45\pi)} = \frac{0.988}{0.
 
 <div class="say small">
 
-Two qubits only 12 mm apart differ six-fold in coupling. The position of a qubit is therefore an important design choice.
+These two qubits are 12 mm apart, and one couples six times more than the other. The coupling depends strongly on the position of a qubit.
 
 </div>
 </div>
@@ -407,13 +407,13 @@ clicks: 1
 
 <div class="label">Idea</div>
 
-Over the whole array the coupling follows the $x$-derivative of the mode: weak down the middle, strong by the left and right walls.
+Over the whole array the coupling follows the $x$-derivative of the mode. It is weak along the middle and strong along the left and right walls.
 
 $$g = A\cos\frac{\pi x}{a}\,\sin\frac{\pi y}{b},\quad \frac{A}{2\pi} = 15.6\ \text{MHz}$$
 
 <div v-click="1">
 
-Turn the qubits by $90^\circ$, and the map turns with them.
+If the qubits are turned by $90^\circ$, the map also turns by $90^\circ$.
 
 </div>
 <div class="label mt-5">Learning outcome</div>
@@ -456,7 +456,7 @@ Qubit $(i, j)$ sits at $x = (i + \tfrac12)\cdot 3$ mm, $y = (j + \tfrac12)\cdot 
 </div>
 <div v-click="1" class="say small mt-3">
 
-The paper's full simulation gives 2.42 MHz for qubit (0,0). The largest coupling is halfway along the left and right walls. In the corners it is small, because $E_z$ vanishes at the walls.
+The paper's full simulation gives 2.42 MHz for qubit (0,0). The largest coupling is halfway along the left and right walls. In the corners it is small, because $E_z$ is zero at the walls.
 
 </div>
 </div>
@@ -497,12 +497,12 @@ Tune the qubit through the box mode. Without coupling the two lines cross.
 
 <div v-click="1">
 
-With coupling they repel, and the smallest gap between them is $2g$. The same happens with any two coupled LC resonators.
+With coupling the lines do not cross, and the smallest gap between them is $2g$. This is true for any two coupled LC resonators.
 
 </div>
 <div class="label mt-5">Learning outcome</div>
 
-Extract a coupling strength from an avoided crossing.
+Find the coupling of two resonators from their avoided crossing.
 
 </div>
 </div>
@@ -529,7 +529,7 @@ class: task
 The simulated avoided crossing for qubit $(1,1)$ has a minimum gap of 12.6 MHz at 6.48 GHz.
 
 1. Find $|g|$ and compare it with your answer to Problem 4.
-2. Find the coupling coefficient $k$ and express it in dB, as you would a crosstalk figure.
+2. Find the coupling coefficient $k$, and give it in dB, as for crosstalk.
 
 </div>
 <div v-click="1">
@@ -563,12 +563,12 @@ clicks: 2
 <div class="grid grid-cols-2 gap-10 mt-5">
 <div>
 
-The paper extracts $g$ in **four** ways and they agree within 5%:
+The paper calculates $g$ in **four** ways, and the results agree within 5%:
 
-- **Avoided crossing:** the gap between branches (Problem 5)
-- **Induced EMF:** $\int\vec{E}\cdot d\vec{l}$ across the junction gap (Part 2)
-- **Energy participation:** the share of mode energy stored in the junction
-- **Impedance fit:** poles and residues of $Z(\omega)$ fitted to an LC model
+- **Avoided crossing:** the smallest gap between the two lines (Problem 5)
+- **Induced voltage:** $\int\vec{E}\cdot d\vec{l}$ across the junction gap (Part 2)
+- **Energy:** the fraction of the energy of the mode that is stored in the junction
+- **Impedance:** an LC circuit with the same $Z(\omega)$ as the simulation
 
 </div>
 <div>
@@ -581,12 +581,12 @@ The simulated chip has **no ground-plane metal** on its surface. Are the compute
 
 <div v-click="1" class="say mt-4">
 
-**Too large.** A metal ground plane forces tangential $\vec{E}$ to zero at the chip surface (Lecture 6), so the pads see a smaller field difference. The authors say so themselves.
+**Too large.** A metal ground plane forces tangential $\vec{E}$ to zero at the chip surface (Lecture 6), so the field difference between the pads is smaller. The authors state this in the paper.
 
 </div>
 <div v-click="2" class="say small mt-2">
 
-Agreement between four methods checks the numerics, not the model. The assumptions of the model need a separate check.
+All four methods use the same model of the chip. Their agreement confirms the calculation. The assumptions of the model need a separate check.
 
 </div>
 </div>
@@ -620,7 +620,7 @@ glow: left
 **Then verify it**
 
 - Qubit (0,0) gives 2.4 MHz with $A = 15.6$ MHz
-- The centre column is a null for pads along $x$
+- With pads along $x$, the coupling is zero along the middle of the box
 - Rotating the pads rotates the map by $90^\circ$
 
 </div>
@@ -641,14 +641,14 @@ glow: right
 
 <div class="steps mt-4">
 
-1. A shielded enclosure is a resonant cavity; check $f_{110}$ against every operating band inside it.
-2. A two-terminal circuit feels the **difference** of a field across it, so its coupling follows the **slope** of the mode.
-3. The mode shape from a boundary value problem is a map of where coupling is strong, weak or zero.
-4. Coupled resonators repel; the minimum gap is $2g$.
+1. A metal enclosure is a resonant cavity. Compare $f_{110}$ with the frequencies that the circuits inside it use.
+2. The voltage between two pads follows the **slope** of the field, so it is zero where the field is largest.
+3. The solution of a boundary value problem shows where the coupling is strong and where it is zero.
+4. The resonances of two coupled resonators do not cross. The smallest gap between them is $2g$.
 
 </div>
 
-<div class="skills"><b>Skills in this tutorial:</b> reading a research paper; reducing a complex system to a simple model; checking a model against simulation; judging what a model leaves out.</div>
+<div class="skills"><b>Skills in this tutorial:</b> reading a research paper, and checking a simple model against a full simulation.</div>
 
 <!--
 Clock 0:46 to 0:50. Back to the problem: the shield couples every qubit because its lowest mode sits in band and reaches the whole chip; the coupling is largest halfway along the left and right walls.
@@ -684,7 +684,7 @@ Not part of the 50 minutes. A video of 30 seconds for revision, or a replacement
 ---
 layout: video
 video: /videos/tutorial3/T3-2-DifferentialPickup.mp4
-vtitle: Two pads pick up the difference of the mode field
+vtitle: Voltage between two pads in the field of the box mode
 ---
 
 # Example: a qubit that moves across the box

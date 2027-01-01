@@ -163,7 +163,7 @@ $$\nabla\times\vec{H} = \varepsilon\frac{\partial\vec{E}}{\partial t}$$
 
 <div v-click="2" class="dcheck mt-1">
 
-Each field drives the other, and the wave moves on **without a wire**.
+The change of each field produces the other field, and the wave needs **no wire**.
 
 </div>
 
@@ -308,7 +308,7 @@ Nothing changes along $x$ and $y$.
 
 <div v-click="1" class="mt-3">
 
-The curl then has no $z$ component, so nothing can drive a field along $z$. **$E_z$ and $H_z$ are zero.**
+The curl then has no $z$ component, so a field along $z$ cannot change with time. **In a wave $E_z$ and $H_z$ are zero.**
 
 </div>
 <div v-click="2" class="mt-3">
@@ -627,7 +627,7 @@ clicks: 1
 </div>
 <div text-lg>
 
-Both engineers read the distance correctly. A model has no sharp border. It has an **error**, and we decide which error we accept.
+Both engineers calculate the distance correctly. The far field does not begin at one distance. The far-field formula has an **error** at every distance, and we decide which error we accept.
 
 For our product, $1\ \text{dB}$ is small compared with the $8\ \text{dB}$ that we need.
 
@@ -638,7 +638,7 @@ For our product, $1\ \text{dB}$ is small compared with the $8\ \text{dB}$ that w
 
 **In research:** a group at MIT sent $60\ \text{W}$ over $2\ \text{m}$ without wires, at $9.9\ \text{MHz}$ ($\lambda/2\pi = 4.8\ \text{m}$). At $20\ \text{cm}$ from the coil, $E = 1.4\ \text{kV/m}$ and $H = 8\ \text{A/m}$.
 
-**Open point:** $E/H = 175\ \Omega$ and $EH = 11\ \text{kW/m}^2$, but the power density is only $2\ \text{kW/m}^2$, and $5\ \text{W}$ are radiated. What does the rest of the field do?
+**Open point:** $E/H = 175\ \Omega$ and $EH = 11\ \text{kW/m}^2$, but the power density is only $2\ \text{kW/m}^2$, and $5\ \text{W}$ are radiated. Where is the rest of the energy?
 
 </div>
 
@@ -673,7 +673,7 @@ A thin silver coating on a window reflects heat ($\lambda \approx 10\ \mu\text{m
 
 **Change the coating** so that the signal loses less than $3\ \text{dB}$, and at most $5\,\%$ of the coating is removed.
 
-For square patches of period $p$ with gaps $g$, the share of the power that passes is
+For square patches of period $p$ with gaps $g$, the fraction of the power that passes is
 
 $$T = \frac{1}{1 + (B/2)^2}, \qquad B = \frac{4p}{\lambda}\ln\frac{1}{\sin(\pi g/2p)}$$
 
@@ -692,7 +692,7 @@ $$T = \frac{1}{1 + (B/2)^2}, \qquad B = \frac{4p}{\lambda}\ln\frac{1}{\sin(\pi g
 
 <div class="mt-6">
 
-**Three ways to begin:** think of the wire grid in the experiment, change $p$ or $g$, or remove the need for the signal to pass the coating.
+**Ways to begin:** think of the wire grid in the experiment, change $p$ or $g$, or remove the need for the signal to pass the coating.
 
 </div>
 </div>
@@ -779,7 +779,7 @@ glow: left
 
 | Part | Main result |
 |---|---|
-| The wave equation | Two curl equations give one wave equation. The speed is $u = 1/\sqrt{\mu\varepsilon}$, or $3\times 10^8\ \text{m/s}$ in free space. |
+| The wave equation | The two curl equations give the wave equation. The speed is $u = 1/\sqrt{\mu\varepsilon}$, or $3\times 10^8\ \text{m/s}$ in free space. |
 | Plane waves | $\vec{E}$, $\vec{H}$ and the direction of travel are at right angles. The wavelength $\lambda = u/f$ is shorter in a dielectric. |
 | Impedance and power | $E/H = \eta = \sqrt{\mu/\varepsilon}$, or $377\ \Omega$ in air, and $S = E^2/\eta$ (rms). Our product radiates $19\ \text{nW}$. The far-field formula has an error of $1\ \text{dB}$ at $3\ \text{m}$. |
 
@@ -1031,7 +1031,7 @@ $$u_p = \frac{c}{\sqrt{9}} = \mathbf{1.0\times 10^8\ \text{m/s}}, \quad \lambda 
 </div>
 <div class="dwhy">
 
-**(a) Medium properties:** $\sqrt{\varepsilon_r} = 3$ slows $u_p$, shrinks $\lambda$, and lowers $\eta$ *(3 marks)*
+**(a) Medium properties:** $\sqrt{\varepsilon_r} = 3$ so $u_p$, $\lambda$ and $\eta$ are three times smaller than in air *(3 marks)*
 
 </div>
 </div>
