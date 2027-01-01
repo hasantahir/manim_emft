@@ -7,6 +7,7 @@
 #   make dev-l4                   # present Lecture 4 live in Slidev
 #   make pdf-l4                   # export tagged accessible Moodle PDF for Lecture 4
 #   make site                     # build full student portal (10 lectures, 6 tutorials + handouts)
+#   make moodle                   # pack the course as Moodle backups in slides/dist/moodle/
 #   make help                     # list all targets and options
 
 .DEFAULT_GOAL := help
@@ -16,6 +17,7 @@ SHELL    := /bin/bash
 UV       ?= uv
 NPM      ?= npm
 PDFLATEX ?= pdflatex
+LUALATEX ?= lualatex
 PDF2SVG  ?= pdf2svg
 FFMPEG   ?= ffmpeg
 
@@ -272,11 +274,12 @@ $(FIGURES_DIR)/%.svg: slides/figures/%.tex slides/figures/emc-style.tex
 HANDOUT_TEX := $(wildcard slides/figures/handouts/*.tex)
 HANDOUT_PDF := $(patsubst slides/figures/handouts/%.tex,$(HANDOUTS_DIR)/%.pdf,$(HANDOUT_TEX))
 
-$(HANDOUTS_DIR)/%.pdf: slides/figures/handouts/%.tex
+# The University's typeface and colours come from handouts/ (uog-sheet.sty, uog-brand.sty, fonts/), so LuaLaTeX runs there.
+$(HANDOUTS_DIR)/%.pdf: slides/figures/handouts/%.tex handouts/uog-sheet.sty handouts/uog-brand.sty
 	@mkdir -p "$(HANDOUTS_DIR)" "slides/figures/build/handouts"
-	@$(PDFLATEX) -interaction=nonstopmode -halt-on-error \
-	  -output-directory "slides/figures/build/handouts" "$<" > "slides/figures/build/handouts/$*.out" 2>&1 \
-	  || { echo "FAILED: $< (see slides/figures/build/handouts/$*.out)"; tail -20 "slides/figures/build/handouts/$*.out"; exit 1; }
+	@(cd handouts && $(LUALATEX) -interaction=nonstopmode -halt-on-error \
+	  -output-directory "../slides/figures/build/handouts" "../$<") > "slides/figures/build/handouts/$*.txt" 2>&1 \
+	  || { echo "FAILED: $< (see slides/figures/build/handouts/$*.txt)"; tail -20 "slides/figures/build/handouts/$*.txt"; exit 1; }
 	cp "slides/figures/build/handouts/$*.pdf" "$@"
 	@echo "BUILT   $@"
 
@@ -347,7 +350,7 @@ $(foreach d,$(DECKS),$(eval $(call DECK_RULES,$(d))))
 # Course-wide targets
 # ---------------------------------------------------------------------------
 
-.PHONY: help list setup videos figures handouts captions site pdfs all \
+.PHONY: help list setup videos figures handouts captions site pdfs moodle all \
         check-contrast magnetostatics-figures clean clean-videos
 
 setup: ## Install Python (uv) and Slidev (npm) dependencies
@@ -370,6 +373,17 @@ site: figures handouts | $(NODE_LOCK) ## Build full student portal (10 lectures,
 	cd slides && $(NPM) run build:site
 
 pdfs: $(addprefix pdf-,$(DECKS)) ## Export tagged accessible Moodle PDFs for all 17 decks
+
+# The covers have the University logo only if its file is there (it is not in git, see slides/README.md).
+moodle: export VITE_UOG_LOGO := $(if $(wildcard slides/public/assets/UoG_logo_boxed.svg),1,0)
+moodle: $(addprefix pdf-,$(filter-out revision%,$(DECKS))) ## Pack slides, PDFs, handouts, videos and notebooks as Moodle course backups
+	@if [ -z "$$(find $(VIDEOS_DIR) -name '*.mp4' | head -1)" ]; then \
+	  echo "VIDEOS  from the branch course-videos"; \
+	  git fetch origin course-videos && git archive FETCH_HEAD videos | tar -x -C slides/public; \
+	fi
+	PATH="$(CURDIR)/.venv/bin:$$PATH" sh notebooks/build.sh
+	sh handouts/build.sh
+	python3 slides/scripts/build-moodle-course.py
 
 check-contrast: $(addprefix check-contrast-,$(DECKS)) ## Run WCAG 2.1 AA contrast audit on all 17 decks
 
@@ -412,6 +426,7 @@ help: ## Show this help
 	@echo "  make captions              Regenerate WebVTT captions and video-transcripts.html"
 	@echo "  make site                  Build full student portal (10 lectures, 6 tutorials + landing page)"
 	@echo "  make pdfs                  Export tagged accessible PDFs for all 17 decks"
+	@echo "  make moodle                Pack the course as Moodle backups in slides/dist/moodle/"
 	@echo "  make check-contrast        Run WCAG 2.1 AA contrast audit across all 17 decks"
 	@echo "  make all                   Build all videos, figures, handouts, captions, and portal"
 	@echo "  make clean                 Remove built slides/dist, PDFs, and LaTeX scratch files"

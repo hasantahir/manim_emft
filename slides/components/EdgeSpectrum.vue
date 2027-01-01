@@ -1,12 +1,15 @@
 <script setup lang="ts">
 // One period of the 10 MHz clock and the envelope of its spectrum. With `slow` the edge goes from 5 ns to 20 ns,
-// the second corner moves down and the level at 30 MHz falls by 5.5 dB. Levels are calculated from the envelope.
-import { computed } from 'vue'
+// the second corner moves down and the level at 30 MHz falls by 5.5 dB. The slider sets any other rise time. Levels are calculated from the envelope.
+import { computed, ref, watch } from 'vue'
 import { useNav } from '@slidev/client'
 import { useTween } from '../utils/motion'
 const props = withDefaults(defineProps<{ slow?: boolean }>(), { slow: false })
 const { isPrintMode } = useNav()
-const tr = useTween(() => (props.slow || isPrintMode.value) ? 20 : 5, 1600)       // ns
+const own = ref<number | null>(null)                                               // the rise time from the slider, in ns
+const auto = useTween(() => (props.slow || isPrintMode.value) ? 20 : 5, 1600)
+const tr = computed(() => own.value ?? auto.value)
+watch(() => props.slow, () => { own.value = null })
 const f1 = 1000 / (Math.PI * 50)                                                   // MHz
 const db = (f: number, t: number) => -20 * Math.log10(Math.max(1, f / f1)) - 20 * Math.log10(Math.max(1, f * Math.PI * t / 1000))
 const X = (f: number) => 262 + 296 * Math.log10(f / 4) / Math.log10(500 / 4)
@@ -18,6 +21,7 @@ const drop = computed(() => db(30, 5) - db(30, tr.value))
 </script>
 
 <template>
+  <div class="ew">
   <svg class="es" viewBox="0 0 580 330" role="img" aria-label="Left: one period of a 10 megahertz clock. Right: the envelope of its spectrum on a logarithmic frequency axis. With an edge of 20 nanoseconds in place of 5 nanoseconds the envelope bends earlier, and the level at 30 megahertz is 5.5 decibels lower.">
     <text x="112" y="24" text-anchor="middle" class="h">one period, 100 ns</text>
     <path d="M22 210H202" stroke="var(--ink)" stroke-opacity="0.3" stroke-width="1.5" />
@@ -35,9 +39,17 @@ const drop = computed(() => db(30, 5) - db(30, tr.value))
     <circle :cx="X(30)" :cy="Y(db(30, tr))" r="8" fill="var(--e-field)" />
     <text v-if="drop > 0.2" :x="X(30) + 16" :y="Y(db(30, 5)) - 6" class="v">−{{ drop.toFixed(1) }} dB</text>
   </svg>
+  <label v-if="!isPrintMode" class="ed"><span>rise time {{ tr.toFixed(0) }} ns</span>
+    <input type="range" aria-label="Rise time in nanoseconds" min="1" max="40" step="0.5" :value="tr" @input="own = +($event.target as HTMLInputElement).value" @pointerup="($event.target as HTMLElement).blur()" @keydown.stop>
+  </label>
+  </div>
 </template>
 
 <style scoped>
+/* the slider has the same form as in LiveFigure.vue */
+.ed { display: flex; align-items: center; gap: 14px; margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ed span { flex: none; min-width: 9.5em; }
+.ed input { flex: 1; min-width: 0; accent-color: var(--accent-text); }
 .es { display: block; width: 100%; height: auto; }
 .h { font-size: 17px; font-weight: 700; fill: var(--ink); }
 .t { font-size: 20px; font-weight: 700; fill: var(--accent-text); }

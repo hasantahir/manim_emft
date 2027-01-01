@@ -13,7 +13,7 @@
 // the notebook has focus.
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useNav, useSlideContext } from '@slidev/client'
-import { asset } from '../utils/asset'
+import { asset, offline } from '../utils/asset'
 
 const props = withDefaults(defineProps<{
   name: string
@@ -38,8 +38,10 @@ const poster = computed(() => asset(`notebooks/posters/${props.poster ?? props.n
 
 const mounted = ref(false)
 const ready = ref(false)
-const missing = ref(false)
+const missing = ref(!!offline)      // the offline copy has only the still image: Python comes from the internet
 const frame = ref<HTMLIFrameElement | null>(null)
+const status = computed(() => offline ? 'The live notebook needs the internet: open it on Moodle'
+  : missing.value ? 'Live notebook not built: run notebooks/build.sh' : 'Starting Python in the browser…')
 let timer: ReturnType<typeof setInterval> | undefined
 
 watch(
@@ -86,7 +88,7 @@ onBeforeUnmount(() => clearInterval(timer))
     <img v-if="isPrintMode" :src="poster" :alt="`Interactive notebook: ${title}`" class="nb-poster">
     <template v-else>
       <img :src="poster" :alt="missing ? `Interactive notebook: ${title}` : ''" :aria-hidden="!missing" class="nb-poster nb-under" :class="{ gone: ready, still: missing }">
-      <div v-if="!ready" class="nb-status" aria-live="polite">{{ missing ? 'Live notebook not built: run notebooks/build.sh' : 'Starting Python in the browser…' }}</div>
+      <div v-if="!ready" class="nb-status" aria-live="polite">{{ status }}</div>
       <iframe
         v-if="mounted && !missing"
         ref="frame"
@@ -98,7 +100,7 @@ onBeforeUnmount(() => clearInterval(timer))
         @load="onLoad"
       />
     </template>
-    <a v-if="!isPrintMode" :href="fullSrc" target="_blank" rel="noopener" class="nb-open">open full notebook ↗</a>
+    <a v-if="!isPrintMode && !offline" :href="fullSrc" target="_blank" rel="noopener" class="nb-open">open full notebook ↗</a>
   </div>
 </template>
 

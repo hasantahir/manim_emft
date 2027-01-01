@@ -1,7 +1,16 @@
+// The offline copy of a deck is one HTML file (scripts/build-offline.mjs). It holds the pictures and
+// captions itself, and this function gives the address of each of them. Undefined in every other build.
+export const offline = (globalThis as { __OFFLINE__?: (path: string) => string | undefined }).__OFFLINE__
+
 // Resolve public/ asset paths so they work both under `slidev dev` (base `/`)
 // and subpath static builds (`slidev build --base ./` on GitHub Pages or Moodle).
 export function asset(path?: string): string | undefined {
   if (!path) return undefined
+  if (offline) {
+    const held = path.match(/^\/?((data|blob):.*)/s)     // already an address, perhaps from `/${src}`
+    const inPage = held ? held[1] : offline(path)
+    if (inPage) return inPage
+  }
   if (/^(https?:)?\/\//.test(path) || path.startsWith('data:')) return path
   const base = import.meta.env.BASE_URL || '/'
   if (path.startsWith('/')) return `${base}${path.slice(1)}`

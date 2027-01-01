@@ -1,32 +1,22 @@
-\documentclass[a4paper,10pt]{article}
-\usepackage[margin=12mm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+% Blank Smith chart: one side of A4. Build with `make handouts` from the top of the repository (LuaLaTeX, run in handouts/ so that
+% the style and the fonts are found).
+\documentclass[10pt]{article}
+\usepackage{uog-sheet}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
-\pagestyle{empty}
-\renewcommand{\familydefault}{\sfdefault}
-
-\definecolor{ink}{HTML}{093867}
-\definecolor{teal}{HTML}{19595B}
-\definecolor{gold}{HTML}{B07D10}
-
-\begin{document}
-\noindent
-{\Large\bfseries\color{ink} ENG3023 Electromagnetic Compatibility \hfill Printable Smith Chart}\\[2pt]
-{\small\color{ink!75} University of Glasgow · Impedance ($Z$, solid navy) and Admittance ($Y$, dashed teal) Grid · Normalise to $Z_0 = 50\,\Omega$}
-\vspace{4pt}
-\hrule height 1pt
-\vspace{10pt}
+\hypersetup{pdftitle={ENG3023 blank Smith chart}}
+\newcommand{\je}{\mathrm{j}}
+\setlength{\parskip}{4pt}
+\begin{document}\raggedright
+\sheettitle{Blank Smith chart}{Impedance grid $z$ (solid blue) and admittance grid $y$ (dashed green). Normalise to $Z_0 = \SI{50}{\ohm}$.}
+\vspace{2pt}
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
-  \def\R{7.1} % radius in cm (14.2 cm diameter — easy to use with a compass)
+  \def\R{7.1} % radius in cm (14.2 cm diameter: easy to use with a compass)
 
   % Outer reflection-coefficient angle scale (degrees) and wavelengths toward generator
   \draw[ink!35, line width=0.5pt] (0,0) circle (\R + 0.64);
-  \draw[ink!35, line width=0.5pt] (0,0) circle (\R + 1.24);
+  \draw[ink!35, line width=0.5pt] (0,0) circle (\R + 1.45);
 
   \foreach \deg in {0,10,...,350} {
     \draw[ink!45, line width=0.4pt] (\deg:\R) -- (\deg:\R + 0.14);
@@ -34,8 +24,8 @@
   \foreach \deg in {0,30,...,330} {
     \draw[ink!75, line width=0.7pt] (\deg:\R) -- (\deg:\R + 0.22);
   }
-  \foreach \deg/\lab in {0/$0^\circ$,30/$30^\circ$,60/$60^\circ$,90/$90^\circ$,120/$120^\circ$,150/$150^\circ$,180/$\pm180^\circ$,210/$-150^\circ$,240/$-120^\circ$,270/$-90^\circ$,300/$-60^\circ$,330/$-30^\circ$} {
-    \node[font=\tiny, text=ink!85, fill=white, inner sep=0.6pt] at (\deg:\R + 0.42) {\lab};
+  \foreach \deg/\lab in {0/$0\degr$,30/$30\degr$,60/$60\degr$,90/$90\degr$,120/$120\degr$,150/$150\degr$,180/$\pm180\degr$,210/$-150\degr$,240/$-120\degr$,270/$-90\degr$,300/$-60\degr$,330/$-30\degr$} {
+    \node[font=\fontsize{7}{8}\selectfont, text=ink!85, fill=white, inner sep=0.6pt] at (\deg:\R + 0.42) {\lab};
   }
   % Wavelengths toward generator (0 at left = 180 deg, clockwise = 0.5 lambda per revolution)
   \foreach \k in {0,1,...,24} {
@@ -43,14 +33,14 @@
     \pgfmathsetmacro{\wl}{\k*0.02}
     \draw[teal!60, line width=0.5pt] (\ang:\R + 0.64) -- (\ang:\R + 0.78);
     \ifodd\k\else
-      \node[font=\tiny, text=teal, fill=white, inner sep=0.6pt] at (\ang:\R + 0.99) {\pgfmathprintnumber[fixed,precision=2]{\wl}$\lambda$};
+      \node[font=\fontsize{7}{8}\selectfont, text=teal, fill=white, inner sep=0.6pt] at (\ang:\R + 1.13) {\pgfmathprintnumber[fixed,precision=2]{\wl}$\lambda$};
     \fi
   }
 
   % Main chart disc
   \draw[ink, line width=1.4pt, fill=white] (0,0) circle (\R);
 
-  % Admittance grid (dashed teal, rotated 180 deg)
+  % Admittance grid (dashed green, rotated 180 deg)
   \begin{scope}
     \clip (0,0) circle (\R);
     \foreach \g in {0.2,0.5,1,2,5} {
@@ -68,7 +58,7 @@
       \draw[teal!28, dashed, line width=0.45pt] (-\R, -\rad) circle (\rad);
     }
 
-    % Impedance grid (solid navy)
+    % Impedance grid (solid blue)
     \foreach \r in {0.1,0.2,0.3,0.4,0.5,0.6,0.8,1,1.2,1.5,2,3,5,10} {
       \pgfmathsetmacro{\cx}{\R*\r/(1+\r)}
       \pgfmathsetmacro{\rad}{\R/(1+\r)}
@@ -91,35 +81,30 @@
   % Resistance labels along real axis
   \foreach \r in {0.2,0.5,1,2,5} {
     \pgfmathsetmacro{\px}{\R*(\r-1)/(\r+1)}
-    \node[font=\scriptsize\bfseries, text=ink, fill=white, inner sep=1pt, anchor=south west] at (\px, 0.05) {\r};
+    \node[font=\fontsize{8.5}{10}\selectfont\bfseries, text=ink, fill=white, inner sep=1pt, anchor=south west] at (\px, 0.05) {\r};
   }
   % Reactance labels inside rim
   \foreach \x/\ang in {0.2/157.4,0.5/126.9,1/90,2/53.1,5/22.6} {
-    \node[font=\scriptsize, text=ink, fill=white, inner sep=0.8pt] at (\ang:\R - 0.35) {$+j\x$};
-    \node[font=\scriptsize, text=ink, fill=white, inner sep=0.8pt] at (-\ang:\R - 0.35) {$-j\x$};
+    \node[font=\fontsize{8.5}{10}\selectfont, text=ink, fill=white, inner sep=0.8pt] at (\ang:\R - 0.35) {$+\je\x$};
+    \node[font=\fontsize{8.5}{10}\selectfont, text=ink, fill=white, inner sep=0.8pt] at (-\ang:\R - 0.35) {$-\je\x$};
   }
 
   % Key points
   \fill[gold] (0,0) circle (0.09);
   \fill[ink] (-\R,0) circle (0.08);
   \fill[ink] (\R,0) circle (0.08);
-  \node[font=\scriptsize\bfseries, text=ink, fill=white, inner sep=1pt] at (-\R + 0.55, -0.28) {short};
-  \node[font=\scriptsize\bfseries, text=ink, fill=white, inner sep=1pt] at (\R - 0.55, -0.28) {open};
-  \node[font=\scriptsize\bfseries, text=ink!70] at (0, \R - 0.85) {Inductive ($+jx$)};
-  \node[font=\scriptsize\bfseries, text=ink!70] at (0, -\R + 0.85) {Capacitive ($-jx$)};
+  \node[font=\fontsize{8.5}{10}\selectfont\bfseries, text=ink, fill=white, inner sep=1pt] at (-\R + 0.55, -0.28) {short};
+  \node[font=\fontsize{8.5}{10}\selectfont\bfseries, text=ink, fill=white, inner sep=1pt] at (\R - 0.55, -0.28) {open};
+  \node[font=\fontsize{8.5}{10}\selectfont\bfseries, text=ink!70] at (0, \R - 0.85) {inductive ($+\je x$)};
+  \node[font=\fontsize{8.5}{10}\selectfont\bfseries, text=ink!70] at (0, -\R + 0.85) {capacitive ($-\je x$)};
 \end{tikzpicture}
 \end{center}
 
-\vspace{4pt}
-\noindent
-{\small\color{ink}
-\textbf{Quick reference:} \quad
-$\Gamma = \dfrac{z - 1}{z + 1}$ \quad|\quad
-$\text{VSWR} = \dfrac{1 + |\Gamma|}{1 - |\Gamma|}$ \quad|\quad
-$RL = -20\log_{10}|\Gamma|$ dB \quad|\quad
-$y = 1/z$ is $180^\circ$ across the centre.\\[3pt]
-\textbf{Element moves:} Series $L$ ($+jx$): clockwise on $r$ · Series $C$ ($-jx$): anticlockwise on $r$ · Shunt $C$ ($+jb$): clockwise on $g$ · Shunt $L$ ($-jb$): anticlockwise on $g$.\\[3pt]
-\textbf{L-network rule:} Inside $r=1$ ($r_L>1 \Rightarrow g_L<1$): \textbf{shunt first}. Inside $g=1$ ($g_L>1 \Rightarrow r_L<1$): \textbf{series first}. Outside both ($r_L\le 1$ and $g_L\le 1$): \textbf{either works}.\\[3pt]
-\textbf{Values:} $L_{\text{ser}} = \dfrac{x Z_0}{\omega}$, $C_{\text{ser}} = \dfrac{1}{\omega |x| Z_0}$, $C_{\text{sh}} = \dfrac{b}{\omega Z_0}$, $L_{\text{sh}} = \dfrac{Z_0}{\omega |b|}$. \quad Line towards generator: \textbf{clockwise} ($0.5\lambda$ per full turn).
-}
+\vspace{2pt}
+\textbf{\color{ink}Reflection:} $\Gamma = \dfrac{z - 1}{z + 1}$ \quad $\text{VSWR} = \dfrac{1 + |\Gamma|}{1 - |\Gamma|}$ \quad return loss $= -20\log_{10}|\Gamma|$ in dB\par
+\textbf{\color{ink}Admittance:} $y = 1/z$ is the point on the opposite side of the centre ($180\degr$).\par
+\textbf{\color{ink}Components in series} move along constant $r$: $L$ clockwise, $C$ anticlockwise. Values: $L = \dfrac{x Z_0}{\omega}$ and $C = \dfrac{1}{\omega |x| Z_0}$\par
+\textbf{\color{ink}Components in parallel} move along constant $g$: $C$ clockwise, $L$ anticlockwise. Values: $C = \dfrac{b}{\omega Z_0}$ and $L = \dfrac{Z_0}{\omega |b|}$\par
+\textbf{\color{ink}First component at the load:} in parallel inside the circle $r=1$, in series inside the circle $g=1$, either one outside both circles.\par
+\textbf{\color{ink}Line towards the generator:} clockwise, one full turn for $0.5\lambda$.
 \end{document}

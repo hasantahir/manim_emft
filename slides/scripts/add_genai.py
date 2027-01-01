@@ -25,8 +25,6 @@ glow: right
 
 {MARK}
 
-<div class="eyebrow">Go further with AI</div>
-
 # {title}
 
 <div class="say small" mt-3>{task}</div>

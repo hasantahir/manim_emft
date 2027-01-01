@@ -56,7 +56,7 @@ for f in sorted(glob.glob('lecture*.md')+glob.glob('tutorial*.md')+glob.glob('re
     s=re.sub(r'(?m)^(# )(.*?)(\s*)$',rep(sentence),s)
     s=re.sub(r'(<h1 class="cv-title">)(.*?)(</h1>)',rep(sentence),s)
     s=re.sub(r'(<h1(?! class)[^>]*>)(.*?)(</h1>)',rep(sentence),s,flags=re.S)
-    s=re.sub(r'(<div class="eyebrow"[^>]*>)(.*?)(</div>)',rep(label),s)
+    s=re.sub(r'(<div class="task-note"[^>]*>)(.*?)(</div>)',rep(label),s)
     s=s.replace('ENG3023 - Electromagnetic Compatibility','ENG3023 Electromagnetic Compatibility').replace('ENG3023 · Electromagnetic Compatibility','ENG3023 Electromagnetic Compatibility')
     s=s.replace('Hasan.Abbas@glasgow.ac.uk','hasan.abbas@glasgow.ac.uk').replace('your UofG account','your University account')
     s=re.sub(r'\bi\.e\. ','ie ',s); s=re.sub(r'\be\.g\. ','eg ',s)

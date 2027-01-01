@@ -54,7 +54,6 @@ def block(s, part):
         params += f' poster="{s["poster"]}"'
     return (
         f"---\npart: {part}\nglow: bottom\n---\n\n"
-        f'<div class="eyebrow">Explore · Live notebook</div>\n\n'
         f'# {s["title"]}\n\n'
         f'<Notebook name="{s["name"]}"{params} title="{s["nbtitle"]}" />\n\n'
         f"<!--\n{s['notes']}\nClick into the notebook to use it; PageDown/PageUp still change slides, Escape returns focus "

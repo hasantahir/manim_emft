@@ -1,20 +1,14 @@
 % eng3023-handout.sty -- shared look for the ENG3023 lecture handouts.
-% Text is grayscale and plain (no boxes); colour appears only in figures.
-% In figures: electric field RED, magnetic field BLUE, always.
+% It follows the University of Glasgow brand toolkit of 2026 (glasgow.ac.uk/myglasgow/staff/brandtoolkit)
+% and the University guidance on accessible documents. The rules are listed in README.md, "Brand rules".
+% Compile with LuaLaTeX (build.sh does), because text and maths both use the Noto fonts in fonts/.
+% In figures: electric field RED, magnetic field BLUE, always, in the red and the blue of the University palette.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{eng3023-handout}[2026/12/24 ENG3023 handout style]
-
+\ProvidesPackage{eng3023-handout}[2026/12/31 ENG3023 handout style, University of Glasgow brand 2026]
 \newif\ifanswers \answerstrue \ifdefined\noanswers \answersfalse \fi
-\RequirePackage[a4paper,top=24mm,bottom=26mm,inner=24mm,outer=24mm,headsep=8mm]{geometry}
-\RequirePackage[T1]{fontenc}
-\RequirePackage[utf8]{inputenc}
-\RequirePackage{lmodern}
-\RequirePackage[british]{babel}
-\RequirePackage{microtype}
-\RequirePackage{amsmath,amssymb,amsthm,bm,mathtools}
-\RequirePackage{esvect}
-\RequirePackage[per-mode=symbol,separate-uncertainty]{siunitx}
-\RequirePackage{xcolor}
+\RequirePackage[a4paper,top=25mm,bottom=25mm,left=23mm,right=23mm,headsep=8mm,headheight=16pt]{geometry}
+% Typeface, units and colours of the University, shared with the formula sheet, the reading guide and the Smith chart
+\RequirePackage{uog-brand}
 \RequirePackage{graphicx}
 \RequirePackage{booktabs,array,tabularx}
 \RequirePackage{enumitem}
@@ -32,29 +26,11 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,shapes.geometric,backgrounds,fit,3d,angles,quotes}
 
-% ---------------------------------------------------------------- colours
-\definecolor{ink}{HTML}{093867}     % navy: text accents and lines
-\definecolor{inksoft}{HTML}{32506E}
-\definecolor{efield}{HTML}{C62828}  % electric field
-\definecolor{hfield}{HTML}{1565C0}  % magnetic field
-\definecolor{teal}{HTML}{19595B}
-\definecolor{tealL}{HTML}{4FA3A5}
-\definecolor{gold}{HTML}{B07D10}
-\definecolor{goldL}{HTML}{E0A82E}
-\definecolor{power}{HTML}{6A1B9A}   % Poynting vector / power flow
-\colorlet{seriesc}{power}
-\colorlet{shuntc}{teal}
-\definecolor{sky}{HTML}{8FB8DE}
-\definecolor{fog}{HTML}{E6E9EE}
-\definecolor{paper}{HTML}{FFFCEE}
-\definecolor{grey}{HTML}{555555}
-
 \hypersetup{hidelinks,
-  pdfauthor={Hasan T Abbas},pdfcreator={LaTeX},pdflang={en-GB},pdfdisplaydoctitle=true,pdflang={en-GB},pdfdisplaydoctitle=true,pdflang={en-GB},pdfdisplaydoctitle=true}
+  pdfauthor={Hasan T Abbas},pdfcreator={LaTeX},pdflang={en-GB},pdfdisplaydoctitle=true}
 
 % ---------------------------------------------------------------- maths
-\DeclareRobustCommand{\vec}[1]{\vv{#1}}
-\newcommand{\uvec}[1]{\hat{\bm{#1}}}          % unit vector, e.g. \uvec{x}
+\newcommand{\uvec}[1]{\hat{\symbf{#1}}}       % unit vector, e.g. \uvec{x}; \vec{E} draws the arrow of Noto Sans Math
 \newcommand{\Ev}{\vec{E}}
 \newcommand{\Hv}{\vec{H}}
 \newcommand{\Dv}{\vec{D}}
@@ -69,22 +45,32 @@
 \newcommand{\curl}{\nabla\times}
 \newcommand{\dS}{\,\dd\vec{s}}
 \newcommand{\dl}{\,\dd\vec{l}}
-\renewcommand{\Re}{\operatorname{Re}}
-\renewcommand{\Im}{\operatorname{Im}}
+\AtBeginDocument{\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}}
 \newcommand{\ef}[1]{#1}       % (text stays grayscale)
 \newcommand{\hf}[1]{#1}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\je}{\mathrm{j}}
 \newcommand{\e}{\mathrm{e}}
-\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\dB}{\unitgap\mathrm{dB}}
 
 % ---------------------------------------------------------------- tikz
+% Labels inside figures are smaller than the text. Noto Sans is wider than most typefaces, so the steps are set here.
+\newcommand{\figuresizes}{%
+  \renewcommand{\large}{\fontsize{11}{14}\selectfont}%
+  \renewcommand{\normalsize}{\fontsize{10}{13}\selectfont}%
+  \renewcommand{\small}{\fontsize{9}{11.5}\selectfont}%
+  \renewcommand{\footnotesize}{\fontsize{8.5}{11}\selectfont}%
+  \renewcommand{\scriptsize}{\fontsize{7.5}{9.5}\selectfont}%
+  \renewcommand{\tiny}{\fontsize{6.5}{8}\selectfont}%
+  \normalsize}
+\AddToHook{env/tikzpicture/begin}{\figuresizes}
+\AddToHook{env/circuitikz/begin}{\figuresizes}
 \tikzset{
   every picture/.style={line width=0.9pt, >={Stealth[length=6pt]}},
   box/.style={draw=ink, rounded corners=3pt, line width=1pt, align=center, inner sep=6pt, fill=white},
   flow/.style={-{Stealth[length=8pt,width=6pt]}, line width=1.5pt, draw=ink},
-  lbl/.style={font=\small, text=ink, align=center},
-  capt/.style={font=\small\bfseries, text=teal},
+  lbl/.style={font=\small, text=ink, align=flush center},
+  capt/.style={font=\small\bfseries, text=ink},
   efl/.style={draw=efield, line width=1.1pt},
   hfl/.style={draw=hfield, line width=1.1pt},
   pfl/.style={draw=power, line width=1.6pt, -{Stealth[length=8pt]}},
@@ -94,27 +80,47 @@
 }
 \ctikzset{bipoles/thickness=1.4, bipoles/length=1.1cm, inductor=cute}
 \pgfplotsset{
+  cycle list={{ink}}, every axis/.append style={axis line style={ink}},
+  every tick/.append style={ink}, every minor tick/.append style={ink}, every major tick/.append style={ink},
   emc/.style={axis lines=left, axis line style={ink, -{Stealth[length=5pt]}},
     tick style={ink}, ticklabel style={font=\footnotesize},
     label style={font=\small}, every axis plot/.append style={line width=1.3pt},
-    /pgf/number format/1000 sep={}},
-  emcmid/.style={emc, axis lines=middle},
+    legend cell align=left},
+  emcmid/.style={emc, axis lines=middle, xlabel style={at={(current axis.right of origin)}, anchor=west}, ylabel style={at={(current axis.above origin)}, anchor=south}},
 }
 
 % ---------------------------------------------------------------- page
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt}
-\linespread{1.06}
+\setlength{\parskip}{6pt plus 1pt}
+% 12 point is the smallest size for text that is read, so \small and \footnotesize are not smaller outside the figures.
+\AtBeginDocument{\let\headsize\footnotesize\let\small\normalsize\let\footnotesize\normalsize}
+% Table columns that share the width of the page, left-aligned
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}[1]{>{\raggedright\arraybackslash\hsize=#1\hsize}X}
+\linespread{1.12}\setlength{\jot}{6pt}
+% Text is left-aligned and words are not hyphenated, also inside table columns and captions.
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\makeatletter
+\newcommand{\leftalign}{\@rightskip\@flushglue\rightskip\@rightskip}
+\AtBeginDocument{\leftalign}
+\AddToHook{cmd/@arrayparboxrestore/after}{\rightskip\@flushglue}
+\makeatother
 \setlist{itemsep=2pt,topsep=3pt}
-\captionsetup{font=small,labelfont=bf,margin=8mm}
+\captionsetup{font=normalsize,labelfont={bf,color=ink},justification=raggedright,singlelinecheck=false,labelsep=period}
 \numberwithin{equation}{section}
 \numberwithin{figure}{section}
 
-\newcommand{\ruledtitle}[2]{\parbox{\linewidth}{\raggedright#1#2\par\kern4pt\hrule height 0.5pt}}
-\titleformat{name=\section}{\needspace{8\baselineskip}\Large\sffamily\bfseries}{}{0pt}{\ruledtitle{\thesection\hspace{0.7em}}}
-\titleformat{name=\section,numberless}{\needspace{8\baselineskip}\Large\sffamily\bfseries}{}{0pt}{\ruledtitle{}}
-\titleformat{\subsection}{\needspace{5\baselineskip}\large\sffamily\bfseries}{\thesubsection}{0.7em}{}
-\titleformat{\subsubsection}{\normalsize\sffamily\bfseries}{}{0em}{}
+% Headings are University Blue and in sentence case.
+\newcommand{\ruledtitle}[2]{\parbox{\linewidth}{\raggedright#1#2\par\kern4pt{\color{ink}\hrule height 0.8pt}}}
+\titleformat{name=\section}{\Large\bfseries\color{ink}}{}{0pt}{\ruledtitle{\thesection\hspace{0.7em}}}
+\titleformat{name=\section,numberless}{\Large\bfseries\color{ink}}{}{0pt}{\ruledtitle{}}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}\raggedright}{}{0em}{}
+% Keep a heading with the text below it; a subsection directly after a section heading stays with that heading.
+\makeatletter
+\AddToHook{cmd/section/before}{\needspace{10\baselineskip}}
+\AddToHook{cmd/subsection/before}{\if@nobreak\else\needspace{6\baselineskip}\fi}
+\makeatother
 \titlespacing*{\section}{0pt}{16pt}{8pt}
 \titlespacing*{\subsection}{0pt}{12pt}{4pt}
 
@@ -123,26 +129,27 @@
 \newcommand{\lecturetitle}{}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\footnotesize\color{grey}ENG3023 Electromagnetic Compatibility}
-\fancyhead[R]{\sffamily\footnotesize\color{grey}\lecturetag}
-\fancyfoot[L]{\sffamily\footnotesize\color{grey}\lecturetitle}
-\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\fancyhead[L]{\headsize\color{grey}ENG3023 Electromagnetic Compatibility}
+\fancyhead[R]{\headsize\color{grey}\lecturetag}
+\fancyfoot[L]{\headsize\color{grey}\lecturetitle}
+\fancyfoot[R]{\headsize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{{\color{grey}\hrule height 0.4pt}}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\sffamily\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+% First page: no running head; the foot carries the line of the University letterhead.
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\headsize\color{grey}The University of Glasgow, charity number SC004401}\fancyfoot[R]{\headsize\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
 
 % ---------------------------------------------------------------- blocks
 % Plain, unboxed blocks: a bold run-in heading, then the content.
-\newcommand{\blockhead}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent{\sffamily\bfseries #1}\par\nobreak\vspace{2pt}}
+\newcommand{\blockhead}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent{\bfseries\color{ink}#1}\par\nobreak\vspace{2pt}}
 \newcommand{\blockend}{\par\addvspace{8pt}}
 
 % Key result: an equation or list worth remembering
-\newenvironment{keyresult}[1][Key result]{\blockhead{#1}}{\blockend}
+\newenvironment{keyresult}[1][Key result]{\blockhead{#1}\abovedisplayskip=0pt\abovedisplayshortskip=0pt}{\blockend}
 % Worked example, numbered within the section
 \newcounter{example}[section]
 \renewcommand{\theexample}{\thesection.\arabic{example}}
 \newenvironment{example}[1]{\refstepcounter{example}\blockhead{Worked example \theexample: #1}}{\ifhmode\unskip\nobreak\hfill\fi\ensuremath{\square}\blockend}
-\newcommand{\solution}{\par\smallskip{\sffamily\bfseries\small Solution.}\enspace}
+\newcommand{\solution}{\par\smallskip{\bfseries Solution.}\enspace}
 
 % Going deeper: material beyond the slides
 \newenvironment{deeper}[1][]{\blockhead{Going deeper\ifx\relax#1\relax\else: #1\fi}}{\blockend}
@@ -151,35 +158,44 @@
 % Point to check
 \newenvironment{pitfall}{\blockhead{Point to check}}{\blockend}
 % Pointer to an animation shown in the lecture
-\newcommand{\video}[2]{\par\addvspace{4pt}\noindent{\small\sffamily\bfseries Animation #1.}\enspace{\small #2}\par\addvspace{6pt}}
+\newcommand{\video}[2]{\par\addvspace{4pt}\noindent{\bfseries Animation #1.}\enspace #2\par\addvspace{6pt}}
 % Quick self-check question
-\newcommand{\selfcheck}[2]{\par\addvspace{6pt}\noindent{\sffamily\small\bfseries Check.}\enspace #1\par
-  {\small\color{grey}\textit{Answer:} #2}\par\addvspace{6pt}}
+\newcommand{\selfcheck}[2]{\par\addvspace{6pt}\noindent{\bfseries Check.}\enspace #1\par
+  {\bfseries Answer.}\enspace #2\par\addvspace{6pt}}
 
 % ---------------------------------------------------------------- title block
-% \handouttitle{Lecture 4}{Plane Waves in Lossless Media}{one-line summary}
+% \handouttitle{Lecture 4}{Plane waves in lossless media}{one-line summary}
+% The boxed University logo stands top left on the first page only, 55 mm wide as on the letterhead, with no text beside it.
+% The logo file is not in the public repository. build.sh makes uog-logo.pdf when the logo is on this computer; without it
+% the name of the University is written instead.
+\newcommand{\logofile}{uog-logo.pdf}
+\newcommand{\universitymark}{\IfFileExists{\logofile}%
+  {\hspace*{-5.58mm}\includegraphics[width=66.16mm]{\logofile}}%  the file has its clear space around it: the box is 55 mm wide
+  {{\large\bfseries\color{ink}University of Glasgow}}}
 \newcommand{\handouttitle}[3]{%
   \renewcommand{\lecturetag}{#1}\renewcommand{\lecturetitle}{#2}%
   \hypersetup{pdftitle={ENG3023 #1: #2}}%
   \thispagestyle{plain}%
 
-  \vspace*{-4mm}
-  {\sffamily\small\bfseries ENG3023 Electromagnetic Compatibility\hfill Lecture handout}\par
-  \vspace{6mm}
-  {\sffamily\color{grey}\large #1}\par\vspace{1mm}
-  {\sffamily\bfseries\fontsize{24}{28}\selectfont #2\par}
-  \vspace{2mm}{\large\itshape #3\par}
-  \vspace{3mm}{\sffamily\small Hasan T Abbas\quad\textperiodcentered\quad James Watt School of Engineering, University of Glasgow}\par
-  \vspace{2mm}{\rule{\linewidth}{0.5pt}}\par\vspace{2mm}}
+  \vspace*{-17mm}
+  \universitymark\par
+  \vspace{9mm}
+  {\color{ink}\large ENG3023 Electromagnetic Compatibility\par
+  \vspace{2mm}#1\par\vspace{1mm}
+  \bfseries\fontsize{24}{30}\selectfont #2\par}
+  \vspace{3mm}{\large #3\par}
+  \vspace{3mm}{Hasan T Abbas, James Watt School of Engineering}\par
+  \vspace{2mm}{\color{ink}\rule{\linewidth}{0.8pt}}\par\vspace{2mm}}
 
-% Two-column contents list
+% Contents list
 \makeatletter
-\newcommand{\handouttoc}{{\small\setlength{\parskip}{0pt}\setlength{\columnsep}{10mm}%
-  \vspace{10pt}{\sffamily\bfseries Contents}\par\vspace{-2pt}
-  \begin{multicols}{2}\@starttoc{toc}\end{multicols}}\clearpage}
+\newcommand{\handouttoc}{{\setlength{\parskip}{0pt}%
+  \vspace{10pt}\needspace{8\baselineskip}{\bfseries\color{ink}Contents}\par\vspace{2pt}
+  \renewcommand*{\l@section}{\addpenalty{-\@highpenalty}\vskip 5pt\@dottedtocline{1}{0em}{1.6em}}%
+  \@starttoc{toc}}}
 \makeatother
 % Learning outcomes and how this handout relates to the lecture
-\newenvironment{outcomes}{\blockhead{After working through this handout you should be able to}
+\newenvironment{outcomes}{\blockhead{After you work through this handout, you should be able to}
   \begin{enumerate}[label=\textbf{LO\arabic*}, leftmargin=3.2em, itemsep=1pt]}
   {\end{enumerate}\blockend}
 
@@ -187,33 +203,33 @@
 \newcounter{problem}
 \newenvironment{problems}{\section*{Problems}\addcontentsline{toc}{section}{Problems}%
   \begin{enumerate}[label=\textbf{P\arabic*.}, leftmargin=2.4em, itemsep=6pt]}{\end{enumerate}}
-\newcommand{\ans}[1]{\ifanswers\par{\small\color{grey}\textit{Answer:} #1}\fi}
+\newcommand{\ans}[1]{\ifanswers\par{\bfseries Answer.}\enspace #1\fi}
 
 % ---------------------------------------------------------------- study parts
 % Unnumbered section that still appears in the contents list
 \newcommand{\plainsection}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
 % Reflection: a question to think about, then a short comment to compare with
-\newcommand{\reflect}[2]{\par\addvspace{7pt}\needspace{3\baselineskip}\noindent{\sffamily\bfseries\small #1}\par\nobreak\noindent #2\par}
+\newcommand{\reflect}[2]{\par\addvspace{7pt}\needspace{3\baselineskip}\noindent{\bfseries #1}\par\nobreak\noindent #2\par}
 % Two versions from one source. The normal build shows everything. The question version
 % (build.sh makes it with \def\noanswers{}) leaves out model answers, short answers and solutions.
 % Exam practice:  \begin{examq}{Section A, 10 marks}{Title} question
 %                 \begin{modelans} solution \examiner{...} \end{modelans} \end{examq}
 \newcounter{examq}
-\newenvironment{examq}[2]{\refstepcounter{examq}\blockhead{Exam question \theexamq: #2 \enspace{\normalfont\sffamily\small(#1)}}}{\blockend}
+\newenvironment{examq}[2]{\refstepcounter{examq}\blockhead{Exam question \theexamq: #2 \enspace{\normalfont(#1)}}}{\blockend}
 \ifanswers
-  \newenvironment{modelans}{\par\addvspace{6pt}\noindent{\sffamily\bfseries\small Model answer.}\par\nobreak\noindent\ignorespaces}{\par}
+  \newenvironment{modelans}{\par\addvspace{6pt}\noindent{\bfseries Model answer.}\par\nobreak\noindent\ignorespaces}{\par}
   \newenvironment{solutions}{\plainsection{Full solutions to the problems}\solutionsintro}{\par}
   \newenvironment{withanswers}{}{}
 \else
   \excludecomment{modelans}\excludecomment{solutions}\excludecomment{withanswers}
 \fi
-\newcommand{\mks}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\mbox{\sffamily\small[#1]}\parfillskip=0pt\finalhyphendemerits=0\par}}
-\newcommand{\examiner}[1]{\par\addvspace{4pt}\noindent{\small\textbf{\textsf{Marking note.}}\enspace #1}\par}
-% Full solutions to the end problems:  \sol{1}{Paul et al.\ \S1.3}
-\newcommand{\sol}[2]{\par\addvspace{9pt}\needspace{3\baselineskip}\noindent{\sffamily\bfseries\small Solution to P#1.}\enspace{\small\color{grey}(Theory: #2)}\par\nobreak\noindent\ignorespaces}
+\newcommand{\mks}[1]{{\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{[#1]}\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\examiner}[1]{\par\addvspace{4pt}\noindent{\bfseries Marking note.}\enspace #1\par}
+% Full solutions to the end problems:  \sol{1}{Paul et al \S1.3}
+\newcommand{\sol}[2]{\par\addvspace{9pt}\needspace{3\baselineskip}\noindent{\bfseries Solution to P#1.}\enspace(Theory: #2)\par\nobreak\noindent\ignorespaces}
 
 \newcommand{\examintro}{The examination lasts two hours. In Section~A (50 marks) you answer all five questions of 10 marks. In Section~B you answer two of three questions of 25 marks. The questions below have this form. They were written for this course and are not taken from past papers. \ifanswers Try them without the answer first, and allow\else Allow\fi\ about 12 minutes for 10 marks.\par}
-\newcommand{\solutionsintro}{Try each problem before you read its solution. The section in brackets is the place in the course textbook (Paul, Scully and Steffka, 3rd ed.) or in a companion text where you find the theory and more problems of the same type.\par}
+\newcommand{\solutionsintro}{Try each problem before you read its solution. The section in brackets is the place in the course textbook (Paul, Scully and Steffka, 3rd edition) or in a companion text where you find the theory and more problems of the same type.\par}
 
 % ---------------------------------------------------------------- Smith chart
 % gre/gim map a normalised impedance r + jx to the reflection coefficient.

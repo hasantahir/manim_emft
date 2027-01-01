@@ -7,10 +7,9 @@ info: |
   Hasan T Abbas, University of Glasgow.
 block: 5
 text: large
-lectureTag: 'ENG3023 · Lecture 8'
-parts: ['The Smith chart', 'Reading and moving', 'Matching networks']
+parts: ['The Smith chart', 'Reading the chart and adding components', 'Matching networks']
 topics:
-  - ["circles of constant resistance and reactance", "mapping of the impedance plane"]
+  - ["mapping of the impedance plane", "circles of constant resistance and reactance"]
   - ["reading a load of 60 + j30 Ω", "effect of series and parallel components"]
   - ["two solutions for the antenna", "response at the harmonics", "impedance along a transmission line", "matching with a line and a stub", "design of a network that filters", "limit of the bandwidth"]
 board: "the circles of constant resistance, and the component values of the network."
@@ -37,13 +36,13 @@ chrome: false
 
 <div class="cv-sub">Lecture 8: The Smith chart and matching</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering<br>hasan.abbas@glasgow.ac.uk</div>
+<div class="cv-by"><b>Hasan T Abbas</b><br>James Watt School of Engineering, University of Glasgow<br>hasan.abbas@glasgow.ac.uk</div>
 
 <!--
 OUTLINE (50 minutes). The example of this lecture is the 2.4 GHz radio of the product. Its antenna reflects 38 percent of the power, and we design a network of two components to match it.
 - 0:00 to 0:03  Learning outcomes, outline and introduction.
-- 0:03 to 0:09  Part 1, The Smith chart: Circles of constant resistance and reactance; mapping of the impedance plane.
-- 0:09 to 0:19  Part 2, Reading and moving: Reading a load of 60 + j30 Ω; effect of series and parallel components.
+- 0:03 to 0:09  Part 1, The Smith chart: Mapping of the impedance plane; circles of constant resistance and reactance.
+- 0:09 to 0:19  Part 2, Reading the chart and adding components: Reading a load of 60 + j30 Ω; effect of series and parallel components.
 - 0:19 to 0:49  Part 3, Matching networks: Two solutions for the antenna; response at the harmonics; impedance along a transmission line; matching with a line and a stub; design of a network that filters; limit of the bandwidth.
 - 0:49 to 0:50  Next lecture, and questions.
 On the board: the circles of constant resistance, and the component values of the network. The sheet "Board notes" has the lines to write.
@@ -55,8 +54,6 @@ Two parts have no single answer: the design of a network that also filters, and 
 glow: left
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Learning outcomes
 
 After this lecture you will be able to:
@@ -64,7 +61,7 @@ After this lecture you will be able to:
 <div class="outcomes">
 
 - Explain how the Smith chart relates impedance and reflection coefficient
-- Read the reflection coefficient, VSWR, return loss and admittance from the chart
+- Read the reflection coefficient, the return loss, the voltage standing wave ratio (VSWR) and the admittance from the chart
 - Design a matching network of two components, and compare designs at the harmonics
 - Match a load with a length of line and a stub
 - State the limit of the bandwidth of a passive network, and its assumptions
@@ -81,8 +78,6 @@ Read the outcomes aloud. The summary at the end returns to them.
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Outline
 
 <Outline />
@@ -97,12 +92,12 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Introduction · On your own, 1 minute</div>
+<div class="task-note">On your own, 1 minute</div>
 
 # Exercise: reflected power at the antenna
 
 <div class="mt-2">
-<img :src="'figures/lecture8/mismatch-question.svg'" v-show="!($nav.isPrintMode || $clicks >= 1)" class="fig" style="height: 200px" alt="A 2.4 GHz radio with 50 ohm output impedance feeds an antenna of 20 plus j40 ohm through a 50 ohm cable. A part of the power is reflected and the rest is radiated. The two shares are not given.">
+<img :src="'figures/lecture8/mismatch-question.svg'" v-show="!($nav.isPrintMode || $clicks >= 1)" class="fig" style="height: 200px" alt="A 2.4 GHz radio with 50 ohm output impedance feeds an antenna of 20 plus j40 ohm through a 50 ohm cable. A part of the power is reflected and the rest is radiated. The two fractions are not given.">
 <img :src="'figures/lecture8/mismatch.svg'" v-show="$nav.isPrintMode || $clicks >= 1" class="fig" style="height: 200px" alt="The same radio and antenna. Of the power that arrives, 38 percent is reflected and 62 percent is radiated.">
 </div>
 
@@ -148,20 +143,59 @@ Section slide, a few seconds. Where the circles come from, and what each region 
 ---
 part: 1
 glow: left
+clicks: 2
+---
+
+# Mapping of the impedance plane
+
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-start">
+<Live8 name="sphere" :step="$clicks" :height="380" alt="The half-plane of all impedances with a positive resistance, with straight lines of constant resistance and reactance. After the first click the plane is folded onto a sphere, and infinity becomes one point at its top. After the second click the sphere turns by 90 degrees and becomes flat again: the straight lines are now the circles of the Smith chart. The short circuit is on the left, the matched load in the centre and the open circuit on the right." />
+<div class="math">
+
+$$z = \frac{Z}{Z_0} = r + jx, \qquad \Gamma = \frac{z - 1}{z + 1}$$
+
+All loads with $r \ge 0$ lie in an **infinite half-plane**.
+
+<div v-click="1" class="mt-4">
+
+**Fold it onto a sphere:** infinity becomes one point.
+
+</div>
+<div v-click="2" class="mt-4">
+
+**Turn the sphere by $90°$** and look from the top: the half-plane fits into the circle $|\Gamma| = 1$.
+
+The colour is the fraction of the power that the load accepts, $1 - |\Gamma|^2$. The match is in the centre.
+
+</div>
+</div>
+</div>
+
+<!--
+Clock 0:03 to 0:05 (2 min).
+Give the handout with the chart out now.
+Step 0: a point in the half-plane is a load. The straight lines are constant r and constant x. A short circuit is at 0, a matched load at 1, and an open circuit is infinitely far away in every direction.
+Click 1: along the lines to the top of the sphere, every point of the plane gets a place on the sphere. The open circuit is now one point, like the short circuit.
+Click 2: the sphere turns, so that the matched load is at the bottom, and we look from the top. With the slider you can stop at any moment and follow one line.
+This is exactly the formula for Gamma. The map is conformal: angles do not change, so the two sets of circles still cross at right angles. Circles and lines on a sphere become circles or lines in the plane, so every curve on the chart is a circle.
+Upper half: inductive. Lower half: capacitive. A real part r above zero absorbs power, which means that the magnitude of Gamma is below 1.
+-->
+
+---
+part: 1
+glow: left
 clicks: 3
 ---
 
-<div class="eyebrow">The Smith chart · Derivation · On the board</div>
-
 # Circles of constant resistance and reactance
 
-<div class="mt-1">
+<div class="grid grid-cols-[410px_1fr] gap-9 mt-1 items-start">
+<Live8 name="sphere" :step="2" bare small :height="375" alt="The Smith chart with circles of constant resistance in blue, all through the right end of the chart, and arcs of constant reactance in white." />
+<div>
 
-Write $z = Z/Z_0 = r + jx$ and $\Gamma = u + jv$.
+Write $z = r + jx$ and $\Gamma = u + jv$.
 
-</div>
-
-<div class="deriv mt-1">
+<div class="deriv stack">
 <div v-click="1" class="dstep">
 <div class="dmath">
 
@@ -200,45 +234,17 @@ $$\begin{aligned}\left(u - \tfrac{r}{1+r}\right)^2 + v^2 &= \left(\tfrac{1}{1+r}
 </div>
 </div>
 
+</div>
+</div>
+
 <!--
-Clock 0:03 to 0:08 (5 min).
-On the board (5 min): lines 1 and 2 are on the slide. Write line 3 for r in full: multiply out, collect the terms in u, divide by 1 + r and complete the square. Then draw the circle for r = 1: centre 0.5, radius 0.5.
+Clock 0:05 to 0:09 (4 min).
+On the board (4 min): lines 1 and 2 are on the slide. Write line 3 for r in full: multiply out, collect the terms in u, divide by 1 + r and complete the square. Then draw the circle for r = 1: centre 0.5, radius 0.5.
 The circles for x follow in the same way and are in the handout.
 The Smith chart is only a graph of the reflection coefficient, with the impedance written on it.
 Every step is in the handout, section 6.1.
 Check: the circle r = 1 has its centre at 0.5 and radius 0.5, so it passes through the centre of the chart. It is the one that we use for matching.
 Reading: Paul et al. Ch. 4, sections 4.4 and 4.5.
--->
-
----
-layout: video
-part: 1
-video: /videos/part5/P5-42-MobiusMap.mp4
-vtitle: Mapping of the z-plane to the Smith chart
----
-
-<div class="eyebrow">The Smith chart</div>
-
-# Mapping of the impedance plane
-
-::right::
-
-<div class="label">In the video</div>
-
-The half-plane $r \ge 0$ bends into the circle $|\Gamma| = 1$. The lines still cross at **$90°$**.
-
-<div class="label" mt-4>Three reference points</div>
-
-- **Left:** short circuit
-- **Centre:** matched
-- **Right:** open circuit
-
-**Upper half:** inductive. **Lower half:** capacitive.
-
-<!--
-Clock 0:08 to 0:09 (1 min).
-Give the handout with the chart out now. Play once without talking. The map is conformal: angles do not change, so the two sets of circles cross at right angles.
-A real part r above zero absorbs power, which means that the magnitude of Gamma is below 1.
 -->
 
 ---
@@ -248,7 +254,7 @@ colour: cyan
 chrome: false
 ---
 
-# Reading and moving
+# Reading the chart and adding components
 
 <!--
 Section slide, a few seconds. How to read a load, and how components move the point.
@@ -258,8 +264,6 @@ Section slide, a few seconds. How to read a load, and how components move the po
 part: 2
 glow: right
 ---
-
-<div class="eyebrow">Reading and moving</div>
 
 # Reading the chart: a load of 60 + j30 Ω
 
@@ -272,7 +276,7 @@ glow: right
 $z = 1.2 + j0.6$
 
 - **Reflection:** the radius, $|\Gamma| = 0.28$
-- **VSWR:** follow the circle to the right, $1.77$
+- **Voltage standing wave ratio (VSWR):** follow the circle to the right, $1.77$. It is the largest voltage on the line divided by the smallest.
 - **Return loss:** $-20\log_{10}|\Gamma| = 11.1\ \text{dB}$
 
 <div class="dcheck mt-4">
@@ -297,8 +301,6 @@ glow: left
 clicks: 2
 class: task
 ---
-
-<div class="eyebrow">Reading and moving · Poll · 10 MHz</div>
 
 # Experiment: capacitor in parallel with a resistor
 
@@ -338,8 +340,6 @@ part: 2
 glow: right
 ---
 
-<div class="eyebrow">Reading and moving</div>
-
 # Effect of series and parallel components
 
 <div class="mt-5">
@@ -360,10 +360,16 @@ glow: right
 
 </div>
 
+<div class="small mt-6">
+
+Textbooks and network analysers often call a component in parallel a **shunt** component.
+
+</div>
+
 <!--
 Clock 0:18 to 0:19 (1 min).
 The experiment has shown the right column. Series components change z: plus j omega L / Z0, or minus j / (omega C Z0). Parallel components change y: plus j omega C Z0, or minus j Z0 / (omega L).
-"Shunt" is another word for parallel. Tutorial 2 uses both.
+The slides, the handout and Tutorial 2 say "in parallel". Students will read "shunt" in Pozar and on the network analyser.
 -->
 
 ---
@@ -384,8 +390,6 @@ part: 3
 glow: left
 clicks: 3
 ---
-
-<div class="eyebrow">Matching networks · On the board</div>
 
 # Matching network: first solution
 
@@ -448,7 +452,7 @@ clicks: 3
 class: task
 ---
 
-<div class="eyebrow">Matching networks · In pairs, 2 minutes</div>
+<div class="task-note">In pairs, 2 minutes</div>
 
 # Exercise: second solution
 
@@ -490,8 +494,6 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Matching networks</div>
-
 # Response of the two networks at the harmonics
 
 <div class="grid grid-cols-[1.25fr_1fr] gap-9 mt-3 items-center">
@@ -528,17 +530,13 @@ Reading: Sevgi (2017) sections 4.8 and 10.7.4.
 ---
 part: 3
 glow: right
-clicks: 1
+clicks: 2
 ---
-
-<div class="eyebrow">Matching networks</div>
 
 # Impedance along a transmission line
 
-<div class="grid grid-cols-[1.12fr_1fr] gap-8 mt-2 items-center">
-<div>
-<img :src="'figures/lecture8/line-rotation.svg'" class="fig" style="width: 470px" alt="A Smith chart with a dashed circle of constant reflection coefficient 0.62. The antenna, 20 plus j40 ohm, is at the top of the circle. Moving clockwise along the circle, towards the transmitter, the point reaches 213 ohm on the real axis after 9 mm of trace and 25 minus j50 ohm after 17 mm, a quarter wavelength.">
-</div>
+<div class="grid grid-cols-[560px_1fr] gap-8 mt-1 items-center">
+<Live8 name="line" :step="$clicks" :height="375" alt="A Smith chart stands across a line from the transmitter to the antenna and can be moved along the line. The reflection coefficient is an arrow on the chart. As the chart moves away from the antenna, the arrow turns clockwise and its tip draws a helix round the line. After 9 millimetres the impedance is 213 ohms, and after 34 millimetres, half a wavelength, it is 20 plus j40 ohms again." />
 <div>
 
 The wave travels to the antenna **and back**, so its phase changes by $2\beta d$. The magnitude of $\Gamma$ does not change.
@@ -548,7 +546,12 @@ The wave travels to the antenna **and back**, so its phase changes by $2\beta d$
 
 <div v-click="1" class="dcheck mt-4">
 
-The antenna looks like $213\ \Omega$ after $9\ \text{mm}$ of trace. Place the network **at the antenna**.
+After $9\ \text{mm}$ of trace the impedance is $213\ \Omega$. Place the network **at the antenna**.
+
+</div>
+<div v-click="2" class="mt-4">
+
+After $34\ \text{mm}$, half a wavelength, it is $20 + j40\ \Omega$ **again**.
 
 </div>
 </div>
@@ -557,7 +560,8 @@ The antenna looks like $213\ \Omega$ after $9\ \text{mm}$ of trace. Place the ne
 <!--
 Clock 0:30 to 0:32 (2 min).
 A longer line changes the phase of the reflection, not its size. The next slide uses this for a match without components.
-Follow the arrow with a finger. Clockwise is towards the transmitter. The full circle is half a wavelength, 34 mm of trace here.
+The chart stands across the line, and we look from the transmitter to the antenna. Move it with the slider: the arrow turns, and its length stays the same. The tip draws a helix. Clockwise is towards the transmitter. The full circle is half a wavelength, 34 mm of trace here.
+Physical meaning: at 9 mm the incident and the reflected voltage are in phase, so the voltage is large, the current is small, and the ratio is 213 ohm.
 Numbers: the wavelength on the board is about 68 mm (a 50 ohm trace is wide, with an effective permittivity of about 3.3). The antenna is at 97 degrees on the chart. 97/720 of 68 mm is 9.2 mm, and there the point is on the real axis at 50 x 4.27 = 213 ohm.
 Quarter-wave transformer: a line of impedance sqrt(Z1 Z2) matches Z1 to Z2. From 213 ohm to 50 ohm it needs 103 ohm.
 Measurement: a network analyser at the end of a cable sees the turned impedance. Calibrate at the connector of the antenna.
@@ -568,8 +572,6 @@ part: 3
 glow: right
 clicks: 3
 ---
-
-<div class="eyebrow">Matching networks · Worked example</div>
 
 # Matching with a line and a stub
 
@@ -635,14 +637,14 @@ glow: left
 class: task
 ---
 
-<div class="eyebrow">Matching networks · Design, in pairs, 4 minutes</div>
+<div class="task-note">Design, in pairs, 4 minutes</div>
 
 # Design task: a match that also filters
 
 <div class="grid grid-cols-[1.12fr_1fr] gap-11 mt-3 items-start">
 <div text-lg>
 
-Another antenna has $60 + j30\ \Omega$ at $2.4\ \text{GHz}$. The usual network is $1.1\ \text{pF}$ in parallel and $2.3\ \text{nH}$ in series. It matches, but it takes only $3\ \text{dB}$ from the harmonic at $4.8\ \text{GHz}$.
+Another antenna has $60 + j30\ \Omega$ at $2.4\ \text{GHz}$. The usual network is $1.1\ \text{pF}$ in parallel and $2.3\ \text{nH}$ in series. It matches, but it attenuates the harmonic at $4.8\ \text{GHz}$ by only $3\ \text{dB}$.
 
 **Design a network** that matches at $2.4\ \text{GHz}$ and attenuates $4.8\ \text{GHz}$ by at least $15\ \text{dB}$.
 
@@ -663,7 +665,7 @@ Another antenna has $60 + j30\ \Omega$ at $2.4\ \text{GHz}$. The usual network i
 
 <div class="mt-6">
 
-**Three ways to begin:** use three components, find a “capacitor” that is a short circuit at $4.8\ \text{GHz}$, or stop the harmonic earlier.
+**Ways to begin:** use three components, or find a circuit that is a capacitor at $2.4\ \text{GHz}$ and a short circuit at $4.8\ \text{GHz}$.
 
 </div>
 </div>
@@ -683,8 +685,6 @@ glow: right
 clicks: 2
 ---
 
-<div class="eyebrow">Matching networks</div>
-
 # Comparison of designs
 
 <div class="rows-ten mt-3">
@@ -701,7 +701,7 @@ clicks: 2
 
 <div v-click="1" class="mt-3" text-lg>
 
-**From the chart:** all five end at the centre at $2.4\ \text{GHz}$. The chart shows one frequency. The harmonic is a **second design question**, and it needs a second degree of freedom.
+**From the chart:** all five end at the centre at $2.4\ \text{GHz}$, and the chart shows this frequency only. The attenuation at $4.8\ \text{GHz}$ is a **second requirement**, so the designer must be able to choose one more value.
 
 </div>
 <div v-click="2" class="mt-2" text-lg>
@@ -727,7 +727,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">Matching networks · In pairs, 2 minutes</div>
+<div class="task-note">In pairs, 2 minutes</div>
 
 # Discussion: the bandwidth of a matching network
 
@@ -754,7 +754,7 @@ $\Delta f \le 30\ \text{MHz} \times 0.027 =$ $0.8\ \text{MHz}$
 
 **Engineer B:** the proof assumes a **passive network that does not change with time**. An active or a switched network does not have to obey it.
 
-Which statement can you support? Write your **claim**, a **reason**, and the **price** of this solution.
+Which statement can you support? Write your **claim**, a **reason**, and one **disadvantage** of this solution.
 
 </div>
 </div>
@@ -769,8 +769,8 @@ S. E. Sussman-Fort and R. M. Rudish, *IEEE Trans. Antennas Propag.* 57, 2230 (20
 Clock 0:43 to 0:46 (3 min): 2 in pairs, 1 to collect the claims.
 Click after about one minute. The natural logarithm of 1/0.316 is 1.15.
 Q is the ratio of reactance to resistance here. An antenna that is much smaller than the wavelength has a high Q. Our antenna at 2.4 GHz has a Q of 2, so it has no such problem.
-Both statements are correct within their conditions. The question is which condition can be given up, and at what price.
-Prices to listen for: power supply, noise, stability, distortion, cost, and new frequencies.
+Both statements are correct within their conditions. The question is which condition can be given up, and with which disadvantage.
+Disadvantages to listen for: power supply, noise, stability, distortion, cost, and new frequencies.
 Collect one argument for each statement before the next slide.
 -->
 
@@ -780,18 +780,16 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Matching networks · Discussion</div>
-
 # Networks that change with time
 
 <div class="mt-4" text-lg>
 
-A proof is as strong as its **assumptions**. Engineer A changes the antenna and keeps the assumptions. Engineer B keeps the antenna and gives up one assumption.
+The limit is valid only under its **assumptions**. Engineer A keeps the assumptions and changes the antenna. Engineer B keeps the antenna and gives up one assumption.
 
 </div>
 <div class="rows-ten mt-3">
 
-| Without the assumption | Method | Price |
+| Without the assumption | Method | Disadvantage |
 |---|---|---|
 | Passive | Transistors that act as a negative capacitor | Noise, possible oscillation |
 | Constant in time | A component changes periodically | A second source, new frequencies |
@@ -827,8 +825,6 @@ part: 3
 glow: right
 ---
 
-<div class="eyebrow">Lecture 8</div>
-
 # Summary
 
 <div class="answer">
@@ -842,8 +838,8 @@ glow: right
 | Part | Main result |
 |---|---|
 | The Smith chart | The chart shows the reflection coefficient $\Gamma$ and the impedance $z$ together. The match is at the centre. |
-| Reading and moving | The distance from the centre is $\lvert\Gamma\rvert$. An inductor moves the point up, and a capacitor moves it down. |
-| Matching networks | A capacitor of $2\ \text{pF}$ and an inductor of $3.3\ \text{nH}$, placed next to the antenna, remove the reflection at $2.4\ \text{GHz}$. A line of $21\ \text{mm}$ with a shorted stub of $6\ \text{mm}$ does the same. |
+| Reading the chart and adding components | The distance from the centre is $\lvert\Gamma\rvert$. An inductor moves the point up, and a capacitor moves it down. |
+| Matching networks | A capacitor of $2\ \text{pF}$ and an inductor of $3.3\ \text{nH}$, placed next to the antenna, remove the reflection at $2.4\ \text{GHz}$. A line of $21\ \text{mm}$ and a shorted stub of $6\ \text{mm}$ also remove it. |
 
 </div>
 
@@ -860,8 +856,6 @@ layout: end
 chrome: false
 ---
 
-<div class="cv-kicker">ENG3023 · Lecture 8</div>
-
 <h1 class="cv-title">Next lecture</h1>
 
 <div class="cv-sub">Lecture 9: Does every current radiate?</div>
@@ -877,8 +871,6 @@ Leave this slide on the screen while students leave, and take questions here.
 glow: left
 clicks: 1
 ---
-
-<div class="eyebrow">After the lecture</div>
 
 # Options for removing the reflection
 
@@ -907,8 +899,6 @@ The rest of the lecture selects the values of L and C. The Smith chart shows it 
 glow: left
 ---
 
-<div class="eyebrow">After the lecture</div>
-
 # Regions of the chart
 
 <div class="grid grid-cols-[1.05fr_1fr] gap-9 mt-3 items-center">
@@ -922,7 +912,7 @@ The distance from the centre is $|\Gamma|$.
 - **Upper half:** inductive
 - **Lower half:** capacitive
 - **Horizontal line:** a pure resistance
-- **Outer circle:** all power is reflected
+- **Outer circle (rim):** all power is reflected
 
 <div class="lab mt-5">
 
@@ -945,13 +935,13 @@ clicks: 3
 class: exam
 ---
 
-<div class="eyebrow">After the lecture · Self-check · Exam practice, Section B, 10 marks</div>
+<div class="task-note">Exam practice, Section B, 10 marks</div>
 
 # Review question: matching
 
 <div class="try mt-3" text-base>
 
-A $Z_0 = 50\ \Omega$ coaxial feed drives a resistive load $Z_L = 100\ \Omega$ at $f = 500\ \text{MHz}$. **(a)** Compute $\Gamma_L$, VSWR, and return loss in dB. *(4 marks)* **(b)** Design a **low-pass** L-network (shunt $C_p$ at the load + series $L_s$) to match $Z_L$ to $50\ \Omega$ at $500\ \text{MHz}$. *(6 marks)*
+A resistive load $Z_L = 100\ \Omega$ is connected to a coaxial cable with $Z_0 = 50\ \Omega$. The frequency is $500\ \text{MHz}$. **(a)** Calculate $\Gamma_L$, the VSWR and the return loss in dB. *(4 marks)* **(b)** Design a matching network with a capacitor $C_p$ in parallel with the load and an inductor $L_s$ in series. *(6 marks)*
 
 </div>
 
@@ -959,12 +949,12 @@ A $Z_0 = 50\ \Omega$ coaxial feed drives a resistive load $Z_L = 100\ \Omega$ at
 <div v-click="1" class="dstep">
 <div class="dmath">
 
-$$z_L = 2.0 \;\Rightarrow\; \Gamma_L = \frac{2-1}{2+1} = \mathbf{\frac{1}{3}}, \quad \text{VSWR} = \mathbf{2.0}, \quad \text{RL} = \mathbf{9.5\ \text{dB}}$$
+$$z_L = 2.0 \;\Rightarrow\; \Gamma_L = \frac{2-1}{2+1} = \mathbf{\frac{1}{3}}, \quad \text{VSWR} = \mathbf{2.0}, \quad \text{return loss} = \mathbf{9.5\ \text{dB}}$$
 
 </div>
 <div class="dwhy">
 
-**(a) Mismatch metrics:** $|\Gamma_L|^2 = 1/9 = 11.1\%$ power reflected *(4 marks)*
+**(a) Reflection at the load:** $|\Gamma_L|^2 = 1/9$, so $11.1\%$ of the power is reflected *(4 marks)*
 
 </div>
 </div>
@@ -982,7 +972,7 @@ $$y_L = 0.5 \;\xrightarrow{\;\Delta b = +0.5\;}\; y_1 = 0.5 + j0.5 \iff z_1 = 1 
 </div>
 <div v-click="3" class="dcheck">
 
-**Component values ($\omega = 2\pi\cdot 500\ \text{MHz}$):** $C_p = \dfrac{0.5}{\omega Z_0} = \mathbf{3.18\ \text{pF}}$, $L_s = \dfrac{Z_0}{\omega} = \mathbf{15.9\ \text{nH}}$ *(3 marks)*. Because $r_L = 2 > 1$, the **shunt** component is on the load side.
+**Component values ($\omega = 2\pi\cdot 500\ \text{MHz}$):** $C_p = \dfrac{0.5}{\omega Z_0} = \mathbf{3.18\ \text{pF}}$, $L_s = \dfrac{Z_0}{\omega} = \mathbf{15.9\ \text{nH}}$ *(3 marks)*. Because $r_L = 2 > 1$, the component in **parallel** is next to the load.
 
 </div>
 </div>
@@ -1003,8 +993,6 @@ glow: bottom
 glowOpacity: 0
 ---
 
-<div class="eyebrow">Backup · Live notebook</div>
-
 # Matching at 2.4 GHz
 
 <Notebook name="l8_smith_match" params="R=20&X=40&f0=2.4" poster="l8_smith_match-l8" title="Smith chart matching of 20 + j40 ohm at 2.4 GHz" />
@@ -1012,7 +1000,7 @@ glowOpacity: 0
 <!--
 Not part of the 50 minutes.
 For questions, for a lecture that ends early, or for students at home.
-It opens with the antenna of this lecture, 20 + j40 ohm at 2.4 GHz, and the first network almost matched: 2 pF shunt and 3 nH series. Set the inductor to 3.3 nH to reach the centre.
-Then change the second element to a series capacitor and design the other network: 0.66 pF shunt and 1.33 pF series. Compare the bandwidth of the two on the right.
+It opens with the antenna of this lecture, 20 + j40 ohm at 2.4 GHz, and the first network almost matched: 2 pF in parallel and 3 nH in series. Set the inductor to 3.3 nH to reach the centre.
+Then change the second element to a series capacitor and design the other network: 0.66 pF in parallel and 1.33 pF in series. Compare the bandwidth of the two on the right.
 Click into the notebook to use it. PageDown and PageUp still change slides, and Escape returns to the slides. Python starts one slide earlier. The first start needs the internet and takes 10 to 20 seconds. Without internet: marimo run notebooks/l8_smith_match.py on the lecture PC.
 -->

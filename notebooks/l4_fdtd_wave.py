@@ -59,21 +59,21 @@ def _(mo):
 @app.cell
 def _(embed, mo):
     mo.md(r"""
-    ## E and H leapfrog into a dielectric
+    ## A pulse enters a dielectric slab
 
-    The finite-difference time-domain (FDTD) method turns the two curl equations into two
-    update rules. $E_x$ and $H_y$ live on interleaved grids, half a cell and half a time step apart:
+    The finite-difference time-domain (FDTD) method replaces the derivatives in the two curl equations by
+    differences. $E_x$ and $H_y$ are calculated at points that are half a cell and half a time step apart:
 
     $$H_y^{\,n+\frac12}(k+\tfrac12) = H_y^{\,n-\frac12}(k+\tfrac12) - \frac{\Delta t}{\mu\,\Delta z}\Bigl[E_x^n(k+1)-E_x^n(k)\Bigr],$$
     $$E_x^{\,n+1}(k) = E_x^{\,n}(k) - \frac{\Delta t}{\varepsilon\,\Delta z}\Bigl[H_y^{\,n+\frac12}(k+\tfrac12)-H_y^{\,n+\frac12}(k-\tfrac12)\Bigr].$$
 
-    Each field is updated from the spatial change of the other: this is
+    The change of one field in time follows from the change of the other field in space. This is
     $\nabla\times\vec{H} = \varepsilon\,\partial\vec{E}/\partial t$ and
     $\nabla\times\vec{E} = -\mu\,\partial\vec{H}/\partial t$ on a grid.
 
-    **Learning outcome:** see a pulse slow to $c/\sqrt{\varepsilon_r}$ in a dielectric, split into
-    reflected and transmitted parts that match $\Gamma$ and $\tau$, and see why the Courant number
-    $S = c\,\Delta t/\Delta z$ must stay at or below 1.
+    **Learning outcome:** calculate the speed of a pulse in a dielectric and the heights of the reflected
+    and the transmitted pulse from $\Gamma$ and $\tau$, and explain why the Courant number
+    $S = c\,\Delta t/\Delta z$ must not be larger than 1.
     """) if not embed else None
     return
 
@@ -247,11 +247,11 @@ def _(embed, mo):
     mo.md(r"""
     ### Try this
 
-    1. **Press Play.** Watch $E_x$ and $\eta_0 H_y$ travel together: in a forward wave they are in step and equal.
+    1. **Press Play.** Watch $E_x$ and $\eta_0 H_y$ travel together: in a forward wave they are in phase and equal.
     2. **Slab $\varepsilon_r = 4$.** The pulse in the slab is shorter and slower: $c/2$. The reflected pulse is
        inverted and its height matches $\Gamma = -1/3$; the transmitted one matches $\tau = 2/3$.
     3. Where is $\eta_0 H_y$ larger than $E_x$, and why? (Hint: $\eta = \eta_0/\sqrt{\varepsilon_r}$.)
-    4. **Courant $S = 1.02$.** Step to $n = 550$. Why does a 2% larger time step destroy the simulation?
+    4. **Courant $S = 1.02$.** Step to $n = 550$. Why do the values grow without limit when the time step is 2% larger?
     """) if not embed else None
     return
 

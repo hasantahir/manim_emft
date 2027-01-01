@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// A video slide: the default slot holds the eyebrow and the title; the video
+// A video slide: the default slot holds the title; the video
 // fills the left column and the `::right::` slot holds the idea, the learning
 // outcome and a key equation. Frontmatter: video (path under public/), and
 // optionally vtitle (accessible name), wide (video column share, default 1.6) and loop

@@ -2,13 +2,12 @@
 theme: default
 title: 'ENG3023 Electromagnetic Compatibility, Tutorial 4: Interference from USB 3.0 to Wi-Fi'
 info: |
-  ENG3023 Electromagnetic Compatibility (EMC). Tutorial 4: a case study. The data on a USB 3.0
-  lane fills DC to 5 GHz, across the 2.4 GHz radio band. Noise inside the receiver's own band
-  cannot be filtered out, so it must be stopped at the source or along the path. Based on
+  ENG3023 Electromagnetic Compatibility (EMC). Tutorial 4: a case study. The spectrum of the data on a USB 3.0
+  line extends from DC to 5 GHz and includes the 2.4 GHz radio band. A filter cannot remove noise inside the
+  channel of the receiver, so it must be reduced at the source or along the path. Based on
   Intel document 327216, "USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless Devices".
   Hasan T Abbas, University of Glasgow.
 block: 6
-lectureTag: 'ENG3023 · Tutorial 4'
 parts: ['The source', 'The noise floor', 'The path', 'The range']
 topics:
   - ["spectrum of USB 3.0 data", "Problem 1: data power in the Wi-Fi bands"]
@@ -37,15 +36,15 @@ chrome: false
 
 <div class="cv-sub">A case study for Lectures 1, 6 and 10</div>
 
-<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering</div>
+<div class="cv-by"><b>Hasan T Abbas</b> · James Watt School of Engineering, University of Glasgow</div>
 
 <!--
 THE PLAN (50 minutes). Students work in pairs; each problem has a timer, then the answer is revealed with a click.
-Today's problem and toolkit, 0:00 to 0:05.
+Today's problem and the equations, 0:00 to 0:05.
 Part 1, the source, 0:05 to 0:12 (video T4-1, Problem 1).
-Part 2, the noise floor, the core concept, 0:12 to 0:22 (predict, video T4-2, Problem 2).
+Part 2, the noise floor, the main concept, 0:12 to 0:22 (predict, video T4-2, Problem 2).
 Part 3, the path, 0:22 to 0:29 (video T4-3, Problem 3).
-Part 4, the range, 0:29 to 0:47 (video T4-4, Problems 4 and 5, live demo, does the fix last?).
+Part 4, the range, 0:29 to 0:47 (video T4-4, Problems 4 and 5, live demo, a higher data rate).
 Close, 0:47 to 0:50.
 Source: Intel, "USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless Devices", document 327216, April 2012, https://www.usb.org/sites/default/files/327216.pdf
 -->
@@ -54,17 +53,15 @@ Source: Intel, "USB 3.0 Radio Frequency Interference Impact on 2.4 GHz Wireless 
 glow: right
 ---
 
-<div class="eyebrow">Introduction</div>
-
 # Published measurement: USB 3.0 drive and wireless mouse
 
 <div class="grid grid-cols-[1fr_1fr] gap-10 mt-5 items-start">
 <div>
 
-In 2012 Intel published measurements of a problem many users had met. An external **USB 3.0** drive was plugged into a notebook, next to the receiver of a 2.4 GHz wireless mouse.
+In 2012 Intel published measurements of interference that many users had noticed. An external **USB 3.0** drive was plugged into a notebook, next to the receiver of a 2.4 GHz wireless mouse.
 
 - Without the drive, the mouse worked at 2, 3 and 5 feet.
-- With the drive connected, it worked at 2 feet and lagged at 3 and 5 feet.
+- With the drive connected, it worked at 2 feet and responded late at 3 and 5 feet.
 - Near the drive, the noise in the 2.4 GHz band rose by **nearly 20 dB**.
 
 </div>
@@ -74,7 +71,7 @@ In 2012 Intel published measurements of a problem many users had met. An externa
 **Problem:** a USB cable is not designed as a transmitter. **How does its signal reach the radio receiver, and which changes reduce it?**
 
 </div>
-<p class="say small" mt-5>Main idea: <b>noise inside the receiver's own band cannot be filtered out; it must be stopped before it gets there.</b></p>
+<p class="say small" mt-5>Main result: <b>a filter cannot remove noise inside the channel of the receiver. The noise must be reduced before it reaches the antenna.</b></p>
 </div>
 </div>
 
@@ -86,8 +83,6 @@ Intel, Section 3 and Table 3-1: external hard drive on a 3-foot cable, mouse rec
 ---
 glow: left
 ---
-
-<div class="eyebrow">Reference</div>
 
 # Equations for this tutorial
 
@@ -105,7 +100,7 @@ $$N = -174 + 10\log_{10}B + F\ \text{dBm}$$
 </div>
 <div>
 
-**Leakage** (Lectures 5 and 6)
+**Absorption, and shielding of a slot** (Lectures 5 and 6)
 
 $$A = 8.7\,\frac{t}{\delta}\ \text{dB},\qquad SE \approx 20\log_{10}\frac{\lambda}{2l}\ \text{dB}$$
 
@@ -140,19 +135,17 @@ video: /videos/tutorial4/T4-1-DataSpectrum-Blender.mp4
 vtitle: Spectrum of USB 3.0 data across the 2.4 GHz band
 ---
 
-<div class="eyebrow">The source</div>
-
 # Spectrum of USB 3.0 data
 
 ::right::
 
 <div class="label">Idea</div>
 
-USB 3.0 scrambles its data, so the bits look random and their power spreads smoothly up to the first null at $1/T_b = 5$ GHz. The 2.4 GHz band lies inside the main lobe, only 3.7 dB below the peak. At the USB 2.0 rate it does not; at 10 Gbit/s the main lobe covers 5 GHz Wi-Fi as well.
+The bits of USB 3.0 are scrambled, so they are like random data. Their power extends from low frequencies to the first zero of the spectrum, at $1/T_b = 5$ GHz. At 2.4 GHz the level is 3.7 dB below the maximum. USB 2.0 is slower and has much less power there. At 10 Gbit/s the power also reaches the 5 GHz Wi-Fi band.
 
 <div class="label">Learning outcome</div>
 
-Predict from the data rate which radio bands a digital link can disturb.
+Use the data rate of a digital link to predict which radio bands it can disturb.
 
 <!--
 Clock 0:05 to 0:07 (2 min). The surface shows the spectrum at every data rate from 480 Mbit/s (front) to 10 Gbit/s (back), all for the same voltage swing and square edges. Real USB 3.0 also uses 8b/10b coding, which removes the content near DC but leaves the 2.4 GHz region much as shown.
@@ -165,38 +158,38 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The source · Problem 1 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 1 · In pairs, about 4 minutes</div>
 
 # Data power in the Wi-Fi bands
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[520px_minmax(0,1fr)] gap-8 mt-2 items-start">
+<LiveT4 name="spectrum" :step="$clicks" :height="350" alt="The spectrum of random data as a surface, over frequency from 0 to 7 gigahertz and over the data rate. A bold line marks 5 gigabits per second. Two transparent slabs mark the Wi-Fi bands at 2.4 and 5 gigahertz. After the click the levels are given: minus 3.7 decibels at 2.45 gigahertz and minus 21 decibels at 5.5 gigahertz." />
 <div>
 
-A USB 3.0 lane sends 5 Gbit/s.
+A USB 3.0 data line (a lane) sends 5 Gbit/s.
 
-1. Find the level of its spectrum at 2.45 GHz, in dB relative to the low-frequency level.
-2. Repeat at 5.5 GHz, in the middle of the 5 GHz Wi-Fi band.
-3. Where is the first corner $1/\pi T_b$ of the Lecture 1 envelope, and what does that envelope give at 2.45 GHz?
+1. Find the level of its spectrum at 2.45 GHz, in dB relative to low frequencies.
+2. Repeat at 5.5 GHz.
+3. Where is the first corner $1/\pi T_b$ of the Lecture 1 envelope? Which level does the envelope give at 2.45 GHz?
 
-</div>
-<div v-click="1" class="mt-5">
+<div v-click="1" class="mt-3 text-[15px]">
 
-$$fT_b = 0.49:\quad 20\log_{10}\frac{\sin 0.49\pi}{0.49\pi} = -3.7\ \text{dB}$$
+**1.** $20\log_{10}\dfrac{\sin 0.49\pi}{0.49\pi} = -3.7$ dB
 
-$$fT_b = 1.1:\quad 20\log_{10}\left|\frac{\sin 1.1\pi}{1.1\pi}\right| = -21\ \text{dB}$$
+**2.** $20\log_{10}\left|\dfrac{\sin 1.1\pi}{1.1\pi}\right| = -21$ dB
 
-$$\frac{1}{\pi T_b} = 1.59\ \text{GHz},\qquad 20\log_{10}\frac{1.59}{2.45} = -3.7\ \text{dB}$$
+**3.** $1.59$ GHz; $20\log_{10}\dfrac{1.59}{2.45} = -3.7$ dB
 
-<div class="say small">
-
-The data rate alone puts strong noise at 2.4 GHz. At 5.5 GHz it is 17 dB weaker, so changing Wi-Fi band helps.
+At 5.5 GHz the noise is 17 dB lower.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:07 to 0:12. The edges matter little here: with 60 ps edges the second corner 1/(pi tau_r) is 5.3 GHz, above the band. Slowing the edges enough to help at 2.4 GHz would destroy the data.
+Clock 0:07 to 0:12. Step 0: the bold line is the spectrum of this lane; both bands cut it. Ask which band has more of the power before anyone calculates.
+Click: the levels. With the slider: at 480 Mbit/s (USB 2.0) both bands are far down the side lobes. Leave 10 Gbit/s for the discussion near the end.
+The scale ends at -30 dB; the nulls go lower. The edges matter little here: with 60 ps edges the second corner 1/(pi tau_r) is 5.3 GHz, above the band. Slowing the edges enough to help at 2.4 GHz would destroy the data.
 -->
 
 ---
@@ -215,33 +208,34 @@ Section slide, a few seconds.
 ---
 part: 2
 glow: right
-clicks: 1
+clicks: 3
 class: task
 ---
 
-<div class="eyebrow">The noise floor · Poll</div>
-
 # Options for improving the link
 
-<div class="say small" mt-4 mr-32>
+<div class="grid grid-cols-[500px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT4 name="options" :step="$clicks" :height="385" alt="The channel of a Wi-Fi receiver. The signal is a transparent block over a moving surface of noise, 15 decibels above it. The first click adds a sharper filter: the noise beside the channel goes, and the distance stays 15 decibels. The second click adds gain: both rise, and the distance stays 15 decibels. The third click moves the drive away: only the noise falls, and the distance grows to 35 decibels." />
+<div>
 
-A USB 3.0 drive has raised the noise at a Wi-Fi receiver by 20 dB. Which change restores the link?
+A USB 3.0 drive has raised the noise at a Wi-Fi receiver by 20 dB. Which change improves the link?
+
+<div class="mt-4">
+<Predict :mono="false" :options="['Sharper receiver filter', 'More receiver gain', 'More distance']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 3" />
+</div>
+<div v-click="3" class="mt-5">
+
+**Move the drive.** A filter that passes the signal also passes the noise in the same channel. Gain increases the signal and the noise by the same factor.
+
+The ratio improves only if less noise reaches the antenna.
 
 </div>
-
-<div class="grid grid-cols-2 gap-12 mt-6 items-start">
-  <Predict :mono="false" :options="['A sharper filter in the receiver', 'More gain in the receiver', 'Moving the drive further away']" :answer="2" :reveal="$nav.isPrintMode || $clicks >= 1" />
-  <div v-click="1" text-lg>
-
-**Move the drive.** The noise covers the same frequencies as the Wi-Fi channel, so a filter that passes the signal also passes the noise, and gain raises both equally.
-
-Only a change before the antenna improves the ratio.
-
 </div>
 </div>
 
 <!--
-Clock 0:12 to 0:15. Poll first; if 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Reveal after the video if you prefer.
+Clock 0:12 to 0:15. Poll first; if 30 to 70 percent choose C, give a minute with a neighbour and repeat the poll. Then test the three options in this order, one click each: the filter, the gain, the distance. Before each click ask what happens to the arrow between signal and noise. The answer is marked with the third click.
+The numbers are those of Problem 4: a signal of -60 dBm over noise of -75 dBm; without the drive the noise is at -95 dBm.
 -->
 
 ---
@@ -251,21 +245,19 @@ video: /videos/tutorial4/T4-2-NoiseFloor-Blender.mp4
 vtitle: In-band noise passes the channel filter with the signal
 ---
 
-<div class="eyebrow">The noise floor</div>
-
 # Signal-to-noise ratio inside the channel
 
 ::right::
 
 <div class="label">Idea</div>
 
-The receiver needs its signal to stand far enough above the noise. The USB noise lifts the floor and leaves the signal alone. A channel filter removes the noise outside the channel, but the ratio inside is unchanged.
+A receiver needs a signal that is some decibels above the noise. The USB drive increases the noise and does not change the signal. A filter removes the noise outside the channel, but the ratio inside the channel stays the same.
 
 $$\text{SNR} = P_r - N\ \ (\text{in dB})$$
 
 <div class="label">Learning outcome</div>
 
-Explain why in-band interference must be stopped at the source or on the path.
+Explain why interference inside the channel must be reduced at the source or along the path.
 
 <!--
 Clock 0:15 to 0:17. The front face of the block is the spectrum now; older spectra move away from you. The signal strength shown on a laptop or phone does not fall, which is why this fault is hard to diagnose: full bars and a poor connection.
@@ -278,7 +270,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The noise floor · Problem 2 · In pairs, about 5 minutes</div>
+<div class="task-note">Problem 2 · In pairs, about 5 minutes</div>
 
 # Coupling that raises the noise floor by 20 dB
 
@@ -287,9 +279,9 @@ class: task
 <div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-2">
 <div>
 
-1. Find the lane's power density at 2.45 GHz.
+1. Find the power density of the USB data at 2.45 GHz.
 2. How much power falls in a 20 MHz channel?
-3. What coupling lifts a $-95$ dBm floor to $-75$ dBm?
+3. Which coupling raises the noise floor from $-95$ to $-75$ dBm?
 
 </div>
 <div v-click="1">
@@ -302,7 +294,7 @@ $$-75 - (-21) = -54\ \text{dB}$$
 
 <div class="say small">
 
-This is four millionths of the transmitted power.
+Four millionths of the power are enough to raise the noise by 20 dB.
 
 </div>
 </div>
@@ -332,21 +324,19 @@ video: /videos/tutorial4/T4-3-ConnectorLeak-Blender.mp4
 vtitle: A poor connector bond drives the cable shield as an antenna
 ---
 
-<div class="eyebrow">The path</div>
-
 # Bonding of the connector to the chassis
 
 ::right::
 
 <div class="label">Idea</div>
 
-If the connector shell is joined to the chassis at one point, noise current through that bond's inductance leaves a voltage across the gap. It drives the cable shield as an antenna: <span class="efield">$\vec{E}$</span> runs from the panel to the cable, <span class="hfield">$\vec{H}$</span> circles the cable, and both spread to the receiver.
+The shell of the connector touches the chassis at one point only. This contact has an inductance, so the noise current produces a voltage between chassis and shell. The voltage drives a current on the outside of the cable shield, and the cable radiates.
 
 $$V = j\omega L I$$
 
 <div class="label">Learning outcome</div>
 
-Explain why the bonding of a shield matters more than its metal.
+Explain why a cable shield needs several contacts to the chassis.
 
 <!--
 Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field shown is the exact 3D field of a thin straight cable driven at a flat metal wall: the electric field lines are arcs from the wall to the cable, the magnetic field lines are circles around the cable, and the two are in phase and at right angles. Ask students to curl the fingers of the right hand from E to H: the thumb points the way the wave travels, away from the port. The number of lines falls with the field, to a quarter. Four bonds give a quarter of the inductance only if they are well separated; close bonds share flux and help less. The 1/4 also assumes the noise current stays the same.
@@ -355,18 +345,17 @@ Clock 0:22 to 0:24. This is the common-mode radiation of Lecture 10. The field s
 ---
 part: 3
 glow: right
-clicks: 1
+clicks: 2
 class: task
 ---
 
-<div class="eyebrow">The path · Problem 3 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 3 · In pairs, about 4 minutes</div>
 
 # Shielding of the connector
 
-<div class="grid grid-cols-[1fr_1.15fr] gap-10 mt-3">
+<div class="grid grid-cols-[500px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT4 name="seam" :step="$clicks" :height="350" alt="A copper connector shell above the chassis, with a seam of 12 millimetres between them. Red arcs of E bulge out of the seam. After the second click three contacts divide the seam into four openings of 3 millimetres, and the arcs are four times smaller. The shielding rises from 14 to 26 decibels." />
 <div>
-
-<img :src="'figures/tutorial4/shell-seam.svg'" class="fig" style="height: 200px" alt="Top: a connector shell meets the chassis along a 12 millimetre seam, bonded only at its two ends. Bottom: the same seam with a contact every 3 millimetres.">
 
 At 2.45 GHz a connector shell is 0.1 mm of copper ($\delta = 1.33\ \mu$m). Find
 
@@ -374,25 +363,26 @@ At 2.45 GHz a connector shell is 0.1 mm of copper ($\delta = 1.33\ \mu$m). Find
 2. the shielding with a 12 mm open seam,
 3. the shielding with contacts every 3 mm.
 
+<div v-click="1" class="mt-3">
+
+**1.** $A = 8.7\times 100/1.33 \approx 650$ dB
+
+**2.** $\lambda = 122$ mm: $20\log_{10}\dfrac{122}{24} = 14$ dB
+
 </div>
-<div v-click="1" class="mt-8">
+<div v-click="2" class="mt-3">
 
-$$A = 8.7\times\frac{100}{1.33} \approx 650\ \text{dB}$$
+**3.** $20\log_{10}\dfrac{122}{6} = 26$ dB
 
-$$\lambda = 122\ \text{mm}:\quad SE_{12} = 20\log_{10}\frac{122}{24} = 14\ \text{dB}$$
-
-$$SE_{3} = 20\log_{10}\frac{122}{6} = 26\ \text{dB}$$
-
-<div class="say small">
-
-The transmission through the metal is negligible. Three extra contacts gain 12 dB. Intel measured at least 10 dB from better chassis contact and a back shield.
+The contacts improve the shielding by 12 dB. Intel measured at least 10 dB.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:24 to 0:29. The seam formula treats the longest opening only, as in Lecture 6. The match with Intel's figure (Section 4.2) shows the right order of magnitude; their connector geometry was different.
+Clock 0:24 to 0:29. The figure shows the field that leaves the seam. In an opening E is largest in the middle and zero at the contacts, where the metal short-circuits it. Before the second click, ask what three contacts do. With the slider: twice as many openings of half the length give 6 dB more.
+Intel's 10 dB came from better chassis contact and a back shield. The reach of the arcs is drawn in proportion to the length of the opening. The seam formula treats the longest opening only, as in Lecture 6. The match with Intel's figure (Section 4.2) shows the right order of magnitude; their connector geometry was different.
 -->
 
 ---
@@ -415,15 +405,13 @@ video: /videos/tutorial4/T4-4-RangeLoss-Blender.mp4
 vtitle: A higher noise floor shortens the range
 ---
 
-<div class="eyebrow">The range</div>
-
 # Noise floor and range
 
 ::right::
 
 <div class="label">Idea</div>
 
-The received signal falls by 20 dB for each factor of ten in distance. The link stops where the signal meets the level needed above the noise, so a floor $\Delta N$ dB higher shortens the range by
+The received signal falls by 20 dB for each factor of ten in distance. The receiver needs a fixed ratio of signal to noise. If the noise floor rises by $\Delta N$ dB, the range changes from $d_1$ to $d_2$:
 
 $$\frac{d_2}{d_1} = 10^{-\Delta N/20}$$
 
@@ -442,7 +430,7 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The range · Problem 4 · In pairs, about 3 minutes</div>
+<div class="task-note">Problem 4 · In pairs, about 3 minutes</div>
 
 # Noise floor and data rate
 
@@ -453,7 +441,7 @@ A laptop receives $-60$ dBm in a 20 MHz channel over a $-95$ dBm noise floor. A 
 
 1. Find the signal-to-noise ratio before and after.
 2. Find the maximum data rate before and after.
-3. What does the signal-strength icon show?
+3. Does the symbol for the signal strength change?
 
 </div>
 <div v-click="1" class="mt-5">
@@ -466,7 +454,7 @@ $$C_2 = 20\log_2(32.6) = 101\ \text{Mbit/s}$$
 
 <div class="say small">
 
-The icon does not change, because the signal has not changed. The capacity falls to less than half.
+The symbol does not change, because the signal is the same. The maximum data rate falls to less than half.
 
 </div>
 </div>
@@ -483,42 +471,38 @@ clicks: 1
 class: task
 ---
 
-<div class="eyebrow">The range · Problem 5 · In pairs, about 4 minutes</div>
+<div class="task-note">Problem 5 · In pairs, about 4 minutes</div>
 
 # Comparison with Intel's measurement
 
-<div class="grid grid-cols-[1fr_1.2fr] gap-10 mt-4">
+<div class="grid grid-cols-[500px_minmax(0,1fr)] gap-9 mt-2 items-start">
+<LiveT4 name="range" :step="$clicks" :height="340" alt="The signal of a mouse as a hill over the floor, highest at the receiver, with marks at 2, 3, 6 and 8 feet. A horizontal layer shows the level that the receiver needs; it cuts the hill between 2 and 3 feet. After the click the noise is 10 decibels lower, the layer sinks, and it cuts the hill between 6.3 and 9.5 feet." />
 <div>
 
-Intel tested a mouse with its receiver directly above a USB 3.0 flash drive. With a **shielded drive** alone, the mouse worked at 2 feet and lagged at 3 feet.
+Intel tested a mouse with its receiver above a USB 3.0 flash drive. With a **shielded drive** alone, it worked at 2 feet and responded late at 3 feet.
 
 An **improved notebook connector** removes at least 10 dB more noise.
 
 1. By what factor should the range grow?
 2. Between which distances should the mouse now stop working?
 
-</div>
-<div v-click="1" class="compact mt-5">
+<div v-click="1" class="compact mt-3 text-[14.5px]">
 
-$$10^{10/20} = 3.2:\quad \text{limit from 6.3 to 9.5 feet, or more}$$
+$$10^{10/20} = 3.2:\quad \text{from 6.3 to 9.5 feet, or more}$$
 
-| Fixes | 2 ft | 3 ft | 6 ft | 8 ft |
+| Changes | 2 ft | 3 ft | 6 ft | 8 ft |
 |---|---|---|---|---|
-| None | no | no | no | no |
-| Shielded drive | yes | lag | no | no |
-| Better connector | yes | some lag | lag | no |
+| Shielded drive | yes | late | no | no |
 | Both | yes | yes | yes | yes |
-
-<div class="say small mt-3">
-
-The mouse worked at every distance tested, up to 8 feet: consistent with the prediction. Both changes were needed to reach this distance.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:34 to 0:39. Data: Intel 327216, Table 5-1; yes = normal response, lag = delayed, no = no response. Two open paths add up: closing one leaves the other, as with the weakest opening in Lecture 6.
+Clock 0:34 to 0:39. The hill is the signal of the mouse, which nothing changes. The layer is the level that the receiver needs: the noise plus a fixed margin. It is thick because the test gives only 2 feet (works) and 3 feet (lags). Less noise lowers the layer, and it cuts the hill further out.
+Result: with both changes the mouse worked at every distance tested, up to 8 feet, which agrees with the prediction. With neither change it did not work at any of these distances. Both changes were needed: the better connector alone gave some lag at 3 feet, a lag at 6 feet and no response at 8 feet.
+Data: Intel 327216, Table 5-1; yes = normal response, late = delayed ("lag" in the table of Intel), no = no response. Two open paths add up: closing one leaves the other, as with the weakest opening in Lecture 6.
 -->
 
 ---
@@ -527,8 +511,6 @@ glow: left
 clicks: 1
 class: task
 ---
-
-<div class="eyebrow">Experiment · Poll</div>
 
 # Noise at a Wi-Fi receiver during a file copy
 
@@ -542,9 +524,9 @@ A laptop is on 2.4 GHz Wi-Fi and reports its received signal and noise in dBm. W
   <Predict :mono="false" :options="['The signal falls', 'The noise rises', 'Both change together']" :answer="1" :reveal="$nav.isPrintMode || $clicks >= 1" />
   <div v-click="1" text-lg>
 
-The **noise** rises and the signal stays. Then try the fixes: a longer cable to move the drive away, and the 5 GHz band.
+The **noise** rises and the signal stays the same. Two changes to test: a longer cable, so that the drive is further away, and the 5 GHz band.
 
-A well-shielded laptop and drive may show little change, which is the result a good design should give.
+With a well-shielded laptop and drive the change can be small.
 
 </div>
 </div>
@@ -561,42 +543,33 @@ glow: right
 clicks: 1
 ---
 
-<div class="eyebrow">Discussion in pairs</div>
+<div class="task-note">Discussion in pairs</div>
 
 # Effect of a higher data rate
 
-<div class="grid grid-cols-2 gap-10 mt-5">
+<div class="grid grid-cols-[520px_minmax(0,1fr)] gap-8 mt-2 items-start">
+<LiveT4 name="rate" :step="$clicks" :height="350" alt="The spectrum of random data over frequency and data rate, with the two Wi-Fi bands. At 5 gigabits per second the levels are minus 3.7 and minus 21 decibels. After the click the line moves to 10 gigabits per second, and the levels are minus 0.9 and minus 4.9 decibels." />
 <div>
 
-A common piece of advice is: **“Use 5 GHz Wi-Fi instead.”** Beside a 5 Gbit/s port, Problem 1 found 17 dB less noise at 5.5 GHz than at 2.45 GHz.
+Users are often advised to change to 5 GHz Wi-Fi. Near a 5 Gbit/s port, the noise at 5.5 GHz is 17 dB lower than at 2.45 GHz.
 
 <div class="try mt-4" text-base>
 
 Newer USB ports run at **10 Gbit/s**. How much of that 17 dB is left?
 
 </div>
+<div v-click="1" class="mt-4">
 
-</div>
-<div v-click="1">
+Now $fT_b = 0.245$ and $0.55$, which give $-0.9$ dB and $-4.9$ dB. **Only 4 dB is left.**
 
-Now $T_b = 0.1$ ns, so $fT_b = 0.245$ and $0.55$:
-
-$$20\log_{10}\frac{\sin 0.245\pi}{0.245\pi} = -0.9\ \text{dB}$$
-
-$$20\log_{10}\frac{\sin 0.55\pi}{0.55\pi} = -4.9\ \text{dB}$$
-
-**Only 4 dB is left.** The null has moved to 10 GHz, and both Wi-Fi bands lie inside the main lobe.
-
-<div class="say small">
-
-Choosing a quieter frequency lasts only until the data rate changes. A well-bonded connector helps at every rate.
+The first zero of the spectrum is now at 10 GHz, above both bands. A connector with several contacts reduces the noise at every data rate.
 
 </div>
 </div>
 </div>
 
 <!--
-Clock 0:44 to 0:47. The first video showed the main lobe spreading over both bands; this puts a number on it. For the same voltage swing the peak density at 10 Gbit/s is 3 dB lower, because the power spreads over twice the band; the level at 5.5 GHz is still about 13 dB higher than from a 5 Gbit/s lane.
+Clock 0:44 to 0:47. The same figure as in Problem 1. The click moves the line from 5 to 10 Gbit/s; follow the null, which goes from 5 GHz out of the picture. Calculation: 20 log(sin(0.245 pi) / 0.245 pi) = -0.9 dB and 20 log(sin(0.55 pi) / 0.55 pi) = -4.9 dB. For the same voltage swing the peak density at 10 Gbit/s is 3 dB lower, because the power spreads over twice the band; the level at 5.5 GHz is still about 13 dB higher than from a 5 Gbit/s lane.
 -->
 
 ---
@@ -605,8 +578,6 @@ glow: left
 ---
 
 <!-- genai -->
-
-<div class="eyebrow">Further work with AI</div>
 
 # Script for the spectrum of a digital link
 
@@ -625,7 +596,7 @@ glow: left
 **Then verify it**
 
 - 5 Gbit/s at 2.45 GHz gives $-21$ dBm for $\pm0.5$ V
-- The first null falls at the bit rate
+- The first zero of the spectrum is at the bit rate
 - The total power over all frequencies is 2.5 mW
 
 </div>
@@ -642,20 +613,18 @@ part: 4
 glow: right
 ---
 
-<div class="eyebrow">Summary</div>
-
 # Summary
 
 <div class="steps mt-4">
 
-1. Random data at bit rate $1/T_b$ fills the spectrum up to $1/T_b$; check every radio band below it.
-2. Noise inside the receiver's own band **cannot be filtered out**. Stop it at the source or along the path.
-3. Seams and bonds, not the metal, decide how well a connector is shielded.
-4. In free space, 20 dB more noise means one tenth of the range.
+1. The spectrum of random data at the bit rate $1/T_b$ extends to $1/T_b$. Check every radio band below this frequency.
+2. A filter **cannot remove** noise inside the channel of the receiver. Reduce it at the source or along the path.
+3. The longest opening in the connector limits the shielding. The copper itself has 650 dB.
+4. In free space, 20 dB more noise reduces the range to one tenth.
 
 </div>
 
-<div class="skills"><b>Skills in this tutorial:</b> reading an industry white paper; building a noise budget; predicting a published measurement; testing whether a fix will last.</div>
+<div class="skills"><b>Skills in this tutorial:</b> reading a technical report, and predicting a published measurement by calculation.</div>
 
 <!--
 Clock 0:47 to 0:50. Back to the problem: the drive's data occupies the mouse's band, leaks out at the connector and cable, and raises the noise floor. No filter can remove it, so the fixes are bonding, shielding and distance.
@@ -665,8 +634,6 @@ Clock 0:47 to 0:50. Back to the problem: the drive's data occupies the mouse's b
 layout: end
 chrome: false
 ---
-
-<div class="cv-kicker">ENG3023 · Tutorial 4</div>
 
 <h1 class="cv-title">End of Tutorial 4</h1>
 

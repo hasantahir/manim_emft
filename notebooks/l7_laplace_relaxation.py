@@ -60,18 +60,19 @@ def _(mo):
 @app.cell
 def _(embed, mo):
     mo.md(r"""
-    ## One boundary value problem, two methods, one answer
+    ## The potential in a square channel, calculated with two methods
 
-    A square trough of side $a$ has its lid at $V_0$ and the other three walls at $0$. Inside,
-    $\nabla^2 V = 0$. Two ways to solve it:
+    A long metal channel has a square cross-section of side $a$. Its lid is at $V_0$ and the other three walls
+    are at $0$. Inside, $\nabla^2 V = 0$. Two methods solve this equation:
 
-    - **Relaxation.** Start from $V = 0$ and replace every interior point by the average of its four
-      neighbours, $V_{i,j} \leftarrow \tfrac14\left(V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1}\right)$, again and again.
+    - **Finite differences.** Start from $V = 0$ and replace every interior point by the average of its four
+      neighbours, $V_{i,j} \leftarrow \tfrac14\left(V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1}\right)$. One pass over
+      all points is a sweep. Repeat the sweeps until the values no longer change.
     - **Separation of variables.**
       $$V(x,y) = \frac{4V_0}{\pi}\sum_{n\ \mathrm{odd}} \frac{1}{n}\,\sin\frac{n\pi x}{a}\,\frac{\sinh(n\pi y/a)}{\sinh n\pi}.$$
 
-    **Learning outcome:** explain why relaxation converges to the series solution (the uniqueness
-    theorem), and judge how many sweeps and how many terms are enough.
+    **Learning outcome:** explain why both methods give the same potential (the uniqueness theorem), and find
+    how many sweeps and how many terms are enough.
     """) if not embed else None
     return
 
@@ -246,13 +247,15 @@ def _(embed, mo):
     mo.md(r"""
     ### Try this
 
-    1. **Jacobi, 41 points.** Step the sweeps from 0 upwards. The potential creeps in from the lid. How many
-       sweeps until the centre reads $0.25\,V_0$ to three places?
-    2. **Switch to SOR.** Over-relaxation reaches the same answer in a few per cent of the sweeps. Why must the
-       final answer be the same? (Uniqueness: same Laplace equation, same boundary values.)
-    3. **Series with 1 term.** Where is it worst? Add terms and watch the Gibbs overshoot at the lid.
-    4. **81 points with Jacobi.** Doubling the grid needs about four times the sweeps. Explain from how far
-       information travels in one sweep.
+    1. **Jacobi, 41 points.** Step the sweeps from 0 upwards. The potential spreads from the lid into the channel. How many
+       sweeps does the centre need to reach $0.25\,V_0$ to three decimal places?
+    2. **SOR (successive over-relaxation).** This method changes each value by more than the average requires, and
+       needs only a few per cent of the sweeps. Why is the final result the same? (Uniqueness: the equation and
+       the boundary values are the same.)
+    3. **Series with 1 term.** Where is the error largest? Add terms and watch the values at the lid, where the
+       series oscillates near the corners (the Gibbs phenomenon).
+    4. **81 points with Jacobi.** Twice as many points on each side need about four times as many sweeps. Explain this:
+       how far does a change at the lid move in one sweep?
     """) if not embed else None
     return
 
